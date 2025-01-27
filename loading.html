@@ -1,0 +1,52 @@
+<html>
+  <head>
+    <title>spam-folder</title>
+  </head>
+  <style>
+    *,
+    *:after,
+    *:before {
+      box-sizing: border-box;
+      transform-style: preserve-3d;
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      overflow: visible;
+      min-height: 100vh;
+      min-width: 100vw;
+    }
+    ::-webkit-scrollbar {
+      position: relative;
+      width: 0rem;
+      height: 0rem;
+    }
+    ::-webkit-scrollbar-track {
+      background-color: #d4d3d3;
+      border-radius: 0rem;
+    }
+    ::-webkit-scrollbar-thumb {
+      background-color: #353535;
+      border-radius: 0rem;
+    }
+    .hide-scrollbar {
+      scrollbar-width: none;
+      &::-webkit-scrollbar {
+        display: none;
+      }
+    }
+  </style>
+
+  <body>
+    <img
+      src="/logo.webp"
+      width="161"
+      height="26"
+      alt="SpamFolder"
+      class="d-block mw-100 h-auto mx-auto"
+    />
+  </body>
+</html>
