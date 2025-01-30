@@ -2,7 +2,7 @@
   <body>
     <div class="login-holder">
       <img
-        src="/logo.webp"
+        src="/images/logo.webp"
         width="161"
         height="26"
         alt="SpamFolder"
