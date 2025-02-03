@@ -2,7 +2,7 @@
   <div>
     <div class="login-holder">
       <img
-        src="/logo.webp"
+        src="/images/logo.webp"
         width="161"
         height="26"
         alt="SpamFolder"
@@ -49,6 +49,14 @@
 import { mdiEyeOffOutline, mdiEyeOutline } from "@mdi/js";
 export default {
   layout: "sing",
+  head: {
+    link: [
+      {
+        rel: "stylesheet",
+        href: require('@/assets/css/login-pages-css.css'),
+      },
+    ],
+  },
   data() {
     return {
       mdiEyeOffOutline,

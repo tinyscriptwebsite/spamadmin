@@ -1,19 +1,19 @@
 <template>
   <div class="sidebar">
     <div class="sidebar-logo-holder">
-      <a href="/dashboard" class="sidebar-logo d-block">
+      <nuxt-link to="/dashboard" class="sidebar-logo d-block">
         <img
-          src="/logo.webp"
+          src="/images/logo.webp"
           width="161"
           height="26"
           alt="SpamFolder"
           class="d-block mw-100 h-auto"
         />
-      </a>
+      </nuxt-link>
     </div>
     <div class="sidebar-links-holder">
       <div class="sidebar-link-item active">
-        <a href="/" class="sidebar-link">
+        <nuxt-link to="/dashboard" class="sidebar-link">
           <div class="sidebar-link-icon-holder">
             <svg
               width="24"
@@ -32,7 +32,7 @@
           <div class="sidebar-link-text-holder">
             <p class="sidebar-link-text">Dashboard</p>
           </div>
-        </a>
+        </nuxt-link>
       </div>
       <div class="sidebar-link-item has-submenu">
         <a href="javascript:" class="sidebar-link">
@@ -58,13 +58,13 @@
           </div>
         </a>
         <div class="sidebar-link-item-submenu-holder">
-          <a href="all-deliveries" class="sidebar-sublink">All Deliveries</a>
-          <a href="pending-deliveries" class="sidebar-sublink">Pending Deliveries</a>
-          <a href="delivery-in-progress" class="sidebar-sublink">Delivery in-progress</a>
-          <a href="delivered" class="sidebar-sublink">Delivered</a>
-          <a href="javascript:" class="sidebar-sublink">Cancelled</a>
-          <a href="javascript:" class="sidebar-sublink">Online Drivers</a>
-          <a href="javascript:" class="sidebar-sublink">Offline Drivers</a>
+          <nuxt-link to="all-deliveries" class="sidebar-sublink">All Deliveries</nuxt-link>
+          <nuxt-link to="pending-deliveries" class="sidebar-sublink">Pending Deliveries</nuxt-link>
+          <nuxt-link to="delivery-in-progress" class="sidebar-sublink">Delivery in-progress</nuxt-link>
+          <nuxt-link to="delivered" class="sidebar-sublink">Delivered</nuxt-link>
+          <nuxt-link to="cancelled" class="sidebar-sublink">Cancelled</nuxt-link>
+          <nuxt-link to="online-drivers" class="sidebar-sublink">Online Drivers</nuxt-link>
+          <nuxt-link to="offline-drivers" class="sidebar-sublink">Offline Drivers</nuxt-link>
         </div>
       </div>
       <div class="sidebar-link-item has-submenu">

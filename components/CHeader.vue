@@ -4,7 +4,7 @@
     <div class="header-noti-link-item">
       <a href="javascript:" class="header-link-1">
         <img
-          src="/bell-icon-1.webp"
+          src="/images/bell-icon-1.webp"
           width="20"
           height="21"
           alt="🔔"
@@ -24,7 +24,7 @@
       >
         <div class="header-user-dp-holder">
           <img
-            src="/dp-1.webp"
+            src="/images/dp-1.webp"
             width="34"
             height="34"
             class="object-fit-cover w-100 h-100"

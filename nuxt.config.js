@@ -53,25 +53,24 @@ export default {
       //   rel: "stylesheet",
       //   href: "https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap",
       // },
-      { rel: "shortcut icon", href: "/favicon.png" },
+      { rel: "shortcut icon", href: "/images/favicon.png" },
       { rel: "preconnect", href: _WEBSITE_ADDRESS },
       { rel: "dns-prefetch", href: _WEBSITE_ADDRESS },
     ],
     script: [
-      { src: "/jquery-3.7.0.min.js" },
-      { src: "/bootstrap.bundle.min.js" },
-      { src: "/custom.js" },
+      { src: "/js/jquery-3.7.0.min.js", type: "text/javascript", defer: true },
+      { src: "/js/bootstrap.bundle.min.js", type: "text/javascript", defer: true },
+      { src: "/js/custom.js", type: "text/javascript", defer: true },
     ],
   },
 
   // Global CSS: https://go.nuxtjs.dev/config-css
   css: [
-    "@/assets/style.css",
-    "@/assets/apexcharts.css",
-    "@/assets/bootstrap.min.css",
-    "@/assets/font-awesome.min.css",
-    "@/assets/login-pages-css.css",
-    "@/assets/select2.min.css",
+    "@/assets/css/style.css",
+    "@/assets/css/apexcharts.css",
+    "@/assets/css/bootstrap.min.css",
+    "@/assets/css/font-awesome.min.css",
+    "@/assets/css/select2.min.css",
   ],
 
   // Plugins to run before rendering page: https://go.nuxtjs.dev/config-plugins
@@ -190,7 +189,7 @@ export default {
 
   // Vuetify module configuration: https://go.nuxtjs.dev/config-vuetify
   vuetify: {
-    customVariables: ["~/assets/variables.scss"],
+    customVariables: ["@/assets/css/variables.scss"],
     treeShake: true,
     rtl: false,
     options: {

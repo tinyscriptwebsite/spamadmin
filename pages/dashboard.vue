@@ -5,7 +5,7 @@
         <div class="card-header-1 row">
           <div class="card-header-img-holder col-3">
             <img
-              src="/chart-icon-green.webp"
+              src="/images/chart-icon-green.webp"
               width="41"
               height="40"
               alt="chart"
@@ -32,7 +32,7 @@
         <div class="card-header-1 row">
           <div class="card-header-img-holder col-3">
             <img
-              src="/chart-icon-red.webp"
+              src="/images/chart-icon-red.webp"
               width="41"
               height="40"
               alt="chart"
@@ -59,7 +59,7 @@
         <div class="card-header-1 row">
           <div class="card-header-img-holder col-3">
             <img
-              src="/chart-icon-blue.webp"
+              src="/images/chart-icon-blue.webp"
               width="41"
               height="40"
               alt="chart"
@@ -86,7 +86,7 @@
         <div class="card-header-1 row">
           <div class="card-header-img-holder col-3">
             <img
-              src="/chart-icon-orange.webp"
+              src="/images/chart-icon-orange.webp"
               width="41"
               height="40"
               alt="chart"
@@ -130,7 +130,7 @@
               <div class="card-header-2 row">
                 <div class="card-header-img-holder-2 col">
                   <img
-                    src="/icon-1.webp"
+                    src="/images/icon-1.webp"
                     width="48"
                     height="47"
                     alt="✅"
@@ -149,7 +149,7 @@
               <div class="card-header-2 row">
                 <div class="card-header-img-holder-2 col">
                   <img
-                    src="/icon-2.webp"
+                    src="/images/icon-2.webp"
                     width="47"
                     height="47"
                     alt="❗"
@@ -168,7 +168,7 @@
               <div class="card-header-2 row">
                 <div class="card-header-img-holder-2 col">
                   <img
-                    src="/icon-3.webp"
+                    src="/images/icon-3.webp"
                     width="48"
                     height="47"
                     alt="❓"
@@ -213,7 +213,7 @@
         <div class="cc-body-1 mt-4">
           <div class="progress-guage-1 mb-2">
             <div class="progress-guage-dp-holder">
-              <img src="/dp-1.webp" alt="P" width="40" height="40" />
+              <img src="/images/dp-1.webp" alt="P" width="40" height="40" />
             </div>
             <div class="progress-guage-cntnt-holder">
               <div class="pgc-header">
@@ -265,7 +265,7 @@
           </div>
           <div class="progress-guage-1 mb-2">
             <div class="progress-guage-dp-holder">
-              <img src="/dp-1.webp" alt="P" width="40" height="40" />
+              <img src="/images/dp-1.webp" alt="P" width="40" height="40" />
             </div>
             <div class="progress-guage-cntnt-holder">
               <div class="pgc-header">
@@ -365,7 +365,7 @@
         <div class="cc-body-1 mt-4">
           <div class="progress-guage-1 mb-2">
             <div class="progress-guage-dp-holder">
-              <img src="/dp-1.webp" alt="P" width="40" height="40" />
+              <img src="/images/dp-1.webp" alt="P" width="40" height="40" />
             </div>
             <div class="progress-guage-cntnt-holder">
               <div class="pgc-header">
@@ -417,7 +417,7 @@
           </div>
           <div class="progress-guage-1 mb-2">
             <div class="progress-guage-dp-holder">
-              <img src="/dp-1.webp" alt="P" width="40" height="40" />
+              <img src="/images/dp-1.webp" alt="P" width="40" height="40" />
             </div>
             <div class="progress-guage-cntnt-holder">
               <div class="pgc-header">
@@ -539,7 +539,7 @@
             <div class="card-header-2 row align-items-center">
               <div class="card-header-img-holder-3 col">
                 <img
-                  src="/icon-4.webp"
+                  src="/images/icon-4.webp"
                   width="39"
                   height="44"
                   alt="icon"
@@ -558,7 +558,7 @@
             <div class="card-header-2 row align-items-center">
               <div class="card-header-img-holder-3 col">
                 <img
-                  src="/icon-5.webp"
+                  src="/images/icon-5.webp"
                   width="37"
                   height="35"
                   alt="icon"
@@ -577,7 +577,7 @@
             <div class="card-header-2 row align-items-center">
               <div class="card-header-img-holder-3 col">
                 <img
-                  src="/icon-6.webp"
+                  src="/images/icon-6.webp"
                   width="39"
                   height="38"
                   alt="icon"
@@ -596,7 +596,7 @@
             <div class="card-header-2 row align-items-center">
               <div class="card-header-img-holder-3 col">
                 <img
-                  src="/icon-7.webp"
+                  src="/images/icon-7.webp"
                   width="32"
                   height="32"
                   alt="icon"
@@ -647,7 +647,7 @@
                   <div class="order-prod-item">
                     <div class="order-prod-dp-holder">
                       <img
-                        src="/dp-1.webp"
+                        src="/images/dp-1.webp"
                         width="44"
                         height="44"
                         alt="302012"
@@ -682,7 +682,7 @@
                   <div class="order-prod-item">
                     <div class="order-prod-dp-holder">
                       <img
-                        src="/dp-1.webp"
+                        src="/images/dp-1.webp"
                         width="44"
                         height="44"
                         alt="302002"
@@ -717,7 +717,7 @@
                   <div class="order-prod-item">
                     <div class="order-prod-dp-holder">
                       <img
-                        src="/dp-1.webp"
+                        src="/images/dp-1.webp"
                         width="44"
                         height="44"
                         alt="301900"
@@ -752,7 +752,7 @@
                   <div class="order-prod-item">
                     <div class="order-prod-dp-holder">
                       <img
-                        src="/dp-1.webp"
+                        src="/images/dp-1.webp"
                         width="44"
                         height="44"
                         alt="301881"
@@ -787,7 +787,7 @@
                   <div class="order-prod-item">
                     <div class="order-prod-dp-holder">
                       <img
-                        src="/dp-1.webp"
+                        src="/images/dp-1.webp"
                         width="44"
                         height="44"
                         alt="302012"
@@ -822,7 +822,7 @@
                   <div class="order-prod-item">
                     <div class="order-prod-dp-holder">
                       <img
-                        src="/dp-1.webp"
+                        src="/images/dp-1.webp"
                         width="44"
                         height="44"
                         alt="302002"
@@ -857,7 +857,7 @@
                   <div class="order-prod-item">
                     <div class="order-prod-dp-holder">
                       <img
-                        src="/dp-1.webp"
+                        src="/images/dp-1.webp"
                         width="44"
                         height="44"
                         alt="301900"
@@ -892,7 +892,7 @@
                   <div class="order-prod-item">
                     <div class="order-prod-dp-holder">
                       <img
-                        src="/dp-1.webp"
+                        src="/images/dp-1.webp"
                         width="44"
                         height="44"
                         alt="301881"
@@ -927,7 +927,7 @@
                   <div class="order-prod-item">
                     <div class="order-prod-dp-holder">
                       <img
-                        src="/dp-1.webp"
+                        src="/images/dp-1.webp"
                         width="44"
                         height="44"
                         alt="302012"
@@ -962,7 +962,7 @@
                   <div class="order-prod-item">
                     <div class="order-prod-dp-holder">
                       <img
-                        src="/dp-1.webp"
+                        src="/images/dp-1.webp"
                         width="44"
                         height="44"
                         alt="302002"
@@ -997,7 +997,7 @@
                   <div class="order-prod-item">
                     <div class="order-prod-dp-holder">
                       <img
-                        src="/dp-1.webp"
+                        src="/images/dp-1.webp"
                         width="44"
                         height="44"
                         alt="301900"
@@ -1032,7 +1032,7 @@
                   <div class="order-prod-item">
                     <div class="order-prod-dp-holder">
                       <img
-                        src="/dp-1.webp"
+                        src="/images/dp-1.webp"
                         width="44"
                         height="44"
                         alt="301881"
