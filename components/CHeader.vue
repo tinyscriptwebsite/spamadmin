@@ -1,5 +1,6 @@
 <template>
   <div class="header-right-side">
+    <enable-push-notification />
     <div class="header-noti-link-item">
       <a href="javascript:" class="header-link-1">
         <img

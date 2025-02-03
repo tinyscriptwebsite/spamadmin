@@ -1,24 +1,26 @@
 <template>
-  <body>
-    <sidebar />
+  <v-app>
+    <body>
+      <sidebar />
 
-    <div class="crm-right-area">
-      <div class="header">
-        <div class="row">
-          <div class="col-7">
-            <h1 class="title-1">{{ pageTitle }}</h1>
-          </div>
-          <div class="col-5 text-end">
-            <c-header />
+      <div class="crm-right-area">
+        <div class="header">
+          <div class="row">
+            <div class="col-7">
+              <h1 class="title-1">{{ pageTitle }}</h1>
+            </div>
+            <div class="col-5 text-end">
+              <c-header />
+            </div>
           </div>
         </div>
+        <div class="crm-page-area">
+          <nuxt />
+          <Notification ref="Notification" />
+        </div>
       </div>
-      <div class="crm-page-area">
-        <nuxt />
-        <Notification ref="Notification" />
-      </div>
-    </div>
-  </body>
+    </body>
+  </v-app>
 </template>
 
 <script>
@@ -51,8 +53,33 @@ export default {
   },
   async mounted() {
     this.$root.Notification = this.$refs.Notification;
+    if (this.$auth.loggedIn) this.createWebSocketConnection();
   },
   methods: {
+    async createWebSocketConnection() {
+      try {
+        this.$root.socket = await this.$nuxtSocket({
+          channel: "/",
+          transports: ["websocket"],
+          agent: false,
+          upgrade: false,
+          withCredentials: true,
+          reconnection: true,
+          auth: { token: this.$auth.strategy.token.get() },
+        });
+        this.socket = this.$root.socket;
+        this.$root.socket.emit("join");
+        this.$notify({
+          text: "websocket connection created successfully",
+        });
+        // this.$root.socket.on("closeRoom", (state) => {
+        //   this.$store.commit("socket/setRoom", state);
+        // });
+      } catch (error) {
+        // this.$store.commit("socket/setSocket", false);
+        console.log(error);
+      }
+    },
     onScroll(e) {
       if (typeof window === "undefined") return;
       this.fab = window.pageYOffset || e.target.scrollTop || 0 > 20;

@@ -1,7 +1,7 @@
 import colors from "vuetify/lib/util/colors";
 
 const _API_ADDRESS = "http://localhost:7010";
-const _WEBSITE_ADDRESS = "http://localhost:4534";
+const _WEBSITE_ADDRESS = "http://localhost:4555";
 const _APP_NAME = "spamFolder";
 
 export default {
@@ -94,25 +94,26 @@ export default {
   modules: [
     "@nuxtjs/axios",
     "@nuxtjs/auth-next",
-    // "@nuxtjs/firebase"
+    "@nuxtjs/firebase",
+    "nuxt-socket-io",
   ],
 
-  // firebase: {
-  //   config: {
-  //     apiKey: "AIzaSyC31nGpVRtB9jfs7CLhJnT9zcG1y3UOBFQ",
-  //     authDomain: "metaverse-eabfe.firebaseapp.com",
-  //     projectId: "metaverse-eabfe",
-  //     storageBucket: "metaverse-eabfe.firebasestorage.app",
-  //     messagingSenderId: "12055921712",
-  //     appId: "1:12055921712:web:870d65b0669297cb4559f5",
-  //     measurementId: "G-B7WDDF8F6P",
-  //   },
-  //   services: {
-  //     messaging: {
-  //       createServiceWorker: true,
-  //     },
-  //   },
-  // },
+  firebase: {
+    config: {
+      apiKey: "AIzaSyC31nGpVRtB9jfs7CLhJnT9zcG1y3UOBFQ",
+      authDomain: "metaverse-eabfe.firebaseapp.com",
+      projectId: "metaverse-eabfe",
+      storageBucket: "metaverse-eabfe.firebasestorage.app",
+      messagingSenderId: "12055921712",
+      appId: "1:12055921712:web:870d65b0669297cb4559f5",
+      measurementId: "G-B7WDDF8F6P",
+    },
+    services: {
+      messaging: {
+        createServiceWorker: true,
+      },
+    },
+  },
 
   auth: {
     cookie: {
@@ -169,7 +170,23 @@ export default {
     // Workaround to avoid enforcing hard-coded localhost:3000: https://github.com/nuxt-community/axios-module/issues/308
     baseURL: _API_ADDRESS,
   },
-  // https://adminapi.megaverse.today
+  // Socket:
+  io: {
+    server: {
+      cors: {
+        credentials: true,
+        origin: [_API_ADDRESS],
+      },
+    },
+    warnings: false,
+    sockets: [
+      {
+        name: "/",
+        url: _API_ADDRESS,
+        default: true,
+      },
+    ],
+  },
 
   // Vuetify module configuration: https://go.nuxtjs.dev/config-vuetify
   vuetify: {
