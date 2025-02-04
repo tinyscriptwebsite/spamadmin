@@ -46,13 +46,7 @@
     </div>
     <div class="col-3 mb-4">
       <div class="form-group h-100">
-        <div
-          id="headdtpicker"
-          class="head-dtp-dropdown bg-white form-select h-100"
-        >
-          <i class="fa fa-calendar-alt"></i>&nbsp;
-          <span></span>
-        </div>
+        <DatepickerComponent />
       </div>
     </div>
     <div class="col-12 mb-4">
@@ -307,10 +301,14 @@
 </template>
 
 <script>
+import DatepickerComponent from '~/components/DatepickerComponent.vue';
 export default {
   layout: 'dashboard',
   beforeCreate() {
     this.$store.commit('page/updateTitle', 'Monitoring / All Deliveries');
+  },
+  components: {
+    DatepickerComponent
   },
   data() {
     return {
