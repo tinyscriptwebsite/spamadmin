@@ -122,7 +122,7 @@
           </div>
         </a>
         <div class="sidebar-link-item-submenu-holder">
-          <a href="javascript:" class="sidebar-sublink">Product Summary</a>
+          <nuxt-link to="product-summary" class="sidebar-sublink">Product Summary</nuxt-link>
           <a href="javascript:" class="sidebar-sublink">In-Stock Products</a>
           <a href="javascript:" class="sidebar-sublink">Low-Stock Products</a>
           <a href="javascript:" class="sidebar-sublink">Out-of-Stock Products</a>
