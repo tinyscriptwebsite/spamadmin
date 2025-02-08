@@ -90,13 +90,11 @@
           </div>
         </a>
         <div class="sidebar-link-item-submenu-holder">
-          <a href="javascript:" class="sidebar-sublink">All Orders</a>
-          <a href="javascript:" class="sidebar-sublink">Pending</a>
-          <a href="javascript:" class="sidebar-sublink">Out of Delivery</a>
-          <a href="javascript:" class="sidebar-sublink">In-progress</a>
-          <a href="javascript:" class="sidebar-sublink">Delivered</a>
-          <a href="javascript:" class="sidebar-sublink">Offline Drivers</a>
-          <a href="javascript:" class="sidebar-sublink">Cancelled</a>
+          <nuxt-link to="all-orders" class="sidebar-sublink">All Orders</nuxt-link>
+          <nuxt-link to="pending-orders" class="sidebar-sublink">Pending</nuxt-link>
+          <nuxt-link to="in-progress-orders" class="sidebar-sublink">In-progress</nuxt-link>
+          <nuxt-link to="delivered-orders" class="sidebar-sublink">Delivered</nuxt-link>
+          <nuxt-link to="cancelled-orders" class="sidebar-sublink">Cancelled</nuxt-link>
         </div>
       </div>
       <div class="sidebar-link-item has-submenu">
@@ -122,12 +120,12 @@
           </div>
         </a>
         <div class="sidebar-link-item-submenu-holder">
-          <a href="javascript:" class="sidebar-sublink">Product Summary</a>
-          <a href="javascript:" class="sidebar-sublink">In-Stock Products</a>
-          <a href="javascript:" class="sidebar-sublink">Low-Stock Products</a>
-          <a href="javascript:" class="sidebar-sublink">Out-of-Stock Products</a>
-          <a href="javascript:" class="sidebar-sublink">Sold Products</a>
-          <a href="javascript:" class="sidebar-sublink">Returned Products</a>
+          <nuxt-link to="product-summary" class="sidebar-sublink">Product Summary</nuxt-link>
+          <nuxt-link to="in-stock-products" class="sidebar-sublink">In-Stock Products</nuxt-link>
+          <nuxt-link to="low-stock-products" class="sidebar-sublink">Low-Stock Products</nuxt-link>
+          <nuxt-link to="out-stock-products" class="sidebar-sublink">Out-of-Stock Products</nuxt-link>
+          <nuxt-link to="sold-stock-products" class="sidebar-sublink">Sold Products</nuxt-link>
+          <nuxt-link to="sold-amount-products" class="sidebar-sublink">Sold Amount</nuxt-link>
         </div>
       </div>
       <div class="sidebar-link-item has-submenu">
@@ -151,8 +149,8 @@
           </div>
         </a>
         <div class="sidebar-link-item-submenu-holder">
-          <a href="javascript:" class="sidebar-sublink">Dispatchers</a>
-          <a href="javascript:" class="sidebar-sublink">Drivers</a>
+          <nuxt-link to="dispatchers" class="sidebar-sublink">Dispatchers</nuxt-link>
+          <nuxt-link to="drivers" class="sidebar-sublink">Drivers</nuxt-link>
         </div>
       </div>
       <div class="sidebar-link-item has-submenu">

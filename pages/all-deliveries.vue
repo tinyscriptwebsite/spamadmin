@@ -864,6 +864,7 @@
   </div>
 </template>
 <script>
+import DatepickerComponent from "~/components/DatepickerComponent.vue";
 export default {
   layout: "dashboard",
   beforeCreate() {
@@ -916,6 +917,9 @@ export default {
         // },
       ],
     };
+  },
+  components: {
+    DatepickerComponent,
   },
   data() {
     return {
