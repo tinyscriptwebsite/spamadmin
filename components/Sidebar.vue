@@ -58,13 +58,27 @@
           </div>
         </a>
         <div class="sidebar-link-item-submenu-holder">
-          <nuxt-link to="all-deliveries" class="sidebar-sublink">All Deliveries</nuxt-link>
-          <nuxt-link to="pending-deliveries" class="sidebar-sublink">Pending Deliveries</nuxt-link>
-          <nuxt-link to="delivery-in-progress" class="sidebar-sublink">Delivery in-progress</nuxt-link>
-          <nuxt-link to="delivered" class="sidebar-sublink">Delivered</nuxt-link>
-          <nuxt-link to="cancelled" class="sidebar-sublink">Cancelled</nuxt-link>
-          <nuxt-link to="online-drivers" class="sidebar-sublink">Online Drivers</nuxt-link>
-          <nuxt-link to="offline-drivers" class="sidebar-sublink">Offline Drivers</nuxt-link>
+          <nuxt-link to="/deliveries/all-deliveries" class="sidebar-sublink"
+            >All Deliveries</nuxt-link
+          >
+          <nuxt-link to="/deliveries/pending-deliveries" class="sidebar-sublink"
+            >Pending Deliveries</nuxt-link
+          >
+          <nuxt-link to="/deliveries/delivery-in-progress" class="sidebar-sublink"
+            >Delivery in-progress</nuxt-link
+          >
+          <nuxt-link to="/deliveries/delivered" class="sidebar-sublink"
+            >Delivered</nuxt-link
+          >
+          <nuxt-link to="/deliveries/cancelled" class="sidebar-sublink"
+            >Cancelled</nuxt-link
+          >
+          <nuxt-link to="/deliveries/online-drivers" class="sidebar-sublink"
+            >Online Drivers</nuxt-link
+          >
+          <nuxt-link to="/deliveries/offline-drivers" class="sidebar-sublink"
+            >Offline Drivers</nuxt-link
+          >
         </div>
       </div>
       <div class="sidebar-link-item has-submenu">
@@ -92,7 +106,9 @@
         <div class="sidebar-link-item-submenu-holder">
           <nuxt-link to="all-orders" class="sidebar-sublink">All Orders</nuxt-link>
           <nuxt-link to="pending-orders" class="sidebar-sublink">Pending</nuxt-link>
-          <nuxt-link to="in-progress-orders" class="sidebar-sublink">In-progress</nuxt-link>
+          <nuxt-link to="in-progress-orders" class="sidebar-sublink"
+            >In-progress</nuxt-link
+          >
           <nuxt-link to="delivered-orders" class="sidebar-sublink">Delivered</nuxt-link>
           <nuxt-link to="cancelled-orders" class="sidebar-sublink">Cancelled</nuxt-link>
         </div>
@@ -120,12 +136,24 @@
           </div>
         </a>
         <div class="sidebar-link-item-submenu-holder">
-          <nuxt-link to="product-summary" class="sidebar-sublink">Product Summary</nuxt-link>
-          <nuxt-link to="in-stock-products" class="sidebar-sublink">In-Stock Products</nuxt-link>
-          <nuxt-link to="low-stock-products" class="sidebar-sublink">Low-Stock Products</nuxt-link>
-          <nuxt-link to="out-stock-products" class="sidebar-sublink">Out-of-Stock Products</nuxt-link>
-          <nuxt-link to="sold-stock-products" class="sidebar-sublink">Sold Products</nuxt-link>
-          <nuxt-link to="sold-amount-products" class="sidebar-sublink">Sold Amount</nuxt-link>
+          <nuxt-link to="product-summary" class="sidebar-sublink"
+            >Product Summary</nuxt-link
+          >
+          <nuxt-link to="in-stock-products" class="sidebar-sublink"
+            >In-Stock Products</nuxt-link
+          >
+          <nuxt-link to="low-stock-products" class="sidebar-sublink"
+            >Low-Stock Products</nuxt-link
+          >
+          <nuxt-link to="out-stock-products" class="sidebar-sublink"
+            >Out-of-Stock Products</nuxt-link
+          >
+          <nuxt-link to="sold-stock-products" class="sidebar-sublink"
+            >Sold Products</nuxt-link
+          >
+          <nuxt-link to="sold-amount-products" class="sidebar-sublink"
+            >Sold Amount</nuxt-link
+          >
         </div>
       </div>
       <div class="sidebar-link-item has-submenu">
