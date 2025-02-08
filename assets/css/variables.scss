@@ -8,4 +8,8 @@ $data-table-border-radius: 0px;
 $data-table-expanded-content-box-shadow: 0px;
 $tooltip-background-color: #1c1c1c;
 
+p {
+  margin-bottom: 0px !important;
+}
+
 @import "~vuetify/src/styles/styles.sass";

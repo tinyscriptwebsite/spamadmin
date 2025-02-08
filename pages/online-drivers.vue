@@ -47,10 +47,7 @@
     </div>
     <div class="col-3 mb-4">
       <div class="form-group h-100">
-        <div
-          id="headdtpicker"
-          class="head-dtp-dropdown bg-white form-select h-100"
-        >
+        <div id="headdtpicker" class="head-dtp-dropdown bg-white form-select h-100">
           <i class="fa fa-calendar-alt"></i>&nbsp;
           <span></span>
         </div>
@@ -60,9 +57,7 @@
       <div class="card rounded-4 overflow-hidden">
         <div class="map-holder-1 position-relative">
           <div id="map" class="dmap-1 w-100"></div>
-          <div
-            class="map-holder-1-info-holder-1 rounded-top-4 rounded-bottom-0 p-2"
-          >
+          <div class="map-holder-1-info-holder-1 rounded-top-4 rounded-bottom-0 p-2">
             <div class="row gx-2">
               <div class="col-4">
                 <div
@@ -73,9 +68,7 @@
                     <div
                       class="card-header-img-holder col-8 d-inline-flex align-items-center"
                     >
-                      <p
-                        class="fw-semibold text-dark d-flex align-items-center"
-                      >
+                      <p class="fw-semibold text-dark d-flex align-items-center">
                         <img
                           alt="chart"
                           class="d-block mw-100 h-auto me-2"
@@ -89,9 +82,7 @@
                     <div class="card-header-cntnt-holder col-4 text-end">
                       <p class="title-1">
                         53
-                        <span class="card-header-text-2 text-green-1 ms-1"
-                          >+22%</span
-                        >
+                        <span class="card-header-text-2 text-green-1 ms-1">+22%</span>
                       </p>
                     </div>
                   </div>
@@ -106,9 +97,7 @@
                     <div
                       class="card-header-img-holder col-8 d-inline-flex align-items-center"
                     >
-                      <p
-                        class="fw-semibold text-dark d-flex align-items-center"
-                      >
+                      <p class="fw-semibold text-dark d-flex align-items-center">
                         <img
                           alt="chart"
                           class="d-block mw-100 h-auto me-2"
@@ -122,9 +111,7 @@
                     <div class="card-header-cntnt-holder col-4 text-end">
                       <p class="title-1">
                         65
-                        <span class="card-header-text-2 text-green-1 ms-1"
-                          >+22%</span
-                        >
+                        <span class="card-header-text-2 text-green-1 ms-1">+22%</span>
                       </p>
                     </div>
                   </div>
@@ -139,9 +126,7 @@
                     <div
                       class="card-header-img-holder col-8 d-inline-flex align-items-center"
                     >
-                      <p
-                        class="fw-semibold text-dark d-flex align-items-center"
-                      >
+                      <p class="fw-semibold text-dark d-flex align-items-center">
                         <img
                           alt="chart"
                           class="d-block mw-100 h-auto me-2"
@@ -155,9 +140,7 @@
                     <div class="card-header-cntnt-holder col-4 text-end">
                       <p class="title-1">
                         48
-                        <span class="card-header-text-2 text-red-1 ms-1"
-                          >-12%</span
-                        >
+                        <span class="card-header-text-2 text-red-1 ms-1">-12%</span>
                       </p>
                     </div>
                   </div>
@@ -171,10 +154,7 @@
     <div class="col-12">
       <div class="card rounded-4 p-3 h-100">
         <div class="cc-body-1 ad-to-table-holder pd-to-table-holder">
-          <table
-            id="ad-to-table"
-            class="display nowrap orders-table ad-to-table"
-          >
+          <table id="ad-to-table" class="display nowrap orders-table ad-to-table">
             <thead>
               <tr>
                 <th>Driver</th>
@@ -217,10 +197,7 @@
                 <td>Approximate 11:30 pm</td>
                 <td>
                   <div class="list-actions">
-                    <a
-                      href="javascript:"
-                      class="di-opener list-action-1"
-                      title="View"
+                    <a href="javascript:" class="di-opener list-action-1" title="View"
                       ><i class="fas fa-eye"></i
                     ></a>
                     <a
@@ -244,28 +221,15 @@
 
 <script>
 export default {
-  layout: 'dashboard',
+  layout: "dashboard",
   beforeCreate() {
-    this.$store.commit('page/updateTitle', 'Monitoring / Online Drivers');
+    this.$store.commit("page/updateTitle", "Monitoring / Online Drivers");
   },
   data() {
     return {
-      search: '',
-      list: [
-        {
-          _id: '1',
-          fullName: 'John Henry',
-          device: 'Samsun galaxy 10',
-        },
-        {
-          _id: '2',
-          fullName: 'Noah John',
-          device: 'Google Pixels',
-        },
-      ],
+      search: "",
+      list: [],
     };
   },
 };
 </script>
-
-<style></style>

@@ -2,7 +2,7 @@ import colors from "vuetify/lib/util/colors";
 
 const _API_ADDRESS = "http://localhost:7010";
 const _WEBSITE_ADDRESS = "http://localhost:4555";
-const _APP_NAME = "spamFolder";
+const _APP_NAME = "SPAM FOLDER";
 
 export default {
   ssr: false,
@@ -27,7 +27,7 @@ export default {
   // Global page headers: https://go.nuxtjs.dev/config-head
   head: {
     titleTemplate: `${_APP_NAME} - %s`,
-    title: "panel",
+    title: "Dashboard",
     htmlAttrs: {
       lang: "en",
     },
@@ -43,34 +43,102 @@ export default {
       { name: "theme-color", content: "#9fd3a7" },
     ],
     link: [
-      // { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      // { rel: "preconnect", href: "https://fonts.gstatic.com" },
-      // {
-      //   rel: "stylesheet",
-      //   href: "https://fonts.googleapis.com/css2?family=Open+Sans:wght@100&family=Pacifico&display=swap",
-      // },
-      // {
-      //   rel: "stylesheet",
-      //   href: "https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap",
-      // },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap",
+      },
       { rel: "shortcut icon", href: "/images/favicon.png" },
       { rel: "preconnect", href: _WEBSITE_ADDRESS },
       { rel: "dns-prefetch", href: _WEBSITE_ADDRESS },
     ],
     script: [
-      { src: "/js/jquery-3.7.0.min.js", type: "text/javascript", defer: true },
-      { src: "/js/bootstrap.bundle.min.js", type: "text/javascript", defer: true },
-      { src: "/js/custom.js", type: "text/javascript", defer: true },
+      {
+        src: "https://maps.googleapis.com/maps/api/js?key=AIzaSyBexXVXQ0Y0FKNo8bxql4epvWZ20e4onWQ",
+        type: "text/javascript",
+        defer: true,
+      },
+      {
+        src: "http://localhost:4555/js/jquery-3.7.0.min.js",
+        type: "text/javascript",
+        defer: true,
+      },
+      {
+        src: "http://localhost:4555/js/bootstrap.bundle.min.js",
+        type: "text/javascript",
+        defer: true,
+      },
+
+      {
+        src: "http://localhost:4555/js/apexcharts.min.js",
+        type: "text/javascript",
+        defer: true,
+      },
+      {
+        src: "http://localhost:4555/js/dataTables.js",
+        type: "text/javascript",
+        defer: true,
+      },
+      {
+        src: "http://localhost:4555/js/dataTables.responsive.js",
+        type: "text/javascript",
+        defer: true,
+      },
+      {
+        src: "http://localhost:4555/js/moment.min.js",
+        type: "text/javascript",
+        defer: true,
+      },
+      {
+        src: "http://localhost:4555/js/daterangepicker.js",
+        type: "text/javascript",
+        defer: true,
+      },
+      {
+        src: "http://localhost:4555/js/responsive.dataTables.js",
+        type: "text/javascript",
+        defer: true,
+      },
+      {
+        src: "http://localhost:4555/js/select2.min.js",
+        type: "text/javascript",
+        defer: true,
+      },
+      {
+        type: "text/javascript",
+        defer: true,
+        src: "https://cdn.datatables.net/2.1.7/js/dataTables.js",
+      },
+      {
+        type: "text/javascript",
+        defer: true,
+        src: "https://cdn.datatables.net/responsive/3.0.3/js/dataTables.responsive.js",
+      },
+      {
+        type: "text/javascript",
+        defer: true,
+        src: "https://cdn.datatables.net/responsive/3.0.3/js/responsive.dataTables.js",
+      },
+      {
+        src: "http://localhost:4555/js/custom.js",
+        type: "text/javascript",
+        defer: true,
+      },
     ],
   },
 
   // Global CSS: https://go.nuxtjs.dev/config-css
   css: [
-    "@/assets/css/style.css",
     "@/assets/css/apexcharts.css",
+    "@/assets/css/dataTables.dataTables.css",
+    "@/assets/css/responsive.dataTables.css",
+    "@/assets/css/select2.min.css",
+    "@/assets/css/daterangepicker.css",
     "@/assets/css/bootstrap.min.css",
     "@/assets/css/font-awesome.min.css",
-    "@/assets/css/select2.min.css",
+    "@/assets/css/style.css",
+    "@/assets/css/webkit.css",
   ],
 
   // Plugins to run before rendering page: https://go.nuxtjs.dev/config-plugins
