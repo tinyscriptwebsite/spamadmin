@@ -5,11 +5,13 @@
     "cntnt",
     "daterangepicker",
     "dmap",
+    "headdrivers",
     "headdtpicker",
     "metaverse",
     "nuxt",
     "nuxtjs",
     "orderdeletemodal",
-    "pagestable"
+    "pagestable",
+    "sublink"
   ]
 }
