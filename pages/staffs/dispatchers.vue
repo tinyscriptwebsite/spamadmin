@@ -273,7 +273,7 @@
                 <tr v-for="item in list" :key="item._id">
                   <td>
                     <span class="text-black">{{ item.fullName }}</span><br />
-                    +1 8796574653
+                    {{ item.phone }}
                   </td>
                   <td>
                     5+
@@ -300,10 +300,10 @@
                     Today at 11:30 am
                   </td>
                   <td>12 Dec 2023</td>
-                  <td>302 Hrs</td>
-                  <td>$2,000</td>
-                  <td>302</td>
-                  <td><span class="badge badge-green-1">Available</span></td>
+                  <td>{{ item.totalHours }}</td>
+                  <td>{{ item.salary }}</td>
+                  <td>{{ item.orders }}</td>
+                  <td><span class="badge" :class="item.isLive ? 'badge-green-1' : 'badge-red-1'">{{ item.isLive ? 'Available' : 'Not Available' }}</span></td>
                   <td>
                     <div class="list-actions">
                       <a
@@ -339,25 +339,91 @@ export default {
   beforeCreate() {
     this.$store.commit('page/updateTitle', 'Staffs / Dispatchers');
   },
+  head() {
+      return {
+        title: "Staffs / Dispatchers",
+        script: [
+          // {
+          //   src:
+          //     "https://maps.googleapis.com/maps/api/js?key=AIzaSyBexXVXQ0Y0FKNo8bxql4epvWZ20e4onWQ",
+          //   type: "text/javascript",
+          //   defer: true,
+          // },
+          {
+            src: "http://localhost:4555/js/dataTables.js",
+            type: "text/javascript",
+            defer: true,
+          },
+          {
+            src: "http://localhost:4555/js/dataTables.responsive.js",
+            type: "text/javascript",
+            defer: true,
+          },
+          {
+            src: "http://localhost:4555/js/responsive.dataTables.js",
+            type: "text/javascript",
+            defer: true,
+          },
+          {
+            src: "http://localhost:4555/js/moment.min.js",
+            type: "text/javascript",
+            defer: true,
+          },
+          {
+            src: "http://localhost:4555/js/daterangepicker.js",
+            type: "text/javascript",
+            defer: true,
+          },
+          {
+            src: "http://localhost:4555/js-code/all-deliveries.js",
+            type: "text/javascript",
+            defer: true,
+          },
+          // {
+          //   src: "http://localhost:4555/js/custom.js",
+          //   type: "text/javascript",
+          //   defer: true,
+          // },
+        ],
+      };
+    },
   components: {
     DatepickerComponent,
   },
   data() {
     return {
-      search: '',
-      list: [
-        {
-          _id: '1',
-          fullName: 'John Henry',
-          device: 'Samsun galaxy 10',
-        },
-        {
-          _id: '2',
-          fullName: 'Noah John',
-          device: 'Google Pixels',
-        },
-      ],
+      loading: false,
+      page: 1,
+      limit: 10,
+      search: "",
+      list: [],
     };
+  },
+  created() {
+    this.getDispatchers();
+  },
+  methods: {
+    getDispatchers() {
+      this.list = [];
+      this.loading = true;
+      this.$axios({
+        url: `/api/v1/customer/dispatcher`,
+        method: "get"
+      })
+        .then((response) => {
+          this.loading = false;
+          if (response.data.status) {
+            //console.log(response.data.data);
+            this.list = response.data.data;
+          } else if (response.data.message)
+            this.$root.Notification.error(response.data.message);
+        })
+        .catch((e) => {
+          this.loading = false;
+          if (e?.response?.data?.message)
+            this.$root.Notification.error(e.response.data.message);
+        });
+    },
   },
 };
 </script>

@@ -235,10 +235,9 @@
           </div>
         </a>
         <div class="sidebar-link-item-submenu-holder">
-          <a href="javascript:" class="sidebar-sublink">All Clients</a>
-          <a href="javascript:" class="sidebar-sublink">New Clients</a>
-          <a href="javascript:" class="sidebar-sublink">Active Clients</a>
-          <a href="javascript:" class="sidebar-sublink">Inactive Clients</a>
+          <nuxt-link to="/clients/all-clients" class="sidebar-sublink">All Clients</nuxt-link>
+          <nuxt-link to="/clients/add-client" class="sidebar-sublink">New Clients</nuxt-link>
+         
         </div>
       </div>
       <div class="sidebar-link-item">

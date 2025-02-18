@@ -70,7 +70,7 @@
           >
             <div class="map-holder-1-info-holder-2-item-dp-holder">
               <img
-                src="images/online-icon-1.webp"
+                src="/images/online-icon-1.webp"
                 width="40"
                 height="40"
                 alt="online"
@@ -89,7 +89,7 @@
           >
             <div class="map-holder-1-info-holder-2-item-dp-holder">
               <img
-                src="images/offline-icon-1.webp"
+                src="/images/offline-icon-1.webp"
                 width="40"
                 height="40"
                 alt="offline"
@@ -303,7 +303,7 @@ export default {
           map: map,
           title: driver.name,
           // icon: `images/${driver.icon}`, // Set custom marker icon
-          icon: `images/car-icon-in-progress.png`, // Set custom marker icon
+          icon: `/images/car-icon-in-progress.png`, // Set custom marker icon
         });
         // Categorize markers
         if (driver?.activeDriverOrder?.status === "DELIVERED") {
@@ -383,7 +383,7 @@ export default {
                                 <div class="map-pop-header-right">
                                     <a href="javascript:" class="map-pop-link-1 inmaporderdopener" onclick="inmaporderdet(this);" title="View Order Details"><i class="fa-solid fa-up-right-from-square"></i></a>
                                     <a href="javascript:" class="text-link-2 inmapchatopener" title="Chat with Driver" onclick="inmapchat(this);">
-                                        <img src="images/chat-icon.png" width="18" height="18" alt="Chat" class="object-fit-cover w-100 h-100">
+                                        <img src="/images/chat-icon.png" width="18" height="18" alt="Chat" class="object-fit-cover w-100 h-100">
                                     </a>
                                 </div>
                             </div>
@@ -402,7 +402,7 @@ export default {
                                 }</p>
                             </div>
                             <div class="map-pop-footer py-2 border-top">
-                                <p class="map-pop-text-2"><img src="images/solar_box-linear.svg" width="18" alt="Orders" class="me-1">Total Orders (${
+                                <p class="map-pop-text-2"><img src="/images/solar_box-linear.svg" width="18" alt="Orders" class="me-1">Total Orders (${
                                   driver?.total
                                 })</p>
                                 <div class="progress rounded-4 mt-1" role="progressbar" aria-label="Driver Name 1" aria-valuemin="0" aria-valuemax="100" style="height: 15px">
