@@ -1,0 +1,104 @@
+<template>
+  <v-dialog v-model="dialog" max-width="500">
+    <template v-slot:activator="{ on, attrs }">
+      <a class="btn-red-1 me-1 white--text d-inline-block" v-bind="attrs" v-on="on">
+        <img
+          src="/images/suspend-driver-icon.svg"
+          alt="order"
+          width="16"
+          height="18"
+          class="mw-100 h-auto me-1"
+        />
+        Suspend Driver
+      </a>
+    </template>
+    <v-card class="pa-4" rounded="xl">
+      <div role="document">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title fw-semibold d-table mx-auto" id="modalTitleId">
+              Suspension Reason
+            </h5>
+          </div>
+          <div class="modal-body text-center">
+            <textarea
+              rows="4"
+              name=""
+              id=""
+              v-model="reason"
+              class="form-control shadow-none"
+              placeholder="Please enter Suspension Reason"
+            ></textarea>
+            <div class="row mt-3 gx-2">
+              <div class="col-6">
+                <v-btn
+                  :loading="loading"
+                  class="btn-green-1 m-0 w-100 text-center green white--text"
+                  depressed
+                  large
+                  @click="doJob"
+                >
+                  <i class="fas fa-check me-1"></i> Yes Suspend
+                </v-btn>
+              </div>
+              <div class="col-6">
+                <button
+                  type="button"
+                  class="btn-red-1 m-0 w-100 text-center"
+                  data-bs-dismiss="modal"
+                  @click="dialog = !dialog"
+                >
+                  <i class="fas fa-times me-1"></i> Cancel
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </v-card>
+  </v-dialog>
+</template>
+
+<script>
+export default {
+  props: {
+    id: {
+      type: String,
+      default: "",
+    },
+  },
+  data() {
+    return {
+      dialog: false,
+      loading: false,
+      reason: "",
+    };
+  },
+  methods: {
+    doJob() {
+      this.loading = true;
+      this.$axios({
+        url: `/api/v1/customer/${this.id}/suspend`,
+        method: "patch",
+        data: {
+          reason: this.reason,
+        },
+      })
+        .then((response) => {
+          this.loading = false;
+          if (response.data.status) {
+            this.dialog = false;
+            this.$emit("update", true);
+          } else if (response.data.message) {
+            this.$root.Notification.error(response.data.message);
+          }
+        })
+        .catch((e) => {
+          this.loading = false;
+          if (e?.response?.data?.message)
+            this.$root.Notification.error(e.response.data.message);
+        });
+    },
+  },
+};
+</script>

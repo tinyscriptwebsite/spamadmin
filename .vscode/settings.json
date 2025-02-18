@@ -4,7 +4,9 @@
     "axios",
     "cntnt",
     "daterangepicker",
+    "disd",
     "dmap",
+    "genpassslider",
     "headdrivers",
     "headdtpicker",
     "metaverse",
@@ -13,5 +15,6 @@
     "orderdeletemodal",
     "pagestable",
     "sublink"
-  ]
+  ],
+  "vue3snippets.enable-compile-vue-file-on-did-save-code": true
 }

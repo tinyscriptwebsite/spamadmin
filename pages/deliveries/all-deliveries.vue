@@ -213,7 +213,7 @@
         <div class="di-card-1-left d-inline-flex flex-wrap align-items-center">
           <div class="di-dr-dp-holder">
             <img
-              src="images/dp-1.webp"
+              src="/images/dp-1.webp"
               alt="Driver Name"
               width="40"
               height="40"
@@ -589,7 +589,7 @@
           <a href="javascript:" class="pd-item-opener" title="Click for More Info">
             <div class="pd-item-icon-holder">
               <img
-                src="images/delivery-Bagde-1.svg"
+                src="/images/delivery-Bagde-1.svg"
                 width="36"
                 height="36"
                 alt="Delivery Truck Icon"
@@ -606,14 +606,14 @@
             class="pd-item-chat-opener inorderchatopener"
             title="Chat With Driver"
           >
-            <img src="images/chat-icon.svg" width="18" height="18" alt="Chat Icon" />
+            <img src="/images/chat-icon.svg" width="18" height="18" alt="Chat Icon" />
           </a>
         </div>
         <div class="pd-item-1">
           <a href="javascript:" class="pd-item-opener" title="Click for More Info">
             <div class="pd-item-icon-holder">
               <img
-                src="images/delivery-Bagde-1.svg"
+                src="/images/delivery-Bagde-1.svg"
                 width="36"
                 height="36"
                 alt="Delivery Truck Icon"
@@ -630,14 +630,14 @@
             class="pd-item-chat-opener inorderchatopener"
             title="Chat With Driver"
           >
-            <img src="images/chat-icon.svg" width="18" height="18" alt="Chat Icon" />
+            <img src="/images/chat-icon.svg" width="18" height="18" alt="Chat Icon" />
           </a>
         </div>
         <div class="pd-item-1">
           <a href="javascript:" class="pd-item-opener" title="Click for More Info">
             <div class="pd-item-icon-holder">
               <img
-                src="images/delivery-Bagde-1.svg"
+                src="/images/delivery-Bagde-1.svg"
                 width="36"
                 height="36"
                 alt="Delivery Truck Icon"
@@ -654,14 +654,14 @@
             class="pd-item-chat-opener inorderchatopener"
             title="Chat With Driver"
           >
-            <img src="images/chat-icon.svg" width="18" height="18" alt="Chat Icon" />
+            <img src="/images/chat-icon.svg" width="18" height="18" alt="Chat Icon" />
           </a>
         </div>
         <div class="pd-item-1">
           <a href="javascript:" class="pd-item-opener" title="Click for More Info">
             <div class="pd-item-icon-holder">
               <img
-                src="images/delivery-Bagde-1.svg"
+                src="/images/delivery-Bagde-1.svg"
                 width="36"
                 height="36"
                 alt="Delivery Truck Icon"
@@ -678,14 +678,14 @@
             class="pd-item-chat-opener inorderchatopener"
             title="Chat With Driver"
           >
-            <img src="images/chat-icon.svg" width="18" height="18" alt="Chat Icon" />
+            <img src="/images/chat-icon.svg" width="18" height="18" alt="Chat Icon" />
           </a>
         </div>
         <div class="pd-item-1">
           <a href="javascript:" class="pd-item-opener" title="Click for More Info">
             <div class="pd-item-icon-holder">
               <img
-                src="images/delivery-Bagde-1.svg"
+                src="/images/delivery-Bagde-1.svg"
                 width="36"
                 height="36"
                 alt="Delivery Truck Icon"
@@ -702,7 +702,7 @@
             class="pd-item-chat-opener inorderchatopener"
             title="Chat With Driver"
           >
-            <img src="images/chat-icon.svg" width="18" height="18" alt="Chat Icon" />
+            <img src="/images/chat-icon.svg" width="18" height="18" alt="Chat Icon" />
           </a>
         </div>
       </div>
@@ -711,7 +711,7 @@
       <div class="chat-slider-header">
         <div class="chat-p-holder">
           <div class="chat-p-dp-holder">
-            <img src="images/dp-1.webp" alt="Driver Name" width="40" height="40" />
+            <img src="/images/dp-1.webp" alt="Driver Name" width="40" height="40" />
           </div>
           <div class="chat-p-cntnt-holder">
             <p class="chat-p-text-1">Driver Name</p>

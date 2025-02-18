@@ -3,7 +3,7 @@
     <div class="row gx-3 align-items-center">
       <div class="col-3 mb-3">
         <div class="form-group h-100">
-            <DatepickerComponent />
+          <DatepickerComponent />
         </div>
       </div>
       <div class="col-9 mb-3 text-end">
@@ -19,9 +19,7 @@
         <div class="card rounded-4 p-3">
           <div class="card-header-1 row align-items-center">
             <p class="card-header-text-1 text-dark mb-2">Today In stock</p>
-            <div
-              class="card-header-img-holder col-6 d-inline-flex align-items-center"
-            >
+            <div class="card-header-img-holder col-6 d-inline-flex align-items-center">
               <img
                 src="/images/inventory-icon-4.webp"
                 width="40"
@@ -56,9 +54,7 @@
         <div class="card rounded-4 p-3">
           <div class="card-header-1 row align-items-center">
             <p class="card-header-text-1 text-dark mb-2">This Month In stock</p>
-            <div
-              class="card-header-img-holder col-6 d-inline-flex align-items-center"
-            >
+            <div class="card-header-img-holder col-6 d-inline-flex align-items-center">
               <img
                 src="/images/inventory-icon-4.webp"
                 width="40"
@@ -93,9 +89,7 @@
         <div class="card rounded-4 p-3">
           <div class="card-header-1 row align-items-center">
             <p class="card-header-text-1 text-dark mb-2">Last Month In Stock</p>
-            <div
-              class="card-header-img-holder col-6 d-inline-flex align-items-center"
-            >
+            <div class="card-header-img-holder col-6 d-inline-flex align-items-center">
               <img
                 src="/images/inventory-icon-4.webp"
                 width="40"
@@ -130,9 +124,7 @@
         <div class="card rounded-4 p-3 h-100">
           <div class="cc-header-1 row align-items-center">
             <div class="cc-header-1-col col-12">
-              <div
-                class="form-group position-relative search-input-group h-100"
-              >
+              <div class="form-group position-relative search-input-group h-100">
                 <input
                   type="text"
                   class="form-control shadow-none search-input h-100"
@@ -153,7 +145,7 @@
             <table
               id="ad-to-table"
               class="display nowrap orders-table ad-to-table"
-              style="width: 100%;"
+              style="width: 100%"
             >
               <thead>
                 <tr>
@@ -170,9 +162,7 @@
               <tbody>
                 <tr v-for="item in list" :key="item._id">
                   <td>
-                    <a
-                      href="view-inventory.php"
-                      class="text-decoration-none text-black"
+                    <a href="view-inventory.php" class="text-decoration-none text-black"
                       >Product F</a
                     ><br />
                     <span class="opacity-75">0.90gm</span>
@@ -215,28 +205,70 @@
 </template>
 
 <script>
-import DatepickerComponent from '~/components/DatepickerComponent.vue';
+import DatepickerComponent from "~/components/DatepickerComponent.vue";
 export default {
-  layout: 'dashboard',
+  layout: "dashboard",
   beforeCreate() {
-    this.$store.commit('page/updateTitle', 'Inventory / In Stock Products');
+    this.$store.commit("page/updateTitle", "Inventory / In Stock Products");
   },
   components: {
     DatepickerComponent,
   },
-  data() {
+  head() {
     return {
-      search: '',
-      list: [
+      title: "All Deliveries",
+      script: [
         {
-          _id: '1',
-          fullName: 'John Henry',
-          device: 'Samsun galaxy 10',
+          src: "http://localhost:4555/js/dataTables.js",
+          type: "text/javascript",
+          defer: true,
         },
         {
-          _id: '2',
-          fullName: 'Noah John',
-          device: 'Google Pixels',
+          src: "http://localhost:4555/js/dataTables.responsive.js",
+          type: "text/javascript",
+          defer: true,
+        },
+        {
+          src: "http://localhost:4555/js/responsive.dataTables.js",
+          type: "text/javascript",
+          defer: true,
+        },
+        {
+          src: "http://localhost:4555/js/moment.min.js",
+          type: "text/javascript",
+          defer: true,
+        },
+        {
+          src: "http://localhost:4555/js/daterangepicker.js",
+          type: "text/javascript",
+          defer: true,
+        },
+        {
+          src: "http://localhost:4555/js-code/all-deliveries.js",
+          type: "text/javascript",
+          defer: true,
+        },
+        // {
+        //   src: "http://localhost:4555/js/custom.js",
+        //   type: "text/javascript",
+        //   defer: true,
+        // },
+      ],
+    };
+  },
+  data() {
+    return {
+      search: "",
+      list: [
+        {
+          _id: "1",
+          fullName: "John Henry",
+          device: "Samsun galaxy 10",
+        },
+        {
+          _id: "2",
+          fullName: "Noah John",
+          device: "Google Pixels",
         },
       ],
     };

@@ -52,8 +52,17 @@ export default {
       { rel: "shortcut icon", href: "/images/favicon.png" },
       { rel: "preconnect", href: _WEBSITE_ADDRESS },
       { rel: "dns-prefetch", href: _WEBSITE_ADDRESS },
+      {
+        rel: "stylesheet",
+        href: "https://unpkg.com/dropzone@5/dist/min/dropzone.min.css",
+      },
     ],
     script: [
+      {
+        src: "https://unpkg.com/dropzone@5/dist/min/dropzone.min.js",
+        type: "text/javascript",
+        defer: true,
+      },
       {
         src: "https://maps.googleapis.com/maps/api/js?key=AIzaSyBexXVXQ0Y0FKNo8bxql4epvWZ20e4onWQ",
         type: "text/javascript",

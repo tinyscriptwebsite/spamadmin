@@ -469,7 +469,7 @@ $("#headdtpicker span").html(
 //                             <div class="map-pop-header-left">
 //                                 <div class="map-pop-dp-holder">
 //                                     <!-- if driver dp available -->
-//                                     <img src="images/dp-1.webp" width="40" height="40" alt="${
+//                                     <img src="/images/dp-1.webp" width="40" height="40" alt="${
 //                                       driver.name
 //                                     }" class="object-fit-cover w-100 h-100">
 //                                     <!-- \/\/ if driver dp not available \/\/ remove comment of below line -->
