@@ -4,7 +4,9 @@
       <div class="card rounded-4 p-3">
         <div class="card-body-1 row align-items-center cursor-pointer">
           <div class="col-8">
-            <p class="card-header-text-2 fw-semibold text-dark">Pending</p>
+            <p class="card-header-text-2 fw-semibold text-dark text-decoration-underline">
+              Delivery Pending
+            </p>
           </div>
           <div class="col-4 text-end">
             <p class="title-1">{{ payload?.pending }}</p>
@@ -16,7 +18,9 @@
       <div class="card rounded-4 p-3">
         <div class="card-body-1 row align-items-center cursor-pointer">
           <div class="col-8">
-            <p class="card-header-text-2 fw-semibold text-dark">In-progress</p>
+            <p class="card-header-text-2 fw-semibold text-dark text-decoration-underline">
+              Delivery In-progress
+            </p>
           </div>
           <div class="col-4 text-end">
             <p class="title-1">{{ payload?.in_progress }}</p>
@@ -28,7 +32,9 @@
       <div class="card rounded-4 p-3">
         <div class="card-body-1 row align-items-center cursor-pointer">
           <div class="col-8">
-            <p class="card-header-text-2 fw-semibold text-dark">Delivered</p>
+            <p class="card-header-text-2 fw-semibold text-dark text-decoration-underline">
+              Delivered
+            </p>
           </div>
           <div class="col-4 text-end">
             <p class="title-1">{{ payload?.delivered }}</p>
@@ -40,7 +46,9 @@
       <div class="card rounded-4 p-3">
         <div class="card-body-1 row align-items-center cursor-pointer">
           <div class="col-8">
-            <p class="card-header-text-2 fw-semibold text-dark">Cancelled</p>
+            <p class="card-header-text-2 fw-semibold text-dark text-decoration-underline">
+              Delivery Cancelled
+            </p>
           </div>
           <div class="col-4 text-end">
             <p class="title-1">{{ payload?.cancelled }}</p>
@@ -52,7 +60,9 @@
       <div class="card rounded-4 p-3">
         <div class="card-body-1 row align-items-center rollover-opener cursor-pointer">
           <div class="col-8">
-            <p class="card-header-text-2 fw-semibold text-dark">Roll-Over</p>
+            <p class="card-header-text-2 fw-semibold text-dark text-decoration-underline">
+              Roll-Over
+            </p>
           </div>
           <div class="col-4 text-end">
             <p class="title-1">-</p>

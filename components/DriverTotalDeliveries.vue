@@ -28,7 +28,7 @@
             class="text-link-1 opacity-75 ao-analytics-opener border-0"
             data-id="#td-charts"
             ><i class="fas fa-chart-simple me-1"></i>
-            <!-- Analytics -->
+            Analytics
           </a>
         </div>
       </div>

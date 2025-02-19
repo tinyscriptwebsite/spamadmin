@@ -45,7 +45,6 @@
                 <button
                   type="button"
                   class="btn-red-1 m-0 w-100 text-center"
-                  data-bs-dismiss="modal"
                   @click="dialog = !dialog"
                 >
                   <i class="fas fa-times me-1"></i> Cancel

@@ -35,9 +35,7 @@
           </div>
           <div class="card-body-1 row">
             <div class="col-6">
-              <a href="javascript:" class="text-link-1 opacity-75"
-                >View Products</a
-              >
+              <a href="javascript:" class="text-link-1 opacity-75">View Products</a>
             </div>
             <div class="col-6 text-end">
               <a
@@ -70,9 +68,7 @@
           </div>
           <div class="card-body-1 row">
             <div class="col-6">
-              <a href="javascript:" class="text-link-1 opacity-75"
-                >View Products</a
-              >
+              <a href="javascript:" class="text-link-1 opacity-75">View Products</a>
             </div>
             <div class="col-6 text-end">
               <a
@@ -88,9 +84,7 @@
       <div class="col-3 mb-3">
         <div class="card rounded-4 p-3">
           <div class="card-header-1 row">
-            <p class="card-header-text-1 text-orange-1 mb-2">
-              In-progress Delivery
-            </p>
+            <p class="card-header-text-1 text-orange-1 mb-2">In-progress Delivery</p>
             <div class="card-header-img-holder col-3">
               <img
                 src="/images/in-progress-deliveries-icon-1.webp"
@@ -107,9 +101,7 @@
           </div>
           <div class="card-body-1 row">
             <div class="col-6">
-              <a href="javascript:" class="text-link-1 opacity-75"
-                >View Products</a
-              >
+              <a href="javascript:" class="text-link-1 opacity-75">View Products</a>
             </div>
             <div class="col-6 text-end">
               <a
@@ -142,9 +134,7 @@
           </div>
           <div class="card-body-1 row">
             <div class="col-6">
-              <a href="javascript:" class="text-link-1 opacity-75"
-                >View Products</a
-              >
+              <a href="javascript:" class="text-link-1 opacity-75">View Products</a>
             </div>
             <div class="col-6 text-end">
               <a
@@ -157,11 +147,13 @@
           </div>
         </div>
       </div>
-      <div class="col-3 mb-3">
+      <div class="col-2 mb-3">
         <div class="card rounded-4 p-3">
           <div class="card-body-1 row align-items-center">
             <div class="col-6">
-              <p class="card-header-text-2 fw-semibold text-dark">
+              <p
+                class="card-header-text-2 fw-semibold text-dark text-decoration-underline"
+              >
                 Order Quantity
               </p>
             </div>
@@ -171,11 +163,13 @@
           </div>
         </div>
       </div>
-      <div class="col-3 mb-3">
+      <div class="col-2 mb-3">
         <div class="card rounded-4 p-3">
           <div class="card-body-1 row align-items-center">
             <div class="col-6">
-              <p class="card-header-text-2 fw-semibold text-dark">
+              <p
+                class="card-header-text-2 fw-semibold text-dark text-decoration-underline"
+              >
                 Order Amount
               </p>
             </div>
@@ -185,11 +179,13 @@
           </div>
         </div>
       </div>
-      <div class="col-3 mb-3">
+      <div class="col-2 mb-3">
         <div class="card rounded-4 p-3">
           <div class="card-body-1 row align-items-center">
             <div class="col-6">
-              <p class="card-header-text-2 fw-semibold text-dark">
+              <p
+                class="card-header-text-2 fw-semibold text-dark text-decoration-underline"
+              >
                 Received Amount
               </p>
             </div>
@@ -199,11 +195,13 @@
           </div>
         </div>
       </div>
-      <div class="col-3 mb-3">
+      <div class="col-2 mb-3">
         <div class="card rounded-4 p-3">
           <div class="card-body-1 row align-items-center">
             <div class="col-6">
-              <p class="card-header-text-2 fw-semibold text-dark">
+              <p
+                class="card-header-text-2 fw-semibold text-dark text-decoration-underline"
+              >
                 Collection Amount
               </p>
             </div>
@@ -213,13 +211,43 @@
           </div>
         </div>
       </div>
+      <div class="col-2 mb-3">
+        <div class="card rounded-4 p-3">
+          <div class="card-body-1 row align-items-center">
+            <div class="col-6">
+              <p
+                class="card-header-text-2 fw-semibold text-dark text-decoration-underline"
+              >
+                Roll Over
+              </p>
+            </div>
+            <div class="col-6 text-end">
+              <p class="title-1">$20</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-2 mb-3">
+        <div class="card rounded-4 p-3">
+          <div class="card-body-1 row align-items-center">
+            <div class="col-6">
+              <p
+                class="card-header-text-2 fw-semibold text-dark text-decoration-underline"
+              >
+                Complaints
+              </p>
+            </div>
+            <div class="col-6 text-end">
+              <p class="title-1">10</p>
+            </div>
+          </div>
+        </div>
+      </div>
       <div class="col-12">
         <div class="card rounded-4 p-3 h-100">
           <div class="cc-header-1 row align-items-center">
             <div class="cc-header-1-col col-6">
-              <div
-                class="form-group position-relative search-input-group h-100"
-              >
+              <div class="form-group position-relative search-input-group h-100">
                 <input
                   type="text"
                   class="form-control shadow-none search-input h-100"
@@ -242,24 +270,16 @@
                   class="to-filter-1-btn to-activity-filter-btn active"
                   >All</a
                 >
-                <a
-                  href="javascript:"
-                  class="to-filter-1-btn to-activity-filter-btn"
+                <a href="javascript:" class="to-filter-1-btn to-activity-filter-btn"
                   >Pending</a
                 >
-                <a
-                  href="javascript:"
-                  class="to-filter-1-btn to-activity-filter-btn"
+                <a href="javascript:" class="to-filter-1-btn to-activity-filter-btn"
                   >In-progress</a
                 >
-                <a
-                  href="javascript:"
-                  class="to-filter-1-btn to-activity-filter-btn"
+                <a href="javascript:" class="to-filter-1-btn to-activity-filter-btn"
                   >Delivered</a
                 >
-                <a
-                  href="javascript:"
-                  class="to-filter-1-btn to-activity-filter-btn"
+                <a href="javascript:" class="to-filter-1-btn to-activity-filter-btn"
                   >Cancelled</a
                 >
               </div>
@@ -269,7 +289,7 @@
             <table
               id="ad-to-table"
               class="display nowrap orders-table ad-to-table"
-              style="width: 100%;"
+              style="width: 100%"
             >
               <thead>
                 <tr>
@@ -312,16 +332,10 @@
                   <td><span class="badge badge-green-1">Delivered</span></td>
                   <td>
                     <div class="list-actions">
-                      <a
-                        href="order-details.php"
-                        class="list-action-1"
-                        title="Edit"
+                      <a href="order-details.php" class="list-action-1" title="Edit"
                         ><i class="fas fa-pencil"></i
                       ></a>
-                      <a
-                        href="javascript:"
-                        class="di-opener list-action-1"
-                        title="View"
+                      <a href="javascript:" class="di-opener list-action-1" title="View"
                         ><i class="fas fa-eye"></i
                       ></a>
                       <a
@@ -345,28 +359,70 @@
 </template>
 
 <script>
-import DatepickerComponent from '~/components/DatepickerComponent.vue';
+import DatepickerComponent from "~/components/DatepickerComponent.vue";
 export default {
-  layout: 'dashboard',
+  layout: "dashboard",
   beforeCreate() {
-    this.$store.commit('page/updateTitle', 'Orders / All Orders');
+    this.$store.commit("page/updateTitle", "Orders / All Orders");
   },
   components: {
     DatepickerComponent,
   },
-  data() {
+  head() {
     return {
-      search: '',
-      list: [
+      title: "All Orders",
+      script: [
         {
-          _id: '1',
-          fullName: 'John Henry',
-          device: 'Samsun galaxy 10',
+          src: "http://localhost:4555/js/dataTables.js",
+          type: "text/javascript",
+          defer: true,
         },
         {
-          _id: '2',
-          fullName: 'Noah John',
-          device: 'Google Pixels',
+          src: "http://localhost:4555/js/dataTables.responsive.js",
+          type: "text/javascript",
+          defer: true,
+        },
+        {
+          src: "http://localhost:4555/js/responsive.dataTables.js",
+          type: "text/javascript",
+          defer: true,
+        },
+        {
+          src: "http://localhost:4555/js/moment.min.js",
+          type: "text/javascript",
+          defer: true,
+        },
+        {
+          src: "http://localhost:4555/js/daterangepicker.js",
+          type: "text/javascript",
+          defer: true,
+        },
+        // {
+        //   src: "http://localhost:4555/js/dropzone.min.js",
+        //   type: "text/javascript",
+        //   defer: true,
+        // },
+        // {
+        //   src: "https://unpkg.com/dropzone@5/dist/min/dropzone.min.js",
+        //   type: "text/javascript",
+        //   defer: true,
+        // },
+      ],
+    };
+  },
+  data() {
+    return {
+      search: "",
+      list: [
+        {
+          _id: "1",
+          fullName: "John Henry",
+          device: "Samsun galaxy 10",
+        },
+        {
+          _id: "2",
+          fullName: "Noah John",
+          device: "Google Pixels",
         },
       ],
     };

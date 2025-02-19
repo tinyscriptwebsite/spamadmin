@@ -94,7 +94,7 @@ $(document).on("click", ".charts-closer", function () {
 $(document).on("click", ".slider-1-opener", function (event) {
   event.stopPropagation();
   var slider1ID = $(this).attr("data-id");
-  console.log(slider1ID)
+  console.log(slider1ID);
   $(".crm-right-area").addClass("overflow-hidden");
   $(slider1ID).addClass("active");
   $("body").append("<div class='backdrop'></div>");
@@ -253,336 +253,252 @@ $("#headdtpicker span").html(
 );
 
 //dcharttoday
-var dcharttodayoptions = {
-  chart: {
-    type: "bar",
-    width: "100%",
-    height: 260, // Increased height to allow space for legend
-    toolbar: {
-      show: false, // Disable the toolbar
-    },
-  },
-  fill: {
-    opacity: 1,
-  },
-  series: [
-    {
-      data: [1100, 800],
-    },
-  ],
-  labels: ["Today", "Yesterday"],
-  colors: ["#0066FF", "#FF9800"],
-  plotOptions: {
-    bar: {
-      columnWidth: "45%",
-      distributed: true,
-      dataLabels: {
-        position: "top", // Position the labels on top of the bars
-      },
-      borderRadius: 4, // Add rounded corners to the top of the bars
-      borderRadiusApplication: "end", // Apply the radius only to the top edges
-    },
-  },
-  dataLabels: {
-    enabled: true,
-    offsetY: -20, // Move the labels above the bars
-    style: {
-      fontSize: "12px",
-      fontWeight: "700",
-      colors: ["#0066FF", "#FF9800"], // Customize label color
-    },
-  },
-  markers: {
-    size: 6,
-  },
-  yaxis: {
-    labels: {
-      show: true,
-    },
-    min: 0,
-    max: 1200,
-  },
-  xaxis: {
-    categories: ["Today", "Yesterday"],
-    labels: {
-      show: true,
-    },
-  },
-  grid: {
-    show: true,
-    borderColor: "#C2C6CE",
-    strokeDashArray: 2,
-  },
-  legend: {
-    show: false,
-  },
-  tooltip: {
-    y: {
-      title: {
-        formatter: (seriesName) => "Delivered:",
-      },
-    },
-  },
-};
-const dcharttodayIds = [
-  "#dcharttoday",
-  "#todcharttoday",
-  "#tsadcharttoday",
-  "#psqdcharttoday",
-];
-dcharttodayIds.forEach((id) => {
-  var dcharttoday = new ApexCharts(
-    document.querySelector(id),
-    dcharttodayoptions
-  );
-  dcharttoday.render();
-});
+// var dcharttodayoptions = {
+//   chart: {
+//     type: "bar",
+//     width: "100%",
+//     height: 260, // Increased height to allow space for legend
+//     toolbar: {
+//       show: false, // Disable the toolbar
+//     },
+//   },
+//   fill: {
+//     opacity: 1,
+//   },
+//   series: [
+//     {
+//       data: [1100, 800],
+//     },
+//   ],
+//   labels: ["Today", "Yesterday"],
+//   colors: ["#0066FF", "#FF9800"],
+//   plotOptions: {
+//     bar: {
+//       columnWidth: "45%",
+//       distributed: true,
+//       dataLabels: {
+//         position: "top", // Position the labels on top of the bars
+//       },
+//       borderRadius: 4, // Add rounded corners to the top of the bars
+//       borderRadiusApplication: "end", // Apply the radius only to the top edges
+//     },
+//   },
+//   dataLabels: {
+//     enabled: true,
+//     offsetY: -20, // Move the labels above the bars
+//     style: {
+//       fontSize: "12px",
+//       fontWeight: "700",
+//       colors: ["#0066FF", "#FF9800"], // Customize label color
+//     },
+//   },
+//   markers: {
+//     size: 6,
+//   },
+//   yaxis: {
+//     labels: {
+//       show: true,
+//     },
+//     min: 0,
+//     max: 1200,
+//   },
+//   xaxis: {
+//     categories: ["Today", "Yesterday"],
+//     labels: {
+//       show: true,
+//     },
+//   },
+//   grid: {
+//     show: true,
+//     borderColor: "#C2C6CE",
+//     strokeDashArray: 2,
+//   },
+//   legend: {
+//     show: false,
+//   },
+//   tooltip: {
+//     y: {
+//       title: {
+//         formatter: (seriesName) => "Delivered:",
+//       },
+//     },
+//   },
+// };
+// const dcharttodayIds = [
+//   "#dcharttoday",
+//   "#todcharttoday",
+//   "#tsadcharttoday",
+//   "#psqdcharttoday",
+// ];
+// dcharttodayIds.forEach((id) => {
+//   var dcharttoday = new ApexCharts(
+//     document.querySelector(id),
+//     dcharttodayoptions
+//   );
+//   dcharttoday.render();
+// });
 
-//dcharttm
-var dcharttmoptions = {
-  chart: {
-    type: "bar",
-    width: "100%",
-    height: 260, // Increased height to allow space for legend
-    toolbar: {
-      show: false, // Disable the toolbar
-    },
-  },
-  fill: {
-    opacity: 1,
-  },
-  series: [
-    {
-      data: [1100, 800],
-    },
-  ],
-  labels: ["This Month", "Last Month"],
-  colors: ["#0066FF", "#FF9800"],
-  plotOptions: {
-    bar: {
-      columnWidth: "45%",
-      distributed: true,
-      dataLabels: {
-        position: "top", // Position the labels on top of the bars
-      },
-      borderRadius: 4, // Add rounded corners to the top of the bars
-      borderRadiusApplication: "end", // Apply the radius only to the top edges
-    },
-  },
-  dataLabels: {
-    enabled: true,
-    offsetY: -20, // Move the labels above the bars
-    style: {
-      fontSize: "12px",
-      fontWeight: "700",
-      colors: ["#0066FF", "#FF9800"], // Customize label color
-    },
-  },
-  markers: {
-    size: 6,
-  },
-  yaxis: {
-    labels: {
-      show: true,
-    },
-    min: 0,
-    max: 1200,
-  },
-  xaxis: {
-    categories: ["This Month", "Last Month"],
-    labels: {
-      show: true,
-    },
-  },
-  grid: {
-    show: true,
-    borderColor: "#C2C6CE",
-    strokeDashArray: 2,
-  },
-  legend: {
-    show: false,
-  },
-  tooltip: {
-    y: {
-      title: {
-        formatter: (seriesName) => "Delivered:",
-      },
-    },
-  },
-};
-const dcharttmIds = [
-  "#dcharttm",
-  "#todcharttm",
-  "#tsadcharttm",
-  "#psqdcharttm",
-];
-dcharttmIds.forEach((id) => {
-  var dcharttm = new ApexCharts(document.querySelector(id), dcharttmoptions);
-  dcharttm.render();
-});
-//dchartlm
-var dchartlmoptions = {
-  chart: {
-    type: "bar",
-    width: "100%",
-    height: 260, // Increased height to allow space for legend
-    toolbar: {
-      show: false, // Disable the toolbar
-    },
-  },
-  fill: {
-    opacity: 1,
-  },
-  series: [
-    {
-      data: [1100, 800],
-    },
-  ],
-  labels: ["Last Month", "November 2024"],
-  colors: ["#0066FF", "#FF9800"],
-  plotOptions: {
-    bar: {
-      columnWidth: "45%",
-      distributed: true,
-      dataLabels: {
-        position: "top", // Position the labels on top of the bars
-      },
-      borderRadius: 4, // Add rounded corners to the top of the bars
-      borderRadiusApplication: "end", // Apply the radius only to the top edges
-    },
-  },
-  dataLabels: {
-    enabled: true,
-    offsetY: -20, // Move the labels above the bars
-    style: {
-      fontSize: "12px",
-      fontWeight: "700",
-      colors: ["#0066FF", "#FF9800"], // Customize label color
-    },
-  },
-  markers: {
-    size: 6,
-  },
-  yaxis: {
-    labels: {
-      show: true,
-    },
-    min: 0,
-    max: 1200,
-  },
-  xaxis: {
-    categories: ["Last Month", "November 2024"],
-    labels: {
-      show: true,
-    },
-  },
-  grid: {
-    show: true,
-    borderColor: "#C2C6CE",
-    strokeDashArray: 2,
-  },
-  legend: {
-    show: false,
-  },
-  tooltip: {
-    y: {
-      title: {
-        formatter: (seriesName) => "Delivered:",
-      },
-    },
-  },
-};
-const dchartlmIds = [
-  "#dchartlm",
-  "#todchartlm",
-  "#tsadchartlm",
-  "#psqdchartlm",
-];
-dchartlmIds.forEach((id) => {
-  var dchartlm = new ApexCharts(document.querySelector(id), dchartlmoptions);
-  dchartlm.render();
-});
-
-/*========================================================================================
-                                        * POSTAL CODE ON MAP *
-        ========================================================================================*/
-
-function initCardMap(cardElement) {
-  const mapElement = cardElement.querySelector("#map");
-  const inputElement = cardElement.querySelector(".postal-input");
-  let map = new google.maps.Map(mapElement, {
-    zoom: 17,
-    center: { lat: 43.6532, lng: -79.3832 }, // Default center (Canada example)
-  });
-  let polygon = null;
-
-  inputElement.addEventListener("input", function () {
-    const postalCode = inputElement.value.trim();
-    if (postalCode.length < 3) return;
-
-    const geocoder = new google.maps.Geocoder();
-    geocoder.geocode({ address: postalCode }, (results, status) => {
-      if (status === "OK" && results.length > 0) {
-        const result = results[0];
-        map.setCenter(result.geometry.location);
-
-        if (polygon) {
-          polygon.setMap(null);
-        }
-
-        // Handle boundary coordinates for accurate highlight
-        if (result.geometry.bounds) {
-          const ne = result.geometry.bounds.getNorthEast();
-          const sw = result.geometry.bounds.getSouthWest();
-
-          // Request exact geometry boundaries for more accuracy
-          const coords = [
-            { lat: ne.lat(), lng: ne.lng() },
-            { lat: ne.lat(), lng: sw.lng() },
-            { lat: sw.lat(), lng: sw.lng() },
-            { lat: sw.lat(), lng: ne.lng() },
-          ];
-
-          polygon = new google.maps.Polygon({
-            paths: coords,
-            strokeColor: "#FF0000",
-            strokeOpacity: 0.8,
-            strokeWeight: 2,
-            fillColor: "#FF0000",
-            fillOpacity: 0.2,
-          });
-          polygon.setMap(map);
-        }
-      }
-    });
-  });
-}
-
-document
-  .querySelectorAll(".card-container")
-  .forEach((card) => initCardMap(card));
-
-document
-  .querySelector(".postal-area-adder-1")
-  .addEventListener("click", function () {
-    const newCard = document.createElement("div");
-    newCard.classList.add("card-container");
-    newCard.innerHTML = `
-                <div class="card rounded-4 p-3 shadow-none border mt-3">
-                    <div class="form-group mb-3">
-                        <label class="fw-medium opacity-50 mb-1">Area Code</label>
-                        <input type="text" class="form-control shadow-none postal-input" placeholder="Enter Postal code" />
-                    </div>
-                    <div id="map" class="map-container"></div>
-                    <button class="remove-btn-1 map-card-remover-1"><i class="fas fa-times"></i></button>
-                </div>
-            `;
-    document.querySelector("#cards-container").appendChild(newCard);
-    initCardMap(newCard);
-
-    newCard
-      .querySelector(".map-card-remover-1")
-      .addEventListener("click", function () {
-        newCard.remove();
-      });
-  });
+// //dcharttm
+// var dcharttmoptions = {
+//   chart: {
+//     type: "bar",
+//     width: "100%",
+//     height: 260, // Increased height to allow space for legend
+//     toolbar: {
+//       show: false, // Disable the toolbar
+//     },
+//   },
+//   fill: {
+//     opacity: 1,
+//   },
+//   series: [
+//     {
+//       data: [1100, 800],
+//     },
+//   ],
+//   labels: ["This Month", "Last Month"],
+//   colors: ["#0066FF", "#FF9800"],
+//   plotOptions: {
+//     bar: {
+//       columnWidth: "45%",
+//       distributed: true,
+//       dataLabels: {
+//         position: "top", // Position the labels on top of the bars
+//       },
+//       borderRadius: 4, // Add rounded corners to the top of the bars
+//       borderRadiusApplication: "end", // Apply the radius only to the top edges
+//     },
+//   },
+//   dataLabels: {
+//     enabled: true,
+//     offsetY: -20, // Move the labels above the bars
+//     style: {
+//       fontSize: "12px",
+//       fontWeight: "700",
+//       colors: ["#0066FF", "#FF9800"], // Customize label color
+//     },
+//   },
+//   markers: {
+//     size: 6,
+//   },
+//   yaxis: {
+//     labels: {
+//       show: true,
+//     },
+//     min: 0,
+//     max: 1200,
+//   },
+//   xaxis: {
+//     categories: ["This Month", "Last Month"],
+//     labels: {
+//       show: true,
+//     },
+//   },
+//   grid: {
+//     show: true,
+//     borderColor: "#C2C6CE",
+//     strokeDashArray: 2,
+//   },
+//   legend: {
+//     show: false,
+//   },
+//   tooltip: {
+//     y: {
+//       title: {
+//         formatter: (seriesName) => "Delivered:",
+//       },
+//     },
+//   },
+// };
+// const dcharttmIds = [
+//   "#dcharttm",
+//   "#todcharttm",
+//   "#tsadcharttm",
+//   "#psqdcharttm",
+// ];
+// dcharttmIds.forEach((id) => {
+//   var dcharttm = new ApexCharts(document.querySelector(id), dcharttmoptions);
+//   dcharttm.render();
+// });
+// //dchartlm
+// var dchartlmoptions = {
+//   chart: {
+//     type: "bar",
+//     width: "100%",
+//     height: 260, // Increased height to allow space for legend
+//     toolbar: {
+//       show: false, // Disable the toolbar
+//     },
+//   },
+//   fill: {
+//     opacity: 1,
+//   },
+//   series: [
+//     {
+//       data: [1100, 800],
+//     },
+//   ],
+//   labels: ["Last Month", "November 2024"],
+//   colors: ["#0066FF", "#FF9800"],
+//   plotOptions: {
+//     bar: {
+//       columnWidth: "45%",
+//       distributed: true,
+//       dataLabels: {
+//         position: "top", // Position the labels on top of the bars
+//       },
+//       borderRadius: 4, // Add rounded corners to the top of the bars
+//       borderRadiusApplication: "end", // Apply the radius only to the top edges
+//     },
+//   },
+//   dataLabels: {
+//     enabled: true,
+//     offsetY: -20, // Move the labels above the bars
+//     style: {
+//       fontSize: "12px",
+//       fontWeight: "700",
+//       colors: ["#0066FF", "#FF9800"], // Customize label color
+//     },
+//   },
+//   markers: {
+//     size: 6,
+//   },
+//   yaxis: {
+//     labels: {
+//       show: true,
+//     },
+//     min: 0,
+//     max: 1200,
+//   },
+//   xaxis: {
+//     categories: ["Last Month", "November 2024"],
+//     labels: {
+//       show: true,
+//     },
+//   },
+//   grid: {
+//     show: true,
+//     borderColor: "#C2C6CE",
+//     strokeDashArray: 2,
+//   },
+//   legend: {
+//     show: false,
+//   },
+//   tooltip: {
+//     y: {
+//       title: {
+//         formatter: (seriesName) => "Delivered:",
+//       },
+//     },
+//   },
+// };
+// const dchartlmIds = [
+//   "#dchartlm",
+//   "#todchartlm",
+//   "#tsadchartlm",
+//   "#psqdchartlm",
+// ];
+// dchartlmIds.forEach((id) => {
+//   var dchartlm = new ApexCharts(document.querySelector(id), dchartlmoptions);
+//   dchartlm.render();
+// });

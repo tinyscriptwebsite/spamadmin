@@ -1,0 +1,89 @@
+<template>
+  <v-dialog v-model="dialog" max-width="350">
+    <template v-slot:activator="{ on, attrs }">
+      <a v-bind="attrs" v-on="on" class="list-action-1 text-red-1" title="Delete"
+        ><i class="fas fa-trash-alt"></i
+      ></a>
+    </template>
+    <v-card class="pa-4" rounded="xl">
+      <div role="document">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title fw-semibold d-table mx-auto" id="modalTitleId">
+              Delete Driver
+            </h5>
+          </div>
+          <div class="modal-body text-center">
+            <i class="fas fa-exclamation-triangle fa-2x mb-2 text-danger"></i>
+            <p class="fw-medium">Are you sure,<br />you want to delete this driver?</p>
+            <div class="row mt-3 gx-2">
+              <div class="col-6">
+                <button
+                  type="button"
+                  class="btn btn-secondary m-0 w-100 text-center"
+                  @click="dialog = false"
+                >
+                  No
+                </button>
+              </div>
+              <div class="col-6">
+                <v-btn
+                  type="button"
+                  class="red white--text m-0 w-100 text-center"
+                  depressed
+                  @click="submit"
+                  :loading="loading"
+                >
+                  Yes
+                </v-btn>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </v-card>
+  </v-dialog>
+</template>
+
+<script>
+export default {
+  props: {
+    id: {
+      type: String,
+      default: "",
+    },
+  },
+  data() {
+    return {
+      dialog: false,
+      loading: false,
+    };
+  },
+  methods: {
+    submit() {
+      this.loading = true;
+      this.$axios({
+        url: `/api/v1/customer/${this.id}`,
+        method: "delete",
+      })
+        .then((response) => {
+          this.loading = false;
+          if (response.data.status) {
+            this.dialog = false;
+            location.reload(true);
+          } else if (response.data.message) {
+            this.$root.Notification.error(response.data.message);
+          }
+        })
+        .catch((e) => {
+          this.loading = false;
+          if (e?.response?.data?.message)
+            this.$root.Notification.error(e.response.data.message);
+          else {
+            this.dialog = false;
+          }
+        });
+    },
+  },
+};
+</script>
