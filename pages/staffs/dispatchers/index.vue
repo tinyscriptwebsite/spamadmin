@@ -3,7 +3,7 @@
     <div class="row gx-3">
       <div class="col-3 mb-3">
         <div class="form-group h-100">
-          <DatepickerComponent />
+          <datepicker-component />
         </div>
       </div>
       <div class="col-2 mb-3 ms-auto">
@@ -25,11 +25,12 @@
         </div>
       </div>
       <div class="col-2 mb-3">
-        <a
+        <add-dispatcher @update="getDispatchers" />
+        <!-- <a
           href="javascript:"
           class="btn-blue-1 text-decoration-none dis-add-opener d-table ms-auto w-100 text-center"
           ><i class="fas fa-plus me-1"></i> Add Dispatcher</a
-        >
+        > -->
       </div>
     </div>
     <div class="row gx-3 row-cols-lg-5">
@@ -264,26 +265,35 @@
                   <th>Starting Date</th>
                   <th>Total Hours</th>
                   <th>Salary</th>
-                  <th>Orders</th>
                   <th>Status</th>
                   <th>Action</th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody v-if="loading">
+                <tr>
+                  <td colspan="10">
+                    <v-progress-linear indeterminate height="10" rounded color="blue" />
+                  </td>
+                </tr>
+              </tbody>
+                <tbody v-else-if="!loading && list.length > 0">
                 <tr v-for="item in list" :key="item._id">
                   <td>
                     <span class="text-black">{{ item.fullName }}</span><br />
                     {{ item.phone }}
                   </td>
                   <td>
-                    5+
-                    <a
+                    {{
+                      item.workingArea?.length > 0 ? `${item.workingArea?.length}+` : 0
+                    }}
+                    <!-- <a
                       href="javascript:"
                       class="list-action-1 slider-1-opener"
                       data-id="#area-code-slider"
                       title="View Area Codes"
                       ><i class="fas fa-eye"></i
-                    ></a>
+                    ></a> -->
+                    <area-code-review :area="item.workingArea" />
                   </td>
                   <td>
                     10+
@@ -302,24 +312,30 @@
                   <td>12 Dec 2023</td>
                   <td>{{ item.totalHours }}</td>
                   <td>{{ item.salary }}</td>
-                  <td>{{ item.orders }}</td>
                   <td><span class="badge" :class="item.isLive ? 'badge-green-1' : 'badge-red-1'">{{ item.isLive ? 'Available' : 'Not Available' }}</span></td>
                   <td>
                     <div class="list-actions">
-                      <a
+                      <nuxt-link
+                        :to="`/staffs/dispatchers/details/${item._id}`"
+                        class="list-action-1"
+                        title="View"
+                        ><i class="fas fa-eye"></i
+                      ></nuxt-link>
+                      <!-- <a
                         href="dispatcher-details.php"
                         class="list-action-1"
                         title="View"
                         ><i class="fas fa-eye"></i
-                      ></a>
-                      <a
+                      ></a> -->
+                      <!-- <a
                         href="javascript:"
                         data-bs-toggle="modal"
                         data-bs-target="#proddeletemodal"
                         class="list-action-1 text-red-1"
                         title="Delete"
                         ><i class="fas fa-trash-alt"></i
-                      ></a>
+                      ></a> -->
+                      <!-- <delete-dispatcher :id="item._id" /> -->
                     </div>
                   </td>
                 </tr>
@@ -333,7 +349,6 @@
 </template>
 
 <script>
-import DatepickerComponent from '~/components/DatepickerComponent.vue';
 export default {
   layout: 'dashboard',
   beforeCreate() {
@@ -342,62 +357,71 @@ export default {
   head() {
       return {
         title: "Staffs / Dispatchers",
-        script: [
-          // {
-          //   src:
-          //     "https://maps.googleapis.com/maps/api/js?key=AIzaSyBexXVXQ0Y0FKNo8bxql4epvWZ20e4onWQ",
-          //   type: "text/javascript",
-          //   defer: true,
-          // },
+        link: [
           {
-            src: "http://localhost:4555/js/dataTables.js",
-            type: "text/javascript",
-            defer: true,
+            rel: "stylesheet",
+            href: "https://unpkg.com/dropzone@5/dist/min/dropzone.min.css",
           },
-          {
-            src: "http://localhost:4555/js/dataTables.responsive.js",
-            type: "text/javascript",
-            defer: true,
-          },
-          {
-            src: "http://localhost:4555/js/responsive.dataTables.js",
-            type: "text/javascript",
-            defer: true,
-          },
-          {
-            src: "http://localhost:4555/js/moment.min.js",
-            type: "text/javascript",
-            defer: true,
-          },
-          {
-            src: "http://localhost:4555/js/daterangepicker.js",
-            type: "text/javascript",
-            defer: true,
-          },
-          {
-            src: "http://localhost:4555/js-code/all-deliveries.js",
-            type: "text/javascript",
-            defer: true,
-          },
-          // {
-          //   src: "http://localhost:4555/js/custom.js",
-          //   type: "text/javascript",
-          //   defer: true,
-          // },
         ],
+        script: [
+        {
+          src: "http://localhost:4555/js/dataTables.js",
+          type: "text/javascript",
+          defer: true,
+        },
+        {
+          src: "http://localhost:4555/js/dataTables.responsive.js",
+          type: "text/javascript",
+          defer: true,
+        },
+        {
+          src: "http://localhost:4555/js/responsive.dataTables.js",
+          type: "text/javascript",
+          defer: true,
+        },
+        {
+          src: "http://localhost:4555/js/moment.min.js",
+          type: "text/javascript",
+          defer: true,
+        },
+        {
+          src: "http://localhost:4555/js/daterangepicker.js",
+          type: "text/javascript",
+          defer: true,
+        },
+        {
+          src: "http://localhost:4555/js/dropzone.min.js",
+          type: "text/javascript",
+          defer: true,
+        },
+        {
+          src: "https://unpkg.com/dropzone@5/dist/min/dropzone.min.js",
+          type: "text/javascript",
+          defer: true,
+        },
+        {
+          src: "http://localhost:4555/js-code/drivers.js",
+          type: "text/javascript",
+          defer: true,
+        },
+        // {
+        //   src: "http://localhost:4555/js/custom.js",
+        //   type: "text/javascript",
+        //   defer: true,
+        // },
+      ],
       };
     },
-  components: {
-    DatepickerComponent,
-  },
+  
   data() {
     return {
       loading: false,
-      page: 1,
-      limit: 10,
-      search: "",
       list: [],
+      renderTable: 1,
+      page: 1,
+      limit: 500,
     };
+    
   },
   created() {
     this.getDispatchers();
@@ -405,15 +429,16 @@ export default {
   methods: {
     getDispatchers() {
       this.list = [];
+      this.renderTable += 1;
       this.loading = true;
       this.$axios({
-        url: `/api/v1/customer/dispatcher`,
+        url: `/api/v1/customer/dispatcher?page=${this.page}&limit=${this.limit}&deleted=false`,
         method: "get"
       })
         .then((response) => {
           this.loading = false;
+          //console.log(loading)
           if (response.data.status) {
-            //console.log(response.data.data);
             this.list = response.data.data;
           } else if (response.data.message)
             this.$root.Notification.error(response.data.message);
