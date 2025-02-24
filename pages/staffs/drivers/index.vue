@@ -9,7 +9,7 @@
       <div class="col-2 mb-3 ms-auto">
         <div class="form-group h-100">
           <select id="headdrivers" class="head-dr-dropdown form-select w-100">
-            <option value="2" data-dp="images/dp-2.webp" data-status="offline">
+            <option value="2" data-dp="/images/dp-2.webp" data-status="offline">
               Driver 2
             </option>
             <option value="1" data-dp="/images/dp-1.webp" data-status="online">
@@ -286,7 +286,10 @@
                       title="View Area Codes"
                       ><i class="fas fa-eye"></i
                     ></a> -->
-                    <area-code-review :area="item.workingArea" />
+                    <area-code-review
+                      :area="item.workingArea"
+                      :mapKey="`map${item._id}`"
+                    />
                   </td>
                   <td>{{ new Date(item.createdAt).toDateString("ca") }}</td>
                   <td>{{ item.delivered }} gm</td>

@@ -2,16 +2,7 @@
   <div class="header-right-side">
     <enable-push-notification />
     <div class="header-noti-link-item">
-      <a href="javascript:" class="header-link-1">
-        <img
-          src="/images/bell-icon-1.webp"
-          width="20"
-          height="21"
-          alt="🔔"
-          class="d-block mw-100 h-auto"
-        />
-        <span class="header-noti-counter">99</span>
-      </a>
+      <header-notifications />
     </div>
 
     <div class="header-user-item dropdown">

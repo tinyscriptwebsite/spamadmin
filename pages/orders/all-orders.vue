@@ -7,11 +7,7 @@
         </div>
       </div>
       <div class="col-9 mb-3 text-end">
-        <a
-          href="javascript:"
-          class="btn-blue-1 text-decoration-none d-table ms-auto co-slider-opener"
-          ><i class="fas fa-plus me-1"></i> Create Order</a
-        >
+        <create-order />
       </div>
     </div>
     <div class="row gx-3">
@@ -246,7 +242,7 @@
       <div class="col-12">
         <div class="card rounded-4 p-3 h-100">
           <div class="cc-header-1 row align-items-center">
-            <div class="cc-header-1-col col-6">
+            <div class="cc-header-1-col col-9">
               <div class="form-group position-relative search-input-group h-100">
                 <input
                   type="text"
@@ -263,29 +259,34 @@
                 />
               </div>
             </div>
-            <div class="cc-header-1-col col-6">
-              <div class="to-filters-1 to-activity-filters w-100">
-                <a
-                  href="javascript:"
-                  class="to-filter-1-btn to-activity-filter-btn active"
-                  >All</a
-                >
-                <a href="javascript:" class="to-filter-1-btn to-activity-filter-btn"
-                  >Pending</a
-                >
-                <a href="javascript:" class="to-filter-1-btn to-activity-filter-btn"
-                  >In-progress</a
-                >
-                <a href="javascript:" class="to-filter-1-btn to-activity-filter-btn"
-                  >Delivered</a
-                >
-                <a href="javascript:" class="to-filter-1-btn to-activity-filter-btn"
-                  >Cancelled</a
-                >
-              </div>
+            <div class="cc-header-1-col col-3">
+              <select
+                name=""
+                id="ordersactivityfilter"
+                class="head-dr-dropdown form-select w-100"
+              >
+                <option value="">Order In-progress</option>
+                <option value="">In-progress Collection</option>
+                <option value="">In-progress Delay</option>
+                <option value="">Pending Order</option>
+                <option value="">Pending Delay</option>
+                <option value="">Pending Collection</option>
+                <option value="">Pending Rollover</option>
+                <option value="">Delivered On-time</option>
+                <option value="">Delivered Delayed</option>
+                <option value="">Delivered Rollover</option>
+                <option value="">Cancelled</option>
+              </select>
             </div>
           </div>
           <div class="cc-body-1 ad-to-table-holder">
+            <v-progress-linear
+              v-if="loading"
+              indeterminate
+              height="10"
+              rounded
+              color="blue"
+            />
             <table
               id="ad-to-table"
               class="display nowrap orders-table ad-to-table"
@@ -295,12 +296,15 @@
                 <tr>
                   <th>Order No.</th>
                   <th>Product</th>
+                  <th>Order Date</th>
+                  <th>Created By</th>
                   <th>Customer</th>
-                  <th>Price</th>
                   <th>Driver</th>
+                  <th>Price</th>
+                  <th>Received</th>
+                  <th>Collection</th>
+                  <th>Order Status</th>
                   <th>ETA</th>
-                  <th>Time</th>
-                  <th>Status</th>
                   <th>Action</th>
                 </tr>
               </thead>
@@ -310,42 +314,67 @@
                     <a
                       href="order-details.php"
                       class="order-id-text-1 text-decoration-none"
-                      >302012</a
+                      >{{ item.orderId }}</a
                     >
                   </td>
                   <td>
-                    {{ item.device }}<br />
+                    <!-- {{ item?.product?.name }}<br /> -->
+                    Product F <br />
                     <span class="opacity-75">0.90gm</span>
+                  </td>
+                  <td>
+                    {{ new Date(item?.createdAt).toDateString() }}
+                  </td>
+                  <td>
+                    {{ item?.creator?.role || "-" }}
+                    <a
+                      href="javascript:"
+                      class="text-black fw-medium text-decoration-underline mb-1 d-table opacity-75"
+                      >{{ item?.creator?.fullName || "-" }}</a
+                    >
                   </td>
                   <td>
                     <a
                       href="javascript:"
                       class="text-black fw-medium text-decoration-underline mb-1 d-table opacity-75"
-                      >{{ item.fullName }}</a
+                      >{{ item?.client?.fullName || "-" }}</a
                     >
-                    +1 654-2122-033
+                    {{ item?.client?.phone || "-" }}
                   </td>
-                  <td>$121.00</td>
-                  <td>Driver 1</td>
-                  <td>15 Jan 2025<br />Today</td>
-                  <td>11:30 pm</td>
-                  <td><span class="badge badge-green-1">Delivered</span></td>
+                  <td>{{ item?.driver?.fullName || "-" }}</td>
+                  <td>$0</td>
+                  <td>$0</td>
+                  <td>$0</td>
+                  <td>
+                    <span
+                      v-if="item.status === 'DELIVERED'"
+                      class="badge badge-green-1"
+                      >{{ item.status }}</span
+                    >
+                    <span
+                      v-else-if="item.status === 'PENDING'"
+                      class="badge badge-yellow-1"
+                      >{{ item.status }}</span
+                    >
+                    <span
+                      v-else-if="item.status === 'QUEUE'"
+                      class="badge badge-blue-1"
+                      >{{ item.status }}</span
+                    >
+                  </td>
+                  <td>
+                    <p v-if="item.ETA">
+                      Approximate Arrival <br />
+                      {{ item.ETA || "-" }}
+                    </p>
+                    <p v-else>Calculating</p>
+                  </td>
                   <td>
                     <div class="list-actions">
-                      <a href="order-details.php" class="list-action-1" title="Edit"
-                        ><i class="fas fa-pencil"></i
-                      ></a>
-                      <a href="javascript:" class="di-opener list-action-1" title="View"
+                      <a class="di-opener list-action-1" title="View"
                         ><i class="fas fa-eye"></i
                       ></a>
-                      <a
-                        href="javascript:"
-                        data-bs-toggle="modal"
-                        data-bs-target="#orderdeletemodal"
-                        class="list-action-1 text-red-1"
-                        title="Delete"
-                        ><i class="fas fa-trash-alt"></i
-                      ></a>
+                      <delete-order :id="item._id" />
                     </div>
                   </td>
                 </tr>
@@ -397,37 +426,47 @@ export default {
           type: "text/javascript",
           defer: true,
         },
-        // {
-        //   src: "http://localhost:4555/js/dropzone.min.js",
-        //   type: "text/javascript",
-        //   defer: true,
-        // },
-        // {
-        //   src: "https://unpkg.com/dropzone@5/dist/min/dropzone.min.js",
-        //   type: "text/javascript",
-        //   defer: true,
-        // },
+        {
+          src: "http://localhost:4555/js-code/all-order.js",
+          type: "text/javascript",
+          defer: true,
+        },
       ],
     };
   },
   data() {
     return {
-      search: "",
-      list: [
-        {
-          _id: "1",
-          fullName: "John Henry",
-          device: "Samsun galaxy 10",
-        },
-        {
-          _id: "2",
-          fullName: "Noah John",
-          device: "Google Pixels",
-        },
-      ],
+      loading: false,
+      list: [],
+      page: 1,
+      limit: 500,
     };
+  },
+  created() {
+    this.getData();
+  },
+  methods: {
+    getData() {
+      this.list = [];
+      this.renderTable += 1;
+      this.loading = true;
+      this.$axios({
+        url: `/api/v1/order?page=${this.page}&limit=${this.limit}&deleted=false`,
+        method: "get",
+      })
+        .then((response) => {
+          this.loading = false;
+          if (response.data.status) {
+            this.list = response.data.data;
+          } else if (response.data.message)
+            this.$root.Notification.error(response.data.message);
+        })
+        .catch((e) => {
+          this.loading = false;
+          if (e?.response?.data?.message)
+            this.$root.Notification.error(e.response.data.message);
+        });
+    },
   },
 };
 </script>
-
-<style></style>

@@ -224,16 +224,16 @@
 
           <div class="di-dr-cntnt-holder">
             <select id="drivers-select" class="oi-di-dropdown w-auto">
-              <option value="2" data-dp="images/dp-2.webp" data-status="offline">
+              <option value="2" data-dp="/images/dp-2.webp" data-status="offline">
                 Driver 2
               </option>
-              <option value="1" data-dp="images/dp-1.webp" data-status="online">
+              <option value="1" data-dp="/images/dp-1.webp" data-status="online">
                 Driver 1
               </option>
-              <option value="3" data-dp="images/dp-3.webp" data-status="online">
+              <option value="3" data-dp="/images/dp-3.webp" data-status="online">
                 Driver 3
               </option>
-              <option value="4" data-dp="images/dp-4.webp" data-status="online">
+              <option value="4" data-dp="/images/dp-4.webp" data-status="online">
                 Driver 4
               </option>
             </select>

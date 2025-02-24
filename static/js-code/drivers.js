@@ -120,35 +120,35 @@ $("#dob1").on("show.daterangepicker", function () {
 });
 
 Dropzone.autoDiscover = false;
-$("#dlfront,#dlback").dropzone({
-  addRemoveLinks: true,
-  dictDefaultMessage: "Select your file or drag and drop it here",
-  dictInvalidFileType: "Please upload JPG, JPEG, or PNG images only",
-  acceptedFiles: "image/jpeg, image/jpg, image/png", // Limit file types
-  maxFiles: 1, // Limit the number of files
-  maxFilesize: 50, // Limit file size to 255 MB
-  thumbnailWidth: 747,
-  thumbnailHeight: 452,
-  success: function (file, response) {
-    console.log("File Upload Success");
-  },
-  removedfile: function (file) {
-    console.log("File Remove Success");
+// $("#dlfront,#dlback").dropzone({
+//   addRemoveLinks: true,
+//   dictDefaultMessage: "Select your file or drag and drop it here",
+//   dictInvalidFileType: "Please upload JPG, JPEG, or PNG images only",
+//   acceptedFiles: "image/jpeg, image/jpg, image/png", // Limit file types
+//   maxFiles: 1, // Limit the number of files
+//   maxFilesize: 50, // Limit file size to 255 MB
+//   thumbnailWidth: 747,
+//   thumbnailHeight: 452,
+//   success: function (file, response) {
+//     console.log("File Upload Success");
+//   },
+//   removedfile: function (file) {
+//     console.log("File Remove Success");
 
-    var _ref;
-    return (_ref = file.previewElement) != null
-      ? _ref.parentNode.removeChild(file.previewElement)
-      : void 0;
-  },
-  init: function () {
-    this.on("addedfile", function (file) {
-      // Remove previously uploaded file if it exists
-      if (this.files.length > 1) {
-        this.removeFile(this.files[0]); // Remove the first file
-      }
-    });
-  },
-});
+//     var _ref;
+//     return (_ref = file.previewElement) != null
+//       ? _ref.parentNode.removeChild(file.previewElement)
+//       : void 0;
+//   },
+//   init: function () {
+//     this.on("addedfile", function (file) {
+//       // Remove previously uploaded file if it exists
+//       if (this.files.length > 1) {
+//         this.removeFile(this.files[0]); // Remove the first file
+//       }
+//     });
+//   },
+// });
 
 $(document).on("click", function (event) {
   if (
