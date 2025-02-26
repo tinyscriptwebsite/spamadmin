@@ -148,12 +148,6 @@
           <nuxt-link to="/inventories/out-stock-products" class="sidebar-sublink"
             >Out-of-Stock Products</nuxt-link
           >
-          <nuxt-link to="/inventories/sold-stock-products" class="sidebar-sublink"
-            >Sold Products</nuxt-link
-          >
-          <nuxt-link to="/inventories/sold-amount-products" class="sidebar-sublink"
-            >Sold Amount</nuxt-link
-          >
         </div>
       </div>
       <div class="sidebar-link-item has-submenu">
