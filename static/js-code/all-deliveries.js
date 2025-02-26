@@ -36,9 +36,9 @@ $(document).on("click", ".to-status-filter-btn", function () {
   $(".to-status-filter-btn").removeClass("active");
   $(this).addClass("active");
   if (status == "All") {
-    orderTable.column(6).search("").draw();
+    orderTable.column(7).search("").draw();
   } else {
-    orderTable.column(6).search(status).draw();
+    orderTable.column(7).search(status).draw();
   }
 });
 $(document).on("click", ".co-actions-nav", function () {

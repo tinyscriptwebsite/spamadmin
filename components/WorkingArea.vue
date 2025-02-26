@@ -3,7 +3,15 @@
     <div class="card-container">
       <div class="card rounded-4 p-3 shadow-none border map-card">
         <div class="form-group mb-3">
-          <label class="fw-medium opacity-50 mb-1" for="">Area Code</label>
+          <div class="d-flex align-center justify-space-between py-1">
+            <label class="fw-medium opacity-50 mb-1" for="">Area Code</label>
+            <a
+              v-if="showRemove"
+              @click="$emit('remove')"
+              class="btn-red-1 text-decoration-none ms-auto text-center white--text rounded-xl"
+              ><i class="fas fa-close me-1"></i>
+            </a>
+          </div>
           <input
             v-model="postalCode"
             type="text"
@@ -23,6 +31,10 @@ export default {
     mapKey: {
       type: String,
       default: "",
+    },
+    showRemove: {
+      type: Boolean,
+      default: false,
     },
   },
   data() {

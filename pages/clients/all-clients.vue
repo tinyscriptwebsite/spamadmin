@@ -7,7 +7,9 @@
         </div>
       </div>
       <div class="col-9 mb-3 text-end">
-        <nuxt-link to="add-client" class="btn-blue-1 text-decoration-none d-table ms-auto"
+        <nuxt-link
+          to="add-client"
+          class="btn-blue-1 text-decoration-none d-table ms-auto white--text"
           ><i class="fas fa-plus me-1"></i> Add Client</nuxt-link
         >
       </div>
@@ -191,13 +193,18 @@
                   <td>{{ item.totalOrders }}</td>
                   <td>{{ item.totalSpending }}</td>
                   <td>{{ item.totalQuantity }}</td>
-                  <td>.3 gm</td>
+                  <td>{{ item.lastOrderQuantity }} gm</td>
                   <td>
+                    <!-- :class="item.isActive ? 'badge-green-1' : 'badge-orange-1'" -->
+                    <span v-if="item.status === 'NEW'" class="badge badge-green-1">{{
+                      item.status
+                    }}</span>
                     <span
-                      class="badge"
-                      :class="item.isActive ? 'badge-green-1' : 'badge-orange-1'"
-                      >{{ item.isActive ? "Active" : "Inactive" }}</span
+                      v-else-if="item.status === 'INACTIVE'"
+                      class="badge badge-orange-1"
+                      >{{ item.status }}</span
                     >
+                    <span v-else class="badge badge-green-1">{{ item.status }}</span>
                   </td>
                   <td>
                     <div class="list-actions">

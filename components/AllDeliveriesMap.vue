@@ -296,6 +296,7 @@ export default {
       const pendingMarkers = [];
       const inprogressMarkers = [];
       const cancelledMarkers = [];
+      var bounds = new google.maps.LatLngBounds();
       // Loop through drivers and add markers
       this.drivers.forEach((driver) => {
         const marker = new google.maps.Marker({
@@ -305,7 +306,12 @@ export default {
           // icon: `images/${driver.icon}`, // Set custom marker icon
           icon: `/images/car-icon-in-progress.png`, // Set custom marker icon
         });
+        bounds.extend({ lat: driver.lat, lng: driver.lng });
         // Categorize markers
+
+        if (driver.isOnline) onlineMarkers.push(marker);
+        else offlineMarkers.push(marker);
+
         if (driver?.activeDriverOrder?.status === "DELIVERED") {
           deliveredMarkers.push(marker);
         } else if (driver?.activeDriverOrder?.status === "PENDING") {
@@ -355,7 +361,7 @@ export default {
           },
         ]);
         // console.log(progressBarLineContent);
-        const infoContent = `
+        let infoContent = `
                         <div class="map-popup">
                             <div class="map-pop-header">
                                 <div class="map-pop-header-left">
@@ -387,24 +393,28 @@ export default {
                                     </a>
                                 </div>
                             </div>
-                            <div class="map-pop-body my-2">
+                            
+                       
+                    `;
+        console.log(driver?.activeDriverOrder?.length);
+        if (driver?.activeDriverOrder?.length)
+          infoContent += `
+                    <div class="map-pop-body my-2">
                                 <div class="order-status-bar d-flex justify-content-between">
-                                    <p class="order-status-text-1">ETA: ${
-                                      driver?.activeDriverOrder?.arrivalTime
-                                    }</p>
+                                    <p class="order-status-text-1">ETA: ${driver?.activeDriverOrder[0]?.arrivalTime}</p>
                                     ${progressBarActivity}
                                 </div>
                                 <div class="progress rounded-4 mt-1" role="progressbar" aria-label="Driver Name 1" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100" style="height: 8px">
                                     ${progressBarContent}
                                 </div>
-                                <p class="order-status-text-1 opacity-75 mt-1">${
-                                  driver?.activeDriverOrder.destination
-                                }</p>
+                                <p class="order-status-text-1 opacity-75 mt-1">${driver?.activeDriverOrder[0]?.destination}</p>
                             </div>
-                            <div class="map-pop-footer py-2 border-top">
-                                <p class="map-pop-text-2"><img src="/images/solar_box-linear.svg" width="18" alt="Orders" class="me-1">Total Orders (${
-                                  driver?.total
-                                })</p>
+                            
+                    `;
+
+        infoContent += ` 
+                    <div class="map-pop-footer py-2 border-top">
+                                <p class="map-pop-text-2"><img src="/images/solar_box-linear.svg" width="18" alt="Orders" class="me-1">Total Orders (${driver?.total})</p>
                                 <div class="progress rounded-4 mt-1" role="progressbar" aria-label="Driver Name 1" aria-valuemin="0" aria-valuemax="100" style="height: 15px">
                             
                                     ${progressBarLineContent}
@@ -416,8 +426,7 @@ export default {
                                     <p class="map-pop-text-3 d-flex align-items-center flex-grow-1"><span class="d-inline me-1 bg-red-1" style="width:6px; height:6px; border-radius: 100%"></span> Canceled</p>
                                 </div>
                             </div>
-                        </div>
-                    `;
+                    </div>`;
 
         // Create InfoWindow
         const infoWindow = new google.maps.InfoWindow({
@@ -484,28 +493,44 @@ export default {
         });
       });
 
-      // Toggle Markers on Click
+      map.fitBounds(bounds);
       document.querySelectorAll(".dr-on-map-toggle-1").forEach((toggleButton) => {
         toggleButton.addEventListener("click", function () {
           const toggleValue = this.getAttribute("data-toggle"); // Get toggle value
-          const isActive = this.classList.contains("active"); // Check if active
+          const isActive = this.classList.contains("active"); // Check if the button is active
 
-          // Hide all markers if active
-          if (isActive) {
-            if (toggleValue === "Online") {
-              onlineMarkers.forEach((marker) => marker.setMap(null));
-            } else if (toggleValue === "Offline") {
-              offlineMarkers.forEach((marker) => marker.setMap(null));
-            }
-            this.classList.remove("active"); // Toggle off
-          } else {
-            // Show markers based on data-toggle value
-            if (toggleValue === "Online") {
+          if (toggleValue === "Online") {
+            if ($(this).hasClass("active")) {
               onlineMarkers.forEach((marker) => marker.setMap(map));
-            } else if (toggleValue === "Offline") {
               offlineMarkers.forEach((marker) => marker.setMap(map));
+              this.classList.remove("active");
+            } else {
+              document
+                .querySelectorAll(".dr-on-map-toggle-1")
+                .forEach(function (element) {
+                  element.classList.remove("active");
+                });
+              onlineMarkers.forEach((marker) => marker.setMap(null));
+              offlineMarkers.forEach((marker) => marker.setMap(null));
+              onlineMarkers.forEach((marker) => marker.setMap(map));
+              this.classList.add("active");
             }
-            this.classList.add("active"); // Toggle on
+          } else if (toggleValue === "Offline") {
+            if ($(this).hasClass("active")) {
+              onlineMarkers.forEach((marker) => marker.setMap(map));
+              offlineMarkers.forEach((marker) => marker.setMap(map));
+              this.classList.remove("active");
+            } else {
+              document
+                .querySelectorAll(".dr-on-map-toggle-1")
+                .forEach(function (element) {
+                  element.classList.remove("active");
+                });
+              offlineMarkers.forEach((marker) => marker.setMap(null));
+              onlineMarkers.forEach((marker) => marker.setMap(null));
+              offlineMarkers.forEach((marker) => marker.setMap(map));
+              this.classList.add("active");
+            }
           }
         });
       });

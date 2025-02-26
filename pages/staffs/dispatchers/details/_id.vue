@@ -3,9 +3,7 @@
     <v-progress-circular v-if="loading" indeterminate />
     <div class="row gx-3 align-items-center">
       <div class="col-5 mb-2 d-inline-flex align-items-center">
-        <a
-          href="dispatchers.php"
-          class="text-decoration-none me-3 text-dark opacity-75 title-1"
+        <a class="text-decoration-none me-3 text-dark opacity-75 title-1"
           ><i class="fas fa-long-arrow-left"></i
         ></a>
         <div class="od-driver-card">
@@ -20,25 +18,19 @@
           </div>
           <div class="od-driver-card-cntnt-holder">
             <p class="od-driver-card-name">John Henry</p>
-            <p class="od-driver-card-status-1">
-              Added by you on March 22, 2024
-            </p>
+            <p class="od-driver-card-status-1">Added by you on March 22, 2024</p>
           </div>
         </div>
       </div>
       <div class="col-7 mb-2 text-end">
-        <a
-          href="javascript:"
-          class="btn-blue-1 me-1 d-inline-block"
-          data-bs-toggle="modal"
-          data-bs-target="#paysalarymodal"
+        <!-- data-bs-toggle="modal"
+          data-bs-target="#paysalarymodal" -->
+        <a class="btn-blue-1 me-1 d-inline-block"
           ><i class="fas fa-coins me-1"></i> Pay Salary</a
         >
-        <a
-          href="javascript:"
-          class="btn-red-1 d-inline-block"
-          data-bs-toggle="modal"
-          data-bs-target="#suspenddispatchermodal"
+        <!-- data-bs-toggle="modal"
+          data-bs-target="#suspenddispatchermodal" -->
+        <a class="btn-red-1 d-inline-block"
           ><img
             src="/images/suspend-driver-icon.svg"
             alt="order"
@@ -52,7 +44,8 @@
     </div>
     <div class="card rounded-4 px-3 pt-3 mb-3">
       <p class="cc-header-title-1">Information</p>
-      <a href="javascript:" class="od-edit-btn-1 text-blue-1 dis-edit-opener"
+      <!-- dis-edit-opener -->
+      <a  class="od-edit-btn-1 text-blue-1 "
         ><i class="fas fa-pencil"></i
       ></a>
       <div class="row mt-3">
@@ -133,7 +126,8 @@
                   clip-rule="evenodd"
                   d="M8.22048 4.75C8.22048 4.5315 10.4785 3 12.7205 3C14.9625 3 17.2205 4.5315 17.2205 4.75C17.2205 5.53 17.1375 5.992 17.0675 6.2435C17.021 6.4085 16.8665 6.5 16.695 6.5H8.74598C8.57448 6.5 8.41998 6.4085 8.37348 6.2435C8.30348 5.992 8.22048 5.53 8.22048 4.75ZM11.9705 4.5C11.8379 4.5 11.7107 4.55268 11.6169 4.64645C11.5232 4.74021 11.4705 4.86739 11.4705 5C11.4705 5.13261 11.5232 5.25979 11.6169 5.35355C11.7107 5.44732 11.8379 5.5 11.9705 5.5H13.4705C13.6031 5.5 13.7303 5.44732 13.824 5.35355C13.9178 5.25979 13.9705 5.13261 13.9705 5C13.9705 4.86739 13.9178 4.74021 13.824 4.64645C13.7303 4.55268 13.6031 4.5 13.4705 4.5H11.9705ZM8.73948 9.609C7.07448 9.094 7.49448 8.174 8.12948 7.5H17.4505C17.9585 8.149 18.231 9.0245 16.6955 9.5485C16.7121 9.69683 16.7205 9.84733 16.7205 10C16.7203 10.5416 16.61 11.0776 16.3965 11.5753C16.183 12.0731 15.8706 12.5223 15.4783 12.8958C15.0859 13.2692 14.6219 13.559 14.1142 13.7478C13.6065 13.9365 13.0657 14.0201 12.5247 13.9936C11.9838 13.9671 11.4538 13.831 10.967 13.5936C10.4802 13.3561 10.0466 13.0223 9.69269 12.6123C9.33875 12.2023 9.07175 11.7247 8.9079 11.2085C8.74405 10.6922 8.68675 10.1481 8.73948 9.609ZM12.5845 10C13.9055 10 14.9295 9.93 15.7145 9.808C15.7185 9.87133 15.7205 9.93533 15.7205 10C15.7201 10.4004 15.6396 10.7966 15.4837 11.1654C15.3279 11.5342 15.0997 11.868 14.8128 12.1473C14.5259 12.4265 14.186 12.6455 13.8131 12.7913C13.4402 12.9371 13.0419 13.0068 12.6417 12.9963C12.2415 12.9858 11.8474 12.8953 11.4827 12.7301C11.118 12.5649 10.79 12.3284 10.5182 12.0345C10.2463 11.7405 10.036 11.3952 9.8997 11.0187C9.76339 10.6423 9.70381 10.2423 9.72448 9.8425C10.456 9.9435 11.3935 10 12.5845 10ZM16.929 17.3C16.4768 16.5943 15.8543 16.0138 15.1188 15.6119C14.3834 15.2099 13.5586 14.9995 12.7205 15C11.882 14.9994 11.0569 15.2098 10.3211 15.6119C9.58538 16.0141 8.9627 16.5949 8.51048 17.301C8.34227 17.0428 8.08461 16.8558 7.78698 16.776L6.82098 16.5175C6.5008 16.4317 6.15963 16.4765 5.87252 16.6422C5.58541 16.8079 5.37586 17.0808 5.28998 17.401L4.90198 18.85C4.85948 19.0086 4.84864 19.174 4.87007 19.3367C4.8915 19.4995 4.94478 19.6564 5.02687 19.7986C5.10896 19.9408 5.21824 20.0654 5.34849 20.1653C5.47874 20.2652 5.6274 20.3385 5.78598 20.381L6.75148 20.64C6.9139 20.6835 7.08344 20.6938 7.24994 20.6703C7.41644 20.6467 7.57648 20.5898 7.72048 20.503C7.72088 20.6356 7.77394 20.7626 7.86798 20.8561C7.96203 20.9496 8.08937 21.0019 8.22198 21.0015C8.35459 21.0011 8.4816 20.948 8.57509 20.854C8.66858 20.7599 8.72088 20.6326 8.72048 20.5V20C8.72048 19.8093 8.73348 19.6222 8.75948 19.4385L11.3615 20.136C11.4823 20.3945 11.6743 20.6132 11.915 20.7665C12.1557 20.9197 12.4351 21.0011 12.7205 21.0011C13.0058 21.0011 13.2853 20.9197 13.526 20.7665C13.7667 20.6132 13.9587 20.3945 14.0795 20.136L16.6815 19.4385C16.7071 19.6222 16.7201 19.8093 16.7205 20V20.5C16.7198 20.6326 16.7719 20.76 16.8652 20.8543C16.9585 20.9485 17.0854 21.0018 17.218 21.0025C17.3506 21.0032 17.478 20.9511 17.5723 20.8578C17.6665 20.7645 17.7198 20.6376 17.7205 20.505C18.0005 20.673 18.3465 20.7315 18.687 20.64L19.653 20.3815C19.8116 20.339 19.9602 20.2657 20.0905 20.1658C20.2207 20.0659 20.33 19.9413 20.4121 19.7991C20.4942 19.6569 20.5475 19.5 20.5689 19.3372C20.5903 19.1745 20.5795 19.0091 20.537 18.8505L20.1485 17.4015C20.0626 17.0813 19.853 16.8084 19.5659 16.6427C19.2788 16.477 18.9377 16.4322 18.6175 16.518L17.6515 16.7765C17.3545 16.8561 17.0973 17.0428 16.929 17.3ZM9.02198 18.473C9.29223 17.8199 9.73049 17.25 10.2923 16.8211C10.854 16.3922 11.5193 16.1196 12.2205 16.031V18.0855C11.9963 18.1647 11.7941 18.2961 11.6307 18.4689C11.4672 18.6416 11.3472 18.8507 11.2805 19.079L9.02198 18.473ZM16.419 18.473C16.1487 17.8199 15.7105 17.25 15.1487 16.8211C14.5869 16.3922 13.9217 16.1196 13.2205 16.031V18.0855C13.6725 18.2455 14.0255 18.6155 14.1605 19.079L16.419 18.473ZM12.7205 20C12.8531 20 12.9803 19.9473 13.074 19.8536C13.1678 19.7598 13.2205 19.6326 13.2205 19.5C13.2205 19.3674 13.1678 19.2402 13.074 19.1464C12.9803 19.0527 12.8531 19 12.7205 19C12.5879 19 12.4607 19.0527 12.3669 19.1464C12.2732 19.2402 12.2205 19.3674 12.2205 19.5C12.2205 19.6326 12.2732 19.7598 12.3669 19.8536C12.4607 19.9473 12.5879 20 12.7205 20Z"
                   fill="black"
-                /></svg>Managing Drivers
+                /></svg
+              >Managing Drivers
             </button>
           </li>
           <li class="nav-item" role="presentation">
@@ -158,7 +152,8 @@
                 <path
                   d="M12.999 11.5C12.336 11.5 11.7001 11.2366 11.2313 10.7678C10.7624 10.2989 10.499 9.66304 10.499 9C10.499 8.33696 10.7624 7.70107 11.2313 7.23223C11.7001 6.76339 12.336 6.5 12.999 6.5C13.6621 6.5 14.2979 6.76339 14.7668 7.23223C15.2356 7.70107 15.499 8.33696 15.499 9C15.499 9.3283 15.4344 9.65339 15.3087 9.95671C15.1831 10.26 14.9989 10.5356 14.7668 10.7678C14.5346 10.9999 14.259 11.1841 13.9557 11.3097C13.6524 11.4353 13.3273 11.5 12.999 11.5ZM12.999 2C11.1425 2 9.36203 2.7375 8.04928 4.05025C6.73652 5.36301 5.99902 7.14348 5.99902 9C5.99902 14.25 12.999 22 12.999 22C12.999 22 19.999 14.25 19.999 9C19.999 7.14348 19.2615 5.36301 17.9488 4.05025C16.636 2.7375 14.8555 2 12.999 2Z"
                   fill="#1E1E1E"
-                /></svg>Managing Area Code
+                /></svg
+              >Managing Area Code
             </button>
           </li>
           <li class="nav-item" role="presentation">
@@ -183,7 +178,8 @@
                 <path
                   d="M12.7207 21C10.4207 21 8.4167 20.2377 6.7087 18.713C5.0007 17.1883 4.02137 15.284 3.7707 13H5.8207C6.05404 14.7333 6.82504 16.1667 8.1337 17.3C9.44237 18.4333 10.9714 19 12.7207 19C14.6707 19 16.325 18.321 17.6837 16.963C19.0424 15.605 19.7214 13.9507 19.7207 12C19.72 10.0493 19.041 8.39533 17.6837 7.038C16.3264 5.68067 14.672 5.00133 12.7207 5C11.5707 5 10.4957 5.26667 9.4957 5.8C8.4957 6.33333 7.65404 7.06667 6.9707 8H9.7207V10H3.7207V4H5.7207V6.35C6.5707 5.28333 7.60837 4.45833 8.8337 3.875C10.059 3.29167 11.3547 3 12.7207 3C13.9707 3 15.1417 3.23767 16.2337 3.713C17.3257 4.18833 18.2757 4.82967 19.0837 5.637C19.8917 6.44433 20.5334 7.39433 21.0087 8.487C21.484 9.57967 21.7214 10.7507 21.7207 12C21.72 13.2493 21.4827 14.4203 21.0087 15.513C20.5347 16.6057 19.893 17.5557 19.0837 18.363C18.2744 19.1703 17.3244 19.812 16.2337 20.288C15.143 20.764 13.972 21.0013 12.7207 21ZM15.5207 16.2L11.7207 12.4V7H13.7207V11.6L16.9207 14.8L15.5207 16.2Z"
                   fill="#1E1E1E"
-                /></svg>Order History
+                /></svg
+              >Order History
             </button>
           </li>
           <li class="nav-item" role="presentation">
@@ -215,7 +211,8 @@
                   stroke="#1E1E1E"
                   stroke-width="2"
                   stroke-linecap="round"
-                /></svg>Log Activity
+                /></svg
+              >Log Activity
             </button>
           </li>
           <li class="nav-item" role="presentation">
@@ -257,7 +254,8 @@
                   stroke-width="1.5"
                   stroke-linecap="round"
                   stroke-linejoin="round"
-                /></svg>Payroll History
+                /></svg
+              >Payroll History
             </button>
           </li>
           <li class="nav-item" role="presentation">
@@ -284,7 +282,8 @@
                   stroke="#1E1E1E"
                   stroke-width="1.5"
                   stroke-linecap="round"
-                /></svg>Inventory Activity
+                /></svg
+              >Inventory Activity
             </button>
           </li>
         </ul>
@@ -459,9 +458,7 @@
           >
             <div class="row mb-3">
               <div class="col-md-9">
-                <div
-                  class="form-group position-relative search-input-group h-100"
-                >
+                <div class="form-group position-relative search-input-group h-100">
                   <input
                     type="text"
                     class="form-control shadow-none search-input h-100"
@@ -609,9 +606,7 @@
                       <td>15 Jan 2025<br />10:30 pm</td>
                       <td>Approximate Arrival<br />11:30 pm, Today</td>
                       <td>
-                        <span class="text-orange-1 fw-semibold"
-                          >Order In-progress</span
-                        >
+                        <span class="text-orange-1 fw-semibold">Order In-progress</span>
                       </td>
                     </tr>
                   </tbody>
@@ -622,33 +617,25 @@
                   <div class="row g-2 mt-0">
                     <div class="col-3">
                       <div class="card shadow-none border-light-2 py-2 px-3">
-                        <p class="card-header-text-1 fw-medium">
-                          Sold Quantity
-                        </p>
+                        <p class="card-header-text-1 fw-medium">Sold Quantity</p>
                         <p class="card-header-text-2">2.36g</p>
                       </div>
                     </div>
                     <div class="col-3">
                       <div class="card shadow-none border-light-2 py-2 px-3">
-                        <p class="card-header-text-1 fw-medium">
-                          Received Amount
-                        </p>
+                        <p class="card-header-text-1 fw-medium">Received Amount</p>
                         <p class="card-header-text-2">$1325.26</p>
                       </div>
                     </div>
                     <div class="col-3">
                       <div class="card shadow-none border-light-2 py-2 px-3">
-                        <p class="card-header-text-1 fw-medium">
-                          Unpaid Collection
-                        </p>
+                        <p class="card-header-text-1 fw-medium">Unpaid Collection</p>
                         <p class="card-header-text-2">$1025.35</p>
                       </div>
                     </div>
                     <div class="col-3">
                       <div class="card shadow-none border-light-2 py-2 px-3">
-                        <p class="card-header-text-1 fw-medium">
-                          Paid Collection
-                        </p>
+                        <p class="card-header-text-1 fw-medium">Paid Collection</p>
                         <p class="card-header-text-2">$1025.35</p>
                       </div>
                     </div>
@@ -803,9 +790,7 @@
                       <td>15 Jan 2025<br />10:30 pm</td>
                       <td>11:30 pm, Today</td>
                       <td>
-                        <span class="text-green-1 fw-semibold"
-                          >Delivered On-time</span
-                        >
+                        <span class="text-green-1 fw-semibold">Delivered On-time</span>
                       </td>
                     </tr>
                   </tbody>
@@ -816,33 +801,25 @@
                   <div class="row g-2 mt-0">
                     <div class="col-3">
                       <div class="card shadow-none border-light-2 py-2 px-3">
-                        <p class="card-header-text-1 fw-medium">
-                          Sold Quantity
-                        </p>
+                        <p class="card-header-text-1 fw-medium">Sold Quantity</p>
                         <p class="card-header-text-2">2.36g</p>
                       </div>
                     </div>
                     <div class="col-3">
                       <div class="card shadow-none border-light-2 py-2 px-3">
-                        <p class="card-header-text-1 fw-medium">
-                          Received Amount
-                        </p>
+                        <p class="card-header-text-1 fw-medium">Received Amount</p>
                         <p class="card-header-text-2">$1325.26</p>
                       </div>
                     </div>
                     <div class="col-3">
                       <div class="card shadow-none border-light-2 py-2 px-3">
-                        <p class="card-header-text-1 fw-medium">
-                          Unpaid Collection
-                        </p>
+                        <p class="card-header-text-1 fw-medium">Unpaid Collection</p>
                         <p class="card-header-text-2">$1025.35</p>
                       </div>
                     </div>
                     <div class="col-3">
                       <div class="card shadow-none border-light-2 py-2 px-3">
-                        <p class="card-header-text-1 fw-medium">
-                          Paid Collection
-                        </p>
+                        <p class="card-header-text-1 fw-medium">Paid Collection</p>
                         <p class="card-header-text-2">$1025.35</p>
                       </div>
                     </div>
@@ -1007,33 +984,25 @@
                   <div class="row g-2 mt-0">
                     <div class="col-3">
                       <div class="card shadow-none border-light-2 py-2 px-3">
-                        <p class="card-header-text-1 fw-medium">
-                          Sold Quantity
-                        </p>
+                        <p class="card-header-text-1 fw-medium">Sold Quantity</p>
                         <p class="card-header-text-2">2.36g</p>
                       </div>
                     </div>
                     <div class="col-3">
                       <div class="card shadow-none border-light-2 py-2 px-3">
-                        <p class="card-header-text-1 fw-medium">
-                          Received Amount
-                        </p>
+                        <p class="card-header-text-1 fw-medium">Received Amount</p>
                         <p class="card-header-text-2">$1325.26</p>
                       </div>
                     </div>
                     <div class="col-3">
                       <div class="card shadow-none border-light-2 py-2 px-3">
-                        <p class="card-header-text-1 fw-medium">
-                          Unpaid Collection
-                        </p>
+                        <p class="card-header-text-1 fw-medium">Unpaid Collection</p>
                         <p class="card-header-text-2">$1025.35</p>
                       </div>
                     </div>
                     <div class="col-3">
                       <div class="card shadow-none border-light-2 py-2 px-3">
-                        <p class="card-header-text-1 fw-medium">
-                          Paid Collection
-                        </p>
+                        <p class="card-header-text-1 fw-medium">Paid Collection</p>
                         <p class="card-header-text-2">$1025.35</p>
                       </div>
                     </div>
@@ -1197,9 +1166,7 @@
                       <td>15 Jan 2025<br />10:30 pm</td>
                       <td>Approximate Arrival<br />11:30 pm, Today</td>
                       <td>
-                        <span class="text-orange-1 fw-semibold"
-                          >In-progress Delay</span
-                        >
+                        <span class="text-orange-1 fw-semibold">In-progress Delay</span>
                       </td>
                     </tr>
                   </tbody>
@@ -1210,33 +1177,25 @@
                   <div class="row g-2 mt-0">
                     <div class="col-3">
                       <div class="card shadow-none border-light-2 py-2 px-3">
-                        <p class="card-header-text-1 fw-medium">
-                          Sold Quantity
-                        </p>
+                        <p class="card-header-text-1 fw-medium">Sold Quantity</p>
                         <p class="card-header-text-2">2.36g</p>
                       </div>
                     </div>
                     <div class="col-3">
                       <div class="card shadow-none border-light-2 py-2 px-3">
-                        <p class="card-header-text-1 fw-medium">
-                          Received Amount
-                        </p>
+                        <p class="card-header-text-1 fw-medium">Received Amount</p>
                         <p class="card-header-text-2">$1325.26</p>
                       </div>
                     </div>
                     <div class="col-3">
                       <div class="card shadow-none border-light-2 py-2 px-3">
-                        <p class="card-header-text-1 fw-medium">
-                          Unpaid Collection
-                        </p>
+                        <p class="card-header-text-1 fw-medium">Unpaid Collection</p>
                         <p class="card-header-text-2">$1025.35</p>
                       </div>
                     </div>
                     <div class="col-3">
                       <div class="card shadow-none border-light-2 py-2 px-3">
-                        <p class="card-header-text-1 fw-medium">
-                          Paid Collection
-                        </p>
+                        <p class="card-header-text-1 fw-medium">Paid Collection</p>
                         <p class="card-header-text-2">$1025.35</p>
                       </div>
                     </div>
@@ -1413,33 +1372,25 @@
                   <div class="row g-2 mt-0">
                     <div class="col-3">
                       <div class="card shadow-none border-light-2 py-2 px-3">
-                        <p class="card-header-text-1 fw-medium">
-                          Sold Quantity
-                        </p>
+                        <p class="card-header-text-1 fw-medium">Sold Quantity</p>
                         <p class="card-header-text-2">2.36g</p>
                       </div>
                     </div>
                     <div class="col-3">
                       <div class="card shadow-none border-light-2 py-2 px-3">
-                        <p class="card-header-text-1 fw-medium">
-                          Received Amount
-                        </p>
+                        <p class="card-header-text-1 fw-medium">Received Amount</p>
                         <p class="card-header-text-2">$1325.26</p>
                       </div>
                     </div>
                     <div class="col-3">
                       <div class="card shadow-none border-light-2 py-2 px-3">
-                        <p class="card-header-text-1 fw-medium">
-                          Unpaid Collection
-                        </p>
+                        <p class="card-header-text-1 fw-medium">Unpaid Collection</p>
                         <p class="card-header-text-2">$1025.35</p>
                       </div>
                     </div>
                     <div class="col-3">
                       <div class="card shadow-none border-light-2 py-2 px-3">
-                        <p class="card-header-text-1 fw-medium">
-                          Paid Collection
-                        </p>
+                        <p class="card-header-text-1 fw-medium">Paid Collection</p>
                         <p class="card-header-text-2">$1025.35</p>
                       </div>
                     </div>
@@ -1603,9 +1554,7 @@
                       <td>15 Jan 2025<br />10:30 pm</td>
                       <td>Approximate Arrival<br />11:30 pm, Today</td>
                       <td>
-                        <span class="text-blue-1 fw-semibold"
-                          >Pending Order</span
-                        >
+                        <span class="text-blue-1 fw-semibold">Pending Order</span>
                       </td>
                     </tr>
                   </tbody>
@@ -1616,33 +1565,25 @@
                   <div class="row g-2 mt-0">
                     <div class="col-3">
                       <div class="card shadow-none border-light-2 py-2 px-3">
-                        <p class="card-header-text-1 fw-medium">
-                          Sold Quantity
-                        </p>
+                        <p class="card-header-text-1 fw-medium">Sold Quantity</p>
                         <p class="card-header-text-2">2.36g</p>
                       </div>
                     </div>
                     <div class="col-3">
                       <div class="card shadow-none border-light-2 py-2 px-3">
-                        <p class="card-header-text-1 fw-medium">
-                          Received Amount
-                        </p>
+                        <p class="card-header-text-1 fw-medium">Received Amount</p>
                         <p class="card-header-text-2">$1325.26</p>
                       </div>
                     </div>
                     <div class="col-3">
                       <div class="card shadow-none border-light-2 py-2 px-3">
-                        <p class="card-header-text-1 fw-medium">
-                          Unpaid Collection
-                        </p>
+                        <p class="card-header-text-1 fw-medium">Unpaid Collection</p>
                         <p class="card-header-text-2">$1025.35</p>
                       </div>
                     </div>
                     <div class="col-3">
                       <div class="card shadow-none border-light-2 py-2 px-3">
-                        <p class="card-header-text-1 fw-medium">
-                          Paid Collection
-                        </p>
+                        <p class="card-header-text-1 fw-medium">Paid Collection</p>
                         <p class="card-header-text-2">$1025.35</p>
                       </div>
                     </div>
@@ -1806,9 +1747,7 @@
                       <td>15 Jan 2025<br />10:30 pm</td>
                       <td>Approximate Arrival<br />11:30 pm, Today</td>
                       <td>
-                        <span class="text-blue-1 fw-semibold"
-                          >Pending Delay</span
-                        >
+                        <span class="text-blue-1 fw-semibold">Pending Delay</span>
                       </td>
                     </tr>
                   </tbody>
@@ -1819,33 +1758,25 @@
                   <div class="row g-2 mt-0">
                     <div class="col-3">
                       <div class="card shadow-none border-light-2 py-2 px-3">
-                        <p class="card-header-text-1 fw-medium">
-                          Sold Quantity
-                        </p>
+                        <p class="card-header-text-1 fw-medium">Sold Quantity</p>
                         <p class="card-header-text-2">2.36g</p>
                       </div>
                     </div>
                     <div class="col-3">
                       <div class="card shadow-none border-light-2 py-2 px-3">
-                        <p class="card-header-text-1 fw-medium">
-                          Received Amount
-                        </p>
+                        <p class="card-header-text-1 fw-medium">Received Amount</p>
                         <p class="card-header-text-2">$1325.26</p>
                       </div>
                     </div>
                     <div class="col-3">
                       <div class="card shadow-none border-light-2 py-2 px-3">
-                        <p class="card-header-text-1 fw-medium">
-                          Unpaid Collection
-                        </p>
+                        <p class="card-header-text-1 fw-medium">Unpaid Collection</p>
                         <p class="card-header-text-2">$1025.35</p>
                       </div>
                     </div>
                     <div class="col-3">
                       <div class="card shadow-none border-light-2 py-2 px-3">
-                        <p class="card-header-text-1 fw-medium">
-                          Paid Collection
-                        </p>
+                        <p class="card-header-text-1 fw-medium">Paid Collection</p>
                         <p class="card-header-text-2">$1025.35</p>
                       </div>
                     </div>
@@ -2009,9 +1940,7 @@
                       <td>15 Jan 2025<br />10:30 pm</td>
                       <td>Approximate Arrival<br />11:30 pm, Today</td>
                       <td>
-                        <span class="text-blue-1 fw-semibold"
-                          >Pending Collection</span
-                        >
+                        <span class="text-blue-1 fw-semibold">Pending Collection</span>
                       </td>
                     </tr>
                   </tbody>
@@ -2022,33 +1951,25 @@
                   <div class="row g-2 mt-0">
                     <div class="col-3">
                       <div class="card shadow-none border-light-2 py-2 px-3">
-                        <p class="card-header-text-1 fw-medium">
-                          Sold Quantity
-                        </p>
+                        <p class="card-header-text-1 fw-medium">Sold Quantity</p>
                         <p class="card-header-text-2">2.36g</p>
                       </div>
                     </div>
                     <div class="col-3">
                       <div class="card shadow-none border-light-2 py-2 px-3">
-                        <p class="card-header-text-1 fw-medium">
-                          Received Amount
-                        </p>
+                        <p class="card-header-text-1 fw-medium">Received Amount</p>
                         <p class="card-header-text-2">$1325.26</p>
                       </div>
                     </div>
                     <div class="col-3">
                       <div class="card shadow-none border-light-2 py-2 px-3">
-                        <p class="card-header-text-1 fw-medium">
-                          Unpaid Collection
-                        </p>
+                        <p class="card-header-text-1 fw-medium">Unpaid Collection</p>
                         <p class="card-header-text-2">$1025.35</p>
                       </div>
                     </div>
                     <div class="col-3">
                       <div class="card shadow-none border-light-2 py-2 px-3">
-                        <p class="card-header-text-1 fw-medium">
-                          Paid Collection
-                        </p>
+                        <p class="card-header-text-1 fw-medium">Paid Collection</p>
                         <p class="card-header-text-2">$1025.35</p>
                       </div>
                     </div>
@@ -2212,9 +2133,7 @@
                       <td>15 Jan 2025<br />10:30 pm</td>
                       <td>Approximate Arrival<br />11:30 pm, Today</td>
                       <td>
-                        <span class="text-blue-1 fw-semibold"
-                          >Pending Roll-over</span
-                        >
+                        <span class="text-blue-1 fw-semibold">Pending Roll-over</span>
                       </td>
                     </tr>
                   </tbody>
@@ -2225,33 +2144,25 @@
                   <div class="row g-2 mt-0">
                     <div class="col-3">
                       <div class="card shadow-none border-light-2 py-2 px-3">
-                        <p class="card-header-text-1 fw-medium">
-                          Sold Quantity
-                        </p>
+                        <p class="card-header-text-1 fw-medium">Sold Quantity</p>
                         <p class="card-header-text-2">2.36g</p>
                       </div>
                     </div>
                     <div class="col-3">
                       <div class="card shadow-none border-light-2 py-2 px-3">
-                        <p class="card-header-text-1 fw-medium">
-                          Received Amount
-                        </p>
+                        <p class="card-header-text-1 fw-medium">Received Amount</p>
                         <p class="card-header-text-2">$1325.26</p>
                       </div>
                     </div>
                     <div class="col-3">
                       <div class="card shadow-none border-light-2 py-2 px-3">
-                        <p class="card-header-text-1 fw-medium">
-                          Unpaid Collection
-                        </p>
+                        <p class="card-header-text-1 fw-medium">Unpaid Collection</p>
                         <p class="card-header-text-2">$1025.35</p>
                       </div>
                     </div>
                     <div class="col-3">
                       <div class="card shadow-none border-light-2 py-2 px-3">
-                        <p class="card-header-text-1 fw-medium">
-                          Paid Collection
-                        </p>
+                        <p class="card-header-text-1 fw-medium">Paid Collection</p>
                         <p class="card-header-text-2">$1025.35</p>
                       </div>
                     </div>
@@ -2406,9 +2317,7 @@
                       <td>15 Jan 2025<br />10:30 pm</td>
                       <td>Approximate Arrival<br />11:30 pm, Today</td>
                       <td>
-                        <span class="text-green-1 fw-semibold"
-                          >Delivered Delayed</span
-                        >
+                        <span class="text-green-1 fw-semibold">Delivered Delayed</span>
                       </td>
                     </tr>
                   </tbody>
@@ -2419,33 +2328,25 @@
                   <div class="row g-2 mt-0">
                     <div class="col-3">
                       <div class="card shadow-none border-light-2 py-2 px-3">
-                        <p class="card-header-text-1 fw-medium">
-                          Sold Quantity
-                        </p>
+                        <p class="card-header-text-1 fw-medium">Sold Quantity</p>
                         <p class="card-header-text-2">2.36g</p>
                       </div>
                     </div>
                     <div class="col-3">
                       <div class="card shadow-none border-light-2 py-2 px-3">
-                        <p class="card-header-text-1 fw-medium">
-                          Received Amount
-                        </p>
+                        <p class="card-header-text-1 fw-medium">Received Amount</p>
                         <p class="card-header-text-2">$1325.26</p>
                       </div>
                     </div>
                     <div class="col-3">
                       <div class="card shadow-none border-light-2 py-2 px-3">
-                        <p class="card-header-text-1 fw-medium">
-                          Unpaid Collection
-                        </p>
+                        <p class="card-header-text-1 fw-medium">Unpaid Collection</p>
                         <p class="card-header-text-2">$1025.35</p>
                       </div>
                     </div>
                     <div class="col-3">
                       <div class="card shadow-none border-light-2 py-2 px-3">
-                        <p class="card-header-text-1 fw-medium">
-                          Paid Collection
-                        </p>
+                        <p class="card-header-text-1 fw-medium">Paid Collection</p>
                         <p class="card-header-text-2">$1025.35</p>
                       </div>
                     </div>
@@ -2588,9 +2489,7 @@
                       <td>15 Jan 2025<br />10:30 pm</td>
                       <td>Approximate Arrival<br />11:30 pm, Today</td>
                       <td>
-                        <span class="text-green-1 fw-semibold"
-                          >Delivered Roll-over</span
-                        >
+                        <span class="text-green-1 fw-semibold">Delivered Roll-over</span>
                       </td>
                     </tr>
                   </tbody>
@@ -2601,33 +2500,25 @@
                   <div class="row g-2 mt-0">
                     <div class="col-3">
                       <div class="card shadow-none border-light-2 py-2 px-3">
-                        <p class="card-header-text-1 fw-medium">
-                          Sold Quantity
-                        </p>
+                        <p class="card-header-text-1 fw-medium">Sold Quantity</p>
                         <p class="card-header-text-2">2.36g</p>
                       </div>
                     </div>
                     <div class="col-3">
                       <div class="card shadow-none border-light-2 py-2 px-3">
-                        <p class="card-header-text-1 fw-medium">
-                          Received Amount
-                        </p>
+                        <p class="card-header-text-1 fw-medium">Received Amount</p>
                         <p class="card-header-text-2">$1325.26</p>
                       </div>
                     </div>
                     <div class="col-3">
                       <div class="card shadow-none border-light-2 py-2 px-3">
-                        <p class="card-header-text-1 fw-medium">
-                          Unpaid Collection
-                        </p>
+                        <p class="card-header-text-1 fw-medium">Unpaid Collection</p>
                         <p class="card-header-text-2">$1025.35</p>
                       </div>
                     </div>
                     <div class="col-3">
                       <div class="card shadow-none border-light-2 py-2 px-3">
-                        <p class="card-header-text-1 fw-medium">
-                          Paid Collection
-                        </p>
+                        <p class="card-header-text-1 fw-medium">Paid Collection</p>
                         <p class="card-header-text-2">$1025.35</p>
                       </div>
                     </div>
@@ -2736,8 +2627,8 @@
               </div>
               <span
                 class="badge badge-red-1 w-100 py-2 my-2 rounded-2 text-start fw-medium"
-                >This order has been cancelled because the requested item is out
-                of stock.</span
+                >This order has been cancelled because the requested item is out of
+                stock.</span
               >
               <div class="cc-body-1 ad-to-table-holder">
                 <table class="display nowrap orders-table cuotable">
@@ -2775,9 +2666,7 @@
                       <td>15 Jan 2025<br />10:30 pm</td>
                       <td>11:30 pm, 14 Dec 2024</td>
                       <td>
-                        <span class="text-red-1 fw-semibold"
-                          >Cancelled by Driver</span
-                        >
+                        <span class="text-red-1 fw-semibold">Cancelled by Driver</span>
                       </td>
                     </tr>
                   </tbody>
@@ -2788,33 +2677,25 @@
                   <div class="row g-2 mt-0">
                     <div class="col-3">
                       <div class="card shadow-none border-light-2 py-2 px-3">
-                        <p class="card-header-text-1 fw-medium">
-                          Sold Quantity
-                        </p>
+                        <p class="card-header-text-1 fw-medium">Sold Quantity</p>
                         <p class="card-header-text-2">2.36g</p>
                       </div>
                     </div>
                     <div class="col-3">
                       <div class="card shadow-none border-light-2 py-2 px-3">
-                        <p class="card-header-text-1 fw-medium">
-                          Received Amount
-                        </p>
+                        <p class="card-header-text-1 fw-medium">Received Amount</p>
                         <p class="card-header-text-2">$1325.26</p>
                       </div>
                     </div>
                     <div class="col-3">
                       <div class="card shadow-none border-light-2 py-2 px-3">
-                        <p class="card-header-text-1 fw-medium">
-                          Unpaid Collection
-                        </p>
+                        <p class="card-header-text-1 fw-medium">Unpaid Collection</p>
                         <p class="card-header-text-2">$1025.35</p>
                       </div>
                     </div>
                     <div class="col-3">
                       <div class="card shadow-none border-light-2 py-2 px-3">
-                        <p class="card-header-text-1 fw-medium">
-                          Paid Collection
-                        </p>
+                        <p class="card-header-text-1 fw-medium">Paid Collection</p>
                         <p class="card-header-text-2">$1025.35</p>
                       </div>
                     </div>
@@ -2923,8 +2804,8 @@
               </div>
               <span
                 class="badge badge-red-1 w-100 py-2 my-2 rounded-2 text-start fw-medium"
-                >This order has been cancelled because the requested item is out
-                of stock.</span
+                >This order has been cancelled because the requested item is out of
+                stock.</span
               >
               <div class="cc-body-1 ad-to-table-holder">
                 <table class="display nowrap orders-table cuotable">
@@ -2975,33 +2856,25 @@
                   <div class="row g-2 mt-0">
                     <div class="col-3">
                       <div class="card shadow-none border-light-2 py-2 px-3">
-                        <p class="card-header-text-1 fw-medium">
-                          Sold Quantity
-                        </p>
+                        <p class="card-header-text-1 fw-medium">Sold Quantity</p>
                         <p class="card-header-text-2">2.36g</p>
                       </div>
                     </div>
                     <div class="col-3">
                       <div class="card shadow-none border-light-2 py-2 px-3">
-                        <p class="card-header-text-1 fw-medium">
-                          Received Amount
-                        </p>
+                        <p class="card-header-text-1 fw-medium">Received Amount</p>
                         <p class="card-header-text-2">$1325.26</p>
                       </div>
                     </div>
                     <div class="col-3">
                       <div class="card shadow-none border-light-2 py-2 px-3">
-                        <p class="card-header-text-1 fw-medium">
-                          Unpaid Collection
-                        </p>
+                        <p class="card-header-text-1 fw-medium">Unpaid Collection</p>
                         <p class="card-header-text-2">$1025.35</p>
                       </div>
                     </div>
                     <div class="col-3">
                       <div class="card shadow-none border-light-2 py-2 px-3">
-                        <p class="card-header-text-1 fw-medium">
-                          Paid Collection
-                        </p>
+                        <p class="card-header-text-1 fw-medium">Paid Collection</p>
                         <p class="card-header-text-2">$1025.35</p>
                       </div>
                     </div>
@@ -3110,8 +2983,8 @@
               </div>
               <span
                 class="badge badge-red-1 w-100 py-2 my-2 rounded-2 text-start fw-medium"
-                >This order has been cancelled because the requested item is out
-                of stock.</span
+                >This order has been cancelled because the requested item is out of
+                stock.</span
               >
               <div class="cc-body-1 ad-to-table-holder">
                 <table class="display nowrap orders-table cuotable">
@@ -3149,9 +3022,7 @@
                       <td>15 Jan 2025<br />10:30 pm</td>
                       <td>11:30 pm, 14 Dec 2024</td>
                       <td>
-                        <span class="text-red-1 fw-semibold"
-                          >Cancelled by Master</span
-                        >
+                        <span class="text-red-1 fw-semibold">Cancelled by Master</span>
                       </td>
                     </tr>
                   </tbody>
@@ -3162,33 +3033,25 @@
                   <div class="row g-2 mt-0">
                     <div class="col-3">
                       <div class="card shadow-none border-light-2 py-2 px-3">
-                        <p class="card-header-text-1 fw-medium">
-                          Sold Quantity
-                        </p>
+                        <p class="card-header-text-1 fw-medium">Sold Quantity</p>
                         <p class="card-header-text-2">2.36g</p>
                       </div>
                     </div>
                     <div class="col-3">
                       <div class="card shadow-none border-light-2 py-2 px-3">
-                        <p class="card-header-text-1 fw-medium">
-                          Received Amount
-                        </p>
+                        <p class="card-header-text-1 fw-medium">Received Amount</p>
                         <p class="card-header-text-2">$1325.26</p>
                       </div>
                     </div>
                     <div class="col-3">
                       <div class="card shadow-none border-light-2 py-2 px-3">
-                        <p class="card-header-text-1 fw-medium">
-                          Unpaid Collection
-                        </p>
+                        <p class="card-header-text-1 fw-medium">Unpaid Collection</p>
                         <p class="card-header-text-2">$1025.35</p>
                       </div>
                     </div>
                     <div class="col-3">
                       <div class="card shadow-none border-light-2 py-2 px-3">
-                        <p class="card-header-text-1 fw-medium">
-                          Paid Collection
-                        </p>
+                        <p class="card-header-text-1 fw-medium">Paid Collection</p>
                         <p class="card-header-text-2">$1025.35</p>
                       </div>
                     </div>
@@ -3248,17 +3111,13 @@
             <div class="row">
               <div class="col-md-6">
                 <div class="badge badge-green-1 d-block rounded-2 p-3">
-                  <p class="text-1 fw-semibold text-green-1 mb-2">
-                    Online Time
-                  </p>
+                  <p class="text-1 fw-semibold text-green-1 mb-2">Online Time</p>
                   <p class="text-2 fw-bold text-green-1">112.5 hrs</p>
                 </div>
               </div>
               <div class="col-md-6">
                 <div class="badge badge-orange-1 d-block rounded-2 p-3">
-                  <p class="text-1 fw-semibold text-orange-1 mb-2">
-                    Offline Time
-                  </p>
+                  <p class="text-1 fw-semibold text-orange-1 mb-2">Offline Time</p>
                   <p class="text-2 fw-bold text-orange-1">30 hrs</p>
                 </div>
               </div>
@@ -3508,9 +3367,7 @@
           >
             <div class="row">
               <div class="col-md-10">
-                <p class="text-1 fw-medium">
-                  Product-F added - 12 Dec 2023 at 9:30 pm
-                </p>
+                <p class="text-1 fw-medium">Product-F added - 12 Dec 2023 at 9:30 pm</p>
               </div>
               <div class="col-md-2 text-end">
                 <p class="text-1 fw-bold">10 kg</p>
@@ -3519,9 +3376,7 @@
             <hr />
             <div class="row">
               <div class="col-md-10">
-                <p class="text-1 fw-medium">
-                  Product-G added - 11 Dec 2023 at 9:30 pm
-                </p>
+                <p class="text-1 fw-medium">Product-G added - 11 Dec 2023 at 9:30 pm</p>
               </div>
               <div class="col-md-2 text-end">
                 <p class="text-1 fw-bold">23 kg</p>
@@ -3530,9 +3385,7 @@
             <hr />
             <div class="row">
               <div class="col-md-10">
-                <p class="text-1 fw-medium">
-                  Product-H added - 10 Dec 2023 at 9:30 pm
-                </p>
+                <p class="text-1 fw-medium">Product-H added - 10 Dec 2023 at 9:30 pm</p>
               </div>
               <div class="col-md-2 text-end">
                 <p class="text-1 fw-bold">9 kg</p>
@@ -3541,9 +3394,7 @@
             <hr />
             <div class="row">
               <div class="col-md-10">
-                <p class="text-1 fw-medium">
-                  Product-K added - 08 Dec 2023 at 9:30 pm
-                </p>
+                <p class="text-1 fw-medium">Product-K added - 08 Dec 2023 at 9:30 pm</p>
               </div>
               <div class="col-md-2 text-end">
                 <p class="text-1 fw-bold">11 kg</p>
@@ -3552,9 +3403,7 @@
             <hr />
             <div class="row">
               <div class="col-md-10">
-                <p class="text-1 fw-medium">
-                  Product-F added - 04 Dec 2023 at 9:30 pm
-                </p>
+                <p class="text-1 fw-medium">Product-F added - 04 Dec 2023 at 9:30 pm</p>
               </div>
               <div class="col-md-2 text-end">
                 <p class="text-1 fw-bold">12 kg</p>
@@ -3563,9 +3412,7 @@
             <hr />
             <div class="row">
               <div class="col-md-10">
-                <p class="text-1 fw-medium">
-                  Product-F added - 02 Dec 2023 at 9:30 pm
-                </p>
+                <p class="text-1 fw-medium">Product-F added - 02 Dec 2023 at 9:30 pm</p>
               </div>
               <div class="col-md-2 text-end">
                 <p class="text-1 fw-bold">20 kg</p>
@@ -3579,10 +3426,7 @@
 
     <div class="di-slider">
       <div class="di-header mb-3 justify-content-start">
-        <a
-          href="all-orders.php"
-          title="View All Orders"
-          class="di-title-1 line-height-1"
+        <a href="all-orders.php" title="View All Orders" class="di-title-1 line-height-1"
           >#302012</a
         >
         <a
@@ -3609,11 +3453,7 @@
           </div>
           <div class="di-dr-cntnt-holder">
             <select id="drivers-select" class="oi-di-dropdown w-auto">
-              <option
-                value="2"
-                data-dp="/images/dp-2.webp"
-                data-status="offline"
-              >
+              <option value="2" data-dp="/images/dp-2.webp" data-status="offline">
                 Driver 2
               </option>
               <option value="1" data-dp="/images/dp-1.webp" data-status="online">
@@ -3650,7 +3490,8 @@
                     stroke-width="1.5"
                     stroke-linecap="round"
                     stroke-linejoin="round"
-                  /></svg>View Profile
+                  /></svg
+                >View Profile
               </a>
             </div>
           </div>
@@ -3696,7 +3537,8 @@
               <path
                 d="M3.13487 8.52236C2.50736 8.60914 1.83312 8.99633 1.41923 9.50701C1.21896 9.75067 0.978638 10.2246 0.891855 10.5351C0.801733 10.8655 0.811747 11.8301 0.911882 12.3008C1.02203 12.8181 1.16222 13.222 1.37918 13.6526C2.17024 15.2147 3.7023 16.2795 5.43797 16.4764C5.60486 16.4931 6.53945 16.5098 7.55749 16.5098L9.3766 16.5064L9.27647 16.4363C9.03948 16.2694 8.3619 15.5451 8.16163 15.2414C7.08018 13.6192 6.92998 11.6532 7.75776 9.91756C7.92799 9.56376 8.3085 8.99299 8.54548 8.73598C8.64562 8.62917 8.72573 8.53237 8.72573 8.51902C8.72573 8.49565 3.29843 8.49899 3.13487 8.52236Z"
                 fill="white"
-              /></svg>Suspend Driver
+              /></svg
+            >Suspend Driver
           </button>
         </div>
         <div class="oi-dr-sus-rsnsholder w-100 my-2 d-none">
@@ -3810,9 +3652,7 @@
                   </select>
                 </div>
               </div>
-              <a href="javascript:" class="oi-oq-editor"
-                ><i class="fas fa-pencil"></i
-              ></a>
+              <a href="javascript:" class="oi-oq-editor"><i class="fas fa-pencil"></i></a>
             </div>
           </div>
           <div class="col-3">
@@ -3936,12 +3776,8 @@
             </div>
           </div>
         </div>
-        <button class="btn-red-1 w-100 mt-3 co-actions-nav">
-          Cancel Order
-        </button>
-        <div
-          class="co-actions position-relative bg-light rounded-3 p-2 w-100 mt-3"
-        >
+        <button class="btn-red-1 w-100 mt-3 co-actions-nav">Cancel Order</button>
+        <div class="co-actions position-relative bg-light rounded-3 p-2 w-100 mt-3">
           <div class="cd-by-selections mb-2">
             <div class="md-checkbox md-checkbox-green position-relative">
               <input id="co-by-1" type="radio" value="1" name="radio-group" />
@@ -3952,13 +3788,7 @@
               <label for="co-by-2">By Driver</label>
             </div>
             <div class="md-checkbox md-checkbox-green position-relative">
-              <input
-                id="co-by-3"
-                type="radio"
-                value="3"
-                name="radio-group"
-                checked
-              />
+              <input id="co-by-3" type="radio" value="3" name="radio-group" checked />
               <label for="co-by-3">By Client</label>
             </div>
             <div class="md-checkbox md-checkbox-green position-relative">
@@ -3989,11 +3819,7 @@
       </div>
       <div class="di-card-2 mb-3 p-3">
         <div class="pd-item-1">
-          <a
-            href="javascript:"
-            class="pd-item-opener"
-            title="Click for More Info"
-          >
+          <a href="javascript:" class="pd-item-opener" title="Click for More Info">
             <div class="pd-item-icon-holder">
               <img
                 src="/images/delivery-Bagde-1.svg"
@@ -4013,20 +3839,11 @@
             class="pd-item-chat-opener inorderchatopener"
             title="Chat With Driver"
           >
-            <img
-              src="/images/chat-icon.svg"
-              width="18"
-              height="18"
-              alt="Chat Icon"
-            />
+            <img src="/images/chat-icon.svg" width="18" height="18" alt="Chat Icon" />
           </a>
         </div>
         <div class="pd-item-1">
-          <a
-            href="javascript:"
-            class="pd-item-opener"
-            title="Click for More Info"
-          >
+          <a href="javascript:" class="pd-item-opener" title="Click for More Info">
             <div class="pd-item-icon-holder">
               <img
                 src="/images/delivery-Bagde-1.svg"
@@ -4046,20 +3863,11 @@
             class="pd-item-chat-opener inorderchatopener"
             title="Chat With Driver"
           >
-            <img
-              src="/images/chat-icon.svg"
-              width="18"
-              height="18"
-              alt="Chat Icon"
-            />
+            <img src="/images/chat-icon.svg" width="18" height="18" alt="Chat Icon" />
           </a>
         </div>
         <div class="pd-item-1">
-          <a
-            href="javascript:"
-            class="pd-item-opener"
-            title="Click for More Info"
-          >
+          <a href="javascript:" class="pd-item-opener" title="Click for More Info">
             <div class="pd-item-icon-holder">
               <img
                 src="/images/delivery-Bagde-1.svg"
@@ -4079,20 +3887,11 @@
             class="pd-item-chat-opener inorderchatopener"
             title="Chat With Driver"
           >
-            <img
-              src="/images/chat-icon.svg"
-              width="18"
-              height="18"
-              alt="Chat Icon"
-            />
+            <img src="/images/chat-icon.svg" width="18" height="18" alt="Chat Icon" />
           </a>
         </div>
         <div class="pd-item-1">
-          <a
-            href="javascript:"
-            class="pd-item-opener"
-            title="Click for More Info"
-          >
+          <a href="javascript:" class="pd-item-opener" title="Click for More Info">
             <div class="pd-item-icon-holder">
               <img
                 src="/images/delivery-Bagde-1.svg"
@@ -4112,20 +3911,11 @@
             class="pd-item-chat-opener inorderchatopener"
             title="Chat With Driver"
           >
-            <img
-              src="/images/chat-icon.svg"
-              width="18"
-              height="18"
-              alt="Chat Icon"
-            />
+            <img src="/images/chat-icon.svg" width="18" height="18" alt="Chat Icon" />
           </a>
         </div>
         <div class="pd-item-1">
-          <a
-            href="javascript:"
-            class="pd-item-opener"
-            title="Click for More Info"
-          >
+          <a href="javascript:" class="pd-item-opener" title="Click for More Info">
             <div class="pd-item-icon-holder">
               <img
                 src="/images/delivery-Bagde-1.svg"
@@ -4145,18 +3935,11 @@
             class="pd-item-chat-opener inorderchatopener"
             title="Chat With Driver"
           >
-            <img
-              src="/images/chat-icon.svg"
-              width="18"
-              height="18"
-              alt="Chat Icon"
-            />
+            <img src="/images/chat-icon.svg" width="18" height="18" alt="Chat Icon" />
           </a>
         </div>
       </div>
-      <a
-        href="add-order.php"
-        class="btn-blue-1 text-center d-table mx-auto px-3"
+      <a href="add-order.php" class="btn-blue-1 text-center d-table mx-auto px-3"
         ><i class="fas fa-plus me-1"></i>Add More</a
       >
     </div>
@@ -4167,9 +3950,7 @@
             <p class="co-title-1">Edit Order</p>
           </div>
           <div class="col-md-6 text-end">
-            <a
-              href="javascript:"
-              class="co-closer btn-bordered-1 me-2 d-inline-block"
+            <a href="javascript:" class="co-closer btn-bordered-1 me-2 d-inline-block"
               ><i class="fas fa-times me-1"></i> Close</a
             >
             <a href="javascript:" class="co-closer btn-blue-1 d-inline-block"
@@ -4722,11 +4503,7 @@
         </div>
         <div class="col flex-grow-1 prod-selector-col">
           <div class="prod-selector-col-inner">
-            <input
-              type="checkbox"
-              name="prodselector"
-              class="prod-selector-input"
-            />
+            <input type="checkbox" name="prodselector" class="prod-selector-input" />
             <label for="" class="prod-selector-label"
               ><i class="fas fa-check me-1"></i> Product H</label
             >
@@ -4734,11 +4511,7 @@
         </div>
         <div class="col flex-grow-1 prod-selector-col">
           <div class="prod-selector-col-inner">
-            <input
-              type="checkbox"
-              name="prodselector"
-              class="prod-selector-input"
-            />
+            <input type="checkbox" name="prodselector" class="prod-selector-input" />
             <label for="" class="prod-selector-label"
               ><i class="fas fa-check me-1"></i> Product K</label
             >
@@ -4748,20 +4521,13 @@
       <div class="row g-3">
         <div class="col-md-6">
           <label class="ado-package-item" for="checkmark1">
-            <input
-              type="checkbox"
-              name=""
-              id="checkmark1"
-              class="ado-package-check"
-            />
+            <input type="checkbox" name="" id="checkmark1" class="ado-package-check" />
             <div class="ado-package-item-left"></div>
             <div class="ado-package-item-center">
               <p class="ado-package-price">$50</p>
             </div>
             <div class="ado-package-item-right">
-              <a
-                href="javascript:"
-                class="ado-package-btn-1 ado-package-btn-1-decrease"
+              <a href="javascript:" class="ado-package-btn-1 ado-package-btn-1-decrease"
                 ><i class="fas fa-minus"></i
               ></a>
               <div class="input-group ado-package-item-input-group">
@@ -4779,9 +4545,7 @@
                   <option value="kg">kg</option>
                 </select>
               </div>
-              <a
-                href="javascript:"
-                class="ado-package-btn-1 ado-package-btn-1-increase"
+              <a href="javascript:" class="ado-package-btn-1 ado-package-btn-1-increase"
                 ><i class="fas fa-plus"></i
               ></a>
             </div>
@@ -4789,20 +4553,13 @@
         </div>
         <div class="col-md-6">
           <label class="ado-package-item" for="checkmark2">
-            <input
-              type="checkbox"
-              name=""
-              id="checkmark2"
-              class="ado-package-check"
-            />
+            <input type="checkbox" name="" id="checkmark2" class="ado-package-check" />
             <div class="ado-package-item-left"></div>
             <div class="ado-package-item-center">
               <p class="ado-package-price">$100</p>
             </div>
             <div class="ado-package-item-right">
-              <a
-                href="javascript:"
-                class="ado-package-btn-1 ado-package-btn-1-decrease"
+              <a href="javascript:" class="ado-package-btn-1 ado-package-btn-1-decrease"
                 ><i class="fas fa-minus"></i
               ></a>
               <div class="input-group ado-package-item-input-group">
@@ -4820,9 +4577,7 @@
                   <option value="kg" selected="">kg</option>
                 </select>
               </div>
-              <a
-                href="javascript:"
-                class="ado-package-btn-1 ado-package-btn-1-increase"
+              <a href="javascript:" class="ado-package-btn-1 ado-package-btn-1-increase"
                 ><i class="fas fa-plus"></i
               ></a>
             </div>
@@ -4830,12 +4585,7 @@
         </div>
         <div class="col-md-6">
           <label class="ado-package-item" for="checkmark3">
-            <input
-              type="checkbox"
-              name=""
-              id="checkmark3"
-              class="ado-package-check"
-            />
+            <input type="checkbox" name="" id="checkmark3" class="ado-package-check" />
             <div class="ado-package-item-left"></div>
             <div class="ado-package-item-center">
               <p class="ado-package-price">$300</p>
@@ -4844,9 +4594,7 @@
               >
             </div>
             <div class="ado-package-item-right">
-              <a
-                href="javascript:"
-                class="ado-package-btn-1 ado-package-btn-1-decrease"
+              <a href="javascript:" class="ado-package-btn-1 ado-package-btn-1-decrease"
                 ><i class="fas fa-minus"></i
               ></a>
               <div class="input-group ado-package-item-input-group">
@@ -4864,9 +4612,7 @@
                   <option value="kg" selected="">kg</option>
                 </select>
               </div>
-              <a
-                href="javascript:"
-                class="ado-package-btn-1 ado-package-btn-1-increase"
+              <a href="javascript:" class="ado-package-btn-1 ado-package-btn-1-increase"
                 ><i class="fas fa-plus"></i
               ></a>
             </div>
@@ -4874,23 +4620,14 @@
         </div>
         <div class="col-md-6">
           <label class="ado-package-item" for="checkmark4">
-            <input
-              type="checkbox"
-              name=""
-              id="checkmark4"
-              class="ado-package-check"
-            />
+            <input type="checkbox" name="" id="checkmark4" class="ado-package-check" />
             <div class="ado-package-item-left"></div>
             <div class="ado-package-item-center">
               <p class="ado-package-price">$500</p>
-              <small class="fw-semibold mt-1 d-table"
-                >typically 7 x 0.90g</small
-              >
+              <small class="fw-semibold mt-1 d-table">typically 7 x 0.90g</small>
             </div>
             <div class="ado-package-item-right">
-              <a
-                href="javascript:"
-                class="ado-package-btn-1 ado-package-btn-1-decrease"
+              <a href="javascript:" class="ado-package-btn-1 ado-package-btn-1-decrease"
                 ><i class="fas fa-minus"></i
               ></a>
               <div class="input-group ado-package-item-input-group">
@@ -4908,9 +4645,7 @@
                   <option value="kg" selected="">kg</option>
                 </select>
               </div>
-              <a
-                href="javascript:"
-                class="ado-package-btn-1 ado-package-btn-1-increase"
+              <a href="javascript:" class="ado-package-btn-1 ado-package-btn-1-increase"
                 ><i class="fas fa-plus"></i
               ></a>
             </div>
@@ -4920,12 +4655,7 @@
       <p class="co-title-2 mt-4 mb-2">Drivers</p>
       <div class="ado-drivers-list">
         <label for="drcheckmark1" class="ado-driver-item">
-          <input
-            type="checkbox"
-            name=""
-            id="drcheckmark1"
-            class="ado-driver-check"
-          />
+          <input type="checkbox" name="" id="drcheckmark1" class="ado-driver-check" />
           <div class="ado-driver-item-left">
             <div class="ado-driver-dp-holder">
               <img
@@ -4940,24 +4670,15 @@
               <p class="ado-driver-name1 mb-1">
                 Driver 1 <span class="badge badge-green-1 ms-2">Available</span>
               </p>
-              <p class="ado-driver-areacode1">
-                Area Code: <strong>M2N-3x1</strong>
-              </p>
+              <p class="ado-driver-areacode1">Area Code: <strong>M2N-3x1</strong></p>
             </div>
           </div>
           <div class="ado-driver-item-right text-end">
-            <p class="ado-driver-select-btn d-table text-center ms-auto">
-              Select
-            </p>
+            <p class="ado-driver-select-btn d-table text-center ms-auto">Select</p>
           </div>
         </label>
         <label for="drcheckmark2" class="ado-driver-item">
-          <input
-            type="checkbox"
-            name=""
-            id="drcheckmark2"
-            class="ado-driver-check"
-          />
+          <input type="checkbox" name="" id="drcheckmark2" class="ado-driver-check" />
           <div class="ado-driver-item-left">
             <div class="ado-driver-dp-holder">
               <img
@@ -4972,24 +4693,15 @@
               <p class="ado-driver-name1 mb-1">
                 Driver 2 <span class="badge badge-red-1 ms-2">Offline</span>
               </p>
-              <p class="ado-driver-areacode1">
-                Area Code: <strong>M2N-3x1</strong>
-              </p>
+              <p class="ado-driver-areacode1">Area Code: <strong>M2N-3x1</strong></p>
             </div>
           </div>
           <div class="ado-driver-item-right text-end">
-            <p class="ado-driver-select-btn d-table text-center ms-auto">
-              Select
-            </p>
+            <p class="ado-driver-select-btn d-table text-center ms-auto">Select</p>
           </div>
         </label>
         <label for="drcheckmark3" class="ado-driver-item">
-          <input
-            type="checkbox"
-            name=""
-            id="drcheckmark3"
-            class="ado-driver-check"
-          />
+          <input type="checkbox" name="" id="drcheckmark3" class="ado-driver-check" />
           <div class="ado-driver-item-left">
             <div class="ado-driver-dp-holder">
               <img
@@ -5005,24 +4717,15 @@
                 Driver 3
                 <span class="badge badge-orange-1 ms-2">In-progress</span>
               </p>
-              <p class="ado-driver-areacode1">
-                Area Code: <strong>M2N-3x1</strong>
-              </p>
+              <p class="ado-driver-areacode1">Area Code: <strong>M2N-3x1</strong></p>
             </div>
           </div>
           <div class="ado-driver-item-right text-end">
-            <p class="ado-driver-select-btn d-table text-center ms-auto">
-              Select
-            </p>
+            <p class="ado-driver-select-btn d-table text-center ms-auto">Select</p>
           </div>
         </label>
         <label for="drcheckmark4" class="ado-driver-item">
-          <input
-            type="checkbox"
-            name=""
-            id="drcheckmark4"
-            class="ado-driver-check"
-          />
+          <input type="checkbox" name="" id="drcheckmark4" class="ado-driver-check" />
           <div class="ado-driver-item-left">
             <div class="ado-driver-dp-holder">
               <img
@@ -5037,24 +4740,15 @@
               <p class="ado-driver-name1 mb-1">
                 Driver 4 <span class="badge badge-green-1 ms-2">Available</span>
               </p>
-              <p class="ado-driver-areacode1">
-                Area Code: <strong>M2N-3x1</strong>
-              </p>
+              <p class="ado-driver-areacode1">Area Code: <strong>M2N-3x1</strong></p>
             </div>
           </div>
           <div class="ado-driver-item-right text-end">
-            <p class="ado-driver-select-btn d-table text-center ms-auto">
-              Select
-            </p>
+            <p class="ado-driver-select-btn d-table text-center ms-auto">Select</p>
           </div>
         </label>
         <label for="drcheckmark5" class="ado-driver-item">
-          <input
-            type="checkbox"
-            name=""
-            id="drcheckmark5"
-            class="ado-driver-check"
-          />
+          <input type="checkbox" name="" id="drcheckmark5" class="ado-driver-check" />
           <div class="ado-driver-item-left">
             <div class="ado-driver-dp-holder">
               <img
@@ -5069,24 +4763,15 @@
               <p class="ado-driver-name1 mb-1">
                 Driver 5 <span class="badge badge-green-1 ms-2">Available</span>
               </p>
-              <p class="ado-driver-areacode1">
-                Area Code: <strong>M2N-3x1</strong>
-              </p>
+              <p class="ado-driver-areacode1">Area Code: <strong>M2N-3x1</strong></p>
             </div>
           </div>
           <div class="ado-driver-item-right text-end">
-            <p class="ado-driver-select-btn d-table text-center ms-auto">
-              Select
-            </p>
+            <p class="ado-driver-select-btn d-table text-center ms-auto">Select</p>
           </div>
         </label>
         <label for="drcheckmark6" class="ado-driver-item">
-          <input
-            type="checkbox"
-            name=""
-            id="drcheckmark6"
-            class="ado-driver-check"
-          />
+          <input type="checkbox" name="" id="drcheckmark6" class="ado-driver-check" />
           <div class="ado-driver-item-left">
             <div class="ado-driver-dp-holder">
               <img
@@ -5101,24 +4786,18 @@
               <p class="ado-driver-name1 mb-1">
                 Driver 6 <span class="badge badge-green-1 ms-2">Available</span>
               </p>
-              <p class="ado-driver-areacode1">
-                Area Code: <strong>M2N-3x1</strong>
-              </p>
+              <p class="ado-driver-areacode1">Area Code: <strong>M2N-3x1</strong></p>
             </div>
           </div>
           <div class="ado-driver-item-right text-end">
-            <p class="ado-driver-select-btn d-table text-center ms-auto">
-              Select
-            </p>
+            <p class="ado-driver-select-btn d-table text-center ms-auto">Select</p>
           </div>
         </label>
       </div>
       <div class="row align-items-center mt-4 mb-3">
         <div class="col-md-6"></div>
         <div class="col-md-6 text-end">
-          <a
-            href="javascript:"
-            class="co-closer btn-bordered-1 me-2 d-inline-block"
+          <a href="javascript:" class="co-closer btn-bordered-1 me-2 d-inline-block"
             ><i class="fas fa-times me-1"></i> Close</a
           >
           <a href="javascript:" class="co-closer btn-blue-1 d-inline-block"
@@ -5131,12 +4810,7 @@
       <div class="chat-slider-header">
         <div class="chat-p-holder">
           <div class="chat-p-dp-holder">
-            <img
-              src="/images/dp-1.webp"
-              alt="Driver Name"
-              width="40"
-              height="40"
-            />
+            <img src="/images/dp-1.webp" alt="Driver Name" width="40" height="40" />
           </div>
           <div class="chat-p-cntnt-holder">
             <p class="chat-p-text-1">Driver Name</p>
@@ -5162,10 +4836,7 @@
             aria-valuemax="100"
             style="height: 8px"
           >
-            <div
-              class="progress-bar rounded-4 bg-orange-1"
-              style="width: 70%"
-            ></div>
+            <div class="progress-bar rounded-4 bg-orange-1" style="width: 70%"></div>
           </div>
           <p class="order-status-text-1 opacity-50 mt-1">
             123 Main Street, Toronto, ON M5J 2N8
@@ -5203,15 +4874,13 @@
         </div>
         <div class="chat-conv-item">
           <p>
-            Hello! Your package is on its way and will reach you soon. Estimated
-            delivery time: 30 minutes.
+            Hello! Your package is on its way and will reach you soon. Estimated delivery
+            time: 30 minutes.
           </p>
           <p class="chat-conv-datetime">10:22 PM</p>
         </div>
         <div class="chat-conv-item chat-conv-item-sent">
-          <p>
-            Thank you for the update. Looking forward to receiving my package.
-          </p>
+          <p>Thank you for the update. Looking forward to receiving my package.</p>
           <p class="chat-conv-datetime">09:46 AM</p>
         </div>
       </div>
@@ -5220,11 +4889,7 @@
           <a href="javascript:" class="chat-emoji-opener"
             ><i class="fas fa-face-laugh"></i
           ></a>
-          <textarea
-            name=""
-            id=""
-            class="chat-input textareaautoresize"
-          ></textarea>
+          <textarea name="" id="" class="chat-input textareaautoresize"></textarea>
           <a href="javascript:" class="chat-attachment-opener"
             ><i class="fas fa-paperclip"></i
           ></a>
@@ -5260,9 +4925,7 @@
               class="dis-edit-closer btn-bordered-1 me-2 d-inline-block"
               ><i class="fas fa-times me-1"></i> Close</a
             >
-            <a
-              href="javascript:"
-              class="dis-edit-closer btn-blue-1 d-inline-block"
+            <a href="javascript:" class="dis-edit-closer btn-blue-1 d-inline-block"
               ><i class="fas fa-save me-1"></i> Save</a
             >
           </div>
@@ -5272,9 +4935,7 @@
       <div class="row">
         <div class="col-md-6">
           <div class="form-group mb-3">
-            <label class="fw-medium opacity-50 mb-1" for=""
-              >Dispatcher Name</label
-            >
+            <label class="fw-medium opacity-50 mb-1" for="">Dispatcher Name</label>
             <input
               type="text"
               class="form-control shadow-none"
@@ -5284,9 +4945,7 @@
         </div>
         <div class="col-md-6">
           <div class="form-group mb-3">
-            <label class="fw-medium opacity-50 mb-1" for=""
-              >Date of Birth</label
-            >
+            <label class="fw-medium opacity-50 mb-1" for="">Date of Birth</label>
             <input
               type="text"
               class="form-control shadow-none"
@@ -5308,9 +4967,7 @@
         </div>
         <div class="col-md-6">
           <div class="form-group mb-3">
-            <label class="fw-medium opacity-50 mb-1" for=""
-              >Email Address</label
-            >
+            <label class="fw-medium opacity-50 mb-1" for="">Email Address</label>
             <input
               type="email"
               class="form-control shadow-none"
@@ -5363,10 +5020,7 @@
         <div class="col-md-6">
           <div class="form-group mb-3">
             <label class="fw-medium opacity-50 mb-1" for="">Country</label>
-            <select
-              class="form-select shadow-none head-dr-dropdown"
-              id="discountry"
-            >
+            <select class="form-select shadow-none head-dr-dropdown" id="discountry">
               <option value="">Select Country</option>
               <option value="AF">Afghanistan</option>
               <option value="AL">Albania</option>
@@ -5569,10 +5223,7 @@
         <div class="col-md-6">
           <div class="form-group mb-3">
             <label class="fw-medium opacity-50 mb-1" for="">Province</label>
-            <select
-              class="form-select shadow-none head-dr-dropdown"
-              id="disprovince"
-            >
+            <select class="form-select shadow-none head-dr-dropdown" id="disprovince">
               <option value="">Select Province</option>
               <option value="AB">Alberta</option>
               <option value="BC">British Columbia</option>
@@ -5595,18 +5246,11 @@
       <div class="row">
         <div class="col-md-12">
           <div class="form-group mb-3">
-            <label class="fw-medium opacity-50 mb-1" for=""
-              >Select Working Days</label
-            >
+            <label class="fw-medium opacity-50 mb-1" for="">Select Working Days</label>
             <div class="row g-3">
               <div class="col-md-3 flex-grow-1">
                 <label class="swd-item" for="swdSunday">
-                  <input
-                    type="checkbox"
-                    name=""
-                    id="swdSunday"
-                    class="swd-check"
-                  />
+                  <input type="checkbox" name="" id="swdSunday" class="swd-check" />
                   <div class="swd-item-left"></div>
                   <div class="swd-item-right">
                     <p class="swd-item-text">Sunday</p>
@@ -5615,12 +5259,7 @@
               </div>
               <div class="col-md-3 flex-grow-1">
                 <label class="swd-item" for="swdMonday">
-                  <input
-                    type="checkbox"
-                    name=""
-                    id="swdMonday"
-                    class="swd-check"
-                  />
+                  <input type="checkbox" name="" id="swdMonday" class="swd-check" />
                   <div class="swd-item-left"></div>
                   <div class="swd-item-right">
                     <p class="swd-item-text">Monday</p>
@@ -5629,12 +5268,7 @@
               </div>
               <div class="col-md-3 flex-grow-1">
                 <label class="swd-item" for="swdTuesday">
-                  <input
-                    type="checkbox"
-                    name=""
-                    id="swdTuesday"
-                    class="swd-check"
-                  />
+                  <input type="checkbox" name="" id="swdTuesday" class="swd-check" />
                   <div class="swd-item-left"></div>
                   <div class="swd-item-right">
                     <p class="swd-item-text">Tuesday</p>
@@ -5643,12 +5277,7 @@
               </div>
               <div class="col-md-3 flex-grow-1">
                 <label class="swd-item" for="swdWednesday">
-                  <input
-                    type="checkbox"
-                    name=""
-                    id="swdWednesday"
-                    class="swd-check"
-                  />
+                  <input type="checkbox" name="" id="swdWednesday" class="swd-check" />
                   <div class="swd-item-left"></div>
                   <div class="swd-item-right">
                     <p class="swd-item-text">Wednesday</p>
@@ -5657,12 +5286,7 @@
               </div>
               <div class="col-md-3 flex-grow-1">
                 <label class="swd-item" for="swdThursday">
-                  <input
-                    type="checkbox"
-                    name=""
-                    id="swdThursday"
-                    class="swd-check"
-                  />
+                  <input type="checkbox" name="" id="swdThursday" class="swd-check" />
                   <div class="swd-item-left"></div>
                   <div class="swd-item-right">
                     <p class="swd-item-text">Thursday</p>
@@ -5671,12 +5295,7 @@
               </div>
               <div class="col-md-3 flex-grow-1">
                 <label class="swd-item" for="swdFriday">
-                  <input
-                    type="checkbox"
-                    name=""
-                    id="swdFriday"
-                    class="swd-check"
-                  />
+                  <input type="checkbox" name="" id="swdFriday" class="swd-check" />
                   <div class="swd-item-left"></div>
                   <div class="swd-item-right">
                     <p class="swd-item-text">Friday</p>
@@ -5685,12 +5304,7 @@
               </div>
               <div class="col-md-3 flex-grow-1">
                 <label class="swd-item" for="swdSaturday">
-                  <input
-                    type="checkbox"
-                    name=""
-                    id="swdSaturday"
-                    class="swd-check"
-                  />
+                  <input type="checkbox" name="" id="swdSaturday" class="swd-check" />
                   <div class="swd-item-left"></div>
                   <div class="swd-item-right">
                     <p class="swd-item-text">Saturday</p>
@@ -5714,9 +5328,7 @@
         </div>
         <div class="col-md-6">
           <div class="form-group mb-3">
-            <label class="fw-medium opacity-50 mb-1" for=""
-              >Working Hours (Monday)</label
-            >
+            <label class="fw-medium opacity-50 mb-1" for="">Working Hours (Monday)</label>
             <input
               type="text"
               class="form-control shadow-none"
@@ -5755,8 +5367,8 @@
           </div>
         </div>
         <p class="text-1">
-          [Driver name] has been blocked due to not updating the amount on this
-          order [#3020211]
+          [Driver name] has been blocked due to not updating the amount on this order
+          [#3020211]
         </p>
       </a>
       <div class="row align-items-center">
@@ -5803,8 +5415,8 @@
             <div class="toast-body">
               <h5 class="fw-bold text-white">Unblocked Successfully</h5>
               <p class="fw-medium text-white">
-                [Driver Name] has been successfully unblocked. Now he's ready to
-                take the next order.
+                [Driver Name] has been successfully unblocked. Now he's ready to take the
+                next order.
               </p>
             </div>
             <button
@@ -5846,9 +5458,8 @@
           </div>
         </div>
         <p class="text-1">
-          I received my order (Order ID: [Your Order ID]) on [Delivery Date],
-          but [Missing Item Name] was missing. Please check and arrange a
-          replacement or refund.
+          I received my order (Order ID: [Your Order ID]) on [Delivery Date], but [Missing
+          Item Name] was missing. Please check and arrange a replacement or refund.
         </p>
       </a>
       <a
@@ -5864,11 +5475,11 @@
           </div>
         </div>
         <p class="text-1">
-          I would like to report an incident involving the driver assigned to my
-          order (Order ID: [Your Order ID]). The driver, [Driver's Name if
-          known], displayed inappropriate behavior during the delivery on
-          [Date]. Specifically, [briefly describe the misbehavior, e.g., rude
-          attitude, aggressive language, delayed delivery, etc.].
+          I would like to report an incident involving the driver assigned to my order
+          (Order ID: [Your Order ID]). The driver, [Driver's Name if known], displayed
+          inappropriate behavior during the delivery on [Date]. Specifically, [briefly
+          describe the misbehavior, e.g., rude attitude, aggressive language, delayed
+          delivery, etc.].
         </p>
       </a>
       <a
@@ -5884,11 +5495,11 @@
           </div>
         </div>
         <p class="text-1">
-          I would like to report an incident involving the driver assigned to my
-          order (Order ID: [Your Order ID]). The driver, [Driver's Name if
-          known], displayed inappropriate behavior during the delivery on
-          [Date]. Specifically, [briefly describe the misbehavior, e.g., rude
-          attitude, aggressive language, delayed delivery, etc.].
+          I would like to report an incident involving the driver assigned to my order
+          (Order ID: [Your Order ID]). The driver, [Driver's Name if known], displayed
+          inappropriate behavior during the delivery on [Date]. Specifically, [briefly
+          describe the misbehavior, e.g., rude attitude, aggressive language, delayed
+          delivery, etc.].
         </p>
       </a>
       <a
@@ -5904,11 +5515,11 @@
           </div>
         </div>
         <p class="text-1">
-          I would like to report an incident involving the driver assigned to my
-          order (Order ID: [Your Order ID]). The driver, [Driver's Name if
-          known], displayed inappropriate behavior during the delivery on
-          [Date]. Specifically, [briefly describe the misbehavior, e.g., rude
-          attitude, aggressive language, delayed delivery, etc.].
+          I would like to report an incident involving the driver assigned to my order
+          (Order ID: [Your Order ID]). The driver, [Driver's Name if known], displayed
+          inappropriate behavior during the delivery on [Date]. Specifically, [briefly
+          describe the misbehavior, e.g., rude attitude, aggressive language, delayed
+          delivery, etc.].
         </p>
       </a>
     </div>
@@ -5926,10 +5537,7 @@
       >
         <div class="modal-content">
           <div class="modal-header">
-            <h5
-              class="modal-title fw-semibold d-table mx-auto"
-              id="modalTitleId"
-            >
+            <h5 class="modal-title fw-semibold d-table mx-auto" id="modalTitleId">
               Suspension Reason
             </h5>
           </div>
@@ -5979,12 +5587,7 @@
       >
         <div class="modal-content">
           <div class="modal-header">
-            <h5
-              class="modal-title fw-semibold d-table mx-auto"
-              id="modalTitleId"
-            >
-              Pay
-            </h5>
+            <h5 class="modal-title fw-semibold d-table mx-auto" id="modalTitleId">Pay</h5>
           </div>
           <div class="modal-body text-center">
             <div class="d-flex align-items-center">
@@ -6060,8 +5663,7 @@
               <span class="opacity-75 fw-medium">Order ID:</span> #302011
             </p>
             <p class="fw-medium mb-2">
-              <span class="opacity-75 fw-medium">Driver Name:</span> Current
-              Driver Name
+              <span class="opacity-75 fw-medium">Driver Name:</span> Current Driver Name
             </p>
             <p class="fw-medium mb-2">
               <span class="opacity-75 fw-medium">Complaint by:</span>
@@ -6075,9 +5677,7 @@
                 value=""
                 checked
               />
-              <label class="form-check-label fw-medium" for="cobr1"
-                >Client</label
-              >
+              <label class="form-check-label fw-medium" for="cobr1">Client</label>
             </div>
             <div class="form-check form-check-inline">
               <input
@@ -6087,9 +5687,7 @@
                 id="cobr2"
                 value=""
               />
-              <label class="form-check-label fw-medium" for="cobr2"
-                >Driver</label
-              >
+              <label class="form-check-label fw-medium" for="cobr2">Driver</label>
             </div>
             <div class="form-check form-check-inline">
               <input
@@ -6099,9 +5697,7 @@
                 id="cobr3"
                 value=""
               />
-              <label class="form-check-label fw-medium" for="cobr3"
-                >Dispatcher</label
-              >
+              <label class="form-check-label fw-medium" for="cobr3">Dispatcher</label>
             </div>
             <div class="form-check form-check-inline">
               <input
@@ -6111,9 +5707,7 @@
                 id="cobr4"
                 value=""
               />
-              <label class="form-check-label fw-medium" for="cobr4"
-                >Master</label
-              >
+              <label class="form-check-label fw-medium" for="cobr4">Master</label>
             </div>
 
             <textarea
@@ -6174,20 +5768,17 @@
           <div class="modal-body">
             <p class="fw-medium mb-3">
               <span class="fw-semibold"
-                >Are you sure you want to assign this collection to the
-                driver?</span
+                >Are you sure you want to assign this collection to the driver?</span
               >
             </p>
             <p class="fw-medium mb-3">
               <span class="opacity-75 fw-medium">Order ID:</span> #302011
             </p>
             <p class="fw-medium mb-3">
-              <span class="opacity-75 fw-medium">Client Name:</span> Current
-              Client Name
+              <span class="opacity-75 fw-medium">Client Name:</span> Current Client Name
             </p>
             <p class="fw-medium mb-3">
-              <span class="opacity-75 fw-medium">Driver Name:</span> Current
-              Driver Name
+              <span class="opacity-75 fw-medium">Driver Name:</span> Current Driver Name
             </p>
             <p class="fw-medium mb-3">
               <span class="opacity-75 fw-medium">Unpaid Collection:</span> $320
@@ -6198,11 +5789,7 @@
                   class="input-group-text opacity-75 fw-medium p-0 bg-transparent border-0 pe-2"
                   >Paying Collection:</span
                 >
-                <input
-                  type="text"
-                  class="form-control rounded fw-medium"
-                  value="$240"
-                />
+                <input type="text" class="form-control rounded fw-medium" value="$240" />
               </div>
             </div>
             <div class="row mt-3 gx-2">
@@ -6243,9 +5830,7 @@
       >
         <div class="modal-content">
           <div class="modal-header">
-            <h5 class="modal-title fw-semibold" id="modalTitleId">
-              Cancel Reason
-            </h5>
+            <h5 class="modal-title fw-semibold" id="modalTitleId">Cancel Reason</h5>
             <button
               type="button"
               class="btn-close"
@@ -6266,9 +5851,7 @@
                 value=""
                 checked
               />
-              <label class="form-check-label fw-medium" for="cabr1"
-                >Client</label
-              >
+              <label class="form-check-label fw-medium" for="cabr1">Client</label>
             </div>
             <div class="form-check form-check-inline">
               <input
@@ -6278,9 +5861,7 @@
                 id="cabr2"
                 value=""
               />
-              <label class="form-check-label fw-medium" for="cabr2"
-                >Driver</label
-              >
+              <label class="form-check-label fw-medium" for="cabr2">Driver</label>
             </div>
             <div class="form-check form-check-inline">
               <input
@@ -6290,9 +5871,7 @@
                 id="cabr3"
                 value=""
               />
-              <label class="form-check-label fw-medium" for="cabr3"
-                >Dispatcher</label
-              >
+              <label class="form-check-label fw-medium" for="cabr3">Dispatcher</label>
             </div>
             <div class="form-check form-check-inline">
               <input
@@ -6302,9 +5881,7 @@
                 id="cabr4"
                 value=""
               />
-              <label class="form-check-label fw-medium" for="cabr4"
-                >Master</label
-              >
+              <label class="form-check-label fw-medium" for="cabr4">Master</label>
             </div>
             <textarea
               name=""
@@ -6341,53 +5918,50 @@
 </template>
 
 <script>
-import DatepickerComponent from '~/components/DatepickerComponent.vue';
+import DatepickerComponent from "~/components/DatepickerComponent.vue";
 export default {
   components: { DatepickerComponent },
-  layout: 'dashboard',
+  layout: "dashboard",
   beforeCreate() {
-    this.$store.commit(
-      'page/updateTitle',
-      'Staff / Dispatchers / Dispatcher Details'
-    );
+    this.$store.commit("page/updateTitle", "Staff / Dispatchers / Dispatcher Details");
   },
   head() {
     return {
-      title: 'Dispatchers',
+      title: "Dispatchers",
       script: [
         {
-          src: 'http://localhost:4555/js/dataTables.js',
-          type: 'text/javascript',
+          src: "http://localhost:4555/js/dataTables.js",
+          type: "text/javascript",
           defer: true,
         },
         {
-          src: 'http://localhost:4555/js/dataTables.responsive.js',
-          type: 'text/javascript',
+          src: "http://localhost:4555/js/dataTables.responsive.js",
+          type: "text/javascript",
           defer: true,
         },
         {
-          src: 'http://localhost:4555/js/responsive.dataTables.js',
-          type: 'text/javascript',
+          src: "http://localhost:4555/js/responsive.dataTables.js",
+          type: "text/javascript",
           defer: true,
         },
         {
-          src: 'http://localhost:4555/js/moment.min.js',
-          type: 'text/javascript',
+          src: "http://localhost:4555/js/moment.min.js",
+          type: "text/javascript",
           defer: true,
         },
         {
-          src: 'http://localhost:4555/js/daterangepicker.js',
-          type: 'text/javascript',
+          src: "http://localhost:4555/js/daterangepicker.js",
+          type: "text/javascript",
           defer: true,
         },
         {
-          src: 'https://unpkg.com/dropzone@5/dist/min/dropzone.min.js',
-          type: 'text/javascript',
+          src: "https://unpkg.com/dropzone@5/dist/min/dropzone.min.js",
+          type: "text/javascript",
           defer: true,
         },
         {
-          src: 'http://localhost:4555/js-code/driver-details.js',
-          type: 'text/javascript',
+          src: "http://localhost:4555/js-code/driver-details.js",
+          type: "text/javascript",
           defer: true,
         },
       ],
@@ -6407,7 +5981,7 @@ export default {
       this.loading = true;
       this.$axios({
         url: `/api/v1/customer/${this.$route.params.id}`,
-        method: 'get',
+        method: "get",
       })
         .then((response) => {
           this.loading = false;

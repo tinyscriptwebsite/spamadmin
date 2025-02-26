@@ -26,11 +26,6 @@
       </div>
       <div class="col-2 mb-3">
         <add-dispatcher @update="getDispatchers" />
-        <!-- <a
-          href="javascript:"
-          class="btn-blue-1 text-decoration-none dis-add-opener d-table ms-auto w-100 text-center"
-          ><i class="fas fa-plus me-1"></i> Add Dispatcher</a
-        > -->
       </div>
     </div>
     <div class="row gx-3 row-cols-lg-5">
@@ -38,9 +33,7 @@
         <div class="card rounded-4 p-3">
           <div class="card-header-1 row align-items-center">
             <p class="card-header-text-1 text-dark mb-2">Total Salary</p>
-            <div
-              class="card-header-img-holder col-6 d-inline-flex align-items-center"
-            >
+            <div class="card-header-img-holder col-6 d-inline-flex align-items-center">
               <p class="title-1">$53K</p>
             </div>
             <div class="card-header-cntnt-holder col-6 text-end">
@@ -71,9 +64,7 @@
         <div class="card rounded-4 p-3">
           <div class="card-header-1 row align-items-center">
             <p class="card-header-text-1 text-dark mb-2">Total Orders</p>
-            <div
-              class="card-header-img-holder col-6 d-inline-flex align-items-center"
-            >
+            <div class="card-header-img-holder col-6 d-inline-flex align-items-center">
               <p class="title-1">9,825</p>
             </div>
             <div class="card-header-cntnt-holder col-6 text-end">
@@ -104,9 +95,7 @@
         <div class="card rounded-4 p-3">
           <div class="card-header-1 row align-items-center">
             <p class="card-header-text-1 text-dark mb-2">Total Sold Amount</p>
-            <div
-              class="card-header-img-holder col-6 d-inline-flex align-items-center"
-            >
+            <div class="card-header-img-holder col-6 d-inline-flex align-items-center">
               <p class="title-1">$100</p>
             </div>
             <div class="card-header-cntnt-holder col-6 text-end">
@@ -136,12 +125,8 @@
       <div class="col mb-3">
         <div class="card rounded-4 p-3">
           <div class="card-header-1 row align-items-center">
-            <p class="card-header-text-1 text-dark mb-2">
-              Product Sold Quantity
-            </p>
-            <div
-              class="card-header-img-holder col-6 d-inline-flex align-items-center"
-            >
+            <p class="card-header-text-1 text-dark mb-2">Product Sold Quantity</p>
+            <div class="card-header-img-holder col-6 d-inline-flex align-items-center">
               <p class="title-1">980 kg</p>
             </div>
             <div class="card-header-cntnt-holder col-6 text-end">
@@ -172,9 +157,7 @@
         <div class="card rounded-4 p-3">
           <div class="card-header-1 row align-items-center">
             <p class="card-header-text-1 text-dark mb-2">Added Product</p>
-            <div
-              class="card-header-img-holder col-6 d-inline-flex align-items-center"
-            >
+            <div class="card-header-img-holder col-6 d-inline-flex align-items-center">
               <p class="title-1">320</p>
             </div>
             <div class="card-header-cntnt-holder col-6 text-end">
@@ -207,9 +190,7 @@
         <div class="card rounded-4 p-3 h-100">
           <div class="cc-header-1 row align-items-center">
             <div class="cc-header-1-col col-6">
-              <div
-                class="form-group position-relative search-input-group h-100"
-              >
+              <div class="form-group position-relative search-input-group h-100">
                 <input
                   type="text"
                   class="form-control shadow-none search-input h-100"
@@ -232,19 +213,13 @@
                   class="to-filter-1-btn to-activity-filter-btn active"
                   >All</a
                 >
-                <a
-                  href="javascript:"
-                  class="to-filter-1-btn to-activity-filter-btn"
+                <a href="javascript:" class="to-filter-1-btn to-activity-filter-btn"
                   >Available</a
                 >
-                <a
-                  href="javascript:"
-                  class="to-filter-1-btn to-activity-filter-btn"
+                <a href="javascript:" class="to-filter-1-btn to-activity-filter-btn"
                   >Unavailable</a
                 >
-                <a
-                  href="javascript:"
-                  class="to-filter-1-btn to-activity-filter-btn"
+                <a href="javascript:" class="to-filter-1-btn to-activity-filter-btn"
                   >Suspended</a
                 >
               </div>
@@ -254,7 +229,7 @@
             <table
               id="ad-to-table"
               class="display nowrap orders-table ad-to-table"
-              style="width: 100%;"
+              style="width: 100%"
             >
               <thead>
                 <tr>
@@ -276,32 +251,24 @@
                   </td>
                 </tr>
               </tbody>
-                <tbody v-else-if="!loading && list.length > 0">
+              <tbody v-else-if="!loading && list.length > 0">
                 <tr v-for="item in list" :key="item._id">
                   <td>
-                    <span class="text-black">{{ item.fullName }}</span><br />
+                    <span class="text-black">{{ item.fullName }}</span
+                    ><br />
                     {{ item.phone }}
                   </td>
                   <td>
                     {{
                       item.workingArea?.length > 0 ? `${item.workingArea?.length}+` : 0
                     }}
-                    <!-- <a
-                      href="javascript:"
-                      class="list-action-1 slider-1-opener"
-                      data-id="#area-code-slider"
-                      title="View Area Codes"
-                      ><i class="fas fa-eye"></i
-                    ></a> -->
                     <area-code-review :area="item.workingArea" />
                   </td>
                   <td>
                     10+
-                    <a
-                      href="javascript:"
-                      class="list-action-1 slider-1-opener"
-                      data-id="#drivers-slider"
-                      title="View Drivers"
+                    <!-- class="list-action-1 slider-1-opener"
+                      data-id="#drivers-slider" -->
+                    <a class="list-action-1" title="View Drivers"
                       ><i class="fas fa-eye"></i
                     ></a>
                   </td>
@@ -312,7 +279,13 @@
                   <td>12 Dec 2023</td>
                   <td>{{ item.totalHours }}</td>
                   <td>{{ item.salary }}</td>
-                  <td><span class="badge" :class="item.isLive ? 'badge-green-1' : 'badge-red-1'">{{ item.isLive ? 'Available' : 'Not Available' }}</span></td>
+                  <td>
+                    <span
+                      class="badge"
+                      :class="item.isLive ? 'badge-green-1' : 'badge-red-1'"
+                      >{{ item.isLive ? "Available" : "Not Available" }}</span
+                    >
+                  </td>
                   <td>
                     <div class="list-actions">
                       <nuxt-link
@@ -350,20 +323,20 @@
 
 <script>
 export default {
-  layout: 'dashboard',
+  layout: "dashboard",
   beforeCreate() {
-    this.$store.commit('page/updateTitle', 'Staffs / Dispatchers');
+    this.$store.commit("page/updateTitle", "Staffs / Dispatchers");
   },
   head() {
-      return {
-        title: "Staffs / Dispatchers",
-        link: [
-          {
-            rel: "stylesheet",
-            href: "https://unpkg.com/dropzone@5/dist/min/dropzone.min.css",
-          },
-        ],
-        script: [
+    return {
+      title: "Staffs / Dispatchers",
+      link: [
+        {
+          rel: "stylesheet",
+          href: "https://unpkg.com/dropzone@5/dist/min/dropzone.min.css",
+        },
+      ],
+      script: [
         {
           src: "http://localhost:4555/js/dataTables.js",
           type: "text/javascript",
@@ -379,40 +352,35 @@ export default {
           type: "text/javascript",
           defer: true,
         },
-        {
-          src: "http://localhost:4555/js/moment.min.js",
-          type: "text/javascript",
-          defer: true,
-        },
-        {
-          src: "http://localhost:4555/js/daterangepicker.js",
-          type: "text/javascript",
-          defer: true,
-        },
-        {
-          src: "http://localhost:4555/js/dropzone.min.js",
-          type: "text/javascript",
-          defer: true,
-        },
-        {
-          src: "https://unpkg.com/dropzone@5/dist/min/dropzone.min.js",
-          type: "text/javascript",
-          defer: true,
-        },
-        {
-          src: "http://localhost:4555/js-code/drivers.js",
-          type: "text/javascript",
-          defer: true,
-        },
         // {
-        //   src: "http://localhost:4555/js/custom.js",
+        //   src: "http://localhost:4555/js/moment.min.js",
         //   type: "text/javascript",
         //   defer: true,
         // },
+        // {
+        //   src: "http://localhost:4555/js/daterangepicker.js",
+        //   type: "text/javascript",
+        //   defer: true,
+        // },
+        // {
+        //   src: "http://localhost:4555/js/dropzone.min.js",
+        //   type: "text/javascript",
+        //   defer: true,
+        // },
+        // {
+        //   src: "https://unpkg.com/dropzone@5/dist/min/dropzone.min.js",
+        //   type: "text/javascript",
+        //   defer: true,
+        // },
+        {
+          src: "http://localhost:4555/js-code/dispatchers.js",
+          type: "text/javascript",
+          defer: true,
+        },
       ],
-      };
-    },
-  
+    };
+  },
+
   data() {
     return {
       loading: false,
@@ -421,7 +389,6 @@ export default {
       page: 1,
       limit: 500,
     };
-    
   },
   created() {
     this.getDispatchers();
@@ -433,11 +400,10 @@ export default {
       this.loading = true;
       this.$axios({
         url: `/api/v1/customer/dispatcher?page=${this.page}&limit=${this.limit}&deleted=false`,
-        method: "get"
+        method: "get",
       })
         .then((response) => {
           this.loading = false;
-          //console.log(loading)
           if (response.data.status) {
             this.list = response.data.data;
           } else if (response.data.message)
@@ -452,5 +418,3 @@ export default {
   },
 };
 </script>
-
-<style></style>

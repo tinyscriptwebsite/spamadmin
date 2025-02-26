@@ -279,13 +279,6 @@
                     {{
                       item.workingArea?.length > 0 ? `${item.workingArea?.length}+` : 0
                     }}
-                    <!-- <a
-                      href="javascript:"
-                      class="list-action-1 slider-1-opener"
-                      data-id="#area-code-slider"
-                      title="View Area Codes"
-                      ><i class="fas fa-eye"></i
-                    ></a> -->
                     <area-code-review
                       :area="item.workingArea"
                       :mapKey="`map${item._id}`"
@@ -297,12 +290,8 @@
                   <td>${{ item.collections }}</td>
                   <td>
                     <!-- <span class="badge badge-green-1">Online</span> -->
-                    <span v-if="item.isOnline" class="badge badge-green-1">{{
-                      item.isOnline ? "Online" : "Offline"
-                    }}</span>
-                    <span v-else class="badge badge-red-1">{{
-                      item.isOnline ? "Online" : "Offline"
-                    }}</span>
+                    <span v-if="item.isOnline" class="badge badge-green-1">Online</span>
+                    <span v-else class="badge badge-red-1">Offline</span>
                   </td>
                   <td>
                     <div class="list-actions">

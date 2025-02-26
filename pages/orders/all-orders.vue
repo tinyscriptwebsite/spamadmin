@@ -346,7 +346,7 @@
                   <td>$0</td>
                   <td>$0</td>
                   <td>
-                    <span
+                    <!-- <span
                       v-if="item.status === 'DELIVERED'"
                       class="badge badge-green-1"
                       >{{ item.status }}</span
@@ -360,7 +360,9 @@
                       v-else-if="item.status === 'QUEUE'"
                       class="badge badge-blue-1"
                       >{{ item.status }}</span
-                    >
+                    > -->
+
+                    <span class="badge badge-blue-1">{{ item.status }}</span>
                   </td>
                   <td>
                     <p v-if="item.ETA">

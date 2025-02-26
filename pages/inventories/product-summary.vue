@@ -1,23 +1,25 @@
 <template>
   <div>
-    <div class="row gx-3 align-items-center">
+    <!-- <div class="row gx-3 align-items-center">
       <div class="col-3 mb-3">
         <div class="form-group h-100">
-          <datepicker-component />
+          
         </div>
       </div>
       <div class="col-9 mb-3 text-end">
-        <add-inventory @update="getData" />
+        
       </div>
+    </div> -->
+    <div class="d-flex align-center justify-space-between">
+      <datepicker-component />
+      <add-inventory @update="getData" />
     </div>
     <div class="row gx-3">
       <div class="col-3 mb-3">
         <div class="card rounded-4 p-3">
           <div class="card-header-1 row align-items-center mb-2">
             <div class="col-9">
-              <p class="card-header-text-1 text-dark mb-0">
-                Purchased Inventory Cost
-              </p>
+              <p class="card-header-text-1 text-dark mb-0">Purchased Inventory Cost</p>
             </div>
             <div class="col-3 text-end">
               <a
@@ -69,9 +71,7 @@
         <div class="card rounded-4 p-3">
           <div class="card-header-1 row align-items-center mb-2">
             <div class="col-9">
-              <p class="card-header-text-1 text-dark mb-0">
-                Inventory Sold Amount
-              </p>
+              <p class="card-header-text-1 text-dark mb-0">Inventory Sold Amount</p>
             </div>
             <div class="col-3 text-end">
               <a
@@ -96,9 +96,7 @@
         <div class="card rounded-4 p-3">
           <div class="card-header-1 row align-items-center mb-2">
             <div class="col-9">
-              <p class="card-header-text-1 text-dark mb-0">
-                Inventory Sold Quantity
-              </p>
+              <p class="card-header-text-1 text-dark mb-0">Inventory Sold Quantity</p>
             </div>
             <div class="col-3 text-end">
               <a
@@ -125,9 +123,7 @@
             <div
               class="card-header-img-holder col-6 d-inline-flex align-items-center flex-wrap"
             >
-              <p class="card-header-text-1 text-green-1 mb-2 d-block w-100">
-                In Stock
-              </p>
+              <p class="card-header-text-1 text-green-1 mb-2 d-block w-100">In Stock</p>
               <img
                 src="/images/inventory-icon-1.webp"
                 width="40"
@@ -147,8 +143,7 @@
               <a
                 href="view-inventory.php"
                 class="d-table ms-auto me-0 text-link-1 opacity-75 border-0 mb-1"
-                ><i class="fas fa-triangle-exclamation me-1"></i> Low Stock
-                Alert: 30kg</a
+                ><i class="fas fa-triangle-exclamation me-1"></i> Low Stock Alert: 30kg</a
               >
               <a
                 href="in-stock-products.php"
@@ -165,9 +160,7 @@
             <div
               class="card-header-img-holder col-6 d-inline-flex align-items-center flex-wrap"
             >
-              <p class="card-header-text-1 text-orange-1 mb-2 d-block w-100">
-                Low Stock
-              </p>
+              <p class="card-header-text-1 text-orange-1 mb-2 d-block w-100">Low Stock</p>
               <img
                 src="/images/inventory-icon-2.webp"
                 width="40"
@@ -187,8 +180,7 @@
               <a
                 href="view-inventory.php"
                 class="d-table ms-auto me-0 text-link-1 opacity-75 border-0 mb-1"
-                ><i class="fas fa-triangle-exclamation me-1"></i> Low Stock
-                Alert: 30kg</a
+                ><i class="fas fa-triangle-exclamation me-1"></i> Low Stock Alert: 30kg</a
               >
               <a
                 href="low-stock-products.php"
@@ -205,9 +197,7 @@
             <div
               class="card-header-img-holder col-6 d-inline-flex align-items-center flex-wrap"
             >
-              <p class="card-header-text-1 text-red-1 mb-2 d-block w-100">
-                Out of Stock
-              </p>
+              <p class="card-header-text-1 text-red-1 mb-2 d-block w-100">Out of Stock</p>
               <img
                 src="/images/inventory-icon-3.webp"
                 width="40"
@@ -227,8 +217,7 @@
               <a
                 href="view-inventory.php"
                 class="d-table ms-auto me-0 text-link-1 opacity-75 border-0 mb-1"
-                ><i class="fas fa-triangle-exclamation me-1"></i> Low Stock
-                Alert: 30kg</a
+                ><i class="fas fa-triangle-exclamation me-1"></i> Low Stock Alert: 30kg</a
               >
               <a
                 href="out-stock-products.php"
@@ -243,9 +232,7 @@
         <div class="card rounded-4 p-3 h-100">
           <div class="cc-header-1 row align-items-center">
             <div class="cc-header-1-col col-6">
-              <div
-                class="form-group position-relative search-input-group h-100"
-              >
+              <div class="form-group position-relative search-input-group h-100">
                 <input
                   type="text"
                   class="form-control shadow-none search-input h-100"
@@ -268,29 +255,20 @@
                   class="to-filter-1-btn to-activity-filter-btn active"
                   >All</a
                 >
-                <a
-                  href="javascript:"
-                  class="to-filter-1-btn to-activity-filter-btn"
+                <a href="javascript:" class="to-filter-1-btn to-activity-filter-btn"
                   >In Stock</a
                 >
-                <a
-                  href="javascript:"
-                  class="to-filter-1-btn to-activity-filter-btn"
+                <a href="javascript:" class="to-filter-1-btn to-activity-filter-btn"
                   >Low Stock</a
                 >
-                <a
-                  href="javascript:"
-                  class="to-filter-1-btn to-activity-filter-btn"
+                <a href="javascript:" class="to-filter-1-btn to-activity-filter-btn"
                   >Out of Stock</a
                 >
               </div>
             </div>
           </div>
           <div class="cc-body-1 ad-to-table-holder">
-            <table
-              id="ad-to-table"
-              class="display nowrap orders-table ad-to-table"
-            >
+            <table id="ad-to-table" class="display nowrap orders-table ad-to-table">
               <thead>
                 <tr>
                   <th>Product</th>
@@ -324,17 +302,20 @@
                   <td>${{ item.sellingPrice }}</td>
                   <td>
                     <!-- <span class="badge badge-green-1">In Stock</span> -->
-                    <span v-if="item.status === 'IN_STOCK'" class="badge badge-green-1">In Stock</span>
-                    <span v-if="item.status === 'LOW_STOCK'" class="badge badge-orange-1">Low Stock</span>
-                    <span v-if="item.status === 'OUT_OF_STOCK'" class="badge badge-red-1">Out of Stock</span>
-                    </td>
+                    <span v-if="item.status === 'IN_STOCK'" class="badge badge-green-1"
+                      >In Stock</span
+                    >
+                    <span v-if="item.status === 'LOW_STOCK'" class="badge badge-orange-1"
+                      >Low Stock</span
+                    >
+                    <span v-if="item.status === 'OUT_OF_STOCK'" class="badge badge-red-1"
+                      >Out of Stock</span
+                    >
+                  </td>
                   <td>0 kg</td>
                   <td>
                     <div class="list-actions">
-                      <a
-                        href="view-inventory.php"
-                        class="list-action-1"
-                        title="View"
+                      <a href="view-inventory.php" class="list-action-1" title="View"
                         ><i class="fas fa-eye"></i
                       ></a>
                       <a
@@ -348,8 +329,6 @@
                     </div>
                   </td>
                 </tr>
-                
-                
               </tbody>
             </table>
           </div>
@@ -357,7 +336,6 @@
       </div>
     </div>
 
-    
     <div class="charts-slider-1" id="is-charts">
       <div class="charts-header mb-3">
         <p class="charts-title-1">
@@ -428,8 +406,8 @@
             >
               <div id="dcharttoday"></div>
               <p class="d-stat-text-1">
-                <i class="fas fa-long-arrow-up me-1 text-green-1"></i> 300 (22%)
-                more than yesterday
+                <i class="fas fa-long-arrow-up me-1 text-green-1"></i> 300 (22%) more than
+                yesterday
               </p>
             </div>
             <div
@@ -441,8 +419,8 @@
             >
               <div id="dcharttm"></div>
               <p class="d-stat-text-1">
-                <i class="fas fa-long-arrow-up me-1 text-green-1"></i> 300 (22%)
-                more than last month
+                <i class="fas fa-long-arrow-up me-1 text-green-1"></i> 300 (22%) more than
+                last month
               </p>
             </div>
             <div
@@ -454,8 +432,8 @@
             >
               <div id="dchartlm"></div>
               <p class="d-stat-text-1">
-                <i class="fas fa-long-arrow-down me-1 text-red-1"></i> 300
-                (-22%) less than November 2024
+                <i class="fas fa-long-arrow-down me-1 text-red-1"></i> 300 (-22%) less
+                than November 2024
               </p>
             </div>
           </div>
@@ -550,8 +528,8 @@
             >
               <div id="oapdcharttoday"></div>
               <p class="d-stat-text-1">
-                <i class="fas fa-long-arrow-up me-1 text-green-1"></i> 300 (22%)
-                more than yesterday
+                <i class="fas fa-long-arrow-up me-1 text-green-1"></i> 300 (22%) more than
+                yesterday
               </p>
             </div>
             <div
@@ -563,8 +541,8 @@
             >
               <div id="oapdcharttm"></div>
               <p class="d-stat-text-1">
-                <i class="fas fa-long-arrow-up me-1 text-green-1"></i> 300 (22%)
-                more than last month
+                <i class="fas fa-long-arrow-up me-1 text-green-1"></i> 300 (22%) more than
+                last month
               </p>
             </div>
             <div
@@ -576,8 +554,8 @@
             >
               <div id="oapdchartlm"></div>
               <p class="d-stat-text-1">
-                <i class="fas fa-long-arrow-down me-1 text-red-1"></i> 300
-                (-22%) less than November 2024
+                <i class="fas fa-long-arrow-down me-1 text-red-1"></i> 300 (-22%) less
+                than November 2024
               </p>
             </div>
           </div>
@@ -672,8 +650,8 @@
             >
               <div id="oaipdcharttoday"></div>
               <p class="d-stat-text-1">
-                <i class="fas fa-long-arrow-up me-1 text-green-1"></i> 300 (22%)
-                more than yesterday
+                <i class="fas fa-long-arrow-up me-1 text-green-1"></i> 300 (22%) more than
+                yesterday
               </p>
             </div>
             <div
@@ -685,8 +663,8 @@
             >
               <div id="oaipdcharttm"></div>
               <p class="d-stat-text-1">
-                <i class="fas fa-long-arrow-up me-1 text-green-1"></i> 300 (22%)
-                more than last month
+                <i class="fas fa-long-arrow-up me-1 text-green-1"></i> 300 (22%) more than
+                last month
               </p>
             </div>
             <div
@@ -698,8 +676,8 @@
             >
               <div id="oaipdchartlm"></div>
               <p class="d-stat-text-1">
-                <i class="fas fa-long-arrow-down me-1 text-red-1"></i> 300
-                (-22%) less than November 2024
+                <i class="fas fa-long-arrow-down me-1 text-red-1"></i> 300 (-22%) less
+                than November 2024
               </p>
             </div>
           </div>
@@ -752,9 +730,7 @@
             <div class="accordion-body">
               <div class="row mb-1">
                 <div class="col-8">
-                  <a
-                    href="order-details.php"
-                    class="text-decoration-none pq-title-2"
+                  <a href="order-details.php" class="text-decoration-none pq-title-2"
                     >#302011 - John Doe - At 9:30pm by Driver name</a
                   >
                 </div>
@@ -764,9 +740,7 @@
               </div>
               <div class="row mb-1">
                 <div class="col-8">
-                  <a
-                    href="order-details.php"
-                    class="text-decoration-none pq-title-2"
+                  <a href="order-details.php" class="text-decoration-none pq-title-2"
                     >#302012 - John Doe - At 10:30pm by Driver name</a
                   >
                 </div>
@@ -797,9 +771,7 @@
             <div class="accordion-body">
               <div class="row mb-1">
                 <div class="col-8">
-                  <a
-                    href="order-details.php"
-                    class="text-decoration-none pq-title-2"
+                  <a href="order-details.php" class="text-decoration-none pq-title-2"
                     >#302012 - John Doe - At 10:30pm by Driver name</a
                   >
                 </div>
@@ -809,9 +781,7 @@
               </div>
               <div class="row mb-1">
                 <div class="col-8">
-                  <a
-                    href="order-details.php"
-                    class="text-decoration-none pq-title-2"
+                  <a href="order-details.php" class="text-decoration-none pq-title-2"
                     >#302011 - John Doe - At 9:30pm by Driver name</a
                   >
                 </div>
@@ -842,9 +812,7 @@
             <div class="accordion-body">
               <div class="row mb-1">
                 <div class="col-8">
-                  <a
-                    href="order-details.php"
-                    class="text-decoration-none pq-title-2"
+                  <a href="order-details.php" class="text-decoration-none pq-title-2"
                     >#302012 - John Doe - At 10:30pm by Driver name</a
                   >
                 </div>
@@ -854,9 +822,7 @@
               </div>
               <div class="row mb-1">
                 <div class="col-8">
-                  <a
-                    href="order-details.php"
-                    class="text-decoration-none pq-title-2"
+                  <a href="order-details.php" class="text-decoration-none pq-title-2"
                     >#302011 - John Doe - At 9:30pm by Driver name</a
                   >
                 </div>
@@ -887,9 +853,7 @@
             <div class="accordion-body">
               <div class="row mb-1">
                 <div class="col-8">
-                  <a
-                    href="order-details.php"
-                    class="text-decoration-none pq-title-2"
+                  <a href="order-details.php" class="text-decoration-none pq-title-2"
                     >#302012 - John Doe - At 10:30pm by Driver name</a
                   >
                 </div>
@@ -899,9 +863,7 @@
               </div>
               <div class="row mb-1">
                 <div class="col-8">
-                  <a
-                    href="order-details.php"
-                    class="text-decoration-none pq-title-2"
+                  <a href="order-details.php" class="text-decoration-none pq-title-2"
                     >#302011 - John Doe - At 9:30pm by Driver name</a
                   >
                 </div>
@@ -945,9 +907,7 @@
             <div class="accordion-body">
               <div class="row mb-1">
                 <div class="col-7">
-                  <a
-                    href="view-inventory.php"
-                    class="text-decoration-none pq-title-2"
+                  <a href="view-inventory.php" class="text-decoration-none pq-title-2"
                     >Product F - at 8:00am by Dispatcher</a
                   >
                 </div>
@@ -957,9 +917,7 @@
               </div>
               <div class="row mb-1">
                 <div class="col-7">
-                  <a
-                    href="view-inventory.php"
-                    class="text-decoration-none pq-title-2"
+                  <a href="view-inventory.php" class="text-decoration-none pq-title-2"
                     >Product G - at 8:00am By Master</a
                   >
                 </div>
@@ -990,9 +948,7 @@
             <div class="accordion-body">
               <div class="row mb-1">
                 <div class="col-7">
-                  <a
-                    href="view-inventory.php"
-                    class="text-decoration-none pq-title-2"
+                  <a href="view-inventory.php" class="text-decoration-none pq-title-2"
                     >Product G - at 8:00am By Master</a
                   >
                 </div>
@@ -1002,9 +958,7 @@
               </div>
               <div class="row mb-1">
                 <div class="col-7">
-                  <a
-                    href="view-inventory.php"
-                    class="text-decoration-none pq-title-2"
+                  <a href="view-inventory.php" class="text-decoration-none pq-title-2"
                     >Product F - at 8:00am by Dispatcher</a
                   >
                 </div>
@@ -1035,9 +989,7 @@
             <div class="accordion-body">
               <div class="row mb-1">
                 <div class="col-7">
-                  <a
-                    href="view-inventory.php"
-                    class="text-decoration-none pq-title-2"
+                  <a href="view-inventory.php" class="text-decoration-none pq-title-2"
                     >Product G - at 8:00am By Master</a
                   >
                 </div>
@@ -1047,9 +999,7 @@
               </div>
               <div class="row mb-1">
                 <div class="col-7">
-                  <a
-                    href="view-inventory.php"
-                    class="text-decoration-none pq-title-2"
+                  <a href="view-inventory.php" class="text-decoration-none pq-title-2"
                     >Product F - at 8:00am by Dispatcher</a
                   >
                 </div>
@@ -1080,9 +1030,7 @@
             <div class="accordion-body">
               <div class="row mb-1">
                 <div class="col-7">
-                  <a
-                    href="view-inventory.php"
-                    class="text-decoration-none pq-title-2"
+                  <a href="view-inventory.php" class="text-decoration-none pq-title-2"
                     >Product G - at 8:00am By Master</a
                   >
                 </div>
@@ -1092,9 +1040,7 @@
               </div>
               <div class="row mb-1">
                 <div class="col-7">
-                  <a
-                    href="view-inventory.php"
-                    class="text-decoration-none pq-title-2"
+                  <a href="view-inventory.php" class="text-decoration-none pq-title-2"
                     >Product F - at 8:00am by Dispatcher</a
                   >
                 </div>
@@ -1135,9 +1081,7 @@
             <div class="accordion-body">
               <div class="row mb-1">
                 <div class="col-8">
-                  <a
-                    href="order-details.php"
-                    class="text-decoration-none pq-title-2"
+                  <a href="order-details.php" class="text-decoration-none pq-title-2"
                     >#302011 - John Doe - At 9:30pm by Driver name</a
                   >
                 </div>
@@ -1147,9 +1091,7 @@
               </div>
               <div class="row mb-1">
                 <div class="col-8">
-                  <a
-                    href="order-details.php"
-                    class="text-decoration-none pq-title-2"
+                  <a href="order-details.php" class="text-decoration-none pq-title-2"
                     >#302011 - John Doe - At 6:30pm by Driver name</a
                   >
                 </div>
@@ -1180,9 +1122,7 @@
             <div class="accordion-body">
               <div class="row mb-1">
                 <div class="col-8">
-                  <a
-                    href="order-details.php"
-                    class="text-decoration-none pq-title-2"
+                  <a href="order-details.php" class="text-decoration-none pq-title-2"
                     >#302011 - John Doe - At 6:30pm by Driver name</a
                   >
                 </div>
@@ -1192,9 +1132,7 @@
               </div>
               <div class="row mb-1">
                 <div class="col-8">
-                  <a
-                    href="order-details.php"
-                    class="text-decoration-none pq-title-2"
+                  <a href="order-details.php" class="text-decoration-none pq-title-2"
                     >#302011 - John Doe - At 9:30pm by Driver name</a
                   >
                 </div>
@@ -1225,9 +1163,7 @@
             <div class="accordion-body">
               <div class="row mb-1">
                 <div class="col-8">
-                  <a
-                    href="order-details.php"
-                    class="text-decoration-none pq-title-2"
+                  <a href="order-details.php" class="text-decoration-none pq-title-2"
                     >#302011 - John Doe - At 6:30pm by Driver name</a
                   >
                 </div>
@@ -1237,9 +1173,7 @@
               </div>
               <div class="row mb-1">
                 <div class="col-8">
-                  <a
-                    href="order-details.php"
-                    class="text-decoration-none pq-title-2"
+                  <a href="order-details.php" class="text-decoration-none pq-title-2"
                     >#302011 - John Doe - At 9:30pm by Driver name</a
                   >
                 </div>
@@ -1270,9 +1204,7 @@
             <div class="accordion-body">
               <div class="row mb-1">
                 <div class="col-8">
-                  <a
-                    href="order-details.php"
-                    class="text-decoration-none pq-title-2"
+                  <a href="order-details.php" class="text-decoration-none pq-title-2"
                     >#302011 - John Doe - At 6:30pm by Driver name</a
                   >
                 </div>
@@ -1282,9 +1214,7 @@
               </div>
               <div class="row mb-1">
                 <div class="col-8">
-                  <a
-                    href="order-details.php"
-                    class="text-decoration-none pq-title-2"
+                  <a href="order-details.php" class="text-decoration-none pq-title-2"
                     >#302011 - John Doe - At 9:30pm by Driver name</a
                   >
                 </div>
@@ -1328,9 +1258,7 @@
             <div class="accordion-body">
               <div class="row mb-1">
                 <div class="col-7">
-                  <a
-                    href="view-inventory.php"
-                    class="text-decoration-none pq-title-2"
+                  <a href="view-inventory.php" class="text-decoration-none pq-title-2"
                     >Product F - at 8:00am by Dispatcher</a
                   >
                 </div>
@@ -1340,9 +1268,7 @@
               </div>
               <div class="row mb-1">
                 <div class="col-7">
-                  <a
-                    href="view-inventory.php"
-                    class="text-decoration-none pq-title-2"
+                  <a href="view-inventory.php" class="text-decoration-none pq-title-2"
                     >Product G - at 8:00am By Master</a
                   >
                 </div>
@@ -1373,9 +1299,7 @@
             <div class="accordion-body">
               <div class="row mb-1">
                 <div class="col-7">
-                  <a
-                    href="view-inventory.php"
-                    class="text-decoration-none pq-title-2"
+                  <a href="view-inventory.php" class="text-decoration-none pq-title-2"
                     >Product F - at 8:00am by Dispatcher</a
                   >
                 </div>
@@ -1385,9 +1309,7 @@
               </div>
               <div class="row mb-1">
                 <div class="col-7">
-                  <a
-                    href="view-inventory.php"
-                    class="text-decoration-none pq-title-2"
+                  <a href="view-inventory.php" class="text-decoration-none pq-title-2"
                     >Product G - at 8:00am By Master</a
                   >
                 </div>
@@ -1418,9 +1340,7 @@
             <div class="accordion-body">
               <div class="row mb-1">
                 <div class="col-7">
-                  <a
-                    href="view-inventory.php"
-                    class="text-decoration-none pq-title-2"
+                  <a href="view-inventory.php" class="text-decoration-none pq-title-2"
                     >Product F - at 8:00am by Dispatcher</a
                   >
                 </div>
@@ -1430,9 +1350,7 @@
               </div>
               <div class="row mb-1">
                 <div class="col-7">
-                  <a
-                    href="view-inventory.php"
-                    class="text-decoration-none pq-title-2"
+                  <a href="view-inventory.php" class="text-decoration-none pq-title-2"
                     >Product G - at 8:00am By Master</a
                   >
                 </div>
@@ -1463,9 +1381,7 @@
             <div class="accordion-body">
               <div class="row mb-1">
                 <div class="col-7">
-                  <a
-                    href="view-inventory.php"
-                    class="text-decoration-none pq-title-2"
+                  <a href="view-inventory.php" class="text-decoration-none pq-title-2"
                     >Product F - at 8:00am by Dispatcher</a
                   >
                 </div>
@@ -1475,9 +1391,7 @@
               </div>
               <div class="row mb-1">
                 <div class="col-7">
-                  <a
-                    href="view-inventory.php"
-                    class="text-decoration-none pq-title-2"
+                  <a href="view-inventory.php" class="text-decoration-none pq-title-2"
                     >Product G - at 8:00am By Master</a
                   >
                 </div>
@@ -1504,18 +1418,13 @@
       >
         <div class="modal-content">
           <div class="modal-header">
-            <h5
-              class="modal-title fw-semibold d-table mx-auto"
-              id="modalTitleId"
-            >
+            <h5 class="modal-title fw-semibold d-table mx-auto" id="modalTitleId">
               Delete Product
             </h5>
           </div>
           <div class="modal-body text-center">
             <i class="fas fa-exclamation-triangle fa-2x mb-2 text-danger"></i>
-            <p class="fw-medium">
-              Are you sure,<br />you want to delete this product?
-            </p>
+            <p class="fw-medium">Are you sure,<br />you want to delete this product?</p>
             <div class="row mt-3 gx-2">
               <div class="col-6">
                 <button
@@ -1544,12 +1453,12 @@
 </template>
 
 <script>
-import AddInventory from '~/components/AddInventory.vue';
+import AddInventory from "~/components/AddInventory.vue";
 export default {
   components: { AddInventory },
-  layout: 'dashboard',
+  layout: "dashboard",
   beforeCreate() {
-    this.$store.commit('page/updateTitle', 'Inventory / Product Summary');
+    this.$store.commit("page/updateTitle", "Inventory / Product Summary");
   },
   head() {
     return {
@@ -1628,7 +1537,7 @@ export default {
       this.loading = true;
       this.$axios({
         url: `/api/v1/inventory?page=${this.page}&limit=${this.limit}&deleted=false`,
-        method: 'get',
+        method: "get",
       })
         .then((response) => {
           this.loading = false;

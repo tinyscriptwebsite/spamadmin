@@ -2,6 +2,8 @@ import colors from "vuetify/lib/util/colors";
 
 const _API_ADDRESS = "http://localhost:7010";
 const _WEBSITE_ADDRESS = "http://localhost:4555";
+// const _API_ADDRESS = "http://api.spamadmin.cloud";
+// const _WEBSITE_ADDRESS = "http://localhost:4555";
 const _APP_NAME = "SPAM FOLDER";
 
 export default {

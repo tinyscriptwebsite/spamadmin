@@ -43,6 +43,18 @@ export default {
       return this.$store.state.page.title;
     },
   },
+  // head() {
+  //   return {
+  //     title: "All Deliveries",
+  //     script: [
+  //       {
+  //         src: "http://localhost:4555/js/custom.js",
+  //         type: "text/javascript",
+  //         defer: true,
+  //       },
+  //     ],
+  //   };
+  // },
   async created() {
     try {
       Network.addListener("networkStatusChange", (status) => {

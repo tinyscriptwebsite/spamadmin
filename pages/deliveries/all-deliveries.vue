@@ -58,43 +58,23 @@
         <div class="card rounded-4 p-3 h-100">
           <div class="cc-header-1 row align-items-center">
             <div class="cc-header-1-col col-3">
-              <p class="cc-header-title-1">Today Orders</p>
+              <p class="cc-header-title-1">Recent Orders</p>
             </div>
             <div class="cc-header-1-col col-4">
               <div class="to-filters-1 to-activity-filters w-100">
-                <a
-                  href="javascript:"
-                  class="to-filter-1-btn to-activity-filter-btn active"
-                  >All</a
-                >
-                <a href="javascript:" class="to-filter-1-btn to-activity-filter-btn"
-                  >PENDING</a
-                >
-                <a href="javascript:" class="to-filter-1-btn to-activity-filter-btn"
-                  >IN_PROGRESS</a
-                >
-                <a href="javascript:" class="to-filter-1-btn to-activity-filter-btn"
-                  >DELIVERED</a
-                >
-                <a href="javascript:" class="to-filter-1-btn to-activity-filter-btn"
-                  >CANCELED</a
-                >
-                <a href="javascript:" class="to-filter-1-btn to-activity-filter-btn"
-                  >QUEUE</a
-                >
+                <a class="to-filter-1-btn to-activity-filter-btn active">All</a>
+                <a class="to-filter-1-btn to-activity-filter-btn">PENDING</a>
+                <a class="to-filter-1-btn to-activity-filter-btn">IN_PROGRESS</a>
+                <a class="to-filter-1-btn to-activity-filter-btn">DELIVERED</a>
+                <a class="to-filter-1-btn to-activity-filter-btn">CANCELED</a>
+                <a class="to-filter-1-btn to-activity-filter-btn">QUEUE</a>
               </div>
             </div>
             <div class="cc-header-1-col col-2">
               <div class="to-filters-1 to-status-filters w-100">
-                <a href="javascript:" class="to-filter-1-btn to-status-filter-btn active"
-                  >All</a
-                >
-                <a href="javascript:" class="to-filter-1-btn to-status-filter-btn"
-                  >Online</a
-                >
-                <a href="javascript:" class="to-filter-1-btn to-status-filter-btn"
-                  >Offline</a
-                >
+                <a class="to-filter-1-btn to-status-filter-btn active">All</a>
+                <a class="to-filter-1-btn to-status-filter-btn">Online</a>
+                <a class="to-filter-1-btn to-status-filter-btn">Offline</a>
               </div>
             </div>
             <div class="cc-header-1-col col-3">
@@ -180,7 +160,7 @@
                   <td>{{ item.deliveryDate || "-" }}</td>
                   <td>
                     <div class="list-actions">
-                      <a href="javascript:" class="di-opener list-action-1" title="View"
+                      <a class="di-opener list-action-1" title="View"
                         ><i class="fas fa-eye"></i
                       ></a>
                       <a
@@ -202,12 +182,10 @@
       </div>
     </div>
     <!-- delivery info side bar -->
-    <div class="di-slider">
+    <!-- <div class="di-slider">
       <div class="di-header mb-3">
-        <a href="javascript:" class="di-title-1">#302012</a>
-        <a href="javascript:" class="di-closer" title="Close"
-          ><i class="fas fa-times"></i
-        ></a>
+        <a class="di-title-1">#302012</a>
+        <a class="di-closer" title="Close"><i class="fas fa-times"></i></a>
       </div>
       <div class="di-card-1 mb-3">
         <div class="di-card-1-left d-inline-flex flex-wrap align-items-center">
@@ -239,7 +217,7 @@
             </select>
             <div class="di-cr-cntnt-holder-2 d-flex align-items-center">
               <span class="badge badge-green-1" id="oi-dr-status">Online</span>
-              <a href="javascript:" class="text-link-1 ms-3 pt-0">
+              <a class="text-link-1 ms-3 pt-0">
                 <svg
                   width="14"
                   height="10"
@@ -261,7 +239,8 @@
                     stroke-width="1.5"
                     stroke-linecap="round"
                     stroke-linejoin="round"
-                  /></svg>View Profile
+                  /></svg
+                >View Profile
               </a>
             </div>
           </div>
@@ -307,7 +286,8 @@
               <path
                 d="M3.13487 8.52236C2.50736 8.60914 1.83312 8.99633 1.41923 9.50701C1.21896 9.75067 0.978638 10.2246 0.891855 10.5351C0.801733 10.8655 0.811747 11.8301 0.911882 12.3008C1.02203 12.8181 1.16222 13.222 1.37918 13.6526C2.17024 15.2147 3.7023 16.2795 5.43797 16.4764C5.60486 16.4931 6.53945 16.5098 7.55749 16.5098L9.3766 16.5064L9.27647 16.4363C9.03948 16.2694 8.3619 15.5451 8.16163 15.2414C7.08018 13.6192 6.92998 11.6532 7.75776 9.91756C7.92799 9.56376 8.3085 8.99299 8.54548 8.73598C8.64562 8.62917 8.72573 8.53237 8.72573 8.51902C8.72573 8.49565 3.29843 8.49899 3.13487 8.52236Z"
                 fill="white"
-              /></svg>Suspend Driver
+              /></svg
+            >Suspend Driver
           </button>
         </div>
         <div class="oi-dr-sus-rsnsholder w-100 my-2 d-none">
@@ -375,7 +355,7 @@
             >
           </div>
           <div class="di-card-2-header-right text-end">
-            <a href="javascript:" class="di-text-2 text-decoration-none"
+            <a class="di-text-2 text-decoration-none"
               ><i class="fas fa-phone me-1"></i> +1 654-3233-455</a
             >
           </div>
@@ -421,7 +401,7 @@
                   </select>
                 </div>
               </div>
-              <a href="javascript:" class="oi-oq-editor"><i class="fas fa-pencil"></i></a>
+              <a class="oi-oq-editor"><i class="fas fa-pencil"></i></a>
             </div>
           </div>
           <div class="col-3">
@@ -584,7 +564,7 @@
       </div>
       <div class="di-card-2 mb-3 p-3">
         <div class="pd-item-1">
-          <a href="javascript:" class="pd-item-opener" title="Click for More Info">
+          <a class="pd-item-opener" title="Click for More Info">
             <div class="pd-item-icon-holder">
               <img
                 src="/images/delivery-Bagde-1.svg"
@@ -608,7 +588,7 @@
           </a>
         </div>
         <div class="pd-item-1">
-          <a href="javascript:" class="pd-item-opener" title="Click for More Info">
+          <a class="pd-item-opener" title="Click for More Info">
             <div class="pd-item-icon-holder">
               <img
                 src="/images/delivery-Bagde-1.svg"
@@ -632,7 +612,7 @@
           </a>
         </div>
         <div class="pd-item-1">
-          <a href="javascript:" class="pd-item-opener" title="Click for More Info">
+          <a class="pd-item-opener" title="Click for More Info">
             <div class="pd-item-icon-holder">
               <img
                 src="/images/delivery-Bagde-1.svg"
@@ -656,7 +636,7 @@
           </a>
         </div>
         <div class="pd-item-1">
-          <a href="javascript:" class="pd-item-opener" title="Click for More Info">
+          <a class="pd-item-opener" title="Click for More Info">
             <div class="pd-item-icon-holder">
               <img
                 src="/images/delivery-Bagde-1.svg"
@@ -680,7 +660,7 @@
           </a>
         </div>
         <div class="pd-item-1">
-          <a href="javascript:" class="pd-item-opener" title="Click for More Info">
+          <a class="pd-item-opener" title="Click for More Info">
             <div class="pd-item-icon-holder">
               <img
                 src="/images/delivery-Bagde-1.svg"
@@ -716,9 +696,7 @@
             <p class="chat-p-text-2">Online</p>
           </div>
         </div>
-        <a href="javascript:" class="chat-closer" title="Close"
-          ><i class="fas fa-long-arrow-right"></i
-        ></a>
+        <a class="chat-closer" title="Close"><i class="fas fa-long-arrow-right"></i></a>
       </div>
       <div class="chat-slider-body">
         <div class="chat-order-infos pb-3 mb-3 border-bottom">
@@ -785,15 +763,11 @@
       </div>
       <div class="chat-slider-footer">
         <div class="chat-slider-footer-inner">
-          <a href="javascript:" class="chat-emoji-opener"
-            ><i class="fas fa-face-laugh"></i
-          ></a>
+          <a class="chat-emoji-opener"><i class="fas fa-face-laugh"></i></a>
           <textarea name="" id="" class="chat-input textareaautoresize"></textarea>
-          <a href="javascript:" class="chat-attachment-opener"
-            ><i class="fas fa-paperclip"></i
-          ></a>
+          <a class="chat-attachment-opener"><i class="fas fa-paperclip"></i></a>
         </div>
-        <a href="javascript:" class="chat-send-btn">
+        <a class="chat-send-btn">
           <svg
             width="21"
             height="18"
@@ -811,9 +785,9 @@
           </svg>
         </a>
       </div>
-    </div>
+    </div> -->
 
-    <div
+    <!-- <div
       class="modal fade"
       id="orderdeletemodal"
       tabindex="-1"
@@ -858,7 +832,7 @@
           </div>
         </div>
       </div>
-    </div>
+    </div> -->
   </div>
 </template>
 <script>

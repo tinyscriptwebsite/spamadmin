@@ -1,32 +1,30 @@
 <template>
-    <v-dialog v-model="dialog">
-      <template v-slot:activator="{ on, attrs }">
-        <a
-          v-bind="attrs"
-          v-on="on"
-          class="btn-blue-1 text-decoration-none d-table ms-auto w-100 text-center"
-          ><i class="fas fa-plus me-1"></i> Add Inventory</a
-        >
-      </template>
-      <v-card class="pa-4" rounded="xl">
-        <div class="co-header mb-3 pb-3 border-bottom">
+  <v-dialog v-model="dialog">
+    <template v-slot:activator="{ on, attrs }">
+      <a
+        v-bind="attrs"
+        v-on="on"
+        class="btn-blue-1 text-decoration-none d-table ms-auto text-center white--text"
+        ><i class="fas fa-plus me-1"></i> Add Inventory</a
+      >
+    </template>
+    <v-card class="pa-4" rounded="xl">
+      <div class="co-header mb-3 pb-3 border-bottom">
         <div class="row align-items-center">
           <div class="col-md-6">
             <p class="co-title-1">Add Inventory</p>
           </div>
           <div class="col-md-6 text-end">
-            <a
-              href="javascript:"
-              class="inv-add-closer btn-bordered-1 me-2 d-inline-block" @click="dialog = false"
+            <a class="btn-bordered-1 me-2 d-inline-block" @click="dialog = false"
               ><i class="fas fa-times me-1"></i> Close</a
             >
-            <a
+            <v-btn
               :loading="loading"
               large
-              class="inv-add-closer btn-blue-1 d-inline-block"
+              class="btn-blue-1 d-inline-block blue white--text"
               depressed
               @click="submit"
-              ><i class="fas fa-save me-1"></i> Save</a
+              ><i class="fas fa-save me-1"></i> Save</v-btn
             >
           </div>
         </div>
@@ -58,9 +56,7 @@
           <div class="row">
             <div class="col-md-4">
               <div class="form-group mb-3">
-                <label class="fw-medium opacity-50 mb-1" for=""
-                  >Purchased Amount</label
-                >
+                <label class="fw-medium opacity-50 mb-1" for="">Purchased Amount</label>
                 <div class="input-group">
                   <div class="input-group-text">
                     <p class="fw-semibold">$</p>
@@ -77,9 +73,7 @@
             </div>
             <div class="col-md-4">
               <div class="form-group mb-3">
-                <label class="fw-medium opacity-50 mb-1" for=""
-                  >Selling Price</label
-                >
+                <label class="fw-medium opacity-50 mb-1" for="">Selling Price</label>
                 <div class="input-group">
                   <div class="input-group-text">
                     <p class="fw-semibold">$</p>
@@ -130,9 +124,7 @@
             </div>
             <div class="col-md-6">
               <div class="form-group mb-3">
-                <label class="fw-medium opacity-50 mb-1" for=""
-                  >Total Stock</label
-                >
+                <label class="fw-medium opacity-50 mb-1" for="">Total Stock</label>
                 <div class="input-group ado-package-item-input-group mw-100">
                   <input
                     required
@@ -154,9 +146,7 @@
             </div>
             <div class="col-md-6">
               <div class="form-group mb-3">
-                <label class="fw-medium opacity-50 mb-1" for=""
-                  >Low Stock Alert</label
-                >
+                <label class="fw-medium opacity-50 mb-1" for="">Low Stock Alert</label>
                 <input
                   required
                   v-model="body.lowStockAlert"
@@ -340,8 +330,13 @@
             <p class="co-title-1 mb-3">Category</p>
             <div class="form-group mb-3">
               <label class="fw-semibold opacity-50" for="">Stock name</label>
-              <select name="" class="form-select shadow-none" id="" required
-              v-model="body.category">
+              <select
+                name=""
+                class="form-select shadow-none"
+                id=""
+                required
+                v-model="body.category"
+              >
                 <option value="cf" selected>Category F</option>
                 <option value="cg">Category G</option>
                 <option value="ch">Category H</option>
@@ -351,9 +346,7 @@
               </select>
             </div>
             <div class="form-group">
-              <label class="fw-semibold opacity-50" for=""
-                >Product Status</label
-              >
+              <label class="fw-semibold opacity-50" for="">Product Status</label>
               <select name="" class="form-select shadow-none" id="">
                 <option value="is" selected>In Stock</option>
                 <option value="ls">Low Stock</option>
@@ -366,84 +359,84 @@
       <div class="row align-items-center mt-4 mb-3">
         <div class="col-md-6"></div>
         <div class="col-md-6 text-end">
-          <a
-            href="javascript:"
-            class="inv-add-closer btn-bordered-1 me-2 d-inline-block" @click="dialog = false"
+          <a class="btn-bordered-1 me-2 d-inline-block" @click="dialog = false"
             ><i class="fas fa-times me-1"></i> Close</a
           >
-          <a :loading="loading"
-              large
-              class="inv-add-closer btn-blue-1 d-inline-block"
-              depressed
-              @click="submit"
-            ><i class="fas fa-save me-1"></i> Save</a
+          <v-btn
+            :loading="loading"
+            large
+            class="inv-add-closer btn-blue-1 d-inline-block blue white--text"
+            depressed
+            @click="submit"
+            ><i class="fas fa-save me-1"></i> Save</v-btn
           >
         </div>
       </div>
-      </v-card>
-    </v-dialog>
-  </template>
-  
-  <script>
-  export default {
-    data() {
-      return {
-        dialog: false,
-        loading: false,
-        body: {
-          name: "",
-          description: "",
-          purchasedAmount: "",
-          sellingPrice: "",
-          quantity: "",
-          totalStock: "",
-          lowStockAlert: "",
-          category:"",
-          packages:[{
-            "name": "50$",
-            "value": 35
-          }],
-        },
-      };
-    },
-    mounted() {},
-    methods: {
-      convertTimeStringToNumber(timeString) {
-        if (typeof timeString !== "string") {
-          throw new Error("Input must be a string");
-        }
-        // حذف کردن دو نقطه از رشته و تبدیل به عدد
-        const numericTime = parseInt(timeString.replace(":", ""), 10);
-  
-        return numericTime;
+    </v-card>
+  </v-dialog>
+</template>
+
+<script>
+export default {
+  data() {
+    return {
+      dialog: false,
+      loading: false,
+      body: {
+        name: "",
+        description: "",
+        purchasedAmount: "",
+        sellingPrice: "",
+        quantity: "",
+        totalStock: "",
+        lowStockAlert: "",
+        category: "",
+        packages: [
+          {
+            name: "50$",
+            value: 35,
+          },
+        ],
       },
-      submit() {
-        this.loading = true;
-       
-        this.$axios({
-          url: `/api/v1/inventory`,
-          method: "post",
-          data: this.body,
+    };
+  },
+  mounted() {},
+  methods: {
+    convertTimeStringToNumber(timeString) {
+      if (typeof timeString !== "string") {
+        throw new Error("Input must be a string");
+      }
+      // حذف کردن دو نقطه از رشته و تبدیل به عدد
+      const numericTime = parseInt(timeString.replace(":", ""), 10);
+
+      return numericTime;
+    },
+    submit() {
+      this.loading = true;
+
+      this.$axios({
+        url: `/api/v1/inventory`,
+        method: "post",
+        data: this.body,
+      })
+        .then((response) => {
+          this.loading = false;
+          if (response.data.status) {
+            this.dialog = false;
+            this.$emit("update", response.data.data);
+          } else if (response.data.message) {
+            this.$root.Notification.error(response.data.message);
+          }
         })
-          .then((response) => {
-            this.loading = false;
-            if (response.data.status) {
-              this.dialog = false;
-              this.$emit("update", response.data.data);
-            } else if (response.data.message) {
-              this.$root.Notification.error(response.data.message);
-            }
-          })
-          .catch((e) => {
-            this.loading = false;
-            if (e?.response?.data?.message)
-              this.$root.Notification.error(e.response.data.message);
-            else {
-              this.dialog = false;
-            }
-          });
-      },
+        .catch((e) => {
+          this.loading = false;
+          if (e?.response?.data?.message)
+            this.$root.Notification.error(e.response.data.message);
+          else {
+            this.dialog = false;
+          }
+        });
     },
-  };
-  </script>
-  
+  },
+};
+</script>
