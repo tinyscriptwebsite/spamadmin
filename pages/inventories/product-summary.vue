@@ -315,17 +315,22 @@
                   <td>0 kg</td>
                   <td>
                     <div class="list-actions">
-                      <a href="view-inventory.php" class="list-action-1" title="View"
+                      <nuxt-link
+                        :to="`/inventories/view-inventory/${item._id}`"
+                        class="list-action-1"
+                        title="View"
                         ><i class="fas fa-eye"></i
-                      ></a>
-                      <a
+                      ></nuxt-link>
+                      
+                      <delete-inventory :id="item._id" @update="getData" />
+                      <!-- <a
                         href="javascript:"
                         data-bs-toggle="modal"
                         data-bs-target="#proddeletemodal"
                         class="list-action-1 text-red-1"
                         title="Delete"
                         ><i class="fas fa-trash-alt"></i
-                      ></a>
+                      ></a> -->
                     </div>
                   </td>
                 </tr>
@@ -1404,51 +1409,7 @@
         </div>
       </div>
     </div>
-    <div
-      class="modal fade"
-      id="proddeletemodal"
-      tabindex="-1"
-      role="dialog"
-      aria-labelledby="modalTitleId"
-      aria-hidden="true"
-    >
-      <div
-        class="modal-dialog modal-dialog-scrollable modal-dialog-centered modal-sm"
-        role="document"
-      >
-        <div class="modal-content">
-          <div class="modal-header">
-            <h5 class="modal-title fw-semibold d-table mx-auto" id="modalTitleId">
-              Delete Product
-            </h5>
-          </div>
-          <div class="modal-body text-center">
-            <i class="fas fa-exclamation-triangle fa-2x mb-2 text-danger"></i>
-            <p class="fw-medium">Are you sure,<br />you want to delete this product?</p>
-            <div class="row mt-3 gx-2">
-              <div class="col-6">
-                <button
-                  type="button"
-                  class="btn btn-secondary m-0 w-100 text-center"
-                  data-bs-dismiss="modal"
-                >
-                  No
-                </button>
-              </div>
-              <div class="col-6">
-                <button
-                  type="button"
-                  class="btn btn-danger m-0 w-100 text-center"
-                  data-bs-dismiss="modal"
-                >
-                  Yes
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+    
   </div>
 </template>
 
