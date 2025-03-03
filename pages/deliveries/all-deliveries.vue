@@ -60,7 +60,7 @@
             <div class="cc-header-1-col col-3">
               <p class="cc-header-title-1">Recent Orders</p>
             </div>
-            <div class="cc-header-1-col col-4">
+            <!-- <div class="cc-header-1-col col-4">
               <div class="to-filters-1 to-activity-filters w-100">
                 <a class="to-filter-1-btn to-activity-filter-btn active">All</a>
                 <a class="to-filter-1-btn to-activity-filter-btn">PENDING</a>
@@ -75,6 +75,45 @@
                 <a class="to-filter-1-btn to-status-filter-btn active">All</a>
                 <a class="to-filter-1-btn to-status-filter-btn">Online</a>
                 <a class="to-filter-1-btn to-status-filter-btn">Offline</a>
+              </div>
+            </div> -->
+            <div class="cc-header-1-col col-2">
+              <select
+                name=""
+                id="ordersactivityfilter"
+                class="head-dr-dropdown form-select w-100"
+              >
+                <option value="">All Order Status</option>
+                <option value="">Order In-progress</option>
+                <option value="">In-progress Collection</option>
+                <option value="">In-progress Delay</option>
+                <option value="">In-progress Roll-over</option>
+                <option value="">Pending Order</option>
+                <option value="">Pending Collection</option>
+                <option value="">Pending Delay</option>
+                <option value="">Pending Roll-over</option>
+                <option value="">Delivered On-time</option>
+                <option value="">Delivered Delayed</option>
+                <option value="">Delivered Roll-over</option>
+                <option value="">Cancelled by Driver</option>
+                <option value="">Cancelled by Dispatcher</option>
+                <option value="">Cancelled by Client</option>
+              </select>
+            </div>
+            <div class="cc-header-1-col col-4">
+              <div class="to-filters-1 to-status-filters w-100">
+                <a href="javascript:" class="to-filter-1-btn to-status-filter-btn active"
+                  >All</a
+                >
+                <a href="javascript:" class="to-filter-1-btn to-status-filter-btn"
+                  >Online</a
+                >
+                <a href="javascript:" class="to-filter-1-btn to-status-filter-btn"
+                  >Offline</a
+                >
+                <a href="javascript:" class="to-filter-1-btn to-status-filter-btn"
+                  >Suspended</a
+                >
               </div>
             </div>
             <div class="cc-header-1-col col-3">
@@ -136,11 +175,11 @@
                     >
                     {{ item?.client?.address }}
                   </td>
-                  <td>{{ item.quantity }} gm</td>
+                  <td>{{ item.orderQuantity }} gm</td>
                   <td>
                     <p>
                       ${{
-                        Number(Number(item.price || 0).toFixed(2)).toLocaleString("en")
+                        Number(Number(item.orderAmount || 0).toFixed(2)).toLocaleString("en")
                       }}
                     </p>
                     <p class="text-orange-1">$21.00</p>
