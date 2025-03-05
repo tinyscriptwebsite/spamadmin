@@ -98,11 +98,20 @@
           <div class="col-md-6">
             <div class="form-group mb-3">
               <label class="fw-medium opacity-50 mb-1" for="">Home Address</label>
-              <input
+              <!-- <input
                 v-model="body.address"
                 type="text"
                 class="form-control shadow-none"
                 placeholder="Enter your address"
+              /> -->
+              <auto-complete-google
+                id="address"
+                placeholder="Enter your address"
+                @update="
+                  (e) => {
+                    body.address = e;
+                  }
+                "
               />
             </div>
           </div>
@@ -133,11 +142,20 @@
           <div class="col-md-6">
             <div class="form-group mb-3">
               <label class="fw-medium opacity-50 mb-1" for="">Postal Code</label>
-              <input
+              <!-- <input
                 v-model="body.postalCode"
                 type="text"
                 class="form-control shadow-none"
                 placeholder="Enter your zip code"
+              /> -->
+              <auto-complete-google
+                id="postalCode"
+                placeholder="Enter your zip code"
+                @update="
+                  (e) => {
+                    body.postalCode = e;
+                  }
+                "
               />
             </div>
           </div>
