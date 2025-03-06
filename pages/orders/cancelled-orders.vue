@@ -3,22 +3,18 @@
     <div class="row gx-3 align-items-center">
       <div class="col-3 mb-3">
         <div class="form-group h-100">
-            <DatepickerComponent />
+          <datepicker-component />
         </div>
       </div>
       <div class="col-9 mb-3 text-end">
-        <a
-          href="javascript:"
-          class="btn-blue-1 text-decoration-none d-table ms-auto co-slider-opener"
-          ><i class="fas fa-plus me-1"></i> Create Order</a
-        >
+        <create-order />
       </div>
     </div>
     <div class="row gx-3">
       <div class="col-4 mb-3">
         <div class="card rounded-4 p-3">
           <div class="card-header-1 row align-items-center">
-            <p class="card-header-text-1 text-dark mb-2">Cancelled Today</p>
+            <p class="card-header-text-1 text-dark mb-2">Cancelled by Client</p>
             <div
               class="card-header-img-holder col-6 d-inline-flex align-items-center"
             >
@@ -26,7 +22,7 @@
                 src="/images/drivers-icon-1.webp"
                 width="40"
                 height="40"
-                alt="Cancelled Today"
+                alt="Cancelled by Client"
                 class="d-block mw-100 h-auto"
               />
               <p class="title-1 ms-3">530</p>
@@ -44,8 +40,45 @@
             <div class="col-6 text-end">
               <a
                 href="javascript:"
-                class="text-link-1 opacity-75 border-0 charts-slider-1-opener"
-                onclick="$('#d-stat-today-tab').trigger('click');"
+                class="text-link-1 opacity-75 border-0 slider-1-opener"
+                data-id="#charts-1"
+                ><i class="fas fa-chart-simple me-1"></i> Analytics</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-4 mb-3">
+        <div class="card rounded-4 p-3">
+          <div class="card-header-1 row align-items-center">
+            <p class="card-header-text-1 text-dark mb-2">Cancelled by Driver</p>
+            <div
+              class="card-header-img-holder col-6 d-inline-flex align-items-center"
+            >
+              <img
+                src="/images/drivers-icon-1.webp"
+                width="40"
+                height="40"
+                alt="Cancelled by Driver"
+                class="d-block mw-100 h-auto"
+              />
+              <p class="title-1 ms-3">530</p>
+            </div>
+            <div class="card-header-cntnt-holder col-6 text-end">
+              <p class="card-header-text-2 text-red-1">- 22%</p>
+            </div>
+          </div>
+          <div class="card-body-1 row">
+            <div class="col-6">
+              <a href="javascript:" class="text-link-1 opacity-75 border-0"
+                ><i class="fas fa-eye me-1"></i> View</a
+              >
+            </div>
+            <div class="col-6 text-end">
+              <a
+                href="javascript:"
+                class="text-link-1 opacity-75 border-0 slider-1-opener"
+                data-id="#charts-2"
                 ><i class="fas fa-chart-simple me-1"></i> Analytics</a
               >
             </div>
@@ -56,7 +89,7 @@
         <div class="card rounded-4 p-3">
           <div class="card-header-1 row align-items-center">
             <p class="card-header-text-1 text-dark mb-2">
-              Cancelled This Month
+              Cancelled by Dispatcher
             </p>
             <div
               class="card-header-img-holder col-6 d-inline-flex align-items-center"
@@ -65,10 +98,10 @@
                 src="/images/drivers-icon-1.webp"
                 width="40"
                 height="40"
-                alt="Cancelled This Month"
+                alt="Cancelled by Dispatcher"
                 class="d-block mw-100 h-auto"
               />
-              <p class="title-1 ms-3">9,825</p>
+              <p class="title-1 ms-3">530</p>
             </div>
             <div class="card-header-cntnt-holder col-6 text-end">
               <p class="card-header-text-2 text-green-1">+ 22%</p>
@@ -83,57 +116,19 @@
             <div class="col-6 text-end">
               <a
                 href="javascript:"
-                class="text-link-1 opacity-75 border-0 charts-slider-1-opener"
-                onclick="$('#d-stat-tm-tab').trigger('click');"
+                class="text-link-1 opacity-75 border-0 slider-1-opener"
+                data-id="#charts-3"
                 ><i class="fas fa-chart-simple me-1"></i> Analytics</a
               >
             </div>
           </div>
         </div>
       </div>
-      <div class="col-4 mb-3">
-        <div class="card rounded-4 p-3">
-          <div class="card-header-1 row align-items-center">
-            <p class="card-header-text-1 text-dark mb-2">
-              Cancelled Last Month
-            </p>
-            <div
-              class="card-header-img-holder col-6 d-inline-flex align-items-center"
-            >
-              <img
-                src="/images/drivers-icon-1.webp"
-                width="40"
-                height="40"
-                alt="Cancelled Last Month"
-                class="d-block mw-100 h-auto"
-              />
-              <p class="title-1 ms-3">7,825</p>
-            </div>
-            <div class="card-header-cntnt-holder col-6 text-end">
-              <p class="card-header-text-2 text-green-1">+ 22%</p>
-            </div>
-          </div>
-          <div class="card-body-1 row">
-            <div class="col-6">
-              <a href="javascript:" class="text-link-1 opacity-75 border-0"
-                ><i class="fas fa-eye me-1"></i> View</a
-              >
-            </div>
-            <div class="col-6 text-end">
-              <a
-                href="javascript:"
-                class="text-link-1 opacity-75 border-0 charts-slider-1-opener"
-                onclick="$('#d-stat-lm-tab').trigger('click');"
-                ><i class="fas fa-chart-simple me-1"></i> Analytics</a
-              >
-            </div>
-          </div>
-        </div>
-      </div>
+
       <div class="col-12">
         <div class="card rounded-4 p-3 h-100">
           <div class="cc-header-1 row align-items-center">
-            <div class="cc-header-1-col col-12">
+            <div class="cc-header-1-col col-8">
               <div
                 class="form-group position-relative search-input-group h-100"
               >
@@ -152,23 +147,39 @@
                 />
               </div>
             </div>
+            <div class="cc-header-1-col col-4">
+              <select
+                name=""
+                id="ordersactivityfilter"
+                class="head-dr-dropdown form-select w-100"
+              >
+                <option value="">All Order Status</option>
+                <option value="">Delivered On-time</option>
+                <option value="">Delivered Delayed</option>
+                <option value="">Delivered Roll-over</option>
+              </select>
+            </div>
+            
           </div>
           <div class="cc-body-1 ad-to-table-holder">
             <table
               id="ad-to-table"
               class="display nowrap orders-table ad-to-table"
-              style="width: 100%;"
+              style="width: 100%"
             >
               <thead>
                 <tr>
                   <th>Order No.</th>
                   <th>Product</th>
+                  <th>Order Date</th>
+                  <th>Created by</th>
                   <th>Customer</th>
-                  <th>Price</th>
                   <th>Driver</th>
+                  <th>Price</th>
+                  <th>Received</th>
+                  <th>Collection</th>
+                  <th>Order Status</th>
                   <th>ETA</th>
-                  <th>Time</th>
-                  <th>Status</th>
                   <th>Action</th>
                 </tr>
               </thead>
@@ -178,48 +189,69 @@
                     <a
                       href="order-details.php"
                       class="order-id-text-1 text-decoration-none"
-                      >302011</a
+                      >{{ item.orderId }}</a
                     >
                   </td>
                   <td>
-                    {{ item.device }}<br />
+                    <!-- {{ item?.product?.name }}<br /> -->
+                    Product F <br />
                     <span class="opacity-75">0.90gm</span>
+                  </td>
+                  <td>
+                    {{ new Date(item?.createdAt).toDateString() }}
+                  </td>
+                  <td>
+                    {{ item?.creator?.role || '-' }}
+                    <a
+                      href="javascript:"
+                      class="text-black fw-medium text-decoration-underline mb-1 d-table opacity-75"
+                      >{{ item?.creator?.fullName || '-' }}</a
+                    >
                   </td>
                   <td>
                     <a
                       href="javascript:"
                       class="text-black fw-medium text-decoration-underline mb-1 d-table opacity-75"
-                      >{{ item.fullName }}</a
+                      >{{ item?.client?.fullName || '-' }}</a
                     >
-                    +1 654-2122-033
+                    {{ item?.client?.phone || '-' }}
                   </td>
-                  <td>$100.00</td>
-                  <td>Driver 2</td>
-                  <td>14 Jan 2025<br />Yesterday</td>
-                  <td>2:34 pm</td>
-                  <td><span class="badge badge-red-1">Cancelled</span></td>
+                  <td>{{ item?.driver?.fullName || '-' }}</td>
+                  <td>$0</td>
+                  <td>$0</td>
+                  <td>$0</td>
+                  <td>
+                    <!-- <span
+                      v-if="item.status === 'DELIVERED'"
+                      class="badge badge-green-1"
+                      >{{ item.status }}</span
+                    >
+                    <span
+                      v-else-if="item.status === 'PENDING'"
+                      class="badge badge-yellow-1"
+                      >{{ item.status }}</span
+                    >
+                    <span
+                      v-else-if="item.status === 'QUEUE'"
+                      class="badge badge-blue-1"
+                      >{{ item.status }}</span
+                    > -->
+
+                    <span class="badge badge-blue-1">{{ item.status }}</span>
+                  </td>
+                  <td>
+                    <p v-if="item.ETA">
+                      Approximate Arrival <br />
+                      {{ item.ETA || '-' }}
+                    </p>
+                    <p v-else>Calculating</p>
+                  </td>
                   <td>
                     <div class="list-actions">
-                      <a
-                        href="order-details.php"
-                        class="list-action-1"
-                        title="Edit"
-                        ><i class="fas fa-pencil"></i
-                      ></a>
-                      <a
-                        href="javascript:"
-                        class="di-opener list-action-1"
-                        title="View"
+                      <a class="di-opener list-action-1" title="View"
                         ><i class="fas fa-eye"></i
                       ></a>
-                      <a
-                        href="javascript:"
-                        data-bs-toggle="modal"
-                        data-bs-target="#orderdeletemodal"
-                        class="list-action-1 text-red-1"
-                        title="Delete"
-                        ><i class="fas fa-trash-alt"></i
-                      ></a>
+                      <delete-order :id="item._id" />
                     </div>
                   </td>
                 </tr>
@@ -228,37 +260,86 @@
           </div>
         </div>
       </div>
-     
     </div>
   </div>
 </template>
 
 <script>
-import DatepickerComponent from '~/components/DatepickerComponent.vue';
 export default {
   layout: 'dashboard',
   beforeCreate() {
-    this.$store.commit('page/updateTitle', 'Orders / Cancelled Orders');
+    this.$store.commit('page/updateTitle', 'Orders / Cancelled');
   },
-  components: {
-    DatepickerComponent,
-  },
-  data() {
+  head() {
     return {
-      search: '',
-      list: [
+      title: 'Cancelled',
+      script: [
         {
-          _id: '1',
-          fullName: 'John Henry',
-          device: 'Samsun galaxy 10',
+          src: 'http://localhost:4555/js/dataTables.js',
+          type: 'text/javascript',
+          defer: true,
         },
         {
-          _id: '2',
-          fullName: 'Noah John',
-          device: 'Google Pixels',
+          src: 'http://localhost:4555/js/dataTables.responsive.js',
+          type: 'text/javascript',
+          defer: true,
+        },
+        {
+          src: 'http://localhost:4555/js/responsive.dataTables.js',
+          type: 'text/javascript',
+          defer: true,
+        },
+        {
+          src: 'http://localhost:4555/js/moment.min.js',
+          type: 'text/javascript',
+          defer: true,
+        },
+        {
+          src: 'http://localhost:4555/js/daterangepicker.js',
+          type: 'text/javascript',
+          defer: true,
+        },
+        {
+          src: 'http://localhost:4555/js-code/all-order.js',
+          type: 'text/javascript',
+          defer: true,
         },
       ],
     };
+  },
+  data() {
+    return {
+      loading: false,
+      list: [],
+      page: 1,
+      limit: 500,
+    };
+  },
+  created() {
+    this.getData();
+  },
+  methods: {
+    getData() {
+      this.list = [];
+      this.renderTable += 1;
+      this.loading = true;
+      this.$axios({
+        url: `/api/v1/order?page=${this.page}&limit=${this.limit}&status=CANCELED`,
+        method: 'get',
+      })
+        .then((response) => {
+          this.loading = false;
+          if (response.data.status) {
+            this.list = response.data.data;
+          } else if (response.data.message)
+            this.$root.Notification.error(response.data.message);
+        })
+        .catch((e) => {
+          this.loading = false;
+          if (e?.response?.data?.message)
+            this.$root.Notification.error(e.response.data.message);
+        });
+    },
   },
 };
 </script>
