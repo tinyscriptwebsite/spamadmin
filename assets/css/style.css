@@ -74,6 +74,7 @@ body {
   overflow: hidden;
   overflow-y: auto;
   height: 100vh;
+  width: 100vw;
 }
 .sidebar-logo-holder {
   flex-basis: 80px;

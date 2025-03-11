@@ -14,7 +14,13 @@
             </div>
           </div>
         </div>
-        <div class="crm-page-area">
+        <div
+          :class="
+            $route.path === '/messages'
+              ? 'crm-page-area d-flex flex-column px-0 pt-0'
+              : 'crm-page-area'
+          "
+        >
           <nuxt />
           <Notification ref="Notification" />
         </div>

@@ -15,7 +15,7 @@
         <a href="javascript:" class="mls-item online">
           <div class="mls-item-dp-holder">
             <img
-              src="images/dp-1.webp"
+              src="/images/dp-1.webp"
               width="48"
               height="48"
               alt="Alice Smith"
@@ -34,8 +34,7 @@
             <div class="mls-item-cntnt-footer mt-2">
               <div class="mlsicf-left">
                 <p class="mls-text-1">
-                  I Just Delivered #12456541427 to the buyer at Dummy Road,
-                  Pickering
+                  I Just Delivered #12456541427 to the buyer at Dummy Road, Pickering
                 </p>
               </div>
               <div class="mlsicf-right">
@@ -67,7 +66,7 @@
         <a href="javascript:" class="mls-item online active">
           <div class="mls-item-dp-holder">
             <img
-              src="images/dp-2.webp"
+              src="/images/dp-2.webp"
               width="48"
               height="48"
               alt="Sarah Wilson"
@@ -85,9 +84,7 @@
             </div>
             <div class="mls-item-cntnt-footer mt-2">
               <div class="mlsicf-left">
-                <p class="mls-text-1">
-                  Let me know when you reach at block 225
-                </p>
+                <p class="mls-text-1">Let me know when you reach at block 225</p>
               </div>
               <div class="mlsicf-right">
                 <svg
@@ -118,7 +115,7 @@
         <a href="javascript:" class="mls-item offline">
           <div class="mls-item-dp-holder">
             <img
-              src="images/dp-3.webp"
+              src="/images/dp-3.webp"
               width="48"
               height="48"
               alt="Bob Johnson"
@@ -136,9 +133,7 @@
             </div>
             <div class="mls-item-cntnt-footer mt-2">
               <div class="mlsicf-left">
-                <p class="mls-text-1">
-                  Let me know when you reach at block 225
-                </p>
+                <p class="mls-text-1">Let me know when you reach at block 225</p>
               </div>
               <div class="mlsicf-right">
                 <svg
@@ -163,7 +158,7 @@
         <a href="javascript:" class="mls-item online">
           <div class="mls-item-dp-holder">
             <img
-              src="images/dp-1.webp"
+              src="/images/dp-1.webp"
               width="48"
               height="48"
               alt="Alice Smith"
@@ -182,8 +177,7 @@
             <div class="mls-item-cntnt-footer mt-2">
               <div class="mlsicf-left">
                 <p class="mls-text-1">
-                  I Just Delivered #12456541427 to the buyer at Dummy Road,
-                  Pickering
+                  I Just Delivered #12456541427 to the buyer at Dummy Road, Pickering
                 </p>
               </div>
               <div class="mlsicf-right">
@@ -215,7 +209,7 @@
         <a href="javascript:" class="mls-item online">
           <div class="mls-item-dp-holder">
             <img
-              src="images/dp-2.webp"
+              src="/images/dp-2.webp"
               width="48"
               height="48"
               alt="Sarah Wilson"
@@ -233,9 +227,7 @@
             </div>
             <div class="mls-item-cntnt-footer mt-2">
               <div class="mlsicf-left">
-                <p class="mls-text-1">
-                  Let me know when you reach at block 225
-                </p>
+                <p class="mls-text-1">Let me know when you reach at block 225</p>
               </div>
               <div class="mlsicf-right">
                 <svg
@@ -266,7 +258,7 @@
         <a href="javascript:" class="mls-item offline">
           <div class="mls-item-dp-holder">
             <img
-              src="images/dp-3.webp"
+              src="/images/dp-3.webp"
               width="48"
               height="48"
               alt="Bob Johnson"
@@ -284,9 +276,7 @@
             </div>
             <div class="mls-item-cntnt-footer mt-2">
               <div class="mlsicf-left">
-                <p class="mls-text-1">
-                  Let me know when you reach at block 225
-                </p>
+                <p class="mls-text-1">Let me know when you reach at block 225</p>
               </div>
               <div class="mlsicf-right">
                 <svg
@@ -311,7 +301,7 @@
         <a href="javascript:" class="mls-item offline">
           <div class="mls-item-dp-holder">
             <img
-              src="images/dp-3.webp"
+              src="/images/dp-3.webp"
               width="48"
               height="48"
               alt="Bob Johnson"
@@ -329,9 +319,7 @@
             </div>
             <div class="mls-item-cntnt-footer mt-2">
               <div class="mlsicf-left">
-                <p class="mls-text-1">
-                  Let me know when you reach at block 225
-                </p>
+                <p class="mls-text-1">Let me know when you reach at block 225</p>
               </div>
               <div class="mlsicf-right">
                 <svg
@@ -356,7 +344,7 @@
         <a href="javascript:" class="mls-item online">
           <div class="mls-item-dp-holder">
             <img
-              src="images/dp-1.webp"
+              src="/images/dp-1.webp"
               width="48"
               height="48"
               alt="Alice Smith"
@@ -375,8 +363,7 @@
             <div class="mls-item-cntnt-footer mt-2">
               <div class="mlsicf-left">
                 <p class="mls-text-1">
-                  I Just Delivered #12456541427 to the buyer at Dummy Road,
-                  Pickering
+                  I Just Delivered #12456541427 to the buyer at Dummy Road, Pickering
                 </p>
               </div>
               <div class="mlsicf-right">
@@ -408,7 +395,7 @@
         <a href="javascript:" class="mls-item online">
           <div class="mls-item-dp-holder">
             <img
-              src="images/dp-2.webp"
+              src="/images/dp-2.webp"
               width="48"
               height="48"
               alt="Sarah Wilson"
@@ -426,9 +413,7 @@
             </div>
             <div class="mls-item-cntnt-footer mt-2">
               <div class="mlsicf-left">
-                <p class="mls-text-1">
-                  Let me know when you reach at block 225
-                </p>
+                <p class="mls-text-1">Let me know when you reach at block 225</p>
               </div>
               <div class="mlsicf-right">
                 <svg
@@ -459,7 +444,7 @@
         <a href="javascript:" class="mls-item offline">
           <div class="mls-item-dp-holder">
             <img
-              src="images/dp-3.webp"
+              src="/images/dp-3.webp"
               width="48"
               height="48"
               alt="Bob Johnson"
@@ -477,9 +462,7 @@
             </div>
             <div class="mls-item-cntnt-footer mt-2">
               <div class="mlsicf-left">
-                <p class="mls-text-1">
-                  Let me know when you reach at block 225
-                </p>
+                <p class="mls-text-1">Let me know when you reach at block 225</p>
               </div>
               <div class="mlsicf-right">
                 <svg
@@ -504,7 +487,7 @@
         <a href="javascript:" class="mls-item offline">
           <div class="mls-item-dp-holder">
             <img
-              src="images/dp-3.webp"
+              src="/images/dp-3.webp"
               width="48"
               height="48"
               alt="Bob Johnson"
@@ -522,9 +505,7 @@
             </div>
             <div class="mls-item-cntnt-footer mt-2">
               <div class="mlsicf-left">
-                <p class="mls-text-1">
-                  Let me know when you reach at block 225
-                </p>
+                <p class="mls-text-1">Let me know when you reach at block 225</p>
               </div>
               <div class="mlsicf-right">
                 <svg
@@ -549,7 +530,7 @@
         <a href="javascript:" class="mls-item online">
           <div class="mls-item-dp-holder">
             <img
-              src="images/dp-1.webp"
+              src="/images/dp-1.webp"
               width="48"
               height="48"
               alt="Alice Smith"
@@ -568,8 +549,7 @@
             <div class="mls-item-cntnt-footer mt-2">
               <div class="mlsicf-left">
                 <p class="mls-text-1">
-                  I Just Delivered #12456541427 to the buyer at Dummy Road,
-                  Pickering
+                  I Just Delivered #12456541427 to the buyer at Dummy Road, Pickering
                 </p>
               </div>
               <div class="mlsicf-right">
@@ -601,7 +581,7 @@
         <a href="javascript:" class="mls-item online">
           <div class="mls-item-dp-holder">
             <img
-              src="images/dp-2.webp"
+              src="/images/dp-2.webp"
               width="48"
               height="48"
               alt="Sarah Wilson"
@@ -619,9 +599,7 @@
             </div>
             <div class="mls-item-cntnt-footer mt-2">
               <div class="mlsicf-left">
-                <p class="mls-text-1">
-                  Let me know when you reach at block 225
-                </p>
+                <p class="mls-text-1">Let me know when you reach at block 225</p>
               </div>
               <div class="mlsicf-right">
                 <svg
@@ -652,7 +630,7 @@
         <a href="javascript:" class="mls-item offline">
           <div class="mls-item-dp-holder">
             <img
-              src="images/dp-3.webp"
+              src="/images/dp-3.webp"
               width="48"
               height="48"
               alt="Bob Johnson"
@@ -670,9 +648,7 @@
             </div>
             <div class="mls-item-cntnt-footer mt-2">
               <div class="mlsicf-left">
-                <p class="mls-text-1">
-                  Let me know when you reach at block 225
-                </p>
+                <p class="mls-text-1">Let me know when you reach at block 225</p>
               </div>
               <div class="mlsicf-right">
                 <svg
@@ -701,7 +677,7 @@
         <div class="mcph-left">
           <div class="mcph-dp-holder">
             <img
-              src="images/dp-1.webp"
+              src="/images/dp-1.webp"
               alt="Sarah Wilson"
               width="40"
               height="40"
@@ -754,18 +730,14 @@
         </div>
         <div class="chat-conv-item">
           <p>
-            Hello! Your package is on its way and will reach you soon. Estimated
-            delivery time: 30 minutes.
+            Hello! Your package is on its way and will reach you soon. Estimated delivery
+            time: 30 minutes.
           </p>
           <p class="chat-conv-datetime">10:22 PM</p>
         </div>
-        <span class="badge text-bg-light fw-semibold mx-auto my-2 d-table"
-          >Today</span
-        >
+        <span class="badge text-bg-light fw-semibold mx-auto my-2 d-table">Today</span>
         <div class="chat-conv-item chat-conv-item-sent">
-          <p>
-            Thank you for the update. Looking forward to receiving my package.
-          </p>
+          <p>Thank you for the update. Looking forward to receiving my package.</p>
           <p class="chat-conv-datetime">
             10:21 PM
             <svg
@@ -792,9 +764,7 @@
           </p>
         </div>
         <div class="chat-conv-item chat-conv-item-sent">
-          <p>
-            Thank you for the update. Looking forward to receiving my package.
-          </p>
+          <p>Thank you for the update. Looking forward to receiving my package.</p>
           <p class="chat-conv-datetime">
             10:21 PM
             <svg
@@ -815,9 +785,7 @@
           </p>
         </div>
         <div class="chat-conv-item chat-conv-item-sent">
-          <p>
-            Thank you for the update. Looking forward to receiving my package.
-          </p>
+          <p>Thank you for the update. Looking forward to receiving my package.</p>
           <p class="chat-conv-datetime">
             10:21 PM
             <svg
@@ -838,9 +806,7 @@
           </p>
         </div>
         <div class="chat-conv-item chat-conv-item-sent">
-          <p>
-            Thank you for the update. Looking forward to receiving my package.
-          </p>
+          <p>Thank you for the update. Looking forward to receiving my package.</p>
           <p class="chat-conv-datetime">
             10:21 PM
             <svg
@@ -898,42 +864,32 @@
 
 <script>
 export default {
-  layout: 'dashboard',
+  layout: "dashboard",
   beforeCreate() {
-    this.$store.commit('page/updateTitle', 'Messages');
+    this.$store.commit("page/updateTitle", "Messages");
   },
   head() {
     return {
-      title: 'Messages',
+      title: "Messages",
       script: [
         {
-          src: 'http://localhost:4555/js/dataTables.js',
-          type: 'text/javascript',
+          src: "http://localhost:4555/js/jquery-3.7.0.min.js",
+          type: "text/javascript",
           defer: true,
         },
         {
-          src: 'http://localhost:4555/js/dataTables.responsive.js',
-          type: 'text/javascript',
+          src: "http://localhost:4555/js/bootstrap.bundle.min.js",
+          type: "text/javascript",
           defer: true,
         },
         {
-          src: 'http://localhost:4555/js/responsive.dataTables.js',
-          type: 'text/javascript',
+          src: "http://localhost:4555/js/smooth-scrollbar.js",
+          type: "text/javascript",
           defer: true,
         },
         {
-          src: 'http://localhost:4555/js/moment.min.js',
-          type: 'text/javascript',
-          defer: true,
-        },
-        {
-          src: 'http://localhost:4555/js/daterangepicker.js',
-          type: 'text/javascript',
-          defer: true,
-        },
-        {
-          src: 'http://localhost:4555/js-code/all-order.js',
-          type: 'text/javascript',
+          src: "http://localhost:4555/js/custom.js",
+          type: "text/javascript",
           defer: true,
         },
       ],
@@ -957,7 +913,7 @@ export default {
       this.loading = true;
       this.$axios({
         url: `/api/v1/order?page=${this.page}&limit=${this.limit}&status=PENDING`,
-        method: 'get',
+        method: "get",
       })
         .then((response) => {
           this.loading = false;
