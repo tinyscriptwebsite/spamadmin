@@ -235,7 +235,8 @@
         </div>
       </div>
       <div class="sidebar-link-item">
-        <a href="javascript:" class="sidebar-link">
+        <nuxt-link to="/messages" class="sidebar-link">
+        
           <div class="sidebar-link-icon-holder">
             <svg
               width="24"
@@ -256,7 +257,7 @@
           <div class="sidebar-link-text-holder">
             <p class="sidebar-link-text">Messages</p>
           </div>
-        </a>
+        </nuxt-link>
       </div>
     </div>
     <div class="sidebar-links-footer">
