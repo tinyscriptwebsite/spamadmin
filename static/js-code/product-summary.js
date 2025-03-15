@@ -15,12 +15,13 @@ $("#to-search").on("keyup", function () {
 });
 $(document).on("click", ".to-activity-filter-btn", function () {
   var status = $(this).text();
+  console.log(status)
   $(".to-activity-filter-btn").removeClass("active");
   $(this).addClass("active");
   if (status == "All") {
-    orderTable.column(-3).search("").draw();
+    orderTable.search("").columns().search("").draw();
   } else {
-    orderTable.column(-3).search(status).draw();
+    orderTable.column(7).search(status).draw();
   }
 });
 // $(document).on("click", ".co-actions-nav", function () {

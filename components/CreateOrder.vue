@@ -329,141 +329,7 @@
             </div>
           </div>
         </form>
-        <!-- <p class="co-title-2 mt-4 mb-2">Packages</p>
-        <div class="row g-3">
-          <div class="col-md-6">
-            <label class="ado-package-item" for="checkmark1">
-              <input type="checkbox" name="" id="checkmark1" class="ado-package-check" />
-              <div class="ado-package-item-left"></div>
-              <div class="ado-package-item-center">
-                <p class="ado-package-price">$50</p>
-              </div>
-              <div class="ado-package-item-right">
-                <a class="ado-package-btn-1 ado-package-btn-1-decrease"
-                  ><i class="fas fa-minus"></i
-                ></a>
-                <div class="input-group ado-package-item-input-group">
-                  <input
-                    type="text"
-                    class="form-control shadow-none px-3 ado-package-item-input"
-                    aria-label="Quantity"
-                    value="0.40"
-                  />
-                  <select
-                    class="form-select shadow-none py-1 pe-2 ado-package-item-dropdown"
-                    aria-label="Measure"
-                  >
-                    <option value="gm" selected="">gm</option>
-                    <option value="kg">kg</option>
-                  </select>
-                </div>
-                <a class="ado-package-btn-1 ado-package-btn-1-increase"
-                  ><i class="fas fa-plus"></i
-                ></a>
-              </div>
-            </label>
-          </div>
-          <div class="col-md-6">
-            <label class="ado-package-item" for="checkmark2">
-              <input type="checkbox" name="" id="checkmark2" class="ado-package-check" />
-              <div class="ado-package-item-left"></div>
-              <div class="ado-package-item-center">
-                <p class="ado-package-price">$100</p>
-              </div>
-              <div class="ado-package-item-right">
-                <a href="javascript:" class="ado-package-btn-1 ado-package-btn-1-decrease"
-                  ><i class="fas fa-minus"></i
-                ></a>
-                <div class="input-group ado-package-item-input-group">
-                  <input
-                    type="text"
-                    class="form-control shadow-none px-3 ado-package-item-input"
-                    aria-label="Quantity"
-                    value="0.90"
-                  />
-                  <select
-                    class="form-select shadow-none py-1 pe-2 ado-package-item-dropdown"
-                    aria-label="Measure"
-                  >
-                    <option value="gm">gm</option>
-                    <option value="kg" selected="">kg</option>
-                  </select>
-                </div>
-                <a href="javascript:" class="ado-package-btn-1 ado-package-btn-1-increase"
-                  ><i class="fas fa-plus"></i
-                ></a>
-              </div>
-            </label>
-          </div>
-          <div class="col-md-6">
-            <label class="ado-package-item" for="checkmark3">
-              <input type="checkbox" name="" id="checkmark3" class="ado-package-check" />
-              <div class="ado-package-item-left"></div>
-              <div class="ado-package-item-center">
-                <p class="ado-package-price">$300</p>
-                <small class="fw-semibold mt-1 d-table"
-                  >includes 3 x 0.90g + 1 x 0.40g or 8 x 0.40g</small
-                >
-              </div>
-              <div class="ado-package-item-right">
-                <a href="javascript:" class="ado-package-btn-1 ado-package-btn-1-decrease"
-                  ><i class="fas fa-minus"></i
-                ></a>
-                <div class="input-group ado-package-item-input-group">
-                  <input
-                    type="text"
-                    class="form-control shadow-none px-3 ado-package-item-input"
-                    aria-label="Quantity"
-                    value="0.90"
-                  />
-                  <select
-                    class="form-select shadow-none py-1 pe-2 ado-package-item-dropdown"
-                    aria-label="Measure"
-                  >
-                    <option value="gm">gm</option>
-                    <option value="kg" selected="">kg</option>
-                  </select>
-                </div>
-                <a href="javascript:" class="ado-package-btn-1 ado-package-btn-1-increase"
-                  ><i class="fas fa-plus"></i
-                ></a>
-              </div>
-            </label>
-          </div>
-          <div class="col-md-6">
-            <label class="ado-package-item" for="checkmark4">
-              <input type="checkbox" name="" id="checkmark4" class="ado-package-check" />
-              <div class="ado-package-item-left"></div>
-              <div class="ado-package-item-center">
-                <p class="ado-package-price">$500</p>
-                <small class="fw-semibold mt-1 d-table">typically 7 x 0.90g</small>
-              </div>
-              <div class="ado-package-item-right">
-                <a href="javascript:" class="ado-package-btn-1 ado-package-btn-1-decrease"
-                  ><i class="fas fa-minus"></i
-                ></a>
-                <div class="input-group ado-package-item-input-group">
-                  <input
-                    type="text"
-                    class="form-control shadow-none px-3 ado-package-item-input"
-                    aria-label="Quantity"
-                    value="0.90"
-                  />
-                  <select
-                    class="form-select shadow-none py-1 pe-2 ado-package-item-dropdown"
-                    aria-label="Measure"
-                  >
-                    <option value="gm">gm</option>
-                    <option value="kg" selected="">kg</option>
-                  </select>
-                </div>
-                <a href="javascript:" class="ado-package-btn-1 ado-package-btn-1-increase"
-                  ><i class="fas fa-plus"></i
-                ></a>
-              </div>
-            </label>
-          </div>
-        </div> -->
+        <add-order-product-info @update="afterSelectPackage" />
         <driver-suggest
           :key="driverSuggestKey"
           v-if="clientId"
@@ -513,6 +379,10 @@ export default {
     };
   },
   methods: {
+    afterSelectPackage(e) {
+      this.selectedPackage = e.package;
+      this.selectedProduct = e.product;
+    },
     afterSelectDriver(event) {
       this.driver = event;
     },
@@ -534,6 +404,8 @@ export default {
       this.loading = true;
       const body = {
         client: this.clientId,
+        product: this.selectedProduct,
+        package: this.selectedPackage,
       };
       if (this.driver) body.driver = this.driver;
       this.$axios({

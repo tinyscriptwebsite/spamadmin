@@ -1731,21 +1731,30 @@ export default {
   head() {
     return {
       title: "Drivers",
-      link: [
-        {
-          rel: "stylesheet",
-          href: "https://unpkg.com/dropzone@5/dist/min/dropzone.min.css",
-        },
-      ],
+      // link: [
+      //   {
+      //     rel: "stylesheet",
+      //     href: "https://unpkg.com/dropzone@5/dist/min/dropzone.min.css",
+      //   },
+      // ],
       script: [
+        {
+          src:
+            "https://maps.googleapis.com/maps/api/js?key=AIzaSyBexXVXQ0Y0FKNo8bxql4epvWZ20e4onWQ&libraries=places",
+          type: "text/javascript",
+          async: true,
+          defer: true,
+        },
         {
           src: "http://localhost:4555/js/dataTables.js",
           type: "text/javascript",
+          async: true,
           defer: true,
         },
         {
           src: "http://localhost:4555/js/dataTables.responsive.js",
           type: "text/javascript",
+          async: true,
           defer: true,
         },
         {

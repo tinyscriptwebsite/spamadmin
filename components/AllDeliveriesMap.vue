@@ -240,10 +240,12 @@ export default {
       ],
     };
   },
-  created() {},
+  async created() {
+    await this.getData();
+  },
   mounted() {
     // Initialize map when the window loads
-    this.initMap();
+    this.loadGoogleMaps();
   },
   methods: {
     createProgressBar(data) {
@@ -278,9 +280,21 @@ export default {
           this.$root.Notification.error(e.response.data.message);
       }
     },
+    loadGoogleMaps() {
+      if (typeof google !== "undefined") {
+        this.initMap();
+      } else {
+        let intervalId = setInterval(() => {
+          if (typeof google !== "undefined") {
+            this.initMap();
+            clearInterval(intervalId);
+          }
+        }, 100);
+      }
+    },
     async initMap() {
       // Grayscale map style
-      await this.getData();
+      // await this.getData();
       const pickeringCenter = { lat: 43.8352, lng: -79.0891 }; // Center of Pickering
       const map = new google.maps.Map(document.getElementById("map"), {
         center: pickeringCenter,
@@ -298,70 +312,72 @@ export default {
       const cancelledMarkers = [];
       var bounds = new google.maps.LatLngBounds();
       // Loop through drivers and add markers
-      this.drivers.forEach((driver) => {
-        const marker = new google.maps.Marker({
-          position: { lat: driver.lat, lng: driver.lng },
-          map: map,
-          title: driver.name,
-          // icon: `images/${driver.icon}`, // Set custom marker icon
-          icon: `/images/car-icon-in-progress.png`, // Set custom marker icon
-        });
-        bounds.extend({ lat: driver.lat, lng: driver.lng });
-        // Categorize markers
+      this.drivers
+        .filter((driver) => driver?.lat)
+        .forEach((driver) => {
+          const marker = new google.maps.Marker({
+            position: { lat: driver.lat, lng: driver.lng },
+            map: map,
+            title: driver.name,
+            // icon: `images/${driver.icon}`, // Set custom marker icon
+            icon: `/images/car-icon-in-progress.png`, // Set custom marker icon
+          });
+          bounds.extend({ lat: driver.lat, lng: driver.lng });
+          // Categorize markers
 
-        if (driver.isOnline) onlineMarkers.push(marker);
-        else offlineMarkers.push(marker);
+          if (driver.isOnline) onlineMarkers.push(marker);
+          else offlineMarkers.push(marker);
 
-        if (driver?.activeDriverOrder?.status === "DELIVERED") {
-          deliveredMarkers.push(marker);
-        } else if (driver?.activeDriverOrder?.status === "PENDING") {
-          pendingMarkers.push(marker);
-        } else if (driver?.activeDriverOrder?.status === "IN_PROGRESS") {
-          inprogressMarkers.push(marker);
-        } else if (driver?.activeDriverOrder?.status === "CANCELLED") {
-          cancelledMarkers.push(marker);
-        }
-        // Create InfoWindow content
-        let progressBarContent = "";
-        if (driver?.activeDriverOrder?.status === "DELIVERED") {
-          progressBarContent = `<div class="progress-bar rounded-4 bg-green-1" style="width: 100%"></div>`;
-        } else if (driver?.activeDriverOrder?.status === "PENDING") {
-          progressBarContent = `<div class="progress-bar rounded-4 bg-blue-1" style="width: 0%"></div>`;
-        } else if (driver?.activeDriverOrder?.status === "IN_PROGRESS") {
-          progressBarContent = `<div class="progress-bar rounded-4 bg-orange-1" style="width: 70%"></div>`;
-        } else if (driver?.activeDriverOrder?.status === "CANCELLED") {
-          progressBarContent = `<div class="progress-bar rounded-4 bg-red-1" style="width: 100%"></div>`;
-        }
-        let progressBarActivity = "";
-        if (driver?.activeDriverOrder?.status === "DELIVERED") {
-          progressBarActivity = `<p class="order-status-text-2 text-green-1">${driver?.activeDriverOrder?.status}</p>`;
-        } else if (driver?.activeDriverOrder?.status === "PENDING") {
-          progressBarActivity = `<p class="order-status-text-2 text-blue-1">${driver?.activeDriverOrder?.status}</p>`;
-        } else if (driver?.activeDriverOrder?.status === "IN_PROGRESS") {
-          progressBarActivity = `<p class="order-status-text-2 text-orange-1">${driver?.activeDriverOrder?.status}</p>`;
-        } else if (driver?.activeDriverOrder?.status === "CANCELLED") {
-          progressBarActivity = `<p class="order-status-text-2 text-red-1">${driver?.activeDriverOrder?.status}</p>`;
-        }
-        let progressBarLineContent = this.createProgressBar([
-          {
-            class: "bg-blue-1 fw-medium", // pending
-            value: driver?.pending || 0,
-          },
-          {
-            class: "bg-orange-1 fw-medium", //in-progress
-            value: driver?.in_progress || 0,
-          },
-          {
-            class: "bg-green-1 fw-medium", //delivered
-            value: driver?.delivered || 0,
-          },
-          {
-            class: "bg-red-1 fw-medium", //cancelled
-            value: driver?.cancelled || 0,
-          },
-        ]);
-        // console.log(progressBarLineContent);
-        let infoContent = `
+          if (driver?.activeDriverOrder?.status === "DELIVERED") {
+            deliveredMarkers.push(marker);
+          } else if (driver?.activeDriverOrder?.status === "PENDING") {
+            pendingMarkers.push(marker);
+          } else if (driver?.activeDriverOrder?.status === "IN_PROGRESS") {
+            inprogressMarkers.push(marker);
+          } else if (driver?.activeDriverOrder?.status === "CANCELLED") {
+            cancelledMarkers.push(marker);
+          }
+          // Create InfoWindow content
+          let progressBarContent = "";
+          if (driver?.activeDriverOrder?.status === "DELIVERED") {
+            progressBarContent = `<div class="progress-bar rounded-4 bg-green-1" style="width: 100%"></div>`;
+          } else if (driver?.activeDriverOrder?.status === "PENDING") {
+            progressBarContent = `<div class="progress-bar rounded-4 bg-blue-1" style="width: 0%"></div>`;
+          } else if (driver?.activeDriverOrder?.status === "IN_PROGRESS") {
+            progressBarContent = `<div class="progress-bar rounded-4 bg-orange-1" style="width: 70%"></div>`;
+          } else if (driver?.activeDriverOrder?.status === "CANCELLED") {
+            progressBarContent = `<div class="progress-bar rounded-4 bg-red-1" style="width: 100%"></div>`;
+          }
+          let progressBarActivity = "";
+          if (driver?.activeDriverOrder?.status === "DELIVERED") {
+            progressBarActivity = `<p class="order-status-text-2 text-green-1">${driver?.activeDriverOrder?.status}</p>`;
+          } else if (driver?.activeDriverOrder?.status === "PENDING") {
+            progressBarActivity = `<p class="order-status-text-2 text-blue-1">${driver?.activeDriverOrder?.status}</p>`;
+          } else if (driver?.activeDriverOrder?.status === "IN_PROGRESS") {
+            progressBarActivity = `<p class="order-status-text-2 text-orange-1">${driver?.activeDriverOrder?.status}</p>`;
+          } else if (driver?.activeDriverOrder?.status === "CANCELLED") {
+            progressBarActivity = `<p class="order-status-text-2 text-red-1">${driver?.activeDriverOrder?.status}</p>`;
+          }
+          let progressBarLineContent = this.createProgressBar([
+            {
+              class: "bg-blue-1 fw-medium", // pending
+              value: driver?.pending || 0,
+            },
+            {
+              class: "bg-orange-1 fw-medium", //in-progress
+              value: driver?.in_progress || 0,
+            },
+            {
+              class: "bg-green-1 fw-medium", //delivered
+              value: driver?.delivered || 0,
+            },
+            {
+              class: "bg-red-1 fw-medium", //cancelled
+              value: driver?.cancelled || 0,
+            },
+          ]);
+          // console.log(progressBarLineContent);
+          let infoContent = `
                         <div class="map-popup">
                             <div class="map-pop-header">
                                 <div class="map-pop-header-left">
@@ -379,8 +395,8 @@ export default {
                                           ? "Online"
                                           : "Offline"
                                         ).toLowerCase()}-1">${
-          driver?.driver?.isOnline ? "Online" : "Offline"
-        }</span>
+            driver?.driver?.isOnline ? "Online" : "Offline"
+          }</span>
                                         <p class="map-pop-text-1">${
                                           driver?.driver?.fullName
                                         }</p>
@@ -396,9 +412,9 @@ export default {
                             
                        
                     `;
-        console.log(driver?.activeDriverOrder?.length);
-        if (driver?.activeDriverOrder?.length)
-          infoContent += `
+          console.log(driver?.activeDriverOrder?.length);
+          if (driver?.activeDriverOrder?.length)
+            infoContent += `
                     <div class="map-pop-body my-2">
                                 <div class="order-status-bar d-flex justify-content-between">
                                     <p class="order-status-text-1">ETA: ${driver?.activeDriverOrder[0]?.arrivalTime}</p>
@@ -412,7 +428,7 @@ export default {
                             
                     `;
 
-        infoContent += ` 
+          infoContent += ` 
                     <div class="map-pop-footer py-2 border-top">
                                 <p class="map-pop-text-2"><img src="/images/solar_box-linear.svg" width="18" alt="Orders" class="me-1">Total Orders (${driver?.total})</p>
                                 <div class="progress rounded-4 mt-1" role="progressbar" aria-label="Driver Name 1" aria-valuemin="0" aria-valuemax="100" style="height: 15px">
@@ -428,70 +444,70 @@ export default {
                             </div>
                     </div>`;
 
-        // Create InfoWindow
-        const infoWindow = new google.maps.InfoWindow({
-          content: infoContent,
-        });
+          // Create InfoWindow
+          const infoWindow = new google.maps.InfoWindow({
+            content: infoContent,
+          });
 
-        // Add event listeners for interactive popups
-        marker.addListener("mouseover", () => {
-          if (activeInfoWindow) {
-            activeInfoWindow.close();
-          }
-          infoWindow.open(map, marker);
-          activeInfoWindow = infoWindow;
-        });
-
-        marker.addListener("mouseout", () => {
-          // Close only if not hovering over the popup
-          setTimeout(() => {
-            if (infoWindow.getMap()) {
-              const popupElement = document.querySelector(".gm-style-iw");
-              const backdropOpen = document.querySelector(".backdrop"); // Check if slider/backdrop is open
-              if (!popupElement || (!popupElement.matches(":hover") && !backdropOpen)) {
-                infoWindow.close();
-                activeInfoWindow = null;
-              }
+          // Add event listeners for interactive popups
+          marker.addListener("mouseover", () => {
+            if (activeInfoWindow) {
+              activeInfoWindow.close();
             }
-          }, 300);
-        });
+            infoWindow.open(map, marker);
+            activeInfoWindow = infoWindow;
+          });
 
-        // Keep popup open on hover and allow interaction
-        google.maps.event.addListener(infoWindow, "domready", () => {
-          const popupElement = document.querySelector(".gm-style-iw");
-
-          if (popupElement) {
-            // Prevent popup from closing while hovered
-            popupElement.addEventListener("mouseenter", () => {
-              if (activeInfoWindow === infoWindow) {
-                infoWindow.open(map, marker); // Keep popup open
+          marker.addListener("mouseout", () => {
+            // Close only if not hovering over the popup
+            setTimeout(() => {
+              if (infoWindow.getMap()) {
+                const popupElement = document.querySelector(".gm-style-iw");
+                const backdropOpen = document.querySelector(".backdrop"); // Check if slider/backdrop is open
+                if (!popupElement || (!popupElement.matches(":hover") && !backdropOpen)) {
+                  infoWindow.close();
+                  activeInfoWindow = null;
+                }
               }
-            });
+            }, 300);
+          });
 
-            popupElement.addEventListener("mouseleave", () => {
-              // Do not close if slider/backdrop is open
-              const backdropOpen = document.querySelector(".backdrop");
-              if (!backdropOpen) {
-                infoWindow.close();
-                activeInfoWindow = null;
-              }
-            });
+          // Keep popup open on hover and allow interaction
+          google.maps.event.addListener(infoWindow, "domready", () => {
+            const popupElement = document.querySelector(".gm-style-iw");
 
-            // Allow clicks on popup elements to work
-            popupElement.addEventListener("click", (event) => {
-              event.stopPropagation(); // Ensure the map doesn't handle the click
-            });
-          }
+            if (popupElement) {
+              // Prevent popup from closing while hovered
+              popupElement.addEventListener("mouseenter", () => {
+                if (activeInfoWindow === infoWindow) {
+                  infoWindow.open(map, marker); // Keep popup open
+                }
+              });
+
+              popupElement.addEventListener("mouseleave", () => {
+                // Do not close if slider/backdrop is open
+                const backdropOpen = document.querySelector(".backdrop");
+                if (!backdropOpen) {
+                  infoWindow.close();
+                  activeInfoWindow = null;
+                }
+              });
+
+              // Allow clicks on popup elements to work
+              popupElement.addEventListener("click", (event) => {
+                event.stopPropagation(); // Ensure the map doesn't handle the click
+              });
+            }
+          });
+
+          // Add event to close popup when clicking elsewhere
+          google.maps.event.addListener(map, "click", () => {
+            if (activeInfoWindow) {
+              infoWindow.close();
+              activeInfoWindow = null;
+            }
+          });
         });
-
-        // Add event to close popup when clicking elsewhere
-        google.maps.event.addListener(map, "click", () => {
-          if (activeInfoWindow) {
-            infoWindow.close();
-            activeInfoWindow = null;
-          }
-        });
-      });
 
       map.fitBounds(bounds);
       document.querySelectorAll(".dr-on-map-toggle-1").forEach((toggleButton) => {

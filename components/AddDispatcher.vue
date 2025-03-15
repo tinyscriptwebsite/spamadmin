@@ -4,7 +4,7 @@
       <a
         v-bind="attrs"
         v-on="on"
-        class="btn-blue-1 text-decoration-none d-table ms-auto w-100 text-center"
+        class="btn-blue-1 text-decoration-none d-table ms-auto w-100 text-center white--text"
         ><i class="fas fa-plus me-1"></i> Add Dispatcher</a
       >
     </template>
@@ -382,16 +382,25 @@
       </div>
 
       <p class="co-title-1 mb-3">Working Area</p>
-      <working-area
-        v-for="(item, index) in body.workingArea"
-        :mapKey="`map${item}${index}`"
-        :key="`${item}${index}`"
-        @update="
-          (event) => {
-            if (event) body.workingArea[index] = event;
-          }
-        "
-      />
+
+      <div v-for="(item, index) in body.workingArea" :key="`working_area_${index}`">
+        <working-area
+          :mapKey="`map_working_area_${index}`"
+          :showRemove="
+            body.workingArea.length > 1 && body.workingArea.length == index + 1
+          "
+          @remove="
+            (e) => {
+              body.workingArea.pop();
+            }
+          "
+          @update="
+            (event) => {
+              if (event) body.workingArea[index] = event;
+            }
+          "
+        />
+      </div>
 
       <a
         @click="body.workingArea.push('')"

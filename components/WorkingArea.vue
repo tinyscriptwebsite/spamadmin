@@ -89,13 +89,19 @@ export default {
   },
   mounted() {
     if (!this.map) {
+      setTimeout(() => {
+        this.initMap();
+      }, 1000);
+    }
+  },
+  methods: {
+    initMap() {
       const mapElement = document.querySelector(`#${this.mapKey}`);
       this.map = new google.maps.Map(mapElement, {
         zoom: 17,
         center: { lat: 43.6532, lng: -79.3832 }, // Default center (Canada example)
       });
-    }
+    },
   },
-  methods: {},
 };
 </script>

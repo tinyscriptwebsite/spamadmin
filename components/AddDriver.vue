@@ -394,24 +394,24 @@
         </div>
 
         <p class="co-title-1 mb-3">Working Area</p>
-        <working-area
-          v-for="(item, index) in body.workingArea"
-          :mapKey="`map${item}${index}`"
-          :key="`${item}${index}`"
-          :showRemove="
-            body.workingArea.length > 1 && body.workingArea.length == index + 1
-          "
-          @remove="
-            (e) => {
-              body.workingArea.pop();
-            }
-          "
-          @update="
-            (event) => {
-              if (event) body.workingArea[index] = event;
-            }
-          "
-        />
+        <div v-for="(item, index) in body.workingArea" :key="`working_area_${index}`">
+          <working-area
+            :mapKey="`map_working_area_${index}`"
+            :showRemove="
+              body.workingArea.length > 1 && body.workingArea.length == index + 1
+            "
+            @remove="
+              (e) => {
+                body.workingArea.pop();
+              }
+            "
+            @update="
+              (event) => {
+                if (event) body.workingArea[index] = event;
+              }
+            "
+          />
+        </div>
 
         <a
           @click="body.workingArea.push('')"
@@ -422,41 +422,41 @@
         <v-divider />
 
         <!-- <p class="co-title-2 mt-4 mb-2">Personal Identification</p>
-      <label class="fw-medium opacity-50 mb-1" for=""
-        >Upload Driver License (Font and back side)</label
-      >
-      <div class="row mt-4 mb-3">
-        <div class="col-md-6">
-          <form action="/" class="dropzone dz-clickable h-100" id="dlfront">
-            <div class="dz-default dz-message">
-              <img
-                src="/images/upload.webp"
-                alt="Upload"
-                width="100"
-                height="100"
-                class="dl-upload-img-placeholder-1"
-              />
-              <p class="dlupload-text-1">Select your file or drag and drop it here</p>
-              <p class="dlupload-text-2">Front side</p>
-            </div>
-          </form>
-        </div>
-        <div class="col-md-6">
-          <form action="/" class="dropzone dz-clickable h-100" id="dlback">
-            <div class="dz-default dz-message">
-              <img
-                src="/images/upload.webp"
-                alt="Upload"
-                width="100"
-                height="100"
-                class="dl-upload-img-placeholder-1"
-              />
-              <p class="dlupload-text-1">Select your file or drag and drop it here</p>
-              <p class="dlupload-text-2">Back side</p>
-            </div>
-          </form>
-        </div>
-      </div> -->
+        <label class="fw-medium opacity-50 mb-1" for=""
+          >Upload Driver License (Font and back side)</label
+        >
+        <div class="row mt-4 mb-3">
+          <div class="col-md-6">
+            <form action="/" class="dropzone dz-clickable h-100" id="dlfront">
+              <div class="dz-default dz-message">
+                <img
+                  src="/images/upload.webp"
+                  alt="Upload"
+                  width="100"
+                  height="100"
+                  class="dl-upload-img-placeholder-1"
+                />
+                <p class="dlupload-text-1">Select your file or drag and drop it here</p>
+                <p class="dlupload-text-2">Front side</p>
+              </div>
+            </form>
+          </div>
+          <div class="col-md-6">
+            <form action="/" class="dropzone dz-clickable h-100" id="dlback">
+              <div class="dz-default dz-message">
+                <img
+                  src="/images/upload.webp"
+                  alt="Upload"
+                  width="100"
+                  height="100"
+                  class="dl-upload-img-placeholder-1"
+                />
+                <p class="dlupload-text-1">Select your file or drag and drop it here</p>
+                <p class="dlupload-text-2">Back side</p>
+              </div>
+            </form>
+          </div>
+        </div> -->
 
         <p class="co-title-1 mb-3">Work Schedule</p>
         <div class="row">
@@ -1161,7 +1161,6 @@ export default {
       },
     };
   },
-  mounted() {},
   methods: {
     convertTimeStringToNumber(timeString) {
       if (typeof timeString !== "string") {
@@ -1175,7 +1174,6 @@ export default {
     },
     submit() {
       this.loading = true;
-      // this.body.workingSchedule =
       if (this.sunday)
         this.body.workingSchedule.push({
           dayOfWeek: 0,

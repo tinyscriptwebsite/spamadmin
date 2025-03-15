@@ -7,13 +7,8 @@ var orderTable = new DataTable("#ad-to-table", {
     info: "Showing _START_-_END_ from _TOTAL_",
   },
   columnDefs: [
-    // { width: "55%", targets: 0 },
     { targets: -1, orderable: false },
     { width: "17%", targets: 1 },
-    // { width: "15%", targets: 2 },
-    // { width: "15%", targets: 3 },
-    // { responsivePriority: 1, targets: 0 },
-    // { responsivePriority: 2, targets: 3 }
   ],
   order: [], // Disable initial sorting
 });
@@ -21,99 +16,99 @@ $("#to-search").on("keyup", function () {
   var searchValue = $(this).val();
   orderTable.search(searchValue).draw();
 });
-$(document).on("click", ".co-slider-opener", function (event) {
-  event.stopPropagation();
-  $(".crm-right-area").addClass("overflow-hidden");
-  $(".co-slider").addClass("active");
-  $("body").append("<div class='backdrop'></div>");
-});
-$(document).on("click", ".co-closer", function () {
-  $(".crm-right-area").removeClass("overflow-hidden");
-  $(".co-slider").removeClass("active");
-  $(".backdrop").fadeOut();
-});
-$(document).on("click", ".ao-analytics-opener", function (event) {
-  event.stopPropagation();
-  var aochartsID = $(this).attr("data-id");
-  $(".crm-right-area").addClass("overflow-hidden");
-  $(aochartsID).addClass("active");
-  $("body").append("<div class='backdrop'></div>");
-});
-$(document).on("click", ".charts-closer", function () {
-  $(".crm-right-area").removeClass("overflow-hidden");
-  $(".charts-slider-1").removeClass("active");
-  $(".backdrop").fadeOut();
-  setTimeout(() => {
-    $(".backdrop").remove();
-  }, 350);
-});
-$(document).on("click", function (event) {
-  if (
-    !$(event.target).closest(".charts-slider-1,.co-slider,.select2-dropdown")
-      .length
-  ) {
-    $(".charts-closer,.co-closer").trigger("click");
-  }
-});
-$(document).on("click", ".d-stat-pills .nav-link", function () {
-  var navlinkText = $(this).text();
-  $(this)
-    .parents(".charts-slider-1")
-    .find("#charts-title-1-period")
-    .text(navlinkText);
-});
-$(document).ready(function () {
-  $("#countryCode, #countries, #province1").select2({
-    dropdownCssClass: "oi-select2-dropdown",
-  });
-});
-$("#ordersactivityfilter").select2({
-  dropdownCssClass: "oi-select2-dropdown",
-});
-$("#headdtpicker").daterangepicker(
-  {
-    showDropdowns: true,
-    singleDatePicker: false,
-    linkedCalendars: true,
-    autoUpdateInput: true,
-    startDate: moment().startOf("month"), // Set the start date to the beginning of the current month
-    endDate: moment().endOf("month"),
-    ranges: {
-      Today: [moment(), moment()],
-      Yesterday: [moment().subtract(1, "days"), moment().subtract(1, "days")],
-      "Last 7 Days": [moment().subtract(6, "days"), moment()],
-      "Last 30 Days": [moment().subtract(29, "days"), moment()],
-      "This Month": [moment().startOf("month"), moment().endOf("month")],
-      "Last Month": [
-        moment().subtract(1, "month").startOf("month"),
-        moment().subtract(1, "month").endOf("month"),
-      ],
-    },
-  },
-  headdtpickerCallBack
-);
-function headdtpickerCallBack(start, end) {
-  if (start && end) {
-    $("#headdtpicker span").html(
-      start.format("MMM D, YYYY") + " - " + end.format("MMM D, YYYY")
-    );
-  } else {
-    $("#headdtpicker span").html("");
-  }
-}
-$("#headdtpicker").on("apply.daterangepicker", function (ev, picker) {
-  headdtpickerCallBack(picker.startDate, picker.endDate);
-});
-$("#headdtpicker").on("cancel.daterangepicker", function (ev, picker) {
-  $(this).val("");
-  $("#headdtpicker span").html("");
-});
-// Set the initial state to current month range
-$("#headdtpicker span").html(
-  moment().startOf("month").format("MMM D, YYYY") +
-    " - " +
-    moment().endOf("month").format("MMM D, YYYY")
-);
+// $(document).on("click", ".co-slider-opener", function (event) {
+//   event.stopPropagation();
+//   $(".crm-right-area").addClass("overflow-hidden");
+//   $(".co-slider").addClass("active");
+//   $("body").append("<div class='backdrop'></div>");
+// });
+// $(document).on("click", ".co-closer", function () {
+//   $(".crm-right-area").removeClass("overflow-hidden");
+//   $(".co-slider").removeClass("active");
+//   $(".backdrop").fadeOut();
+// });
+// $(document).on("click", ".ao-analytics-opener", function (event) {
+//   event.stopPropagation();
+//   var aochartsID = $(this).attr("data-id");
+//   $(".crm-right-area").addClass("overflow-hidden");
+//   $(aochartsID).addClass("active");
+//   $("body").append("<div class='backdrop'></div>");
+// });
+// $(document).on("click", ".charts-closer", function () {
+//   $(".crm-right-area").removeClass("overflow-hidden");
+//   $(".charts-slider-1").removeClass("active");
+//   $(".backdrop").fadeOut();
+//   setTimeout(() => {
+//     $(".backdrop").remove();
+//   }, 350);
+// });
+// $(document).on("click", function (event) {
+//   if (
+//     !$(event.target).closest(".charts-slider-1,.co-slider,.select2-dropdown")
+//       .length
+//   ) {
+//     $(".charts-closer,.co-closer").trigger("click");
+//   }
+// });
+// $(document).on("click", ".d-stat-pills .nav-link", function () {
+//   var navlinkText = $(this).text();
+//   $(this)
+//     .parents(".charts-slider-1")
+//     .find("#charts-title-1-period")
+//     .text(navlinkText);
+// });
+// $(document).ready(function () {
+//   $("#countryCode, #countries, #province1").select2({
+//     dropdownCssClass: "oi-select2-dropdown",
+//   });
+// });
+// $("#ordersactivityfilter").select2({
+//   dropdownCssClass: "oi-select2-dropdown",
+// });
+// $("#headdtpicker").daterangepicker(
+//   {
+//     showDropdowns: true,
+//     singleDatePicker: false,
+//     linkedCalendars: true,
+//     autoUpdateInput: true,
+//     startDate: moment().startOf("month"), // Set the start date to the beginning of the current month
+//     endDate: moment().endOf("month"),
+//     ranges: {
+//       Today: [moment(), moment()],
+//       Yesterday: [moment().subtract(1, "days"), moment().subtract(1, "days")],
+//       "Last 7 Days": [moment().subtract(6, "days"), moment()],
+//       "Last 30 Days": [moment().subtract(29, "days"), moment()],
+//       "This Month": [moment().startOf("month"), moment().endOf("month")],
+//       "Last Month": [
+//         moment().subtract(1, "month").startOf("month"),
+//         moment().subtract(1, "month").endOf("month"),
+//       ],
+//     },
+//   },
+//   headdtpickerCallBack
+// );
+// function headdtpickerCallBack(start, end) {
+//   if (start && end) {
+//     $("#headdtpicker span").html(
+//       start.format("MMM D, YYYY") + " - " + end.format("MMM D, YYYY")
+//     );
+//   } else {
+//     $("#headdtpicker span").html("");
+//   }
+// }
+// $("#headdtpicker").on("apply.daterangepicker", function (ev, picker) {
+//   headdtpickerCallBack(picker.startDate, picker.endDate);
+// });
+// $("#headdtpicker").on("cancel.daterangepicker", function (ev, picker) {
+//   $(this).val("");
+//   $("#headdtpicker span").html("");
+// });
+// // Set the initial state to current month range
+// $("#headdtpicker span").html(
+//   moment().startOf("month").format("MMM D, YYYY") +
+//     " - " +
+//     moment().endOf("month").format("MMM D, YYYY")
+// );
 
 // //dcharttoday
 // var dcharttodayoptions = {
@@ -419,8 +414,8 @@ $("#headdtpicker span").html(
 //       const prod = prodData[seriesIndex];
 //       return `
 //                   <div style="
-//                       padding: 8px; 
-//                       font-size: 15px; 
+//                       padding: 8px;
+//                       font-size: 15px;
 //                       line-height: 1.5; color:#969696;
 //                       background: #F0F1F3; font-weight:600;
 //                       border-radius: 4px;
@@ -756,8 +751,8 @@ $("#headdtpicker span").html(
 //       const oapdeprod = oapdeprodData[seriesIndex];
 //       return `
 //                   <div style="
-//                       padding: 8px; 
-//                       font-size: 15px; 
+//                       padding: 8px;
+//                       font-size: 15px;
 //                       line-height: 1.5; color:#969696;
 //                       background: #F0F1F3; font-weight:600;
 //                       border-radius: 4px;
@@ -1093,8 +1088,8 @@ $("#headdtpicker span").html(
 //       const oaipdeprod = oaipdeprodData[seriesIndex];
 //       return `
 //                   <div style="
-//                       padding: 8px; 
-//                       font-size: 15px; 
+//                       padding: 8px;
+//                       font-size: 15px;
 //                       line-height: 1.5; color:#969696;
 //                       background: #F0F1F3; font-weight:600;
 //                       border-radius: 4px;
@@ -1430,8 +1425,8 @@ $("#headdtpicker span").html(
 //       const oacdeprod = oacdeprodData[seriesIndex];
 //       return `
 //                   <div style="
-//                       padding: 8px; 
-//                       font-size: 15px; 
+//                       padding: 8px;
+//                       font-size: 15px;
 //                       line-height: 1.5; color:#969696;
 //                       background: #F0F1F3; font-weight:600;
 //                       border-radius: 4px;

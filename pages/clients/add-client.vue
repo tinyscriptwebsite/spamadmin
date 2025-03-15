@@ -599,77 +599,26 @@ export default {
       loading: false,
     };
   },
-  // head() {
-  //   return {
-  //     // title: "Add Client",
-  //     script: [
-  //       {
-  //         src:
-  //           "https://maps.googleapis.com/maps/api/js?key=AIzaSyBexXVXQ0Y0FKNo8bxql4epvWZ20e4onWQ&libraries=places",
-  //         type: "text/javascript",
-  //         async: true,
-  //         defer: true,
-  //       },
-  //     ],
-  //   };
-  // },
-  mounted() {
-    // this.loadGoogleMaps();
-  },
   methods: {
-    // loadGoogleMaps() {
-    //   if (typeof google !== "undefined") {
-    //     this.initAutocomplete();
-    //   } else {
-    //     let intervalId = setInterval(() => {
-    //       if (typeof google !== "undefined") {
-    //         this.initAutocomplete();
-    //         clearInterval(intervalId);
-    //       }
-    //     }, 100);
-    //   }
-    // },
-    // initAutocomplete() {
-    //   const address = document.getElementById("address");
-
-    //   const autocompleteAddress = new google.maps.places.Autocomplete(address);
-    //   autocompleteAddress.setFields(["address_component", "geometry"]);
-
-    //   const postalCode = document.getElementById("postalCode");
-    //   const autocompletePostalCode = new google.maps.places.Autocomplete(postalCode);
-    //   autocompletePostalCode.setFields(["geometry"]);
-    //   autocompleteAddress.setTypes(["address"]);
-
-    //   autocompletePostalCode.addListener("place_changed", function () {
-    //     const place = autocompletePostalCode.getPlace();
-    //     console.log(place);
-    //     if (!place.geometry) {
-    //       console.log("No details available for input: " + input.value);
-    //       return;
-    //     }
-    //   });
-    // },
-
     submit() {
-      // this.loading = true;
-      console.log(this.body);
-      // this.$axios({
-      //   url: `/api/v1/customer/client`,
-      //   method: "post",
-      //   data: this.body,
-      // })
-      //   .then((response) => {
-      //     this.loading = false;
-      //     if (response.data.status) {
-      //       this.$router.push("/clients/all-clients");
-      //     } else if (response.data.message)
-      //       this.$root.Notification.error(response.data.message);
-      //   })
-      //   .catch((e) => {
-      //     this.loading = false;
-      //     if (e?.response?.data?.message)
-      //       this.$root.Notification.error(e.response.data.message);
-      //   });
+      this.loading = true;
+      this.$axios({
+        url: `/api/v1/customer/client`,
+        method: "post",
+        data: this.body,
+      })
+        .then((response) => {
+          this.loading = false;
+          if (response.data.status) {
+            this.$router.push("/clients/all-clients");
+          } else if (response.data.message)
+            this.$root.Notification.error(response.data.message);
+        })
+        .catch((e) => {
+          this.loading = false;
+          if (e?.response?.data?.message)
+            this.$root.Notification.error(e.response.data.message);
+        });
     },
   },
 };

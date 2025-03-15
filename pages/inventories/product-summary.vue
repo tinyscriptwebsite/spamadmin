@@ -1,15 +1,5 @@
 <template>
   <div>
-    <!-- <div class="row gx-3 align-items-center">
-      <div class="col-3 mb-3">
-        <div class="form-group h-100">
-          
-        </div>
-      </div>
-      <div class="col-9 mb-3 text-end">
-        
-      </div>
-    </div> -->
     <div class="d-flex align-center justify-space-between">
       <datepicker-component />
       <add-inventory @update="getData" />
@@ -32,7 +22,7 @@
           </div>
           <div class="card-body-1 row align-items-center">
             <div class="col-9">
-              <p class="title-1">$500,000,000</p>
+              <p class="title-1">$500</p>
             </div>
             <div class="col-3 text-end">
               <p class="card-header-text-2 text-green-1">+22%</p>
@@ -59,7 +49,7 @@
           </div>
           <div class="card-body-1 row align-items-center">
             <div class="col-9">
-              <p class="title-1">2,395 kg</p>
+              <p class="title-1">2 kg</p>
             </div>
             <div class="col-3 text-end">
               <p class="card-header-text-2 text-green-1">+22%</p>
@@ -84,7 +74,7 @@
           </div>
           <div class="card-body-1 row align-items-center">
             <div class="col-9">
-              <p class="title-1">$4,000,000,000</p>
+              <p class="title-1">$4,000</p>
             </div>
             <div class="col-3 text-end">
               <p class="card-header-text-2 text-green-1">+22%</p>
@@ -109,7 +99,7 @@
           </div>
           <div class="card-body-1 row align-items-center">
             <div class="col-9">
-              <p class="title-1">2,095 kg</p>
+              <p class="title-1">2 kg</p>
             </div>
             <div class="col-3 text-end">
               <p class="card-header-text-2 text-green-1">+22%</p>
@@ -272,47 +262,62 @@
               <thead>
                 <tr>
                   <th>Product</th>
+                  <th>Added By</th>
+                  <th>Added Date</th>
+
+                  <!-- <th>Added Qty</th> -->
                   <th>Added</th>
-                  <th>Added Qty</th>
+                  <th>New Stock Alert</th>
                   <th>Sold Qty</th>
                   <th>Sold Amount</th>
-                  <th>Selling Price</th>
+
                   <th>Status</th>
-                  <th>Available In-Stock</th>
+
                   <th>Action</th>
                 </tr>
               </thead>
               <tbody>
                 <tr v-for="item in list" :key="item._id">
                   <td>
-                    <a
-                      href="view-inventory.php"
-                      class="text-decoration-none text-black"
-                      >{{ item.name }}</a
-                    ><br />
-                    <span class="opacity-75">0.90gm</span>
+                    <v-btn
+                      depressed
+                      :to="'/inventories/view-inventory/' + item._id"
+                      class="text-decoration-none text-black transparent"
+                      >{{ item.product?.name }}</v-btn
+                    >
                   </td>
                   <td>
-                    {{ item.creator.fullName }}<br />
+                    {{ item?.creator?.fullName }}
+                  </td>
+                  <td>
                     {{ new Date(item.createdAt).toDateString("ca") }}
                   </td>
-                  <td>{{ item.addedQuantity }}<br />${{ item.totalStock }}</td>
-                  <td>{{ item.soldQuantity }}</td>
-                  <td>${{ item.soldAmount }}</td>
-                  <td>${{ item.sellingPrice }}</td>
+
+                  <!-- <td>{{ item.addedQuantity }} kg</td> -->
+                  <td>{{ Number(item.totalStock / 1000).toFixed(5) }} kg</td>
+                  <td>{{ Number(item.lowStockAlert / 1000).toFixed(3) }} kg</td>
+                  <td>{{ item.product?.soldQuantity }} kg</td>
+                  <td>${{ item.product?.soldAmount }}</td>
+
                   <td>
                     <!-- <span class="badge badge-green-1">In Stock</span> -->
-                    <span v-if="item.status === 'IN_STOCK'" class="badge badge-green-1"
+                    <span
+                      v-if="item.product?.status === 'IN_STOCK'"
+                      class="badge badge-green-1"
                       >In Stock</span
                     >
-                    <span v-if="item.status === 'LOW_STOCK'" class="badge badge-orange-1"
+                    <span
+                      v-if="item.product?.status === 'LOW_STOCK'"
+                      class="badge badge-orange-1"
                       >Low Stock</span
                     >
-                    <span v-if="item.status === 'OUT_OF_STOCK'" class="badge badge-red-1"
+                    <span
+                      v-if="item.product?.status === 'OUT_OF_STOCK'"
+                      class="badge badge-red-1"
                       >Out of Stock</span
                     >
                   </td>
-                  <td>0 kg</td>
+
                   <td>
                     <div class="list-actions">
                       <nuxt-link
@@ -321,7 +326,7 @@
                         title="View"
                         ><i class="fas fa-eye"></i
                       ></nuxt-link>
-                      
+
                       <delete-inventory :id="item._id" @update="getData" />
                       <!-- <a
                         href="javascript:"
@@ -1409,7 +1414,6 @@
         </div>
       </div>
     </div>
-    
   </div>
 </template>
 
@@ -1467,15 +1471,10 @@ export default {
           defer: true,
         },
         {
-          src: "http://localhost:4555/js-code/drivers.js",
+          src: "http://localhost:4555/js-code/product-summary.js",
           type: "text/javascript",
           defer: true,
         },
-        // {
-        //   src: "http://localhost:4555/js/custom.js",
-        //   type: "text/javascript",
-        //   defer: true,
-        // },
       ],
     };
   },

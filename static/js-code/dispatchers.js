@@ -35,155 +35,155 @@ $(document).on("click", ".to-activity-filter-btn", function () {
       .draw();
   }
 });
-$(document).on("click", ".co-actions-nav", function () {
-  $(this).siblings(".co-actions").show();
-  $(this).hide();
-});
-$(document).on("click", ".co-actions-closer", function () {
-  $(this).parents(".co-actions").siblings(".co-actions-nav").show();
-  $(this).parents(".co-actions").hide();
-});
-$(document).on("click", ".dis-add-opener", function (event) {
-  event.stopPropagation();
-  $(".crm-right-area").addClass("overflow-hidden");
-  $(".dis-add-slider").addClass("active");
-  $("body").append("<div class='backdrop'></div>");
-});
-$(document).on("click", ".dis-add-closer", function () {
-  $(".crm-right-area").removeClass("overflow-hidden");
-  $(".dis-add-slider").removeClass("active");
-  $(".backdrop").fadeOut();
-});
-$(document).on("click", ".ao-analytics-opener", function (event) {
-  event.stopPropagation();
-  var aochartsID = $(this).attr("data-id");
-  $(".crm-right-area").addClass("overflow-hidden");
-  $(aochartsID).addClass("active");
-  $("body").append("<div class='backdrop'></div>");
-});
-$(document).on("click", ".charts-closer", function () {
-  $(".crm-right-area").removeClass("overflow-hidden");
-  $(".charts-slider-1").removeClass("active");
-  $(".backdrop").fadeOut();
-  setTimeout(() => {
-    $(".backdrop").remove();
-  }, 350);
-});
-$(document).on("click", ".slider-1-opener", function (event) {
-  event.stopPropagation();
-  var slider1ID = $(this).attr("data-id");
-  $(".crm-right-area").addClass("overflow-hidden");
-  $(slider1ID).addClass("active");
-  $("body").append("<div class='backdrop'></div>");
-});
-$(document).on("click", ".slider-1-closer", function () {
-  $(".crm-right-area").removeClass("overflow-hidden");
-  $(".slider-1").removeClass("active");
-  $(".backdrop").fadeOut();
-  setTimeout(() => {
-    $(".backdrop").remove();
-  }, 350);
-});
-//dob1
-$("#dob1").daterangepicker({
-  singleDatePicker: true,
-  showDropdowns: true,
-});
+// $(document).on("click", ".co-actions-nav", function () {
+//   $(this).siblings(".co-actions").show();
+//   $(this).hide();
+// });
+// $(document).on("click", ".co-actions-closer", function () {
+//   $(this).parents(".co-actions").siblings(".co-actions-nav").show();
+//   $(this).parents(".co-actions").hide();
+// });
+// $(document).on("click", ".dis-add-opener", function (event) {
+//   event.stopPropagation();
+//   $(".crm-right-area").addClass("overflow-hidden");
+//   $(".dis-add-slider").addClass("active");
+//   $("body").append("<div class='backdrop'></div>");
+// });
+// $(document).on("click", ".dis-add-closer", function () {
+//   $(".crm-right-area").removeClass("overflow-hidden");
+//   $(".dis-add-slider").removeClass("active");
+//   $(".backdrop").fadeOut();
+// });
+// $(document).on("click", ".ao-analytics-opener", function (event) {
+//   event.stopPropagation();
+//   var aochartsID = $(this).attr("data-id");
+//   $(".crm-right-area").addClass("overflow-hidden");
+//   $(aochartsID).addClass("active");
+//   $("body").append("<div class='backdrop'></div>");
+// });
+// $(document).on("click", ".charts-closer", function () {
+//   $(".crm-right-area").removeClass("overflow-hidden");
+//   $(".charts-slider-1").removeClass("active");
+//   $(".backdrop").fadeOut();
+//   setTimeout(() => {
+//     $(".backdrop").remove();
+//   }, 350);
+// });
+// $(document).on("click", ".slider-1-opener", function (event) {
+//   event.stopPropagation();
+//   var slider1ID = $(this).attr("data-id");
+//   $(".crm-right-area").addClass("overflow-hidden");
+//   $(slider1ID).addClass("active");
+//   $("body").append("<div class='backdrop'></div>");
+// });
+// $(document).on("click", ".slider-1-closer", function () {
+//   $(".crm-right-area").removeClass("overflow-hidden");
+//   $(".slider-1").removeClass("active");
+//   $(".backdrop").fadeOut();
+//   setTimeout(() => {
+//     $(".backdrop").remove();
+//   }, 350);
+// });
+// //dob1
+// $("#dob1").daterangepicker({
+//   singleDatePicker: true,
+//   showDropdowns: true,
+// });
 
-$("#dob1").on("show.daterangepicker", function () {
-  $(".daterangepicker").on("click", function (event) {
-    event.stopPropagation(); // Stop propagation to body click handler
-  });
-});
+// $("#dob1").on("show.daterangepicker", function () {
+//   $(".daterangepicker").on("click", function (event) {
+//     event.stopPropagation(); // Stop propagation to body click handler
+//   });
+// });
 
-Dropzone.autoDiscover = false;
-$("#dlfront,#dlback").dropzone({
-  addRemoveLinks: true,
-  dictDefaultMessage: "Select your file or drag and drop it here",
-  dictInvalidFileType: "Please upload JPG, JPEG, or PNG images only",
-  acceptedFiles: "image/jpeg, image/jpg, image/png", // Limit file types
-  maxFiles: 1, // Limit the number of files
-  maxFilesize: 50, // Limit file size to 255 MB
-  thumbnailWidth: 747,
-  thumbnailHeight: 452,
-  success: function (file, response) {
-    console.log("File Upload Success");
-  },
-  removedfile: function (file) {
-    console.log("File Remove Success");
+// Dropzone.autoDiscover = false;
+// $("#dlfront,#dlback").dropzone({
+//   addRemoveLinks: true,
+//   dictDefaultMessage: "Select your file or drag and drop it here",
+//   dictInvalidFileType: "Please upload JPG, JPEG, or PNG images only",
+//   acceptedFiles: "image/jpeg, image/jpg, image/png", // Limit file types
+//   maxFiles: 1, // Limit the number of files
+//   maxFilesize: 50, // Limit file size to 255 MB
+//   thumbnailWidth: 747,
+//   thumbnailHeight: 452,
+//   success: function (file, response) {
+//     console.log("File Upload Success");
+//   },
+//   removedfile: function (file) {
+//     console.log("File Remove Success");
 
-    var _ref;
-    return (_ref = file.previewElement) != null
-      ? _ref.parentNode.removeChild(file.previewElement)
-      : void 0;
-  },
-  init: function () {
-    this.on("addedfile", function (file) {
-      // Remove previously uploaded file if it exists
-      if (this.files.length > 1) {
-        this.removeFile(this.files[0]); // Remove the first file
-      }
-    });
-  },
-});
+//     var _ref;
+//     return (_ref = file.previewElement) != null
+//       ? _ref.parentNode.removeChild(file.previewElement)
+//       : void 0;
+//   },
+//   init: function () {
+//     this.on("addedfile", function (file) {
+//       // Remove previously uploaded file if it exists
+//       if (this.files.length > 1) {
+//         this.removeFile(this.files[0]); // Remove the first file
+//       }
+//     });
+//   },
+// });
 
-$(document).on("click", function (event) {
-  if (
-    !$(event.target).closest(
-      ".di-slider,.charts-slider-1,.dis-add-slider,.slider-1,.daterangepicker,.dropzone, .dz-preview, .dz-clickable,.dz-hidden-input"
-    ).length
-  ) {
-    $(".di-closer,.charts-closer,.dis-add-closer,.slider-1-closer").trigger(
-      "click"
-    );
-  }
-});
+// $(document).on("click", function (event) {
+//   if (
+//     !$(event.target).closest(
+//       ".di-slider,.charts-slider-1,.dis-add-slider,.slider-1,.daterangepicker,.dropzone, .dz-preview, .dz-clickable,.dz-hidden-input"
+//     ).length
+//   ) {
+//     $(".di-closer,.charts-closer,.dis-add-closer,.slider-1-closer").trigger(
+//       "click"
+//     );
+//   }
+// });
 
-$(document).on("click", ".d-stat-pills .nav-link", function () {
-  var navlinkText = $(this).text();
-  $(this)
-    .parents(".charts-slider-1")
-    .find("#charts-title-1-period")
-    .text(navlinkText);
-});
-$("#headdrivers").select2({
-  dropdownCssClass: "oi-select2-dropdown",
-  templateResult: function (data) {
-    if (!data.id) return data.text; // If no ID (placeholder or search box), just show text
+// $(document).on("click", ".d-stat-pills .nav-link", function () {
+//   var navlinkText = $(this).text();
+//   $(this)
+//     .parents(".charts-slider-1")
+//     .find("#charts-title-1-period")
+//     .text(navlinkText);
+// });
+// $("#headdrivers").select2({
+//   dropdownCssClass: "oi-select2-dropdown",
+//   templateResult: function (data) {
+//     if (!data.id) return data.text; // If no ID (placeholder or search box), just show text
 
-    const dp = $(data.element).data("dp"); // Get DP URL from `data-dp`
-    const status = $(data.element).data("status"); // Get status from `data-status`
-    const isOnline = status === "online";
+//     const dp = $(data.element).data("dp"); // Get DP URL from `data-dp`
+//     const status = $(data.element).data("status"); // Get status from `data-status`
+//     const isOnline = status === "online";
 
-    return $(`
-          <div class="oi-driver-item">
-              <div class="oi-driver-dp">
-                  <img src="${dp}" class="object-fit-cover w-100 h-100" alt="${
-      data.text
-    }">
-              </div>
-              <div class="oi-driver-info">
-                  <p class="oi-driver-name">${data.text}</p>
-                  <p class="oi-driver-status ${
-                    isOnline ? "text-green-1" : "text-red-1"
-                  }">${isOnline ? "Online" : "Offline"}</p>
-              </div>
-          </div>
-      `);
-  },
-  templateSelection: function (data) {
-    if (!data.id) return data.text; // If no ID, just show plain text
+//     return $(`
+//           <div class="oi-driver-item">
+//               <div class="oi-driver-dp">
+//                   <img src="${dp}" class="object-fit-cover w-100 h-100" alt="${
+//       data.text
+//     }">
+//               </div>
+//               <div class="oi-driver-info">
+//                   <p class="oi-driver-name">${data.text}</p>
+//                   <p class="oi-driver-status ${
+//                     isOnline ? "text-green-1" : "text-red-1"
+//                   }">${isOnline ? "Online" : "Offline"}</p>
+//               </div>
+//           </div>
+//       `);
+//   },
+//   templateSelection: function (data) {
+//     if (!data.id) return data.text; // If no ID, just show plain text
 
-    // Display only the driver's name
-    return data.text;
-  },
-  escapeMarkup: function (markup) {
-    return markup; // Allow HTML in templates
-  },
-});
-$("#discountry,#disprovince").select2({
-  dropdownCssClass: "oi-select2-dropdown",
-});
+//     // Display only the driver's name
+//     return data.text;
+//   },
+//   escapeMarkup: function (markup) {
+//     return markup; // Allow HTML in templates
+//   },
+// });
+// $("#discountry,#disprovince").select2({
+//   dropdownCssClass: "oi-select2-dropdown",
+// });
 // $("#headdtpicker").daterangepicker(
 //   {
 //     showDropdowns: true,

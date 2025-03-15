@@ -31,14 +31,38 @@
           </div>
         </div>
         <div class="row align-items-start">
-          <div class="col-md-9">
+          <div class="col-md-9" v-if="product">
             <p class="co-title-1 mb-3">General Information</p>
+            <div class="form-group mb-3">
+              <label class="fw-semibold opacity-50" for="">Product Status </label>
+              <v-select
+                v-model="status"
+                :items="[
+                  { name: 'Out Of Stock', value: 'OUT_OF_STOCK' },
+                  { name: 'Low Stock', value: 'LOW_STOCK' },
+                  { name: 'In Stock', value: 'IN_STOCK' },
+                ]"
+                item-text="name"
+                item-value="value"
+                outlined
+                dense
+                disabled
+                hide-details
+                class="rounded-lg mt-3"
+                :menu-props="{
+                  nudgeBottom: 40 + 'px',
+                  zIndex: 999,
+                  rounded: 'lg',
+                }"
+              />
+            </div>
             <div class="form-group mb-3">
               <label class="fw-medium opacity-50 mb-1" for="">Product Name</label>
               <input
                 required
-                v-model="body.name"
+                v-model="name"
                 type="text"
+                disabled
                 class="form-control shadow-none"
                 placeholder="Product Name"
               />
@@ -47,15 +71,32 @@
               <label class="fw-medium opacity-50 mb-1" for="">Description</label>
               <textarea
                 required
-                v-model="body.description"
+                v-model="description"
+                disabled
                 class="form-control shadow-none"
                 placeholder="Description"
                 rows="7"
               ></textarea>
             </div>
+            <div class="form-group mb-3">
+              <label class="fw-medium opacity-50 mb-1" for="">Sold Stock</label>
+              <div class="input-group">
+                <div class="input-group-text">
+                  <p class="fw-semibold">$</p>
+                </div>
+                <input
+                  required
+                  disabled
+                  v-model="body.soldStock"
+                  type="number"
+                  class="form-control shadow-none"
+                  placeholder="Enter Price"
+                />
+              </div>
+            </div>
             <p class="co-title-1 mb-3">Inventory Evaluation</p>
             <div class="row">
-              <div class="col-md-4">
+              <div class="col-md-6">
                 <div class="form-group mb-3">
                   <label class="fw-medium opacity-50 mb-1" for="">Stock Cost</label>
                   <div class="input-group">
@@ -64,7 +105,7 @@
                     </div>
                     <input
                       required
-                      v-model="body.purchasedAmount"
+                      v-model.number="body.stockCost"
                       type="number"
                       class="form-control shadow-none"
                       placeholder="Enter Price"
@@ -72,51 +113,34 @@
                   </div>
                 </div>
               </div>
-              <div class="col-md-4">
-                <div class="form-group mb-3">
-                  <label class="fw-medium opacity-50 mb-1" for="">Sold Stock</label>
-                  <div class="input-group">
-                    <div class="input-group-text">
-                      <p class="fw-semibold">$</p>
-                    </div>
-                    <input
-                      required
-                      v-model="body.sellingPrice"
-                      type="number"
-                      class="form-control shadow-none"
-                      placeholder="Enter Price"
-                    />
-                  </div>
-                </div>
-              </div>
-              <div class="col-md-4">
+
+              <div class="col-md-6">
                 <div class="form-group mb-3">
                   <label class="fw-medium opacity-50 mb-1" for="">Add Stock</label>
                   <div class="d-flex align-items-center">
                     <a
-                      href="javascript:"
+                      @click="decreaseStock"
                       class="ado-package-btn-1 ado-package-btn-1-decrease me-2"
                       ><i class="fas fa-minus"></i
                     ></a>
                     <div class="input-group ado-package-item-input-group">
                       <input
                         required
-                        v-model="body.quantity"
+                        v-model.number="body.addStock"
                         type="number"
                         class="form-control shadow-none px-3 ado-package-item-input"
-                        aria-label="Quantity"
-                        value="0.40"
                       />
                       <select
                         class="form-select shadow-none py-1 pe-2 ado-package-item-dropdown"
                         aria-label="Measure"
+                        v-model="addStockUnit"
                       >
                         <option value="gm" selected="">gm</option>
                         <option value="kg">kg</option>
                       </select>
                     </div>
                     <a
-                      href="javascript:"
+                      @click="increaseStock"
                       class="ado-package-btn-1 ado-package-btn-1-increase ms-2"
                       ><i class="fas fa-plus"></i
                     ></a>
@@ -130,6 +154,7 @@
                     <input
                       required
                       v-model="body.totalStock"
+                      disabled
                       type="number"
                       class="form-control shadow-none px-3 ado-package-item-input"
                       aria-label="Quantity"
@@ -138,6 +163,7 @@
                     <select
                       class="form-select shadow-none py-1 pe-2 ado-package-item-dropdown"
                       aria-label="Measure"
+                      disabled
                     >
                       <option value="gm" selected="">gm</option>
                       <option value="kg">kg</option>
@@ -148,51 +174,23 @@
               <div class="col-md-6">
                 <div class="form-group mb-3">
                   <label class="fw-medium opacity-50 mb-1" for="">Low Stock Alert</label>
-                  <input
-                    required
-                    v-model="body.lowStockAlert"
-                    type="number"
-                    class="form-control shadow-none"
-                    placeholder="Enter low stock value"
-                  />
-                  <select
-                    class="form-select shadow-none py-1 pe-2 ado-package-item-dropdown"
-                    aria-label="Measure"
-                  >
-                    <option value="gm" selected="">gm</option>
-                    <option value="kg">kg</option>
-                  </select>
-                </div>
-              </div>
-            </div>
-            <p class="co-title-2 mt-4 mb-2">Converted to Packages</p>
-            <div class="row g-3">
-              <div class="col-md-12">
-                <label class="ado-package-item" for="addcheckmark1">
-                  <input
-                    type="checkbox"
-                    name=""
-                    id="addcheckmark1"
-                    class="ado-package-check"
-                  />
-                  <div class="ado-package-item-left"></div>
-                  <div class="ado-package-item-center">
-                    <p class="ado-package-price">$50 (43 packages)</p>
-                  </div>
-                  <div class="ado-package-item-right">
+                  <div class="d-flex align-items-center">
                     <a
-                      href="javascript:"
-                      class="ado-package-btn-1 ado-package-btn-1-decrease"
+                      @click="decreaseLowStockAlert"
+                      class="ado-package-btn-1 ado-package-btn-1-decrease me-2"
                       ><i class="fas fa-minus"></i
                     ></a>
                     <div class="input-group ado-package-item-input-group">
                       <input
-                        type="text"
+                        required
+                        v-model="body.lowStockAlert"
+                        type="number"
                         class="form-control shadow-none px-3 ado-package-item-input"
                         aria-label="Quantity"
                         value="0.40"
                       />
                       <select
+                        disabled
                         class="form-select shadow-none py-1 pe-2 ado-package-item-dropdown"
                         aria-label="Measure"
                       >
@@ -201,137 +199,29 @@
                       </select>
                     </div>
                     <a
-                      href="javascript:"
-                      class="ado-package-btn-1 ado-package-btn-1-increase"
+                      @click="increaseLowStockAlert"
+                      class="ado-package-btn-1 ado-package-btn-1-increase ms-2"
                       ><i class="fas fa-plus"></i
                     ></a>
                   </div>
-                </label>
-              </div>
-              <div class="col-md-12">
-                <label class="ado-package-item" for="addcheckmark2">
-                  <input
-                    type="checkbox"
-                    name=""
-                    id="addcheckmark2"
-                    class="ado-package-check"
-                  />
-                  <div class="ado-package-item-left"></div>
-                  <div class="ado-package-item-center">
-                    <p class="ado-package-price">$100 (22 packages)</p>
-                  </div>
-                  <div class="ado-package-item-right">
-                    <a
-                      href="javascript:"
-                      class="ado-package-btn-1 ado-package-btn-1-decrease"
-                      ><i class="fas fa-minus"></i
-                    ></a>
-                    <div class="input-group ado-package-item-input-group">
-                      <input
-                        type="text"
-                        class="form-control shadow-none px-3 ado-package-item-input"
-                        aria-label="Quantity"
-                        value="0.90"
-                      />
-                      <select
-                        class="form-select shadow-none py-1 pe-2 ado-package-item-dropdown"
-                        aria-label="Measure"
-                      >
-                        <option value="gm">gm</option>
-                        <option value="kg" selected="">kg</option>
-                      </select>
-                    </div>
-                    <a
-                      href="javascript:"
-                      class="ado-package-btn-1 ado-package-btn-1-increase"
-                      ><i class="fas fa-plus"></i
-                    ></a>
-                  </div>
-                </label>
-              </div>
-              <div class="col-md-12">
-                <label class="ado-package-item" for="addcheckmark3">
-                  <input
-                    type="checkbox"
-                    name=""
-                    id="addcheckmark3"
-                    class="ado-package-check"
-                  />
-                  <div class="ado-package-item-left"></div>
-                  <div class="ado-package-item-center">
-                    <p class="ado-package-price">$300 (10 packages)</p>
-                  </div>
-                  <div class="ado-package-item-right">
-                    <a
-                      href="javascript:"
-                      class="ado-package-btn-1 ado-package-btn-1-decrease"
-                      ><i class="fas fa-minus"></i
-                    ></a>
-                    <div class="input-group ado-package-item-input-group">
-                      <input
-                        type="text"
-                        class="form-control shadow-none px-3 ado-package-item-input"
-                        aria-label="Quantity"
-                        value="3.2"
-                      />
-                      <select
-                        class="form-select shadow-none py-1 pe-2 ado-package-item-dropdown"
-                        aria-label="Measure"
-                      >
-                        <option value="gm">gm</option>
-                        <option value="kg" selected="">kg</option>
-                      </select>
-                    </div>
-                    <a
-                      href="javascript:"
-                      class="ado-package-btn-1 ado-package-btn-1-increase"
-                      ><i class="fas fa-plus"></i
-                    ></a>
-                  </div>
-                </label>
-              </div>
-              <div class="col-md-12">
-                <label class="ado-package-item" for="addcheckmark4">
-                  <input
-                    type="checkbox"
-                    name=""
-                    id="addcheckmark4"
-                    class="ado-package-check"
-                  />
-                  <div class="ado-package-item-left"></div>
-                  <div class="ado-package-item-center">
-                    <p class="ado-package-price">$500 (2 packages)</p>
-                  </div>
-                  <div class="ado-package-item-right">
-                    <a
-                      href="javascript:"
-                      class="ado-package-btn-1 ado-package-btn-1-decrease"
-                      ><i class="fas fa-minus"></i
-                    ></a>
-                    <div class="input-group ado-package-item-input-group">
-                      <input
-                        type="text"
-                        class="form-control shadow-none px-3 ado-package-item-input"
-                        aria-label="Quantity"
-                        value="6.3"
-                      />
-                      <select
-                        class="form-select shadow-none py-1 pe-2 ado-package-item-dropdown"
-                        aria-label="Measure"
-                      >
-                        <option value="gm">gm</option>
-                        <option value="kg" selected="">kg</option>
-                      </select>
-                    </div>
-                    <a
-                      href="javascript:"
-                      class="ado-package-btn-1 ado-package-btn-1-increase"
-                      ><i class="fas fa-plus"></i
-                    ></a>
-                  </div>
-                </label>
+                </div>
               </div>
             </div>
+            <div class="d-flex align-center justify-space-between">
+              <p class="co-title-2 mt-4 mb-2">Converted to Packages</p>
+              <add-new-package
+                v-if="product"
+                :id="product"
+                @update="afterAddNewPackage"
+              />
+            </div>
+            <products-packages
+              v-if="product"
+              :id="product"
+              :save="update"
+              :totalWeight="totalStockAfterChange"
+              :key="'package_' + renderPackageList"
+            />
           </div>
           <div class="col-md-3 position-sticky top-0">
             <div class="card rounded-4 p-3">
@@ -339,23 +229,12 @@
               <div class="form-group mb-3">
                 <label class="fw-semibold opacity-50" for="">Product Name </label>
 
-                <v-select
-                  outlined
-                  dense
-                  hide-details
-                  persistent-placeholder
-                  placeholder="Please select/add your product"
-                  class="rounded-lg mt-1"
-                  :items="['G', 'ADD NEW ONE']"
-                ></v-select>
-              </div>
-              <div class="form-group">
-                <label class="fw-semibold opacity-50" for="">Product Status</label>
-                <select name="" class="form-select shadow-none" id="">
-                  <option value="is" selected>In Stock</option>
-                  <option value="ls">Low Stock</option>
-                  <option value="oos">Out of Stock</option>
-                </select>
+                <product-selector
+                  :key="'product_' + renderProductList"
+                  @update="afterSelectProduct"
+                />
+
+                <add-product @update="afterCreateNewProduct" />
               </div>
             </div>
           </div>
@@ -385,30 +264,111 @@
 export default {
   data() {
     return {
+      update: 1,
+      renderProductList: 1,
+      renderPackageList: 1,
       dialog: false,
+      product: undefined,
       loading: false,
+      name: "",
+      description: "",
+      status: undefined,
+      addStockUnit: "gm",
+      addStockChanges: 0,
       body: {
-        name: "",
-        description: "",
-        purchasedAmount: undefined,
-        sellingPrice: undefined,
-        quantity: undefined,
+        stockCost: undefined,
+        soldStock: undefined,
+        addStock: undefined,
         totalStock: undefined,
         lowStockAlert: undefined,
-        category: "",
-        packages: [
-          {
-            name: "50$",
-            value: 35,
-          },
-        ],
       },
+      totalStockAfterChange: 0,
+      totalStockForWeightPackage: undefined,
     };
   },
+  watch: {
+    addStockUnit(newVal) {
+      this.body.addStock = this.convertWeight(this.body.addStock, newVal);
+    },
+    "body.addStock"(newVal) {
+      let stockChange = 0;
+      if (this.addStockUnit === "kg") {
+        let addStockInGm = newVal * 1000; // convert to gm
+        this.addStockChanges = addStockInGm;
+        stockChange = this.body.totalStock + this.addStockChanges;
+      } else if (this.addStockUnit === "gm") {
+        this.addStockChanges = newVal;
+        stockChange = this.body.totalStock + this.addStockChanges;
+      } else {
+        console.log("invalid unit");
+      }
+      this.totalStockAfterChange = stockChange;
+    },
+  },
   methods: {
-    submit() {
-      this.loading = true;
+    increaseLowStockAlert() {
+      this.body.lowStockAlert += 1;
+    },
+    decreaseLowStockAlert() {
+      if (this.body.lowStockAlert > 2);
+      this.body.lowStockAlert -= 1;
+    },
+    convertWeight(value, unit) {
+      if (value <= 0) return 0;
+      if (unit === "kg") {
+        return value / 1000;
+      } else if (unit === "gm") {
+        return value * 1000;
+      } else {
+        console.log("invalid unit");
+      }
+    },
+    decreaseStock() {
+      switch (this.addStockUnit) {
+        case "gm":
+          if (this.body.addStock > 0.1)
+            this.body.addStock = Number(Number(this.body.addStock - 0.1).toFixed(2));
+          break;
+        case "kg":
+          if (this.body.addStock > 0.1)
+            this.body.addStock = Number(Number(this.body.addStock - 0.1).toFixed(2));
+          break;
+      }
+    },
+    increaseStock() {
+      switch (this.addStockUnit) {
+        case "gm":
+          this.body.addStock = Number(Number(this.body.addStock + 0.1).toFixed(2));
+          break;
+        case "kg":
+          this.body.addStock = Number(Number(this.body.addStock + 0.1).toFixed(2));
+          break;
+      }
+    },
+    afterAddNewPackage() {
+      this.renderPackageList += 1;
+    },
+    afterCreateNewProduct() {
+      this.renderProductList += 1;
+    },
+    afterSelectProduct(payload) {
+      this.product = payload._id;
+      this.name = payload.name;
+      this.description = payload.description;
+      this.status = payload.status;
 
+      this.body.addStock = payload.addStock;
+      this.body.lowStockAlert = payload.lowStockAlert;
+      this.body.soldStock = payload.soldStock;
+      this.body.totalStock = payload.totalStock;
+      this.totalStockAfterChange = payload.totalStock;
+    },
+    submit() {
+      if (!this.product) return;
+      this.loading = true;
+      this.update += 1;
+      this.body.product = this.product;
+      this.body.totalStock = this.totalStockAfterChange - this.body.totalStock;
       this.$axios({
         url: `/api/v1/inventory`,
         method: "post",
@@ -418,8 +378,9 @@ export default {
           this.loading = false;
           if (response.data.status) {
             this.dialog = false;
-            // this.$emit("update", response.data.data);
-            location.reload();
+            setTimeout(() => {
+              location.reload();
+            }, 2000);
           } else if (response.data.message) {
             this.$root.Notification.error(response.data.message);
           }

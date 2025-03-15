@@ -28,7 +28,6 @@ export default {
   },
   head() {
     return {
-      // title: "Add Client",
       script: [
         {
           src:

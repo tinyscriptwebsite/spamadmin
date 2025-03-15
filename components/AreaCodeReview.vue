@@ -104,7 +104,18 @@ export default {
         }, 500);
     },
   },
+  created() {
+    this.initMap();
+  },
+  methods: {
+    initMap() {
+      if (!window.google || !window.google.maps) {
+        var script = document.createElement("script");
+        script.src =
+          "https://maps.googleapis.com/maps/api/js?key=AIzaSyBexXVXQ0Y0FKNo8bxql4epvWZ20e4onWQ";
+        document.head.appendChild(script);
+      }
+    },
+  },
 };
 </script>
-
-<style></style>
