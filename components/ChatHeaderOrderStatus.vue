@@ -1,0 +1,61 @@
+<template>
+  <div>
+    <v-progress-circular v-if="loading" indeterminate />
+    <div v-else-if="data" class="mcph-right">
+      <p class="mcph-right-text-1">
+        <!-- <a class="di-opener">#{{ data?.orderId }}</a> -->
+        <order-information
+          :orderId="data._id"
+          :text="data.orderId"
+          @update="afterUpdate"
+        />
+        <span class="text-orange-1 ms-1">{{ data?.status?.replaceAll("_", " ") }}</span>
+      </p>
+      <p class="mcph-right-text-1 opacity-75">ETA: {{ data?.ETA || "-" }}</p>
+    </div>
+  </div>
+</template>
+
+<script>
+export default {
+  props: {
+    orderId: {
+      type: String,
+      default: "",
+    },
+  },
+  data() {
+    return {
+      loading: false,
+      data: undefined,
+    };
+  },
+  created() {
+    this.getData();
+  },
+  methods: {
+    afterUpdate() {
+      this.getData();
+    },
+    getData() {
+      this.loading = true;
+      this.$axios({
+        url: `/api/v1/order/${this.orderId}`,
+        method: "get",
+      })
+        .then((response) => {
+          this.loading = false;
+          if (response.data.status) {
+            this.data = response.data.data;
+          } else if (response.data.message)
+            this.$root.Notification.error(response.data.message);
+        })
+        .catch((e) => {
+          this.loading = false;
+          if (e?.response?.data?.message)
+            this.$root.Notification.error(e.response.data.message);
+        });
+    },
+  },
+};
+</script>

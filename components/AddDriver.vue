@@ -1225,7 +1225,8 @@ export default {
           this.loading = false;
           if (response.data.status) {
             this.dialog = false;
-            location.reload(true);
+            // location.reload(true);
+            this.$emit('update');
           } else if (response.data.message) {
             this.$root.Notification.error(response.data.message);
           }

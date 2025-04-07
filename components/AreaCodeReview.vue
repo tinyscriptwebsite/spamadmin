@@ -1,7 +1,7 @@
 <template>
   <v-dialog v-model="dialog" max-width="450">
     <template v-slot:activator="{ on, attrs }">
-      <a v-bind="attrs" v-on="on" class="list-action-1" title="View Area Codes"
+      <a v-bind="attrs" v-on="on" class="list-action-1 blue--text" title="View Area Codes"
         ><i class="fas fa-eye"></i
       ></a>
     </template>
@@ -56,7 +56,6 @@ export default {
           if (!this.map) {
             console.log(this.mapKey);
             const mapElement = document.querySelector(`#${this.mapKey}`);
-            console.log(mapElement);
             this.map = new google.maps.Map(mapElement, {
               zoom: 17,
               fullscreen: true,

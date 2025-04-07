@@ -54,15 +54,12 @@ export default {
       { rel: "shortcut icon", href: "/images/favicon.png" },
       { rel: "preconnect", href: _WEBSITE_ADDRESS },
       { rel: "dns-prefetch", href: _WEBSITE_ADDRESS },
-      {
-        rel: "stylesheet",
-        href: "https://unpkg.com/dropzone@5/dist/min/dropzone.min.css",
-      },
     ],
     script: [
       {
-        src: "https://unpkg.com/dropzone@5/dist/min/dropzone.min.js",
+        src: "https://maps.googleapis.com/maps/api/js?key=AIzaSyBexXVXQ0Y0FKNo8bxql4epvWZ20e4onWQ&libraries=places",
         type: "text/javascript",
+        async: true,
         defer: true,
       },
       // {
@@ -80,56 +77,10 @@ export default {
         type: "text/javascript",
         defer: true,
       },
-
-      {
-        src: "http://localhost:4555/js/apexcharts.min.js",
-        type: "text/javascript",
-        defer: true,
-      },
-      {
-        src: "http://localhost:4555/js/dataTables.js",
-        type: "text/javascript",
-        defer: true,
-      },
-      {
-        src: "http://localhost:4555/js/dataTables.responsive.js",
-        type: "text/javascript",
-        defer: true,
-      },
       {
         src: "http://localhost:4555/js/moment.min.js",
         type: "text/javascript",
         defer: true,
-      },
-      {
-        src: "http://localhost:4555/js/daterangepicker.js",
-        type: "text/javascript",
-        defer: true,
-      },
-      {
-        src: "http://localhost:4555/js/responsive.dataTables.js",
-        type: "text/javascript",
-        defer: true,
-      },
-      {
-        src: "http://localhost:4555/js/select2.min.js",
-        type: "text/javascript",
-        defer: true,
-      },
-      {
-        type: "text/javascript",
-        defer: true,
-        src: "https://cdn.datatables.net/2.1.7/js/dataTables.js",
-      },
-      {
-        type: "text/javascript",
-        defer: true,
-        src: "https://cdn.datatables.net/responsive/3.0.3/js/dataTables.responsive.js",
-      },
-      {
-        type: "text/javascript",
-        defer: true,
-        src: "https://cdn.datatables.net/responsive/3.0.3/js/responsive.dataTables.js",
       },
       {
         src: "http://localhost:4555/js/custom.js",
@@ -141,22 +92,18 @@ export default {
 
   // Global CSS: https://go.nuxtjs.dev/config-css
   css: [
-    "@/assets/css/apexcharts.css",
-    "@/assets/css/dataTables.dataTables.css",
-    "@/assets/css/responsive.dataTables.css",
-    "@/assets/css/select2.min.css",
-    "@/assets/css/daterangepicker.css",
+    // "@/assets/css/select2.min.css",
     "@/assets/css/bootstrap.min.css",
     "@/assets/css/font-awesome.min.css",
     "@/assets/css/style.css",
-    "@/assets/css/webkit.css",
   ],
 
   // Plugins to run before rendering page: https://go.nuxtjs.dev/config-plugins
   plugins: [
     "@/plugins/time-ago",
     "@/plugins/main",
-    { src: "@/plugins/jquery-daterangepicker.js", mode: "client" },
+    "@/plugins/google-maps.js",
+    // { src: "@/plugins/jquery-daterangepicker.js", mode: "client" },
   ],
 
   // Auto import components: https://go.nuxtjs.dev/config-components
@@ -243,7 +190,7 @@ export default {
       login: "/",
       logout: "/",
       callback: "/",
-      home: "/dashboard",
+      home: "/profile",
     },
   },
 

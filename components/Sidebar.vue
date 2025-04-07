@@ -12,7 +12,7 @@
       </nuxt-link>
     </div>
     <div class="sidebar-links-holder">
-      <div class="sidebar-link-item active">
+      <!-- <div class="sidebar-link-item active">
         <nuxt-link to="/dashboard" class="sidebar-link">
           <div class="sidebar-link-icon-holder">
             <svg
@@ -33,9 +33,9 @@
             <p class="sidebar-link-text">Dashboard</p>
           </div>
         </nuxt-link>
-      </div>
+      </div> -->
       <div class="sidebar-link-item has-submenu">
-        <a href="javascript:" class="sidebar-link">
+        <a class="sidebar-link">
           <div class="sidebar-link-icon-holder">
             <svg
               width="24"
@@ -54,35 +54,39 @@
             </svg>
           </div>
           <div class="sidebar-link-text-holder">
-            <p class="sidebar-link-text">Monitoring</p>
+            <p class="sidebar-link-text">Deliveries</p>
           </div>
         </a>
         <div class="sidebar-link-item-submenu-holder">
-          <nuxt-link to="/deliveries/all-deliveries" class="sidebar-sublink"
+          <nuxt-link to="/deliveries/all-deliveries" class="sidebar-sublink white--text"
             >All Deliveries</nuxt-link
           >
-          <nuxt-link to="/deliveries/pending-deliveries" class="sidebar-sublink"
+          <!-- <nuxt-link
+            to="/deliveries/pending-deliveries"
+            class="sidebar-sublink white--text"
             >Pending Deliveries</nuxt-link
           >
-          <nuxt-link to="/deliveries/delivery-in-progress" class="sidebar-sublink"
+          <nuxt-link
+            to="/deliveries/delivery-in-progress"
+            class="sidebar-sublink white--text"
             >Delivery in-progress</nuxt-link
           >
-          <nuxt-link to="/deliveries/delivered" class="sidebar-sublink"
+          <nuxt-link to="/deliveries/delivered" class="sidebar-sublink white--text"
             >Delivered</nuxt-link
           >
-          <nuxt-link to="/deliveries/cancelled" class="sidebar-sublink"
+          <nuxt-link to="/deliveries/cancelled" class="sidebar-sublink white--text"
             >Cancelled</nuxt-link
           >
-          <nuxt-link to="/deliveries/online-drivers" class="sidebar-sublink"
+          <nuxt-link to="/deliveries/online-drivers" class="sidebar-sublink white--text"
             >Online Drivers</nuxt-link
           >
-          <nuxt-link to="/deliveries/offline-drivers" class="sidebar-sublink"
+          <nuxt-link to="/deliveries/offline-drivers" class="sidebar-sublink white--text"
             >Offline Drivers</nuxt-link
-          >
+          > -->
         </div>
       </div>
       <div class="sidebar-link-item has-submenu">
-        <a href="javascript:" class="sidebar-link">
+        <a class="sidebar-link">
           <div class="sidebar-link-icon-holder">
             <svg
               width="24"
@@ -104,17 +108,25 @@
           </div>
         </a>
         <div class="sidebar-link-item-submenu-holder">
-          <nuxt-link to="/orders/all-orders" class="sidebar-sublink">All Orders</nuxt-link>
-          <nuxt-link to="/orders/pending-orders" class="sidebar-sublink">Pending</nuxt-link>
-          <nuxt-link to="/orders/in-progress-orders" class="sidebar-sublink"
+          <nuxt-link to="/orders/all-orders" class="sidebar-sublink white--text"
+            >All Orders</nuxt-link
+          >
+          <nuxt-link to="/orders/pending-orders" class="sidebar-sublink white--text"
+            >Pending</nuxt-link
+          >
+          <nuxt-link to="/orders/in-progress-orders" class="sidebar-sublink white--text"
             >In-progress</nuxt-link
           >
-          <nuxt-link to="/orders/delivered-orders" class="sidebar-sublink">Delivered</nuxt-link>
-          <nuxt-link to="/orders/cancelled-orders" class="sidebar-sublink">Cancelled</nuxt-link>
+          <nuxt-link to="/orders/delivered-orders" class="sidebar-sublink white--text"
+            >Delivered</nuxt-link
+          >
+          <nuxt-link to="/orders/cancelled-orders" class="sidebar-sublink white--text"
+            >Cancelled</nuxt-link
+          >
         </div>
       </div>
       <div class="sidebar-link-item has-submenu">
-        <a href="javascript:" class="sidebar-link">
+        <a class="sidebar-link">
           <div class="sidebar-link-icon-holder">
             <svg
               width="24"
@@ -136,22 +148,31 @@
           </div>
         </a>
         <div class="sidebar-link-item-submenu-holder">
-          <nuxt-link to="/inventories/product-summary" class="sidebar-sublink"
+          <nuxt-link to="/inventories/product-summary" class="sidebar-sublink white--text"
             >Product Summary</nuxt-link
           >
-          <nuxt-link to="/inventories/in-stock-products" class="sidebar-sublink"
+          <nuxt-link
+            to="/inventories/in-stock-products"
+            class="sidebar-sublink white--text"
             >In-Stock Products</nuxt-link
           >
-          <nuxt-link to="/inventories/low-stock-products" class="sidebar-sublink"
+          <nuxt-link
+            to="/inventories/low-stock-products"
+            class="sidebar-sublink white--text"
             >Low-Stock Products</nuxt-link
           >
-          <nuxt-link to="/inventories/out-stock-products" class="sidebar-sublink"
+          <nuxt-link
+            to="/inventories/out-stock-products"
+            class="sidebar-sublink white--text"
             >Out-of-Stock Products</nuxt-link
+          >
+          <nuxt-link to="/inventories/inventory" class="sidebar-sublink white--text"
+            >History</nuxt-link
           >
         </div>
       </div>
       <div class="sidebar-link-item has-submenu">
-        <a href="javascript:" class="sidebar-link">
+        <a class="sidebar-link">
           <div class="sidebar-link-icon-holder">
             <svg
               width="24"
@@ -171,12 +192,16 @@
           </div>
         </a>
         <div class="sidebar-link-item-submenu-holder">
-          <nuxt-link to="/staffs/dispatchers" class="sidebar-sublink">Dispatchers</nuxt-link>
-          <nuxt-link to="/staffs/drivers" class="sidebar-sublink">Drivers</nuxt-link>
+          <!-- <nuxt-link to="/staffs/dispatchers" class="sidebar-sublink white--text"
+            >Dispatchers</nuxt-link
+          > -->
+          <nuxt-link to="/staffs/drivers" class="sidebar-sublink white--text"
+            >Drivers</nuxt-link
+          >
         </div>
       </div>
-      <div class="sidebar-link-item has-submenu">
-        <a href="javascript:" class="sidebar-link">
+      <!-- <div class="sidebar-link-item">
+        <a class="sidebar-link">
           <div class="sidebar-link-icon-holder">
             <svg
               width="24"
@@ -195,21 +220,9 @@
             <p class="sidebar-link-text">Finances</p>
           </div>
         </a>
-        <div class="sidebar-link-item-submenu-holder">
-          <a href="javascript:" class="sidebar-sublink">Total Expenses</a>
-          <a href="javascript:" class="sidebar-sublink">Driver Costs</a>
-          <a href="javascript:" class="sidebar-sublink">Dispatcher Costs</a>
-          <a href="javascript:" class="sidebar-sublink">Subscription Costs</a>
-          <a href="javascript:" class="sidebar-sublink">Inventory Costs</a>
-          <a href="javascript:" class="sidebar-sublink">Collections</a>
-          <a href="javascript:" class="sidebar-sublink">Received Payments</a>
-          <a href="javascript:" class="sidebar-sublink">Gross Revenue</a>
-          <a href="javascript:" class="sidebar-sublink">Gross Profit</a>
-          <a href="javascript:" class="sidebar-sublink">Net Profit</a>
-        </div>
-      </div>
+      </div> -->
       <div class="sidebar-link-item has-submenu">
-        <a href="javascript:" class="sidebar-link">
+        <a class="sidebar-link">
           <div class="sidebar-link-icon-holder">
             <svg
               width="24"
@@ -229,14 +242,16 @@
           </div>
         </a>
         <div class="sidebar-link-item-submenu-holder">
-          <nuxt-link to="/clients/all-clients" class="sidebar-sublink">All Clients</nuxt-link>
-          <nuxt-link to="/clients/add-client" class="sidebar-sublink">New Clients</nuxt-link>
-         
+          <nuxt-link to="/clients/all-clients" class="sidebar-sublink white--text"
+            >All Clients</nuxt-link
+          >
+          <nuxt-link to="/clients/add-client" class="sidebar-sublink white--text"
+            >New Clients</nuxt-link
+          >
         </div>
       </div>
       <div class="sidebar-link-item">
         <nuxt-link to="/messages" class="sidebar-link">
-        
           <div class="sidebar-link-icon-holder">
             <svg
               width="24"
@@ -262,7 +277,7 @@
     </div>
     <div class="sidebar-links-footer">
       <div class="sidebar-link-item">
-        <a href="javascript:" class="sidebar-link">
+        <a class="sidebar-link">
           <div class="sidebar-link-icon-holder">
             <svg
               width="24"
@@ -285,7 +300,7 @@
         </a>
       </div>
       <div class="sidebar-link-item">
-        <a href="javascript:" class="sidebar-link">
+        <a class="sidebar-link">
           <div class="sidebar-link-icon-holder">
             <svg
               width="24"

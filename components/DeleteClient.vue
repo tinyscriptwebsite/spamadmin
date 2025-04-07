@@ -1,7 +1,14 @@
 <template>
   <v-dialog v-model="dialog" max-width="350">
     <template v-slot:activator="{ on, attrs }">
-      <a v-bind="attrs" v-on="on" class="list-action-1 text-red-1" title="Delete"
+      <a
+        v-bind="attrs"
+        v-on="on"
+        v-if="showAsBtn"
+        class="btn-red-1 d-inline-block me-1 white--text"
+        ><i class="fas fa-trash-alt me-1"></i> Delete Client</a
+      >
+      <a v-else v-bind="attrs" v-on="on" class="list-action-1 text-red-1" title="Delete"
         ><i class="fas fa-trash-alt"></i
       ></a>
     </template>
@@ -52,6 +59,10 @@ export default {
       type: String,
       default: "",
     },
+    showAsBtn: {
+      type: Boolean,
+      default: false,
+    },
   },
   data() {
     return {
@@ -70,7 +81,7 @@ export default {
           this.loading = false;
           if (response.data.status) {
             this.dialog = false;
-            location.reload(true);
+            if (!this.showAsBtn) this.$emit("update");
           } else if (response.data.message) {
             this.$root.Notification.error(response.data.message);
           }

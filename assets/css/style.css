@@ -3366,3 +3366,17 @@ div.dt-container .dt-paging .dt-paging-button.disabled {
   font-size: 14px;
   color: #3f4753;
 }
+.btn-orange-1 {
+	padding: 10px 14px;
+	border-radius: 8px;
+	background: #FF9800;
+	border: none;
+	font-size: 14px;
+	font-weight: 600;
+	color: #fff;border: solid 1px #FF9800;
+	transition: all 0.3s;text-decoration: none;
+}
+.btn-orange-1:hover {
+	background: #d68307;border: solid 1px #d68307;
+	transition: all 0.3s;
+}

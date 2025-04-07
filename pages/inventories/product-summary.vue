@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="d-flex align-center justify-space-between">
-      <datepicker-component />
+      <datepicker-component @update="afterUpdateDate" />
       <add-inventory @update="getData" />
     </div>
     <div class="row gx-3">
@@ -218,8 +218,9 @@
           </div>
         </div>
       </div>
-      <div class="col-12">
-        <div class="card rounded-4 p-3 h-100">
+
+      <div class="row gx-3">
+        <v-card flat rounded="xl" class="pa-4 mb-10">
           <div class="cc-header-1 row align-items-center">
             <div class="cc-header-1-col col-6">
               <div class="form-group position-relative search-input-group h-100">
@@ -228,6 +229,7 @@
                   class="form-control shadow-none search-input h-100"
                   placeholder="Search..."
                   id="to-search"
+                  v-model="search"
                 />
                 <img
                   src="/images/Icon-search.svg"
@@ -239,1179 +241,99 @@
               </div>
             </div>
             <div class="cc-header-1-col col-6">
-              <div class="to-filters-1 to-activity-filters w-100">
-                <a
-                  href="javascript:"
-                  class="to-filter-1-btn to-activity-filter-btn active"
-                  >All</a
+              <v-card outlined rounded="lg" class="pa-1">
+                <v-tabs
+                  v-model="querySwitch"
+                  hide-slider
+                  fixed-tabs
+                  :show-arrows="false"
+                  height="38"
+                  active-class="blue white--text rounded-lg"
+                  class="primary--text"
                 >
-                <a href="javascript:" class="to-filter-1-btn to-activity-filter-btn"
-                  >In Stock</a
-                >
-                <a href="javascript:" class="to-filter-1-btn to-activity-filter-btn"
-                  >Low Stock</a
-                >
-                <a href="javascript:" class="to-filter-1-btn to-activity-filter-btn"
-                  >Out of Stock</a
-                >
-              </div>
+                  <v-tab v-for="item in tabs" :key="item">{{ item }}</v-tab>
+                </v-tabs>
+              </v-card>
             </div>
           </div>
-          <div class="cc-body-1 ad-to-table-holder">
-            <table id="ad-to-table" class="display nowrap orders-table ad-to-table">
-              <thead>
-                <tr>
-                  <th>Product</th>
-                  <th>Added By</th>
-                  <th>Added Date</th>
 
-                  <!-- <th>Added Qty</th> -->
-                  <th>Added</th>
-                  <th>New Stock Alert</th>
-                  <th>Sold Qty</th>
-                  <th>Sold Amount</th>
-
-                  <th>Status</th>
-
-                  <th>Action</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr v-for="item in list" :key="item._id">
-                  <td>
-                    <v-btn
-                      depressed
-                      :to="'/inventories/view-inventory/' + item._id"
-                      class="text-decoration-none text-black transparent"
-                      >{{ item.product?.name }}</v-btn
-                    >
-                  </td>
-                  <td>
-                    {{ item?.creator?.fullName }}
-                  </td>
-                  <td>
-                    {{ new Date(item.createdAt).toDateString("ca") }}
-                  </td>
-
-                  <!-- <td>{{ item.addedQuantity }} kg</td> -->
-                  <td>{{ Number(item.totalStock / 1000).toFixed(5) }} kg</td>
-                  <td>{{ Number(item.lowStockAlert / 1000).toFixed(3) }} kg</td>
-                  <td>{{ item.product?.soldQuantity }} kg</td>
-                  <td>${{ item.product?.soldAmount }}</td>
-
-                  <td>
-                    <!-- <span class="badge badge-green-1">In Stock</span> -->
-                    <span
-                      v-if="item.product?.status === 'IN_STOCK'"
-                      class="badge badge-green-1"
-                      >In Stock</span
-                    >
-                    <span
-                      v-if="item.product?.status === 'LOW_STOCK'"
-                      class="badge badge-orange-1"
-                      >Low Stock</span
-                    >
-                    <span
-                      v-if="item.product?.status === 'OUT_OF_STOCK'"
-                      class="badge badge-red-1"
-                      >Out of Stock</span
-                    >
-                  </td>
-
-                  <td>
-                    <div class="list-actions">
-                      <nuxt-link
-                        :to="`/inventories/view-inventory/${item._id}`"
-                        class="list-action-1"
-                        title="View"
-                        ><i class="fas fa-eye"></i
-                      ></nuxt-link>
-
-                      <delete-inventory :id="item._id" @update="getData" />
-                      <!-- <a
-                        href="javascript:"
-                        data-bs-toggle="modal"
-                        data-bs-target="#proddeletemodal"
-                        class="list-action-1 text-red-1"
-                        title="Delete"
-                        ><i class="fas fa-trash-alt"></i
-                      ></a> -->
-                    </div>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="charts-slider-1" id="is-charts">
-      <div class="charts-header mb-3">
-        <p class="charts-title-1">
-          <span id="charts-title-1-period">Today</span> In Stock
-        </p>
-        <a href="javascript:" class="charts-closer" title="Close"
-          ><i class="fas fa-times"></i
-        ></a>
-      </div>
-      <div class="charts-holder-1">
-        <div class="charts-holder-1-header row">
-          <div class="col-5">
-            <p class="charts-holder-1-title-1">Statistics</p>
-          </div>
-          <div class="col-7 d-inline-flex justify-content-between">
-            <div
-              class="nav nav-pills me-0 ms-auto d-stat-pills"
-              role="tablist"
-              aria-orientation="vertical"
-            >
-              <button
-                class="nav-link active"
-                id="d-stat-today-tab"
-                data-bs-toggle="pill"
-                data-bs-target="#d-stat-today"
-                type="button"
-                role="tab"
-                aria-controls="d-stat-today"
-                aria-selected="true"
+          <v-data-table
+            :headers="headers"
+            hide-default-footer
+            :items="list"
+            :items-per-page="20"
+            :mobile-breakpoint="0"
+            class="elevation-0"
+            :search="search"
+            :page.sync="page"
+            :loading="loading"
+            item-key="_id"
+            @page-count="pageCount = $event"
+          >
+            <template #[`item.soldAmount`]="{ item }">
+              {{ item?.soldAmount }} kg
+            </template>
+            <template #[`item.soldQuantity`]="{ item }">
+              {{ Number(item?.soldQuantity / 1000).toFixed(3) }} kg
+            </template>
+            <template #[`item.addedBy`]="{ item }">
+              {{ item?.creator?.fullName }}
+            </template>
+            <template #[`item.newStockAlert`]="{ item }">
+              {{ Number(item.lowStockAlert / 1000).toFixed(3) }} kg
+            </template>
+            <template #[`item.added`]="{ item }">
+              {{ Number(item.totalStock / 1000).toFixed(5) }} kg
+            </template>
+            <!-- <template #[`item.name`]="{ item }">
+              <v-btn
+                depressed
+                :to="'/inventories/view-inventory/' + item._id"
+                class="text-decoration-none text-black transparent"
+                >{{ item.name }}</v-btn
               >
-                Today
-              </button>
-              <button
-                class="nav-link"
-                id="d-stat-tm-tab"
-                data-bs-toggle="pill"
-                data-bs-target="#d-stat-tm"
-                type="button"
-                role="tab"
-                aria-controls="d-stat-tm"
-                aria-selected="false"
+            </template> -->
+            <template #[`item.status`]="{ item }">
+              <span v-if="item?.status === 'IN_STOCK'" class="badge badge-green-1"
+                >In Stock</span
               >
-                This month
-              </button>
-              <button
-                class="nav-link"
-                id="d-stat-lm-tab"
-                data-bs-toggle="pill"
-                data-bs-target="#d-tat-lm"
-                type="button"
-                role="tab"
-                aria-controls="d-tat-lm"
-                aria-selected="false"
+              <span v-if="item?.status === 'LOW_STOCK'" class="badge badge-orange-1"
+                >Low Stock</span
               >
-                Last month
-              </button>
-            </div>
-          </div>
-        </div>
-        <div class="charts-holder-1-body">
-          <div class="tab-content d-stat-tabs">
-            <div
-              class="tab-pane active show"
-              id="d-stat-today"
-              role="tabpanel"
-              aria-labelledby="d-stat-today-tab"
-              tabindex="0"
-            >
-              <div id="dcharttoday"></div>
-              <p class="d-stat-text-1">
-                <i class="fas fa-long-arrow-up me-1 text-green-1"></i> 300 (22%) more than
-                yesterday
-              </p>
-            </div>
-            <div
-              class="tab-pane"
-              id="d-stat-tm"
-              role="tabpanel"
-              aria-labelledby="d-stat-tm-tab"
-              tabindex="0"
-            >
-              <div id="dcharttm"></div>
-              <p class="d-stat-text-1">
-                <i class="fas fa-long-arrow-up me-1 text-green-1"></i> 300 (22%) more than
-                last month
-              </p>
-            </div>
-            <div
-              class="tab-pane"
-              id="d-tat-lm"
-              role="tabpanel"
-              aria-labelledby="d-stat-lm-tab"
-              tabindex="0"
-            >
-              <div id="dchartlm"></div>
-              <p class="d-stat-text-1">
-                <i class="fas fa-long-arrow-down me-1 text-red-1"></i> 300 (-22%) less
-                than November 2024
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="charts-holder-2 mt-4">
-        <p class="charts-holder-1-title-1">Top 5 In Stock</p>
-        <div id="oade"></div>
-        <div class="oade-legend">
-          <table class="table table-borderless">
-            <thead>
-              <tr>
-                <th><strong>Product Name</strong></th>
-                <th><strong>Date & Time</strong></th>
-                <th><strong>Quantity</strong></th>
-              </tr>
-            </thead>
-            <tbody id="legendTable">
-              <!-- Dynamic rows will be inserted here -->
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-    <div class="charts-slider-1" id="ls-charts">
-      <div class="charts-header mb-3">
-        <p class="charts-title-1">
-          <span id="charts-title-1-period">Today</span> Low Stock
-        </p>
-        <a href="javascript:" class="charts-closer" title="Close"
-          ><i class="fas fa-times"></i
-        ></a>
-      </div>
-      <div class="charts-holder-1">
-        <div class="charts-holder-1-header row">
-          <div class="col-5">
-            <p class="charts-holder-1-title-1">Statistics</p>
-          </div>
-          <div class="col-7 d-inline-flex justify-content-between">
-            <div
-              class="nav nav-pills me-0 ms-auto d-stat-pills"
-              role="tablist"
-              aria-orientation="vertical"
-            >
-              <button
-                class="nav-link active"
-                id="oa-pd-stat-today-tab"
-                data-bs-toggle="pill"
-                data-bs-target="#oa-pd-stat-today"
-                type="button"
-                role="tab"
-                aria-controls="oa-pd-stat-today"
-                aria-selected="true"
+              <span v-if="item?.status === 'OUT_OF_STOCK'" class="badge badge-red-1"
+                >Out of Stock</span
               >
-                Today
-              </button>
-              <button
-                class="nav-link"
-                id="oa-pd-stat-tm-tab"
-                data-bs-toggle="pill"
-                data-bs-target="#oa-pd-stat-tm"
-                type="button"
-                role="tab"
-                aria-controls="oa-pd-stat-tm"
-                aria-selected="false"
-              >
-                This month
-              </button>
-              <button
-                class="nav-link"
-                id="oa-pd-stat-lm-tab"
-                data-bs-toggle="pill"
-                data-bs-target="#oa-pd-stat-lm"
-                type="button"
-                role="tab"
-                aria-controls="oa-pd-stat-lm"
-                aria-selected="false"
-              >
-                Last month
-              </button>
-            </div>
+            </template>
+            <template #[`item.createdAt`]="{ item }">
+              <div>
+                {{ new Date(item.createdAt).toDateString("ca") }}
+              </div>
+            </template>
+            <template #[`item.actions`]="{ item }">
+              <div class="list-actions">
+                <nuxt-link
+                  :to="`/inventories/view-inventory/${item._id}`"
+                  class="list-action-1"
+                  title="View"
+                  ><i class="fas fa-eye"></i
+                ></nuxt-link>
+                <delete-inventory :id="item._id" @update="getData" />
+              </div>
+            </template>
+          </v-data-table>
+          <div class="d-flex align-center justify-end">
+            <v-pagination
+              v-model="page"
+              class="elevation-0"
+              color="primary"
+              circle
+              total-visible="5"
+              prev-icon="mdi-menu-left"
+              next-icon="mdi-menu-right"
+              :length="pageCount"
+            ></v-pagination>
           </div>
-        </div>
-        <div class="charts-holder-1-body">
-          <div class="tab-content d-stat-tabs">
-            <div
-              class="tab-pane active show"
-              id="oa-pd-stat-today"
-              role="tabpanel"
-              aria-labelledby="oa-pd-stat-today-tab"
-              tabindex="0"
-            >
-              <div id="oapdcharttoday"></div>
-              <p class="d-stat-text-1">
-                <i class="fas fa-long-arrow-up me-1 text-green-1"></i> 300 (22%) more than
-                yesterday
-              </p>
-            </div>
-            <div
-              class="tab-pane"
-              id="oa-pd-stat-tm"
-              role="tabpanel"
-              aria-labelledby="oa-pd-stat-tm-tab"
-              tabindex="0"
-            >
-              <div id="oapdcharttm"></div>
-              <p class="d-stat-text-1">
-                <i class="fas fa-long-arrow-up me-1 text-green-1"></i> 300 (22%) more than
-                last month
-              </p>
-            </div>
-            <div
-              class="tab-pane"
-              id="oa-pd-stat-lm"
-              role="tabpanel"
-              aria-labelledby="oa-pd-stat-lm-tab"
-              tabindex="0"
-            >
-              <div id="oapdchartlm"></div>
-              <p class="d-stat-text-1">
-                <i class="fas fa-long-arrow-down me-1 text-red-1"></i> 300 (-22%) less
-                than November 2024
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="charts-holder-2 mt-4">
-        <p class="charts-holder-1-title-1">Top 5 Low Stock</p>
-        <div id="oapde"></div>
-        <div class="oade-legend">
-          <table class="table table-borderless">
-            <thead>
-              <tr>
-                <th><strong>Product Name</strong></th>
-                <th><strong>Date & Time</strong></th>
-                <th><strong>Quantity</strong></th>
-              </tr>
-            </thead>
-            <tbody id="oapdelegendTable">
-              <!-- Dynamic rows will be inserted here -->
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-    <div class="charts-slider-1" id="os-charts">
-      <div class="charts-header mb-3">
-        <p class="charts-title-1">
-          <span id="charts-title-1-period">Today</span> Out of Stock
-        </p>
-        <a href="javascript:" class="charts-closer" title="Close"
-          ><i class="fas fa-times"></i
-        ></a>
-      </div>
-      <div class="charts-holder-1">
-        <div class="charts-holder-1-header row">
-          <div class="col-5">
-            <p class="charts-holder-1-title-1">Statistics</p>
-          </div>
-          <div class="col-7 d-inline-flex justify-content-between">
-            <div
-              class="nav nav-pills me-0 ms-auto d-stat-pills"
-              role="tablist"
-              aria-orientation="vertical"
-            >
-              <button
-                class="nav-link active"
-                id="oa-ipd-stat-today-tab"
-                data-bs-toggle="pill"
-                data-bs-target="#oa-ipd-stat-today"
-                type="button"
-                role="tab"
-                aria-controls="oa-ipd-stat-today"
-                aria-selected="true"
-              >
-                Today
-              </button>
-              <button
-                class="nav-link"
-                id="oa-ipd-stat-tm-tab"
-                data-bs-toggle="pill"
-                data-bs-target="#oa-ipd-stat-tm"
-                type="button"
-                role="tab"
-                aria-controls="oa-ipd-stat-tm"
-                aria-selected="false"
-              >
-                This month
-              </button>
-              <button
-                class="nav-link"
-                id="oa-ipd-stat-lm-tab"
-                data-bs-toggle="pill"
-                data-bs-target="#oa-ipd-stat-lm"
-                type="button"
-                role="tab"
-                aria-controls="oa-ipd-stat-lm"
-                aria-selected="false"
-              >
-                Last month
-              </button>
-            </div>
-          </div>
-        </div>
-        <div class="charts-holder-1-body">
-          <div class="tab-content d-stat-tabs">
-            <div
-              class="tab-pane active show"
-              id="oa-ipd-stat-today"
-              role="tabpanel"
-              aria-labelledby="oa-ipd-stat-today-tab"
-              tabindex="0"
-            >
-              <div id="oaipdcharttoday"></div>
-              <p class="d-stat-text-1">
-                <i class="fas fa-long-arrow-up me-1 text-green-1"></i> 300 (22%) more than
-                yesterday
-              </p>
-            </div>
-            <div
-              class="tab-pane"
-              id="oa-ipd-stat-tm"
-              role="tabpanel"
-              aria-labelledby="oa-ipd-stat-tm-tab"
-              tabindex="0"
-            >
-              <div id="oaipdcharttm"></div>
-              <p class="d-stat-text-1">
-                <i class="fas fa-long-arrow-up me-1 text-green-1"></i> 300 (22%) more than
-                last month
-              </p>
-            </div>
-            <div
-              class="tab-pane"
-              id="oa-ipd-stat-lm"
-              role="tabpanel"
-              aria-labelledby="oa-ipd-stat-lm-tab"
-              tabindex="0"
-            >
-              <div id="oaipdchartlm"></div>
-              <p class="d-stat-text-1">
-                <i class="fas fa-long-arrow-down me-1 text-red-1"></i> 300 (-22%) less
-                than November 2024
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="charts-holder-2 mt-4">
-        <p class="charts-holder-1-title-1">Top 5 Out of Stock</p>
-        <div id="oaipde"></div>
-        <div class="oade-legend">
-          <table class="table table-borderless">
-            <thead>
-              <tr>
-                <th><strong>Product Name</strong></th>
-                <th><strong>Date & Time</strong></th>
-                <th><strong>Quantity</strong></th>
-              </tr>
-            </thead>
-            <tbody id="oaipdelegendTable">
-              <!-- Dynamic rows will be inserted here -->
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-    <div class="charts-slider-1" id="sa-timeline">
-      <div class="charts-header mb-3">
-        <p class="charts-title-1">Sold Amount</p>
-        <a href="javascript:" class="charts-closer" title="Close"
-          ><i class="fas fa-times"></i
-        ></a>
-      </div>
-      <div class="accordion cust-acc-1">
-        <div class="accordion-item">
-          <button
-            class="accordion-button shadow-none"
-            type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#sa-acc-1"
-            aria-expanded="true"
-            aria-controls="sa-acc-1"
-          >
-            <div class="col-6">
-              <p class="pq-title-1">12 Dec 2023</p>
-            </div>
-            <div class="col-6 text-end">
-              <p class="pq-text-1 pe-4">$50 (qty: 5kg)</p>
-            </div>
-          </button>
-          <div id="sa-acc-1" class="accordion-collapse collapse show">
-            <div class="accordion-body">
-              <div class="row mb-1">
-                <div class="col-8">
-                  <a href="order-details.php" class="text-decoration-none pq-title-2"
-                    >#302011 - John Doe - At 9:30pm by Driver name</a
-                  >
-                </div>
-                <div class="col-4 text-end">
-                  <p class="pq-text-2 pe-3">$20 (qty: 2kg)</p>
-                </div>
-              </div>
-              <div class="row mb-1">
-                <div class="col-8">
-                  <a href="order-details.php" class="text-decoration-none pq-title-2"
-                    >#302012 - John Doe - At 10:30pm by Driver name</a
-                  >
-                </div>
-                <div class="col-4 text-end">
-                  <p class="pq-text-2 pe-3">$25 (qty: 2kg)</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="accordion-item">
-          <button
-            class="accordion-button shadow-none collapsed"
-            type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#sa-acc-2"
-            aria-expanded="false"
-            aria-controls="sa-acc-2"
-          >
-            <div class="col-6">
-              <p class="pq-title-1">11 Dec 2023</p>
-            </div>
-            <div class="col-6 text-end">
-              <p class="pq-text-1 pe-4">$60 (qty: 5kg)</p>
-            </div>
-          </button>
-          <div id="sa-acc-2" class="accordion-collapse collapse">
-            <div class="accordion-body">
-              <div class="row mb-1">
-                <div class="col-8">
-                  <a href="order-details.php" class="text-decoration-none pq-title-2"
-                    >#302012 - John Doe - At 10:30pm by Driver name</a
-                  >
-                </div>
-                <div class="col-4 text-end">
-                  <p class="pq-text-2 pe-3">$15 (qty: 2kg)</p>
-                </div>
-              </div>
-              <div class="row mb-1">
-                <div class="col-8">
-                  <a href="order-details.php" class="text-decoration-none pq-title-2"
-                    >#302011 - John Doe - At 9:30pm by Driver name</a
-                  >
-                </div>
-                <div class="col-4 text-end">
-                  <p class="pq-text-2 pe-3">$25 (qty: 2kg)</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="accordion-item">
-          <button
-            class="accordion-button shadow-none collapsed"
-            type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#sa-acc-3"
-            aria-expanded="false"
-            aria-controls="sa-acc-3"
-          >
-            <div class="col-6">
-              <p class="pq-title-1">10 Dec 2023</p>
-            </div>
-            <div class="col-6 text-end">
-              <p class="pq-text-1 pe-4">$100 (qty: 5kg)</p>
-            </div>
-          </button>
-          <div id="sa-acc-3" class="accordion-collapse collapse">
-            <div class="accordion-body">
-              <div class="row mb-1">
-                <div class="col-8">
-                  <a href="order-details.php" class="text-decoration-none pq-title-2"
-                    >#302012 - John Doe - At 10:30pm by Driver name</a
-                  >
-                </div>
-                <div class="col-4 text-end">
-                  <p class="pq-text-2 pe-3">$40 (qty: 2kg)</p>
-                </div>
-              </div>
-              <div class="row mb-1">
-                <div class="col-8">
-                  <a href="order-details.php" class="text-decoration-none pq-title-2"
-                    >#302011 - John Doe - At 9:30pm by Driver name</a
-                  >
-                </div>
-                <div class="col-4 text-end">
-                  <p class="pq-text-2 pe-3">$60 (qty: 2kg)</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="accordion-item">
-          <button
-            class="accordion-button shadow-none collapsed"
-            type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#sa-acc-4"
-            aria-expanded="false"
-            aria-controls="sa-acc-4"
-          >
-            <div class="col-6">
-              <p class="pq-title-1">09 Dec 2023</p>
-            </div>
-            <div class="col-6 text-end">
-              <p class="pq-text-1 pe-4">$70 (qty: 5kg)</p>
-            </div>
-          </button>
-          <div id="sa-acc-4" class="accordion-collapse collapse">
-            <div class="accordion-body">
-              <div class="row mb-1">
-                <div class="col-8">
-                  <a href="order-details.php" class="text-decoration-none pq-title-2"
-                    >#302012 - John Doe - At 10:30pm by Driver name</a
-                  >
-                </div>
-                <div class="col-4 text-end">
-                  <p class="pq-text-2 pe-3">$35 (qty: 2kg)</p>
-                </div>
-              </div>
-              <div class="row mb-1">
-                <div class="col-8">
-                  <a href="order-details.php" class="text-decoration-none pq-title-2"
-                    >#302011 - John Doe - At 9:30pm by Driver name</a
-                  >
-                </div>
-                <div class="col-4 text-end">
-                  <p class="pq-text-2 pe-3">$35 (qty: 2kg)</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="charts-slider-1" id="pq-timeline">
-      <div class="charts-header mb-3">
-        <p class="charts-title-1">
-          Added Product
-          <small class="fw-semibold">(Purchased Inventory Quantity)</small>
-        </p>
-        <a href="javascript:" class="charts-closer" title="Close"
-          ><i class="fas fa-times"></i
-        ></a>
-      </div>
-      <div class="accordion cust-acc-1">
-        <div class="accordion-item">
-          <button
-            class="accordion-button shadow-none"
-            type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#pq-acc-1"
-            aria-expanded="true"
-            aria-controls="pq-acc-1"
-          >
-            <div class="col-6">
-              <p class="pq-title-1">12 Dec 2023</p>
-            </div>
-            <div class="col-6 text-end">
-              <p class="pq-text-1 pe-4">35 kg (cost: $700,000)</p>
-            </div>
-          </button>
-          <div id="pq-acc-1" class="accordion-collapse collapse show">
-            <div class="accordion-body">
-              <div class="row mb-1">
-                <div class="col-7">
-                  <a href="view-inventory.php" class="text-decoration-none pq-title-2"
-                    >Product F - at 8:00am by Dispatcher</a
-                  >
-                </div>
-                <div class="col-5 text-end">
-                  <p class="pq-text-2 pe-3">20 kg (cost: $400,000)</p>
-                </div>
-              </div>
-              <div class="row mb-1">
-                <div class="col-7">
-                  <a href="view-inventory.php" class="text-decoration-none pq-title-2"
-                    >Product G - at 8:00am By Master</a
-                  >
-                </div>
-                <div class="col-5 text-end">
-                  <p class="pq-text-2 pe-3">5 kg (cost: $50,000)</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="accordion-item">
-          <button
-            class="accordion-button shadow-none collapsed"
-            type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#pq-acc-2"
-            aria-expanded="false"
-            aria-controls="pq-acc-2"
-          >
-            <div class="col-6">
-              <p class="pq-title-1">11 Dec 2023</p>
-            </div>
-            <div class="col-6 text-end">
-              <p class="pq-text-1 pe-4">35 kg (cost: $700,000)</p>
-            </div>
-          </button>
-          <div id="pq-acc-2" class="accordion-collapse collapse">
-            <div class="accordion-body">
-              <div class="row mb-1">
-                <div class="col-7">
-                  <a href="view-inventory.php" class="text-decoration-none pq-title-2"
-                    >Product G - at 8:00am By Master</a
-                  >
-                </div>
-                <div class="col-5 text-end">
-                  <p class="pq-text-2 pe-3">15 kg (cost: $300,000)</p>
-                </div>
-              </div>
-              <div class="row mb-1">
-                <div class="col-7">
-                  <a href="view-inventory.php" class="text-decoration-none pq-title-2"
-                    >Product F - at 8:00am by Dispatcher</a
-                  >
-                </div>
-                <div class="col-5 text-end">
-                  <p class="pq-text-2 pe-3">25 kg (cost: $400,000)</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="accordion-item">
-          <button
-            class="accordion-button shadow-none collapsed"
-            type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#pq-acc-3"
-            aria-expanded="false"
-            aria-controls="pq-acc-3"
-          >
-            <div class="col-6">
-              <p class="pq-title-1">10 Dec 2023</p>
-            </div>
-            <div class="col-6 text-end">
-              <p class="pq-text-1 pe-4">35 kg (cost: $700,000)</p>
-            </div>
-          </button>
-          <div id="pq-acc-3" class="accordion-collapse collapse">
-            <div class="accordion-body">
-              <div class="row mb-1">
-                <div class="col-7">
-                  <a href="view-inventory.php" class="text-decoration-none pq-title-2"
-                    >Product G - at 8:00am By Master</a
-                  >
-                </div>
-                <div class="col-5 text-end">
-                  <p class="pq-text-2 pe-3">40 kg (cost: $400,000)</p>
-                </div>
-              </div>
-              <div class="row mb-1">
-                <div class="col-7">
-                  <a href="view-inventory.php" class="text-decoration-none pq-title-2"
-                    >Product F - at 8:00am by Dispatcher</a
-                  >
-                </div>
-                <div class="col-5 text-end">
-                  <p class="pq-text-2 pe-3">60 kg (cost: $500,000)</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="accordion-item">
-          <button
-            class="accordion-button shadow-none collapsed"
-            type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#pq-acc-4"
-            aria-expanded="false"
-            aria-controls="pq-acc-4"
-          >
-            <div class="col-6">
-              <p class="pq-title-1">09 Dec 2023</p>
-            </div>
-            <div class="col-6 text-end">
-              <p class="pq-text-1 pe-4">35 kg (cost: $700,000)</p>
-            </div>
-          </button>
-          <div id="pq-acc-4" class="accordion-collapse collapse">
-            <div class="accordion-body">
-              <div class="row mb-1">
-                <div class="col-7">
-                  <a href="view-inventory.php" class="text-decoration-none pq-title-2"
-                    >Product G - at 8:00am By Master</a
-                  >
-                </div>
-                <div class="col-5 text-end">
-                  <p class="pq-text-2 pe-3">35 kg (cost: $400,000)</p>
-                </div>
-              </div>
-              <div class="row mb-1">
-                <div class="col-7">
-                  <a href="view-inventory.php" class="text-decoration-none pq-title-2"
-                    >Product F - at 8:00am by Dispatcher</a
-                  >
-                </div>
-                <div class="col-5 text-end">
-                  <p class="pq-text-2 pe-3">35 kg (cost: $400,000)</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="charts-slider-1" id="sq-timeline">
-      <div class="charts-header mb-3">
-        <p class="charts-title-1">Sold Quantity</p>
-        <a href="javascript:" class="charts-closer" title="Close"
-          ><i class="fas fa-times"></i
-        ></a>
-      </div>
-      <div class="accordion cust-acc-1">
-        <div class="accordion-item">
-          <button
-            class="accordion-button shadow-none"
-            type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#sq-acc-1"
-            aria-expanded="true"
-            aria-controls="sq-acc-1"
-          >
-            <div class="col-6">
-              <p class="pq-title-1">12 Dec 2023</p>
-            </div>
-            <div class="col-6 text-end">
-              <p class="pq-text-1 pe-4">25 kg (Received $500)</p>
-            </div>
-          </button>
-          <div id="sq-acc-1" class="accordion-collapse collapse show">
-            <div class="accordion-body">
-              <div class="row mb-1">
-                <div class="col-8">
-                  <a href="order-details.php" class="text-decoration-none pq-title-2"
-                    >#302011 - John Doe - At 9:30pm by Driver name</a
-                  >
-                </div>
-                <div class="col-4 text-end">
-                  <p class="pq-text-2 pe-3">20 kg (Received $500)</p>
-                </div>
-              </div>
-              <div class="row mb-1">
-                <div class="col-8">
-                  <a href="order-details.php" class="text-decoration-none pq-title-2"
-                    >#302011 - John Doe - At 6:30pm by Driver name</a
-                  >
-                </div>
-                <div class="col-4 text-end">
-                  <p class="pq-text-2 pe-3">5 kg (Received $500)</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="accordion-item">
-          <button
-            class="accordion-button shadow-none collapsed"
-            type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#sq-acc-2"
-            aria-expanded="false"
-            aria-controls="sq-acc-2"
-          >
-            <div class="col-6">
-              <p class="pq-title-1">11 Dec 2023</p>
-            </div>
-            <div class="col-6 text-end">
-              <p class="pq-text-1 pe-4">60 kg (Received $500)</p>
-            </div>
-          </button>
-          <div id="sq-acc-2" class="accordion-collapse collapse">
-            <div class="accordion-body">
-              <div class="row mb-1">
-                <div class="col-8">
-                  <a href="order-details.php" class="text-decoration-none pq-title-2"
-                    >#302011 - John Doe - At 6:30pm by Driver name</a
-                  >
-                </div>
-                <div class="col-4 text-end">
-                  <p class="pq-text-2 pe-3">15 kg (Received $500)</p>
-                </div>
-              </div>
-              <div class="row mb-1">
-                <div class="col-8">
-                  <a href="order-details.php" class="text-decoration-none pq-title-2"
-                    >#302011 - John Doe - At 9:30pm by Driver name</a
-                  >
-                </div>
-                <div class="col-4 text-end">
-                  <p class="pq-text-2 pe-3">25 kg (Received $500)</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="accordion-item">
-          <button
-            class="accordion-button shadow-none collapsed"
-            type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#sq-acc-3"
-            aria-expanded="false"
-            aria-controls="sq-acc-3"
-          >
-            <div class="col-6">
-              <p class="pq-title-1">10 Dec 2023</p>
-            </div>
-            <div class="col-6 text-end">
-              <p class="pq-text-1 pe-4">100 kg (Received $500)</p>
-            </div>
-          </button>
-          <div id="sq-acc-3" class="accordion-collapse collapse">
-            <div class="accordion-body">
-              <div class="row mb-1">
-                <div class="col-8">
-                  <a href="order-details.php" class="text-decoration-none pq-title-2"
-                    >#302011 - John Doe - At 6:30pm by Driver name</a
-                  >
-                </div>
-                <div class="col-4 text-end">
-                  <p class="pq-text-2 pe-3">40 kg (Received $500)</p>
-                </div>
-              </div>
-              <div class="row mb-1">
-                <div class="col-8">
-                  <a href="order-details.php" class="text-decoration-none pq-title-2"
-                    >#302011 - John Doe - At 9:30pm by Driver name</a
-                  >
-                </div>
-                <div class="col-4 text-end">
-                  <p class="pq-text-2 pe-3">60 kg (Received $500)</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="accordion-item">
-          <button
-            class="accordion-button shadow-none collapsed"
-            type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#sq-acc-4"
-            aria-expanded="false"
-            aria-controls="sq-acc-4"
-          >
-            <div class="col-6">
-              <p class="pq-title-1">09 Dec 2023</p>
-            </div>
-            <div class="col-6 text-end">
-              <p class="pq-text-1 pe-4">70 kg (Received $500)</p>
-            </div>
-          </button>
-          <div id="sq-acc-4" class="accordion-collapse collapse">
-            <div class="accordion-body">
-              <div class="row mb-1">
-                <div class="col-8">
-                  <a href="order-details.php" class="text-decoration-none pq-title-2"
-                    >#302011 - John Doe - At 6:30pm by Driver name</a
-                  >
-                </div>
-                <div class="col-4 text-end">
-                  <p class="pq-text-2 pe-3">35 kg (Received $500)</p>
-                </div>
-              </div>
-              <div class="row mb-1">
-                <div class="col-8">
-                  <a href="order-details.php" class="text-decoration-none pq-title-2"
-                    >#302011 - John Doe - At 9:30pm by Driver name</a
-                  >
-                </div>
-                <div class="col-4 text-end">
-                  <p class="pq-text-2 pe-3">35 kg (Received $500)</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="charts-slider-1" id="ic-timeline">
-      <div class="charts-header mb-3">
-        <p class="charts-title-1">
-          Added Product
-          <small class="fw-semibold">(Purchased Inventory Cost)</small>
-        </p>
-        <a href="javascript:" class="charts-closer" title="Close"
-          ><i class="fas fa-times"></i
-        ></a>
-      </div>
-      <div class="accordion cust-acc-1">
-        <div class="accordion-item">
-          <button
-            class="accordion-button shadow-none"
-            type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#ic-acc-1"
-            aria-expanded="true"
-            aria-controls="ic-acc-1"
-          >
-            <div class="col-6">
-              <p class="pq-title-1">12 Dec 2023</p>
-            </div>
-            <div class="col-6 text-end">
-              <p class="pq-text-1 pe-4">$700,000 (qty: 35 kg)</p>
-            </div>
-          </button>
-          <div id="ic-acc-1" class="accordion-collapse collapse show">
-            <div class="accordion-body">
-              <div class="row mb-1">
-                <div class="col-7">
-                  <a href="view-inventory.php" class="text-decoration-none pq-title-2"
-                    >Product F - at 8:00am by Dispatcher</a
-                  >
-                </div>
-                <div class="col-5 text-end">
-                  <p class="pq-text-2 pe-3">$400,000 (qty: 20 kg)</p>
-                </div>
-              </div>
-              <div class="row mb-1">
-                <div class="col-7">
-                  <a href="view-inventory.php" class="text-decoration-none pq-title-2"
-                    >Product G - at 8:00am By Master</a
-                  >
-                </div>
-                <div class="col-5 text-end">
-                  <p class="pq-text-2 pe-3">$100,000 (qty: 5 kg)</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="accordion-item">
-          <button
-            class="accordion-button shadow-none collapsed"
-            type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#ic-acc-2"
-            aria-expanded="false"
-            aria-controls="ic-acc-2"
-          >
-            <div class="col-6">
-              <p class="pq-title-1">11 Dec 2023</p>
-            </div>
-            <div class="col-6 text-end">
-              <p class="pq-text-1 pe-4">$700,000 (qty: 35 kg)</p>
-            </div>
-          </button>
-          <div id="ic-acc-2" class="accordion-collapse collapse">
-            <div class="accordion-body">
-              <div class="row mb-1">
-                <div class="col-7">
-                  <a href="view-inventory.php" class="text-decoration-none pq-title-2"
-                    >Product F - at 8:00am by Dispatcher</a
-                  >
-                </div>
-                <div class="col-5 text-end">
-                  <p class="pq-text-2 pe-3">$400,000 (qty: 20 kg)</p>
-                </div>
-              </div>
-              <div class="row mb-1">
-                <div class="col-7">
-                  <a href="view-inventory.php" class="text-decoration-none pq-title-2"
-                    >Product G - at 8:00am By Master</a
-                  >
-                </div>
-                <div class="col-5 text-end">
-                  <p class="pq-text-2 pe-3">$100,000 (qty: 5 kg)</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="accordion-item">
-          <button
-            class="accordion-button shadow-none collapsed"
-            type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#ic-acc-3"
-            aria-expanded="false"
-            aria-controls="ic-acc-3"
-          >
-            <div class="col-6">
-              <p class="pq-title-1">10 Dec 2023</p>
-            </div>
-            <div class="col-6 text-end">
-              <p class="pq-text-1 pe-4">$700,000 (qty: 35 kg)</p>
-            </div>
-          </button>
-          <div id="ic-acc-3" class="accordion-collapse collapse">
-            <div class="accordion-body">
-              <div class="row mb-1">
-                <div class="col-7">
-                  <a href="view-inventory.php" class="text-decoration-none pq-title-2"
-                    >Product F - at 8:00am by Dispatcher</a
-                  >
-                </div>
-                <div class="col-5 text-end">
-                  <p class="pq-text-2 pe-3">$400,000 (qty: 20 kg)</p>
-                </div>
-              </div>
-              <div class="row mb-1">
-                <div class="col-7">
-                  <a href="view-inventory.php" class="text-decoration-none pq-title-2"
-                    >Product G - at 8:00am By Master</a
-                  >
-                </div>
-                <div class="col-5 text-end">
-                  <p class="pq-text-2 pe-3">$100,000 (qty: 5 kg)</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="accordion-item">
-          <button
-            class="accordion-button shadow-none collapsed"
-            type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#ic-acc-4"
-            aria-expanded="false"
-            aria-controls="ic-acc-4"
-          >
-            <div class="col-6">
-              <p class="pq-title-1">09 Dec 2023</p>
-            </div>
-            <div class="col-6 text-end">
-              <p class="pq-text-1 pe-4">$700,000 (qty: 35 kg)</p>
-            </div>
-          </button>
-          <div id="ic-acc-4" class="accordion-collapse collapse">
-            <div class="accordion-body">
-              <div class="row mb-1">
-                <div class="col-7">
-                  <a href="view-inventory.php" class="text-decoration-none pq-title-2"
-                    >Product F - at 8:00am by Dispatcher</a
-                  >
-                </div>
-                <div class="col-5 text-end">
-                  <p class="pq-text-2 pe-3">$400,000 (qty: 20 kg)</p>
-                </div>
-              </div>
-              <div class="row mb-1">
-                <div class="col-7">
-                  <a href="view-inventory.php" class="text-decoration-none pq-title-2"
-                    >Product G - at 8:00am By Master</a
-                  >
-                </div>
-                <div class="col-5 text-end">
-                  <p class="pq-text-2 pe-3">$100,000 (qty: 5 kg)</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+        </v-card>
       </div>
     </div>
   </div>
@@ -1428,75 +350,152 @@ export default {
   head() {
     return {
       title: "Drivers",
-      link: [
-        {
-          rel: "stylesheet",
-          href: "https://unpkg.com/dropzone@5/dist/min/dropzone.min.css",
-        },
-      ],
-      script: [
-        {
-          src: "http://localhost:4555/js/dataTables.js",
-          type: "text/javascript",
-          defer: true,
-        },
-        {
-          src: "http://localhost:4555/js/dataTables.responsive.js",
-          type: "text/javascript",
-          defer: true,
-        },
-        {
-          src: "http://localhost:4555/js/responsive.dataTables.js",
-          type: "text/javascript",
-          defer: true,
-        },
-        {
-          src: "http://localhost:4555/js/moment.min.js",
-          type: "text/javascript",
-          defer: true,
-        },
-        {
-          src: "http://localhost:4555/js/daterangepicker.js",
-          type: "text/javascript",
-          defer: true,
-        },
-        {
-          src: "http://localhost:4555/js/dropzone.min.js",
-          type: "text/javascript",
-          defer: true,
-        },
-        {
-          src: "https://unpkg.com/dropzone@5/dist/min/dropzone.min.js",
-          type: "text/javascript",
-          defer: true,
-        },
-        {
-          src: "http://localhost:4555/js-code/product-summary.js",
-          type: "text/javascript",
-          defer: true,
-        },
-      ],
     };
   },
   data() {
     return {
+      tabs: ["All", "In Stock", "Low Stock", "Out Of Stock"],
+      querySwitch: 0,
+      query: "",
       loading: false,
+      search: "",
       list: [],
-      renderTable: 1,
       page: 1,
       limit: 500,
+      pageCount: 0,
+      headers: [
+        {
+          text: "Product",
+          value: "name",
+          align: "start",
+          sortable: false,
+          sortable: false,
+          class: "text-no-wrap subtitle-1 ",
+          groupable: false,
+          filterable: true,
+          cellClass: ["text-no-wrap"],
+        },
+        {
+          text: "Added By",
+          value: "addedBy",
+          align: "start",
+          sortable: false,
+          sortable: false,
+          class: "text-no-wrap subtitle-1 ",
+          groupable: false,
+          filterable: true,
+          cellClass: ["text-no-wrap"],
+        },
+        {
+          text: "Added Date",
+          value: "createdAt",
+          align: "start",
+          sortable: false,
+          sortable: false,
+          class: "text-no-wrap subtitle-1 ",
+          groupable: false,
+          filterable: true,
+          cellClass: ["text-no-wrap"],
+        },
+        {
+          text: "Added",
+          value: "added",
+          align: "start",
+          sortable: false,
+          sortable: false,
+          class: "text-no-wrap subtitle-1 ",
+          groupable: false,
+          filterable: true,
+          cellClass: ["text-no-wrap"],
+        },
+        {
+          text: "New Stock Alert",
+          value: "newStockAlert",
+          align: "start",
+          sortable: false,
+          sortable: false,
+          class: "text-no-wrap subtitle-1 ",
+          groupable: false,
+          filterable: true,
+          cellClass: ["text-no-wrap"],
+        },
+        {
+          text: "Sold Quantity",
+          value: "soldQuantity",
+          align: "start",
+          sortable: false,
+          sortable: false,
+          class: "text-no-wrap subtitle-1 ",
+          groupable: false,
+          filterable: true,
+          cellClass: ["text-no-wrap"],
+        },
+        {
+          text: "Sold Amount",
+          value: "soldAmount",
+          align: "start",
+          sortable: false,
+          sortable: false,
+          class: "text-no-wrap subtitle-1 ",
+          groupable: false,
+          filterable: true,
+          cellClass: ["text-no-wrap"],
+        },
+
+        {
+          text: "Status",
+          value: "status",
+          sortable: true,
+          groupable: true,
+          filterable: true,
+          class: "text-no-wrap subtitle-1 ",
+          cellClass: ["text-no-wrap"],
+        },
+        {
+          text: "Action",
+          value: "actions",
+          sortable: true,
+          groupable: true,
+          filterable: true,
+          class: "text-no-wrap subtitle-1 ",
+          cellClass: ["text-no-wrap"],
+        },
+      ],
+      date: undefined,
     };
   },
-  created() {
-    this.getData();
+  watch: {
+    querySwitch(newVal) {
+      switch (newVal) {
+        case 0:
+          this.query = "";
+          break;
+        case 1:
+          this.query = "&status=IN_STOCK";
+          break;
+        case 2:
+          this.query = "&status=LOW_STOCK";
+          break;
+        case 3:
+          this.query = "&status=OUT_OF_STOCK";
+          break;
+
+        default:
+          break;
+      }
+      this.getData();
+    },
   },
   methods: {
+    afterUpdateDate(e) {
+      this.date = e;
+      this.getData();
+    },
     getData() {
       this.list = [];
-      this.renderTable += 1;
       this.loading = true;
       this.$axios({
-        url: `/api/v1/inventory?page=${this.page}&limit=${this.limit}&deleted=false`,
+        url: `/api/v1/product?page=${this.page}&limit=${this.limit}&deleted=false${this.query}`, //&createdAt[gte]=${this.date.start}&createdAt[lte]=${this.date.end}
         method: "get",
       })
         .then((response) => {

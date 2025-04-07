@@ -51,6 +51,10 @@ export default {
       type: String,
       default: "",
     },
+    reloadRequired: {
+      type: Boolean,
+      default: true,
+    },
   },
   data() {
     return {
@@ -69,7 +73,8 @@ export default {
           this.loading = false;
           if (response.data.status) {
             this.dialog = false;
-            location.reload(true);
+            this.$emit("update");
+            if (this.reloadRequired) location.reload(true);
           } else if (response.data.message) {
             this.$root.Notification.error(response.data.message);
           }

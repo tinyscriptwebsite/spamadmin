@@ -4,7 +4,7 @@
       <a
         v-bind="attrs"
         v-on="on"
-        class="btn-blue-1 text-decoration-none d-table ms-auto w-100 text-center white--text"
+        class="btn-blue-1 text-decoration-none d-table ms-auto text-center white--text"
         ><i class="fas fa-plus me-1"></i> Add Dispatcher</a
       >
     </template>
@@ -86,12 +86,7 @@
         <div class="col-md-6">
           <div class="form-group mb-3">
             <label class="fw-medium opacity-50 mb-1" for="">Home Address</label>
-            <!-- <input
-              v-model="body.address"
-              type="text"
-              class="form-control shadow-none"
-              placeholder="Enter your address"
-            /> -->
+
             <auto-complete-google
               id="address"
               placeholder="Enter your address"
@@ -103,7 +98,7 @@
             />
           </div>
         </div>
-        <div class="col-md-12">
+        <div class="col-md-6">
           <div class="form-group mb-3">
             <label class="fw-medium opacity-50 mb-1" for=""
               >Dispatcher License Number</label
@@ -1214,7 +1209,8 @@ export default {
           this.loading = false;
           if (response.data.status) {
             this.dialog = false;
-            location.reload(true);
+            // location.reload(true);
+            this.$emit("update");
           } else if (response.data.message) {
             this.$root.Notification.error(response.data.message);
           }

@@ -3,7 +3,7 @@
     <div class="row gx-3 align-items-center">
       <div class="col-3 mb-3">
         <div class="form-group h-100">
-          <datepicker-component />
+          <datepicker-component @update="afterUpdateDate" />
         </div>
       </div>
       <div class="col-9 mb-3 text-end">
@@ -15,9 +15,7 @@
         <div class="card rounded-4 p-3">
           <div class="card-header-1 row align-items-center">
             <p class="card-header-text-1 text-dark mb-2">Cancelled by Client</p>
-            <div
-              class="card-header-img-holder col-6 d-inline-flex align-items-center"
-            >
+            <div class="card-header-img-holder col-6 d-inline-flex align-items-center">
               <img
                 src="/images/drivers-icon-1.webp"
                 width="40"
@@ -52,9 +50,7 @@
         <div class="card rounded-4 p-3">
           <div class="card-header-1 row align-items-center">
             <p class="card-header-text-1 text-dark mb-2">Cancelled by Driver</p>
-            <div
-              class="card-header-img-holder col-6 d-inline-flex align-items-center"
-            >
+            <div class="card-header-img-holder col-6 d-inline-flex align-items-center">
               <img
                 src="/images/drivers-icon-1.webp"
                 width="40"
@@ -88,12 +84,8 @@
       <div class="col-4 mb-3">
         <div class="card rounded-4 p-3">
           <div class="card-header-1 row align-items-center">
-            <p class="card-header-text-1 text-dark mb-2">
-              Cancelled by Dispatcher
-            </p>
-            <div
-              class="card-header-img-holder col-6 d-inline-flex align-items-center"
-            >
+            <p class="card-header-text-1 text-dark mb-2">Cancelled by Dispatcher</p>
+            <div class="card-header-img-holder col-6 d-inline-flex align-items-center">
               <img
                 src="/images/drivers-icon-1.webp"
                 width="40"
@@ -128,135 +120,142 @@
       <div class="col-12">
         <div class="card rounded-4 p-3 h-100">
           <div class="cc-header-1 row align-items-center">
-            <div class="cc-header-1-col col-8">
-              <div
-                class="form-group position-relative search-input-group h-100"
-              >
-                <input
-                  type="text"
-                  class="form-control shadow-none search-input h-100"
-                  placeholder="Search..."
-                  id="to-search"
-                />
-                <img
-                  src="/images/Icon-search.svg"
-                  width="15"
-                  height="16"
-                  alt="🔍"
-                  class="search-input-icon"
-                />
-              </div>
+            <div class="cc-header-1-col col-3">
+              <v-text-field
+                type="text"
+                prefix="🔍"
+                placeholder="Search..."
+                id="to-search"
+                outlined
+                hide-details
+                dense
+                class="rounded-lg"
+                v-model="search"
+              />
             </div>
-            <div class="cc-header-1-col col-4">
-              <select
-                name=""
-                id="ordersactivityfilter"
-                class="head-dr-dropdown form-select w-100"
-              >
-                <option value="">All Order Status</option>
-                <option value="">Delivered On-time</option>
-                <option value="">Delivered Delayed</option>
-                <option value="">Delivered Roll-over</option>
-              </select>
-            </div>
-            
+            <!-- <div class="cc-header-1-col col-3">
+              <all-order-status-selector @update="afterSelectOrderStatus" />
+            </div> -->
           </div>
-          <div class="cc-body-1 ad-to-table-holder">
-            <table
-              id="ad-to-table"
-              class="display nowrap orders-table ad-to-table"
-              style="width: 100%"
-            >
-              <thead>
-                <tr>
-                  <th>Order No.</th>
-                  <th>Product</th>
-                  <th>Order Date</th>
-                  <th>Created by</th>
-                  <th>Customer</th>
-                  <th>Driver</th>
-                  <th>Price</th>
-                  <th>Received</th>
-                  <th>Collection</th>
-                  <th>Order Status</th>
-                  <th>ETA</th>
-                  <th>Action</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr v-for="item in list" :key="item._id">
-                  <td>
-                    <a
-                      href="order-details.php"
-                      class="order-id-text-1 text-decoration-none"
-                      >{{ item.orderId }}</a
-                    >
-                  </td>
-                  <td>
-                    <!-- {{ item?.product?.name }}<br /> -->
-                    Product F <br />
-                    <span class="opacity-75">0.90gm</span>
-                  </td>
-                  <td>
-                    {{ new Date(item?.createdAt).toDateString() }}
-                  </td>
-                  <td>
-                    {{ item?.creator?.role || '-' }}
-                    <a
-                      href="javascript:"
-                      class="text-black fw-medium text-decoration-underline mb-1 d-table opacity-75"
-                      >{{ item?.creator?.fullName || '-' }}</a
-                    >
-                  </td>
-                  <td>
-                    <a
-                      href="javascript:"
-                      class="text-black fw-medium text-decoration-underline mb-1 d-table opacity-75"
-                      >{{ item?.client?.fullName || '-' }}</a
-                    >
-                    {{ item?.client?.phone || '-' }}
-                  </td>
-                  <td>{{ item?.driver?.fullName || '-' }}</td>
-                  <td>$0</td>
-                  <td>$0</td>
-                  <td>$0</td>
-                  <td>
-                    <!-- <span
-                      v-if="item.status === 'DELIVERED'"
-                      class="badge badge-green-1"
-                      >{{ item.status }}</span
-                    >
-                    <span
-                      v-else-if="item.status === 'PENDING'"
-                      class="badge badge-yellow-1"
-                      >{{ item.status }}</span
-                    >
-                    <span
-                      v-else-if="item.status === 'QUEUE'"
-                      class="badge badge-blue-1"
-                      >{{ item.status }}</span
-                    > -->
+          <v-data-table
+            :headers="headers"
+            multi-sort
+            :page.sync="page"
+            hide-default-footer
+            :items="list"
+            :items-per-page="10"
+            :mobile-breakpoint="0"
+            class="elevation-0"
+            :search="search"
+            :loading="loading"
+            item-key="_id"
+            @page-count="pageCount = $event"
+          >
+            <template #[`item.status`]="{ item }">
+              <span
+                :class="{
+                  'badge badge-red-1': item.status.includes('CANCELLED'),
+                  'badge badge-yellow-1': item.status.includes('PROGRESS'),
+                  'badge badge-green-1': item.status.includes('DELIVERED'),
+                  'badge badge-blue-1': item.status.includes('PENDING'),
+                }"
+              >
+                {{ item.status.replaceAll("_", " ") }}
+              </span>
+            </template>
+            <template #[`item.product`]="{ item }">
+              <div>
+                {{ item.product?.name }}
+                <br />
+                {{ item.orderQuantity }} gm
+              </div>
+            </template>
+            <template #[`item.createdAt`]="{ item }">
+              {{ new Date(item.createdAt).toDateString("ca") }} <br />
+              <!-- {{ $timeAgo.format(new Date(item.updatedAt)) }} -->
+            </template>
+            <template #[`item.orderQuantity`]="{ item }">
+              {{ item.orderQuantity }} gm
+            </template>
+            <template #[`item.orderId`]="{ item }">
+              <div class="dt-type-numeric dtr-control">
+                <nuxt-link
+                  :to="`/orders/details/${item._id}`"
+                  class="order-id-text-1 text-decoration-none d-block"
+                  >{{ item.orderId }}</nuxt-link
+                >
+                <div class="d-flex align-center justify-start pa-1">
+                  <blocked-history
+                    v-if="item.driver && item.driver?.blocked"
+                    :items="item.driver.blockHistory"
+                  />
 
-                    <span class="badge badge-blue-1">{{ item.status }}</span>
-                  </td>
-                  <td>
-                    <p v-if="item.ETA">
-                      Approximate Arrival <br />
-                      {{ item.ETA || '-' }}
-                    </p>
-                    <p v-else>Calculating</p>
-                  </td>
-                  <td>
-                    <div class="list-actions">
-                      <a class="di-opener list-action-1" title="View"
-                        ><i class="fas fa-eye"></i
-                      ></a>
-                      <delete-order :id="item._id" />
-                    </div>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
+                  <complaint
+                    v-if="item.hasComplaint"
+                    showingStyle="icon"
+                    :defaultQuery="`?order=${item._id}`"
+                  />
+                </div>
+              </div>
+            </template>
+            <template #[`item.orderAmount`]="{ item }">
+              ${{ item.orderAmount }}
+            </template>
+            <template #[`item.ETA`]="{ item }">
+              <div>
+                <p>Approximate Arrival</p>
+                {{ item.ETA }}
+              </div>
+            </template>
+
+            <template #[`item.customer`]="{ item }">
+              <div>
+                <a
+                  href="javascript:"
+                  class="text-black fw-medium text-decoration-underline mb-1 d-table opacity-75"
+                  >{{ item?.client?.fullName }}</a
+                >
+                {{ item?.client?.address }}
+              </div>
+            </template>
+            <template #[`item.creator`]="{ item }">
+              <div>
+                <a
+                  href="javascript:"
+                  class="text-black fw-medium mb-1 d-table opacity-75"
+                  >{{ item?.creator?.role }}</a
+                >
+                {{ item?.creator?.fullName }}
+              </div>
+            </template>
+            <template #[`item.actions`]="{ item }">
+              <div class="d-flex align-center justify-space-between">
+                <chat-with-person
+                  v-if="item.driver"
+                  :orderId="item._id"
+                  :name="item.driver.fullName"
+                />
+                <nuxt-link
+                  :to="'/orders/details/' + item._id"
+                  class="list-action-1 mx-1"
+                  title="View"
+                  ><i class="fas fa-eye"></i
+                ></nuxt-link>
+                <delete-order :id="item._id" :reloadRequired="false" @update="getData" />
+              </div>
+            </template>
+          </v-data-table>
+          <div class="d-flex align-center justify-end">
+            <v-pagination
+              v-model="page"
+              class="elevation-0"
+              color="primary"
+              circle
+              total-visible="5"
+              prev-icon="mdi-menu-left"
+              next-icon="mdi-menu-right"
+              :length="pageCount"
+            ></v-pagination>
           </div>
         </div>
       </div>
@@ -266,45 +265,13 @@
 
 <script>
 export default {
-  layout: 'dashboard',
+  layout: "dashboard",
   beforeCreate() {
-    this.$store.commit('page/updateTitle', 'Orders / Cancelled');
+    this.$store.commit("page/updateTitle", "Orders / Cancelled");
   },
   head() {
     return {
-      title: 'Cancelled',
-      script: [
-        {
-          src: 'http://localhost:4555/js/dataTables.js',
-          type: 'text/javascript',
-          defer: true,
-        },
-        {
-          src: 'http://localhost:4555/js/dataTables.responsive.js',
-          type: 'text/javascript',
-          defer: true,
-        },
-        {
-          src: 'http://localhost:4555/js/responsive.dataTables.js',
-          type: 'text/javascript',
-          defer: true,
-        },
-        {
-          src: 'http://localhost:4555/js/moment.min.js',
-          type: 'text/javascript',
-          defer: true,
-        },
-        {
-          src: 'http://localhost:4555/js/daterangepicker.js',
-          type: 'text/javascript',
-          defer: true,
-        },
-        {
-          src: 'http://localhost:4555/js-code/all-order.js',
-          type: 'text/javascript',
-          defer: true,
-        },
-      ],
+      title: "Cancelled",
     };
   },
   data() {
@@ -313,19 +280,156 @@ export default {
       list: [],
       page: 1,
       limit: 500,
+      pageCount: 0,
+      date: undefined,
+      orderStatusQuery: "",
+      search: "",
+      headers: [
+        {
+          text: "Order No.",
+          value: "orderId",
+          sortable: true,
+          align: "start",
+          sortable: true,
+          class: "text-no-wrap subtitle-1",
+          groupable: true,
+          filterable: true,
+          cellClass: ["text-no-wrap"],
+        },
+        {
+          text: "Product",
+          value: "product",
+          sortable: true,
+          align: "start",
+          sortable: true,
+          class: "text-no-wrap subtitle-1",
+          groupable: true,
+          filterable: true,
+          cellClass: ["text-no-wrap"],
+        },
+        {
+          text: "Order Date",
+          value: "createdAt",
+          sortable: true,
+          align: "start",
+          sortable: true,
+          class: "text-no-wrap subtitle-1",
+          groupable: true,
+          filterable: true,
+          cellClass: ["text-no-wrap"],
+        },
+        {
+          text: "Created By",
+          value: "creator",
+          sortable: true,
+          align: "start",
+          sortable: true,
+          class: "text-no-wrap subtitle-1",
+          groupable: true,
+          filterable: true,
+          cellClass: ["text-no-wrap"],
+        },
+        {
+          text: "Customer",
+          value: "customer",
+          sortable: true,
+          align: "start",
+          sortable: true,
+          class: "text-no-wrap subtitle-1",
+          groupable: true,
+          filterable: true,
+          cellClass: ["text-no-wrap"],
+        },
+        {
+          text: "Driver",
+          value: "driver.fullName",
+          sortable: true,
+          align: "start",
+          sortable: true,
+          class: "text-no-wrap subtitle-1",
+          groupable: true,
+          filterable: true,
+          cellClass: ["text-no-wrap"],
+        },
+        {
+          text: "Price",
+          value: "orderAmount",
+          sortable: true,
+          align: "start",
+          sortable: true,
+          class: "text-no-wrap subtitle-1",
+          groupable: true,
+          filterable: true,
+          cellClass: ["text-no-wrap"],
+        },
+        {
+          text: "Received",
+          value: "paidCollection",
+          sortable: true,
+          align: "start",
+          sortable: true,
+          class: "text-no-wrap subtitle-1",
+          groupable: true,
+          filterable: true,
+          cellClass: ["text-no-wrap"],
+        },
+        {
+          text: "Collection",
+          value: "unpaidCollection",
+          sortable: true,
+          align: "start",
+          sortable: true,
+          class: "text-no-wrap subtitle-1",
+          groupable: true,
+          filterable: true,
+          cellClass: ["text-no-wrap"],
+        },
+        {
+          text: "Status",
+          value: "status",
+          sortable: true,
+          align: "start",
+          sortable: true,
+          class: "text-no-wrap subtitle-1",
+          groupable: true,
+          filterable: true,
+          cellClass: ["text-no-wrap"],
+        },
+        {
+          text: "ETA",
+          value: "ETA",
+          sortable: true,
+          align: "start",
+          sortable: true,
+          class: "text-no-wrap subtitle-1",
+          groupable: true,
+          filterable: true,
+          cellClass: ["text-no-wrap"],
+        },
+        {
+          text: "Actions",
+          value: "actions",
+          sortable: false,
+          sortable: false,
+          class: "text-no-wrap subtitle-1",
+          groupable: false,
+          filterable: false,
+          cellClass: ["text-no-wrap"],
+        },
+      ],
     };
   },
-  created() {
-    this.getData();
-  },
   methods: {
+    afterUpdateDate(e) {
+      this.date = e;
+      this.getData();
+    },
     getData() {
       this.list = [];
-      this.renderTable += 1;
       this.loading = true;
       this.$axios({
-        url: `/api/v1/order?page=${this.page}&limit=${this.limit}&status=CANCELED`,
-        method: 'get',
+        url: `/api/v1/order?page=${this.page}&limit=${this.limit}&status[in]=CANCELLED_BY_DRIVER,CANCELLED_BY_DISPATCHER,CANCELLED_BY_CLIENT`,
+        method: "get",
       })
         .then((response) => {
           this.loading = false;

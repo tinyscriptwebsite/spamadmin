@@ -1,3 +1,6 @@
+// import jquery from "jquery";
+
+// const $ = jquery;
 $(document).on("click", ".sidebar-link-item.has-submenu", function () {
   if ($(this).hasClass("active")) {
     $(this).removeClass("active");
@@ -24,22 +27,6 @@ function textareaautosize() {
   }
 }
 textareaautosize();
-
-function textareaautosize2() {
-  var textareaelem2 = $(".textareaautoresize2");
-  textareaelem2.each(function () {
-    $(this).attr("rows", 1);
-    resize2($(this));
-  });
-  textareaelem2.on("input", function () {
-    resize2($(this));
-  });
-  function resize2($text2) {
-    $text2.css("height", "42px");
-    $text2.css("height", $text2[0].scrollHeight + "px");
-  }
-}
-textareaautosize2();
 
 // support chat
 $(document).on("click", ".scph-closer", function () {
@@ -80,27 +67,3 @@ function customscrollbar() {
   }
 }
 customscrollbar();
-
-// notification slider
-$(document).on("click", ".noti-opener", function (event) {
-  event.stopPropagation();
-  $(".crm-right-area").addClass("overflow-hidden");
-  $(".noti-slider").addClass("active");
-  $("body").append("<div class='backdrop'></div>");
-});
-$(document).on("click", ".noti-closer", function () {
-  $(".crm-right-area").removeClass("overflow-hidden");
-  $(".noti-slider").removeClass("active");
-  $(".backdrop").fadeOut();
-  setTimeout(() => {
-    $(".backdrop").remove();
-  }, 300);
-});
-$(document).on("click", ".noti-slider", function (event) {
-  event.stopPropagation();
-});
-$(document).on("click", function () {
-  if ($(".noti-slider").hasClass("active")) {
-    $(".noti-closer").trigger("click");
-  }
-});

@@ -1,865 +1,218 @@
 <template>
-  <div class="messages-container">
-    <div class="messages-left-section">
-      <div class="mls-header">
-        <div class="input-group">
-          <div class="input-group-text"><i class="fas fa-search"></i></div>
-          <input
-            type="text"
-            class="form-control shadow-none ps-0"
-            placeholder="Search chat..."
+  <v-container fluid class="pa-0 ma-0">
+    <v-row class="pa-0 ma-0">
+      <v-col cols="4" class="grey lighten-5">
+        <v-text-field
+          v-model="search"
+          outlined
+          label="search"
+          background-color="white"
+          class="rounded-lg mt-5"
+          dense
+        />
+        <loading-card v-if="loading" />
+        <div v-else style="min-height: 75vh !important; overflow: auto">
+          <v-card-subtitle v-if="myChatsList.length === 0"
+            >There is no item to show</v-card-subtitle
+          >
+          <a
+            v-for="(item, index) in myChatsList"
+            :key="`item_${item._id}_${index}`"
+            :class="{
+              'mls-item grey lighten-3 rounded-xl my-2': true,
+              online: item.participants?.isLive ? true : false,
+              offline: !item.participants?.isLive ? true : false,
+            }"
+            @click="
+              activeChat = { ...item, isTyping: false };
+              getMessages();
+            "
+          >
+            <div class="mls-item-dp-holder">
+              <img
+                :src="
+                  item.participants?.avatar
+                    ? `http://api.spamadmin.cloud/files/${item.participants?.avatar}`
+                    : '/images/no.jpeg'
+                "
+                width="48"
+                height="48"
+                :alt="item.participants?.fullName"
+                class="object-fit-cover w-100 h-100 rounded-circle overflow-hidden"
+              />
+            </div>
+            <div class="mls-item-cntnt-holder">
+              <div class="mls-item-cntnt-header">
+                <div class="mlsich-left">
+                  <p class="mls-username">
+                    {{ item.participants?.fullName }}
+                    {{ item.isTyping ? "typing..." : "" }}
+                  </p>
+                </div>
+                <div class="mlsich-right">
+                  <p class="mls-datetime">
+                    {{ $timeAgo.format(new Date(item.updatedAt)) }}
+                  </p>
+                </div>
+              </div>
+              <div class="mls-item-cntnt-footer mt-2">
+                <div class="mlsicf-left">
+                  <p class="mls-text-1">
+                    {{ item.message?.text }}
+                  </p>
+                </div>
+                <div
+                  class="mlsicf-right"
+                  v-if="item.message?.creator === $auth?.user?.data?.uniqueId"
+                >
+                  <svg
+                    width="20"
+                    height="13"
+                    viewBox="0 0 20 13"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="d-table ms-auto"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      clip-rule="evenodd"
+                      d="M14.6371 0.697923C15.0628 1.04974 15.1228 1.68006 14.7709 2.10579L6.7309 11.835L6.72848 11.8379C6.5456 12.0575 6.31608 12.2336 6.05661 12.3533C5.79713 12.4731 5.51423 12.5335 5.22848 12.5302C4.93805 12.5266 4.65131 12.4572 4.39152 12.3273C4.21436 12.2388 4 11.9995 3.72937 11.7825L0.210694 8.54425C-0.128376 8.10831 -0.0498421 7.48003 0.386105 7.14096C0.822053 6.80189 1.45033 6.88043 1.7894 7.31637L5.25297 10.4838L13.2292 0.831763C13.581 0.406034 14.2114 0.346113 14.6371 0.697923Z"
+                      fill="#0066FF"
+                    />
+                    <path
+                      v-if="item.message?.hasRead"
+                      fill-rule="evenodd"
+                      clip-rule="evenodd"
+                      d="M19.6371 0.697923C20.0628 1.04974 20.1228 1.68006 19.7709 2.10579L11.7309 11.835L11.7285 11.8379C11.5456 12.0575 11.3161 12.2336 11.0566 12.3533C10.7971 12.4731 10.5142 12.5335 10.2285 12.5302C9.93805 12.5266 9.65131 12.4572 9.39152 12.3273C9.21436 12.2388 9 11.9995 8.72937 11.7825L5.21069 8.54425C4.87162 8.10831 4.95016 7.48003 5.3861 7.14096C5.82205 6.80189 6.45033 6.88043 6.7894 7.31637L10.253 10.4838L18.2292 0.831763C18.581 0.406034 19.2114 0.346113 19.6371 0.697923Z"
+                      fill="#0066FF"
+                    />
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </a>
+        </div>
+        <contact-list @update="afterSelectContact" />
+      </v-col>
+      <v-col cols="8" v-if="activeChat" class="pa-0 ma-0">
+        <div class="d-flex align-center justify-space-between pa-2">
+          <div class="mcph-left">
+            <div class="mcph-dp-holder">
+              <img
+                :src="
+                  activeChat?.participants?.avatar
+                    ? `http://api.spamadmin.cloud/files/${activeChat?.participants?.avatar}`
+                    : '/images/no.jpeg'
+                "
+                :alt="activeChat?.participants?.fullName"
+                width="40"
+                height="40"
+                class="object-fit-cover w-100 h-100"
+              />
+            </div>
+            <div class="mcph-userinfo-holder">
+              <p class="mcph-username">{{ activeChat?.participants?.fullName }}</p>
+              <p class="mcph-userstatus">
+                {{
+                  activeChat.isTyping
+                    ? "typing ..."
+                    : activeChat?.participants?.isLive
+                    ? "Online"
+                    : "Offline"
+                }}
+              </p>
+            </div>
+          </div>
+          <chat-header-order-status
+            v-if="activeChat?.participants?.activeOrder"
+            :orderId="activeChat?.participants?.activeOrder"
           />
         </div>
-      </div>
-      <div class="mls-body">
-        <a href="javascript:" class="mls-item online">
-          <div class="mls-item-dp-holder">
-            <img
-              src="/images/dp-1.webp"
-              width="48"
-              height="48"
-              alt="Alice Smith"
-              class="object-fit-cover w-100 h-100 rounded-circle overflow-hidden"
-            />
-          </div>
-          <div class="mls-item-cntnt-holder">
-            <div class="mls-item-cntnt-header">
-              <div class="mlsich-left">
-                <p class="mls-username">Alice Smith</p>
-              </div>
-              <div class="mlsich-right">
-                <p class="mls-datetime">10:30 am</p>
-              </div>
-            </div>
-            <div class="mls-item-cntnt-footer mt-2">
-              <div class="mlsicf-left">
-                <p class="mls-text-1">
-                  I Just Delivered #12456541427 to the buyer at Dummy Road, Pickering
-                </p>
-              </div>
-              <div class="mlsicf-right">
-                <svg
-                  width="20"
-                  height="13"
-                  viewBox="0 0 20 13"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  class="d-table ms-auto"
-                >
-                  <path
-                    fill-rule="evenodd"
-                    clip-rule="evenodd"
-                    d="M14.6371 0.697923C15.0628 1.04974 15.1228 1.68006 14.7709 2.10579L6.7309 11.835L6.72848 11.8379C6.5456 12.0575 6.31608 12.2336 6.05661 12.3533C5.79713 12.4731 5.51423 12.5335 5.22848 12.5302C4.93805 12.5266 4.65131 12.4572 4.39152 12.3273C4.21436 12.2388 4 11.9995 3.72937 11.7825L0.210694 8.54425C-0.128376 8.10831 -0.0498421 7.48003 0.386105 7.14096C0.822053 6.80189 1.45033 6.88043 1.7894 7.31637L5.25297 10.4838L13.2292 0.831763C13.581 0.406034 14.2114 0.346113 14.6371 0.697923Z"
-                    fill="#0066FF"
-                  />
-                  <path
-                    fill-rule="evenodd"
-                    clip-rule="evenodd"
-                    d="M19.6371 0.697923C20.0628 1.04974 20.1228 1.68006 19.7709 2.10579L11.7309 11.835L11.7285 11.8379C11.5456 12.0575 11.3161 12.2336 11.0566 12.3533C10.7971 12.4731 10.5142 12.5335 10.2285 12.5302C9.93805 12.5266 9.65131 12.4572 9.39152 12.3273C9.21436 12.2388 9 11.9995 8.72937 11.7825L5.21069 8.54425C4.87162 8.10831 4.95016 7.48003 5.3861 7.14096C5.82205 6.80189 6.45033 6.88043 6.7894 7.31637L10.253 10.4838L18.2292 0.831763C18.581 0.406034 19.2114 0.346113 19.6371 0.697923Z"
-                    fill="#0066FF"
-                  />
-                </svg>
-              </div>
-            </div>
-          </div>
-        </a>
-        <a href="javascript:" class="mls-item online active">
-          <div class="mls-item-dp-holder">
-            <img
-              src="/images/dp-2.webp"
-              width="48"
-              height="48"
-              alt="Sarah Wilson"
-              class="object-fit-cover w-100 h-100 rounded-circle overflow-hidden"
-            />
-          </div>
-          <div class="mls-item-cntnt-holder">
-            <div class="mls-item-cntnt-header">
-              <div class="mlsich-left">
-                <p class="mls-username">Sarah Wilson</p>
-              </div>
-              <div class="mlsich-right">
-                <p class="mls-datetime">Yesterday</p>
-              </div>
-            </div>
-            <div class="mls-item-cntnt-footer mt-2">
-              <div class="mlsicf-left">
-                <p class="mls-text-1">Let me know when you reach at block 225</p>
-              </div>
-              <div class="mlsicf-right">
-                <svg
-                  width="20"
-                  height="13"
-                  viewBox="0 0 20 13"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  class="d-table ms-auto"
-                >
-                  <path
-                    fill-rule="evenodd"
-                    clip-rule="evenodd"
-                    d="M14.6371 0.697923C15.0628 1.04974 15.1228 1.68006 14.7709 2.10579L6.7309 11.835L6.72848 11.8379C6.5456 12.0575 6.31608 12.2336 6.05661 12.3533C5.79713 12.4731 5.51423 12.5335 5.22848 12.5302C4.93805 12.5266 4.65131 12.4572 4.39152 12.3273C4.21436 12.2388 4 11.9995 3.72937 11.7825L0.210694 8.54425C-0.128376 8.10831 -0.0498421 7.48003 0.386105 7.14096C0.822053 6.80189 1.45033 6.88043 1.7894 7.31637L5.25297 10.4838L13.2292 0.831763C13.581 0.406034 14.2114 0.346113 14.6371 0.697923Z"
-                    fill="#575757"
-                  />
-                  <path
-                    fill-rule="evenodd"
-                    clip-rule="evenodd"
-                    d="M19.6371 0.697923C20.0628 1.04974 20.1228 1.68006 19.7709 2.10579L11.7309 11.835L11.7285 11.8379C11.5456 12.0575 11.3161 12.2336 11.0566 12.3533C10.7971 12.4731 10.5142 12.5335 10.2285 12.5302C9.93805 12.5266 9.65131 12.4572 9.39152 12.3273C9.21436 12.2388 9 11.9995 8.72937 11.7825L5.21069 8.54425C4.87162 8.10831 4.95016 7.48003 5.3861 7.14096C5.82205 6.80189 6.45033 6.88043 6.7894 7.31637L10.253 10.4838L18.2292 0.831763C18.581 0.406034 19.2114 0.346113 19.6371 0.697923Z"
-                    fill="#575757"
-                  />
-                </svg>
-              </div>
-            </div>
-          </div>
-        </a>
-        <a href="javascript:" class="mls-item offline">
-          <div class="mls-item-dp-holder">
-            <img
-              src="/images/dp-3.webp"
-              width="48"
-              height="48"
-              alt="Bob Johnson"
-              class="object-fit-cover w-100 h-100 rounded-circle overflow-hidden"
-            />
-          </div>
-          <div class="mls-item-cntnt-holder">
-            <div class="mls-item-cntnt-header">
-              <div class="mlsich-left">
-                <p class="mls-username">Bob Johnson</p>
-              </div>
-              <div class="mlsich-right">
-                <p class="mls-datetime">31/12/2024</p>
-              </div>
-            </div>
-            <div class="mls-item-cntnt-footer mt-2">
-              <div class="mlsicf-left">
-                <p class="mls-text-1">Let me know when you reach at block 225</p>
-              </div>
-              <div class="mlsicf-right">
-                <svg
-                  width="15"
-                  height="13"
-                  viewBox="0 0 15 13"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  class="ms-1"
-                >
-                  <path
-                    fill-rule="evenodd"
-                    clip-rule="evenodd"
-                    d="M14.6371 0.697923C15.0628 1.04974 15.1228 1.68006 14.7709 2.10579L6.7309 11.835L6.72848 11.8379C6.5456 12.0575 6.31608 12.2336 6.05661 12.3533C5.79713 12.4731 5.51423 12.5335 5.22848 12.5302C4.93805 12.5266 4.65131 12.4572 4.39152 12.3273C4.21436 12.2388 4 11.9995 3.72937 11.7825L0.210694 8.54425C-0.128376 8.10831 -0.0498421 7.48003 0.386105 7.14096C0.822053 6.80189 1.45033 6.88043 1.7894 7.31637L5.25297 10.4838L13.2292 0.831763C13.581 0.406034 14.2114 0.346113 14.6371 0.697923Z"
-                    fill="#575757"
-                  />
-                </svg>
-              </div>
-            </div>
-          </div>
-        </a>
-        <a href="javascript:" class="mls-item online">
-          <div class="mls-item-dp-holder">
-            <img
-              src="/images/dp-1.webp"
-              width="48"
-              height="48"
-              alt="Alice Smith"
-              class="object-fit-cover w-100 h-100 rounded-circle overflow-hidden"
-            />
-          </div>
-          <div class="mls-item-cntnt-holder">
-            <div class="mls-item-cntnt-header">
-              <div class="mlsich-left">
-                <p class="mls-username">Alice Smith</p>
-              </div>
-              <div class="mlsich-right">
-                <p class="mls-datetime">10:30 am</p>
-              </div>
-            </div>
-            <div class="mls-item-cntnt-footer mt-2">
-              <div class="mlsicf-left">
-                <p class="mls-text-1">
-                  I Just Delivered #12456541427 to the buyer at Dummy Road, Pickering
-                </p>
-              </div>
-              <div class="mlsicf-right">
-                <svg
-                  width="20"
-                  height="13"
-                  viewBox="0 0 20 13"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  class="d-table ms-auto"
-                >
-                  <path
-                    fill-rule="evenodd"
-                    clip-rule="evenodd"
-                    d="M14.6371 0.697923C15.0628 1.04974 15.1228 1.68006 14.7709 2.10579L6.7309 11.835L6.72848 11.8379C6.5456 12.0575 6.31608 12.2336 6.05661 12.3533C5.79713 12.4731 5.51423 12.5335 5.22848 12.5302C4.93805 12.5266 4.65131 12.4572 4.39152 12.3273C4.21436 12.2388 4 11.9995 3.72937 11.7825L0.210694 8.54425C-0.128376 8.10831 -0.0498421 7.48003 0.386105 7.14096C0.822053 6.80189 1.45033 6.88043 1.7894 7.31637L5.25297 10.4838L13.2292 0.831763C13.581 0.406034 14.2114 0.346113 14.6371 0.697923Z"
-                    fill="#0066FF"
-                  />
-                  <path
-                    fill-rule="evenodd"
-                    clip-rule="evenodd"
-                    d="M19.6371 0.697923C20.0628 1.04974 20.1228 1.68006 19.7709 2.10579L11.7309 11.835L11.7285 11.8379C11.5456 12.0575 11.3161 12.2336 11.0566 12.3533C10.7971 12.4731 10.5142 12.5335 10.2285 12.5302C9.93805 12.5266 9.65131 12.4572 9.39152 12.3273C9.21436 12.2388 9 11.9995 8.72937 11.7825L5.21069 8.54425C4.87162 8.10831 4.95016 7.48003 5.3861 7.14096C5.82205 6.80189 6.45033 6.88043 6.7894 7.31637L10.253 10.4838L18.2292 0.831763C18.581 0.406034 19.2114 0.346113 19.6371 0.697923Z"
-                    fill="#0066FF"
-                  />
-                </svg>
-              </div>
-            </div>
-          </div>
-        </a>
-        <a href="javascript:" class="mls-item online">
-          <div class="mls-item-dp-holder">
-            <img
-              src="/images/dp-2.webp"
-              width="48"
-              height="48"
-              alt="Sarah Wilson"
-              class="object-fit-cover w-100 h-100 rounded-circle overflow-hidden"
-            />
-          </div>
-          <div class="mls-item-cntnt-holder">
-            <div class="mls-item-cntnt-header">
-              <div class="mlsich-left">
-                <p class="mls-username">Sarah Wilson</p>
-              </div>
-              <div class="mlsich-right">
-                <p class="mls-datetime">Yesterday</p>
-              </div>
-            </div>
-            <div class="mls-item-cntnt-footer mt-2">
-              <div class="mlsicf-left">
-                <p class="mls-text-1">Let me know when you reach at block 225</p>
-              </div>
-              <div class="mlsicf-right">
-                <svg
-                  width="20"
-                  height="13"
-                  viewBox="0 0 20 13"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  class="d-table ms-auto"
-                >
-                  <path
-                    fill-rule="evenodd"
-                    clip-rule="evenodd"
-                    d="M14.6371 0.697923C15.0628 1.04974 15.1228 1.68006 14.7709 2.10579L6.7309 11.835L6.72848 11.8379C6.5456 12.0575 6.31608 12.2336 6.05661 12.3533C5.79713 12.4731 5.51423 12.5335 5.22848 12.5302C4.93805 12.5266 4.65131 12.4572 4.39152 12.3273C4.21436 12.2388 4 11.9995 3.72937 11.7825L0.210694 8.54425C-0.128376 8.10831 -0.0498421 7.48003 0.386105 7.14096C0.822053 6.80189 1.45033 6.88043 1.7894 7.31637L5.25297 10.4838L13.2292 0.831763C13.581 0.406034 14.2114 0.346113 14.6371 0.697923Z"
-                    fill="#575757"
-                  />
-                  <path
-                    fill-rule="evenodd"
-                    clip-rule="evenodd"
-                    d="M19.6371 0.697923C20.0628 1.04974 20.1228 1.68006 19.7709 2.10579L11.7309 11.835L11.7285 11.8379C11.5456 12.0575 11.3161 12.2336 11.0566 12.3533C10.7971 12.4731 10.5142 12.5335 10.2285 12.5302C9.93805 12.5266 9.65131 12.4572 9.39152 12.3273C9.21436 12.2388 9 11.9995 8.72937 11.7825L5.21069 8.54425C4.87162 8.10831 4.95016 7.48003 5.3861 7.14096C5.82205 6.80189 6.45033 6.88043 6.7894 7.31637L10.253 10.4838L18.2292 0.831763C18.581 0.406034 19.2114 0.346113 19.6371 0.697923Z"
-                    fill="#575757"
-                  />
-                </svg>
-              </div>
-            </div>
-          </div>
-        </a>
-        <a href="javascript:" class="mls-item offline">
-          <div class="mls-item-dp-holder">
-            <img
-              src="/images/dp-3.webp"
-              width="48"
-              height="48"
-              alt="Bob Johnson"
-              class="object-fit-cover w-100 h-100 rounded-circle overflow-hidden"
-            />
-          </div>
-          <div class="mls-item-cntnt-holder">
-            <div class="mls-item-cntnt-header">
-              <div class="mlsich-left">
-                <p class="mls-username">Bob Johnson</p>
-              </div>
-              <div class="mlsich-right">
-                <p class="mls-datetime">31/12/2024</p>
-              </div>
-            </div>
-            <div class="mls-item-cntnt-footer mt-2">
-              <div class="mlsicf-left">
-                <p class="mls-text-1">Let me know when you reach at block 225</p>
-              </div>
-              <div class="mlsicf-right">
-                <svg
-                  width="15"
-                  height="13"
-                  viewBox="0 0 15 13"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  class="ms-1"
-                >
-                  <path
-                    fill-rule="evenodd"
-                    clip-rule="evenodd"
-                    d="M14.6371 0.697923C15.0628 1.04974 15.1228 1.68006 14.7709 2.10579L6.7309 11.835L6.72848 11.8379C6.5456 12.0575 6.31608 12.2336 6.05661 12.3533C5.79713 12.4731 5.51423 12.5335 5.22848 12.5302C4.93805 12.5266 4.65131 12.4572 4.39152 12.3273C4.21436 12.2388 4 11.9995 3.72937 11.7825L0.210694 8.54425C-0.128376 8.10831 -0.0498421 7.48003 0.386105 7.14096C0.822053 6.80189 1.45033 6.88043 1.7894 7.31637L5.25297 10.4838L13.2292 0.831763C13.581 0.406034 14.2114 0.346113 14.6371 0.697923Z"
-                    fill="#575757"
-                  />
-                </svg>
-              </div>
-            </div>
-          </div>
-        </a>
-        <a href="javascript:" class="mls-item offline">
-          <div class="mls-item-dp-holder">
-            <img
-              src="/images/dp-3.webp"
-              width="48"
-              height="48"
-              alt="Bob Johnson"
-              class="object-fit-cover w-100 h-100 rounded-circle overflow-hidden"
-            />
-          </div>
-          <div class="mls-item-cntnt-holder">
-            <div class="mls-item-cntnt-header">
-              <div class="mlsich-left">
-                <p class="mls-username">Bob Johnson</p>
-              </div>
-              <div class="mlsich-right">
-                <p class="mls-datetime">31/12/2024</p>
-              </div>
-            </div>
-            <div class="mls-item-cntnt-footer mt-2">
-              <div class="mlsicf-left">
-                <p class="mls-text-1">Let me know when you reach at block 225</p>
-              </div>
-              <div class="mlsicf-right">
-                <svg
-                  width="15"
-                  height="13"
-                  viewBox="0 0 15 13"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  class="ms-1"
-                >
-                  <path
-                    fill-rule="evenodd"
-                    clip-rule="evenodd"
-                    d="M14.6371 0.697923C15.0628 1.04974 15.1228 1.68006 14.7709 2.10579L6.7309 11.835L6.72848 11.8379C6.5456 12.0575 6.31608 12.2336 6.05661 12.3533C5.79713 12.4731 5.51423 12.5335 5.22848 12.5302C4.93805 12.5266 4.65131 12.4572 4.39152 12.3273C4.21436 12.2388 4 11.9995 3.72937 11.7825L0.210694 8.54425C-0.128376 8.10831 -0.0498421 7.48003 0.386105 7.14096C0.822053 6.80189 1.45033 6.88043 1.7894 7.31637L5.25297 10.4838L13.2292 0.831763C13.581 0.406034 14.2114 0.346113 14.6371 0.697923Z"
-                    fill="#575757"
-                  />
-                </svg>
-              </div>
-            </div>
-          </div>
-        </a>
-        <a href="javascript:" class="mls-item online">
-          <div class="mls-item-dp-holder">
-            <img
-              src="/images/dp-1.webp"
-              width="48"
-              height="48"
-              alt="Alice Smith"
-              class="object-fit-cover w-100 h-100 rounded-circle overflow-hidden"
-            />
-          </div>
-          <div class="mls-item-cntnt-holder">
-            <div class="mls-item-cntnt-header">
-              <div class="mlsich-left">
-                <p class="mls-username">Alice Smith</p>
-              </div>
-              <div class="mlsich-right">
-                <p class="mls-datetime">10:30 am</p>
-              </div>
-            </div>
-            <div class="mls-item-cntnt-footer mt-2">
-              <div class="mlsicf-left">
-                <p class="mls-text-1">
-                  I Just Delivered #12456541427 to the buyer at Dummy Road, Pickering
-                </p>
-              </div>
-              <div class="mlsicf-right">
-                <svg
-                  width="20"
-                  height="13"
-                  viewBox="0 0 20 13"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  class="d-table ms-auto"
-                >
-                  <path
-                    fill-rule="evenodd"
-                    clip-rule="evenodd"
-                    d="M14.6371 0.697923C15.0628 1.04974 15.1228 1.68006 14.7709 2.10579L6.7309 11.835L6.72848 11.8379C6.5456 12.0575 6.31608 12.2336 6.05661 12.3533C5.79713 12.4731 5.51423 12.5335 5.22848 12.5302C4.93805 12.5266 4.65131 12.4572 4.39152 12.3273C4.21436 12.2388 4 11.9995 3.72937 11.7825L0.210694 8.54425C-0.128376 8.10831 -0.0498421 7.48003 0.386105 7.14096C0.822053 6.80189 1.45033 6.88043 1.7894 7.31637L5.25297 10.4838L13.2292 0.831763C13.581 0.406034 14.2114 0.346113 14.6371 0.697923Z"
-                    fill="#0066FF"
-                  />
-                  <path
-                    fill-rule="evenodd"
-                    clip-rule="evenodd"
-                    d="M19.6371 0.697923C20.0628 1.04974 20.1228 1.68006 19.7709 2.10579L11.7309 11.835L11.7285 11.8379C11.5456 12.0575 11.3161 12.2336 11.0566 12.3533C10.7971 12.4731 10.5142 12.5335 10.2285 12.5302C9.93805 12.5266 9.65131 12.4572 9.39152 12.3273C9.21436 12.2388 9 11.9995 8.72937 11.7825L5.21069 8.54425C4.87162 8.10831 4.95016 7.48003 5.3861 7.14096C5.82205 6.80189 6.45033 6.88043 6.7894 7.31637L10.253 10.4838L18.2292 0.831763C18.581 0.406034 19.2114 0.346113 19.6371 0.697923Z"
-                    fill="#0066FF"
-                  />
-                </svg>
-              </div>
-            </div>
-          </div>
-        </a>
-        <a href="javascript:" class="mls-item online">
-          <div class="mls-item-dp-holder">
-            <img
-              src="/images/dp-2.webp"
-              width="48"
-              height="48"
-              alt="Sarah Wilson"
-              class="object-fit-cover w-100 h-100 rounded-circle overflow-hidden"
-            />
-          </div>
-          <div class="mls-item-cntnt-holder">
-            <div class="mls-item-cntnt-header">
-              <div class="mlsich-left">
-                <p class="mls-username">Sarah Wilson</p>
-              </div>
-              <div class="mlsich-right">
-                <p class="mls-datetime">Yesterday</p>
-              </div>
-            </div>
-            <div class="mls-item-cntnt-footer mt-2">
-              <div class="mlsicf-left">
-                <p class="mls-text-1">Let me know when you reach at block 225</p>
-              </div>
-              <div class="mlsicf-right">
-                <svg
-                  width="20"
-                  height="13"
-                  viewBox="0 0 20 13"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  class="d-table ms-auto"
-                >
-                  <path
-                    fill-rule="evenodd"
-                    clip-rule="evenodd"
-                    d="M14.6371 0.697923C15.0628 1.04974 15.1228 1.68006 14.7709 2.10579L6.7309 11.835L6.72848 11.8379C6.5456 12.0575 6.31608 12.2336 6.05661 12.3533C5.79713 12.4731 5.51423 12.5335 5.22848 12.5302C4.93805 12.5266 4.65131 12.4572 4.39152 12.3273C4.21436 12.2388 4 11.9995 3.72937 11.7825L0.210694 8.54425C-0.128376 8.10831 -0.0498421 7.48003 0.386105 7.14096C0.822053 6.80189 1.45033 6.88043 1.7894 7.31637L5.25297 10.4838L13.2292 0.831763C13.581 0.406034 14.2114 0.346113 14.6371 0.697923Z"
-                    fill="#575757"
-                  />
-                  <path
-                    fill-rule="evenodd"
-                    clip-rule="evenodd"
-                    d="M19.6371 0.697923C20.0628 1.04974 20.1228 1.68006 19.7709 2.10579L11.7309 11.835L11.7285 11.8379C11.5456 12.0575 11.3161 12.2336 11.0566 12.3533C10.7971 12.4731 10.5142 12.5335 10.2285 12.5302C9.93805 12.5266 9.65131 12.4572 9.39152 12.3273C9.21436 12.2388 9 11.9995 8.72937 11.7825L5.21069 8.54425C4.87162 8.10831 4.95016 7.48003 5.3861 7.14096C5.82205 6.80189 6.45033 6.88043 6.7894 7.31637L10.253 10.4838L18.2292 0.831763C18.581 0.406034 19.2114 0.346113 19.6371 0.697923Z"
-                    fill="#575757"
-                  />
-                </svg>
-              </div>
-            </div>
-          </div>
-        </a>
-        <a href="javascript:" class="mls-item offline">
-          <div class="mls-item-dp-holder">
-            <img
-              src="/images/dp-3.webp"
-              width="48"
-              height="48"
-              alt="Bob Johnson"
-              class="object-fit-cover w-100 h-100 rounded-circle overflow-hidden"
-            />
-          </div>
-          <div class="mls-item-cntnt-holder">
-            <div class="mls-item-cntnt-header">
-              <div class="mlsich-left">
-                <p class="mls-username">Bob Johnson</p>
-              </div>
-              <div class="mlsich-right">
-                <p class="mls-datetime">31/12/2024</p>
-              </div>
-            </div>
-            <div class="mls-item-cntnt-footer mt-2">
-              <div class="mlsicf-left">
-                <p class="mls-text-1">Let me know when you reach at block 225</p>
-              </div>
-              <div class="mlsicf-right">
-                <svg
-                  width="15"
-                  height="13"
-                  viewBox="0 0 15 13"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  class="ms-1"
-                >
-                  <path
-                    fill-rule="evenodd"
-                    clip-rule="evenodd"
-                    d="M14.6371 0.697923C15.0628 1.04974 15.1228 1.68006 14.7709 2.10579L6.7309 11.835L6.72848 11.8379C6.5456 12.0575 6.31608 12.2336 6.05661 12.3533C5.79713 12.4731 5.51423 12.5335 5.22848 12.5302C4.93805 12.5266 4.65131 12.4572 4.39152 12.3273C4.21436 12.2388 4 11.9995 3.72937 11.7825L0.210694 8.54425C-0.128376 8.10831 -0.0498421 7.48003 0.386105 7.14096C0.822053 6.80189 1.45033 6.88043 1.7894 7.31637L5.25297 10.4838L13.2292 0.831763C13.581 0.406034 14.2114 0.346113 14.6371 0.697923Z"
-                    fill="#575757"
-                  />
-                </svg>
-              </div>
-            </div>
-          </div>
-        </a>
-        <a href="javascript:" class="mls-item offline">
-          <div class="mls-item-dp-holder">
-            <img
-              src="/images/dp-3.webp"
-              width="48"
-              height="48"
-              alt="Bob Johnson"
-              class="object-fit-cover w-100 h-100 rounded-circle overflow-hidden"
-            />
-          </div>
-          <div class="mls-item-cntnt-holder">
-            <div class="mls-item-cntnt-header">
-              <div class="mlsich-left">
-                <p class="mls-username">Bob Johnson</p>
-              </div>
-              <div class="mlsich-right">
-                <p class="mls-datetime">31/12/2024</p>
-              </div>
-            </div>
-            <div class="mls-item-cntnt-footer mt-2">
-              <div class="mlsicf-left">
-                <p class="mls-text-1">Let me know when you reach at block 225</p>
-              </div>
-              <div class="mlsicf-right">
-                <svg
-                  width="15"
-                  height="13"
-                  viewBox="0 0 15 13"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  class="ms-1"
-                >
-                  <path
-                    fill-rule="evenodd"
-                    clip-rule="evenodd"
-                    d="M14.6371 0.697923C15.0628 1.04974 15.1228 1.68006 14.7709 2.10579L6.7309 11.835L6.72848 11.8379C6.5456 12.0575 6.31608 12.2336 6.05661 12.3533C5.79713 12.4731 5.51423 12.5335 5.22848 12.5302C4.93805 12.5266 4.65131 12.4572 4.39152 12.3273C4.21436 12.2388 4 11.9995 3.72937 11.7825L0.210694 8.54425C-0.128376 8.10831 -0.0498421 7.48003 0.386105 7.14096C0.822053 6.80189 1.45033 6.88043 1.7894 7.31637L5.25297 10.4838L13.2292 0.831763C13.581 0.406034 14.2114 0.346113 14.6371 0.697923Z"
-                    fill="#575757"
-                  />
-                </svg>
-              </div>
-            </div>
-          </div>
-        </a>
-        <a href="javascript:" class="mls-item online">
-          <div class="mls-item-dp-holder">
-            <img
-              src="/images/dp-1.webp"
-              width="48"
-              height="48"
-              alt="Alice Smith"
-              class="object-fit-cover w-100 h-100 rounded-circle overflow-hidden"
-            />
-          </div>
-          <div class="mls-item-cntnt-holder">
-            <div class="mls-item-cntnt-header">
-              <div class="mlsich-left">
-                <p class="mls-username">Alice Smith</p>
-              </div>
-              <div class="mlsich-right">
-                <p class="mls-datetime">10:30 am</p>
-              </div>
-            </div>
-            <div class="mls-item-cntnt-footer mt-2">
-              <div class="mlsicf-left">
-                <p class="mls-text-1">
-                  I Just Delivered #12456541427 to the buyer at Dummy Road, Pickering
-                </p>
-              </div>
-              <div class="mlsicf-right">
-                <svg
-                  width="20"
-                  height="13"
-                  viewBox="0 0 20 13"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  class="d-table ms-auto"
-                >
-                  <path
-                    fill-rule="evenodd"
-                    clip-rule="evenodd"
-                    d="M14.6371 0.697923C15.0628 1.04974 15.1228 1.68006 14.7709 2.10579L6.7309 11.835L6.72848 11.8379C6.5456 12.0575 6.31608 12.2336 6.05661 12.3533C5.79713 12.4731 5.51423 12.5335 5.22848 12.5302C4.93805 12.5266 4.65131 12.4572 4.39152 12.3273C4.21436 12.2388 4 11.9995 3.72937 11.7825L0.210694 8.54425C-0.128376 8.10831 -0.0498421 7.48003 0.386105 7.14096C0.822053 6.80189 1.45033 6.88043 1.7894 7.31637L5.25297 10.4838L13.2292 0.831763C13.581 0.406034 14.2114 0.346113 14.6371 0.697923Z"
-                    fill="#0066FF"
-                  />
-                  <path
-                    fill-rule="evenodd"
-                    clip-rule="evenodd"
-                    d="M19.6371 0.697923C20.0628 1.04974 20.1228 1.68006 19.7709 2.10579L11.7309 11.835L11.7285 11.8379C11.5456 12.0575 11.3161 12.2336 11.0566 12.3533C10.7971 12.4731 10.5142 12.5335 10.2285 12.5302C9.93805 12.5266 9.65131 12.4572 9.39152 12.3273C9.21436 12.2388 9 11.9995 8.72937 11.7825L5.21069 8.54425C4.87162 8.10831 4.95016 7.48003 5.3861 7.14096C5.82205 6.80189 6.45033 6.88043 6.7894 7.31637L10.253 10.4838L18.2292 0.831763C18.581 0.406034 19.2114 0.346113 19.6371 0.697923Z"
-                    fill="#0066FF"
-                  />
-                </svg>
-              </div>
-            </div>
-          </div>
-        </a>
-        <a href="javascript:" class="mls-item online">
-          <div class="mls-item-dp-holder">
-            <img
-              src="/images/dp-2.webp"
-              width="48"
-              height="48"
-              alt="Sarah Wilson"
-              class="object-fit-cover w-100 h-100 rounded-circle overflow-hidden"
-            />
-          </div>
-          <div class="mls-item-cntnt-holder">
-            <div class="mls-item-cntnt-header">
-              <div class="mlsich-left">
-                <p class="mls-username">Sarah Wilson</p>
-              </div>
-              <div class="mlsich-right">
-                <p class="mls-datetime">Yesterday</p>
-              </div>
-            </div>
-            <div class="mls-item-cntnt-footer mt-2">
-              <div class="mlsicf-left">
-                <p class="mls-text-1">Let me know when you reach at block 225</p>
-              </div>
-              <div class="mlsicf-right">
-                <svg
-                  width="20"
-                  height="13"
-                  viewBox="0 0 20 13"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  class="d-table ms-auto"
-                >
-                  <path
-                    fill-rule="evenodd"
-                    clip-rule="evenodd"
-                    d="M14.6371 0.697923C15.0628 1.04974 15.1228 1.68006 14.7709 2.10579L6.7309 11.835L6.72848 11.8379C6.5456 12.0575 6.31608 12.2336 6.05661 12.3533C5.79713 12.4731 5.51423 12.5335 5.22848 12.5302C4.93805 12.5266 4.65131 12.4572 4.39152 12.3273C4.21436 12.2388 4 11.9995 3.72937 11.7825L0.210694 8.54425C-0.128376 8.10831 -0.0498421 7.48003 0.386105 7.14096C0.822053 6.80189 1.45033 6.88043 1.7894 7.31637L5.25297 10.4838L13.2292 0.831763C13.581 0.406034 14.2114 0.346113 14.6371 0.697923Z"
-                    fill="#575757"
-                  />
-                  <path
-                    fill-rule="evenodd"
-                    clip-rule="evenodd"
-                    d="M19.6371 0.697923C20.0628 1.04974 20.1228 1.68006 19.7709 2.10579L11.7309 11.835L11.7285 11.8379C11.5456 12.0575 11.3161 12.2336 11.0566 12.3533C10.7971 12.4731 10.5142 12.5335 10.2285 12.5302C9.93805 12.5266 9.65131 12.4572 9.39152 12.3273C9.21436 12.2388 9 11.9995 8.72937 11.7825L5.21069 8.54425C4.87162 8.10831 4.95016 7.48003 5.3861 7.14096C5.82205 6.80189 6.45033 6.88043 6.7894 7.31637L10.253 10.4838L18.2292 0.831763C18.581 0.406034 19.2114 0.346113 19.6371 0.697923Z"
-                    fill="#575757"
-                  />
-                </svg>
-              </div>
-            </div>
-          </div>
-        </a>
-        <a href="javascript:" class="mls-item offline">
-          <div class="mls-item-dp-holder">
-            <img
-              src="/images/dp-3.webp"
-              width="48"
-              height="48"
-              alt="Bob Johnson"
-              class="object-fit-cover w-100 h-100 rounded-circle overflow-hidden"
-            />
-          </div>
-          <div class="mls-item-cntnt-holder">
-            <div class="mls-item-cntnt-header">
-              <div class="mlsich-left">
-                <p class="mls-username">Bob Johnson</p>
-              </div>
-              <div class="mlsich-right">
-                <p class="mls-datetime">31/12/2024</p>
-              </div>
-            </div>
-            <div class="mls-item-cntnt-footer mt-2">
-              <div class="mlsicf-left">
-                <p class="mls-text-1">Let me know when you reach at block 225</p>
-              </div>
-              <div class="mlsicf-right">
-                <svg
-                  width="15"
-                  height="13"
-                  viewBox="0 0 15 13"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  class="ms-1"
-                >
-                  <path
-                    fill-rule="evenodd"
-                    clip-rule="evenodd"
-                    d="M14.6371 0.697923C15.0628 1.04974 15.1228 1.68006 14.7709 2.10579L6.7309 11.835L6.72848 11.8379C6.5456 12.0575 6.31608 12.2336 6.05661 12.3533C5.79713 12.4731 5.51423 12.5335 5.22848 12.5302C4.93805 12.5266 4.65131 12.4572 4.39152 12.3273C4.21436 12.2388 4 11.9995 3.72937 11.7825L0.210694 8.54425C-0.128376 8.10831 -0.0498421 7.48003 0.386105 7.14096C0.822053 6.80189 1.45033 6.88043 1.7894 7.31637L5.25297 10.4838L13.2292 0.831763C13.581 0.406034 14.2114 0.346113 14.6371 0.697923Z"
-                    fill="#575757"
-                  />
-                </svg>
-              </div>
-            </div>
-          </div>
-        </a>
-      </div>
-    </div>
-    <div class="messages-right-section">
-      <div class="messages-chat-popup-header">
-        <div class="mcph-left">
-          <div class="mcph-dp-holder">
-            <img
-              src="/images/dp-1.webp"
-              alt="Sarah Wilson"
-              width="40"
-              height="40"
-              class="object-fit-cover w-100 h-100"
-            />
-          </div>
-          <div class="mcph-userinfo-holder">
-            <p class="mcph-username">Sarah Wilson</p>
-            <p class="mcph-userstatus">Online</p>
-          </div>
-        </div>
-        <div class="mcph-right">
-          <p class="mcph-right-text-1">
-            <a href="javascript:" class="di-opener">#302012</a>
-            <span class="text-orange-1 ms-1">In-progress</span>
-          </p>
-          <p class="mcph-right-text-1 opacity-75">ETA: 2 Hours 43 Minutes</p>
-        </div>
-      </div>
-      <div class="messages-chat-popup-body">
-        <span class="badge text-bg-light fw-semibold mx-auto my-2 d-table"
-          >31 Jan, 2024</span
+
+        <div
+          style="max-height: 75vh !important; min-height: 75vh !important; overflow: auto"
+          v-if="messagesLoading"
         >
-        <div class="chat-conv-item chat-conv-item-sent">
-          <p>Hi, can you confirm if my order is in progress?</p>
-          <p class="chat-conv-datetime">
-            10:21 PM
-            <svg
-              width="20"
-              height="13"
-              viewBox="0 0 20 13"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              class="ms-1"
-            >
-              <path
-                fill-rule="evenodd"
-                clip-rule="evenodd"
-                d="M14.6371 0.697923C15.0628 1.04974 15.1228 1.68006 14.7709 2.10579L6.7309 11.835L6.72848 11.8379C6.5456 12.0575 6.31608 12.2336 6.05661 12.3533C5.79713 12.4731 5.51423 12.5335 5.22848 12.5302C4.93805 12.5266 4.65131 12.4572 4.39152 12.3273C4.21436 12.2388 4 11.9995 3.72937 11.7825L0.210694 8.54425C-0.128376 8.10831 -0.0498421 7.48003 0.386105 7.14096C0.822053 6.80189 1.45033 6.88043 1.7894 7.31637L5.25297 10.4838L13.2292 0.831763C13.581 0.406034 14.2114 0.346113 14.6371 0.697923Z"
-                fill="#0066FF"
-              />
-              <path
-                fill-rule="evenodd"
-                clip-rule="evenodd"
-                d="M19.6371 0.697923C20.0628 1.04974 20.1228 1.68006 19.7709 2.10579L11.7309 11.835L11.7285 11.8379C11.5456 12.0575 11.3161 12.2336 11.0566 12.3533C10.7971 12.4731 10.5142 12.5335 10.2285 12.5302C9.93805 12.5266 9.65131 12.4572 9.39152 12.3273C9.21436 12.2388 9 11.9995 8.72937 11.7825L5.21069 8.54425C4.87162 8.10831 4.95016 7.48003 5.3861 7.14096C5.82205 6.80189 6.45033 6.88043 6.7894 7.31637L10.253 10.4838L18.2292 0.831763C18.581 0.406034 19.2114 0.346113 19.6371 0.697923Z"
-                fill="#0066FF"
-              />
-            </svg>
-          </p>
+          <loading-card />
         </div>
-        <div class="chat-conv-item">
-          <p>
-            Hello! Your package is on its way and will reach you soon. Estimated delivery
-            time: 30 minutes.
-          </p>
-          <p class="chat-conv-datetime">10:22 PM</p>
-        </div>
-        <span class="badge text-bg-light fw-semibold mx-auto my-2 d-table">Today</span>
-        <div class="chat-conv-item chat-conv-item-sent">
-          <p>Thank you for the update. Looking forward to receiving my package.</p>
-          <p class="chat-conv-datetime">
-            10:21 PM
-            <svg
-              width="20"
-              height="13"
-              viewBox="0 0 20 13"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              class="ms-1"
-            >
-              <path
-                fill-rule="evenodd"
-                clip-rule="evenodd"
-                d="M14.6371 0.697923C15.0628 1.04974 15.1228 1.68006 14.7709 2.10579L6.7309 11.835L6.72848 11.8379C6.5456 12.0575 6.31608 12.2336 6.05661 12.3533C5.79713 12.4731 5.51423 12.5335 5.22848 12.5302C4.93805 12.5266 4.65131 12.4572 4.39152 12.3273C4.21436 12.2388 4 11.9995 3.72937 11.7825L0.210694 8.54425C-0.128376 8.10831 -0.0498421 7.48003 0.386105 7.14096C0.822053 6.80189 1.45033 6.88043 1.7894 7.31637L5.25297 10.4838L13.2292 0.831763C13.581 0.406034 14.2114 0.346113 14.6371 0.697923Z"
-                fill="#575757"
-              />
-              <path
-                fill-rule="evenodd"
-                clip-rule="evenodd"
-                d="M19.6371 0.697923C20.0628 1.04974 20.1228 1.68006 19.7709 2.10579L11.7309 11.835L11.7285 11.8379C11.5456 12.0575 11.3161 12.2336 11.0566 12.3533C10.7971 12.4731 10.5142 12.5335 10.2285 12.5302C9.93805 12.5266 9.65131 12.4572 9.39152 12.3273C9.21436 12.2388 9 11.9995 8.72937 11.7825L5.21069 8.54425C4.87162 8.10831 4.95016 7.48003 5.3861 7.14096C5.82205 6.80189 6.45033 6.88043 6.7894 7.31637L10.253 10.4838L18.2292 0.831763C18.581 0.406034 19.2114 0.346113 19.6371 0.697923Z"
-                fill="#575757"
-              />
-            </svg>
-          </p>
-        </div>
-        <div class="chat-conv-item chat-conv-item-sent">
-          <p>Thank you for the update. Looking forward to receiving my package.</p>
-          <p class="chat-conv-datetime">
-            10:21 PM
-            <svg
-              width="15"
-              height="13"
-              viewBox="0 0 15 13"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              class="ms-1"
-            >
-              <path
-                fill-rule="evenodd"
-                clip-rule="evenodd"
-                d="M14.6371 0.697923C15.0628 1.04974 15.1228 1.68006 14.7709 2.10579L6.7309 11.835L6.72848 11.8379C6.5456 12.0575 6.31608 12.2336 6.05661 12.3533C5.79713 12.4731 5.51423 12.5335 5.22848 12.5302C4.93805 12.5266 4.65131 12.4572 4.39152 12.3273C4.21436 12.2388 4 11.9995 3.72937 11.7825L0.210694 8.54425C-0.128376 8.10831 -0.0498421 7.48003 0.386105 7.14096C0.822053 6.80189 1.45033 6.88043 1.7894 7.31637L5.25297 10.4838L13.2292 0.831763C13.581 0.406034 14.2114 0.346113 14.6371 0.697923Z"
-                fill="#575757"
-              />
-            </svg>
-          </p>
-        </div>
-        <div class="chat-conv-item chat-conv-item-sent">
-          <p>Thank you for the update. Looking forward to receiving my package.</p>
-          <p class="chat-conv-datetime">
-            10:21 PM
-            <svg
-              width="15"
-              height="13"
-              viewBox="0 0 15 13"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              class="ms-1"
-            >
-              <path
-                fill-rule="evenodd"
-                clip-rule="evenodd"
-                d="M14.6371 0.697923C15.0628 1.04974 15.1228 1.68006 14.7709 2.10579L6.7309 11.835L6.72848 11.8379C6.5456 12.0575 6.31608 12.2336 6.05661 12.3533C5.79713 12.4731 5.51423 12.5335 5.22848 12.5302C4.93805 12.5266 4.65131 12.4572 4.39152 12.3273C4.21436 12.2388 4 11.9995 3.72937 11.7825L0.210694 8.54425C-0.128376 8.10831 -0.0498421 7.48003 0.386105 7.14096C0.822053 6.80189 1.45033 6.88043 1.7894 7.31637L5.25297 10.4838L13.2292 0.831763C13.581 0.406034 14.2114 0.346113 14.6371 0.697923Z"
-                fill="#575757"
-              />
-            </svg>
-          </p>
-        </div>
-        <div class="chat-conv-item chat-conv-item-sent">
-          <p>Thank you for the update. Looking forward to receiving my package.</p>
-          <p class="chat-conv-datetime">
-            10:21 PM
-            <svg
-              width="15"
-              height="13"
-              viewBox="0 0 15 13"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              class="ms-1"
-            >
-              <path
-                fill-rule="evenodd"
-                clip-rule="evenodd"
-                d="M14.6371 0.697923C15.0628 1.04974 15.1228 1.68006 14.7709 2.10579L6.7309 11.835L6.72848 11.8379C6.5456 12.0575 6.31608 12.2336 6.05661 12.3533C5.79713 12.4731 5.51423 12.5335 5.22848 12.5302C4.93805 12.5266 4.65131 12.4572 4.39152 12.3273C4.21436 12.2388 4 11.9995 3.72937 11.7825L0.210694 8.54425C-0.128376 8.10831 -0.0498421 7.48003 0.386105 7.14096C0.822053 6.80189 1.45033 6.88043 1.7894 7.31637L5.25297 10.4838L13.2292 0.831763C13.581 0.406034 14.2114 0.346113 14.6371 0.697923Z"
-                fill="#575757"
-              />
-            </svg>
-          </p>
-        </div>
-      </div>
-      <div class="messages-chat-popup-footer">
-        <a href="javascript:" class="mcpf-btn-1">
-          <i class="fas fa-face-laugh"></i>
-        </a>
-        <a href="javascript:" class="mcpf-btn-1">
-          <i class="fas fa-paperclip"></i>
-        </a>
-        <textarea
-          name=""
-          id=""
-          class="mcpf-chat-input textareaautoresize3"
-          placeholder="Type a message"
-        ></textarea>
-        <a href="javascript:" class="mcpf-btn-1">
-          <svg
-            width="21"
-            height="18"
-            viewBox="0 0 21 18"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
+
+        <div
+          v-else
+          class="messages-chat-popup-body px-5 py-2"
+          style="max-height: 75vh !important; min-height: 75vh !important; overflow: auto"
+          ref="chatBody"
+        >
+          <div
+            v-for="(group, groupIndex) in getMessagesList"
+            :key="`group_${group}_${groupIndex}`"
           >
-            <path
-              d="M20 9L1 17L4.563 9L1 1L20 9ZM20 9H4.5"
-              stroke="#0066FF"
-              stroke-width="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            ></path>
-          </svg>
-        </a>
-      </div>
-    </div>
-  </div>
+            <span class="badge text-bg-light fw-semibold mx-auto my-2 d-table">{{
+              groupIndex
+            }}</span>
+            <div
+              v-for="(message, messageIndex) in group"
+              :key="`message_${message._id}_${messageIndex}`"
+            >
+              <div
+                :class="{
+                  'chat-conv-item': true,
+                  'chat-conv-item-sent': message.creator === $auth?.user?.data?.uniqueId,
+                }"
+              >
+                <p
+                  v-html="convertText(message.text)"
+                  class="text-break"
+                  style="max-width: 20rem"
+                ></p>
+                <p class="chat-conv-datetime">
+                  {{
+                    new Date(message.createdAt).toLocaleTimeString("ca", {
+                      hour: "2-digit",
+                      minute: "2-digit",
+                      hourCycle: "h24",
+                    })
+                  }}
+                  <svg
+                    width="20"
+                    height="13"
+                    v-if="message.creator === $auth?.user?.data?.uniqueId"
+                    viewBox="0 0 20 13"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="ms-1"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      clip-rule="evenodd"
+                      d="M14.6371 0.697923C15.0628 1.04974 15.1228 1.68006 14.7709 2.10579L6.7309 11.835L6.72848 11.8379C6.5456 12.0575 6.31608 12.2336 6.05661 12.3533C5.79713 12.4731 5.51423 12.5335 5.22848 12.5302C4.93805 12.5266 4.65131 12.4572 4.39152 12.3273C4.21436 12.2388 4 11.9995 3.72937 11.7825L0.210694 8.54425C-0.128376 8.10831 -0.0498421 7.48003 0.386105 7.14096C0.822053 6.80189 1.45033 6.88043 1.7894 7.31637L5.25297 10.4838L13.2292 0.831763C13.581 0.406034 14.2114 0.346113 14.6371 0.697923Z"
+                      fill="#0066FF"
+                    />
+                    <path
+                      v-if="message.hasRead"
+                      fill-rule="evenodd"
+                      clip-rule="evenodd"
+                      d="M19.6371 0.697923C20.0628 1.04974 20.1228 1.68006 19.7709 2.10579L11.7309 11.835L11.7285 11.8379C11.5456 12.0575 11.3161 12.2336 11.0566 12.3533C10.7971 12.4731 10.5142 12.5335 10.2285 12.5302C9.93805 12.5266 9.65131 12.4572 9.39152 12.3273C9.21436 12.2388 9 11.9995 8.72937 11.7825L5.21069 8.54425C4.87162 8.10831 4.95016 7.48003 5.3861 7.14096C5.82205 6.80189 6.45033 6.88043 6.7894 7.31637L10.253 10.4838L18.2292 0.831763C18.581 0.406034 19.2114 0.346113 19.6371 0.697923Z"
+                      fill="#0066FF"
+                    />
+                  </svg>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <chat-footer
+          :chatInformation="{
+            room: activeChat.room,
+            chatId: activeChat._id,
+            personId: activeChat.participants._id,
+          }"
+          @update="afterSendMessage"
+        />
+      </v-col>
+    </v-row>
+    <event-compiler v-if="socketIsConnected" @update="afterReceivedNewEvent" />
+  </v-container>
 </template>
 
 <script>
@@ -871,54 +224,180 @@ export default {
   head() {
     return {
       title: "Messages",
-      script: [
-        {
-          src: "http://localhost:4555/js/jquery-3.7.0.min.js",
-          type: "text/javascript",
-          defer: true,
-        },
-        {
-          src: "http://localhost:4555/js/bootstrap.bundle.min.js",
-          type: "text/javascript",
-          defer: true,
-        },
-        {
-          src: "http://localhost:4555/js/smooth-scrollbar.js",
-          type: "text/javascript",
-          defer: true,
-        },
-        {
-          src: "http://localhost:4555/js/custom.js",
-          type: "text/javascript",
-          defer: true,
-        },
-      ],
+      script: [],
+      // renderEventCompiler :false,
     };
   },
   data() {
     return {
+      fab: false,
       loading: false,
-      list: [],
+      messagesLoading: false,
+      myChats: [],
+      messages: [],
       page: 1,
       limit: 500,
+      search: "",
+      activeChat: undefined,
+      autoLoadChat: undefined,
+      currentDay: new Date().toISOString().split("T")[0],
     };
   },
+  computed: {
+    myChatsList() {
+      return this.myChats.filter((item) =>
+        item.participants?.fullName?.toLowerCase()?.includes(this.search.toLowerCase())
+      );
+    },
+    socketIsConnected() {
+      return this.$store.state.socket.isEnabled;
+    },
+    getMessagesList() {
+      const groupedMessages = this.messages.reduce((groups, message) => {
+        const date = this.getFormattedDate(message.createdAt);
+        if (!groups[date]) groups[date] = [];
+        groups[date].push(message);
+        return groups;
+      }, {});
+      return groupedMessages;
+    },
+  },
   created() {
-    this.getData();
+    this.getMyChats();
   },
   methods: {
-    getData() {
-      this.list = [];
-      this.renderTable += 1;
+    scrollToBottom() {
+      const chatBody = this.$refs.chatBody;
+      if (chatBody) {
+        chatBody.scrollTop = chatBody.scrollHeight;
+      }
+    },
+    afterReceivedNewEvent(event) {
+      // console.log(event, event.type);
+      // const message = event.data;
+      if (this.activeChat)
+        switch (event.type) {
+          case "online":
+            if (event.data._id === this.activeChat?.participants?._id)
+              this.activeChat.participants.isLive = true;
+            break;
+          case "offline":
+            if (event.data._id === this.activeChat?.participants?._id)
+              this.activeChat.participants.isLive = false;
+            break;
+          case "typing":
+            if (event.data._id === this.activeChat?.participants?._id) {
+              this.activeChat.isTyping = true;
+              setTimeout(() => {
+                this.activeChat.isTyping = false;
+              }, 2000);
+            }
+            break;
+
+          case "message":
+            if (event.data.chat === this.activeChat._id) {
+              this.messages.push({ ...event.data, createdAt: new Date() });
+              setTimeout(() => {
+                this.scrollToBottom();
+              }, 200);
+            }
+            break;
+        }
+      else {
+        if (event.type === "create_chat") this.getMyChats();
+        switch (event.type) {
+          case "online":
+            this.myChats.map((chat) => {
+              if (chat?.participants?._id === event.data._id)
+                chat.participants.isLive = true;
+            });
+            break;
+          case "offline":
+            this.myChats.map((chat) => {
+              if (chat?.participants?._id === event.data._id)
+                chat.participants.isLive = false;
+            });
+            break;
+          case "typing":
+            this.myChats.map((chat) => {
+              if (chat?.participants?._id === event.data._id) {
+                chat.isTyping = true;
+                setTimeout(() => {
+                  chat.isTyping = false;
+                }, 2000);
+              }
+            });
+            break;
+
+          case "message":
+            this.myChats.map((item) => {
+              if (event.data.chat === item._id) {
+                item.message = { ...event.data, createdAt: new Date() };
+              }
+            });
+            break;
+        }
+      }
+    },
+    afterSelectContact(contact) {
+      console.log(contact);
+      this.autoLoadChat = contact.chatId;
+      this.getMyChats();
+    },
+    afterSendMessage(messageDocument) {
+      this.messages.push(messageDocument);
+    },
+    getFormattedDate(timestamp) {
+      const date = new Date(timestamp);
+      let d = date.toISOString().split("T")[0];
+      if (d === this.currentDay) return "Today";
+      return date.toISOString().split("T")[0];
+    },
+    convertText(text) {
+      return text.replace(/(?:\r\n|\r|\n)/g, "<br />");
+    },
+    getMessages() {
+      this.messagesLoading = true;
+      this.$axios({
+        url: `/api/v1/chat/messages/${this.activeChat?._id}?fields=-room,-__v,-updatedAt&sort=createdAt`,
+        method: "get",
+      })
+        .then((response) => {
+          this.messagesLoading = false;
+          if (response.data.status) {
+            this.messages = response.data.data;
+            setTimeout(() => {
+              this.scrollToBottom();
+            }, 200);
+          } else if (response.data.message)
+            this.$root.Notification.error(response.data.message);
+        })
+        .catch((e) => {
+          this.messagesLoading = false;
+          if (e?.response?.data?.message)
+            this.$root.Notification.error(e.response.data.message);
+        });
+    },
+    getMyChats() {
+      this.myChats = [];
       this.loading = true;
       this.$axios({
-        url: `/api/v1/order?page=${this.page}&limit=${this.limit}&status=PENDING`,
+        url: `/api/v1/chat/mine`,
         method: "get",
       })
         .then((response) => {
           this.loading = false;
           if (response.data.status) {
-            this.list = response.data.data;
+            this.myChats = response.data.data;
+            if (this.autoLoadChat) {
+              this.myChats.map((chat) => {
+                if (chat._id === this.autoLoadChat) {
+                  this.activeChat = { ...chat, isTyping: false };
+                  this.getMessages();
+                }
+              });
+              this.autoLoadChat = undefined;
+            }
           } else if (response.data.message)
             this.$root.Notification.error(response.data.message);
         })

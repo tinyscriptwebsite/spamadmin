@@ -1,7 +1,7 @@
 <template>
   <v-dialog v-model="dialog" width="500">
     <template v-slot:activator="{ on, attrs }">
-      <a class="btn-blue-1 me-1 d-inline-block" v-bind="attrs" v-on="on"
+      <a class="btn-blue-1 me-1 white--text d-inline-block" v-bind="attrs" v-on="on"
         ><i class="fas fa-coins me-1"></i> Pay Salary</a
       >
     </template>

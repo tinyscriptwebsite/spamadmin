@@ -378,9 +378,10 @@ export default {
           this.loading = false;
           if (response.data.status) {
             this.dialog = false;
-            setTimeout(() => {
-              location.reload();
-            }, 2000);
+            // setTimeout(() => {
+            //   location.reload();
+            // }, 2000);
+            this.$emit('update');
           } else if (response.data.message) {
             this.$root.Notification.error(response.data.message);
           }

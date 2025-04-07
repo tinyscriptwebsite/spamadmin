@@ -42,6 +42,7 @@ export default {
     return {
       fab: false,
       mdiArrowUp,
+      socket: { connected: true },
     };
   },
   computed: {
@@ -49,18 +50,11 @@ export default {
       return this.$store.state.page.title;
     },
   },
-  // head() {
-  //   return {
-  //     title: "All Deliveries",
-  //     script: [
-  //       {
-  //         src: "http://localhost:4555/js/custom.js",
-  //         type: "text/javascript",
-  //         defer: true,
-  //       },
-  //     ],
-  //   };
-  // },
+  watch: {
+    "socket.connected"(newVal) {
+      this.$store.commit("socket/setSocket", newVal);
+    },
+  },
   async created() {
     try {
       Network.addListener("networkStatusChange", (status) => {
@@ -76,6 +70,7 @@ export default {
   methods: {
     async createWebSocketConnection() {
       try {
+        this.$store.commit("socket/setSocket", false);
         this.$root.socket = await this.$nuxtSocket({
           channel: "/",
           transports: ["websocket"],
@@ -90,11 +85,8 @@ export default {
         this.$notify({
           text: "websocket connection created successfully",
         });
-        // this.$root.socket.on("closeRoom", (state) => {
-        //   this.$store.commit("socket/setRoom", state);
-        // });
       } catch (error) {
-        // this.$store.commit("socket/setSocket", false);
+        this.$store.commit("socket/setSocket", false);
         console.log(error);
       }
     },

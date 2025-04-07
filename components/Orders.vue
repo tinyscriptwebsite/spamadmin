@@ -1,0 +1,93 @@
+<template>
+  <div>
+    <div v-if="loading" class="d-flex align-center justify-center">
+      <v-progress-circular indeterminate />
+    </div>
+    <div class="d-flex align-center justify-space-between my-5">
+      <h3>
+        Orders
+        <span class="text-subtitle-1">({{ items.length }})</span>
+      </h3>
+      <reschedule
+        :driver="driver"
+        :defaultQuery="defaultQuery"
+        @update="afterUpdateSchedule"
+      />
+    </div>
+
+    <div v-for="item in items" :key="item._id" class="pd-item-1 text-left">
+      <v-card
+        :to="'/orders/details/' + item._id"
+        flat
+        class="pd-item-opener"
+        title="Click for More Info"
+      >
+        <div class="pd-item-icon-holder">
+          <img
+            src="/images/delivery-Bagde-1.svg"
+            width="36"
+            height="36"
+            alt="Delivery Truck Icon"
+          />
+        </div>
+        <div class="pd-item-cntnt-holder">
+          <p class="pd-title-1">
+            #{{ item.orderId }} {{ item.status?.replaceAll("_", " ") }}
+          </p>
+          <p class="pd-text-1">{{ item.address }}</p>
+          <p class="pd-text-2">ETA: {{ item.ETA }}</p>
+        </div>
+      </v-card>
+      <chat-with-person :orderId="item._id" />
+    </div>
+  </div>
+</template>
+
+<script>
+export default {
+  props: {
+    driver: {
+      type: String,
+      default: "",
+    },
+    defaultQuery: {
+      type: String,
+      default: "",
+    },
+  },
+  data() {
+    return {
+      loading: false,
+      items: [],
+    };
+  },
+  mounted() {
+    this.getData();
+  },
+  methods: {
+    afterUpdateSchedule() {
+      this.getData();
+    },
+    getData() {
+      this.loading = true;
+      this.$axios({
+        url: `/api/v1/order${this.defaultQuery}`,
+        method: "get",
+      })
+        .then((response) => {
+          this.loading = false;
+          if (response.data.status) {
+            this.items = response.data.data;
+            this.$emit("update", this.items);
+          } else if (response.data.message)
+            this.$root.Notification.error(response.data.message);
+        })
+        .catch((e) => {
+          // this.loading = false;
+          if (e?.response?.data?.message)
+            this.$root.Notification.error(e.response.data.message);
+        });
+    },
+  },
+};
+</script>

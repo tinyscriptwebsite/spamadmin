@@ -417,7 +417,8 @@ export default {
           this.loading = false;
           if (response.data.status) {
             this.dialog = false;
-            location.reload();
+            // location.reload();
+            this.$emit('update');
           } else if (response.data.message) {
             this.$root.Notification.error(response.data.message);
           }

@@ -6,34 +6,44 @@
     </div>
 
     <div class="header-user-item dropdown">
-      <a
-        href="javascript:"
-        class="header-user-dropdown dropdown-toggle"
-        title="Username"
-        data-bs-toggle="dropdown"
-        aria-expanded="false"
-      >
-        <div class="header-user-dp-holder">
-          <img
-            src="/images/dp-1.webp"
-            width="34"
-            height="34"
-            class="object-fit-cover w-100 h-100"
-            alt="username"
-          />
-        </div>
-        <div class="header-user-info-holder">
-          <p class="header-username">User Name</p>
-          <p class="header-userrole">Admin</p>
-        </div>
-        <div class="header-user-arrow-holder">
-          <i class="fas fa-chevron-down"></i>
-        </div>
-      </a>
-      <ul class="dropdown-menu">
-        <li><a class="dropdown-item" href="/profile">My Profile</a></li>
-        <li><a class="dropdown-item" @click="logout">Log Out</a></li>
-      </ul>
+      <v-menu rounded="xl" offset-y>
+        <template v-slot:activator="{ attrs, on }">
+          <a
+            class="header-user-dropdown dropdown-toggle"
+            title="Username"
+            data-bs-toggle="dropdown"
+            v-bind="attrs"
+            v-on="on"
+            aria-expanded="false"
+          >
+            <!-- <div class="header-user-dp-holder">
+              <img
+                src="/images/dp-1.webp"
+                width="34"
+                height="34"
+                class="object-fit-cover w-100 h-100"
+                alt="username"
+              />
+            </div> -->
+            <div class="header-user-info-holder">
+              <p class="header-username">{{ $auth.user.data.fullName }}</p>
+              <p class="header-userrole">{{ $auth.user.data.role }}</p>
+            </div>
+            <div class="header-user-arrow-holder">
+              <i class="fas fa-chevron-down"></i>
+            </div>
+          </a>
+        </template>
+
+        <v-list>
+          <v-list-item to="/profile" link>
+            <v-list-item-title>Profile</v-list-item-title>
+          </v-list-item>
+          <v-list-item @click="logout" link>
+            <v-list-item-title>Log Out</v-list-item-title>
+          </v-list-item>
+        </v-list>
+      </v-menu>
     </div>
   </div>
 </template>

@@ -25,26 +25,31 @@ export default {
         return [];
       },
     },
+    defaultValue: {
+      type: String,
+      default: "",
+    },
   },
-  head() {
-    return {
-      script: [
-        {
-          src:
-            "https://maps.googleapis.com/maps/api/js?key=AIzaSyBexXVXQ0Y0FKNo8bxql4epvWZ20e4onWQ&libraries=places",
-          type: "text/javascript",
-          async: true,
-          defer: true,
-        },
-      ],
-    };
-  },
+  // head() {
+  //   return {
+  //     script: [
+  //       {
+  //         src:
+  //           "https://maps.googleapis.com/maps/api/js?key=AIzaSyBexXVXQ0Y0FKNo8bxql4epvWZ20e4onWQ&libraries=places",
+  //         type: "text/javascript",
+  //         async: true,
+  //         defer: true,
+  //       },
+  //     ],
+  //   };
+  // },
   data() {
     return {
       text: "",
     };
   },
   mounted() {
+    this.text = this.defaultValue;
     this.loadGoogleMaps();
   },
   watch: {

@@ -8,20 +8,7 @@
       </div>
       <div class="col-2 mb-3 ms-auto">
         <div class="form-group h-100">
-          <select id="headdrivers" class="head-dr-dropdown form-select w-100">
-            <option value="2" data-dp="/images/dp-2.webp" data-status="offline">
-              Driver 2
-            </option>
-            <option value="1" data-dp="/images/dp-1.webp" data-status="online">
-              Driver 1
-            </option>
-            <option value="3" data-dp="images/dp-3.webp" data-status="online">
-              Driver 3
-            </option>
-            <option value="4" data-dp="images/dp-4.webp" data-status="online">
-              Driver 4
-            </option>
-          </select>
+          <user-selector />
         </div>
       </div>
       <div class="col-2 mb-3">
@@ -55,7 +42,7 @@
                 class="text-link-1 opacity-75 ao-analytics-opener border-0"
                 data-id="#ts-charts"
                 ><i class="fas fa-chart-simple me-1"></i>
-                <!-- Analytics -->
+                Analytics
               </a>
             </div>
           </div>
@@ -210,120 +197,131 @@
         </div>
       </div>
     </div>
-    <div class="row gx-3" :key="renderTable">
-      <div class="col-12">
-        <div class="card rounded-4 p-3 h-100">
-          <div class="cc-header-1 row align-items-center">
-            <div class="cc-header-1-col col-8">
-              <div class="form-group position-relative search-input-group h-100">
-                <input
-                  type="text"
-                  class="form-control shadow-none search-input h-100"
-                  placeholder="Search..."
-                  id="to-search"
-                />
-                <img
-                  src="/images/Icon-search.svg"
-                  width="15"
-                  height="16"
-                  alt="🔍"
-                  class="search-input-icon"
-                />
-              </div>
-            </div>
-            <div class="cc-header-1-col col-4">
-              <div class="to-filters-1 to-activity-filters w-100">
-                <a
-                  href="javascript:"
-                  class="to-filter-1-btn to-activity-filter-btn active"
-                  >All</a
-                >
-                <a href="javascript:" class="to-filter-1-btn to-activity-filter-btn"
-                  >Online</a
-                >
-                <a href="javascript:" class="to-filter-1-btn to-activity-filter-btn"
-                  >Offline</a
-                >
-              </div>
+    <div class="row gx-3">
+      <v-card flat rounded="xl" class="pa-4 mb-10">
+        <div class="cc-header-1 row align-items-center">
+          <div class="cc-header-1-col col-6">
+            <div class="form-group position-relative search-input-group h-100">
+              <input
+                type="text"
+                class="form-control shadow-none search-input h-100"
+                placeholder="Search..."
+                id="to-search"
+                v-model="search"
+              />
+              <img
+                src="/images/Icon-search.svg"
+                width="15"
+                height="16"
+                alt="🔍"
+                class="search-input-icon"
+              />
             </div>
           </div>
-          <div class="cc-body-1 ad-to-table-holder">
-            <table id="ad-to-table" class="display nowrap orders-table ad-to-table">
-              <thead>
-                <tr>
-                  <th>Name</th>
-                  <th>Area Code</th>
-                  <th>Starting Date</th>
-                  <th>Delivered</th>
-                  <th>Revenue</th>
-                  <th>Collection</th>
-                  <th>Status</th>
-                  <th>Action</th>
-                </tr>
-              </thead>
-              <tbody v-if="loading">
-                <tr>
-                  <td colspan="10">
-                    <v-progress-linear indeterminate height="10" rounded color="blue" />
-                  </td>
-                </tr>
-              </tbody>
-              <tbody v-else-if="!loading && list.length > 0">
-                <tr v-for="item in list" :key="item._id">
-                  <td>
-                    <span class="text-black">{{ item.fullName }}</span
-                    ><br />
-                    {{ item.phone }}
-                  </td>
-                  <td>
-                    {{
-                      item.workingArea?.length > 0 ? `${item.workingArea?.length}+` : 0
-                    }}
-                    <area-code-review
-                      :area="item.workingArea"
-                      :mapKey="`map${item._id}`"
-                    />
-                  </td>
-                  <td>{{ new Date(item.createdAt).toDateString("ca") }}</td>
-                  <td>{{ item.delivered }} gm</td>
-                  <td>${{ item.revenue }}</td>
-                  <td>${{ item.collections }}</td>
-                  <td>
-                    <!-- <span class="badge badge-green-1">Online</span> -->
-                    <span v-if="item.isOnline" class="badge badge-green-1">Online</span>
-                    <span v-else class="badge badge-red-1">Offline</span>
-                  </td>
-                  <td>
-                    <div class="list-actions">
-                      <a href="javascript:" class="list-action-1" title="View Docs"
-                        ><img
-                          src="/images/doc-view-icon-1.png"
-                          width="24"
-                          height="24"
-                          alt="View Docs"
-                          class="d-block mw-100 h-auto"
-                      /></a>
-                      <!-- <a :href="`/staff/drivers/details/${item._id}`" class="list-action-1" title="View"
-                        ><i class="fas fa-eye"></i
-                      ></a> -->
-                      <nuxt-link
-                        :to="`/staffs/drivers/details/${item._id}`"
-                        class="list-action-1"
-                        title="View"
-                        ><i class="fas fa-eye"></i
-                      ></nuxt-link>
-                      <delete-driver :id="item._id" />
-                    </div>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
+          <div class="cc-header-1-col col-6">
+            <v-card outlined rounded="lg" class="pa-1">
+              <v-tabs
+                v-model="querySwitch"
+                hide-slider
+                fixed-tabs
+                :show-arrows="false"
+                height="38"
+                active-class="blue white--text rounded-lg"
+                class="primary--text"
+              >
+                <v-tab v-for="item in tabs" :key="item">{{ item }}</v-tab>
+              </v-tabs>
+            </v-card>
           </div>
         </div>
-      </div>
-      <div class="col-12">
-        <!-- <?php include 'includes/copyright.php' ?> -->
-      </div>
+
+        <v-data-table
+          :headers="headers"
+          hide-default-footer
+          :items="list"
+          :items-per-page="20"
+          :mobile-breakpoint="0"
+          class="elevation-0"
+          :search="search"
+          :page.sync="page"
+          :loading="loading"
+          item-key="_id"
+          @page-count="pageCount = $event"
+        >
+          <template #[`item.delivered`]="{ item }"> {{ item.delivered }} gm </template>
+          <template #[`item.revenue`]="{ item }"> ${{ item.revenue }} </template>
+          <template #[`item.paidCollection`]="{ item }">
+            ${{ item.paidCollection }}
+          </template>
+          <template #[`item.unpaidCollection`]="{ item }">
+            ${{ item.unpaidCollection }}
+          </template>
+          <template #[`item.workingArea`]="{ item }">
+            <div>
+              <span class="font-weight-bold grey--text">{{
+                item.workingArea?.length > 0 ? `${item.workingArea?.length}+` : 0
+              }}</span>
+              <area-code-review :area="item.workingArea" :mapKey="`map${item._id}`" />
+            </div>
+          </template>
+          <template #[`item.fullName`]="{ item }">
+            <div>
+              <span class="font-weight-bold black--text">{{ item.fullName }}</span
+              ><br />
+              {{ item.phone }}
+            </div>
+          </template>
+          <template #[`item.status`]="{ item }">
+            <div>
+              <span v-if="item.isOnline" class="badge badge-green-1">Online</span>
+              <span v-else class="badge badge-red-1">Offline</span>
+            </div>
+          </template>
+          <template #[`item.createdAt`]="{ item }">
+            <div>
+              {{ new Date(item.createdAt).toDateString("ca") }}
+            </div>
+          </template>
+          <template #[`item.actions`]="{ item }">
+            <div class="list-actions">
+              <a href="javascript:" class="list-action-1" title="View Docs"
+                ><img
+                  src="/images/doc-view-icon-1.png"
+                  width="24"
+                  height="24"
+                  alt="View Docs"
+                  class="d-block mw-100 h-auto"
+              /></a>
+
+              <nuxt-link
+                :to="`/staffs/drivers/details/${item._id}`"
+                class="list-action-1"
+                title="View"
+                ><i class="fas fa-eye"></i
+              ></nuxt-link>
+              <delete-driver :id="item._id" @update="getData" />
+              <driver-license
+                :driver="item._id"
+                :currentFrontSide="item.driverLicenseFront"
+                :currentBackSide="item.driverLicenseBack"
+              />
+              <upload-avatar :id="item._id" :avatar="item.avatar" />
+            </div>
+          </template>
+        </v-data-table>
+        <div class="d-flex align-center justify-end">
+          <v-pagination
+            v-model="page"
+            class="elevation-0"
+            color="primary"
+            circle
+            total-visible="5"
+            prev-icon="mdi-menu-left"
+            next-icon="mdi-menu-right"
+            :length="pageCount"
+          ></v-pagination>
+        </div>
+      </v-card>
     </div>
 
     <!-- <?php /* collection slider */?> -->
@@ -1731,12 +1729,6 @@ export default {
   head() {
     return {
       title: "Drivers",
-      // link: [
-      //   {
-      //     rel: "stylesheet",
-      //     href: "https://unpkg.com/dropzone@5/dist/min/dropzone.min.css",
-      //   },
-      // ],
       script: [
         {
           src:
@@ -1745,75 +1737,129 @@ export default {
           async: true,
           defer: true,
         },
-        {
-          src: "http://localhost:4555/js/dataTables.js",
-          type: "text/javascript",
-          async: true,
-          defer: true,
-        },
-        {
-          src: "http://localhost:4555/js/dataTables.responsive.js",
-          type: "text/javascript",
-          async: true,
-          defer: true,
-        },
-        {
-          src: "http://localhost:4555/js/responsive.dataTables.js",
-          type: "text/javascript",
-          defer: true,
-        },
-        {
-          src: "http://localhost:4555/js/moment.min.js",
-          type: "text/javascript",
-          defer: true,
-        },
-        {
-          src: "http://localhost:4555/js/daterangepicker.js",
-          type: "text/javascript",
-          defer: true,
-        },
-        {
-          src: "http://localhost:4555/js/dropzone.min.js",
-          type: "text/javascript",
-          defer: true,
-        },
-        {
-          src: "https://unpkg.com/dropzone@5/dist/min/dropzone.min.js",
-          type: "text/javascript",
-          defer: true,
-        },
-        {
-          src: "http://localhost:4555/js-code/drivers.js",
-          type: "text/javascript",
-          defer: true,
-        },
-        // {
-        //   src: "http://localhost:4555/js/custom.js",
-        //   type: "text/javascript",
-        //   defer: true,
-        // },
       ],
     };
   },
   data() {
     return {
+      tabs: ["All", "Online", "Offline", "suspended"],
+      querySwitch: 0,
+      query: "",
       loading: false,
+      search: "",
       list: [],
-      renderTable: 1,
       page: 1,
       limit: 500,
+      pageCount: 0,
+      headers: [
+        {
+          text: "Name",
+          align: "start",
+          sortable: false,
+          value: "fullName",
+
+          sortable: false,
+          class: "text-no-wrap subtitle-1 ",
+          groupable: false,
+          filterable: true,
+          cellClass: ["text-no-wrap"],
+        },
+        {
+          text: "Area Code",
+          value: "workingArea",
+          sortable: false,
+          class: "text-no-wrap subtitle-1 ",
+          groupable: false,
+          filterable: false,
+          cellClass: ["text-no-wrap"],
+        },
+        {
+          text: "Starting Date",
+          value: "createdAt",
+          sortable: true,
+          class: "text-no-wrap subtitle-1 ",
+          groupable: true,
+          filterable: true,
+          cellClass: ["text-no-wrap"],
+        },
+        {
+          text: "Delivered",
+          value: "delivered",
+          sortable: true,
+          class: "text-no-wrap subtitle-1 ",
+          groupable: true,
+          filterable: true,
+          cellClass: ["text-no-wrap"],
+        },
+        {
+          text: "Revenue",
+          value: "revenue",
+          sortable: true,
+          class: "text-no-wrap subtitle-1 ",
+          groupable: true,
+          filterable: true,
+          cellClass: ["text-no-wrap"],
+        },
+        {
+          text: "Unpaid Collection",
+          value: "unpaidCollection",
+          sortable: true,
+          class: "text-no-wrap subtitle-1 ",
+          groupable: true,
+          filterable: true,
+          cellClass: ["text-no-wrap"],
+        },
+        {
+          text: "Paid Collection",
+          value: "paidCollection",
+          sortable: true,
+          class: "text-no-wrap subtitle-1 ",
+          groupable: true,
+          filterable: true,
+          cellClass: ["text-no-wrap"],
+        },
+        {
+          text: "Status",
+          value: "status",
+          sortable: true,
+          groupable: true,
+          filterable: true,
+        },
+        { text: "Action", value: "actions" },
+      ],
     };
   },
   created() {
     this.getData();
   },
+  watch: {
+    querySwitch(newVal) {
+      switch (newVal) {
+        case 0:
+          this.query = "";
+          break;
+        case 1:
+          this.query = "&isOnline=true";
+          break;
+        case 2:
+          this.query = "&isOnline=false";
+          break;
+        case 3:
+          this.query = "&hasAccess=false";
+          break;
+
+        default:
+          break;
+      }
+      this.getData();
+    },
+  },
   methods: {
     getData() {
       this.list = [];
-      this.renderTable += 1;
       this.loading = true;
       this.$axios({
-        url: `/api/v1/customer/driver?page=${this.page}&limit=${this.limit}&deleted=false`,
+        url: `/api/v1/customer/driver?page=${this.page}&limit=${this.limit}&deleted=false${this.query}`,
         method: "get",
       })
         .then((response) => {

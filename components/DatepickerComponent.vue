@@ -1,69 +1,141 @@
 <template>
-  <div>
-    <div
-        id="headdtpicker"
-        class="head-dtp-dropdown bg-white form-select h-100"
+  <v-select
+    v-model="date"
+    label="Date"
+    background-color="white"
+    dense
+    :items="items"
+    hide-details
+    style="max-width: min-content"
+    item-text="item.title"
+    item-value="item"
+    outlined
+    class="rounded-lg"
+    :menu-props="{
+      nudgeBottom: 50 + 'px',
+      zIndex: 999,
+      rounded: 'lg',
+    }"
+  >
+    <template v-slot:selection>
+      <v-list-item-title>{{ active }}</v-list-item-title>
+    </template>
+    <template v-slot:append-item>
+      <v-dialog
+        ref="dialog"
+        v-model="modal"
+        :return-value.sync="customRange"
+        persistent
+        width="290px"
       >
-        <i class="fa fa-calendar-alt"></i>&nbsp;
-        <span></span>
-      </div>
-    <!-- <input type="text" id="headdtpicker" class="head-dtp-dropdown bg-white form-select h-100" /> -->
-  </div>
+        <template v-slot:activator="{ on, attrs }">
+          <v-list-item v-bind="attrs" v-on="on">
+            <v-list-item-content>
+              <v-list-item-title>Custom Range</v-list-item-title>
+            </v-list-item-content>
+          </v-list-item>
+        </template>
+        <v-date-picker range v-model="customRange" scrollable>
+          <v-spacer></v-spacer>
+          <v-btn text color="primary" @click="modal = false"> Cancel </v-btn>
+          <v-btn text color="primary" @click="saveAndSubmit"> OK </v-btn>
+        </v-date-picker>
+      </v-dialog>
+    </template>
+  </v-select>
 </template>
 
 <script>
-import moment from 'moment';
-import jQuery from 'jquery';
+import moment from "moment";
 
 export default {
-  mounted() {
-    this.initDatePicker();
+  data() {
+    return {
+      date: undefined,
+      modal: false,
+      active: "",
+      customRange: [],
+      items: [
+        {
+          item: {
+            title: "Today",
+            value: {
+              start: moment().startOf("day"),
+              end: moment().endOf("day"),
+            },
+          },
+        },
+        {
+          item: {
+            title: "Yesterday",
+            value: {
+              start: moment().subtract(1, "day").startOf("day"),
+              end: moment().subtract(1, "day").endOf("day"),
+            },
+          },
+        },
+        {
+          item: {
+            title: "Last 7 Days",
+            value: {
+              start: moment().subtract(6, "days").startOf("day"),
+              end: moment().endOf("day"),
+            },
+          },
+        },
+        {
+          item: {
+            title: "Last 30 Days",
+            value: {
+              start: moment().subtract(29, "days").startOf("day"),
+              end: moment().endOf("day"),
+            },
+          },
+        },
+        {
+          item: {
+            title: "This Month",
+            value: {
+              start: moment().startOf("month"),
+              end: moment().endOf("month"),
+            },
+          },
+        },
+        {
+          item: {
+            title: "Last Month",
+            value: {
+              start: moment().subtract(1, "month").startOf("month"),
+              end: moment().subtract(1, "month").endOf("month"),
+            },
+          },
+        },
+      ],
+    };
+  },
+  created() {
+    this.date = this.items[4].item;
+  },
+  watch: {
+    date(newVal) {
+      this.active = newVal.title;
+      this.$emit("update", {
+        start: newVal.value.start._d,
+        end: newVal.value.end._d,
+      });
+    },
   },
   methods: {
-    initDatePicker() {
-      // Ensure jQuery is available
-      const $ = jQuery;
-      
-      if (typeof $.fn.daterangepicker !== 'function') {
-        console.error('daterangepicker is not loaded!');
-        return;
-      }
-
-      $('#headdtpicker').daterangepicker({
-        showDropdowns: true,
-        singleDatePicker: false,
-        linkedCalendars: true,
-        autoUpdateInput: true,
-        startDate: moment().startOf('month'),
-        endDate: moment().endOf('month'),
-        ranges: {
-          'Today': [moment(), moment()],
-          'Yesterday': [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
-          'Last 7 Days': [moment().subtract(6, 'days'), moment()],
-          'Last 30 Days': [moment().subtract(29, 'days'), moment()],
-          'This Month': [moment().startOf('month'), moment().endOf('month')],
-          'Last Month': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf('month')]
-        }
-      }, this.headdtpickerCallBack);
-
-      $('#headdtpicker').on('apply.daterangepicker', function(ev, picker) {
-            headdtpickerCallBack(picker.startDate, picker.endDate);
-        });
-        $('#headdtpicker').on('cancel.daterangepicker', function(ev, picker) {
-            $(this).val('');
-            $('#headdtpicker span').html('');
-        });
-        // Set the initial state to current month range
-        $('#headdtpicker span').html(moment().startOf('month').format('MMM D, YYYY') + ' - ' + moment().endOf('month').format('MMM D, YYYY'));
+    saveAndSubmit() {
+      this.$refs.dialog.save(this.customRange);
+      let start = moment(this.customRange[0]).startOf("day");
+      let end = moment(this.customRange[1]).endOf("day");
+      this.$emit("update", {
+        start: start._d,
+        end: end._d,
+      });
+      this.active = "Custom Range";
     },
-    headdtpickerCallBack(start, end) {
-      if (start && end) {
-        $('#headdtpicker span').html(start.format('MMM D, YYYY') + ' - ' + end.format('MMM D, YYYY'));
-       // document.getElementById('headdtpicker').value = start.format('MMM D, YYYY') + ' - ' + end.format('MMM D, YYYY');
-      } else {
-        $('#headdtpicker span').html('');
-      }
-    }
-  }
+  },
 };
 </script>

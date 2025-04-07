@@ -5954,11 +5954,11 @@ export default {
           type: "text/javascript",
           defer: true,
         },
-        {
-          src: "https://unpkg.com/dropzone@5/dist/min/dropzone.min.js",
-          type: "text/javascript",
-          defer: true,
-        },
+        // {
+        //   src: "https://unpkg.com/dropzone@5/dist/min/dropzone.min.js",
+        //   type: "text/javascript",
+        //   defer: true,
+        // },
         {
           src: "http://localhost:4555/js-code/driver-details.js",
           type: "text/javascript",
