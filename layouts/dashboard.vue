@@ -1,7 +1,9 @@
 <template>
   <v-app>
     <body>
-      <sidebar />
+      <LazyHydrate when-idle>
+        <Sidebar />
+      </LazyHydrate>
 
       <div class="crm-right-area">
         <div class="header">
@@ -10,7 +12,9 @@
               <h1 class="title-1">{{ pageTitle }}</h1>
             </div>
             <div class="col-5 text-end">
-              <c-header />
+              <LazyHydrate when-idle>
+                <CHeader />
+              </LazyHydrate>
             </div>
           </div>
         </div>
@@ -33,11 +37,14 @@
 import { Network } from "@capacitor/network";
 
 import { mdiArrowUp } from "@mdi/js";
-import CopyRight from "~/components/CopyRight.vue";
-import CHeader from "~/components/CHeader.vue";
+import LazyHydrate from "vue-lazy-hydration";
 
 export default {
-  components: { CopyRight, CHeader },
+  components: {
+    LazyHydrate,
+    Sidebar: () => import("~/components/Sidebar.vue"),
+    CHeader: () => import("~/components/CHeader.vue"),
+  },
   data() {
     return {
       fab: false,
@@ -49,10 +56,26 @@ export default {
     pageTitle() {
       return this.$store.state.page.title;
     },
+    getInterval() {
+      return this.$store.state.pool.interval;
+    },
   },
   watch: {
     "socket.connected"(newVal) {
       this.$store.commit("socket/setSocket", newVal);
+    },
+    $route(to, from) {
+      console.log("مسیر تغییر کرد از", from.path, "به", to.path, this.getInterval);
+      if (from.path === "/deliveries/all-deliveries") {
+        // clear interval
+        let interval = this.getInterval ? true : false;
+        console.log(interval);
+        if (interval) {
+          console.log("interval has been cleared.");
+          clearInterval(this.getInterval);
+          this.$store.commit("pool/interval", undefined);
+        }
+      }
     },
   },
   async created() {
@@ -82,9 +105,7 @@ export default {
         });
         this.socket = this.$root.socket;
         this.$root.socket.emit("join");
-        this.$notify({
-          text: "websocket connection created successfully",
-        });
+        this.$root.Notification.success("websocket connection created successfully");
       } catch (error) {
         this.$store.commit("socket/setSocket", false);
         console.log(error);

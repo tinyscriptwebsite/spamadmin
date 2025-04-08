@@ -41,28 +41,32 @@ export default {
       this.$emit("update", newVal);
     },
   },
-  created() {
+  fetch() {
     this.loadInfo();
   },
   methods: {
-    loadInfo() {
-      this.loading = true;
-      this.$axios({
-        url: `/api/v1/order/cities`,
-        method: "get",
-      })
-        .then((response) => {
-          this.loading = false;
-          if (response.data.status) {
-            this.list = response.data.data;
-          } else if (response.data.message)
-            this.$root.Notification.error(response.data.message);
-        })
-        .catch((e) => {
-          this.loading = false;
-          if (e?.response?.data?.message)
-            this.$root.Notification.error(e.response.data.message);
+    async loadInfo() {
+      try {
+        this.loading = true;
+        const response = await this.$axios({
+          url: `/api/v1/order/cities`,
+          method: "get",
         });
+        this.loading = false;
+
+        if (response.data.status) {
+          this.list = response.data.data;
+        } else if (response.data.message) {
+          this.$root.Notification.error(response.data.message);
+        }
+      } catch (e) {
+        this.loading = false;
+        if (e?.response?.data?.message) {
+          this.$root.Notification.error(e.response.data.message);
+        } else {
+          this.$root.Notification.error("Error In Fetch Data");
+        }
+      }
     },
   },
 };

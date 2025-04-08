@@ -49,6 +49,12 @@
 import moment from "moment";
 
 export default {
+  props: {
+    defaultItem: {
+      type: Number,
+      default: 4,
+    },
+  },
   data() {
     return {
       date: undefined,
@@ -114,7 +120,7 @@ export default {
     };
   },
   created() {
-    this.date = this.items[4].item;
+    this.date = this.items[this.defaultItem].item;
   },
   watch: {
     date(newVal) {

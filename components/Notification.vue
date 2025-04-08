@@ -1,19 +1,25 @@
 <template>
-  <div>
-    <notifications
-      position="top right"
-      :max="10"
-      classes="success white--text pa-2 rounded-lg ma-1"
-    />
-    <v-snackbar v-model="showSnackbar" rounded="lg" :color="color" :timeout="timer" top>
-      {{ message }}
-      <template #action="{ attrs }">
-        <v-btn icon v-bind="attrs" @click="showSnackbar = false">
-          <v-icon>{{ mdiClose }}</v-icon>
-        </v-btn>
-      </template>
-    </v-snackbar>
-  </div>
+  <!-- <notifications
+//       position="top right"
+//       :max="10"
+//       classes="success white--text pa-2 rounded-lg ma-1"
+//     /> -->
+  <v-snackbar
+    v-model="showSnackbar"
+    rounded="xl"
+    shaped
+    :color="color"
+    :timeout="timer"
+    top
+    class="pa-4"
+  >
+    <h3 class="font-weight-bold text-h5">{{ message }}</h3>
+    <template #action="{ attrs }">
+      <v-btn icon v-bind="attrs" @click="showSnackbar = false">
+        <v-icon>{{ mdiClose }}</v-icon>
+      </v-btn>
+    </template>
+  </v-snackbar>
 </template>
 
 <script>
@@ -25,7 +31,7 @@ export default {
       mdiClose,
       showSnackbar: false,
       message: "",
-      color: "success",
+      color: "primary",
       timer: 10000,
     };
   },
@@ -39,7 +45,7 @@ export default {
     success(message) {
       this.showSnackbar = true;
       this.message = message;
-      this.color = "blue";
+      this.color = "success";
       this.timer = 3000;
     },
     info(message) {

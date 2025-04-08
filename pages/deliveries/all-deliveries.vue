@@ -3,22 +3,30 @@
     <div class="row">
       <div class="col-3 mb-4">
         <div class="form-group h-100">
-          <datepicker-component @update="afterUpdateDate" />
+          <LazyHydrate when-idle>
+            <DatepickerComponent @update="afterUpdateDate" />
+          </LazyHydrate>
         </div>
       </div>
       <div class="col-3 mb-4">
         <div class="form-group h-100">
-          <city-selector @update="afterSelectCity" />
+          <LazyHydrate when-idle>
+            <CitySelector @update="afterSelectCity" />
+          </LazyHydrate>
         </div>
       </div>
       <div class="col-3 mb-4">
         <div class="form-group h-100">
-          <postal-code-list-selector @update="afterSelectPostalCode" />
+          <LazyHydrate when-idle>
+            <PostalCodeListSelector @update="afterSelectPostalCode" />
+          </LazyHydrate>
         </div>
       </div>
       <div class="col-3 mb-4">
         <div class="form-group h-100">
-          <user-selector @update="afterSelectDriver" />
+          <LazyHydrate when-idle>
+            <UserSelector @update="afterSelectDriver" />
+          </LazyHydrate>
         </div>
       </div>
 
@@ -165,34 +173,48 @@
         </div>
       </div>
     </div>
-    <order-information
-      v-if="orderId && orderNumber"
-      :useSingleDrawer="true"
-      :orderId="orderId"
-      :text="orderNumber"
-      @update="updateMapIsRequired"
-      @clearOrderId="
-        (e) => {
-          orderId = undefined;
-          orderNumber = undefined;
-        }
-      "
-    />
-    <chat-with-person
-      :useSingleDrawer="true"
-      v-if="orderId && !orderNumber"
-      :orderId="orderId"
-      @clearOrderId="
-        (e) => {
-          orderId = undefined;
-        }
-      "
-    />
+    <LazyHydrate when-idle>
+      <OrderInformation
+        v-if="orderId && orderNumber"
+        :useSingleDrawer="true"
+        :orderId="orderId"
+        :text="orderNumber"
+        @update="updateMapIsRequired"
+        @clearOrderId="
+          (e) => {
+            orderId = undefined;
+            orderNumber = undefined;
+          }
+        "
+      />
+    </LazyHydrate>
+    <LazyHydrate when-idle>
+      <ChatWithPerson
+        :useSingleDrawer="true"
+        v-if="orderId && !orderNumber"
+        :orderId="orderId"
+        @clearOrderId="
+          (e) => {
+            orderId = undefined;
+          }
+        "
+      />
+    </LazyHydrate>
   </div>
 </template>
 <script>
+import LazyHydrate from "vue-lazy-hydration";
 export default {
   layout: "dashboard",
+  components: {
+    LazyHydrate,
+    DatepickerComponent: () => import("~/components/DatepickerComponent.vue"),
+    CitySelector: () => import("~/components/CitySelector.vue"),
+    PostalCodeListSelector: () => import("~/components/PostalCodeListSelector.vue"),
+    UserSelector: () => import("~/components/UserSelector.vue"),
+    OrderInformation: () => import("~/components/OrderInformation.vue"),
+    ChatWithPerson: () => import("~/components/ChatWithPerson.vue"),
+  },
   beforeCreate() {
     this.$store.commit("page/updateTitle", "Monitoring / All Deliveries");
   },
@@ -299,9 +321,16 @@ export default {
           sortable: true,
           sortable: true,
           filter: (value) => {
-            if (this.querySwitch === 0) return true;
-            else if (this.querySwitch === 1) return false;
-            else if (this.querySwitch === 2) return true;
+            if (this.querySwitch === 0) {
+              // نمایش همه
+              return true;
+            } else if (this.querySwitch === 1) {
+              // نمایش راننده‌های آنلاین
+              return value === true;
+            } else if (this.querySwitch === 2) {
+              // نمایش راننده‌های آفلاین
+              return value === false;
+            }
             return true;
           },
           class: "text-no-wrap subtitle-1",
@@ -397,7 +426,6 @@ export default {
       this.getData();
     },
     afterSelectDriver(e) {
-      console.log(`after select a driver ${e}`);
       this.driver = e;
       this.getData();
     },
@@ -409,32 +437,36 @@ export default {
       this.postalCodes = e;
       this.getData();
     },
-    getData() {
+    async getData() {
       this.list = [];
       this.loading = true;
+
       let url = `/api/v1/order?page=1&limit=${this.limit}&deleted=false${this.orderStatusQuery}&createdAt[gte]=${this.date.start}&createdAt[lte]=${this.date.end}`;
       if (this.driver) url += `&driver=${this.driver}`;
       if (this.city) url += `&city=${this.city}`;
       if (this.postalCodes) url += `&destination=${this.postalCodes}`;
-      this.$axios({
-        url,
-        method: "get",
-      })
-        .then((response) => {
-          this.loading = false;
-          if (response.data.status) {
-            this.list = response.data.data;
-          } else if (response.data.message)
-            this.$root.Notification.error(response.data.message);
-        })
-        .catch((e) => {
-          this.loading = false;
-          if (e?.response?.data?.message)
-            this.$root.Notification.error(e.response.data.message);
+
+      try {
+        const response = await this.$axios({
+          url,
+          method: "get",
         });
+        this.loading = false;
+
+        if (response.data.status) {
+          this.list = response.data.data;
+        } else if (response.data.message) {
+          this.$root.Notification.error(response.data.message);
+        }
+      } catch (e) {
+        this.loading = false;
+        if (e?.response?.data?.message) {
+          this.$root.Notification.error(e.response.data.message);
+        } else {
+          this.$root.Notification.error("An unexpected error occurred.");
+        }
+      }
     },
   },
 };
 </script>
-
-<style></style>

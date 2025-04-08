@@ -1,8 +1,8 @@
 <template>
-  <div>
+  <v-app>
     <Nuxt />
     <Notification ref="Notification" />
-  </div>
+  </v-app>
 </template>
 
 <script>

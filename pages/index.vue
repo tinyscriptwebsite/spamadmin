@@ -39,7 +39,7 @@
         >
           Login
         </v-btn>
-        <a href="/forgot-password" class="cta-link-1 mx-auto d-table">Forget Password?</a>
+        <nuxt-link to="/forgot-password" class="cta-link-1 mx-auto d-table">Forget Password?</nuxt-link>
       </form>
     </div>
   </div>

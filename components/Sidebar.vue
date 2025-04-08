@@ -276,7 +276,7 @@
       </div>
     </div>
     <div class="sidebar-links-footer">
-      <div class="sidebar-link-item">
+      <!-- <div class="sidebar-link-item">
         <a class="sidebar-link">
           <div class="sidebar-link-icon-holder">
             <svg
@@ -329,7 +329,7 @@
             <p class="sidebar-link-text">Setting</p>
           </div>
         </a>
-      </div>
+      </div> -->
     </div>
   </div>
 </template>

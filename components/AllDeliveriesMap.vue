@@ -200,8 +200,8 @@
                 large
                 @click="restartPolling"
               >
-                <v-icon v-if="!interval">mdi-play</v-icon>
-                <v-icon color="success" v-else>mdi-stop</v-icon>
+                <v-icon v-if="!getInterval">{{ mdiPlay }}</v-icon>
+                <v-icon color="success" v-else>{{ mdiStop }}</v-icon>
               </v-btn>
             </div>
             <v-checkbox
@@ -230,7 +230,7 @@
 
 <script>
 import grayscaleStyle from "~/utils/mapStyleConfig";
-import { mdiCircleOutline, mdiCheck } from "@mdi/js";
+import { mdiCircleOutline, mdiCheck, mdiPlay, mdiStop } from "@mdi/js";
 export default {
   props: {
     driver: {
@@ -256,6 +256,8 @@ export default {
   },
   data() {
     return {
+      mdiPlay,
+      mdiStop,
       mdiCircleOutline,
       mdiCheck,
       loading: false,
@@ -327,8 +329,10 @@ export default {
       this.clearMarkers();
     },
   },
-  async created() {
-    await this.getData();
+  computed: {
+    getInterval() {
+      return this.$store.state.pool.interval;
+    },
   },
   fetch() {
     this.loadGoogleMaps();
@@ -414,12 +418,11 @@ export default {
           this.onlineDrivers = data.data.driversState.online;
           this.offlineDrivers = data.data.driversState.offline;
         } else if (data.message) this.$root.Notification.error(data.message);
-        if (e?.response?.data?.message)
-          this.$root.Notification.error(e.response.data.message);
-        // });
       } catch (e) {
+        console.log(e);
         if (e?.response?.data?.message)
-          this.$root.Notification.error(e.response.data.message);
+          this.$root.Notification.error(e?.response?.data?.message);
+        else this.$root.Notification.error("An unexpected error occurred. Map");
       }
     },
     loadGoogleMaps() {
@@ -434,7 +437,7 @@ export default {
         }, 100);
       }
     },
-    calculateAndDisplayRoute(origin, destination, order) {
+    async calculateAndDisplayRoute(origin, destination, order) {
       if (order.activeDriverOrder[0]?.status?.includes("DELIVERED")) {
         let mapHasDelivered = this.directions[order._id];
         if (mapHasDelivered) {
@@ -443,16 +446,25 @@ export default {
           return;
         }
       }
-      this.directionsService.route(
-        {
-          origin: origin,
-          destination: destination,
-          travelMode: google.maps.TravelMode.DRIVING,
-        },
-        (response, status) => {
-          if (status === "OK") {
-            var info = response.routes[0].legs[0];
-            var newContent = `
+      try {
+        const response = await new Promise((resolve, reject) => {
+          this.directionsService.route(
+            {
+              origin: origin,
+              destination: destination,
+              travelMode: google.maps.TravelMode.DRIVING,
+            },
+            (result, status) => {
+              if (status === "OK") {
+                resolve(result);
+              } else {
+                reject(`Route not found: ${status}`);
+              }
+            }
+          );
+        });
+        var info = response.routes[0].legs[0];
+        var newContent = `
               <div class='rounded-xl'>
                 <p>Distance : ${info?.distance?.text}</p>
                 <p>Duration : ${info?.duration?.text}</p>
@@ -463,109 +475,103 @@ export default {
               </div>
               `;
 
-            let mapHasRoute = this.directions[order._id];
-            if (mapHasRoute) {
-              this.directions[order._id].infoWindow.setContent(newContent);
-            } else {
-              var infoWindow = new google.maps.InfoWindow({
-                content: newContent,
-              });
-              let directionsRenderer = new google.maps.DirectionsRenderer({
-                map: this.enableDirections ? this.map : null,
-                preserveViewport: true,
-                suppressMarkers: true,
-              });
-              directionsRenderer.setDirections(response);
+        let mapHasRoute = this.directions[order._id];
+        if (mapHasRoute) {
+          this.directions[order._id].infoWindow.setContent(newContent);
+        } else {
+          var infoWindow = new google.maps.InfoWindow({
+            content: newContent,
+          });
+          let directionsRenderer = new google.maps.DirectionsRenderer({
+            map: this.enableDirections ? this.map : null,
+            preserveViewport: true,
+            suppressMarkers: true,
+          });
+          directionsRenderer.setDirections(response);
 
-              var end = new google.maps.Marker({
-                position: destination,
-                map: this.map,
-                label: `#${order.activeDriverOrder[0]?.orderId}`,
-              });
-              // this.directionsDestinations[order.activeDriverOrder[0]._id] = end;
-              if (!this.directions[order._id])
-                this.directions[order._id] = {
-                  directionsRenderer,
-                  marker: end,
-                  infoWindow: infoWindow,
-                };
-              else {
-                this.directions[order._id].directionsRenderer = directionsRenderer;
-              }
-              this.bounds.extend({ lat: destination.lat, lng: destination.lng });
+          var end = new google.maps.Marker({
+            position: destination,
+            map: this.map,
+            label: `#${order.activeDriverOrder[0]?.orderId}`,
+          });
+          // this.directionsDestinations[order.activeDriverOrder[0]._id] = end;
+          if (!this.directions[order._id])
+            this.directions[order._id] = {
+              directionsRenderer,
+              marker: end,
+              infoWindow: infoWindow,
+            };
+          else {
+            this.directions[order._id].directionsRenderer = directionsRenderer;
+          }
+          this.bounds.extend({ lat: destination.lat, lng: destination.lng });
 
-              end.addListener("mouseover", () => {
-                if (this.activeInfoWindow) {
-                  this.activeInfoWindow.close();
-                }
-                infoWindow.open(this.map, end);
-                this.activeInfoWindow = infoWindow;
-              });
-              end.addListener("mouseout", () => {
-                // Close only if not hovering over the popup
-                setTimeout(() => {
-                  if (infoWindow.getMap()) {
-                    const popupElement = document.querySelector(".gm-style-iw");
-                    const backdropOpen = document.querySelector(".backdrop"); // Check if slider/backdrop is open
-                    if (
-                      !popupElement ||
-                      (!popupElement.matches(":hover") && !backdropOpen)
-                    ) {
-                      infoWindow.close();
-                      this.activeInfoWindow = null;
-                    }
-                  }
-                }, 3000);
-              });
-              google.maps.event.addListener(infoWindow, "domready", () => {
+          end.addListener("mouseover", () => {
+            if (this.activeInfoWindow) {
+              this.activeInfoWindow.close();
+            }
+            infoWindow.open(this.map, end);
+            this.activeInfoWindow = infoWindow;
+          });
+          end.addListener("mouseout", () => {
+            // Close only if not hovering over the popup
+            setTimeout(() => {
+              if (infoWindow.getMap()) {
                 const popupElement = document.querySelector(".gm-style-iw");
+                const backdropOpen = document.querySelector(".backdrop"); // Check if slider/backdrop is open
+                if (!popupElement || (!popupElement.matches(":hover") && !backdropOpen)) {
+                  infoWindow.close();
+                  this.activeInfoWindow = null;
+                }
+              }
+            }, 3000);
+          });
+          google.maps.event.addListener(infoWindow, "domready", () => {
+            const popupElement = document.querySelector(".gm-style-iw");
 
-                if (popupElement) {
-                  // Prevent popup from closing while hovered
-                  popupElement.addEventListener("mouseenter", () => {
-                    if (this.activeInfoWindow === infoWindow) {
-                      infoWindow.open(this.map, end); // Keep popup open
-                    }
-                  });
-
-                  popupElement.addEventListener("mouseleave", () => {
-                    // Do not close if slider/backdrop is open
-                    const backdropOpen = document.querySelector(".backdrop");
-                    if (!backdropOpen) {
-                      infoWindow.close();
-                      this.activeInfoWindow = null;
-                    }
-                  });
-
-                  // Allow clicks on popup elements to work
-                  popupElement.addEventListener("click", (event) => {
-                    event.stopPropagation(); // Ensure the map doesn't handle the click
-                  });
+            if (popupElement) {
+              // Prevent popup from closing while hovered
+              popupElement.addEventListener("mouseenter", () => {
+                if (this.activeInfoWindow === infoWindow) {
+                  infoWindow.open(this.map, end); // Keep popup open
                 }
               });
 
-              // Add event to close popup when clicking elsewhere
-              google.maps.event.addListener(this.map, "click", () => {
-                if (this.activeInfoWindow) {
+              popupElement.addEventListener("mouseleave", () => {
+                // Do not close if slider/backdrop is open
+                const backdropOpen = document.querySelector(".backdrop");
+                if (!backdropOpen) {
                   infoWindow.close();
                   this.activeInfoWindow = null;
                 }
               });
-            }
 
-            if (this.enableBounds) this.map.fitBounds(this.bounds);
-          } else {
-            this.showLoading(
-              `Error in create direction: route not found #${order?.activeDriverOrder[0]?.orderId}, Driver is out of the area.`
-            );
-          }
+              // Allow clicks on popup elements to work
+              popupElement.addEventListener("click", (event) => {
+                event.stopPropagation(); // Ensure the map doesn't handle the click
+              });
+            }
+          });
+
+          // Add event to close popup when clicking elsewhere
+          google.maps.event.addListener(this.map, "click", () => {
+            if (this.activeInfoWindow) {
+              infoWindow.close();
+              this.activeInfoWindow = null;
+            }
+          });
         }
-      );
+
+        if (this.enableBounds) this.map.fitBounds(this.bounds);
+      } catch (error) {
+        // this.showLoading(
+        //   `Error in create direction #${order?.activeDriverOrder[0]?.orderId}.`
+        // );
+      }
     },
 
     async initMap() {
       await this.getData();
-      // const pickeringCenter = { lat: 43.8352, lng: -79.0891 }; // Center of Pickering
       this.map = new google.maps.Map(document.getElementById("map"), {
         center: this.center,
         zoom: 20,
@@ -583,14 +589,16 @@ export default {
       this.bounds = new google.maps.LatLngBounds();
       this.directionsService = new google.maps.DirectionsService();
       this.updateMap();
-      this.interval = setInterval(() => {
+      let interval = setInterval(() => {
         this.updateMap();
       }, this.updateMarkerEachTime);
+      this.$store.commit("pool/interval", interval);
     },
     stopPolling() {
-      if (this.interval) {
-        clearInterval(this.interval);
-        this.interval = null;
+      if (this.getInterval) {
+        clearInterval(this.getInterval);
+        // this.interval = null;
+        this.$store.commit("pool/interval", undefined);
       }
     },
 
@@ -863,11 +871,12 @@ export default {
       if (this.enableBounds) this.map.fitBounds(this.bounds);
     },
     restartPolling() {
-      if (this.interval) this.stopPolling();
+      if (this.getInterval) this.stopPolling();
       else {
-        this.interval = setInterval(() => {
+        let interval = setInterval(() => {
           this.updateMap();
         }, this.updateMarkerEachTime);
+        this.$store.commit("pool/interval", interval);
       }
     },
     showLoading(text) {

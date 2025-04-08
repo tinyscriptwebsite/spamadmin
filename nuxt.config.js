@@ -13,13 +13,13 @@ export default {
   //   port: 4555,
   // },
 
-  loading: {
-    color: "blue",
-    failedColor: "black",
-    rtl: true,
-    continuous: true,
-    duration: 3000,
-  },
+  // loading: {
+  //   color: "blue",
+  //   failedColor: "black",
+  //   rtl: true,
+  //   continuous: true,
+  //   duration: 3000,
+  // },
 
   loadingIndicator: {
     name: "~/loading.html",

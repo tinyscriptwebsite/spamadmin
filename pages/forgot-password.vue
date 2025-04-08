@@ -1,5 +1,5 @@
 <template>
-  <body>
+  <div class="d-flex align-center justify-center">
     <div class="login-holder">
       <img
         src="/images/logo.webp"
@@ -28,21 +28,23 @@
           color="primary"
           class="cta-1 w-100 mb-3"
           type="submit"
+          large
           >Request New Credentials</v-btn
         >
-        <a href="/" class="cta-link-1 mx-auto d-table">Remember Password?</a>
+        <nuxt-link to="/" class="cta-link-1 mx-auto d-table"
+          >Remember Password?</nuxt-link
+        >
       </form>
     </div>
-  </body>
+  </div>
 </template>
 
 <script>
 export default {
   auth: false,
-  layout: "sing",
+  // layout: "sing",
   data() {
     return {
-      // showResult: false,
       loading: false,
       body: {
         userName: "",
@@ -60,9 +62,7 @@ export default {
         .then((response) => {
           this.loading = false;
           if (response.data.status) {
-            this.$root.Notification.success("Forgot password ");
-            console.log(response.data);
-            // this.showResult = true;
+            this.$root.Notification.success("Forgot password has been Submitted.");
           } else if (response.data.message)
             this.$root.Notification.error(response.data.message);
         })
@@ -77,5 +77,3 @@ export default {
   },
 };
 </script>
-
-<style></style>
