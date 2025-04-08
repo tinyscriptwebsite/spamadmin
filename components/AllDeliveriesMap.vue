@@ -5,7 +5,7 @@
         <dialog-progress v-if="loading" :text="text" />
       </v-scroll-x-transition>
 
-      <div class="map-holder-1 position-relative">
+      <div id="map-holder-1" class="map-holder-1 position-relative">
         <div id="map" class="dmap-1 w-100"></div>
         <div class="map-holder-1-info-holder-1 rounded-top-4 rounded-bottom-0 p-2">
           <div class="row gx-2">
@@ -130,6 +130,29 @@
               </p>
             </div>
           </div>
+
+          <v-card
+            class="d-flex white align-start justify-center flex-column pa-1 rounded-xl pa-1 mb-1"
+            outlined
+            flat
+            max-width="200"
+            min-height="60"
+          >
+            <v-text-field
+              style="position: absolute; z-index: 2"
+              label="search on map"
+              placeholder="Country or City or state"
+              background-color="white"
+              persistent-placeholder
+              class="rounded-xl ma-1"
+              dense
+              hide-details
+              outlined
+              v-model="searchAddressInput"
+              :loading="searchAddressLoading"
+              @keydown.enter="handleEnter"
+            />
+          </v-card>
           <v-card
             class="d-flex white align-start justify-center flex-column pa-1 rounded-xl pt-2 mb-1"
             outlined
@@ -160,17 +183,23 @@
                 :menu-props="{
                   nudgeBottom: 50 + 'px',
                   zIndex: 999,
-                  rounded: 'lg',
+                  rounded: 'xl',
                 }"
                 item-text="title"
                 item-value="value"
                 outlined
                 label="Update Map Timer"
-                class="rounded-lg"
+                class="rounded-xl mt-2"
                 dense
                 hide-details
               />
-              <v-btn icon outlined class="mx-1 rounded-lg" large @click="restartPolling">
+              <v-btn
+                icon
+                outlined
+                class="mx-1 my-0 py-0 rounded-xl"
+                large
+                @click="restartPolling"
+              >
                 <v-icon v-if="!interval">mdi-play</v-icon>
                 <v-icon color="success" v-else>mdi-stop</v-icon>
               </v-btn>
@@ -180,7 +209,15 @@
               hide-details
               class="rounded-xl"
               background-color="white"
-              label="Show Directions"
+              label="Directions"
+              :on-icon="mdiCheck"
+              :off-icon="mdiCircleOutline"
+            />
+            <v-checkbox
+              v-model="useCircle"
+              class="rounded-xl text-caption"
+              background-color="white"
+              label="Circle"
               :on-icon="mdiCheck"
               :off-icon="mdiCircleOutline"
             />
@@ -245,9 +282,24 @@ export default {
       directions: {},
       directionsDestinations: {},
       lastUpdateTime: undefined,
+      searchAddressLoading: false,
+      searchAddressInput: "",
+      useCircle: false,
+      center: { lat: 43.8352, lng: -79.0891 },
+      antennasCircle: undefined,
     };
   },
   watch: {
+    useCircle(newVal) {
+      if (newVal) this.drawCircle(this.center.lat, this.center.lng, true);
+      else if (this.antennasCircle != undefined) this.antennasCircle.setMap(null);
+    },
+    center(newVal) {
+      this.map.setCenter(newVal);
+    },
+    searchAddressInput(newVal) {
+      this.searchLocation();
+    },
     enableDirections(newVal) {
       this.updateDirectionsOnMap(newVal);
     },
@@ -282,6 +334,50 @@ export default {
     this.loadGoogleMaps();
   },
   methods: {
+    handleEnter() {
+      this.searchLocation();
+    },
+    searchLocation() {
+      this.searchAddressLoading = true;
+      var geocoder = new google.maps.Geocoder();
+      geocoder.geocode({ address: this.searchAddressInput }, (results, status) => {
+        this.searchAddressLoading = false;
+        console.log(status, results);
+        if (status === "OK") {
+          this.center.lat = results[0].geometry.location.lat();
+          this.center.lng = results[0].geometry.location.lng();
+          this.drawCircle(this.center.lat, this.center.lng, true);
+          if (this.antennasCircle) this.map.fitBounds(this.antennasCircle.getBounds());
+        }
+      });
+    },
+    drawCircle(lat, lng, clear) {
+      this.$emit("update", { lat, lng });
+      if (this.antennasCircle != undefined) this.antennasCircle.setMap(null);
+      if (this.useCircle)
+        this.antennasCircle = new google.maps.Circle({
+          strokeColor: "#0000FF",
+          strokeOpacity: 0.2,
+          strokeWeight: 1,
+          fillColor: "#0000FF",
+          fillOpacity: 0.1,
+          map: this.map,
+          center: {
+            lat: lat,
+            lng: lng,
+          },
+          radius: 1000 * (this.radius || 100),
+        });
+
+      if (this.useCircle && this.antennasCircle)
+        this.map.fitBounds(this.antennasCircle.getBounds());
+      if (this.antennasCircle)
+        google.maps.event.addListener(this.antennasCircle, "click", (ev) => {
+          this.center.lat = ev.latLng.lat();
+          this.center.lng = ev.latLng.lng();
+          this.drawCircle(this.center.lat, this.center.lng, true);
+        });
+    },
     updateDirectionsOnMap(newVal) {
       let keys = Object.keys(this.directions);
       let newValue = newVal ? this.map : null;
@@ -460,7 +556,7 @@ export default {
             if (this.enableBounds) this.map.fitBounds(this.bounds);
           } else {
             this.showLoading(
-              `Error in create direction: route not found #${order?.activeDriverOrder[0]?.orderId} `
+              `Error in create direction: route not found #${order?.activeDriverOrder[0]?.orderId}, Driver is out of the area.`
             );
           }
         }
@@ -469,9 +565,9 @@ export default {
 
     async initMap() {
       await this.getData();
-      const pickeringCenter = { lat: 43.8352, lng: -79.0891 }; // Center of Pickering
+      // const pickeringCenter = { lat: 43.8352, lng: -79.0891 }; // Center of Pickering
       this.map = new google.maps.Map(document.getElementById("map"), {
-        center: pickeringCenter,
+        center: this.center,
         zoom: 20,
         styles: grayscaleStyle,
       });
@@ -641,7 +737,6 @@ export default {
       }
       return "car-icon-1.png";
     },
-
     async updateMap() {
       this.getData();
       this.activeOrders
@@ -693,7 +788,8 @@ export default {
           }
           this.bounds.extend({ lat: driver.lat, lng: driver.lng });
           // Categorize markers
-          if (driver.driver.isOnline) this.onlineMarkers.push(this.markers[driver._id].marker);
+          if (driver.driver.isOnline)
+            this.onlineMarkers.push(this.markers[driver._id].marker);
           else this.offlineMarkers.push(this.markers[driver._id].marker);
 
           // Add event listeners for interactive popups

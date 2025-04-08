@@ -352,6 +352,7 @@
             @update="afterCancelOrder"
           />
         </div>
+        {{ data?.status }}
         <driver-directions
           :key="renderMap"
           :mapId="`1_${data?._id}`"
@@ -361,7 +362,7 @@
             lng: data?.driver?.location?.coordinates[0],
             name: data?.driver?.fullName,
             _id: data?.driver?._id,
-            icon: 'car-icon-cancelled.png',
+            status: data?.status,
           }"
           :destinations="otherOrders"
         />

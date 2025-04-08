@@ -93,6 +93,15 @@ export default {
     this.loadMap();
   },
   methods: {
+    iconSelector(status) {
+      if (status) {
+        if (status?.includes("IN_PROGRESS")) return "car-icon-in-progress.png";
+        else if (status?.includes("CANCELLED")) return "car-icon-cancelled.png";
+        else if (status?.includes("DELIVERED")) return "car-icon-delivered.png";
+        else return "car-icon-pending.png";
+      }
+      return "car-icon-1.png";
+    },
     onUpdateDriverLiveLocation(NewLocation) {
       this.driverLocation = { lat: NewLocation.lat, lng: NewLocation.lng };
     },
@@ -109,11 +118,11 @@ export default {
       google.maps.event.addListener(this.map, "mouseover", () => {
         this.enableBounds = false;
       });
-
+      let icon = this.iconSelector(this.driver.status);
       this.driverMarker = new google.maps.Marker({
         position: { lat: this.driverLocation.lat, lng: this.driverLocation.lng },
         map: this.map,
-        icon: `/images/${this.driver.icon}`,
+        icon: `/images/${icon}`,
       });
       this.bounds = new google.maps.LatLngBounds();
       this.bounds.extend({ lat: this.driverLocation.lat, lng: this.driverLocation.lng });
