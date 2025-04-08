@@ -1,6 +1,6 @@
 <template>
   <div class="header-right-side">
-    <enable-push-notification />
+    <!-- <enable-push-notification /> -->
     <div class="header-noti-link-item">
       <header-notifications />
     </div>

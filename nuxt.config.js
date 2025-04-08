@@ -1,17 +1,17 @@
 import colors from "vuetify/lib/util/colors";
 
-const _API_ADDRESS = "http://localhost:7010";
-const _WEBSITE_ADDRESS = "http://localhost:4555";
-// const _API_ADDRESS = "http://api.spamadmin.cloud";
+// const _API_ADDRESS = "http://localhost:7010";
 // const _WEBSITE_ADDRESS = "http://localhost:4555";
+const _API_ADDRESS = "http://api.spamadmin.cloud";
+const _WEBSITE_ADDRESS = "http://spamadmin.cloud";
 const _APP_NAME = "SPAM FOLDER";
 
 export default {
   ssr: false,
   target: "static",
-  server: {
-    port: 4555,
-  },
+  // server: {
+  //   port: 4555,
+  // },
 
   loading: {
     color: "blue",
@@ -68,22 +68,22 @@ export default {
       //   defer: true,
       // },
       {
-        src: "http://localhost:4555/js/jquery-3.7.0.min.js",
+        src: `${_WEBSITE_ADDRESS}/js/jquery-3.7.0.min.js`,
         type: "text/javascript",
         defer: true,
       },
       {
-        src: "http://localhost:4555/js/bootstrap.bundle.min.js",
+        src: `${_WEBSITE_ADDRESS}/js/bootstrap.bundle.min.js`,
         type: "text/javascript",
         defer: true,
       },
       {
-        src: "http://localhost:4555/js/moment.min.js",
+        src: `${_WEBSITE_ADDRESS}/js/moment.min.js`,
         type: "text/javascript",
         defer: true,
       },
       {
-        src: "http://localhost:4555/js/custom.js",
+        src: `${_WEBSITE_ADDRESS}/js/custom.js`,
         type: "text/javascript",
         defer: true,
       },

@@ -461,48 +461,48 @@ export default {
   beforeCreate() {
     this.$store.commit("page/updateTitle", "View Inventory");
   },
-  head() {
-    return {
-      title: "Inventory",
-      script: [
-        {
-          src: "http://localhost:4555/js/dataTables.js",
-          type: "text/javascript",
-          defer: true,
-        },
-        {
-          src: "http://localhost:4555/js/dataTables.responsive.js",
-          type: "text/javascript",
-          defer: true,
-        },
-        {
-          src: "http://localhost:4555/js/responsive.dataTables.js",
-          type: "text/javascript",
-          defer: true,
-        },
-        {
-          src: "http://localhost:4555/js/moment.min.js",
-          type: "text/javascript",
-          defer: true,
-        },
-        {
-          src: "http://localhost:4555/js/daterangepicker.js",
-          type: "text/javascript",
-          defer: true,
-        },
-        //  {
-        //   src: "https://unpkg.com/dropzone@5/dist/min/dropzone.min.js",
-        //   type: "text/javascript",
-        //   defer: true,
-        // },
-        {
-          src: "http://localhost:4555/js-code/driver-details.js",
-          type: "text/javascript",
-          defer: true,
-        },
-      ],
-    };
-  },
+  // head() {
+  //   return {
+  //     title: "Inventory",
+  //     script: [
+  //       {
+  //         src: "http://localhost:4555/js/dataTables.js",
+  //         type: "text/javascript",
+  //         defer: true,
+  //       },
+  //       {
+  //         src: "http://localhost:4555/js/dataTables.responsive.js",
+  //         type: "text/javascript",
+  //         defer: true,
+  //       },
+  //       {
+  //         src: "http://localhost:4555/js/responsive.dataTables.js",
+  //         type: "text/javascript",
+  //         defer: true,
+  //       },
+  //       {
+  //         src: "http://localhost:4555/js/moment.min.js",
+  //         type: "text/javascript",
+  //         defer: true,
+  //       },
+  //       {
+  //         src: "http://localhost:4555/js/daterangepicker.js",
+  //         type: "text/javascript",
+  //         defer: true,
+  //       },
+  //       //  {
+  //       //   src: "https://unpkg.com/dropzone@5/dist/min/dropzone.min.js",
+  //       //   type: "text/javascript",
+  //       //   defer: true,
+  //       // },
+  //       {
+  //         src: "http://localhost:4555/js-code/driver-details.js",
+  //         type: "text/javascript",
+  //         defer: true,
+  //       },
+  //     ],
+  //   };
+  // },
   data() {
     return {
       isEditing: false,
