@@ -649,25 +649,32 @@ export default {
         .forEach((driver) => {
           // onlineIsActive
           let icon = this.iconSelector(driver.activeDriverOrder[0]?.status);
+          // Create InfoWindow
+          const infoWindow = new google.maps.InfoWindow({
+            content: this.createInfoWindow(driver),
+          });
           if (this.markers[driver._id]) {
             // marker exists and update
-            this.markers[driver._id].setPosition(
+            this.markers[driver._id].marker.setPosition(
               new google.maps.LatLng(driver.lat, driver.lng)
             );
-            this.markers[driver._id].setIcon({
+            this.markers[driver._id].marker.setIcon({
               url: `/images/${icon}`,
             });
           } else {
-            this.markers[driver._id] = new google.maps.Marker({
-              position: { lat: driver.lat, lng: driver.lng },
-              title: driver.name,
-              icon: `/images/${icon}`, // Set custom marker icon
-            });
+            this.markers[driver._id] = {
+              marker: new google.maps.Marker({
+                position: { lat: driver.lat, lng: driver.lng },
+                title: driver.name,
+                icon: `/images/${icon}`, // Set custom marker icon
+              }),
+              infoWindow,
+            };
           }
           if (driver?.driver?.isOnline && this.onlineIsActive)
-            this.markers[driver._id].setMap(this.map);
+            this.markers[driver._id].marker.setMap(this.map);
           if (!driver?.driver?.isOnline && this.offlineIsActive)
-            this.markers[driver._id].setMap(this.map);
+            this.markers[driver._id].marker.setMap(this.map);
 
           // if (this.enableDirections)
           if (driver.activeDriverOrder[0]) {
@@ -686,22 +693,18 @@ export default {
           }
           this.bounds.extend({ lat: driver.lat, lng: driver.lng });
           // Categorize markers
-          if (driver.driver.isOnline) this.onlineMarkers.push(this.markers[driver._id]);
-          else this.offlineMarkers.push(this.markers[driver._id]);
+          if (driver.driver.isOnline) this.onlineMarkers.push(this.markers[driver._id].marker);
+          else this.offlineMarkers.push(this.markers[driver._id].marker);
 
-          // Create InfoWindow
-          const infoWindow = new google.maps.InfoWindow({
-            content: this.createInfoWindow(driver),
-          });
           // Add event listeners for interactive popups
-          this.markers[driver._id].addListener("mouseover", () => {
+          this.markers[driver._id].marker.addListener("mouseover", () => {
             if (this.activeInfoWindow) {
               this.activeInfoWindow.close();
             }
-            infoWindow.open(this.map, this.markers[driver._id]);
+            infoWindow.open(this.map, this.markers[driver._id].marker);
             this.activeInfoWindow = infoWindow;
           });
-          this.markers[driver._id].addListener("mouseout", () => {
+          this.markers[driver._id].marker.addListener("mouseout", () => {
             // Close only if not hovering over the popup
             setTimeout(() => {
               if (infoWindow.getMap()) {
@@ -733,7 +736,7 @@ export default {
               // Prevent popup from closing while hovered
               popupElement.addEventListener("mouseenter", () => {
                 if (this.activeInfoWindow === infoWindow) {
-                  infoWindow.open(this.map, this.markers[driver._id]); // Keep popup open
+                  infoWindow.open(this.map, this.markers[driver._id].marker); // Keep popup open
                 }
               });
 

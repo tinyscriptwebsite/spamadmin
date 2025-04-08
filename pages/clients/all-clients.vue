@@ -15,7 +15,7 @@
       </div>
     </div>
     <div class="row gx-3">
-      <!-- <div class="col-4 mb-3">
+      <div class="col-4 mb-3">
         <div class="card rounded-4 p-3">
           <div class="card-header-1 row align-items-center">
             <p class="card-header-text-1 text-blue-1 mb-2">New Clients</p>
@@ -128,7 +128,7 @@
             </div>
           </div>
         </div>
-      </div> -->
+      </div>
       <div class="col-12">
         <div class="card rounded-4 p-3 h-100">
           <div class="cc-header-1 row align-items-center">
