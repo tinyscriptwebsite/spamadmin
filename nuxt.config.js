@@ -1,17 +1,22 @@
 import colors from "vuetify/lib/util/colors";
+import { readFileSync } from "fs";
+const packageJson = JSON.parse(readFileSync("./package.json", "utf-8"));
 
-// const _API_ADDRESS = "http://localhost:7010";
-// const _WEBSITE_ADDRESS = "http://localhost:4555";
-const _API_ADDRESS = "http://api.spamadmin.cloud";
-const _WEBSITE_ADDRESS = "http://spamadmin.cloud";
+const _API_ADDRESS = "http://localhost:7010";
+const _WEBSITE_ADDRESS = "http://localhost:4555";
+// const _API_ADDRESS = "http://api.spamadmin.cloud";
+// const _WEBSITE_ADDRESS = "http://spamadmin.cloud";
 const _APP_NAME = "SPAM FOLDER";
 
 export default {
   ssr: false,
   target: "static",
-  // server: {
-  //   port: 4555,
-  // },
+  server: {
+    port: 4555,
+  },
+  publicRuntimeConfig: {
+    version: packageJson.version,
+  },
 
   // loading: {
   //   color: "blue",
@@ -96,7 +101,9 @@ export default {
     "@/assets/css/bootstrap.min.css",
     "@/assets/css/font-awesome.min.css",
     "@/assets/css/style.css",
+    "@/assets/css/page.css",
   ],
+  layoutTransition: "my-layouts",
 
   // Plugins to run before rendering page: https://go.nuxtjs.dev/config-plugins
   plugins: [

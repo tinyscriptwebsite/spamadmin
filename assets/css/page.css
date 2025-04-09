@@ -1,0 +1,8 @@
+.my-layouts-enter-active,
+.my-layouts-leave-active {
+  transition: opacity 0.2s ease;
+}
+.my-layouts-enter,
+.my-layouts-leave-active {
+  opacity: 0;
+}

@@ -593,12 +593,12 @@
                           class="text-decoration-none order-id-text-1 d-block"
                           >Driver Name</a
                         >
-                        <a
+                        <!-- <a
                           href="javascript:"
                           class="badge badge-red-2 text-decoration-none mt-1 od-analytics-opener"
                           data-id="#blocked-list"
                           ><i class="fas fa-ban me-1"></i> Blocked</a
-                        >
+                        > -->
                       </td>
                       <td>Product F</td>
                       <td>$121.00</td>

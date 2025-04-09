@@ -460,7 +460,7 @@ export default {
       this.renderTable += 1;
       this.loading = true;
       this.$axios({
-        url: `/api/v1/order?page=${this.page}&limit=${this.limit}&deleted=false${this.orderStatusQuery}&createdAt[gte]=${this.date.start}&createdAt[lte]=${this.date.end}&status[in]=PENDING_DELAY,PENDING_ORDER,PENDING_ROLL_OVER,PENDING_COLLECTION`,
+        url: `/api/v1/order/pending?page=${this.page}&limit=${this.limit}&deleted=false${this.orderStatusQuery}&createdAt[gte]=${this.date.start}&createdAt[lte]=${this.date.end}`,
         method: "get",
       })
         .then((response) => {

@@ -271,7 +271,7 @@
             @page-count="pageCount = $event"
           >
             <template #[`item.soldAmount`]="{ item }">
-              {{ item?.product?.soldAmount }} kg
+               ${{ item?.product?.soldAmount }}
             </template>
             <template #[`item.soldQuantity`]="{ item }">
               {{ Number(item?.product?.soldQuantity / 1000).toFixed(3) }} kg
@@ -285,14 +285,14 @@
             <template #[`item.added`]="{ item }">
               {{ Number(item?.totalStock / 1000).toFixed(5) }} kg
             </template>
-            <template #[`item.product`]="{ item }">
+            <!-- <template #[`item.product`]="{ item }">
               <v-btn
                 depressed
                 :to="'/inventories/view-inventory/' + item._id"
                 class="text-decoration-none text-black transparent"
                 >{{ item.product?.name }}</v-btn
               >
-            </template>
+            </template> -->
             <template #[`item.status`]="{ item }">
               <span
                 v-if="item?.product?.status === 'IN_STOCK'"
@@ -315,17 +315,17 @@
                 {{ new Date(item.createdAt).toDateString("ca") }}
               </div>
             </template>
-            <template #[`item.actions`]="{ item }">
-              <div class="list-actions">
-                <nuxt-link
+            <!-- <template #[`item.actions`]="{ item }">
+              <div class="list-actions"> -->
+                <!-- <nuxt-link
                   :to="`/inventories/view-inventory/${item._id}`"
                   class="list-action-1"
                   title="View"
                   ><i class="fas fa-eye"></i
-                ></nuxt-link>
-                <delete-inventory :id="item._id" @update="getData" />
-              </div>
-            </template>
+                ></nuxt-link> -->
+                <!-- <delete-inventory :id="item._id" @update="getData" /> -->
+              <!-- </div>
+            </template> -->
           </v-data-table>
           <div class="d-flex align-center justify-end">
             <v-pagination
@@ -372,7 +372,7 @@ export default {
       headers: [
         {
           text: "Product",
-          value: "product",
+          value: "product.name",
           align: "start",
           sortable: false,
           sortable: false,
@@ -457,15 +457,15 @@ export default {
           class: "text-no-wrap subtitle-1 ",
           cellClass: ["text-no-wrap"],
         },
-        {
-          text: "Action",
-          value: "actions",
-          sortable: true,
-          groupable: true,
-          filterable: true,
-          class: "text-no-wrap subtitle-1 ",
-          cellClass: ["text-no-wrap"],
-        },
+        // {
+        //   text: "Action",
+        //   value: "actions",
+        //   sortable: true,
+        //   groupable: true,
+        //   filterable: true,
+        //   class: "text-no-wrap subtitle-1 ",
+        //   cellClass: ["text-no-wrap"],
+        // },
       ],
       date: undefined,
     };

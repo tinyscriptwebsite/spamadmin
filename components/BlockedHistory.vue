@@ -18,7 +18,7 @@
     >
       <div class="charts-slider-1 active" id="blocked-list">
         <div class="charts-header mb-3">
-          <p class="charts-title-1 d-flex align-items-center">
+          <!-- <p class="charts-title-1 d-flex align-items-center">
             <img
               src="/images/block-icon-1.svg"
               width="20"
@@ -27,7 +27,7 @@
               class="me-2"
             />
             Blocked
-          </p>
+          </p> -->
           <a class="charts-closer" title="Close" @click="drawer = false"
             ><i class="fas fa-times"></i
           ></a>

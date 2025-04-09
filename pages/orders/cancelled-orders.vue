@@ -428,7 +428,7 @@ export default {
       this.list = [];
       this.loading = true;
       this.$axios({
-        url: `/api/v1/order?page=${this.page}&limit=${this.limit}&status[in]=CANCELLED_BY_DRIVER,CANCELLED_BY_DISPATCHER,CANCELLED_BY_CLIENT`,
+        url: `/api/v1/order/cancelled?page=${this.page}&limit=${this.limit}`,
         method: "get",
       })
         .then((response) => {

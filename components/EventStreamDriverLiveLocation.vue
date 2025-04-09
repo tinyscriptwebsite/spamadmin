@@ -47,10 +47,16 @@ export default {
           }
         }
       };
-      this.events.onerror = (e) => {
-        if (this.events.readyState === 2) console.log("لطفا کمی صبر کنید");
-      };
+      // this.events.onerror = (e) => {
+      //   if (this.events.readyState === 2) console.log("لطفا کمی صبر کنید");
+      // };
     },
+  },
+  beforeDestroy() {
+    if (this.events) this.events.close();
+  },
+  destroyed() {
+    if (this.events) this.events.close();
   },
 };
 </script>

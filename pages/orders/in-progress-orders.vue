@@ -464,7 +464,7 @@ export default {
       this.renderTable += 1;
       this.loading = true;
       this.$axios({
-        url: `/api/v1/order?page=${this.page}&limit=${this.limit}&status[in]=ORDER_IN_PROGRESS,IN_PROGRESS_COLLECTION,IN_PROGRESS_DELAY,IN_PROGRESS_ROLL_OVER`,
+        url: `/api/v1/order/in-progress?page=${this.page}&limit=${this.limit}`,
         method: "get",
       })
         .then((response) => {

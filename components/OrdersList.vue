@@ -262,11 +262,11 @@
                       class="text-decoration-none order-id-text-1 d-block"
                       >{{ item.driver?.fullName }}</nuxt-link
                     >
-                    <a
+                    <!-- <a
                       class="badge badge-red-2 text-decoration-none mt-1 red white--text"
                       data-id="#blocked-list"
                       ><i class="fas fa-ban me-1"></i> Blocked</a
-                    >
+                    > -->
                   </td>
                   <td>{{ item.product?.name }}</td>
                   <td class="dt-type-numeric">${{ item.orderAmount }}</td>
@@ -373,7 +373,6 @@
             }, -->
             <show-marker-in-map
               v-if="item.destinationLocation.coordinates.length"
-              :mapKey="`map1`"
               :locations="[
                 {
                   lat: item.destinationLocation.coordinates[1],

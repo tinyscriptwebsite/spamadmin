@@ -270,9 +270,7 @@
             item-key="_id"
             @page-count="pageCount = $event"
           >
-            <template #[`item.soldAmount`]="{ item }">
-              {{ item?.soldAmount }} kg
-            </template>
+            <template #[`item.soldAmount`]="{ item }"> ${{ item?.soldAmount }} </template>
             <template #[`item.soldQuantity`]="{ item }">
               {{ Number(item?.soldQuantity / 1000).toFixed(3) }} kg
             </template>
@@ -282,7 +280,7 @@
             <template #[`item.newStockAlert`]="{ item }">
               {{ Number(item.lowStockAlert / 1000).toFixed(3) }} kg
             </template>
-            <template #[`item.added`]="{ item }">
+            <template #[`item.totalStock`]="{ item }">
               {{ Number(item.totalStock / 1000).toFixed(5) }} kg
             </template>
             <!-- <template #[`item.name`]="{ item }">
@@ -311,12 +309,12 @@
             </template>
             <template #[`item.actions`]="{ item }">
               <div class="list-actions">
-                <nuxt-link
+                <!-- <nuxt-link
                   :to="`/inventories/view-inventory/${item._id}`"
                   class="list-action-1"
                   title="View"
                   ><i class="fas fa-eye"></i
-                ></nuxt-link>
+                ></nuxt-link> -->
                 <delete-inventory :id="item._id" @update="getData" />
               </div>
             </template>
@@ -398,8 +396,8 @@ export default {
           cellClass: ["text-no-wrap"],
         },
         {
-          text: "Added",
-          value: "added",
+          text: "Total Stock",
+          value: "totalStock",
           align: "start",
           sortable: false,
           sortable: false,

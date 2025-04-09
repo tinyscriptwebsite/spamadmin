@@ -12,8 +12,17 @@
           <div class="od-driver-card">
             <div class="od-driver-card-dp-holder">
               <img
-                src="/images/dp-2.webp"
-                alt="Driver Name"
+                v-if="data?.avatar"
+                :src="`http://api.spamadmin.cloud/files/${data?.avatar}`"
+                :alt="data?.fullName"
+                width="54"
+                height="54"
+                class="object-fit-cover w-100 h-100"
+              />
+              <img
+                v-else
+                src="/images/no.jpeg"
+                :alt="data?.fullName"
                 width="54"
                 height="54"
                 class="object-fit-cover w-100 h-100"

@@ -1,7 +1,9 @@
 <template>
   <v-app>
-    <Nuxt />
-    <Notification ref="Notification" />
+    <body>
+      <Nuxt />
+      <Notification ref="Notification" />
+    </body>
   </v-app>
 </template>
 
