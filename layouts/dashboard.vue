@@ -69,7 +69,7 @@ export default {
       if (from.path === "/deliveries/all-deliveries") {
         // clear interval
         let interval = this.getInterval ? true : false;
-        console.log(interval);
+        // console.log(interval);
         if (interval) {
           console.log("interval has been cleared.");
           clearInterval(this.getInterval);

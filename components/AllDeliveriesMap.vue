@@ -7,63 +7,47 @@
 
       <div id="map-holder-1" class="map-holder-1 position-relative">
         <div id="map" class="dmap-1 w-100"></div>
-        <div class="map-holder-1-info-holder-1 rounded-top-4 rounded-bottom-0 p-2">
+        <div class="map-holder-1-info-holder-1 rounded-top-4 rounded-bottom-0 mr-2">
           <div class="row gx-2">
             <div class="col-3">
-              <div class="card rounded-3 px-3 py-2">
-                <div class="card-header-1 row align-items-center">
-                  <div
-                    class="card-header-img-holder col-8 d-inline-flex align-items-center"
-                  >
-                    <p class="fw-semibold text-blue-1">Pending</p>
-                  </div>
-                  <div class="card-header-cntnt-holder col-4 text-end">
-                    <p class="title-1">{{ total?.totalPending }}</p>
-                  </div>
-                </div>
-              </div>
+              <v-card
+                rounded="lg"
+                class="py-1 px-3 d-flex align-center justify-space-between"
+                flat
+              >
+                <p class="fw-semibold text-blue-1">Pending</p>
+                <p class="title-1">{{ total?.totalPending }}</p>
+              </v-card>
             </div>
             <div class="col-3">
-              <div class="card rounded-3 px-3 py-2">
-                <div class="card-header-1 row align-items-center">
-                  <div
-                    class="card-header-img-holder col-8 d-inline-flex align-items-center"
-                  >
-                    <p class="fw-semibold text-orange-1">In-Progress</p>
-                  </div>
-                  <div class="card-header-cntnt-holder col-4 text-end">
-                    <p class="title-1">{{ total?.totalInProgress }}</p>
-                  </div>
-                </div>
-              </div>
+              <v-card
+                rounded="lg"
+                class="py-1 px-3 d-flex align-center justify-space-between"
+                flat
+              >
+                <p class="fw-semibold text-orange-1">In-Progress</p>
+                <p class="title-1">{{ total?.totalInProgress }}</p>
+              </v-card>
             </div>
             <div class="col-3">
-              <div class="card rounded-3 px-3 py-2">
-                <div class="card-header-1 row align-items-center">
-                  <div
-                    class="card-header-img-holder col-8 d-inline-flex align-items-center"
-                  >
-                    <p class="fw-semibold text-green-1">Delivered</p>
-                  </div>
-                  <div class="card-header-cntnt-holder col-4 text-end">
-                    <p class="title-1">{{ total?.totalDelivered }}</p>
-                  </div>
-                </div>
-              </div>
+              <v-card
+                rounded="lg"
+                class="py-1 px-3 d-flex align-center justify-space-between"
+                flat
+              >
+                <p class="fw-semibold text-green-1">Delivered</p>
+                <p class="title-1">{{ total?.totalDelivered }}</p>
+              </v-card>
             </div>
             <div class="col-3">
-              <div class="card rounded-3 px-3 py-2">
-                <div class="card-header-1 row align-items-center">
-                  <div
-                    class="card-header-img-holder col-8 d-inline-flex align-items-center"
-                  >
-                    <p class="fw-semibold text-red-1">Cancelled</p>
-                  </div>
-                  <div class="card-header-cntnt-holder col-4 text-end">
-                    <p class="title-1">{{ total?.totalCancelled }}</p>
-                  </div>
-                </div>
-              </div>
+              <v-card
+                rounded="lg"
+                class="py-1 px-3 d-flex align-center justify-space-between"
+                flat
+              >
+                <p class="fw-semibold text-red-1">Cancelled</p>
+                <p class="title-1">{{ total?.totalCancelled }}</p>
+              </v-card>
             </div>
           </div>
         </div>
@@ -150,7 +134,7 @@
               outlined
               v-model="searchAddressInput"
               :loading="searchAddressLoading"
-              @keydown.enter="handleEnter"
+              @keydown.enter="searchLocation"
             />
           </v-card>
           <v-card
@@ -213,14 +197,6 @@
               :on-icon="mdiCheck"
               :off-icon="mdiCircleOutline"
             />
-            <v-checkbox
-              v-model="useCircle"
-              class="rounded-xl text-caption"
-              background-color="white"
-              label="Circle"
-              :on-icon="mdiCheck"
-              :off-icon="mdiCircleOutline"
-            />
           </v-card>
         </div>
       </div>
@@ -273,8 +249,8 @@ export default {
       offlineMarkers: [],
       directionsService: undefined,
       activeInfoWindow: null,
-      enableBounds: true,
-      bounds: null,
+      // enableBounds: true,
+      // bounds: null,
       activeOrders: [],
       markers: {},
       map: undefined,
@@ -285,16 +261,14 @@ export default {
       lastUpdateTime: undefined,
       searchAddressLoading: false,
       searchAddressInput: "",
-      useCircle: false,
       center: { lat: 43.8352, lng: -79.0891 },
       antennasCircle: undefined,
+      postalCodePolygon: null,
+      cityPolygon: null,
+      geocoder: null,
     };
   },
   watch: {
-    useCircle(newVal) {
-      if (newVal) this.drawCircle(this.center.lat, this.center.lng, true);
-      else if (this.antennasCircle != undefined) this.antennasCircle.setMap(null);
-    },
     center(newVal) {
       this.map.setCenter(newVal);
     },
@@ -326,9 +300,21 @@ export default {
     },
     city(newVal) {
       this.clearMarkers();
+      if (this.cityPolygon) {
+        this.cityPolygon.setMap(null);
+        this.cityPolygon = null;
+        // this.map.setZoom(14);
+      }
+      if (newVal && newVal?.length) this.drawCityArea(newVal);
     },
     postalCode(newVal) {
       this.clearMarkers();
+      if (this.postalCodePolygon) {
+        this.postalCodePolygon.setMap(null);
+        this.postalCodePolygon = null;
+        this.map.setZoom(14);
+      }
+      if (newVal && newVal?.length) this.drawPostalCodeArea(newVal);
     },
   },
   computed: {
@@ -338,54 +324,89 @@ export default {
   },
   fetch() {
     this.loadGoogleMaps();
-    setTimeout(() => {
-      this.useCircle = true;
-    }, 1000);
   },
   methods: {
-    handleEnter() {
-      this.searchLocation();
-    },
-    searchLocation() {
-      this.searchAddressLoading = true;
-      var geocoder = new google.maps.Geocoder();
-      geocoder.geocode({ address: this.searchAddressInput }, (results, status) => {
-        this.searchAddressLoading = false;
-        console.log(status, results);
-        if (status === "OK") {
-          this.center.lat = results[0].geometry.location.lat();
-          this.center.lng = results[0].geometry.location.lng();
-          this.drawCircle(this.center.lat, this.center.lng, true);
-          if (this.antennasCircle) this.map.fitBounds(this.antennasCircle.getBounds());
+    drawPostalCodeArea(areaCode) {
+      this.geocoder.geocode({ address: areaCode }, (results, status) => {
+        if (status === "OK" && results.length > 0) {
+          const result = results[0];
+          this.map.setCenter(result.geometry.location);
+          // Handle boundary coordinates for accurate highlight
+          if (result.geometry.bounds) {
+            const ne = result.geometry.bounds.getNorthEast();
+            const sw = result.geometry.bounds.getSouthWest();
+            // Request exact geometry boundaries for more accuracy
+            const coords = [
+              { lat: ne.lat(), lng: ne.lng() },
+              { lat: ne.lat(), lng: sw.lng() },
+              { lat: sw.lat(), lng: sw.lng() },
+              { lat: sw.lat(), lng: ne.lng() },
+            ];
+            try {
+              this.postalCodePolygon = new google.maps.Polygon({
+                paths: coords,
+                strokeColor: "#FF0000",
+                strokeOpacity: 0.8,
+                strokeWeight: 2,
+                fillColor: "#FF0000",
+                fillOpacity: 0.3,
+              });
+              this.postalCodePolygon.setMap(this.map);
+              this.map.fitBounds(this.postalCodePolygon.getBounds());
+              this.map.setZoom(17);
+            } catch (error) {
+              console.log(error);
+            }
+          }
         }
       });
     },
-    drawCircle(lat, lng, clear) {
-      this.$emit("update", { lat, lng });
-      if (this.antennasCircle != undefined) this.antennasCircle.setMap(null);
-      if (this.useCircle)
-        this.antennasCircle = new google.maps.Circle({
-          strokeColor: "#0000FF",
-          strokeOpacity: 0.2,
-          strokeWeight: 1,
-          fillColor: "#0000FF",
-          fillOpacity: 0.1,
-          map: this.map,
-          center: {
-            lat: lat,
-            lng: lng,
-          },
-          radius: 1000 * (this.radius || 100),
-        });
-
-      if (this.useCircle && this.antennasCircle)
-        this.map.fitBounds(this.antennasCircle.getBounds());
-      if (this.antennasCircle)
-        google.maps.event.addListener(this.antennasCircle, "click", (ev) => {
-          this.center.lat = ev.latLng.lat();
-          this.center.lng = ev.latLng.lng();
-          this.drawCircle(this.center.lat, this.center.lng, true);
-        });
+    drawCityArea(city) {
+      this.geocoder.geocode({ address: city }, (results, status) => {
+        if (status === "OK" && results.length > 0) {
+          const result = results[0];
+          this.map.setCenter(result.geometry.location);
+          // Handle boundary coordinates for accurate highlight
+          if (result.geometry.bounds) {
+            const ne = result.geometry.bounds.getNorthEast();
+            const sw = result.geometry.bounds.getSouthWest();
+            // Request exact geometry boundaries for more accuracy
+            const coords = [
+              { lat: ne.lat(), lng: ne.lng() },
+              { lat: ne.lat(), lng: sw.lng() },
+              { lat: sw.lat(), lng: sw.lng() },
+              { lat: sw.lat(), lng: ne.lng() },
+            ];
+            try {
+              this.cityPolygon = new google.maps.Polygon({
+                paths: coords,
+                strokeColor: "#dd7000",
+                strokeOpacity: 0.8,
+                strokeWeight: 2,
+                fillColor: "#dd7000",
+                fillOpacity: 0.3,
+              });
+              this.cityPolygon.setMap(this.map);
+              this.map.fitBounds(this.cityPolygon.getBounds());
+              this.map.setZoom(17);
+            } catch (error) {
+              console.log(error);
+            }
+          }
+        }
+      });
+    },
+    searchLocation() {
+      this.searchAddressLoading = true;
+      this.geocoder.geocode({ address: this.searchAddressInput }, (results, status) => {
+        this.searchAddressLoading = false;
+        if (status === "OK") {
+          this.center = {
+            lat: results[0].geometry.location.lat(),
+            lng: results[0].geometry.location.lng(),
+          };
+        }
+      });
     },
     updateDirectionsOnMap(newVal) {
       let keys = Object.keys(this.directions);
@@ -411,7 +432,7 @@ export default {
         let url = `/api/v1/dashboard/all-deliveries-map${this.dateFilter}`;
         if (this.driver?.length > 0) url += `&driver=${this.driver}`;
         if (this.city?.length > 0) url += `&city=${this.city}`;
-        if (this.postalCode?.length > 0) url += `&destination=${this.postalCode}`;
+        if (this.postalCode?.length > 0) url += `&destination[eq]=${this.postalCode}`;
         const { data } = await this.$axios({
           url,
           method: "get",
@@ -424,7 +445,7 @@ export default {
           this.offlineDrivers = data.data.driversState.offline;
         } else if (data.message) this.$root.Notification.error(data.message);
       } catch (e) {
-        console.log(e);
+        // console.log(e);
         if (e?.response?.data?.message)
           this.$root.Notification.error(e?.response?.data?.message);
         else this.$root.Notification.error("An unexpected error occurred. Map");
@@ -443,8 +464,10 @@ export default {
       }
     },
     async calculateAndDisplayRoute(origin, destination, order) {
-      console.log(order.activeDriverOrder[0]?.status?.includes("DELIVERED"));
-      if (order.activeDriverOrder[0]?.status?.includes("DELIVERED")) {
+      if (
+        order.activeDriverOrder[0]?.status?.includes("DELIVERED") ||
+        !order.activeDriverOrder[0]
+      ) {
         let mapHasDelivered = this.directions[order._id];
         if (mapHasDelivered) {
           this.directions[order._id].marker.setMap(null);
@@ -510,7 +533,7 @@ export default {
             else {
               this.directions[order._id].directionsRenderer = directionsRenderer;
             }
-            this.bounds.extend({ lat: destination.lat, lng: destination.lng });
+            // this.bounds.extend({ lat: destination.lat, lng: destination.lng });
 
             end.addListener("mouseover", () => {
               if (this.activeInfoWindow) {
@@ -571,9 +594,9 @@ export default {
             });
           }
 
-          if (this.enableBounds) this.map.fitBounds(this.bounds);
+          // if (this.enableBounds) this.map.fitBounds(this.bounds);
         } catch (error) {
-          console.log(error);
+          // console.log(error);
           // this.showLoading(
           //   `Error in create direction #${order?.activeDriverOrder[0]?.orderId}.`
           // );
@@ -584,17 +607,13 @@ export default {
       await this.getData();
       this.map = new google.maps.Map(document.getElementById("map"), {
         center: this.center,
-        zoom: 20,
+        zoom: 9,
         styles: grayscaleStyle,
       });
-      this.bounds = new google.maps.LatLngBounds();
+      this.geocoder = new google.maps.Geocoder();
+      // this.map.setCenter(newVal);
+      // this.bounds = new google.maps.LatLngBounds();
       this.directionsService = new google.maps.DirectionsService();
-      google.maps.event.addListener(this.map, "mouseout", () => {
-        this.enableBounds = true;
-      });
-      google.maps.event.addListener(this.map, "mouseover", () => {
-        this.enableBounds = false;
-      });
       await this.loadMapData();
     },
     async loadMapData() {
@@ -614,14 +633,30 @@ export default {
     toggleOnlineMarkers() {
       this.onlineIsActive = !this.onlineIsActive;
       if (this.onlineIsActive) {
-        this.onlineMarkers.forEach((marker) => marker.setMap(this.map));
+        let bounds = new google.maps.LatLngBounds();
+        this.onlineMarkers.forEach((marker) => {
+          marker.setMap(this.map);
+          bounds.extend({
+            lat: marker.getPosition().lat(),
+            lng: marker.getPosition().lng(),
+          });
+        });
+        this.map.fitBounds(bounds);
       } else this.onlineMarkers.forEach((marker) => marker.setMap(null));
     },
 
     toggleOfflineMarkers() {
       this.offlineIsActive = !this.offlineIsActive;
       if (this.offlineIsActive) {
-        this.offlineMarkers.forEach((marker) => marker.setMap(this.map));
+        let bounds = new google.maps.LatLngBounds();
+        this.offlineMarkers.forEach((marker) => {
+          marker.setMap(this.map);
+          bounds.extend({
+            lat: marker.getPosition().lat(),
+            lng: marker.getPosition().lng(),
+          });
+        });
+        this.map.fitBounds(bounds);
       } else this.offlineMarkers.forEach((marker) => marker.setMap(null));
     },
 
@@ -762,9 +797,7 @@ export default {
           // onlineIsActive
           let icon = this.iconSelector(driver.activeDriverOrder[0]?.status);
           // Create InfoWindow
-          const infoWindow = new google.maps.InfoWindow({
-            content: this.createInfoWindow(driver),
-          });
+          let newContent = this.createInfoWindow(driver);
           if (this.markers[driver._id]) {
             // marker exists and update
             this.markers[driver._id].marker.setPosition(
@@ -773,6 +806,7 @@ export default {
             this.markers[driver._id].marker.setIcon({
               url: `/images/${icon}`,
             });
+            this.markers[driver._id].infoWindow.setContent(newContent);
           } else {
             this.markers[driver._id] = {
               marker: new google.maps.Marker({
@@ -780,7 +814,9 @@ export default {
                 title: driver.name,
                 icon: `/images/${icon}`, // Set custom marker icon
               }),
-              infoWindow,
+              infoWindow: new google.maps.InfoWindow({
+                content: newContent,
+              }),
             };
           }
           if (driver?.driver?.isOnline && this.onlineIsActive)
@@ -799,7 +835,7 @@ export default {
               driver
             );
           }
-          this.bounds.extend({ lat: driver.lat, lng: driver.lng });
+          // this.bounds.extend({ lat: driver.lat, lng: driver.lng });
           // Categorize markers
           if (driver.driver.isOnline)
             this.onlineMarkers.push(this.markers[driver._id].marker);
@@ -810,17 +846,20 @@ export default {
             if (this.activeInfoWindow) {
               this.activeInfoWindow.close();
             }
-            infoWindow.open(this.map, this.markers[driver._id].marker);
-            this.activeInfoWindow = infoWindow;
+            this.markers[driver._id].infoWindow.open(
+              this.map,
+              this.markers[driver._id].marker
+            );
+            this.activeInfoWindow = this.markers[driver._id].infoWindow;
           });
           this.markers[driver._id].marker.addListener("mouseout", () => {
             // Close only if not hovering over the popup
             setTimeout(() => {
-              if (infoWindow.getMap()) {
+              if (this.markers[driver._id].infoWindow.getMap()) {
                 const popupElement = document.querySelector(".gm-style-iw");
                 const backdropOpen = document.querySelector(".backdrop"); // Check if slider/backdrop is open
                 if (!popupElement || (!popupElement.matches(":hover") && !backdropOpen)) {
-                  infoWindow.close();
+                  this.markers[driver._id].infoWindow.close();
                   this.activeInfoWindow = null;
                 }
               }
@@ -828,52 +867,59 @@ export default {
           });
 
           // Keep popup open on hover and allow interaction
-          google.maps.event.addListener(infoWindow, "domready", () => {
-            const popupElement = document.querySelector(".gm-style-iw");
-            const viewOrder = document.getElementById("view-order");
-            const viewChat = document.getElementById("view-chat");
+          google.maps.event.addListener(
+            this.markers[driver._id].infoWindow,
+            "domready",
+            () => {
+              const popupElement = document.querySelector(".gm-style-iw");
+              const viewOrder = document.getElementById("view-order");
+              const viewChat = document.getElementById("view-chat");
 
-            if (popupElement) {
-              if (viewOrder)
-                viewOrder.addEventListener("click", () => {
-                  this.$emit("openOrder", driver);
+              if (popupElement) {
+                if (viewOrder)
+                  viewOrder.addEventListener("click", () => {
+                    this.$emit("openOrder", driver);
+                  });
+                if (viewChat)
+                  viewChat.addEventListener("click", () => {
+                    this.$emit("openChat", driver);
+                  });
+                // Prevent popup from closing while hovered
+                popupElement.addEventListener("mouseenter", () => {
+                  if (this.activeInfoWindow === this.markers[driver._id].infoWindow) {
+                    this.markers[driver._id].infoWindow.open(
+                      this.map,
+                      this.markers[driver._id].marker
+                    ); // Keep popup open
+                  }
                 });
-              if (viewChat)
-                viewChat.addEventListener("click", () => {
-                  this.$emit("openChat", driver);
+
+                popupElement.addEventListener("mouseleave", () => {
+                  // Do not close if slider/backdrop is open
+                  const backdropOpen = document.querySelector(".backdrop");
+                  if (!backdropOpen) {
+                    this.markers[driver._id].infoWindow.close();
+                    this.activeInfoWindow = null;
+                  }
                 });
-              // Prevent popup from closing while hovered
-              popupElement.addEventListener("mouseenter", () => {
-                if (this.activeInfoWindow === infoWindow) {
-                  infoWindow.open(this.map, this.markers[driver._id].marker); // Keep popup open
-                }
-              });
 
-              popupElement.addEventListener("mouseleave", () => {
-                // Do not close if slider/backdrop is open
-                const backdropOpen = document.querySelector(".backdrop");
-                if (!backdropOpen) {
-                  infoWindow.close();
-                  this.activeInfoWindow = null;
-                }
-              });
-
-              // Allow clicks on popup elements to work
-              popupElement.addEventListener("click", (event) => {
-                event.stopPropagation(); // Ensure the map doesn't handle the click
-              });
+                // Allow clicks on popup elements to work
+                popupElement.addEventListener("click", (event) => {
+                  event.stopPropagation(); // Ensure the map doesn't handle the click
+                });
+              }
             }
-          });
+          );
 
           // Add event to close popup when clicking elsewhere
           google.maps.event.addListener(this.map, "click", () => {
             if (this.activeInfoWindow) {
-              infoWindow.close();
+              this.markers[driver._id].infoWindow.close();
               this.activeInfoWindow = null;
             }
           });
         });
-      if (this.enableBounds) this.map.fitBounds(this.bounds);
+      // if (this.enableBounds) this.map.fitBounds(this.bounds);
     },
     interrupt() {
       if (this.getInterval) this.stopPolling();

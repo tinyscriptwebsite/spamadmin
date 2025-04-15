@@ -47,11 +47,12 @@ export default {
             console.log(this.mapKey);
             const mapElement = document.querySelector(`#${this.mapKey}`);
             this.map = new google.maps.Map(mapElement, {
-              zoom: 17,
+              // zoom: 16,
               fullscreen: true,
               center: { lat: 43.6532, lng: -79.3832 }, // Default center (Canada example)
             });
             const geocoder = new google.maps.Geocoder();
+            const bounds = new google.maps.LatLngBounds();
             this.area.map((a) => {
               geocoder.geocode({ address: a }, (results, status) => {
                 if (status === "OK" && results.length > 0) {
@@ -68,6 +69,9 @@ export default {
                       { lat: sw.lat(), lng: sw.lng() },
                       { lat: sw.lat(), lng: ne.lng() },
                     ];
+                    coords.forEach((coord) => {
+                      bounds.extend(coord);
+                    });
                     const polygon = new google.maps.Polygon({
                       paths: coords,
                       strokeColor: "#FF0000",
@@ -81,6 +85,10 @@ export default {
                 }
               });
             });
+            this.map.fitBounds(bounds);
+            setTimeout(() => {
+              this.map.setZoom(10);
+            }, 1000);
           }
         }, 500);
     },

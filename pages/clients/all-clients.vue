@@ -16,45 +16,19 @@
     </div>
     <div class="row gx-3">
       <div class="col-4 mb-3">
-        <div class="card rounded-4 p-3">
-          <div class="card-header-1 row align-items-center">
-            <p class="card-header-text-1 text-blue-1 mb-2">New Clients</p>
-            <div class="card-header-img-holder col-6 d-inline-flex align-items-center">
-              <img
-                src="/images/client-icon-1.png"
-                width="40"
-                height="40"
-                alt="New Clients"
-                class="d-block mw-100 h-auto"
-              />
-              <p class="title-1 ms-3">503</p>
-            </div>
-            <div class="card-header-cntnt-holder col-6 text-end">
-              <p class="card-header-text-2 text-red-1">-22%</p>
-            </div>
-          </div>
-          <div class="card-body-1 row">
-            <div class="col-6">
-              <a
-                href="javascript:"
-                class="text-link-1 ao-analytics-opener opacity-75"
-                data-id="#nc-timeline"
-                ><i class="fas fa-eye me-1"></i> View</a
-              >
-            </div>
-            <div class="col-6 text-end">
-              <a
-                href="javascript:"
-                class="text-link-1 opacity-75 ao-analytics-opener"
-                data-id="#is-charts"
-                ><i class="fas fa-chart-simple me-1"></i> Analytics</a
-              >
-            </div>
-          </div>
-        </div>
+        <client-report
+          title="New Clients"
+          v-if="date"
+          :defaultQuery="`?createdAt[gte]=${date.start}&createdAt[lte]=${date.end}&role=CLIENT&deleted=false&status=NEW`"
+        />
       </div>
       <div class="col-4 mb-3">
-        <div class="card rounded-4 p-3">
+        <client-report
+          title="Active Clients"
+          v-if="date"
+          :defaultQuery="`?createdAt[gte]=${date.start}&createdAt[lte]=${date.end}&role=CLIENT&deleted=false&status=ACTIVE`"
+        />
+        <!-- <div class="card rounded-4 p-3">
           <div class="card-header-1 row align-items-center">
             <p class="card-header-text-1 text-green-1 mb-2">Active Clients</p>
             <div class="card-header-img-holder col-6 d-inline-flex align-items-center">
@@ -89,10 +63,15 @@
               >
             </div>
           </div>
-        </div>
+        </div> -->
       </div>
       <div class="col-4 mb-3">
-        <div class="card rounded-4 p-3">
+        <client-report
+          title="Inactive Clients"
+          v-if="date"
+          :defaultQuery="`?createdAt[gte]=${date.start}&createdAt[lte]=${date.end}&role=CLIENT&deleted=false&status=INACTIVE`"
+        />
+        <!-- <div class="card rounded-4 p-3">
           <div class="card-header-1 row align-items-center">
             <p class="card-header-text-1 text-orange-1 mb-2">Inactive Clients</p>
             <div class="card-header-img-holder col-6 d-inline-flex align-items-center">
@@ -127,7 +106,7 @@
               >
             </div>
           </div>
-        </div>
+        </div> -->
       </div>
       <div class="col-12">
         <div class="card rounded-4 p-3 h-100">

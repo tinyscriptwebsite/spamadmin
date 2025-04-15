@@ -1,7 +1,6 @@
 <template>
   <v-select
     v-model="date"
-    label="Date"
     background-color="white"
     dense
     :items="items"

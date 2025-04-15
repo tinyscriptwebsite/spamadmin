@@ -14,9 +14,34 @@
       <div class="text-start pa-4">
         <div class="di-header mb-3">
           <p class="di-title-1">Notifications</p>
-          <a href="javascript:" @click="drawer = false" title="Close"
-            ><i class="fas fa-times"></i
-          ></a>
+
+          <div class="d-flex align-center justify-center">
+            <v-select
+              v-model="selectedType"
+              outlined
+              hide-details
+              dense
+              rounded
+              :items="[
+                { title: 'all', value: '' },
+                { title: 'Unread', value: '?hasRead=false' },
+                { title: 'Read', value: '?hasRead=true' },
+              ]"
+              style="max-width: 140px"
+              item-text="title"
+              item-value="value"
+              label="Select"
+              class="mx-2"
+              :menu-props="{
+                nudgeBottom: 50 + 'px',
+                zIndex: 999,
+                rounded: 'xl',
+              }"
+            ></v-select>
+            <a href="javascript:" @click="drawer = false" title="Close"
+              ><i class="fas fa-times"></i
+            ></a>
+          </div>
         </div>
         <loading-card v-if="loading" />
         <div v-else class="my-5">
@@ -72,6 +97,7 @@ export default {
       loading: false,
       items: [],
       counter: 0,
+      selectedType: "?hasRead=false",
     };
   },
   created() {
@@ -87,6 +113,9 @@ export default {
   watch: {
     drawer(newVal) {
       if (newVal) this.getData();
+    },
+    selectedType(newVal) {
+      this.getData();
     },
   },
   methods: {
@@ -117,7 +146,7 @@ export default {
     getData() {
       this.loading = true;
       this.$axios({
-        url: `/api/v1/panel-notification`,
+        url: `/api/v1/panel-notification${this.selectedType}`,
         method: "get",
       })
         .then((response) => {

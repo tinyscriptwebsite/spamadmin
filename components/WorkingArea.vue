@@ -72,6 +72,7 @@ export default {
               { lat: sw.lat(), lng: ne.lng() },
             ];
 
+            const bounds = new google.maps.LatLngBounds();
             this.polygon = new google.maps.Polygon({
               paths: coords,
               strokeColor: "#FF0000",
@@ -82,8 +83,14 @@ export default {
             });
             this.polygon.setMap(this.map);
             this.$emit("update", this.postalCode);
+            coords.forEach((coord) => {
+              bounds.extend(coord);
+            });
+
+            // تطبیق نقشه برای نمایش کامل پالیگان
+            this.map.fitBounds(bounds);
           }
-        }
+        } else this.$root.Notification.error(`No results found for this key '${newVal}'`);
       });
     },
   },

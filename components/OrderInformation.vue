@@ -352,7 +352,7 @@
             @update="afterCancelOrder"
           />
         </div>
-        {{ data?.status }}
+        <!-- {{ data?.status }} -->
         <driver-directions
           :key="renderMap"
           :mapId="`1_${data?._id}`"

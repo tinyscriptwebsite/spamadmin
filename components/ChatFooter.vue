@@ -1,9 +1,9 @@
 <template>
   <div class="chat-slider-footer d-flex">
     <div class="chat-slider-footer-inner">
-      <a href="javascript:" class="chat-emoji-opener"
+      <!-- <a href="javascript:" class="chat-emoji-opener"
         ><i class="fas fa-face-laugh"></i
-      ></a>
+      ></a> -->
       <textarea
         v-model="text"
         name=""
@@ -12,9 +12,9 @@
         rows="1"
         style="height: 30px"
       ></textarea>
-      <a href="javascript:" class="chat-attachment-opener"
+      <!-- <a href="javascript:" class="chat-attachment-opener"
         ><i class="fas fa-paperclip"></i
-      ></a>
+      ></a> -->
     </div>
     <v-btn
       :disabled="!text.length"

@@ -332,6 +332,23 @@
             <div class="de-h-timeline mt-2">
               <div class="de-h-timeline-item">
                 <img
+                  v-if="item?.status.includes('DELIVERED')"
+                  src="/images/delivery-icon-1-green.svg"
+                  width="40"
+                  height="40"
+                  alt="icon"
+                  class="mw-100 h-auto mb-1"
+                />
+                <img
+                  v-else-if="item?.status.includes('PENDING')"
+                  src="/images/delivery-icon-1-blue.svg"
+                  width="40"
+                  height="40"
+                  alt="icon"
+                  class="mw-100 h-auto mb-1"
+                />
+                <img
+                  v-else
                   src="/images/delivery-icon-1.svg"
                   width="40"
                   height="40"
@@ -347,14 +364,44 @@
                 class="de-h-timeline-item"
               >
                 <div class="de-h-timeline-item-1-thumb d-table mx-auto">
-                  <span class="timeline-item-1-ETA-dot"></span>
+                  <span
+                    :class="{
+                      'timeline-item-1-ETA-dot': true,
+                      green: item?.status.includes('DELIVERED'),
+                    }"
+                  ></span>
                 </div>
                 <p class="timeline-text-1">{{ line.title }}</p>
               </div>
 
               <div class="de-h-timeline-item text-end">
                 <img
+                  v-if="item?.status.includes('DELIVERED')"
+                  src="/images/delivery-icon-green.svg"
+                  width="40"
+                  height="40"
+                  alt="icon"
+                  class="mw-100 h-auto mb-1"
+                />
+                <img
+                  v-else-if="item?.status.includes('PENDING')"
+                  src="/images/delivery-icon-gray.svg"
+                  width="40"
+                  height="40"
+                  alt="icon"
+                  class="mw-100 h-auto mb-1"
+                />
+                <img
+                  v-else-if="item?.status.includes('PROGRESS')"
                   src="/images/delivery-icon-orange.svg"
+                  width="40"
+                  height="40"
+                  alt="icon"
+                  class="mw-100 h-auto mb-1"
+                />
+                <img
+                  v-else
+                  src="/images/delivery-icon-gray.svg"
                   width="40"
                   height="40"
                   alt="icon"

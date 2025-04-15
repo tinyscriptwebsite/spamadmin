@@ -4,7 +4,7 @@
       <div class="col-3 mb-4">
         <div class="form-group h-100">
           <LazyHydrate when-idle>
-            <DatepickerComponent @update="afterUpdateDate" />
+            <DatepickerComponent :defaultItem="0" @update="afterUpdateDate" />
           </LazyHydrate>
         </div>
       </div>
@@ -25,7 +25,7 @@
       <div class="col-3 mb-4">
         <div class="form-group h-100">
           <LazyHydrate when-idle>
-            <UserSelector @update="afterSelectDriver" />
+            <UserSelector label="Drivers" @update="afterSelectDriver" />
           </LazyHydrate>
         </div>
       </div>

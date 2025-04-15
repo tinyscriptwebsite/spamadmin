@@ -12,7 +12,7 @@
       </nuxt-link>
     </div>
     <div class="sidebar-links-holder">
-      <!-- <div class="sidebar-link-item active">
+      <div class="sidebar-link-item active">
         <nuxt-link to="/dashboard" class="sidebar-link">
           <div class="sidebar-link-icon-holder">
             <svg
@@ -33,7 +33,7 @@
             <p class="sidebar-link-text">Dashboard</p>
           </div>
         </nuxt-link>
-      </div> -->
+      </div>
       <div class="sidebar-link-item has-submenu">
         <a class="sidebar-link">
           <div class="sidebar-link-icon-holder">

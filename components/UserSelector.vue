@@ -1,7 +1,7 @@
 <template>
   <v-autocomplete
-    label="user"
-    placeholder="Please select your user"
+    :label="label"
+    :placeholder="`Please select your ${label}`"
     outlined
     class="rounded-lg"
     v-model="selected"
@@ -35,6 +35,10 @@
 <script>
 export default {
   props: {
+    label: {
+      type: String,
+      default: "User",
+    },
     defaultQuery: {
       type: String,
       default: "&role=DRIVER",

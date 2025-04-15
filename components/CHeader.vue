@@ -1,6 +1,6 @@
 <template>
   <div class="header-right-side">
-    <!-- <enable-push-notification /> -->
+    <enable-push-notification />
     <div class="header-noti-link-item">
       <header-notifications />
     </div>
@@ -50,8 +50,20 @@
 
 <script>
 export default {
+  computed: {
+    getInterval() {
+      return this.$store.state.pool.interval;
+    },
+  },
   methods: {
     async logout() {
+      let interval = this.getInterval ? true : false;
+      // console.log(interval);
+      if (interval) {
+        console.log("interval has been cleared.");
+        clearInterval(this.getInterval);
+        this.$store.commit("pool/interval", undefined);
+      }
       await this.$auth.logout();
       this.$router.push("/");
       this.$root.Notification.success("LogOut successfully");

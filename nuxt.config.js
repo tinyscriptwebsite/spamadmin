@@ -2,18 +2,18 @@ import colors from "vuetify/lib/util/colors";
 import { readFileSync } from "fs";
 const packageJson = JSON.parse(readFileSync("./package.json", "utf-8"));
 
-const _API_ADDRESS = "http://localhost:7010";
-const _WEBSITE_ADDRESS = "http://localhost:4555";
-// const _API_ADDRESS = "http://api.spamadmin.cloud";
-// const _WEBSITE_ADDRESS = "http://spamadmin.cloud";
+// const _API_ADDRESS = "http://localhost:7010";
+// const _WEBSITE_ADDRESS = "http://localhost:4555";
+const _API_ADDRESS = "https://api.spamadmin.cloud";
+const _WEBSITE_ADDRESS = "https://spamadmin.cloud";
 const _APP_NAME = "SPAM FOLDER";
 
 export default {
   ssr: false,
   target: "static",
-  server: {
-    port: 4555,
-  },
+  // server: {
+  //   port: 4555,
+  // },
   publicRuntimeConfig: {
     version: packageJson.version,
   },
@@ -67,11 +67,6 @@ export default {
         async: true,
         defer: true,
       },
-      // {
-      //   src: "https://maps.googleapis.com/maps/api/js?key=AIzaSyBexXVXQ0Y0FKNo8bxql4epvWZ20e4onWQ",
-      //   type: "text/javascript",
-      //   defer: true,
-      // },
       {
         src: `${_WEBSITE_ADDRESS}/js/jquery-3.7.0.min.js`,
         type: "text/javascript",
@@ -197,7 +192,7 @@ export default {
       login: "/",
       logout: "/",
       callback: "/",
-      home: "/profile",
+      home: "/dashboard",
     },
   },
 

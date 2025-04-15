@@ -189,54 +189,6 @@
             </div>
           </div>
         </div>
-        <div class="col-12 mb-3 d-none" id="averageordersection">
-          <div class="card rounded-4 p-3 h-100">
-            <div class="row align-items-center">
-              <div class="col-9 justify-content-start">
-                <p class="cc-header-title-1">Average Orders</p>
-              </div>
-              <div class="col-3">
-                <div class="form-group h-100">
-                  <div
-                    id="headdtpicker2"
-                    class="head-dtp-dropdown bg-white form-select h-100"
-                  >
-                    <i class="fa fa-calendar-alt"></i>&nbsp;
-                    <span>Mar 16, 2025 - Mar 16, 2025</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="cc-body-1 ad-to-table-holder">
-              <div id="avorderschart1" class="mt-3" style="min-height: 465px">
-                <div
-                  id="apexcharts87il7u8t"
-                  class="apexcharts-canvas apexcharts87il7u8t"
-                  style="width: 0px; height: 450px"
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    version="1.1"
-                    xmlns:xlink="http://www.w3.org/1999/xlink"
-                    class="apexcharts-svg"
-                    xmlns:data="ApexChartsNS"
-                    transform="translate(0, 0)"
-                    width="0"
-                    height="450"
-                  >
-                    <foreignObject x="0" y="0" width="0" height="450"
-                      ><div
-                        class="apexcharts-legend"
-                        xmlns="http://www.w3.org/1999/xhtml"
-                      ></div
-                    ></foreignObject>
-                    <g class="apexcharts-inner apexcharts-graphical"><defs></defs></g>
-                  </svg>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
         <v-scale-transition hide-on-leave>
           <average-orders v-if="showAverage" :defaultQuery="`&client=${data?._id}`" />
         </v-scale-transition>
@@ -538,6 +490,23 @@
                 <div class="de-h-timeline mt-2">
                   <div class="de-h-timeline-item">
                     <img
+                      v-if="data?.status.includes('DELIVERED')"
+                      src="/images/delivery-icon-1-green.svg"
+                      width="40"
+                      height="40"
+                      alt="icon"
+                      class="mw-100 h-auto mb-1"
+                    />
+                    <img
+                      v-else-if="data?.status.includes('PENDING')"
+                      src="/images/delivery-icon-1-blue.svg"
+                      width="40"
+                      height="40"
+                      alt="icon"
+                      class="mw-100 h-auto mb-1"
+                    />
+                    <img
+                      v-else
                       src="/images/delivery-icon-1.svg"
                       width="40"
                       height="40"
@@ -545,23 +514,53 @@
                       class="mw-100 h-auto mb-1"
                     />
                     <p class="timeline-text-1">Delivery Started</p>
-                    <p class="timeline-text-2">{{ data.deliveryStarted || "-" }}</p>
+                    <p class="timeline-text-2">{{ data?.deliveryStarted || "-" }}</p>
                   </div>
-                  <div class="de-h-timeline-item">
+                  <div
+                    class="de-h-timeline-item"
+                    v-for="line in data?.timeline"
+                    :key="line._id"
+                  >
                     <div class="de-h-timeline-item-1-thumb d-table mx-auto">
-                      <span class="timeline-item-1-ETA-dot"></span>
+                      <span
+                        :class="{
+                          'timeline-item-1-ETA-dot': true,
+                          green: data?.status.includes('DELIVERED'),
+                          grey: data?.status.includes('PENDING'),
+                        }"
+                      ></span>
                     </div>
-                    <p class="timeline-text-1">ETA 8 Min</p>
+                    <p class="timeline-text-1">{{ line.title }}</p>
                   </div>
-                  <div class="de-h-timeline-item">
-                    <div class="de-h-timeline-item-1-thumb d-table mx-auto">
-                      <span class="timeline-item-1-ETA-dot"></span>
-                    </div>
-                    <p class="timeline-text-1">ETA 5 Min</p>
-                  </div>
+
                   <div class="de-h-timeline-item text-end">
                     <img
+                      v-if="data?.status.includes('DELIVERED')"
+                      src="/images/delivery-icon-green.svg"
+                      width="40"
+                      height="40"
+                      alt="icon"
+                      class="mw-100 h-auto mb-1"
+                    />
+                    <img
+                      v-else-if="data?.status.includes('PENDING')"
+                      src="/images/delivery-icon-gray.svg"
+                      width="40"
+                      height="40"
+                      alt="icon"
+                      class="mw-100 h-auto mb-1"
+                    />
+                    <img
+                      v-else-if="data?.status.includes('PROGRESS')"
                       src="/images/delivery-icon-orange.svg"
+                      width="40"
+                      height="40"
+                      alt="icon"
+                      class="mw-100 h-auto mb-1"
+                    />
+                    <img
+                      v-else
+                      src="/images/delivery-icon-gray.svg"
                       width="40"
                       height="40"
                       alt="icon"
@@ -571,13 +570,7 @@
                     <p class="timeline-text-2">{{ data.ETA }}</p>
                   </div>
                 </div>
-                <!-- "destinationLocation": {
-                "type": "Point",
-                "coordinates": [
-                    -79.5668412,
-                    43.5696565
-                ]
-            }, -->
+
                 <show-marker-in-map
                   v-if="data.destinationLocation.coordinates.length"
                   :locations="[
