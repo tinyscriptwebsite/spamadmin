@@ -82,11 +82,11 @@ export default {
         type: "text/javascript",
         defer: true,
       },
-      {
-        src: `${_WEBSITE_ADDRESS}/js/custom.js`,
-        type: "text/javascript",
-        defer: true,
-      },
+      // {
+      //   src: `${_WEBSITE_ADDRESS}/js/custom.js`,
+      //   type: "text/javascript",
+      //   defer: true,
+      // },
     ],
   },
 

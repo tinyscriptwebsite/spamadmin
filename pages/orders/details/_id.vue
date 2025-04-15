@@ -21,7 +21,7 @@
               />
               <img
                 v-else
-                src="/images/no.jpeg"
+                src="/images/user-placeholder.webp"
                 alt="Driver Name"
                 width="54"
                 height="54"

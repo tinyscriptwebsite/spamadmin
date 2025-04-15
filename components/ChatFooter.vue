@@ -10,6 +10,7 @@
         id=""
         class="chat-input textareaautoresize"
         rows="1"
+        v-on:keyup.enter="sendMessage"
         style="height: 30px"
       ></textarea>
       <!-- <a href="javascript:" class="chat-attachment-opener"

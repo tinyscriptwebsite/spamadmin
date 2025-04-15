@@ -588,7 +588,6 @@ export default {
         .then((response) => {
           this.loading = false;
           if (response.data.status) {
-            //console.log(response.data.data)
             this.inventory = response.data.data;
           } else if (response.data.message) {
             this.$root.Notification.error(response.data.message);

@@ -406,14 +406,12 @@ export default {
       this.updateMapContent += 1;
     },
     openChat(e) {
-      if (e.activeDriverOrder[0]) this.orderId = e.activeDriverOrder[0]._id;
+      this.orderId = e;
     },
     openOrder(e) {
-      if (e.driver) this.driverChatId = e.driver._id;
-      if (e.activeDriverOrder[0]) {
-        this.orderId = e.activeDriverOrder[0]._id;
-        this.orderNumber = e.activeDriverOrder[0].orderId;
-      }
+      if (e.driverChatId) this.driverChatId = e.driverChatId;
+      if (e.orderId) this.orderId = e.orderId;
+      if (e.orderNumber) this.orderNumber = e.orderNumber;
     },
     afterSelectOrderStatus(newVal) {
       if (newVal === "") {

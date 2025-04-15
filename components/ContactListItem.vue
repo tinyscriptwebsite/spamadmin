@@ -5,7 +5,7 @@
         :src="
           item?.avatar
             ? `http://api.spamadmin.cloud/files/${item?.avatar}`
-            : '/images/no.jpeg'
+            : '/images/user-placeholder.webp'
         "
         width="48"
         height="48"
@@ -55,7 +55,6 @@ export default {
   },
   methods: {
     selectContact() {
-      console.log(this.item);
       if (this.item?.chat) {
         this.$emit("update", {
           room: this.item?.chat?.room,

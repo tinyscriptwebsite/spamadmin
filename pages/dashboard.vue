@@ -1,7 +1,7 @@
 <template>
   <div class="row">
     <div class="col-12 mb-4 d-flex align-center justify-space-between">
-      <h1 class="title-1">👋 Hi User Name</h1>
+      <h1 class="title-1">👋 Hi {{ $auth?.user?.data?.fullName }}</h1>
       <datepicker-component @update="afterUpdateDate" />
     </div>
     <div class="col-3 mb-4">

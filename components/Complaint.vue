@@ -66,8 +66,13 @@
                 <p class="fw-semibold">{{ item.complaintByText || "-" }}</p>
                 <small
                   >{{ new Date(item.createdAt).toDateString() }} <br />
-                  {{ $timeAgo.format(new Date(item.createdAt)) }}</small
-                >
+                  {{
+                    new Date(item.createdAt).toLocaleTimeString("ca", {
+                      hourCycle: "h12",
+                    })
+                  }}<br />
+                  {{ $timeAgo.format(new Date(item.createdAt)) }}
+                </small>
               </div>
               <p class="text-1 text-left my-1" v-html="convertText(item.description)"></p>
             </div>

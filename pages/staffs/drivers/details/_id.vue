@@ -14,8 +14,17 @@
 
           <div class="od-driver-card-dp-holder">
             <img
-              src="/images/dp-3.webp"
-              alt="Driver Name"
+              v-if="driver?.avatar"
+              :src="`http://api.spamadmin.cloud/files/${driver?.avatar}`"
+              :alt="driver?.fullName"
+              width="54"
+              height="54"
+              class="object-fit-cover w-100 h-100"
+            />
+            <img
+              v-else
+              src="/images/user-placeholder.webp"
+              :alt="driver?.fullname"
               width="54"
               height="54"
               class="object-fit-cover w-100 h-100"
@@ -23,7 +32,7 @@
           </div>
           <div class="od-driver-card-cntnt-holder">
             <p class="od-driver-card-name d-flex align-center">
-              {{ driver?.fullName }} ({{ driver?.workingArea?.join(",") }})
+              {{ driver?.fullName }} (<span class="px-2 text-uppercase">{{ driver?.workingArea?.join(", ") }}</span>)
 
               <chat-with-person
                 v-if="driver && driver.activeOrder"

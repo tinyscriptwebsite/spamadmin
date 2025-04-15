@@ -32,24 +32,17 @@ export default {
       this.events.onmessage = (e) => {
         const payload = JSON.parse(e.data);
         const message = payload.message;
-        // console.log(message.status)
-        if (!message.status) console.log(payload.message.message);
-        else {
+        if (message.status) {
           if (payload.type === "config") {
             this.channel = message?.data?.channel;
           } else if (payload.type === "process") {
-            // console.log(this.channel, message.data.channel);
             if ((this.channel = message.data.channel)) {
               const location = JSON.parse(message.data.location);
-              // console.log(location);
               this.$emit("update", location);
             }
           }
         }
       };
-      // this.events.onerror = (e) => {
-      //   if (this.events.readyState === 2) console.log("لطفا کمی صبر کنید");
-      // };
     },
   },
   beforeDestroy() {

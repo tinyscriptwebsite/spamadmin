@@ -88,10 +88,6 @@ export default {
     unit(newVal) {
       this.convertWeight(this.body.value, newVal);
     },
-    // "body.enabled"(newValue, oldValue) {
-    //   console.log(oldValue, newValue);
-    //   // this.updatePackage(newVal);
-    // },
   },
   created() {
     this.body.enabled = this.packageData.enabled || false;

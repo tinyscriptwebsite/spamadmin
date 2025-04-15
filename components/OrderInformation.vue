@@ -48,7 +48,7 @@
               />
               <img
                 v-else
-                src="/images/no.jpeg"
+                src="/images/user-placeholder.webp"
                 :alt="data?.driver?.fullName"
                 width="40"
                 height="40"
@@ -261,22 +261,30 @@
           <div class="timeline-holder-1 w-100">
             <div class="timeline-item-1">
               <div class="timeline-item-1-thumb">
-                <svg
+                <img
+                  v-if="data?.status.includes('DELIVERED')"
+                  src="/images/delivery-icon-1-green.svg"
                   width="40"
                   height="40"
-                  viewBox="0 0 40 40"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <rect width="40" height="40" rx="20" fill="#FF9800"></rect>
-                  <path
-                    d="M27.9904 15L19.3302 10L10.6699 15V25L19.3302 30M27.9904 15L19.3302 20.625M27.9904 15V20M19.3302 30V20.625M19.3302 30L21.2046 28.9178M19.3302 20.625L11.2052 15.625M23.0802 17.5L14.9552 12.5M24.3302 26.25L25.5802 27.5L29.3302 23.75"
-                    stroke="white"
-                    stroke-width="1.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  ></path>
-                </svg>
+                  alt="icon"
+                  class="mw-100 h-auto mb-1"
+                />
+                <img
+                  v-else-if="data?.status.includes('PENDING')"
+                  src="/images/delivery-icon-1-blue.svg"
+                  width="40"
+                  height="40"
+                  alt="icon"
+                  class="mw-100 h-auto mb-1"
+                />
+                <img
+                  v-else
+                  src="/images/delivery-icon-1.svg"
+                  width="40"
+                  height="40"
+                  alt="icon"
+                  class="mw-100 h-auto mb-1"
+                />
               </div>
               <div class="timeline-item-1-cntnt">
                 <p class="timeline-text-1">Delivery Started</p>
@@ -289,7 +297,12 @@
               class="timeline-item-1 align-items-center"
             >
               <div class="timeline-item-1-thumb">
-                <span class="timeline-item-1-ETA-dot"></span>
+                <span
+                  :class="{
+                    'timeline-item-1-ETA-dot': true,
+                    green: data?.status.includes('DELIVERED'),
+                  }"
+                ></span>
               </div>
               <div class="timeline-item-1-cntnt">
                 <p class="timeline-text-1">{{ line.title }}</p>
@@ -462,7 +475,6 @@ export default {
           this.loading = false;
           if (response.data.status) {
             this.data = response.data.data;
-            // console.log(this.data);
           } else if (response.data.message)
             this.$root.Notification.error(response.data.message);
         })

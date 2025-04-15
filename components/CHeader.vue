@@ -1,6 +1,6 @@
 <template>
   <div class="header-right-side">
-    <enable-push-notification />
+    <!-- <enable-push-notification /> -->
     <div class="header-noti-link-item">
       <header-notifications />
     </div>
@@ -16,7 +16,7 @@
             v-on="on"
             aria-expanded="false"
           >
-            <!-- <div class="header-user-dp-holder">
+            <div class="header-user-dp-holder">
               <img
                 src="/images/dp-1.webp"
                 width="34"
@@ -24,7 +24,7 @@
                 class="object-fit-cover w-100 h-100"
                 alt="username"
               />
-            </div> -->
+            </div>
             <div class="header-user-info-holder">
               <p class="header-username">{{ $auth.user.data.fullName }}</p>
               <p class="header-userrole">{{ $auth.user.data.role }}</p>
@@ -58,9 +58,7 @@ export default {
   methods: {
     async logout() {
       let interval = this.getInterval ? true : false;
-      // console.log(interval);
       if (interval) {
-        console.log("interval has been cleared.");
         clearInterval(this.getInterval);
         this.$store.commit("pool/interval", undefined);
       }

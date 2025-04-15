@@ -4,11 +4,11 @@
     <div v-else>
       <div class="row gx-3 align-items-center">
         <div class="col-5 mb-2 d-inline-flex align-items-center">
-          <nuxt-link
-            to="/clients/all-clients"
+          <a
+            @click="$router.go(-1)"
             class="text-decoration-none me-3 text-dark opacity-75 title-1"
             ><i class="fas fa-long-arrow-left"></i
-          ></nuxt-link>
+          ></a>
           <div class="od-driver-card">
             <div class="od-driver-card-dp-holder">
               <img
@@ -21,7 +21,7 @@
               />
               <img
                 v-else
-                src="/images/no.jpeg"
+                src="/images/user-placeholder.webp"
                 :alt="data?.fullName"
                 width="54"
                 height="54"

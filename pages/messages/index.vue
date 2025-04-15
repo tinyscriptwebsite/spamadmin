@@ -25,6 +25,7 @@
             }"
             @click="
               activeChat = { ...item, isTyping: false };
+              renderChatHeader += 1;
               getMessages();
             "
           >
@@ -33,7 +34,7 @@
                 :src="
                   item.participants?.avatar
                     ? `http://api.spamadmin.cloud/files/${item.participants?.avatar}`
-                    : '/images/no.jpeg'
+                    : '/images/user-placeholder.webp'
                 "
                 width="48"
                 height="48"
@@ -61,9 +62,10 @@
                     {{ item.message?.text }}
                   </p>
                 </div>
+
                 <div
                   class="mlsicf-right"
-                  v-if="item.message?.creator === $auth?.user?.data?.uniqueId"
+                  v-if="item.message?.creator?._id === $auth?.user?.data?.uniqueId"
                 >
                   <svg
                     width="20"
@@ -88,6 +90,9 @@
                     />
                   </svg>
                 </div>
+                <div v-else>
+                  {{ item.unRead }}
+                </div>
               </div>
             </div>
           </a>
@@ -102,7 +107,7 @@
                 :src="
                   activeChat?.participants?.avatar
                     ? `http://api.spamadmin.cloud/files/${activeChat?.participants?.avatar}`
-                    : '/images/no.jpeg'
+                    : '/images/user-placeholder.webp'
                 "
                 :alt="activeChat?.participants?.fullName"
                 width="40"
@@ -124,6 +129,7 @@
             </div>
           </div>
           <chat-header-order-status
+            :key="renderChatHeader"
             v-if="activeChat?.participants?.activeOrder"
             :orderId="activeChat?.participants?.activeOrder"
           />
@@ -153,6 +159,11 @@
               v-for="(message, messageIndex) in group"
               :key="`message_${message._id}_${messageIndex}`"
             >
+              <!-- {{ !message.hasRead && message.creator !== $auth?.user?.data?.uniqueId }} -->
+              <!-- <make-message-as-read
+                v-if="!message.hasRead && message.creator !== $auth?.user?.data?.uniqueId"
+                :id="message.creator"
+              /> -->
               <div
                 :class="{
                   'chat-conv-item': true,
@@ -230,6 +241,7 @@ export default {
   },
   data() {
     return {
+      renderChatHeader: 1,
       fab: false,
       loading: false,
       messagesLoading: false,
@@ -273,8 +285,6 @@ export default {
       }
     },
     afterReceivedNewEvent(event) {
-      // console.log(event, event.type);
-      // const message = event.data;
       if (this.activeChat)
         switch (event.type) {
           case "online":
@@ -340,7 +350,6 @@ export default {
       }
     },
     afterSelectContact(contact) {
-      console.log(contact);
       this.autoLoadChat = contact.chatId;
       this.getMyChats();
     },
@@ -393,6 +402,7 @@ export default {
               this.myChats.map((chat) => {
                 if (chat._id === this.autoLoadChat) {
                   this.activeChat = { ...chat, isTyping: false };
+                  this.renderChatHeader += 1;
                   this.getMessages();
                 }
               });

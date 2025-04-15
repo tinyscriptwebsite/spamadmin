@@ -84,7 +84,6 @@ export default {
   methods: {
     submit() {
       this.loadingCommit = true;
-      console.log("-----");
       const payload = {
         driver: this.driver,
         orders: [],
@@ -98,8 +97,6 @@ export default {
             order: i,
           });
       }
-      console.log("-----");
-      console.log(payload);
       this.$axios({
         url: `/api/v1/order/reschedule`,
         method: "patch",

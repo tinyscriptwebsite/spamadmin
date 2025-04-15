@@ -65,13 +65,9 @@ export default {
       this.$store.commit("socket/setSocket", newVal);
     },
     $route(to, from) {
-      console.log("مسیر تغییر کرد از", from.path, "به", to.path, this.getInterval);
       if (from.path === "/deliveries/all-deliveries") {
-        // clear interval
         let interval = this.getInterval ? true : false;
-        // console.log(interval);
         if (interval) {
-          console.log("interval has been cleared.");
           clearInterval(this.getInterval);
           this.$store.commit("pool/interval", undefined);
         }

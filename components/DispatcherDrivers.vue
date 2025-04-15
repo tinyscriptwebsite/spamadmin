@@ -35,7 +35,7 @@
             />
             <img
               v-else
-              src="/images/no.jpeg"
+              src="/images/user-placeholder.webp"
               width="40"
               height="40"
               :class="item.fullName"

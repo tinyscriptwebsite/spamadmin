@@ -46,9 +46,6 @@
                       by {{ user.creator?.role }} {{ user.creator?.fullName }}
                     </p>
                   </div>
-                  <!-- <div class="col-1 text-end">
-                    <p class="pq-text-2 pe-3"></p>
-                  </div> -->
                 </div>
               </div>
             </div>

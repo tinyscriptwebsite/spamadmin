@@ -111,7 +111,6 @@ export default {
             this.state = "granted";
             this.$fire.messaging.onMessage(async (payload) => {
               if (isAvailableLocalNotification) {
-                console.log(payload)
                 await LocalNotifications.schedule({
                   notifications: [
                     {

@@ -37,7 +37,6 @@ export default {
   },
   watch: {
     selected(newVal) {
-      console.log(newVal);
       this.$emit("update", newVal);
     },
   },

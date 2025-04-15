@@ -44,7 +44,6 @@ export default {
       if (newVal)
         setTimeout(() => {
           if (!this.map) {
-            console.log(this.mapKey);
             const mapElement = document.querySelector(`#${this.mapKey}`);
             this.map = new google.maps.Map(mapElement, {
               // zoom: 16,

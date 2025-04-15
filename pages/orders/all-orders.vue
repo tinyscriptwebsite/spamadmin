@@ -312,7 +312,11 @@
                     :items="item.driver.blockHistory"
                   />
 
-                  <complaint v-if="item.hasComplaint" showingStyle="icon" :defaultQuery="`?order=${item._id}`" />
+                  <complaint
+                    v-if="item.hasComplaint"
+                    showingStyle="icon"
+                    :defaultQuery="`?order=${item._id}`"
+                  />
                 </div>
               </div>
             </template>
@@ -328,10 +332,10 @@
 
             <template #[`item.customer`]="{ item }">
               <div>
-                <a
-                  href="javascript:"
+                <nuxt-link
+                  :to="`/clients/details/${item?.client?._id}`"
                   class="text-black fw-medium text-decoration-underline mb-1 d-table opacity-75"
-                  >{{ item?.client?.fullName }}</a
+                  >{{ item?.client?.fullName }}</nuxt-link
                 >
                 {{ item?.client?.address }}
               </div>

@@ -229,10 +229,6 @@ export default {
                 }, 3000);
               });
             }
-
-            // console.log(
-            //   `<p>Distance : ${info?.distance?.text}</p> <p>Duration : ${info?.duration?.text}</p>`
-            // );
           } else {
             console.log("error in create direction");
           }

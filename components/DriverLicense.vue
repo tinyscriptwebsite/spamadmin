@@ -20,7 +20,7 @@
                 ></v-progress-circular>
               </v-row> </template
           ></v-img>
-          <v-img v-else src="/images/no.jpeg">
+          <v-img v-else src="/images/user-placeholder.webp">
             <template v-slot:placeholder>
               <v-row class="fill-height ma-0" align="center" justify="center">
                 <v-progress-circular
@@ -41,7 +41,7 @@
                 ></v-progress-circular>
               </v-row> </template
           ></v-img>
-          <v-img v-else src="/images/no.jpeg">
+          <v-img v-else src="/images/user-placeholder.webp">
             <template v-slot:placeholder>
               <v-row class="fill-height ma-0" align="center" justify="center">
                 <v-progress-circular

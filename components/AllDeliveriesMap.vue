@@ -445,7 +445,6 @@ export default {
           this.offlineDrivers = data.data.driversState.offline;
         } else if (data.message) this.$root.Notification.error(data.message);
       } catch (e) {
-        // console.log(e);
         if (e?.response?.data?.message)
           this.$root.Notification.error(e?.response?.data?.message);
         else this.$root.Notification.error("An unexpected error occurred. Map");
@@ -593,10 +592,8 @@ export default {
               }
             });
           }
-
           // if (this.enableBounds) this.map.fitBounds(this.bounds);
         } catch (error) {
-          // console.log(error);
           // this.showLoading(
           //   `Error in create direction #${order?.activeDriverOrder[0]?.orderId}.`
           // );
@@ -709,7 +706,7 @@ export default {
                                         <img src="${
                                           driver?.driver?.avatar
                                             ? `http://api.spamadmin.cloud/files/${driver?.driver?.avatar}`
-                                            : "/images/no.jpeg"
+                                            : "/images/user-placeholder.webp"
                                         }" width="40" height="40" alt="${
         driver?.driver?.fullName
       }" class="object-fit-cover w-100 h-100">
@@ -732,8 +729,8 @@ export default {
 
 
                     `;
-      if (driver?.activeDriverOrder[0])
-        infoContent += `<div class="map-pop-header-right">
+      // if (driver?.activeDriverOrder[0])
+      infoContent += `<div class="map-pop-header-right">
                                   <a class="map-pop-link-1" id="view-order" title="View Order Details">
                                     <i class="fa-solid fa-up-right-from-square"></i>
                                   </a>
@@ -878,11 +875,18 @@ export default {
               if (popupElement) {
                 if (viewOrder)
                   viewOrder.addEventListener("click", () => {
-                    this.$emit("openOrder", driver);
+                    let payload = {};
+                    if (driver.driver) payload.driverChatId = driver.driver._id;
+                    if (driver.activeDriverOrder[0]) {
+                      payload.orderId = driver.activeDriverOrder[0]._id;
+                      payload.orderNumber = driver.activeDriverOrder[0].orderId;
+                    }
+                    this.$emit("openOrder", payload);
                   });
                 if (viewChat)
                   viewChat.addEventListener("click", () => {
-                    this.$emit("openChat", driver);
+                    if (driver.activeDriverOrder[0])
+                      this.$emit("openChat", driver.activeDriverOrder[0]._id);
                   });
                 // Prevent popup from closing while hovered
                 popupElement.addEventListener("mouseenter", () => {

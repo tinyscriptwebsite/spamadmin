@@ -34,7 +34,7 @@
           />
         </div>
         <div class="tsp-item-cntnt-holder-1">
-          <p class="text-3 tsp-item-title-1">{{ item.name }}</p>
+          <p class="text-3 tsp-item-title-1">{{ item.product?.name }}</p>
           <p class="tsp-item-title-2">{{ item.soldQuantity }} gm</p>
         </div>
         <div class="tsp-item-cntnt-holder-2 text-end">

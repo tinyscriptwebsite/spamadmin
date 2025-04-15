@@ -381,7 +381,7 @@ export default {
             // setTimeout(() => {
             //   location.reload();
             // }, 2000);
-            this.$emit('update');
+            this.$emit("update");
           } else if (response.data.message) {
             this.$root.Notification.error(response.data.message);
           }
