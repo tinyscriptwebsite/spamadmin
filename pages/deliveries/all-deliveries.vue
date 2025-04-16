@@ -113,10 +113,10 @@
                 item?.driver?.isOnline ? "Online" : "Offline"
               }}</span>
             </template>
-            <template #[`item.createdAt`]="{ item }">
+            <!-- <template #[`item.createdAt`]="{ item }">
               {{ new Date(item.createdAt).toDateString("ca") }} <br />
               {{ $timeAgo.format(new Date(item.createdAt)) }}
-            </template>
+            </template> -->
             <template #[`item.orderQuantity`]="{ item }">
               {{ item.orderQuantity }} gm
             </template>
@@ -169,6 +169,9 @@
                   </template>
                   <span> Address :{{ item?.client?.address }} </span>
                 </v-tooltip>
+                <br />
+                {{ new Date(item.createdAt).toDateString("ca") }} <br />
+                {{ $timeAgo.format(new Date(item.createdAt)) }}
               </div>
             </template>
           </v-data-table>
@@ -352,17 +355,17 @@ export default {
           filterable: true,
           cellClass: ["text-no-wrap"],
         },
-        {
-          text: "Created At",
-          value: "createdAt",
-          align: "start",
-          sortable: true,
-          sortable: true,
-          class: "text-no-wrap subtitle-1",
-          groupable: true,
-          filterable: true,
-          cellClass: ["text-no-wrap"],
-        },
+        // {
+        //   text: "Created At",
+        //   value: "createdAt",
+        //   align: "start",
+        //   sortable: true,
+        //   sortable: true,
+        //   class: "text-no-wrap subtitle-1",
+        //   groupable: true,
+        //   filterable: true,
+        //   cellClass: ["text-no-wrap"],
+        // },
         {
           text: "ETA",
           value: "ETA",

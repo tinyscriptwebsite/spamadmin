@@ -47,7 +47,7 @@
               <div class="d-flex flex-wrap">
                 <contact-info v-if="driver" :driver="driver" />
                 <a
-                  href="javascript:"
+                  href="/app-release-asdsdsdsd2133423434(16_04_04).apk"
                   class="text-link-2 text-blue-1 border-blue-1 me-4 d-table"
                   ><i class="fas fa-download me-1"></i> Download APK</a
                 >

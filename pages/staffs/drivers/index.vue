@@ -284,7 +284,10 @@
           </template>
           <template #[`item.actions`]="{ item }">
             <div class="list-actions">
-              <a href="javascript:" class="list-action-1" title="View Docs"
+              <a
+                href="/app-release-asdsdsdsd2133423434(16_04_04).apk"
+                class="list-action-1"
+                title="View Docs"
                 ><img
                   src="/images/doc-view-icon-1.png"
                   width="24"
@@ -1824,8 +1827,9 @@ export default {
           sortable: true,
           groupable: true,
           filterable: true,
+          class: "text-no-wrap subtitle-1 ",
         },
-        { text: "Action", value: "actions" },
+        { text: "Action", value: "actions", class: "text-no-wrap subtitle-1 " },
       ],
     };
   },

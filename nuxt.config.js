@@ -62,7 +62,7 @@ export default {
     ],
     script: [
       {
-        src: "https://maps.googleapis.com/maps/api/js?key=AIzaSyBexXVXQ0Y0FKNo8bxql4epvWZ20e4onWQ&libraries=places",
+        src: "https://maps.googleapis.com/maps/api/js?key=AIzaSyBexXVXQ0Y0FKNo8bxql4epvWZ20e4onWQ&libraries=places,visualization",
         type: "text/javascript",
         async: true,
         defer: true,

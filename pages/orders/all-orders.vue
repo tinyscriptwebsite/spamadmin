@@ -337,7 +337,20 @@
                   class="text-black fw-medium text-decoration-underline mb-1 d-table opacity-75"
                   >{{ item?.client?.fullName }}</nuxt-link
                 >
-                {{ item?.client?.address }}
+                <v-tooltip top>
+                  <template v-slot:activator="{ on, attrs }">
+                    <span
+                      class="d-inline-block text-truncate"
+                      style="max-width: 100px"
+                      v-bind="attrs"
+                      v-on="on"
+                    >
+                      {{ item?.client?.address }}
+                    </span>
+                  </template>
+                  <span> Address :{{ item?.client?.address }} </span>
+                </v-tooltip>
+                <!-- {{ item?.client?.address }} -->
               </div>
             </template>
             <template #[`item.creator`]="{ item }">

@@ -197,6 +197,15 @@
               :on-icon="mdiCheck"
               :off-icon="mdiCircleOutline"
             />
+            <v-checkbox
+              v-model="enableTrafficLayer"
+              hide-details
+              class="rounded-xl"
+              background-color="white"
+              label="Traffic"
+              :on-icon="mdiCheck"
+              :off-icon="mdiCircleOutline"
+            />
           </v-card>
         </div>
       </div>
@@ -237,6 +246,7 @@ export default {
       mdiCircleOutline,
       mdiCheck,
       loading: false,
+      enableTrafficLayer: false,
       text: "",
       interval: null,
       driverWithNoOrderIsActive: true,
@@ -266,9 +276,20 @@ export default {
       postalCodePolygon: null,
       cityPolygon: null,
       geocoder: null,
+      trafficLayer: null,
     };
   },
   watch: {
+    enableTrafficLayer(newVal) {
+      if (newVal) {
+        if (!this.trafficLayer) {
+          this.trafficLayer = new google.maps.TrafficLayer();
+          this.trafficLayer.setMap(this.map);
+        } else this.trafficLayer.setMap(this.map);
+      } else if (this.trafficLayer) {
+        this.trafficLayer.setMap(null);
+      }
+    },
     center(newVal) {
       this.map.setCenter(newVal);
     },
@@ -822,7 +843,7 @@ export default {
             this.markers[driver._id].marker.setMap(this.map);
 
           // if (this.enableDirections)
-          if (driver.activeDriverOrder[0]) {
+          if (driver.activeDriverOrder[0] && !this.directions[driver._id]) {
             this.calculateAndDisplayRoute(
               { lat: driver.lat, lng: driver.lng },
               {
