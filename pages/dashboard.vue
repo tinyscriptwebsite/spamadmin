@@ -454,13 +454,10 @@
         </div>
       </div>
     </div>
-    <div class="col-4 mb-4">
+    <div v-if="date" class="col-4 mb-4">
       <top-selling-products
-        :defaultQuery="`&createdAt[gte]=${this.date.start}&createdAt[lte]=${this.date.end}`"
+        :defaultQuery="`&createdAt[gte]=${date.start}&createdAt[lte]=${date.end}`"
       />
-      <!-- <top-selling-products
-        :defaultQuery="`&createdAt[gte]=${this.date.start}&createdAt[lte]=${this.date.end}`"
-      /> -->
     </div>
     <div class="col-4 mb-4">
       <div class="card rounded-4 p-3 h-100">
@@ -577,7 +574,7 @@
     </div>
     <div v-if="date" class="col-4 mb-4">
       <new-clients
-        :defaultQuery="`&createdAt[gte]=${this.date.start}&createdAt[lte]=${this.date.end}`"
+        :defaultQuery="`&createdAt[gte]=${date.start}&createdAt[lte]=${date.end}`"
       />
     </div>
   </div>
