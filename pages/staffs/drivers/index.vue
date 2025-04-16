@@ -295,17 +295,17 @@
 
               <nuxt-link
                 :to="`/staffs/drivers/details/${item._id}`"
-                class="list-action-1"
+                class="text-blue-1 mx-1 mt-1"
                 title="View"
                 ><i class="fas fa-eye"></i
               ></nuxt-link>
+              <nuxt-link
+                :to="`/staffs/drivers/edit/${item?._id}`"
+                class="text-blue-1 mx-1 mt-1"
+                title="Edit"
+                ><i class="fas fa-pencil"></i
+              ></nuxt-link>
               <delete-driver :id="item._id" @update="getData" />
-              <driver-license
-                :driver="item._id"
-                :currentFrontSide="item.driverLicenseFront"
-                :currentBackSide="item.driverLicenseBack"
-              />
-              <upload-avatar :id="item._id" :avatar="item.avatar" />
             </div>
           </template>
         </v-data-table>

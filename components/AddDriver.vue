@@ -421,43 +421,6 @@
 
         <v-divider />
 
-        <!-- <p class="co-title-2 mt-4 mb-2">Personal Identification</p>
-        <label class="fw-medium opacity-50 mb-1" for=""
-          >Upload Driver License (Font and back side)</label
-        >
-        <div class="row mt-4 mb-3">
-          <div class="col-md-6">
-            <form action="/" class="dropzone dz-clickable h-100" id="dlfront">
-              <div class="dz-default dz-message">
-                <img
-                  src="/images/upload.webp"
-                  alt="Upload"
-                  width="100"
-                  height="100"
-                  class="dl-upload-img-placeholder-1"
-                />
-                <p class="dlupload-text-1">Select your file or drag and drop it here</p>
-                <p class="dlupload-text-2">Front side</p>
-              </div>
-            </form>
-          </div>
-          <div class="col-md-6">
-            <form action="/" class="dropzone dz-clickable h-100" id="dlback">
-              <div class="dz-default dz-message">
-                <img
-                  src="/images/upload.webp"
-                  alt="Upload"
-                  width="100"
-                  height="100"
-                  class="dl-upload-img-placeholder-1"
-                />
-                <p class="dlupload-text-1">Select your file or drag and drop it here</p>
-                <p class="dlupload-text-2">Back side</p>
-              </div>
-            </form>
-          </div>
-        </div> -->
-
         <p class="co-title-1 mb-3">Work Schedule</p>
         <div class="row">
           <div class="col-md-12">
@@ -1105,44 +1068,44 @@ export default {
       thursday: false,
       thursdayPayload: {
         dayOfWeek: 1,
-        start: undefined,
-        end: undefined,
+        start: "02:00",
+        end: "14:00",
       },
       friday: false,
       fridayPayload: {
         dayOfWeek: 1,
-        start: undefined,
-        end: undefined,
+        start: "02:00",
+        end: "14:00",
       },
       sunday: false,
       sundayPayload: {
         dayOfWeek: 1,
-        start: undefined,
-        end: undefined,
+        start: "02:00",
+        end: "14:00",
       },
       monday: false,
       mondayPayload: {
         dayOfWeek: 1,
-        start: undefined,
-        end: undefined,
+        start: "02:00",
+        end: "14:00",
       },
       tuesday: false,
       tuesdayPayload: {
         dayOfWeek: 1,
-        start: undefined,
-        end: undefined,
+        start: "02:00",
+        end: "14:00",
       },
       wednesday: false,
       wednesdayPayload: {
         dayOfWeek: 1,
-        start: undefined,
-        end: undefined,
+        start: "02:00",
+        end: "14:00",
       },
       saturday: false,
       saturdayPayload: {
         dayOfWeek: 1,
-        start: undefined,
-        end: undefined,
+        start: "02:00",
+        end: "14:00",
       },
       body: {
         fullName: "",
@@ -1166,14 +1129,12 @@ export default {
       if (typeof timeString !== "string") {
         throw new Error("Input must be a string");
       }
-
-      // حذف کردن دو نقطه از رشته و تبدیل به عدد
       const numericTime = parseInt(timeString.replace(":", ""), 10);
-
       return numericTime;
     },
     submit() {
       this.loading = true;
+      this.body.workingSchedule = [];
       if (this.sunday)
         this.body.workingSchedule.push({
           dayOfWeek: 0,
@@ -1226,7 +1187,7 @@ export default {
           if (response.data.status) {
             this.dialog = false;
             // location.reload(true);
-            this.$emit('update');
+            this.$emit("update");
           } else if (response.data.message) {
             this.$root.Notification.error(response.data.message);
           }

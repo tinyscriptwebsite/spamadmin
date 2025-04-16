@@ -4,12 +4,12 @@
       <div class="card rounded-4 p-3 shadow-none border map-card">
         <div class="form-group mb-3">
           <div class="d-flex align-center justify-space-between py-1">
-            <label class="fw-medium opacity-50 mb-1" for="">Area Code</label>
+            <label class="fw-medium opacity-50 mb-1" for="">Area Code </label>
             <a
               v-if="showRemove"
               @click="$emit('remove')"
-              class="btn-red-1 text-decoration-none ms-auto text-center white--text rounded-xl"
-              ><i class="fas fa-close me-1"></i>
+              class="text-decoration-underline"
+              >remove
             </a>
           </div>
           <input
@@ -35,6 +35,10 @@ export default {
     showRemove: {
       type: Boolean,
       default: false,
+    },
+    initValue: {
+      type: String,
+      default: "",
     },
   },
   data() {
@@ -108,6 +112,7 @@ export default {
         zoom: 17,
         center: { lat: 43.6532, lng: -79.3832 }, // Default center (Canada example)
       });
+      if (this.initValue?.length > 0) this.postalCode = this.initValue;
     },
   },
 };

@@ -145,16 +145,30 @@
             </template>
             <template #[`item.orderInformation`]="{ item }">
               <div>
-                <a class="text-black fw-semibold text-decoration-underline"
-                  >#{{ item.orderId }}</a
+                <nuxt-link
+                  :to="`/orders/details/${item._id}`"
+                  class="text-black fw-semibold text-decoration-underline"
+                  >#{{ item.orderId }}</nuxt-link
                 >
                 <br />
-                <a
-                  href="javascript:"
+                <nuxt-link
+                  :to="`/clients/details/${item?.client?._id}`"
                   class="text-black fw-medium text-decoration-underline mb-1 d-table opacity-75"
-                  >{{ item?.client?.fullName }}</a
+                  >{{ item?.client?.fullName }}</nuxt-link
                 >
-                {{ item?.client?.address }}
+                <v-tooltip top>
+                  <template v-slot:activator="{ on, attrs }">
+                    <span
+                      class="d-inline-block text-truncate"
+                      style="max-width: 100px"
+                      v-bind="attrs"
+                      v-on="on"
+                    >
+                      {{ item?.client?.address }}
+                    </span>
+                  </template>
+                  <span> Address :{{ item?.client?.address }} </span>
+                </v-tooltip>
               </div>
             </template>
           </v-data-table>

@@ -7,12 +7,12 @@
       <div class="pa-4">
         <div class="charts-header mb-3">
           <p class="charts-title-1">Contact Info</p>
-          <!-- <a
-            href="javascript:"
+          <nuxt-link
+            :to="`/staffs/drivers/edit/${driver?._id}`"
             class="text-blue-1 ms-auto me-3 dis-edit-opener"
             title="Edit"
             ><i class="fas fa-pencil"></i
-          ></a> -->
+          ></nuxt-link>
           <a @click="drawer = false" class="slider-1-closer" title="Close"
             ><i class="fas fa-times"></i
           ></a>
@@ -32,7 +32,9 @@
             :key="schedule._id"
             class="fw-medium mb-2"
           >
-            {{ convertTime(schedule.start) }} to {{ convertTime(schedule.end) }} ({{ schedule.dayOfWeek }})
+            {{ convertTime(schedule.start) }} to {{ convertTime(schedule.end) }} ({{
+              schedule.dayOfWeek
+            }})
           </p>
         </div>
         <p v-else class="fw-medium mb-2">-</p>
@@ -72,12 +74,9 @@ export default {
   },
   methods: {
     convertTime(time) {
-      // تبدیل عدد به رشته و افزودن صفرهای لازم
       let timeStr = time.toString().padStart(4, "0");
-      // استخراج ساعت و دقیقه
       let hours = timeStr.substring(0, 2);
       let minutes = timeStr.substring(2);
-      // ترکیب به فرمت HH:MM
       return `${hours}:${minutes}`;
     },
   },

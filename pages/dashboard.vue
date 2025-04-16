@@ -455,7 +455,9 @@
       </div>
     </div>
     <div class="col-4 mb-4">
-      <top-selling-products />
+      <top-selling-products
+        :defaultQuery="`&createdAt[gte]=${this.date.start}&createdAt[lte]=${this.date.end}`"
+      />
       <!-- <top-selling-products
         :defaultQuery="`&createdAt[gte]=${this.date.start}&createdAt[lte]=${this.date.end}`"
       /> -->
