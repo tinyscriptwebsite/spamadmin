@@ -627,6 +627,14 @@ export default {
         center: this.center,
         zoom: 9,
         styles: grayscaleStyle,
+        // zoom: 10, // مقدار بزرگنمایی
+        zoomControl: true, // نمایش کنترل بزرگنمایی
+        // mapTypeControl: false, // غیرفعال کردن کنترل نوع نقشه
+        // scaleControl: true, // فعال‌سازی کنترل مقیاس
+        // streetViewControl: false, // غیرفعال کردن نمای خیابانی
+        // rotateControl: true, // فعال‌سازی کنترل چرخش
+        fullscreenControl: true, // نمایش کنترل تمام صفحه
+        // disableDefaultUI: true, // فعال‌سازی UI پیش‌فرض
       });
       this.geocoder = new google.maps.Geocoder();
       // this.map.setCenter(newVal);

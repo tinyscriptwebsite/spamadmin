@@ -168,7 +168,7 @@ export default {
         },
         endpoints: {
           login: {
-            url: `${_API_ADDRESS}/api/v1/authentication/login`,
+            url: `${_API_ADDRESS}/api/v1/authentication/administrator/login`,
             method: "post",
             propertyName: "token",
           },
@@ -177,7 +177,7 @@ export default {
             method: "get",
           },
           user: {
-            url: `${_API_ADDRESS}/api/v1/authentication/me`,
+            url: `${_API_ADDRESS}/api/v1/authentication/administrator/me`,
             method: "get",
             propertyName: "data",
           },

@@ -64,11 +64,15 @@
           <div class="col-md-12">
             <div class="form-group">
               <label class="fw-semibold" for="">Home Address</label>
-              <input
-                type="text"
-                v-model="client.address"
-                class="form-control shadow-none"
-                placeholder="Enter Home Address"
+              <auto-complete-google
+                id="address"
+                :defaultValue="client.address"
+                placeholder="Enter Home address"
+                @update="
+                  (e) => {
+                    client.address = e;
+                  }
+                "
               />
             </div>
           </div>
@@ -86,11 +90,15 @@
           <div class="col-md-6">
             <div class="form-group">
               <label class="fw-semibold" for="">Postal Code</label>
-              <input
-                v-model="client.postalCode"
-                type="text"
-                class="form-control shadow-none"
+              <auto-complete-google
+                id="postalCode"
+                :defaultValue="client.postalCode"
                 placeholder="Enter Postal Code"
+                @update="
+                  (e) => {
+                    client.postalCode = e;
+                  }
+                "
               />
             </div>
           </div>
@@ -329,13 +337,19 @@
             </div>
           </div>
         </form>
-        <add-order-product-info @update="afterSelectPackage" />
-        <driver-suggest
-          :key="driverSuggestKey"
-          v-if="clientId"
-          :postalCode="client.postalCode"
-          @update="afterSelectDriver"
-        />
+        <v-row>
+          <v-col cols="12" sm="6">
+            <add-order-product-info @update="afterSelectPackage" />
+          </v-col>
+          <v-col cols="12" sm="6">
+            <driver-suggest
+              :key="driverSuggestKey"
+              v-if="clientId || client.postalCode"
+              :postalCode="client.postalCode"
+              @update="afterSelectDriver"
+            />
+          </v-col>
+        </v-row>
         <div class="row align-items-center mt-4 mb-3">
           <div class="col-md-6"></div>
           <div class="col-md-6 text-end">
@@ -346,7 +360,7 @@
               class="btn-blue-1 blue white--text d-inline-block"
               @click="submit"
               :loading="loading"
-              :disabled="!clientId"
+              
               large
               depressed
               ><i class="fas fa-save me-1"></i> Save</v-btn
@@ -367,11 +381,11 @@ export default {
       driverSuggestKey: 1,
       client: {
         fullName: undefined,
-        address: undefined,
+        address: "",
         city: undefined,
         province: undefined,
         country: undefined,
-        postalCode: undefined,
+        postalCode: "",
         phone: undefined,
       },
       driver: undefined,
@@ -387,7 +401,6 @@ export default {
       this.driver = event;
     },
     afterFindClient(event) {
-      console.log(event);
       if (event.customer) {
         this.clientId = event?.customer?._id;
         this.driverSuggestKey += 1;
@@ -403,11 +416,12 @@ export default {
     submit() {
       this.loading = true;
       const body = {
-        client: this.clientId,
         product: this.selectedProduct,
         package: this.selectedPackage,
+        clientDocument: this.client,
       };
       if (this.driver) body.driver = this.driver;
+      if (this.clientId) body.client = this.clientId;
       this.$axios({
         url: `/api/v1/order`,
         method: "post",
@@ -418,7 +432,7 @@ export default {
           if (response.data.status) {
             this.dialog = false;
             // location.reload();
-            this.$emit('update');
+            this.$emit("update");
           } else if (response.data.message) {
             this.$root.Notification.error(response.data.message);
           }

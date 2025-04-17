@@ -1,35 +1,50 @@
 <template>
   <div>
-    <v-divider />
-    <p class="co-title-2 my-4">Products</p>
-    <v-select
-      v-model="selectedProducts"
-      label="Products"
-      :items="products"
-      outlined
-      class="rounded-lg mt-3"
-      item-value="_id"
-      item-text="name"
-      hide-details
-      :loading="loading"
-    ></v-select>
-    <v-select
-      v-model="selectedPackages"
-      label="Packages"
-      :items="packages"
-      outlined
-      class="rounded-lg mt-3"
-      item-value="_id"
-      item-text="name"
-      hide-details
-      :loading="loading"
-    ></v-select>
+    <p class="co-title-2">Products</p>
+    <v-row>
+      <v-col cols="12" sm="6">
+        <v-select
+          v-model="selectedProducts"
+          label="Products"
+          :items="products"
+          outlined
+          class="rounded-lg mt-3"
+          item-value="_id"
+          item-text="name"
+          hide-details
+          :loading="loading"
+          :menu-props="{
+            nudgeBottom: 60 + 'px',
+            zIndex: 999,
+            rounded: 'lg',
+          }"
+        ></v-select>
+      </v-col>
+      <v-col cols="12" sm="6">
+        <v-select
+          v-model="selectedPackages"
+          label="Packages"
+          :items="packages"
+          outlined
+          class="rounded-lg mt-3"
+          item-value="_id"
+          item-text="name"
+          hide-details
+          :loading="loading"
+          :menu-props="{
+            nudgeBottom: 60 + 'px',
+            zIndex: 999,
+            rounded: 'lg',
+          }"
+        ></v-select>
+      </v-col>
+    </v-row>
+
     <add-new-package
       v-if="selectedProducts"
       :id="selectedProducts"
       @update="afterCreateNewPackage"
     />
-    <v-divider />
   </div>
 </template>
 

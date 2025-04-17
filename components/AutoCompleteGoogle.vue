@@ -56,6 +56,9 @@ export default {
     text(newVal) {
       if (newVal) this.$emit("update", newVal);
     },
+    defaultValue(newVal) {
+      if (newVal) this.text = this.defaultValue;
+    },
   },
   methods: {
     loadGoogleMaps() {

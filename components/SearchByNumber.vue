@@ -1,14 +1,17 @@
 <template>
-  <div class="form-group">
-    <!-- <label class="fw-semibold" for="">Search</label> -->
-    <input
-      v-model="phone"
-      
-      type="text"
-      class="form-control shadow-none"
-      placeholder="Search"
-    />
-  </div>
+  <v-text-field
+    v-model="key"
+    type="text"
+    outlined
+    label="Search"
+    placeholder="+4545 Alex"
+    persistent-placeholder
+    :loading="loading"
+    hide-details
+    style="max-width: 300px"
+    dense
+    class="rounded-lg"
+  />
 </template>
 
 <script>
@@ -21,30 +24,34 @@ export default {
   },
   data() {
     return {
-      phone: "",
+      loading: false,
+      key: "",
     };
   },
   watch: {
-    phone(newVal) {
+    key(newVal) {
       if (newVal) this.findBest();
     },
   },
   methods: {
     findBest() {
+      this.loading = true;
       this.$axios({
         url: `/api/v1/customer/search?page=1&limit=1&role=${this.role}`,
         method: "post",
         data: {
-          key: this.phone,
+          key: this.key,
         },
       })
         .then((response) => {
           this.loading = false;
           if (response.data.status) {
-            this.$emit("update", {
-              phone: this.phone,
-              customer: response?.data?.data[0],
-            });
+            if (response?.data?.data[0])
+              this.$emit("update", {
+                key: this.key,
+                customer: response?.data?.data[0],
+              });
+            else this.$root.Notification.info(`${this.key} not found`);
           } else if (response.data.message) {
             this.$root.Notification.error(response.data.message);
           }
