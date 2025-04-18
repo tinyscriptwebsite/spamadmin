@@ -24,7 +24,6 @@
                 @click="submit"
                 :loading="loading"
                 large
-                :disabled="!clientId"
                 depressed
                 ><i class="fas fa-save me-1"></i> Save</v-btn
               >
@@ -350,23 +349,6 @@
             />
           </v-col>
         </v-row>
-        <div class="row align-items-center mt-4 mb-3">
-          <div class="col-md-6"></div>
-          <div class="col-md-6 text-end">
-            <a class="btn-bordered-1 me-2 d-inline-block" @click="dialog = false"
-              ><i class="fas fa-times me-1"></i> Close</a
-            >
-            <v-btn
-              class="btn-blue-1 blue white--text d-inline-block"
-              @click="submit"
-              :loading="loading"
-              
-              large
-              depressed
-              ><i class="fas fa-save me-1"></i> Save</v-btn
-            >
-          </div>
-        </div>
       </div>
     </v-card>
   </v-dialog>

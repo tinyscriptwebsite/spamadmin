@@ -758,8 +758,8 @@ export default {
 
 
                     `;
-      // if (driver?.activeDriverOrder[0])
-      infoContent += `<div class="map-pop-header-right">
+      if (driver?.activeDriverOrder[0])
+        infoContent += `<div class="map-pop-header-right">
                                   <a class="map-pop-link-1" id="view-order" title="View Order Details">
                                     <i class="fa-solid fa-up-right-from-square"></i>
                                   </a>
@@ -847,8 +847,8 @@ export default {
           }
           if (driver?.driver?.isOnline && this.onlineIsActive)
             this.markers[driver._id].marker.setMap(this.map);
-          if (!driver?.driver?.isOnline && this.offlineIsActive)
-            this.markers[driver._id].marker.setMap(this.map);
+          // if (!driver?.driver?.isOnline && this.offlineIsActive)
+          //   this.markers[driver._id].marker.setMap(this.map);
 
           // if (this.enableDirections)
           if (driver.activeDriverOrder[0] && !this.directions[driver._id]) {

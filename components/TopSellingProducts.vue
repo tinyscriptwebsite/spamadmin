@@ -24,7 +24,7 @@
         flat
         rounded="xl"
       >
-        <div class="tsp-item-dp-holder">
+        <div class="tsp-item-dp-holder rounded-xl">
           <img
             src="/images/solar_box-linear.svg"
             class="mw-100 h-auto"

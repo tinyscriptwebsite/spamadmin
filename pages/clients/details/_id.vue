@@ -3,7 +3,7 @@
     <loading-card v-if="loading" />
     <div v-else>
       <div class="row gx-3 align-items-center">
-        <div class="col-5 mb-2 d-inline-flex align-items-center">
+        <div class="col-5 mb-3 d-inline-flex align-items-center">
           <a
             @click="$router.go(-1)"
             class="text-decoration-none me-3 text-dark opacity-75 title-1"
@@ -42,7 +42,7 @@
             </div>
           </div>
         </div>
-        <div class="col-7 mb-2 text-end d-inline-flex justify-content-end">
+        <div class="col-7 mb-3 text-end d-inline-flex justify-content-end">
           <complaint
             v-if="$route.params.id"
             :defaultQuery="`?people=${$route.params.id}`"
@@ -61,7 +61,7 @@
             {{ showAverage ? "Hide" : "View" }} Average Orders</a
           >
           <delete-client :showAsBtn="true" @update="afterDeleteClient" />
-          <div class="form-group">
+          <div class="form-group mt-1">
             <datepicker-component />
           </div>
         </div>

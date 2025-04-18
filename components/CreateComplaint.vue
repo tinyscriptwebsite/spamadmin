@@ -40,7 +40,6 @@
               <v-btn
                 :loading="loading"
                 large
-                type="button"
                 depressed
                 class="green white--text rounded-lg m-0 w-100 text-center"
                 @click="submit"
@@ -49,13 +48,14 @@
               </v-btn>
             </div>
             <div class="col-6">
-              <button
-                type="button"
-                class="btn-red-1 m-0 w-100 text-center"
+              <v-btn
+                large
+                depressed
+                class="w-100 text-center red white--text rounded-lg"
                 @click="dialog = false"
               >
                 <i class="fas fa-times me-1"></i> Cancel
-              </button>
+              </v-btn>
             </div>
           </div>
         </div>

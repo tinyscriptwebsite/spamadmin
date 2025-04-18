@@ -1,7 +1,13 @@
 <template>
   <v-dialog v-model="dialog" max-width="500">
     <template v-slot:activator="{ on, attrs }">
-      <a class="btn-red-1 mx-1 white--text d-inline-block" v-bind="attrs" v-on="on">
+      <v-btn
+        class="red ma-1 white--text d-inline-block rounded-lg"
+        depressed
+        large
+        v-bind="attrs"
+        v-on="on"
+      >
         <img
           src="/images/suspend-driver-icon.svg"
           alt="order"
@@ -10,7 +16,7 @@
           class="mw-100 h-auto me-1"
         />
         Suspend Driver
-      </a>
+      </v-btn>
     </template>
     <v-card class="pa-4" rounded="xl">
       <div role="document">
@@ -42,13 +48,14 @@
                 </v-btn>
               </div>
               <div class="col-6">
-                <button
-                  type="button"
-                  class="btn-red-1 m-0 w-100 text-center"
+                <v-btn
+                  depressed
+                  large
+                  class="red white--text w-100 text-center rounded-lg"
                   @click="dialog = !dialog"
                 >
                   <i class="fas fa-times me-1"></i> Cancel
-                </button>
+                </v-btn>
               </div>
             </div>
           </div>

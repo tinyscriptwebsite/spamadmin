@@ -1,9 +1,4 @@
 <template>
-  <!-- <notifications
-//       position="top right"
-//       :max="10"
-//       classes="success white--text pa-2 rounded-lg ma-1"
-//     /> -->
   <v-snackbar
     v-model="showSnackbar"
     rounded="xl"
@@ -11,6 +6,7 @@
     :color="color"
     :timeout="timer"
     top
+    right
     class="pa-4"
   >
     <h3 class="font-weight-bold text-h5">{{ message }}</h3>

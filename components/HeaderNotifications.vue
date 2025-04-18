@@ -8,7 +8,7 @@
         alt="🔔"
         class="d-block mw-100 h-auto"
       />
-      <span class="header-noti-counter">{{ counter }}</span>
+      <span v-if="counter > 0" class="header-noti-counter">{{ counter }}</span>
     </a>
     <v-navigation-drawer v-model="drawer" fixed right width="450" app>
       <div class="text-start pa-4">
@@ -112,7 +112,9 @@ export default {
   },
   watch: {
     drawer(newVal) {
-      if (newVal) this.getData();
+      if (newVal) {
+        this.getData();
+      }
     },
     selectedType(newVal) {
       this.getData();
@@ -143,20 +145,35 @@ export default {
           this.loading = false;
         });
     },
+    async makeAsRead(_id) {
+      await this.$axios({
+        url: `/api/v1/panel-notification/${_id}`,
+        method: "patch",
+        data: {
+          hasRead: true,
+        },
+      });
+    },
     getData() {
       this.loading = true;
       this.$axios({
         url: `/api/v1/panel-notification${this.selectedType}`,
         method: "get",
       })
-        .then((response) => {
+        .then(async (response) => {
           this.loading = false;
           if (response.data.status) {
             this.items = response.data.data;
             this.counter = 0;
-            this.items.map((item) => {
-              if (!item.hasRead) this.counter += 1;
-            });
+
+            await Promise.all(
+              this.items.map(async (item) => {
+                if (!item.hasRead) {
+                  this.counter += 1;
+                  this.makeAsRead(item._id);
+                }
+              })
+            );
           } else if (response.data.message) {
             this.$root.Notification.error(response.data.message);
           }

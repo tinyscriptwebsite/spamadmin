@@ -21,16 +21,16 @@
           <nuxt-link
             to="/orders/all-orders"
             title="View All Orders"
-            class="di-title-1 line-height-1"
+            class="di-title-1 blue--text line-height-1"
             >#{{ text }}</nuxt-link
           >
           <nuxt-link
             :to="`/orders/details/${data?._id}`"
             title="View Order Details"
-            class="map-pop-link-1 ms-2 line-height-1"
+            class=" map-pop-link-1 ms-2 line-height-1 blue--text"
             ><i class="fa-solid fa-up-right-from-square"></i
           ></nuxt-link>
-          <a @click="drawer = false" title="Close" class="di-closer ms-auto me-0"
+          <a @click="drawer = false" title="Close" class="di-closer ms-auto me-0 blue--text"
             ><i class="fas fa-times"></i
           ></a>
         </div>
@@ -73,7 +73,7 @@
                 <nuxt-link
                   v-if="data?.driver"
                   :to="`/staffs/drivers/details/${data?.driver?._id}`"
-                  class="text-link-1 ms-3 pt-0"
+                  class="text-link-1 ms-3 pt-0 blue--text"
                 >
                   <svg
                     width="14"
@@ -152,7 +152,7 @@
               <nuxt-link
                 v-if="data?.client"
                 :to="`/clients/details/${data?.client?._id}`"
-                class="di-text-1 text-decoration-none border-bottom border-black d-table"
+                class="di-text-1 blue--text text-decoration-none border-bottom border-black d-table"
                 ><svg
                   width="14"
                   height="10"
@@ -180,7 +180,7 @@
               >
             </div>
             <div class="di-card-2-header-right text-end">
-              <a href="javascript:" class="di-text-2 text-decoration-none"
+              <a href="javascript:" class="di-text-2 text-decoration-none blue--text"
                 ><i class="fas fa-phone me-1"></i> {{ data?.client?.phone }}</a
               >
             </div>

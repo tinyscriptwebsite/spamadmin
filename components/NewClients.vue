@@ -24,7 +24,7 @@
         :to="`/clients/details/${item._id}`"
         class="newcli-item"
       >
-        <div class="newcli-item-dp-holder">
+        <v-avatar size="40">
           <img
             v-if="item.avatar"
             :src="`http://api.spamadmin.cloud/files/${item?.avatar}`"
@@ -41,7 +41,7 @@
             height="40"
             :alt="item.fullName"
           />
-        </div>
+        </v-avatar>
         <div class="newcli-item-cntnt-holder-1">
           <p class="text-3 newcli-item-title-1">{{ item.fullName }}</p>
           <p class="newcli-item-title-2">
