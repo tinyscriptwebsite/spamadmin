@@ -77,10 +77,10 @@ export default {
         this.driverMarker.setPosition({ lat: newVal.lat, lng: newVal.lng });
       if (this.bounds) this.bounds.extend({ lat: newVal.lat, lng: newVal.lng });
 
-      if (this.map) {
-        this.updateDirections();
-        if (this.enableBounds) this.map.fitBounds(this.bounds);
-      }
+      // if (this.map) {
+      //   this.updateDirections();
+      //   if (this.enableBounds) this.map.fitBounds(this.bounds);
+      // }
     },
   },
   created() {

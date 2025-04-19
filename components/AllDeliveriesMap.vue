@@ -215,7 +215,7 @@
 
 <script>
 import grayscaleStyle from "~/utils/mapStyleConfig";
-import { mdiCircleOutline, mdiCheck, mdiPlay, mdiStop } from "@mdi/js";
+import { mdiCircleOutline, mdiCheck, mdiPlay, mdiStop, mdiConsoleLine } from "@mdi/js";
 export default {
   props: {
     driver: {
@@ -277,6 +277,7 @@ export default {
       cityPolygon: null,
       geocoder: null,
       trafficLayer: null,
+      previewsDirections: {},
     };
   },
   watch: {
@@ -485,13 +486,13 @@ export default {
     },
     async calculateAndDisplayRoute(origin, destination, order) {
       if (
-        order.activeDriverOrder[0]?.status?.includes("DELIVERED") ||
-        !order.activeDriverOrder[0]
+        order.activeDriverOrder?.status?.includes("DELIVERED") ||
+        !order.activeDriverOrder
       ) {
-        let mapHasDelivered = this.directions[order._id];
+        let mapHasDelivered = this.directions[order.directionKey];
         if (mapHasDelivered) {
-          this.directions[order._id].marker.setMap(null);
-          this.directions[order._id].directionsRenderer.setMap(null);
+          this.directions[order.directionKey].marker.setMap(null);
+          this.directions[order.directionKey].directionsRenderer.setMap(null);
           return;
         }
       } else
@@ -517,16 +518,17 @@ export default {
               <div class='rounded-xl'>
                 <p>Distance : ${info?.distance?.text}</p>
                 <p>Duration : ${info?.duration?.text}</p>
-                <p>Driver   : ${order?.driver?.fullName}</p>
-                <p>OrderId   : ${order?.activeDriverOrder[0]?.orderId}</p>
-                <p>ETA   : ${order?.activeDriverOrder[0]?.ETA}</p>
-                <p>Address   : ${order?.activeDriverOrder[0]?.address}</p>
+                <p>Driver   : ${order?.driverName}</p>
+                <p>OrderId   : ${order?.activeDriverOrder?.orderId}</p>
+                <p>ETA   : ${order?.activeDriverOrder?.ETA}</p>
+                <p>Address   : ${order?.activeDriverOrder?.address}</p>
+                <p>Destination   : ${order?.activeDriverOrder?.destination}</p>
               </div>
               `;
 
-          let mapHasRoute = this.directions[order._id];
+          let mapHasRoute = this.directions[order.directionKey];
           if (mapHasRoute) {
-            this.directions[order._id].infoWindow.setContent(newContent);
+            this.directions[order.directionKey].infoWindow.setContent(newContent);
           } else {
             var infoWindow = new google.maps.InfoWindow({
               content: newContent,
@@ -541,17 +543,16 @@ export default {
             var end = new google.maps.Marker({
               position: destination,
               map: this.map,
-              label: `#${order.activeDriverOrder[0]?.orderId}`,
+              label: `#${order.activeDriverOrder?.orderId}`,
             });
-            // this.directionsDestinations[order.activeDriverOrder[0]._id] = end;
-            if (!this.directions[order._id])
-              this.directions[order._id] = {
+            if (!this.directions[order.directionKey])
+              this.directions[order.directionKey] = {
                 directionsRenderer,
                 marker: end,
                 infoWindow: infoWindow,
               };
             else {
-              this.directions[order._id].directionsRenderer = directionsRenderer;
+              this.directions[order.directionKey].directionsRenderer = directionsRenderer;
             }
             // this.bounds.extend({ lat: destination.lat, lng: destination.lng });
 
@@ -849,17 +850,34 @@ export default {
             this.markers[driver._id].marker.setMap(this.map);
           // if (!driver?.driver?.isOnline && this.offlineIsActive)
           //   this.markers[driver._id].marker.setMap(this.map);
-
-          // if (this.enableDirections)
-          if (driver.activeDriverOrder[0] && !this.directions[driver._id]) {
+          let pd = this.previewsDirections[driver._id] + "";
+          let activeOrder = driver.activeDriverOrder[0];
+          let directionKey = `${driver._id}_${activeOrder?.destination}`;
+          let newDestination = activeOrder?.destination + "";
+          if (pd !== newDestination) {
+            let pdk = `${driver._id}_${pd}`;
+            if (this.directions[pdk]) {
+              this.directions[pdk].marker.setMap(null);
+              this.directions[pdk].directionsRenderer.setMap(null);
+              delete this.directions[pdk];
+            }
+          }
+          if (activeOrder && !this.directions[directionKey]) {
+            // 2. if update clear last direction
             this.calculateAndDisplayRoute(
               { lat: driver.lat, lng: driver.lng },
               {
-                lat: driver.activeDriverOrder[0].destinationLocation.coordinates[1],
-                lng: driver.activeDriverOrder[0].destinationLocation.coordinates[0],
+                lat: activeOrder.destinationLocation.coordinates[1],
+                lng: activeOrder.destinationLocation.coordinates[0],
               },
-              driver
+              {
+                activeDriverOrder: activeOrder,
+                directionKey: directionKey,
+                driverName: driver?.driver?.fullName,
+              }
             );
+
+            this.previewsDirections[driver._id] = activeOrder.destination;
           }
           // this.bounds.extend({ lat: driver.lat, lng: driver.lng });
           // Categorize markers

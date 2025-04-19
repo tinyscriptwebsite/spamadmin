@@ -40,6 +40,7 @@
                       body.address = e;
                     }
                   "
+                  @updateT="afterUpdateT"
                 />
               </div>
             </div>
@@ -59,6 +60,7 @@
                 <label class="fw-medium opacity-50 mb-1" for="">Postal Code</label>
                 <auto-complete-google
                   id="postalCode"
+                  :defaultValue="body.postalCode"
                   placeholder="Enter your zip code"
                   @update="
                     (e) => {
@@ -346,6 +348,11 @@ export default {
     };
   },
   methods: {
+    afterUpdateT(e) {
+      // console.log(e);
+      this.body.city = e.city;
+      this.body.postalCode = e.name;
+    },
     submit() {
       this.loading = true;
       this.$axios({

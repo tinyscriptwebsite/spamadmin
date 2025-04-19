@@ -27,10 +27,13 @@
           <nuxt-link
             :to="`/orders/details/${data?._id}`"
             title="View Order Details"
-            class=" map-pop-link-1 ms-2 line-height-1 blue--text"
+            class="map-pop-link-1 ms-2 line-height-1 blue--text"
             ><i class="fa-solid fa-up-right-from-square"></i
           ></nuxt-link>
-          <a @click="drawer = false" title="Close" class="di-closer ms-auto me-0 blue--text"
+          <a
+            @click="drawer = false"
+            title="Close"
+            class="di-closer ms-auto me-0 blue--text"
             ><i class="fas fa-times"></i
           ></a>
         </div>
@@ -185,51 +188,19 @@
               >
             </div>
           </div>
-          <p class="di-text-2 mt-1 d-flex align-items-start w-100 oi-cl-loc">
-            {{ data?.address }}
-            <!-- <a href="javascript:" class="ms-auto me-0 d-inline oi-cl-loc-editor"
-              ><i class="fas fa-pencil"></i
-            ></a> -->
-          </p>
-          <div class="d-none w-100" id="oi-cl-loc-edit">
-            <input
-              type="text"
-              class="form-control shadow-none border-dark"
-              value=""
-              style="font-size: 14px"
-            />
-            <button class="btn-green-1 submit-oi-cl-loc-btn d-inline ms-2">
-              <i class="fas fa-check"></i>
-            </button>
-          </div>
+          <patch-order-destination
+            v-if="data"
+            :id="data._id"
+            :currentPostalCode="`${data.address} - (${data?.destination})`"
+            @update="getData()"
+          />
           <div class="di-quick-stats mt-2 row gx-2 text-left">
-            <div class="col-4">
-              <div class="di-quick-stat-col position-relative">
-                <p class="di-qs-title-1">Order Quantity</p>
-                <p class="di-qs-text-1 oi-oq-quantity">
-                  {{ data?.orderQuantity }}<span class="oi-oq-measure">gm</span>
-                </p>
-                <!-- <div class="oi-oq-changer d-none">
-                  <div class="input-group">
-                    <input
-                      type="text"
-                      class="form-control shadow-none px-1"
-                      aria-label="Quantity"
-                    />
-                    <select
-                      class="form-select shadow-none py-1 ps-1 pe-2 oi-oq-measure-dropdown"
-                      aria-label="Measure"
-                    >
-                      <option value="gm" selected="">gm</option>
-                      <option value="kg">kg</option>
-                    </select>
-                  </div>
-                </div> -->
-                <!-- <a href="javascript:" class="oi-oq-editor"
-                  ><i class="fas fa-pencil"></i
-                ></a> -->
-              </div>
-            </div>
+            <edit-order-quantity
+              v-if="data"
+              @update="getData()"
+              :id="data._id"
+              :initValue="data.orderQuantity"
+            />
             <div class="col-4">
               <div class="di-quick-stat-col">
                 <p class="di-qs-title-1">Order Amount</p>
@@ -357,13 +328,15 @@
               </div>
             </div>
           </div>
-          <cancel-order
-            v-if="
-              !data?.status.includes('CANCELLED') && !data?.status.includes('DELIVERED')
-            "
-            :id="data?._id"
-            @update="afterCancelOrder"
-          />
+          <div class="mt-5">
+            <cancel-order
+              v-if="
+                !data?.status.includes('CANCELLED') && !data?.status.includes('DELIVERED')
+              "
+              :id="data?._id"
+              @update="afterCancelOrder"
+            />
+          </div>
         </div>
         <!-- {{ data?.status }} -->
         <driver-directions
