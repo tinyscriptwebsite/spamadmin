@@ -31,7 +31,7 @@
       </div>
 
       <!-- MAP -->
-      <all-deliveries-map
+      <all-deliveries-map-v1
         v-if="date"
         :driver="driver"
         :postalCode="postalCodes"

@@ -47,9 +47,9 @@
               <p class="white--text text-left">{{ personState }}</p>
             </div>
           </div>
-          <a class="chat-closer" @click="drawer = false" title="Close"
-            ><i class="fas fa-long-arrow-right"></i
-          ></a>
+          <a class="chat-closer" @click="drawer = false" title="Close">
+            <v-icon color="white">mdi-arrow-right</v-icon>
+          </a>
         </div>
         <loading-card v-if="loading" />
         <div v-else class="chat-slider-body" ref="chatBody">
