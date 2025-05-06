@@ -148,6 +148,9 @@
           style="max-height: 75vh !important; min-height: 75vh !important; overflow: auto"
           ref="chatBody"
         >
+          <v-card-subtitle v-if="getMessagesList.length === 0"
+            >There is no item to show</v-card-subtitle
+          >
           <div
             v-for="(group, groupIndex) in getMessagesList"
             :key="`group_${group}_${groupIndex}`"

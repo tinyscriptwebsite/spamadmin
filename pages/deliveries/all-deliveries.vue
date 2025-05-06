@@ -4,7 +4,7 @@
       <div class="col-3 mb-4">
         <div class="form-group h-100">
           <LazyHydrate when-idle>
-            <DatepickerComponent :defaultItem="0" @update="afterUpdateDate" />
+            <DatePickerMap :defaultItem="0" @update="afterUpdateDate" />
           </LazyHydrate>
         </div>
       </div>
@@ -40,6 +40,7 @@
         :updateMapContent="updateMapContent"
         @openChat="openChat"
         @openOrder="openOrder"
+        :showDriver="date.showDriver"
       />
       <div class="col-12">
         <div class="card rounded-4 p-3 h-100">
@@ -225,7 +226,7 @@ export default {
   layout: "dashboard",
   components: {
     LazyHydrate,
-    DatepickerComponent: () => import("~/components/DatepickerComponent.vue"),
+    DatePickerMap: () => import("~/components/DatePickerMap.vue"),
     CitySelector: () => import("~/components/CitySelector.vue"),
     PostalCodeListSelector: () => import("~/components/PostalCodeListSelector.vue"),
     UserSelector: () => import("~/components/UserSelector.vue"),

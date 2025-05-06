@@ -6,18 +6,11 @@
     max-height="100"
   >
     <v-progress-circular indeterminate />
-    <p class="mx-5">{{ text }}</p>
   </v-card>
 </template>
 
 <script>
 export default {
-  props: {
-    text: {
-      type: String,
-      default: "",
-    },
-  },
   data() {
     return {
       dialog: false,

@@ -1,11 +1,8 @@
 <template>
   <v-dialog v-model="dialog" fullscreen>
     <template v-slot:activator="{ on, attrs }">
-      <a
-        v-bind="attrs"
-        v-on="on"
-        class="btn-blue-1 text-decoration-none d-table ms-auto white--text"
-        ><i class="fas fa-plus me-1"></i> Create Order</a
+      <v-btn large depressed v-bind="attrs" v-on="on" class="blue d-table ms-auto white--text rounded-lg"
+        ><i class="fas fa-plus me-1"></i> Create Order</v-btn
       >
     </template>
     <v-card class="pa-10" rounded="xl">

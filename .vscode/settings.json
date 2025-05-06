@@ -9,6 +9,7 @@
     "cntnt",
     "conv",
     "cust",
+    "dashchartstat",
     "daterangepicker",
     "discountry",
     "disd",
@@ -44,7 +45,8 @@
     "userstatus",
     "vuedraggable",
     "WDDF",
-    "xaxis"
+    "xaxis",
+    "yaxis"
   ],
   "vue3snippets.enable-compile-vue-file-on-did-save-code": false
 }

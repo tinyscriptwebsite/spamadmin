@@ -1,17 +1,10 @@
 <template>
   <div>
-    <div class="row gx-3">
-      <div class="col-3 mb-3">
-        <div class="form-group h-100">
-          <datepicker-component />
-        </div>
-      </div>
-      <div class="col-2 mb-3 ms-auto">
-        <div class="form-group h-100">
-          <user-selector />
-        </div>
-      </div>
-      <div class="col-2 mb-3">
+    <div class="d-flex align-center justify-space-between mb-3">
+      <datepicker-component />
+      <div class="d-flex align-center justify-space-between">
+        <user-selector />
+        <v-divider vertical class="px-1" />
         <add-driver @update="getData" />
       </div>
     </div>

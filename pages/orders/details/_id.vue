@@ -53,7 +53,8 @@
           <a
             class="btn-blue-1 me-1 d-inline-block white--text"
             @click="showAverage = !showAverage"
-            ><img
+          >
+            <img
               src="/images/orders-icon-1.webp"
               alt="order"
               width="16"
@@ -62,7 +63,7 @@
             />
             {{ showAverage ? "Hide" : "View" }} Average Orders</a
           >
-          <div class="form-group">
+          <div class="mt-1">
             <datepicker-component />
           </div>
         </div>

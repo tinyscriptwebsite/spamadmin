@@ -1,0 +1,59 @@
+<template>
+  <div
+    :class="{
+      'map-holder-1-info-holder-2-item mb-1 dr-on-map-toggle-1 ': true,
+      active: onlineIsActive,
+    }"
+    @click="toggleOnlineMarkers"
+  >
+    <div class="map-holder-1-info-holder-2-item-dp-holder">
+      <img
+        v-if="!onlineIsActive"
+        src="/images/online-icon-1.webp"
+        width="40"
+        height="40"
+        alt="online"
+        class="d-block mw-100 h-auto me-3"
+      />
+      <img
+        v-else
+        src="/images/online-icon-1-bright.webp"
+        width="40"
+        height="40"
+        alt="online"
+        class="d-block mw-100 h-auto me-3"
+      />
+    </div>
+    <div class="map-holder-1-info-holder-2-item-cntn-holder">
+      <p class="fw-semibold">
+        Online <strong class="fw-extrabold">{{ total }}</strong>
+      </p>
+    </div>
+  </div>
+</template>
+
+<script>
+export default {
+  props: {
+    total: {
+      type: Number,
+      default: 0,
+    },
+  },
+  data() {
+    return {
+      onlineIsActive: true,
+    };
+  },
+  watch: {
+    onlineIsActive(newVal) {
+      this.$emit("toggle", newVal);
+    },
+  },
+  methods: {
+    toggleOnlineMarkers() {
+      this.onlineIsActive = !this.onlineIsActive;
+    },
+  },
+};
+</script>

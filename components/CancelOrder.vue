@@ -1,8 +1,13 @@
 <template>
   <v-dialog v-model="dialog" max-width="450">
     <template v-slot:activator="{ on, attrs }">
-      <a v-bind="attrs" v-on="on" class="btn-red-1 d-inline-block me-1 my-1 white--text"
-        >Cancel Order</a
+      <v-btn
+        large
+        v-bind="attrs"
+        v-on="on"
+        class="red rounded-lg my-1 white--text"
+        depressed
+        >Cancel Order</v-btn
       >
     </template>
     <v-card class="pa-4">
@@ -43,13 +48,14 @@
               </v-btn>
             </div>
             <div class="col-6">
-              <button
-                type="button"
-                class="btn-red-1 m-0 w-100 text-center"
+              <v-btn
+                depressed
+                class="red white--text w-100 text-center rounded-lg"
+                large
                 @click="dialog = false"
               >
                 <i class="fas fa-times me-1"></i> No
-              </button>
+              </v-btn>
             </div>
           </div>
         </div>
@@ -88,7 +94,7 @@ export default {
           this.loading = false;
           if (response.data.status) {
             this.dialog = false;
-            this.$emit('update')
+            this.$emit("update");
           } else if (response.data.message)
             this.$root.Notification.error(response.data.message);
         })

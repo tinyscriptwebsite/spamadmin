@@ -123,10 +123,15 @@ export default {
   },
   watch: {
     date(newVal) {
+      let position = -1;
+      this.items.forEach((item, index) => {
+        if (item.item.title === newVal.title) position = index;
+      });
       this.active = newVal.title;
       this.$emit("update", {
         start: newVal.value.start._d,
         end: newVal.value.end._d,
+        position,
       });
     },
   },

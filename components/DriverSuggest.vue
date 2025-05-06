@@ -57,6 +57,11 @@
                       >Available</span
                     >
                     <span
+                      v-else-if="data.item.status === 'NoCapacity'"
+                      class="badge badge-orange-1 ms-2"
+                      >NoCapacity</span
+                    >
+                    <span
                       v-else-if="data.item.status === 'Unavailable'"
                       class="badge badge-red-1 ms-2"
                       >Unavailable</span

@@ -25,6 +25,36 @@ body {
   display: flex;
   flex-wrap: wrap;
 }
+
+::-webkit-scrollbar {
+  width: 0.2rem;
+  height: 0.2rem;
+  direction: rtl;
+  overflow: auto;
+}
+::-webkit-scrollbar-track {
+  background-color: #d4d3d3;
+  margin-top: 15px;
+  margin-bottom: 15px;
+  border-radius: 20px;
+}
+::-webkit-scrollbar-thumb {
+  background-color: #787878;
+  margin-top: 15px;
+  margin-bottom: 15px;
+  border-radius: 20px;
+}
+.hide-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+.blurry {
+  backdrop-filter: blur(30px);
+  background-color: #6c8fd360 !important;
+}
+
 .font-montserrat {
   font-family: "Montserrat", serif !important;
 }
