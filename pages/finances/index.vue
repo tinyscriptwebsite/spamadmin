@@ -17,12 +17,7 @@
               </p>
             </div>
             <div class="col-3 text-end">
-              <a
-                href="javascript:"
-                class="text-link-1 ao-analytics-opener opacity-75"
-                data-id="#tr-timeline"
-                >View</a
-              >
+              <a href="javascript:" class="text-link-1 ao-analytics-opener opacity-75" data-id="#tr-timeline">View</a>
             </div>
           </div>
           <div class="card-body-1 row align-items-center">
@@ -42,12 +37,7 @@
               <p class="card-header-text-1 text-dark mb-2">Total Expenses</p>
             </div>
             <div class="col-3 text-end">
-              <a
-                href="javascript:"
-                class="text-link-1 ao-analytics-opener opacity-75"
-                data-id="#te-timeline"
-                >View</a
-              >
+              <a href="javascript:" class="text-link-1 ao-analytics-opener opacity-75" data-id="#te-timeline">View</a>
             </div>
           </div>
           <div class="card-body-1 row align-items-center">
@@ -67,12 +57,7 @@
               <p class="card-header-text-1 text-dark mb-2">Gross Profit</p>
             </div>
             <div class="col-3 text-end">
-              <a
-                href="javascript:"
-                class="text-link-1 ao-analytics-opener opacity-75"
-                data-id="#gp-timeline"
-                >View</a
-              >
+              <a href="javascript:" class="text-link-1 ao-analytics-opener opacity-75" data-id="#gp-timeline">View</a>
             </div>
           </div>
           <div class="card-body-1 row align-items-center">
@@ -92,12 +77,7 @@
               <p class="card-header-text-1 text-dark mb-2">Net Profit</p>
             </div>
             <div class="col-3 text-end">
-              <a
-                href="javascript:"
-                class="text-link-1 ao-analytics-opener opacity-75"
-                data-id="#np-timeline"
-                >View</a
-              >
+              <a href="javascript:" class="text-link-1 ao-analytics-opener opacity-75" data-id="#np-timeline">View</a>
             </div>
           </div>
           <div class="card-body-1 row align-items-center">
@@ -119,12 +99,7 @@
               </p>
             </div>
             <div class="col-3 text-end">
-              <a
-                href="javascript:"
-                class="text-link-1 ao-analytics-opener opacity-75"
-                data-id="#ic-timeline"
-                >View</a
-              >
+              <a href="javascript:" class="text-link-1 ao-analytics-opener opacity-75" data-id="#ic-timeline">View</a>
             </div>
           </div>
           <div class="card-body-1 row align-items-center">
@@ -146,12 +121,7 @@
               </p>
             </div>
             <div class="col-3 text-end">
-              <a
-                href="javascript:"
-                class="text-link-1 ao-analytics-opener opacity-75"
-                data-id="#pq-timeline"
-                >View</a
-              >
+              <a href="javascript:" class="text-link-1 ao-analytics-opener opacity-75" data-id="#pq-timeline">View</a>
             </div>
           </div>
           <div class="card-body-1 row align-items-center">
@@ -173,12 +143,7 @@
               </p>
             </div>
             <div class="col-3 text-end">
-              <a
-                href="javascript:"
-                class="text-link-1 ao-analytics-opener opacity-75"
-                data-id="#sa-timeline"
-                >View</a
-              >
+              <a href="javascript:" class="text-link-1 ao-analytics-opener opacity-75" data-id="#sa-timeline">View</a>
             </div>
           </div>
           <div class="card-body-1 row align-items-center">
@@ -200,12 +165,7 @@
               </p>
             </div>
             <div class="col-3 text-end">
-              <a
-                href="javascript:"
-                class="text-link-1 ao-analytics-opener opacity-75"
-                data-id="#sq-timeline"
-                >View</a
-              >
+              <a href="javascript:" class="text-link-1 ao-analytics-opener opacity-75" data-id="#sq-timeline">View</a>
             </div>
           </div>
           <div class="card-body-1 row align-items-center">
@@ -225,12 +185,7 @@
               <p class="card-header-text-1 text-dark mb-2">Total Collection</p>
             </div>
             <div class="col-3 text-end">
-              <a
-                href="javascript:"
-                class="text-link-1 ao-analytics-opener opacity-75"
-                data-id="#tc-timeline"
-                >View</a
-              >
+              <a href="javascript:" class="text-link-1 ao-analytics-opener opacity-75" data-id="#tc-timeline">View</a>
             </div>
           </div>
           <div class="card-body-1 row align-items-center">
@@ -250,12 +205,7 @@
               <p class="card-header-text-1 text-dark mb-2">Driver Cost</p>
             </div>
             <div class="col-3 text-end">
-              <a
-                href="javascript:"
-                class="text-link-1 ao-analytics-opener opacity-75"
-                data-id="#dc-timeline"
-                >View</a
-              >
+              <a href="javascript:" class="text-link-1 ao-analytics-opener opacity-75" data-id="#dc-timeline">View</a>
             </div>
           </div>
           <div class="card-body-1 row align-items-center">
@@ -275,12 +225,7 @@
               <p class="card-header-text-1 text-dark mb-2">Dispatcher Cost</p>
             </div>
             <div class="col-3 text-end">
-              <a
-                href="javascript:"
-                class="text-link-1 ao-analytics-opener opacity-75"
-                data-id="#dc2-timeline"
-                >View</a
-              >
+              <a href="javascript:" class="text-link-1 ao-analytics-opener opacity-75" data-id="#dc2-timeline">View</a>
             </div>
           </div>
           <div class="card-body-1 row align-items-center">
@@ -300,12 +245,7 @@
               <p class="card-header-text-1 text-dark mb-2">Subscription Cost</p>
             </div>
             <div class="col-3 text-end">
-              <a
-                href="javascript:"
-                class="text-link-1 ao-analytics-opener opacity-75"
-                data-id="#sc-timeline"
-                >View</a
-              >
+              <a href="javascript:" class="text-link-1 ao-analytics-opener opacity-75" data-id="#sc-timeline">View</a>
             </div>
           </div>
           <div class="card-body-1 row align-items-center">
@@ -327,7 +267,7 @@
   </div>
 </template>
 
-<script>
+<!-- <script>
 export default {
   layout: 'dashboard',
   beforeCreate() {
@@ -475,6 +415,199 @@ export default {
       );
       financechart1.render();
     }
+  },
+};
+</script> -->
+
+<script>
+export default {
+  layout: 'dashboard',
+  data() {
+    // Get current date
+    const today = new Date();
+
+    // First day of current month
+    const start = new Date(today.getFullYear(), today.getMonth(), 1);
+    // Last day of current month
+    const end = new Date(today.getFullYear(), today.getMonth() + 1, 0);
+    return {
+      start: `${start.getFullYear()}-${(start.getMonth() + 1)
+        .toString()
+        .padStart(2, '0')}-${start.getDate().toString().padStart(2, '0')}`,
+
+      end: `${end.getFullYear()}-${(end.getMonth() + 1)
+        .toString()
+        .padStart(2, '0')}-${end.getDate().toString().padStart(2, '0')}`,
+      financechart1: null,
+      financechart1options: {
+        series: [
+          {
+            name: 'Total Receivable',
+            data: [
+              28, 19, 33, 36, 32, 45, 29, 34, 30, 40, 25, 31, 38, 24, 26, 37,
+              29, 35, 39, 32, 36, 27, 41, 28, 33, 29, 42, 30, 34, 32,
+            ],
+          },
+          {
+            name: 'Total Expenses',
+            data: [
+              12, 15, 17, 13, 19, 11, 18, 16, 14, 10, 21, 13, 17, 14, 19, 12,
+              11, 15, 13, 16, 20, 18, 12, 14, 11, 15, 14, 18, 12, 16,
+            ],
+          },
+          {
+            name: 'Gross Profit',
+            data: [
+              20, 21, 24, 25, 22, 23, 27, 28, 24, 26, 30, 22, 29, 23, 25, 28,
+              20, 24, 27, 29, 22, 30, 23, 21, 26, 29, 28, 22, 24, 27,
+            ],
+          },
+          {
+            name: 'Net Profit',
+            data: [
+              10, 12, 14, 13, 15, 18, 11, 13, 17, 16, 15, 14, 18, 12, 16, 17,
+              11, 19, 12, 14, 15, 13, 17, 16, 14, 15, 19, 12, 14, 16,
+            ],
+          },
+          {
+            name: 'Purchased Inventory Cost',
+            data: [
+              20, 18, 22, 23, 21, 24, 25, 27, 26, 28, 30, 29, 25, 27, 24, 28,
+              26, 25, 30, 24, 28, 29, 27, 21, 26, 25, 23, 27, 22, 24,
+            ],
+          },
+          {
+            name: 'Driver Cost',
+            data: [
+              15, 12, 16, 18, 14, 17, 13, 19, 11, 16, 12, 15, 14, 18, 12, 13,
+              19, 11, 17, 16, 12, 18, 15, 14, 17, 13, 19, 15, 11, 16,
+            ],
+          },
+          {
+            name: 'Dispatcher Cost',
+            data: [
+              22, 23, 25, 24, 27, 30, 26, 28, 27, 23, 22, 26, 29, 24, 27, 28,
+              26, 30, 25, 27, 29, 24, 23, 30, 22, 28, 29, 25, 27, 30,
+            ],
+          },
+          {
+            name: 'Subscription Cost',
+            data: [
+              10, 12, 15, 13, 17, 11, 18, 14, 19, 10, 16, 11, 13, 19, 15, 12,
+              14, 13, 10, 11, 14, 15, 18, 13, 16, 10, 17, 19, 12, 11,
+            ],
+          },
+          {
+            name: 'Total Collection',
+            data: [
+              30, 28, 31, 33, 29, 35, 27, 32, 30, 33, 29, 36, 28, 30, 27, 33,
+              34, 28, 32, 29, 36, 27, 35, 30, 34, 29, 33, 28, 32, 31,
+            ],
+          },
+          {
+            name: 'Inventory Sold Amount',
+            data: [
+              22, 24, 28, 29, 26, 25, 23, 30, 27, 28, 24, 26, 27, 25, 29, 22,
+              30, 28, 24, 25, 29, 30, 28, 27, 25, 22, 30, 29, 24, 27,
+            ],
+          },
+          {
+            name: 'Purchased Inventory Quantity',
+            data: [
+              15, 16, 12, 18, 19, 13, 14, 17, 16, 18, 12, 15, 13, 19, 17, 16,
+              14, 15, 12, 19, 16, 17, 18, 15, 14, 16, 13, 17, 19, 18,
+            ],
+          },
+          {
+            name: 'Inventory Sold Quantity',
+            data: [
+              10, 11, 14, 12, 15, 17, 13, 18, 14, 16, 19, 11, 15, 14, 18, 12,
+              13, 19, 15, 17, 12, 10, 11, 14, 16, 15, 18, 13, 19, 11,
+            ],
+          },
+        ], // empty initially
+        chart: {
+          height: 500,
+          type: 'line',
+          zoom: { enabled: true },
+          toolbar: { show: false },
+          animations: { enabled: false },
+        },
+        colors: [
+          '#0066FF', '#F47820', '#4CAF50', '#006838', '#F9C06C',
+          '#4FB2F9', '#FE5C73', '#16DBAA', '#FFC107', '#8C9018',
+          '#B78876', '#EB001B',
+        ],
+        dataLabels: { enabled: false },
+        stroke: { curve: 'straight', width: 3, lineCap: 'round' },
+        markers: { size: 5 },
+        xaxis: {
+          categories: [
+            1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19,
+            20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30,
+          ],
+        },
+        legend: {
+          position: 'top',
+          horizontalAlign: 'center',
+          markers: { size: 9, shape: 'square' },
+          itemMargin: { horizontal: 10, vertical: 5 },
+          fontFamily: 'Montserrat, serif',
+          fontSize: '15px',
+          fontWeight: 500,
+          labels: { colors: '#3F4753' },
+        },
+      },
+    };
+  },
+  beforeCreate() {
+    this.$store.commit('page/updateTitle', 'Finances');
+  },
+  methods: {
+    // Define the afterUpdateDate method to capture the selected date
+    afterUpdateDate: async function (selectedDate) {
+      console.log('Selected date:', selectedDate);
+
+      // Assuming selectedDate is a string or Date object, format it accordingly.
+      // const formattedDate = new Date(selectedDate); // convert to Date object if needed
+      // console.log(formattedDate)
+      // Assuming you want to create a start and end date for the selected date:
+      const start = new Date(selectedDate.start);
+      const end = new Date(selectedDate.end);
+
+      // Set the start and end dates
+      start.setHours(0, 0, 0, 0); // Set start time to midnight (00:00)
+      end.setHours(23, 59, 59, 999); // Set end time to 23:59:59 (last moment of the day)
+
+      // Format the dates into YYYY-MM-DD format
+      this.start = this.formatDate(start);
+      this.end = this.formatDate(end);
+      // You can now use startDate and endDate in your component or send them to the backend
+      if (process.client) {
+        const ApexCharts = require('apexcharts');
+        try {
+          const { data } = await this.$axios.get(`/api/v1/finances?start=${this.start}&end=${this.end}`,);
+          this.financechart1options.series = this.financechart1options.series;
+          this.financechart1options.xaxis.categories = this.financechart1options.xaxis.categories
+
+          this.financechart1 = new ApexCharts(
+            document.querySelector('#financechart1'),
+            this.financechart1options
+          );
+          this.financechart1.render();
+        } catch (error) {
+          console.error('Failed to fetch finance chart data:', error);
+        }
+      }
+    },
+
+    // Helper method to format date to YYYY-MM-DD format
+    formatDate(date) {
+      const year = date.getFullYear();
+      const month = (date.getMonth() + 1).toString().padStart(2, '0');
+      const day = date.getDate().toString().padStart(2, '0');
+      return `${year}-${month}-${day}`;
+    },
   },
 };
 </script>

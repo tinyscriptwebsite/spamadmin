@@ -12,20 +12,15 @@
               <p class="card-header-text-1 text-dark mb-0">Purchased Inventory Cost</p>
             </div>
             <div class="col-3 text-end">
-              <a
-                href="javascript:"
-                class="text-link-1 ao-analytics-opener opacity-75"
-                data-id="#ic-timeline"
-                >View</a
-              >
+              <a href="javascript:" class="text-link-1 ao-analytics-opener opacity-75" data-id="#ic-timeline">View</a>
             </div>
           </div>
           <div class="card-body-1 row align-items-center">
             <div class="col-9">
-              <p class="title-1">$500</p>
+              <p class="title-1">${{ inventory.purchasedCost }}</p>
             </div>
             <div class="col-3 text-end">
-              <p class="card-header-text-2 text-green-1">+22%</p>
+              <p class="card-header-text-2 text-green-1">{{ inventory.purchasedCostGrowth }}%</p>
             </div>
           </div>
         </div>
@@ -39,20 +34,15 @@
               </p>
             </div>
             <div class="col-3 text-end">
-              <a
-                href="javascript:"
-                class="text-link-1 ao-analytics-opener opacity-75"
-                data-id="#pq-timeline"
-                >View</a
-              >
+              <a href="javascript:" class="text-link-1 ao-analytics-opener opacity-75" data-id="#pq-timeline">View</a>
             </div>
           </div>
           <div class="card-body-1 row align-items-center">
             <div class="col-9">
-              <p class="title-1">2 kg</p>
+              <p class="title-1">{{ inventory.purchasedQuantity }}</p>
             </div>
             <div class="col-3 text-end">
-              <p class="card-header-text-2 text-green-1">+22%</p>
+              <p class="card-header-text-2 text-green-1">{{ inventory.purchasedQuantityGrowth }}%</p>
             </div>
           </div>
         </div>
@@ -64,20 +54,15 @@
               <p class="card-header-text-1 text-dark mb-0">Inventory Sold Amount</p>
             </div>
             <div class="col-3 text-end">
-              <a
-                href="javascript:"
-                class="text-link-1 ao-analytics-opener opacity-75"
-                data-id="#sa-timeline"
-                >View</a
-              >
+              <a href="javascript:" class="text-link-1 ao-analytics-opener opacity-75" data-id="#sa-timeline">View</a>
             </div>
           </div>
           <div class="card-body-1 row align-items-center">
             <div class="col-9">
-              <p class="title-1">$4,000</p>
+              <p class="title-1">${{ inventory.soldAmount }}</p>
             </div>
             <div class="col-3 text-end">
-              <p class="card-header-text-2 text-green-1">+22%</p>
+              <p class="card-header-text-2 text-green-1">{{ inventory.soldAmountGrowth }}%</p>
             </div>
           </div>
         </div>
@@ -89,20 +74,15 @@
               <p class="card-header-text-1 text-dark mb-0">Inventory Sold Quantity</p>
             </div>
             <div class="col-3 text-end">
-              <a
-                href="javascript:"
-                class="text-link-1 ao-analytics-opener opacity-75"
-                data-id="#sq-timeline"
-                >View</a
-              >
+              <a href="javascript:" class="text-link-1 ao-analytics-opener opacity-75" data-id="#sq-timeline">View</a>
             </div>
           </div>
           <div class="card-body-1 row align-items-center">
             <div class="col-9">
-              <p class="title-1">2 kg</p>
+              <p class="title-1">{{ inventory.soldQuantity }}</p>
             </div>
             <div class="col-3 text-end">
-              <p class="card-header-text-2 text-green-1">+22%</p>
+              <p class="card-header-text-2 text-green-1">{{ inventory.soldQuantityGrowth }}%</p>
             </div>
           </div>
         </div>
@@ -110,36 +90,20 @@
       <div class="col-4 mb-3">
         <div class="card rounded-4 p-3">
           <div class="card-header-1 row">
-            <div
-              class="card-header-img-holder col-6 d-inline-flex align-items-center flex-wrap"
-            >
+            <div class="card-header-img-holder col-6 d-inline-flex align-items-center flex-wrap">
               <p class="card-header-text-1 text-green-1 mb-2 d-block w-100">In Stock</p>
-              <img
-                src="/images/inventory-icon-1.webp"
-                width="40"
-                height="40"
-                alt="In Stock"
-                class="d-block mw-100 h-auto"
-              />
-              <p class="title-1 ms-3 text-green-1">245 kg</p>
+              <img src="/images/inventory-icon-1.webp" width="40" height="40" alt="In Stock"
+                class="d-block mw-100 h-auto" />
+              <p class="title-1 ms-3 text-green-1">{{ inventory.inStock }}</p>
             </div>
             <div class="card-header-cntnt-holder col-6 text-end">
-              <a
-                href="javascript:"
+              <a href="javascript:"
                 class="d-table ms-auto me-0 text-link-1 opacity-75 ao-analytics-opener border-0 mb-1"
-                data-id="#is-charts"
-                ><i class="fas fa-chart-simple me-1"></i> Analytics</a
-              >
-              <a
-                href="view-inventory.php"
-                class="d-table ms-auto me-0 text-link-1 opacity-75 border-0 mb-1"
-                ><i class="fas fa-triangle-exclamation me-1"></i> Low Stock Alert: 30kg</a
-              >
-              <a
-                href="in-stock-products.php"
-                class="d-table ms-auto me-0 text-link-1 opacity-75 border-0"
-                ><i class="fas fa-eye me-1"></i> View Products</a
-              >
+                data-id="#is-charts"><i class="fas fa-chart-simple me-1"></i> Analytics</a>
+              <a href="view-inventory.php" class="d-table ms-auto me-0 text-link-1 opacity-75 border-0 mb-1"><i
+                  class="fas fa-triangle-exclamation me-1"></i> Low Stock Alert: 30kg</a>
+              <a href="in-stock-products.php" class="d-table ms-auto me-0 text-link-1 opacity-75 border-0"><i
+                  class="fas fa-eye me-1"></i> View Products</a>
             </div>
           </div>
         </div>
@@ -147,36 +111,20 @@
       <div class="col-4 mb-3">
         <div class="card rounded-4 p-3">
           <div class="card-header-1 row">
-            <div
-              class="card-header-img-holder col-6 d-inline-flex align-items-center flex-wrap"
-            >
+            <div class="card-header-img-holder col-6 d-inline-flex align-items-center flex-wrap">
               <p class="card-header-text-1 text-orange-1 mb-2 d-block w-100">Low Stock</p>
-              <img
-                src="/images/inventory-icon-2.webp"
-                width="40"
-                height="40"
-                alt="Low Stock"
-                class="d-block mw-100 h-auto"
-              />
-              <p class="title-1 ms-3 text-orange-1">40 kg</p>
+              <img src="/images/inventory-icon-2.webp" width="40" height="40" alt="Low Stock"
+                class="d-block mw-100 h-auto" />
+              <p class="title-1 ms-3 text-orange-1">{{ inventory.lowStock }}</p>
             </div>
             <div class="card-header-cntnt-holder col-6 text-end">
-              <a
-                href="javascript:"
+              <a href="javascript:"
                 class="d-table ms-auto me-0 text-link-1 opacity-75 ao-analytics-opener border-0 mb-1"
-                data-id="#ls-charts"
-                ><i class="fas fa-chart-simple me-1"></i> Analytics</a
-              >
-              <a
-                href="view-inventory.php"
-                class="d-table ms-auto me-0 text-link-1 opacity-75 border-0 mb-1"
-                ><i class="fas fa-triangle-exclamation me-1"></i> Low Stock Alert: 30kg</a
-              >
-              <a
-                href="low-stock-products.php"
-                class="d-table ms-auto me-0 text-link-1 opacity-75 border-0"
-                ><i class="fas fa-eye me-1"></i> View Products</a
-              >
+                data-id="#ls-charts"><i class="fas fa-chart-simple me-1"></i> Analytics</a>
+              <a href="view-inventory.php" class="d-table ms-auto me-0 text-link-1 opacity-75 border-0 mb-1"><i
+                  class="fas fa-triangle-exclamation me-1"></i> Low Stock Alert: 30kg</a>
+              <a href="low-stock-products.php" class="d-table ms-auto me-0 text-link-1 opacity-75 border-0"><i
+                  class="fas fa-eye me-1"></i> View Products</a>
             </div>
           </div>
         </div>
@@ -184,36 +132,20 @@
       <div class="col-4 mb-3">
         <div class="card rounded-4 p-3">
           <div class="card-header-1 row">
-            <div
-              class="card-header-img-holder col-6 d-inline-flex align-items-center flex-wrap"
-            >
+            <div class="card-header-img-holder col-6 d-inline-flex align-items-center flex-wrap">
               <p class="card-header-text-1 text-red-1 mb-2 d-block w-100">Out of Stock</p>
-              <img
-                src="/images/inventory-icon-3.webp"
-                width="40"
-                height="40"
-                alt="Out of Stock"
-                class="d-block mw-100 h-auto"
-              />
-              <p class="title-1 ms-3 text-red-1">0 kg</p>
+              <img src="/images/inventory-icon-3.webp" width="40" height="40" alt="Out of Stock"
+                class="d-block mw-100 h-auto" />
+              <p class="title-1 ms-3 text-red-1">{{ inventory.outOfStock }}</p>
             </div>
             <div class="card-header-cntnt-holder col-6 text-end">
-              <a
-                href="javascript:"
+              <a href="javascript:"
                 class="d-table ms-auto me-0 text-link-1 opacity-75 ao-analytics-opener border-0 mb-1"
-                data-id="#os-charts"
-                ><i class="fas fa-chart-simple me-1"></i> Analytics</a
-              >
-              <a
-                href="view-inventory.php"
-                class="d-table ms-auto me-0 text-link-1 opacity-75 border-0 mb-1"
-                ><i class="fas fa-triangle-exclamation me-1"></i> Low Stock Alert: 30kg</a
-              >
-              <a
-                href="out-stock-products.php"
-                class="d-table ms-auto me-0 text-link-1 opacity-75 border-0"
-                ><i class="fas fa-eye me-1"></i> View Products</a
-              >
+                data-id="#os-charts"><i class="fas fa-chart-simple me-1"></i> Analytics</a>
+              <a href="view-inventory.php" class="d-table ms-auto me-0 text-link-1 opacity-75 border-0 mb-1"><i
+                  class="fas fa-triangle-exclamation me-1"></i> Low Stock Alert: 30kg</a>
+              <a href="out-stock-products.php" class="d-table ms-auto me-0 text-link-1 opacity-75 border-0"><i
+                  class="fas fa-eye me-1"></i> View Products</a>
             </div>
           </div>
         </div>
@@ -224,52 +156,24 @@
           <div class="cc-header-1 row align-items-center">
             <div class="cc-header-1-col col-6">
               <div class="form-group position-relative search-input-group h-100">
-                <input
-                  type="text"
-                  class="form-control shadow-none search-input h-100"
-                  placeholder="Search..."
-                  id="to-search"
-                  v-model="search"
-                />
-                <img
-                  src="/images/Icon-search.svg"
-                  width="15"
-                  height="16"
-                  alt="🔍"
-                  class="search-input-icon"
-                />
+                <input type="text" class="form-control shadow-none search-input h-100" placeholder="Search..."
+                  id="to-search" v-model="search" />
+                <img src="/images/Icon-search.svg" width="15" height="16" alt="🔍" class="search-input-icon" />
               </div>
             </div>
             <div class="cc-header-1-col col-6">
               <v-card outlined rounded="lg" class="pa-1">
-                <v-tabs
-                  v-model="querySwitch"
-                  hide-slider
-                  fixed-tabs
-                  :show-arrows="false"
-                  height="38"
-                  active-class="blue white--text rounded-lg"
-                  class="primary--text"
-                >
+                <v-tabs v-model="querySwitch" hide-slider fixed-tabs :show-arrows="false" height="38"
+                  active-class="blue white--text rounded-lg" class="primary--text">
                   <v-tab v-for="item in tabs" :key="item">{{ item }}</v-tab>
                 </v-tabs>
               </v-card>
             </div>
           </div>
 
-          <v-data-table
-            :headers="headers"
-            hide-default-footer
-            :items="list"
-            :items-per-page="20"
-            :mobile-breakpoint="0"
-            class="elevation-0"
-            :search="search"
-            :page.sync="page"
-            :loading="loading"
-            item-key="_id"
-            @page-count="pageCount = $event"
-          >
+          <v-data-table :headers="headers" hide-default-footer :items="list" :items-per-page="20" :mobile-breakpoint="0"
+            class="elevation-0" :search="search" :page.sync="page" :loading="loading" item-key="_id"
+            @page-count="pageCount = $event">
             <template #[`item.soldAmount`]="{ item }"> ${{ item?.soldAmount }} </template>
             <template #[`item.soldQuantity`]="{ item }">
               {{ Number(item?.soldQuantity / 1000).toFixed(3) }} kg
@@ -292,15 +196,9 @@
               >
             </template> -->
             <template #[`item.status`]="{ item }">
-              <span v-if="item?.status === 'IN_STOCK'" class="badge badge-green-1"
-                >In Stock</span
-              >
-              <span v-if="item?.status === 'LOW_STOCK'" class="badge badge-orange-1"
-                >Low Stock</span
-              >
-              <span v-if="item?.status === 'OUT_OF_STOCK'" class="badge badge-red-1"
-                >Out of Stock</span
-              >
+              <span v-if="item?.status === 'IN_STOCK'" class="badge badge-green-1">In Stock</span>
+              <span v-if="item?.status === 'LOW_STOCK'" class="badge badge-orange-1">Low Stock</span>
+              <span v-if="item?.status === 'OUT_OF_STOCK'" class="badge badge-red-1">Out of Stock</span>
             </template>
             <template #[`item.createdAt`]="{ item }">
               <div>
@@ -320,16 +218,8 @@
             </template>
           </v-data-table>
           <div class="d-flex align-center justify-end">
-            <v-pagination
-              v-model="page"
-              class="elevation-0"
-              color="primary"
-              circle
-              total-visible="5"
-              prev-icon="mdi-menu-left"
-              next-icon="mdi-menu-right"
-              :length="pageCount"
-            ></v-pagination>
+            <v-pagination v-model="page" class="elevation-0" color="primary" circle total-visible="5"
+              prev-icon="mdi-menu-left" next-icon="mdi-menu-right" :length="pageCount"></v-pagination>
           </div>
         </v-card>
       </div>
@@ -459,6 +349,19 @@ export default {
           cellClass: ["text-no-wrap"],
         },
       ],
+      inventory: {
+        purchasedCost: 500,
+        purchasedCostGrowth: "+22",
+        purchasedQuantity: '2 kg',
+        purchasedQuantityGrowth: '+10',
+        soldAmount: 4000,
+        soldAmountGrowth: 22,
+        soldQuantity: '2 kg',
+        soldQuantityGrowth: '+2',
+        inStock: '245 kg',
+        lowStock: '40 kg',
+        outOfStock: '0 kg',
+      },
       date: undefined,
     };
   },
@@ -499,6 +402,7 @@ export default {
         .then((response) => {
           this.loading = false;
           if (response.data.status) {
+            console.log(response.data.data);
             this.list = response.data.data;
           } else if (response.data.message)
             this.$root.Notification.error(response.data.message);

@@ -3,8 +3,11 @@ const packageJson = JSON.parse(readFileSync("./package.json", "utf-8"));
 
 const _API_ADDRESS = "http://localhost:7010";
 const _WEBSITE_ADDRESS = "http://localhost:4555";
+// const _MAP_API_KEY = "AIzaSyD_S8vJ9nLnjkjlbR7g1q199zvI9HMnBC4";
+
 // const _API_ADDRESS = "https://api.spamadmin.cloud";
 // const _WEBSITE_ADDRESS = "https://spamadmin.cloud";
+const _MAP_API_KEY = "AIzaSyBexXVXQ0Y0FKNo8bxql4epvWZ20e4onWQ";
 const _APP_NAME = "SPAM FOLDER";
 
 export default {
@@ -61,7 +64,7 @@ export default {
     ],
     script: [
       {
-        src: "https://maps.googleapis.com/maps/api/js?key=AIzaSyBexXVXQ0Y0FKNo8bxql4epvWZ20e4onWQ&libraries=places,visualization",
+        src: `https://maps.googleapis.com/maps/api/js?key=${_MAP_API_KEY}&libraries=places,visualization`,
         type: "text/javascript",
         async: true,
         defer: true,

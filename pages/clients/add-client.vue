@@ -8,76 +8,51 @@
             <div class="col-md-6">
               <div class="form-group mb-3">
                 <label class="fw-medium opacity-50 mb-1" for="">Full Name</label>
-                <input
-                  v-model="body.fullName"
-                  type="text"
-                  class="form-control shadow-none"
-                  placeholder="Enter full name"
-                />
+                <input v-model="body.fullName" type="text" class="form-control shadow-none"
+                  placeholder="Enter full name" />
               </div>
             </div>
             <div class="col-md-6">
               <div class="form-group">
                 <label class="fw-medium opacity-50 mb-1" for="">Phone Number</label>
                 <div class="input-group ao-input-group">
-                  <input
-                    v-model="body.phone"
-                    type="text"
-                    class="form-control shadow-none"
-                    placeholder="Enter Phone Number"
-                  />
+                  <input v-model="body.phone" type="text" class="form-control shadow-none"
+                    placeholder="Enter Phone Number" />
                 </div>
               </div>
             </div>
             <div class="col-md-12">
               <div class="form-group mb-3">
                 <label class="fw-medium opacity-50 mb-1" for="">Home Address</label>
-                <auto-complete-google
-                  id="address"
-                  placeholder="Enter your Home address"
-                  @update="
-                    (e) => {
-                      body.address = e;
-                    }
-                  "
-                  @updateT="afterUpdateT"
-                />
+                <auto-complete-google id="address" placeholder="Enter your Home address" @update="
+                  (e) => {
+                    body.address = e;
+                  }
+                " @updateT="afterUpdateT" />
               </div>
             </div>
             <div class="col-md-6">
               <div class="form-group mb-3">
                 <label class="fw-medium opacity-50 mb-1" for="">City</label>
-                <input
-                  type="text"
-                  v-model="body.city"
-                  class="form-control shadow-none"
-                  placeholder="Enter your city name"
-                />
+                <input type="text" v-model="body.city" class="form-control shadow-none"
+                  placeholder="Enter your city name" />
               </div>
             </div>
             <div class="col-md-6">
               <div class="form-group mb-3">
                 <label class="fw-medium opacity-50 mb-1" for="">Postal Code</label>
-                <auto-complete-google
-                  id="postalCode"
-                  :defaultValue="body.postalCode"
-                  placeholder="Enter your zip code"
+                <auto-complete-google id="postalCode" :defaultValue="body.postalCode" placeholder="Enter your zip code"
                   @update="
                     (e) => {
                       body.postalCode = e;
                     }
-                  "
-                />
+                  " />
               </div>
             </div>
             <div class="col-md-6">
               <div class="form-group mb-3">
                 <label class="fw-medium opacity-50 mb-1" for="">Country</label>
-                <select
-                  v-model="body.country"
-                  class="form-select shadow-none head-dr-dropdown"
-                  id="discountry"
-                >
+                <select v-model="body.country" class="form-select shadow-none head-dr-dropdown" id="discountry">
                   <option value="">Select Country</option>
                   <option value="AF">Afghanistan</option>
                   <option value="AL">Albania</option>
@@ -280,11 +255,7 @@
             <div class="col-md-6">
               <div class="form-group mb-3">
                 <label class="fw-medium opacity-50 mb-1" for="">Province</label>
-                <select
-                  v-model="body.province"
-                  class="form-select shadow-none head-dr-dropdown"
-                  id="disprovince"
-                >
+                <select v-model="body.province" class="form-select shadow-none head-dr-dropdown" id="disprovince">
                   <option value="">Select Province</option>
                   <option value="AB">Alberta</option>
                   <option value="BC">British Columbia</option>
@@ -304,17 +275,10 @@
             </div>
           </div>
           <div class="col-md-12 text-end">
-            <a @click="$router.go(-1)" class="btn-bordered-1 me-2 d-inline-block"
-              ><i class="fas fa-times me-1"></i> Cancel</a
-            >
-            <v-btn
-              class="btn-blue-1 blue d-inline-block rounded-lg white--text"
-              depressed
-              large
-              :loading="loading"
-              @click="submit"
-              ><i class="fas fa-save me-1"></i> Save</v-btn
-            >
+            <a @click="$router.go(-1)" class="btn-bordered-1 me-2 d-inline-block"><i class="fas fa-times me-1"></i>
+              Cancel</a>
+            <v-btn class="btn-blue-1 blue d-inline-block rounded-lg white--text" depressed large :loading="loading"
+              @click="submit"><i class="fas fa-save me-1"></i> Save</v-btn>
           </div>
         </div>
       </div>
