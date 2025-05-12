@@ -11,7 +11,7 @@
       >
         <div class="card-body-1 row">
           <div class="col-8 py-2 px-4">
-            <p class="card-header-text-1">This month's Revenue</p>
+            <p class="card-header-text-1">Total Revenue</p>
             <p class="title-1">$7,825</p>
           </div>
           <div class="col-4 py-2 px-4 text-end">
@@ -26,33 +26,23 @@
       </a>
     </div>
     <div class="col-3 mb-4">
-      <a
-        class="card rounded-4 overflow-hidden text-decoration-none slider-1-opener"
-        data-id="#te-chart"
-      >
-        <div class="card-body-1 row">
-          <div class="col-8 py-2 px-4">
-            <p class="card-header-text-1">Total Expenses</p>
-            <p class="title-1">$1,908</p>
-          </div>
-          <div class="col-4 py-2 px-4 text-end">
-            <p class="card-header-text-2 text-green-1">+22%</p>
-          </div>
-          <div class="col-12">
-            <div class="custom-chart-holder1">
-              <div id="dashchart2"></div>
-            </div>
-          </div>
-        </div>
-      </a>
+      <dashboard-chart
+        v-if="date"
+        :defaultDatePickerItem="date.position"
+        title="Total Expenses"
+        :colors="['#1EBBAA']"
+        colorOffset0="#7CE8DC"
+        colorOffset100="#ADFCF3"
+        :defaultQuery="`/total-expenses?createdAt[gte]=${date.start}&createdAt[lte]=${date.end}`"
+      />
     </div>
     <div class="col-3 mb-4">
       <dashboard-chart
         v-if="date"
         title="Paid Collections"
         :colors="['#36B4EC']"
-        colorsOffset0="#7BD6FE"
-        colorsOffset100="#ACE5FF"
+        colorOffset0="#7BD6FE"
+        colorOffset100="#ACE5FF"
         :defaultQuery="`/paid-collection?createdAt[gte]=${date.start}&createdAt[lte]=${date.end}`"
       />
     </div>
@@ -62,8 +52,8 @@
         :defaultDatePickerItem="date.position"
         title="Unpaid Collections"
         :colors="['#FBD53F']"
-        colorsOffset0="#FFE88B"
-        colorsOffset100="#FFF0B6"
+        colorOffset0="#FFE88B"
+        colorOffset100="#FFF0B6"
         :defaultQuery="`/unpaid-collection?createdAt[gte]=${date.start}&createdAt[lte]=${date.end}`"
       />
     </div>
@@ -73,8 +63,8 @@
         :defaultDatePickerItem="date.position"
         title="Total Orders"
         :colors="['#0066FF']"
-        colorsOffset0="#5297FF"
-        colorsOffset100="#AFCFFF"
+        colorOffset0="#5297FF"
+        colorOffset100="#AFCFFF"
         :defaultQuery="`/total-orders?createdAt[gte]=${date.start}&createdAt[lte]=${date.end}`"
       />
     </div>
@@ -84,8 +74,8 @@
         :defaultDatePickerItem="date.position"
         title="Total Deliveries"
         :colors="['#4CAF50']"
-        colorsOffset0="#61BB64"
-        colorsOffset100="#8EEC91"
+        colorOffset0="#61BB64"
+        colorOffset100="#8EEC91"
         :defaultQuery="`/total-deliveries?createdAt[gte]=${date.start}&createdAt[lte]=${date.end}`"
       />
     </div>
@@ -280,63 +270,6 @@ export default {
         subtitle: { text: undefined },
         legend: { show: false },
       },
-      dashchart2options: {
-        series: [{ name: "Total Expenses", data: [350, 415, 269, 300, 289, 300, 431] }],
-        chart: {
-          type: "area",
-          height: 150,
-          animations: { enabled: false },
-          zoom: { enabled: false },
-          toolbar: { show: false },
-          padding: { top: 0, right: 0, bottom: 0, left: 0 },
-        },
-        grid: { padding: { top: 0, right: -10, bottom: -10, left: -10 }, show: false },
-        dataLabels: { enabled: false },
-        stroke: { curve: "straight", width: 1 },
-        colors: ["#1EBBAA"],
-        fill: {
-          type: "gradient",
-          gradient: {
-            shade: "light",
-            type: "vertical",
-            shadeIntensity: 0.5,
-            gradientToColors: ["#1EBBAA"],
-            inverseColors: false,
-            opacityFrom: 1,
-            opacityTo: 1,
-            stops: [0, 100],
-            colorStops: [
-              { offset: 0, color: "#7CE8DC", opacity: 1 },
-              { offset: 100, color: "#ADFCF3", opacity: 1 },
-            ],
-          },
-        },
-        tooltip: { y: { formatter: (val) => "$" + val } },
-        labels: [
-          "1 Feb 2025",
-          "2 Feb 2025",
-          "3 Feb 2025",
-          "4 Feb 2025",
-          "5 Feb 2025",
-          "6 Feb 2025",
-          "7 Feb 2025",
-        ],
-        xaxis: {
-          labels: { show: false },
-          axisBorder: { show: false },
-          axisTicks: { show: false },
-        },
-        yaxis: {
-          min: 0,
-          max: 450,
-          labels: { show: false },
-          axisBorder: { show: false },
-          axisTicks: { show: false },
-        },
-        title: { text: undefined },
-        subtitle: { text: undefined },
-        legend: { show: false },
-      },
       dashchart7options: {
         series: [{ name: "Total Inventory", data: [350, 415, 269, 300, 289, 300, 431] }],
         chart: {
@@ -407,12 +340,6 @@ export default {
         this.dashchart1options
       );
       dashchart1.render();
-
-      const dashchart2 = new ApexCharts(
-        document.querySelector("#dashchart2"),
-        this.dashchart2options
-      );
-      dashchart2.render();
 
       const dashchart7 = new ApexCharts(
         document.querySelector("#dashchart7"),

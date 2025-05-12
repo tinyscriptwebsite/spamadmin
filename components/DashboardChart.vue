@@ -4,43 +4,48 @@
     height="180"
     flat
     @click="dialog = true"
-    class="rounded-4 overflow-hidden text-decoration-none slider-1-opener"
+    class="rounded-4 overflow-hidden text-decoration-none slider-1-opener d-flex align-center justify-center"
   >
-    <v-dialog v-model="dialog" fullscreen>
-      <v-card>
-        <div class="slider-1 large-chart-slider active" id="rc-chart">
-          <div class="charts-header mb-3">
-            <p class="charts-title-1">{{ title }}</p>
-            <a @click="dialog = false" title="Close"><i class="fas fa-times"></i></a>
-          </div>
-          <div class="large-chart-holder-1 border rounded-3 p-3">
-            <div class="d-flex align-center justify-end">
-              <datepicker-component
-                :defaultItem="defaultDatePickerItem"
-                @update="afterUpdateDate"
-              />
+    <div v-if="loading" class="d-flex align-center justify-center">
+      <v-progress-circular color="amber" indeterminate />
+    </div>
+    <div v-else>
+      <v-dialog v-model="dialog" fullscreen>
+        <v-card>
+          <div class="slider-1 large-chart-slider active" id="rc-chart">
+            <div class="charts-header mb-3">
+              <p class="charts-title-1">{{ title }}</p>
+              <a @click="dialog = false" title="Close"><i class="fas fa-times"></i></a>
             </div>
-            <apexchart
-              id="lo"
-              v-if="!loadingLargeOptions"
-              :options="largeOptions"
-              :series="largeSeries"
-            ></apexchart>
+            <div class="large-chart-holder-1 border rounded-3 p-3">
+              <div class="d-flex align-center justify-end">
+                <datepicker-component
+                  :defaultItem="defaultDatePickerItem"
+                  @update="afterUpdateDate"
+                />
+              </div>
+              <apexchart
+                id="lo"
+                v-if="!loadingLargeOptions"
+                :options="largeOptions"
+                :series="largeSeries"
+              ></apexchart>
+            </div>
           </div>
+        </v-card>
+      </v-dialog>
+      <div class="card-body-1 row">
+        <div class="col-8 py-2 px-4">
+          <p class="card-header-text-1">{{ title }}</p>
+          <p class="title-1">{{ total }}</p>
         </div>
-      </v-card>
-    </v-dialog>
-    <div class="card-body-1 row">
-      <div class="col-8 py-2 px-4">
-        <p class="card-header-text-1">{{ title }}</p>
-        <p class="title-1">{{ total }}</p>
-      </div>
-      <!-- <div class="col-4 py-2 px-4 text-end">
+        <!-- <div class="col-4 py-2 px-4 text-end">
         <p class="card-header-text-2 text-red-1">-22%</p>
       </div> -->
-      <div class="col-12">
-        <div class="custom-chart-holder1">
-          <apexchart v-if="!loading" :options="options" :series="series"></apexchart>
+        <div class="col-12">
+          <div class="custom-chart-holder1">
+            <apexchart v-if="!loading" :options="options" :series="series"></apexchart>
+          </div>
         </div>
       </div>
     </div>

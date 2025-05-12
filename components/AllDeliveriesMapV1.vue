@@ -156,6 +156,7 @@ export default {
       markers: new Map(),
       directions: new Map(),
       previewsDirections: new Map(),
+      routeOnMap: new Map(),
       map: undefined,
       updateMarkerEachTime: 3 * 1000,
       center: { lat: 43.8352, lng: -79.0891 },
@@ -163,7 +164,13 @@ export default {
       cityPolygon: null,
       geocoder: null,
       trafficLayer: null,
-
+      redColor: "#FF0000",
+      blueColor: "#0000ff",
+      greenColor: "#008000",
+      yellowColor: "#FFA500",
+      greyColor: "#787878",
+      whiteColor: "#fff",
+      cityAreaColor: "#dd7000",
       online: {
         total: undefined,
       },
@@ -244,7 +251,7 @@ export default {
       let bounds = new google.maps.LatLngBounds();
       let useBounds = false;
       this.markers.forEach((markerInfo) => {
-        console.log(target, markerInfo.status);
+        // console.log(target, markerInfo.status);
         if (markerInfo.type === "point" && markerInfo?.status?.includes(target)) {
           bounds.extend({
             lat: markerInfo.marker.getPosition().lat(),
@@ -257,8 +264,6 @@ export default {
       else this.$root.Notification.error(" This State Not Found ");
     },
     afterReceiveNewPoints(newPoints) {
-      // this.drawPathOnMap
-      // if (!this.showDriver)
       newPoints.forEach((point) => {
         let pointOnMap = this.markers.get(point._id);
         var newContent = this.pointBoxInformation({
@@ -271,20 +276,21 @@ export default {
           destination: point.destination,
           status: point.status,
         });
-
+        let latLng = {
+          lat: point.destinationLocation.coordinates[1],
+          lng: point.destinationLocation.coordinates[0],
+        };
         if (!pointOnMap) {
           var infoWindow = new google.maps.InfoWindow({
             content: newContent,
           });
+
           var end = new google.maps.Marker({
-            position: {
-              lat: point.destinationLocation.coordinates[1],
-              lng: point.destinationLocation.coordinates[0],
-            },
+            position: latLng,
             map: this.map,
             label: {
               text: `#${point?.orderId}`,
-              color: "#fff",
+              color: this.whiteColor,
             },
           });
           this.updateMarkerColor(point.status, end);
@@ -352,6 +358,7 @@ export default {
           pointOnMap.infoWindow.setContent(newContent);
           this.updateMarkerColor(point.status, pointOnMap.marker);
         }
+        this.drawPathOnMap(point._id, point.status, point.driverPointHistory);
       });
     },
     drawPostalCodeArea(areaCode) {
@@ -373,10 +380,10 @@ export default {
             try {
               this.postalCodePolygon = new google.maps.Polygon({
                 paths: coords,
-                strokeColor: "#FF0000",
+                strokeColor: this.redColor,
                 strokeOpacity: 0.8,
                 strokeWeight: 2,
-                fillColor: "#FF0000",
+                fillColor: this.redColor,
                 fillOpacity: 0.3,
               });
               this.postalCodePolygon.setMap(this.map);
@@ -408,10 +415,10 @@ export default {
             try {
               this.cityPolygon = new google.maps.Polygon({
                 paths: coords,
-                strokeColor: "#dd7000",
+                strokeColor: this.cityAreaColor,
                 strokeOpacity: 0.8,
                 strokeWeight: 2,
-                fillColor: "#dd7000",
+                fillColor: this.cityAreaColor,
                 fillOpacity: 0.3,
               });
               this.cityPolygon.setMap(this.map);
@@ -552,7 +559,7 @@ export default {
             map: this.map,
             label: {
               text: `${order.activeDriverOrder?.orderId}`,
-              color: "#fff",
+              color: this.whiteColor,
             },
           });
           this.updateMarkerColor(order?.activeDriverOrder?.status, end);
@@ -629,7 +636,7 @@ export default {
 
     updatePointStatus(id, status) {
       let point = this.markers.get(id);
-      console.log("updatePointStatus", point, status);
+      // console.log("updatePointStatus", point, status);
       if (point) point.status = status;
       this.markers.set(id, { ...point });
     },
@@ -848,15 +855,16 @@ export default {
           markerInfo.marker.setIcon({
             url: `/images/${icon}`,
             anchor: new google.maps.Point(20, 20),
+            rotation: item.driver.bearing,
           });
           markerInfo.infoWindow.setContent(newContent);
           markerInfo.isOnline = item.driver.isOnline;
         } else {
           this.markers.set(item.driver._id, {
             marker: new google.maps.Marker({
-              position: { lat: item.driver.lat, lng: item.driver.lng },
+              position: newPosition,
               title: item.driver.name,
-              icon: `/images/${icon}`, // Set custom marker icon
+              icon: { url: `/images/${icon}`, rotation: item.driver.bearing }, // Set custom marker icon
             }),
             infoWindow: new google.maps.InfoWindow({
               content: newContent,
@@ -865,7 +873,9 @@ export default {
             type: "driver",
           });
           markerInfo = this.markers.get(item.driver._id);
+          // const customMarker ;
         }
+        this.updateMarkerRotation(markerInfo.marker, item.driver.bearing);
         if (this.showDriver) {
           if (this.showOnlineMarkers && markerInfo.isOnline)
             markerInfo.marker.setMap(this.map);
@@ -1005,7 +1015,7 @@ export default {
           directionsRenderer.setOptions({
             map: this.map,
             polylineOptions: {
-              strokeColor: "#0000ff", // تغییر رنگ مسیر به سبز
+              strokeColor: this.blueColor, // تغییر رنگ مسیر به سبز
               strokeOpacity: 1.0,
               strokeWeight: 5,
             },
@@ -1019,7 +1029,7 @@ export default {
           directionsRenderer.setOptions({
             map: this.map,
             polylineOptions: {
-              strokeColor: "#FFA500", // تغییر رنگ مسیر به سبز
+              strokeColor: this.yellowColor, // تغییر رنگ مسیر به سبز
               strokeOpacity: 1.0,
               strokeWeight: 5,
             },
@@ -1033,7 +1043,7 @@ export default {
           directionsRenderer.setOptions({
             map: this.map,
             polylineOptions: {
-              strokeColor: "#787878", // تغییر رنگ مسیر به سبز
+              strokeColor: this.greyColor,
               strokeOpacity: 1.0,
               strokeWeight: 5,
             },
@@ -1047,13 +1057,21 @@ export default {
           directionsRenderer.setOptions({
             map: this.map,
             polylineOptions: {
-              strokeColor: "#FF0000", // تغییر رنگ مسیر به سبز
+              strokeColor: this.redColor,
               strokeOpacity: 1.0,
               strokeWeight: 5,
             },
           });
           break;
       }
+    },
+    updateMarkerRotation(marker, bearing) {
+      marker.setIcon({
+        icon: {
+          // url: "driver-icon.png",
+          rotation: bearing, // چرخش آیکن براساس زاویه حرکت
+        },
+      });
     },
     updateMarkerColor(status, marker) {
       switch (status) {
@@ -1065,11 +1083,11 @@ export default {
           // Handle PENDING_ROLL_OVER
           marker.setIcon({
             path: google.maps.SymbolPath.CIRCLE,
-            scale: 20, // اندازه مارکر
-            fillColor: "#0000ff", // تغییر رنگ به قرمز
+            scale: 20,
+            fillColor: this.blueColor,
             fillOpacity: 1.0,
             strokeWeight: 2,
-            strokeColor: "#0000ff", // رنگ خط دور مارکر
+            strokeColor: this.blueColor,
           });
           break;
 
@@ -1079,11 +1097,11 @@ export default {
         case "IN_PROGRESS_ROLL_OVER":
           marker.setIcon({
             path: google.maps.SymbolPath.CIRCLE,
-            scale: 20, // اندازه مارکر
-            fillColor: "#FFA500", // تغییر رنگ به قرمز
+            scale: 20,
+            fillColor: this.yellowColor,
             fillOpacity: 1.0,
             strokeWeight: 2,
-            strokeColor: "#FFA500", // رنگ خط دور مارکر
+            strokeColor: this.yellowColor,
           });
           break;
 
@@ -1092,11 +1110,11 @@ export default {
         case "DELIVERED_ROLL_OVER":
           marker.setIcon({
             path: google.maps.SymbolPath.CIRCLE,
-            scale: 20, // اندازه مارکر
-            fillColor: "#787887", // تغییر رنگ به قرمز
+            scale: 20,
+            fillColor: this.greyColor,
             fillOpacity: 1.0,
             strokeWeight: 2,
-            strokeColor: "#787878", // رنگ خط دور مارکر
+            strokeColor: this.greyColor,
           });
           break;
 
@@ -1105,11 +1123,11 @@ export default {
         case "CANCELLED_BY_CLIENT":
           marker.setIcon({
             path: google.maps.SymbolPath.CIRCLE,
-            scale: 20, // اندازه مارکر
-            fillColor: "#FF0000", // تغییر رنگ به قرمز
+            scale: 20,
+            fillColor: this.redColor,
             fillOpacity: 1.0,
             strokeWeight: 2,
-            strokeColor: "#FF0000", // رنگ خط دور مارکر
+            strokeColor: this.redColor,
           });
           break;
       }
@@ -1125,60 +1143,67 @@ export default {
         }, 100);
     },
     // routeCoordinates [{lat:1,lng:1}]
-    // drawPathOnMap(status, routeCoordinates) {
-    //   let color;
-    //   switch (status) {
-    //     case "QUEUE":
-    //     case "PENDING_ORDER":
-    //     case "PENDING_COLLECTION":
-    //     case "PENDING_DELAY":
-    //     case "PENDING_ROLL_OVER":
-    //       color = "#0000ff";
-    //       break;
+    drawPathOnMap(id, status, routeCoordinates) {
+      let route = this.routeOnMap.get(id);
+      if (route) return;
+      let color;
+      switch (status) {
+        case "QUEUE":
+        case "PENDING_ORDER":
+        case "PENDING_COLLECTION":
+        case "PENDING_DELAY":
+        case "PENDING_ROLL_OVER":
+          color = this.blueColor;
+          break;
 
-    //     case "ORDER_IN_PROGRESS":
-    //     case "IN_PROGRESS_COLLECTION":
-    //     case "IN_PROGRESS_DELAY":
-    //     case "IN_PROGRESS_ROLL_OVER":
-    //       color = "#FFA500";
-    //       break;
+        case "ORDER_IN_PROGRESS":
+        case "IN_PROGRESS_COLLECTION":
+        case "IN_PROGRESS_DELAY":
+        case "IN_PROGRESS_ROLL_OVER":
+          color = this.yellowColor;
+          break;
 
-    //     case "DELIVERED_ON_TIME":
-    //     case "DELIVERED_DELAYED":
-    //     case "DELIVERED_ROLL_OVER":
-    //       color = "#008000";
-    //       break;
+        case "DELIVERED_ON_TIME":
+        case "DELIVERED_DELAYED":
+        case "DELIVERED_ROLL_OVER":
+          color = this.greyColor;
+          break;
 
-    //     case "CANCELLED_BY_DRIVER":
-    //     case "CANCELLED_BY_DISPATCHER":
-    //     case "CANCELLED_BY_CLIENT":
-    //       color = "#FF0000";
-    //       break;
+        case "CANCELLED_BY_DRIVER":
+        case "CANCELLED_BY_DISPATCHER":
+        case "CANCELLED_BY_CLIENT":
+          color = this.redColor;
+          break;
 
-    //     default:
-    //       color = "#787878";
-    //       break;
-    //   }
-    //   var routePath = new google.maps.Polyline({
-    //     path: routeCoordinates,
-    //     geodesic: true,
-    //     strokeColor: color,
-    //     strokeOpacity: 1.0,
-    //     strokeWeight: 4,
-    //   });
-    //   routePath.setMap(this.map);
-    //   return routePath;
-    // },
+        default:
+          color = this.greyColor;
+          break;
+      }
+      var routePath = new google.maps.Polyline({
+        path: routeCoordinates,
+        geodesic: true,
+        strokeColor: color,
+        strokeOpacity: 1.0,
+        strokeWeight: 4,
+      });
+      routePath.setMap(this.map);
+      this.routeOnMap.set(id, routePath);
+
+      return routePath;
+    },
 
     async clearMarkers(from) {
-      console.log("clear markers call from ", from);
+      // console.log("clear markers call from ", from);
       // this.stopPolling();
       this.receivePoints = false;
       this.markers.forEach((markerInfo) => {
         markerInfo?.marker?.setMap(null);
       });
       this.markers.clear();
-
+      this.routeOnMap.forEach((route) => {
+        route.setMap(null);
+      });
+      this.routeOnMap.clear();
       // update directions
       this.updateDirectionsOnMap(false);
       this.directions.clear();
