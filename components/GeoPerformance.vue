@@ -5,13 +5,13 @@
         <p class="title-2">GEO Performance</p>
       </div>
       <div class="col-5 d-flex align-center">
-        <v-switch
+        <!-- <v-switch
           hide-details
           class="mt-0 pt-0"
           inset
           label="Heat Map"
           v-model="useHeatMap"
-        />
+        /> -->
         <nuxt-link
           to="/deliveries/delivered"
           class="btn-blue-bordered-1 border-0 rounded-pill py-2 px-3 d-table ms-auto me-0"
@@ -26,7 +26,7 @@
 </template>
 
 <script>
-import * as turf from "@turf/turf";
+// import * as turf from "@turf/turf";
 import grayscaleStyle from "~/utils/mapStyleConfig";
 
 export default {
@@ -44,7 +44,7 @@ export default {
       map: null,
       useHeatMap: true,
       heatMap: null,
-      polygon: null,
+      // polygon: null,
     };
   },
   created() {
@@ -66,10 +66,10 @@ export default {
   },
   methods: {
     clearVisualization() {
-      if (this.polygon) {
-        this.polygon.setMap(null);
-        this.polygon = null;
-      }
+      // if (this.polygon) {
+      //   this.polygon.setMap(null);
+      //   this.polygon = null;
+      // }
       if (this.heatMap) {
         this.heatMap.setMap(null);
         this.heatMap = null;
@@ -102,23 +102,23 @@ export default {
         if (data.status) {
           const bounds = new google.maps.LatLngBounds();
           let useBounds = false;
-          const p2 = [];
-          let heatmapData = data.data.map((area) => {
+          // const turfPoints = [];
+          const heatmapData = data.data.map((area) => {
             let points = area.points.map((point) => {
-              let p = new google.maps.LatLng(point.coordinates[1], point.coordinates[0]);
-              bounds.extend({ lat: p.lat(), lng: p.lng() });
-              p2.push(turf.point([point.coordinates[0], point.coordinates[1]]));
-              useBounds = true;
-              return p;
+              if (point.coordinates.length > 0) {
+                let latLng = new google.maps.LatLng(
+                  point.coordinates[1],
+                  point.coordinates[0]
+                );
+                bounds.extend({ lat: latLng.lat(), lng: latLng.lng() });
+                // turfPoints.push(turf.point([latLng.lng(), latLng.lat()]));
+                useBounds = true;
+                return latLng;
+              }
+              return null;
             });
-            return points;
+            return points.filter(Boolean);
           });
-          const points = turf.featureCollection(p2);
-          const hull = turf.convex(points);
-          const hullCoordinates = hull.geometry.coordinates[0].map(([lng, lat]) => ({
-            lat,
-            lng,
-          }));
 
           if (this.useHeatMap) {
             const blueGradient = [
@@ -129,26 +129,33 @@ export default {
 
             this.heatMap = new google.maps.visualization.HeatmapLayer({
               data: heatmapData.flat(),
-              // map: this.map,
               gradient: blueGradient, // اعمال گرادیان
               radius: 30, // شعاع نقاط
               opacity: 0.6, // شفافیت Heatmap
             });
             this.heatMap.set("radius", 40); // تنظیم شعاع نقاط
             this.heatMap.setMap(this.map);
-          } else {
-            this.polygon = new google.maps.Polygon({
-              paths: hullCoordinates,
-              strokeColor: "#FF0000", // رنگ خطوط
-              strokeOpacity: 0.8, // شفافیت خطوط
-              strokeWeight: 2, // ضخامت خطوط
-              fillColor: "#FF0000", // رنگ داخل
-              fillOpacity: 0.35, // شفافیت رنگ داخل
-            });
-
-            // نمایش روی نقشه
-            this.polygon.setMap(this.map);
           }
+          // else {
+          //   const points = turf.featureCollection(turfPoints);
+          //   const hull = turf.convex(points);
+          //   const hullCoordinates = hull.geometry.coordinates[0].map(([lng, lat]) => ({
+          //     lat,
+          //     lng,
+          //   }));
+
+          //   this.polygon = new google.maps.Polygon({
+          //     paths: hullCoordinates,
+          //     strokeColor: "#FF0000", // رنگ خطوط
+          //     strokeOpacity: 0.8, // شفافیت خطوط
+          //     strokeWeight: 2, // ضخامت خطوط
+          //     fillColor: "#FF0000", // رنگ داخل
+          //     fillOpacity: 0.35, // شفافیت رنگ داخل
+          //   });
+
+          //   // نمایش روی نقشه
+          //   this.polygon.setMap(this.map);
+          // }
 
           if (useBounds) this.map.fitBounds(bounds);
         } else if (data.message) this.$root.Notification.error(response.data.message);

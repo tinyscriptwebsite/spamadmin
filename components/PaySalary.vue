@@ -34,7 +34,7 @@
               <a
                 href="javascript:"
                 class="ado-package-btn-1 ado-package-btn-1-increase ms-2"
-                @click="amount += 10"
+                @click="increaseAmount"
                 ><i class="fas fa-plus"></i
               ></a>
             </div>
@@ -87,6 +87,9 @@ export default {
       if (this.amount <= 10) return;
       this.amount -= 10;
     },
+    increaseAmount() {
+      this.amount += 10;
+    },
     pay() {
       this.loading = true;
       this.$axios({
@@ -94,6 +97,7 @@ export default {
         method: "post",
         data: {
           customer: this.id,
+          tag: "DRIVER",
           amount: this.amount,
           description: "Payment",
         },

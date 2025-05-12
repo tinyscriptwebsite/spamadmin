@@ -3,12 +3,10 @@ const packageJson = JSON.parse(readFileSync("./package.json", "utf-8"));
 
 const _API_ADDRESS = "http://localhost:7010";
 const _WEBSITE_ADDRESS = "http://localhost:4555";
-// const _MAP_API_KEY = "AIzaSyD_S8vJ9nLnjkjlbR7g1q199zvI9HMnBC4";
-
 // const _API_ADDRESS = "https://api.spamadmin.cloud";
 // const _WEBSITE_ADDRESS = "https://spamadmin.cloud";
-const _MAP_API_KEY = "AIzaSyBexXVXQ0Y0FKNo8bxql4epvWZ20e4onWQ";
 const _APP_NAME = "SPAM FOLDER";
+const googleAPIKey = "AIzaSyCcDsDO0X78kTx_r3_oPP05p8Z8I6KK_lw";
 
 export default {
   ssr: false,
@@ -64,7 +62,7 @@ export default {
     ],
     script: [
       {
-        src: `https://maps.googleapis.com/maps/api/js?key=${_MAP_API_KEY}&libraries=places,visualization`,
+        src: `https://maps.googleapis.com/maps/api/js?key=${googleAPIKey}&libraries=places,visualization`,
         type: "text/javascript",
         async: true,
         defer: true,
@@ -133,13 +131,13 @@ export default {
 
   firebase: {
     config: {
-      apiKey: "AIzaSyC31nGpVRtB9jfs7CLhJnT9zcG1y3UOBFQ",
-      authDomain: "metaverse-eabfe.firebaseapp.com",
-      projectId: "metaverse-eabfe",
-      storageBucket: "metaverse-eabfe.firebasestorage.app",
-      messagingSenderId: "12055921712",
-      appId: "1:12055921712:web:870d65b0669297cb4559f5",
-      measurementId: "G-B7WDDF8F6P",
+      apiKey: "AIzaSyCEeYWArO5H43zaPWImuIPacnQA2LUulOs",
+      authDomain: "metaverse-501f5.firebaseapp.com",
+      projectId: "metaverse-501f5",
+      storageBucket: "metaverse-501f5.firebasestorage.app",
+      messagingSenderId: "784329852177",
+      appId: "1:784329852177:web:a976ba21e67970cec338b0",
+      measurementId: "G-KXZ1GBPM77",
     },
     services: {
       messaging: {
