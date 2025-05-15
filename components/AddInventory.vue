@@ -5,7 +5,7 @@
         v-bind="attrs"
         v-on="on"
         class="btn-blue-1 text-decoration-none d-table ms-auto text-center white--text"
-        ><i class="fas fa-plus me-1"></i> Add Inventory |</a
+        ><i class="fas fa-plus me-1"></i> Add Inventory</a
       >
     </template>
     <v-card rounded="xl">
