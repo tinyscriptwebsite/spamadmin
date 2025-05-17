@@ -1,12 +1,8 @@
 <template>
   <v-dialog v-model="dialog" fullscreen>
     <template v-slot:activator="{ on, attrs }">
-      <a
-        v-bind="attrs"
-        v-on="on"
-        class="btn-blue-1 text-decoration-none d-table ms-auto text-center white--text"
-        ><i class="fas fa-plus me-1"></i> Add Inventory</a
-      >
+      <a v-bind="attrs" v-on="on" class="btn-blue-1 text-decoration-none d-table ms-auto text-center white--text"><i
+          class="fas fa-plus me-1"></i> Add Inventory</a>
     </template>
     <v-card rounded="xl">
       <div class="pa-10">
@@ -15,7 +11,7 @@
             <div class="col-md-6">
               <p class="co-title-1">Add Inventory</p>
             </div>
-            <div class="col-md-6 text-end">
+            <!-- <div class="col-md-6 text-end">
               <a class="btn-bordered-1 me-2 d-inline-block" @click="dialog = false"
                 ><i class="fas fa-times me-1"></i> Close</a
               >
@@ -27,7 +23,7 @@
                 @click="submit"
                 ><i class="fas fa-save me-1"></i> Save</v-btn
               >
-            </div>
+            </div> -->
           </div>
         </div>
         <div class="row align-items-start">
@@ -35,48 +31,26 @@
             <p class="co-title-1 mb-3">General Information</p>
             <div class="form-group mb-3">
               <label class="fw-semibold opacity-50" for="">Product Status </label>
-              <v-select
-                v-model="status"
-                :items="[
-                  { name: 'Out Of Stock', value: 'OUT_OF_STOCK' },
-                  { name: 'Low Stock', value: 'LOW_STOCK' },
-                  { name: 'In Stock', value: 'IN_STOCK' },
-                ]"
-                item-text="name"
-                item-value="value"
-                outlined
-                dense
-                disabled
-                hide-details
-                class="rounded-lg mt-3"
+              <v-select v-model="status" :items="[
+                { name: 'Out Of Stock', value: 'OUT_OF_STOCK' },
+                { name: 'Low Stock', value: 'LOW_STOCK' },
+                { name: 'In Stock', value: 'IN_STOCK' },
+              ]" item-text="name" item-value="value" outlined dense disabled hide-details class="rounded-lg mt-3"
                 :menu-props="{
                   nudgeBottom: 40 + 'px',
                   zIndex: 999,
                   rounded: 'lg',
-                }"
-              />
+                }" />
             </div>
             <div class="form-group mb-3">
               <label class="fw-medium opacity-50 mb-1" for="">Product Name</label>
-              <input
-                required
-                v-model="name"
-                type="text"
-                disabled
-                class="form-control shadow-none"
-                placeholder="Product Name"
-              />
+              <input required v-model="name" type="text" disabled class="form-control shadow-none"
+                placeholder="Product Name" />
             </div>
             <div class="form-group mb-3">
               <label class="fw-medium opacity-50 mb-1" for="">Description</label>
-              <textarea
-                required
-                v-model="description"
-                disabled
-                class="form-control shadow-none"
-                placeholder="Description"
-                rows="7"
-              ></textarea>
+              <textarea required v-model="description" disabled class="form-control shadow-none"
+                placeholder="Description" rows="7"></textarea>
             </div>
             <div class="form-group mb-3">
               <label class="fw-medium opacity-50 mb-1" for="">Sold Stock</label>
@@ -84,14 +58,8 @@
                 <div class="input-group-text">
                   <p class="fw-semibold">$</p>
                 </div>
-                <input
-                  required
-                  disabled
-                  v-model="body.soldStock"
-                  type="number"
-                  class="form-control shadow-none"
-                  placeholder="Enter Price"
-                />
+                <input required disabled v-model="body.soldStock" type="number" class="form-control shadow-none"
+                  placeholder="Enter Price" />
               </div>
             </div>
             <p class="co-title-1 mb-3">Inventory Evaluation</p>
@@ -103,13 +71,8 @@
                     <div class="input-group-text">
                       <p class="fw-semibold">$</p>
                     </div>
-                    <input
-                      required
-                      v-model.number="body.stockCost"
-                      type="number"
-                      class="form-control shadow-none"
-                      placeholder="Enter Price"
-                    />
+                    <input required v-model.number="body.stockCost" type="number" class="form-control shadow-none"
+                      placeholder="Enter Price" />
                   </div>
                 </div>
               </div>
@@ -118,32 +81,19 @@
                 <div class="form-group mb-3">
                   <label class="fw-medium opacity-50 mb-1" for="">Add Stock</label>
                   <div class="d-flex align-items-center">
-                    <a
-                      @click="decreaseStock"
-                      class="ado-package-btn-1 ado-package-btn-1-decrease me-2"
-                      ><i class="fas fa-minus"></i
-                    ></a>
+                    <a @click="decreaseStock" class="ado-package-btn-1 ado-package-btn-1-decrease me-2"><i
+                        class="fas fa-minus"></i></a>
                     <div class="input-group ado-package-item-input-group">
-                      <input
-                        required
-                        v-model.number="body.addStock"
-                        type="number"
-                        class="form-control shadow-none px-3 ado-package-item-input"
-                      />
-                      <select
-                        class="form-select shadow-none py-1 pe-2 ado-package-item-dropdown"
-                        aria-label="Measure"
-                        v-model="addStockUnit"
-                      >
+                      <input required v-model.number="body.addStock" type="number"
+                        class="form-control shadow-none px-3 ado-package-item-input" />
+                      <select class="form-select shadow-none py-1 pe-2 ado-package-item-dropdown" aria-label="Measure"
+                        v-model="addStockUnit">
                         <option value="gm" selected="">gm</option>
                         <option value="kg">kg</option>
                       </select>
                     </div>
-                    <a
-                      @click="increaseStock"
-                      class="ado-package-btn-1 ado-package-btn-1-increase ms-2"
-                      ><i class="fas fa-plus"></i
-                    ></a>
+                    <a @click="increaseStock" class="ado-package-btn-1 ado-package-btn-1-increase ms-2"><i
+                        class="fas fa-plus"></i></a>
                   </div>
                 </div>
               </div>
@@ -151,20 +101,10 @@
                 <div class="form-group mb-3">
                   <label class="fw-medium opacity-50 mb-1" for="">Total Stock</label>
                   <div class="input-group ado-package-item-input-group mw-100">
-                    <input
-                      required
-                      v-model="body.totalStock"
-                      disabled
-                      type="number"
-                      class="form-control shadow-none px-3 ado-package-item-input"
-                      aria-label="Quantity"
-                      value="0.40"
-                    />
-                    <select
-                      class="form-select shadow-none py-1 pe-2 ado-package-item-dropdown"
-                      aria-label="Measure"
-                      disabled
-                    >
+                    <input required v-model="body.totalStock" disabled type="number"
+                      class="form-control shadow-none px-3 ado-package-item-input" aria-label="Quantity" value="0.40" />
+                    <select class="form-select shadow-none py-1 pe-2 ado-package-item-dropdown" aria-label="Measure"
+                      disabled>
                       <option value="gm" selected="">gm</option>
                       <option value="kg">kg</option>
                     </select>
@@ -175,53 +115,30 @@
                 <div class="form-group mb-3">
                   <label class="fw-medium opacity-50 mb-1" for="">Low Stock Alert</label>
                   <div class="d-flex align-items-center">
-                    <a
-                      @click="decreaseLowStockAlert"
-                      class="ado-package-btn-1 ado-package-btn-1-decrease me-2"
-                      ><i class="fas fa-minus"></i
-                    ></a>
+                    <a @click="decreaseLowStockAlert" class="ado-package-btn-1 ado-package-btn-1-decrease me-2"><i
+                        class="fas fa-minus"></i></a>
                     <div class="input-group ado-package-item-input-group">
-                      <input
-                        required
-                        v-model="body.lowStockAlert"
-                        type="number"
-                        class="form-control shadow-none px-3 ado-package-item-input"
-                        aria-label="Quantity"
-                        value="0.40"
-                      />
-                      <select
-                        disabled
-                        class="form-select shadow-none py-1 pe-2 ado-package-item-dropdown"
-                        aria-label="Measure"
-                      >
+                      <input required v-model="body.lowStockAlert" type="number"
+                        class="form-control shadow-none px-3 ado-package-item-input" aria-label="Quantity"
+                        value="0.40" />
+                      <select disabled class="form-select shadow-none py-1 pe-2 ado-package-item-dropdown"
+                        aria-label="Measure">
                         <option value="gm" selected="">gm</option>
                         <option value="kg">kg</option>
                       </select>
                     </div>
-                    <a
-                      @click="increaseLowStockAlert"
-                      class="ado-package-btn-1 ado-package-btn-1-increase ms-2"
-                      ><i class="fas fa-plus"></i
-                    ></a>
+                    <a @click="increaseLowStockAlert" class="ado-package-btn-1 ado-package-btn-1-increase ms-2"><i
+                        class="fas fa-plus"></i></a>
                   </div>
                 </div>
               </div>
             </div>
             <div class="d-flex align-center justify-space-between">
               <p class="co-title-2 mt-4 mb-2">Converted to Packages</p>
-              <add-new-package
-                v-if="product"
-                :id="product"
-                @update="afterAddNewPackage"
-              />
+              <add-new-package v-if="product" :id="product" @update="afterAddNewPackage" />
             </div>
-            <products-packages
-              v-if="product"
-              :id="product"
-              :save="update"
-              :totalWeight="totalStockAfterChange"
-              :key="'package_' + renderPackageList"
-            />
+            <products-packages v-if="product" :id="product" :save="update" :totalWeight="totalStockAfterChange"
+              :key="'package_' + renderPackageList" />
           </div>
           <div class="col-md-3 position-sticky top-0">
             <div class="card rounded-4 p-3">
@@ -229,10 +146,7 @@
               <div class="form-group mb-3">
                 <label class="fw-semibold opacity-50" for="">Product Name </label>
 
-                <product-selector
-                  :key="'product_' + renderProductList"
-                  @update="afterSelectProduct"
-                />
+                <product-selector :key="'product_' + renderProductList" @update="afterSelectProduct" />
 
                 <add-product @update="afterCreateNewProduct" />
               </div>
@@ -242,17 +156,10 @@
         <div class="row align-items-center mt-4 mb-3">
           <div class="col-md-6"></div>
           <div class="col-md-6 text-end">
-            <a class="btn-bordered-1 me-2 d-inline-block" @click="dialog = false"
-              ><i class="fas fa-times me-1"></i> Close</a
-            >
-            <v-btn
-              :loading="loading"
-              large
-              class="inv-add-closer btn-blue-1 d-inline-block blue white--text"
-              depressed
-              @click="submit"
-              ><i class="fas fa-save me-1"></i> Save</v-btn
-            >
+            <a class="btn-bordered-1 me-2 d-inline-block" @click="dialog = false"><i class="fas fa-times me-1"></i>
+              Close</a>
+            <v-btn :loading="loading" large class="inv-add-closer btn-blue-1 d-inline-block blue white--text" depressed
+              @click="submit"><i class="fas fa-save me-1"></i> Save</v-btn>
           </div>
         </div>
       </div>
@@ -293,11 +200,11 @@ export default {
     "body.addStock"(newVal) {
       let stockChange = 0;
       if (this.addStockUnit === "kg") {
-        let addStockInGm = newVal * 1000; // convert to gm
+        let addStockInGm = newVal; // convert to gm
         this.addStockChanges = addStockInGm;
         stockChange = this.body.totalStock + this.addStockChanges;
       } else if (this.addStockUnit === "gm") {
-        this.addStockChanges = newVal;
+        this.addStockChanges = newVal
         stockChange = this.body.totalStock + this.addStockChanges;
       } else {
         console.log("invalid unit");
@@ -358,9 +265,9 @@ export default {
       this.status = payload.status;
 
       this.body.addStock = payload.addStock;
-      this.body.lowStockAlert = payload.lowStockAlert;
+      this.body.lowStockAlert = payload.lowStockAlert * 1000;
       this.body.soldStock = payload.soldStock;
-      this.body.totalStock = payload.totalStock;
+      this.body.totalStock = payload.totalStock * 1000;
       this.totalStockAfterChange = payload.totalStock;
     },
     submit() {
@@ -368,7 +275,21 @@ export default {
       this.loading = true;
       this.update += 1;
       this.body.product = this.product;
-      this.body.totalStock = this.totalStockAfterChange - this.body.totalStock;
+      if (this.body.addStock <= 0) {
+        this.$root.Notification.error("Add Stock can't be 0");
+        this.loading = false;
+        return;
+      }
+      else if (this.body.stockCost <= 0) {
+        this.$root.Notification.error("Stock cost can't be 0");
+        this.loading = false;
+        return;
+      }
+      if (this.addStockUnit === "gm") {
+        this.body.addStock = this.body.addStock / 1000;
+      };
+      this.body.totalStock = this.body.totalStock / 1000;
+      this.body.lowStockAlert = this.body.lowStockAlert / 1000;
       this.$axios({
         url: `/api/v1/inventory`,
         method: "post",

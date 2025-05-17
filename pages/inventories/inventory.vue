@@ -224,66 +224,38 @@
           <div class="cc-header-1 row align-items-center">
             <div class="cc-header-1-col col-6">
               <div class="form-group position-relative search-input-group h-100">
-                <input
-                  type="text"
-                  class="form-control shadow-none search-input h-100"
-                  placeholder="Search..."
-                  id="to-search"
-                  v-model="search"
-                />
-                <img
-                  src="/images/Icon-search.svg"
-                  width="15"
-                  height="16"
-                  alt="🔍"
-                  class="search-input-icon"
-                />
+                <input type="text" class="form-control shadow-none search-input h-100" placeholder="Search..."
+                  id="to-search" v-model="search" />
+                <img src="/images/Icon-search.svg" width="15" height="16" alt="🔍" class="search-input-icon" />
               </div>
             </div>
             <div class="cc-header-1-col col-6">
               <v-card outlined rounded="lg" class="pa-1">
-                <v-tabs
-                  v-model="querySwitch"
-                  hide-slider
-                  fixed-tabs
-                  :show-arrows="false"
-                  height="38"
-                  active-class="blue white--text rounded-lg"
-                  class="primary--text"
-                >
+                <v-tabs v-model="querySwitch" hide-slider fixed-tabs :show-arrows="false" height="38"
+                  active-class="blue white--text rounded-lg" class="primary--text">
                   <v-tab v-for="item in tabs" :key="item">{{ item }}</v-tab>
                 </v-tabs>
               </v-card>
             </div>
           </div>
 
-          <v-data-table
-            :headers="headers"
-            hide-default-footer
-            :items="list"
-            :items-per-page="20"
-            :mobile-breakpoint="0"
-            class="elevation-0"
-            :search="search"
-            :page.sync="page"
-            :loading="loading"
-            item-key="_id"
-            @page-count="pageCount = $event"
-          >
+          <v-data-table :headers="headers" hide-default-footer :items="list" :items-per-page="20" :mobile-breakpoint="0"
+            class="elevation-0" :search="search" :page.sync="page" :loading="loading" item-key="_id"
+            @page-count="pageCount = $event">
             <template #[`item.soldAmount`]="{ item }">
-               ${{ item?.product?.soldAmount }}
+              ${{ item?.product?.soldAmount }}
             </template>
             <template #[`item.soldQuantity`]="{ item }">
-              {{ Number(item?.product?.soldQuantity / 1000).toFixed(3) }} kg
+              {{ Number(item?.product?.soldQuantity).toFixed(3) }} kg
             </template>
             <template #[`item.addedBy`]="{ item }">
               {{ item?.creator?.fullName }}
             </template>
             <template #[`item.newStockAlert`]="{ item }">
-              {{ Number(item?.lowStockAlert / 1000).toFixed(3) }} kg
+              {{ Number(item?.lowStockAlert).toFixed(3) }} kg
             </template>
             <template #[`item.added`]="{ item }">
-              {{ Number(item?.totalStock / 1000).toFixed(5) }} kg
+              {{ Number(item?.totalStock).toFixed(5) }} kg
             </template>
             <!-- <template #[`item.product`]="{ item }">
               <v-btn
@@ -294,21 +266,9 @@
               >
             </template> -->
             <template #[`item.status`]="{ item }">
-              <span
-                v-if="item?.product?.status === 'IN_STOCK'"
-                class="badge badge-green-1"
-                >In Stock</span
-              >
-              <span
-                v-if="item?.product?.status === 'LOW_STOCK'"
-                class="badge badge-orange-1"
-                >Low Stock</span
-              >
-              <span
-                v-if="item?.product?.status === 'OUT_OF_STOCK'"
-                class="badge badge-red-1"
-                >Out of Stock</span
-              >
+              <span v-if="item?.product?.status === 'IN_STOCK'" class="badge badge-green-1">In Stock</span>
+              <span v-if="item?.product?.status === 'LOW_STOCK'" class="badge badge-orange-1">Low Stock</span>
+              <span v-if="item?.product?.status === 'OUT_OF_STOCK'" class="badge badge-red-1">Out of Stock</span>
             </template>
             <template #[`item.createdAt`]="{ item }">
               <div>
@@ -317,27 +277,19 @@
             </template>
             <!-- <template #[`item.actions`]="{ item }">
               <div class="list-actions"> -->
-                <!-- <nuxt-link
+            <!-- <nuxt-link
                   :to="`/inventories/view-inventory/${item._id}`"
                   class="list-action-1"
                   title="View"
                   ><i class="fas fa-eye"></i
                 ></nuxt-link> -->
-                <!-- <delete-inventory :id="item._id" @update="getData" /> -->
-              <!-- </div>
+            <!-- <delete-inventory :id="item._id" @update="getData" /> -->
+            <!-- </div>
             </template> -->
           </v-data-table>
           <div class="d-flex align-center justify-end">
-            <v-pagination
-              v-model="page"
-              class="elevation-0"
-              color="primary"
-              circle
-              total-visible="5"
-              prev-icon="mdi-menu-left"
-              next-icon="mdi-menu-right"
-              :length="pageCount"
-            ></v-pagination>
+            <v-pagination v-model="page" class="elevation-0" color="primary" circle total-visible="5"
+              prev-icon="mdi-menu-left" next-icon="mdi-menu-right" :length="pageCount"></v-pagination>
           </div>
         </v-card>
       </div>

@@ -1,19 +1,18 @@
 import { readFileSync } from "fs";
 const packageJson = JSON.parse(readFileSync("./package.json", "utf-8"));
-
-const _API_ADDRESS = "http://localhost:7010";
-const _WEBSITE_ADDRESS = "http://localhost:4555";
-// const _API_ADDRESS = "https://api.spamadmin.cloud";
-// const _WEBSITE_ADDRESS = "https://spamadmin.cloud";
+// const _API_ADDRESS = "http://localhost:7010";
+// const _WEBSITE_ADDRESS = "http://localhost:4555";
+const _API_ADDRESS = "https://api.spamadmin.cloud";
+const _WEBSITE_ADDRESS = "https://spamadmin.cloud";
 const _APP_NAME = "SPAM FOLDER";
 const googleAPIKey = "AIzaSyCcDsDO0X78kTx_r3_oPP05p8Z8I6KK_lw";
 
 export default {
   ssr: false,
   target: "static",
-  server: {
-    port: 4555,
-  },
+  // server: {
+  //   port: 4555,
+  // },
   publicRuntimeConfig: {
     version: packageJson.version,
   },
@@ -25,7 +24,6 @@ export default {
   //   continuous: true,
   //   duration: 3000,
   // },
-
   loadingIndicator: {
     name: "~/loading.html",
     color: "blue",
@@ -77,27 +75,39 @@ export default {
         type: "text/javascript",
         defer: true,
       },
+      // {
+      //   src: `${_WEBSITE_ADDRESS}/js/custom.js`,
+      //   type: "text/javascript",
+      //   defer: true,
+      // },
       {
         src: `${_WEBSITE_ADDRESS}/js/moment.min.js`,
         type: "text/javascript",
         defer: true,
       },
       // {
-      //   src: `${_WEBSITE_ADDRESS}/js/custom.js`,
+      //   src: `${_WEBSITE_ADDRESS}/js/daterangepicker.js`,
+      //   type: "text/javascript",
+      //   defer: true,
+      // },
+      // {
+      //   src: `${_WEBSITE_ADDRESS}/js/apexcharts.min.js`,
+      //   type: "text/javascript",
+      //   defer: true,
+      // },
+      // {
+      //   src: `${_WEBSITE_ADDRESS}/js/select2.min.js`,
+      //   type: "text/javascript",
+      //   defer: true,
+      // },
+      // {
+      //   src: `${_WEBSITE_ADDRESS}/js/smooth-scrollbar.js`,
       //   type: "text/javascript",
       //   defer: true,
       // },
     ],
   },
-
   // Global CSS: https://go.nuxtjs.dev/config-css
-  css: [
-    // "@/assets/css/select2.min.css",
-    "@/assets/css/bootstrap.min.css",
-    "@/assets/css/font-awesome.min.css",
-    "@/assets/css/style.css",
-    "@/assets/css/page.css",
-  ],
   layoutTransition: "my-layouts",
 
   // Plugins to run before rendering page: https://go.nuxtjs.dev/config-plugins
@@ -107,7 +117,13 @@ export default {
     "@/plugins/google-maps.js",
     // { src: "@/plugins/jquery-daterangepicker.js", mode: "client" },
   ],
-
+  css: [
+    // "~/assets/css/select2.min.css",
+    "~/assets/css/font-awesome.min.css",
+    "~/assets/css/page.css",
+    "~/assets/css/bootstrap.min.css",
+    "~/assets/css/style.css",
+  ],
   // Auto import components: https://go.nuxtjs.dev/config-components
   components: true,
 

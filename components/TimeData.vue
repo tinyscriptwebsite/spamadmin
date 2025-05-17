@@ -1,11 +1,6 @@
 <template>
   <div>
-    <v-btn
-      text
-      @click="drawer = true"
-      class="black--text d-flex align-center justify-center"
-      rounded
-    >
+    <v-btn text @click="drawer = true" class="black--text d-flex align-center justify-center" rounded>
       <div class="d-flex"><i class="fas fa-eye me-1"></i> View</div>
       <v-divider />
     </v-btn>
@@ -13,20 +8,12 @@
       <div class="charts-slider-1 active" id="nc-timeline">
         <div class="charts-header mb-3">
           <p class="charts-title-1">{{ title }}</p>
-          <a @click="drawer = false" class="charts-closer" title="Close"
-            ><i class="fas fa-times"></i
-          ></a>
+          <a @click="drawer = false" class="charts-closer" title="Close"><i class="fas fa-times"></i></a>
         </div>
         <div class="accordion cust-acc-1">
           <div v-for="(item, index) in items" :key="item._id" class="accordion-item">
-            <button
-              class="accordion-button shadow-none collapsed"
-              type="button"
-              data-bs-toggle="collapse"
-              :data-bs-target="`#pq-acc-${index}`"
-              aria-expanded="false"
-              :aria-controls="`pq-acc-${index}`"
-            >
+            <button class="accordion-button shadow-none collapsed" type="button" data-bs-toggle="collapse"
+              :data-bs-target="`#pq-acc-${index}`" aria-expanded="false" :aria-controls="`pq-acc-${index}`">
               <div class="col-6">
                 <p class="pq-title-1">{{ new Date(item._id).toDateString() }}</p>
               </div>
@@ -52,6 +39,7 @@
           </div>
         </div>
       </div>
+      <div class="backdrop"></div>
     </v-navigation-drawer>
   </div>
 </template>

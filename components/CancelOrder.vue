@@ -95,7 +95,6 @@ export default {
           if (response.data.status) {
             this.dialog = false;
             this.$emit("update");
-            this.$root.Notification.info(`Order has been cancelled`);
           } else if (response.data.message)
             this.$root.Notification.error(response.data.message);
         })

@@ -814,7 +814,7 @@ export default {
         else if (status?.includes("DELIVERED")) return "car-icon-delivered.png";
         else return "car-icon-pending.png";
       }
-      return "car-icon-with-not-orders.png";
+      return "car-icon-1.png";
     },
     async updateMap(load) {
       if (load) this.getData();

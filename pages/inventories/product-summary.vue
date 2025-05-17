@@ -5,88 +5,24 @@
       <add-inventory @update="getData" />
     </div>
     <div class="row gx-3">
+
       <div class="col-3 mb-3">
-        <div class="card rounded-4 p-3">
-          <div class="card-header-1 row align-items-center mb-2">
-            <div class="col-9">
-              <p class="card-header-text-1 text-dark mb-0">Purchased Inventory Cost</p>
-            </div>
-            <div class="col-3 text-end">
-              <a href="javascript:" class="text-link-1 ao-analytics-opener opacity-75" data-id="#ic-timeline">View</a>
-            </div>
-          </div>
-          <div class="card-body-1 row align-items-center">
-            <div class="col-9">
-              <p class="title-1">${{ inventory.purchasedCost }}</p>
-            </div>
-            <div class="col-3 text-end">
-              <p class="card-header-text-2 text-green-1">{{ inventory.purchasedCostGrowth }}%</p>
-            </div>
-          </div>
-        </div>
+        <InventoryReport :inventory="inventory" title="Purchased Inventory Cost" v-if="date && inventory"
+          :defaultQuery="`?page=${page}&limit=${limit}&deleted=false${query}`" />
       </div>
       <div class="col-3 mb-3">
-        <div class="card rounded-4 p-3">
-          <div class="card-header-1 row align-items-center mb-2">
-            <div class="col-9">
-              <p class="card-header-text-1 text-dark mb-0">
-                Purchased Inventory Quantity
-              </p>
-            </div>
-            <div class="col-3 text-end">
-              <a href="javascript:" class="text-link-1 ao-analytics-opener opacity-75" data-id="#pq-timeline">View</a>
-            </div>
-          </div>
-          <div class="card-body-1 row align-items-center">
-            <div class="col-9">
-              <p class="title-1">{{ inventory.purchasedQuantity }}</p>
-            </div>
-            <div class="col-3 text-end">
-              <p class="card-header-text-2 text-green-1">{{ inventory.purchasedQuantityGrowth }}%</p>
-            </div>
-          </div>
-        </div>
+        <InventoryReport :inventory="inventory" title="Purchased Inventory Quantity" v-if="date && inventory"
+          :defaultQuery="`?page=${page}&limit=${limit}&deleted=false${query}`" />
       </div>
       <div class="col-3 mb-3">
-        <div class="card rounded-4 p-3">
-          <div class="card-header-1 row align-items-center mb-2">
-            <div class="col-9">
-              <p class="card-header-text-1 text-dark mb-0">Inventory Sold Amount</p>
-            </div>
-            <div class="col-3 text-end">
-              <a href="javascript:" class="text-link-1 ao-analytics-opener opacity-75" data-id="#sa-timeline">View</a>
-            </div>
-          </div>
-          <div class="card-body-1 row align-items-center">
-            <div class="col-9">
-              <p class="title-1">${{ inventory.soldAmount }}</p>
-            </div>
-            <div class="col-3 text-end">
-              <p class="card-header-text-2 text-green-1">{{ inventory.soldAmountGrowth }}%</p>
-            </div>
-          </div>
-        </div>
+        <InventoryReport :inventory="inventory" title="Inventory Sold Amount" v-if="date && inventory"
+          :defaultQuery="`?page=${page}&limit=${limit}&deleted=false${query}`" />
       </div>
       <div class="col-3 mb-3">
-        <div class="card rounded-4 p-3">
-          <div class="card-header-1 row align-items-center mb-2">
-            <div class="col-9">
-              <p class="card-header-text-1 text-dark mb-0">Inventory Sold Quantity</p>
-            </div>
-            <div class="col-3 text-end">
-              <a href="javascript:" class="text-link-1 ao-analytics-opener opacity-75" data-id="#sq-timeline">View</a>
-            </div>
-          </div>
-          <div class="card-body-1 row align-items-center">
-            <div class="col-9">
-              <p class="title-1">{{ inventory.soldQuantity }}</p>
-            </div>
-            <div class="col-3 text-end">
-              <p class="card-header-text-2 text-green-1">{{ inventory.soldQuantityGrowth }}%</p>
-            </div>
-          </div>
-        </div>
+        <InventoryReport :inventory="inventory" title="Inventory Sold Quantity" v-if="date && inventory"
+          :defaultQuery="`?page=${page}&limit=${limit}&deleted=false${query}`" />
       </div>
+
       <div class="col-4 mb-3">
         <div class="card rounded-4 p-3">
           <div class="card-header-1 row">
@@ -97,9 +33,8 @@
               <p class="title-1 ms-3 text-green-1">{{ inventory.inStock }}</p>
             </div>
             <div class="card-header-cntnt-holder col-6 text-end">
-              <a href="javascript:"
-                class="d-table ms-auto me-0 text-link-1 opacity-75 ao-analytics-opener border-0 mb-1"
-                data-id="#is-charts"><i class="fas fa-chart-simple me-1"></i> Analytics</a>
+              <InventoryAnalytics title="Today In Stock" :items="inventory.todayInStock" v-if="date && inventory"
+                :defaultQuery="`?page=${page}&limit=${limit}&deleted=false${query}`" />
               <a href="view-inventory.php" class="d-table ms-auto me-0 text-link-1 opacity-75 border-0 mb-1"><i
                   class="fas fa-triangle-exclamation me-1"></i> Low Stock Alert: 30kg</a>
               <a href="in-stock-products.php" class="d-table ms-auto me-0 text-link-1 opacity-75 border-0"><i
@@ -118,9 +53,8 @@
               <p class="title-1 ms-3 text-orange-1">{{ inventory.lowStock }}</p>
             </div>
             <div class="card-header-cntnt-holder col-6 text-end">
-              <a href="javascript:"
-                class="d-table ms-auto me-0 text-link-1 opacity-75 ao-analytics-opener border-0 mb-1"
-                data-id="#ls-charts"><i class="fas fa-chart-simple me-1"></i> Analytics</a>
+              <InventoryAnalytics title="Today Low Stock" :items="inventory.lowStock" v-if="date && inventory"
+                :defaultQuery="`?page=${page}&limit=${limit}&deleted=false${query}`" />
               <a href="view-inventory.php" class="d-table ms-auto me-0 text-link-1 opacity-75 border-0 mb-1"><i
                   class="fas fa-triangle-exclamation me-1"></i> Low Stock Alert: 30kg</a>
               <a href="low-stock-products.php" class="d-table ms-auto me-0 text-link-1 opacity-75 border-0"><i
@@ -139,9 +73,8 @@
               <p class="title-1 ms-3 text-red-1">{{ inventory.outOfStock }}</p>
             </div>
             <div class="card-header-cntnt-holder col-6 text-end">
-              <a href="javascript:"
-                class="d-table ms-auto me-0 text-link-1 opacity-75 ao-analytics-opener border-0 mb-1"
-                data-id="#os-charts"><i class="fas fa-chart-simple me-1"></i> Analytics</a>
+              <InventoryAnalytics title="Today Out of Stock" :items="inventory.outOfStock" v-if="date && inventory"
+                :defaultQuery="`?page=${page}&limit=${limit}&deleted=false${query}`" />
               <a href="view-inventory.php" class="d-table ms-auto me-0 text-link-1 opacity-75 border-0 mb-1"><i
                   class="fas fa-triangle-exclamation me-1"></i> Low Stock Alert: 30kg</a>
               <a href="out-stock-products.php" class="d-table ms-auto me-0 text-link-1 opacity-75 border-0"><i
@@ -170,22 +103,21 @@
               </v-card>
             </div>
           </div>
-
           <v-data-table :headers="headers" hide-default-footer :items="list" :items-per-page="20" :mobile-breakpoint="0"
             class="elevation-0" :search="search" :page.sync="page" :loading="loading" item-key="_id"
             @page-count="pageCount = $event">
             <template #[`item.soldAmount`]="{ item }"> ${{ item?.soldAmount }} </template>
             <template #[`item.soldQuantity`]="{ item }">
-              {{ Number(item?.soldQuantity / 1000).toFixed(3) }} kg
+              {{ Number(item?.soldQuantity).toFixed(3) }} kg
             </template>
             <template #[`item.addedBy`]="{ item }">
               {{ item?.creator?.fullName }}
             </template>
             <template #[`item.newStockAlert`]="{ item }">
-              {{ Number(item.lowStockAlert / 1000).toFixed(3) }} kg
+              {{ Number(item.lowStockAlert).toFixed(3) }} kg
             </template>
             <template #[`item.totalStock`]="{ item }">
-              {{ Number(item.totalStock / 1000).toFixed(5) }} kg
+              {{ Number(item.totalStock).toFixed(5) }} kg
             </template>
             <!-- <template #[`item.name`]="{ item }">
               <v-btn
@@ -229,8 +161,11 @@
 
 <script>
 import AddInventory from "~/components/AddInventory.vue";
+import InventoryAnalytics from "~/components/InventoryAnalytics.vue";
+import InventoryReport from "~/components/InventoryReport.vue";
+
 export default {
-  components: { AddInventory },
+  components: { AddInventory, InventoryReport },
   layout: "dashboard",
   beforeCreate() {
     this.$store.commit("page/updateTitle", "Inventory / Product Summary");
@@ -349,19 +284,7 @@ export default {
           cellClass: ["text-no-wrap"],
         },
       ],
-      inventory: {
-        purchasedCost: 500,
-        purchasedCostGrowth: "+22",
-        purchasedQuantity: '2 kg',
-        purchasedQuantityGrowth: '+10',
-        soldAmount: 4000,
-        soldAmountGrowth: 22,
-        soldQuantity: '2 kg',
-        soldQuantityGrowth: '+2',
-        inStock: '245 kg',
-        lowStock: '40 kg',
-        outOfStock: '0 kg',
-      },
+      inventory: {},
       date: undefined,
     };
   },
@@ -402,7 +325,10 @@ export default {
         .then((response) => {
           this.loading = false;
           if (response.data.status) {
-            console.log(response.data.data);
+            this.inventory = response.data.inventory;
+            // this.inventory.todayInStock = response.data.inventory.filter((item) => item.status == "IN_STOCK")
+            // this.inventory.lowStock = response.data.inventory.filter((item) => item.status == "LOW_STOCK")
+            // this.inventory.outOfStock = response.data.inventory.filter((item) => item.status == "OUT_OF_STOCK")
             this.list = response.data.data;
           } else if (response.data.message)
             this.$root.Notification.error(response.data.message);
