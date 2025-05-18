@@ -28,14 +28,14 @@
               <img
                 v-if="chatInformation?.personInformation?.avatar"
                 :src="`http://api.spamadmin.cloud/files/${chatInformation?.personInformation?.avatar}`"
-                alt="Driver Name"
+                :alt="chatInformation?.personInformation?.fullName"
                 width="40"
                 height="40"
               />
               <img
                 v-else
                 src="/images/user-placeholder.webp"
-                alt="Driver Name"
+                :alt="chatInformation?.personInformation?.fullName"
                 width="40"
                 height="40"
               />

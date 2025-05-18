@@ -19,28 +19,6 @@
     <template v-slot:selection>
       <v-list-item-title>{{ active }}</v-list-item-title>
     </template>
-    <!-- <template v-slot:append-item>
-      <v-dialog
-        ref="dialog"
-        v-model="modal"
-        :return-value.sync="customRange"
-        persistent
-        width="290px"
-      >
-        <template v-slot:activator="{ on, attrs }">
-          <v-list-item v-bind="attrs" v-on="on">
-            <v-list-item-content>
-              <v-list-item-title>Custom Range</v-list-item-title>
-            </v-list-item-content>
-          </v-list-item>
-        </template>
-        <v-date-picker range v-model="customRange" scrollable>
-          <v-spacer></v-spacer>
-          <v-btn text color="primary" @click="modal = false"> Cancel </v-btn>
-          <v-btn text color="primary" @click="saveAndSubmit"> OK </v-btn>
-        </v-date-picker>
-      </v-dialog>
-    </template> -->
   </v-select>
 </template>
 
@@ -89,7 +67,7 @@ export default {
           item: {
             title: "Last Week",
             value: {
-              start: moment().subtract(6, "days").startOf("day"),
+              start: moment().subtract(7, "days").startOf("day"),
               end: moment().endOf("day"),
             },
           },
@@ -98,7 +76,7 @@ export default {
           item: {
             title: "Last 30 Days",
             value: {
-              start: moment().subtract(29, "days").startOf("day"),
+              start: moment().subtract(30, "days").startOf("day"),
               end: moment().endOf("day"),
             },
           },
@@ -116,8 +94,8 @@ export default {
           item: {
             title: "Last 3 Months",
             value: {
-              start: moment().subtract(3, "month").startOf("month"),
-              end: moment().subtract(1, "month").endOf("month"),
+              start: moment().subtract(3, "months").startOf("month"),
+              end: moment().subtract(1, "months").endOf("month"),
             },
           },
         },
@@ -126,11 +104,10 @@ export default {
   },
   created() {
     let value = localStorage.getItem(this.keyName);
-    console.log(value);
     this.date = this.items[value ? value : this.defaultItem].item;
   },
   watch: {
-    date(newVal) { 
+    date(newVal) {
       let ind;
       this.items.map((p, index) => {
         if (p.item.title === newVal.title) ind = index;

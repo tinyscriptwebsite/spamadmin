@@ -39,7 +39,7 @@
           rounded="lg"
           class="py-1 px-3 d-flex align-center justify-space-between"
           flat
-          @click="$emit('update', 'CANCELED')"
+          @click="$emit('update', 'CANCELLED')"
         >
           <p class="fw-semibold text-red-1">Cancelled</p>
           <p class="title-1">{{ total?.cancelled || 0 }}</p>
