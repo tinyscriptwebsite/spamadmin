@@ -342,15 +342,6 @@ export default {
           });
         }
       });
-      this.directions.forEach((directionInfo) => {
-        if (directionInfo?.status?.includes(target)) {
-          bounds.extend({
-            lat: directionInfo.marker.getPosition().lat(),
-            lng: directionInfo.marker.getPosition().lng(),
-          });
-          if (!useBounds) useBounds = true;
-        }
-      });
       if (useBounds) this.map.fitBounds(bounds);
       else this.$root.Notification.error(" This State Not Found ");
     },
@@ -380,8 +371,6 @@ export default {
           address: point.address,
           destination: point.destination,
           status: point.status,
-          orderIdentifier: point?._id,
-          driverIdentifier: point?.driver?._id,
         });
         const latLng = {
           lat: point.destinationLocation.coordinates[1],
@@ -426,24 +415,8 @@ export default {
           });
           google.maps.event.addListener(infoWindow, "domready", () => {
             const popupElement = document.querySelector(".gm-style-iw");
-            const viewOrder = document.getElementById("view-order");
-            const viewChat = document.getElementById("view-chat");
 
             if (popupElement) {
-              if (viewOrder)
-                viewOrder.addEventListener("click", () => {
-                  let payload = {};
-                  if (point?.driver) payload.driverChatId = point.driver?._id;
-                  if (point) {
-                    payload.orderId = point._id;
-                    payload.orderNumber = point.orderId;
-                  }
-                  this.$emit("openOrder", payload);
-                });
-              if (viewChat)
-                viewChat.addEventListener("click", () => {
-                  if (point) this.$emit("openChat", point._id);
-                });
               // Prevent popup from closing while hovered
               popupElement.addEventListener("mouseenter", () => {
                 if (this.activeInfoWindow === infoWindow) {
@@ -627,22 +600,7 @@ export default {
       }
     },
     pointBoxInformation(body) {
-      // orderIdentifier
-      // driverIdentifier
-      let output = `<div class='rounded-xl'>`;
-      if (body.driverIdentifier) {
-        output += `
-                <div class="map-pop-header-right">
-                  <a class="map-pop-link-1" id="view-order" title="View Order Details">
-                    <i class="fa-solid fa-up-right-from-square"></i>
-                  </a>
-                  <a class="text-link-2" title="Chat with Driver" id="view-chat" ">
-                    <img src="/images/chat-icon.png" width="18" height="18" alt="Chat" class="object-fit-cover w-100 h-100">
-                  </a>
-                </div>
-                `;
-      }
-      output += `
+      return ` <div class='rounded-xl'>
                 <p>Distance : ${body.distance}</p>
                 <p>Duration : ${body.duration}</p>
                 <p>Driver   : ${body.driverName}</p>
@@ -652,8 +610,7 @@ export default {
                 <p>Destination   : ${body?.destination}</p>
                 <p>Status   : ${body?.status}</p>
               </div>
-          `;
-      return output;
+              `;
     },
     async calculateAndDisplayRoute(origin, destination, order) {
       try {
@@ -727,7 +684,6 @@ export default {
             directionsRenderer,
             marker: end,
             infoWindow: infoWindow,
-            status: order?.activeDriverOrder?.status,
           });
 
           end.addListener("mouseover", () => {
@@ -752,23 +708,8 @@ export default {
           });
           google.maps.event.addListener(infoWindow, "domready", () => {
             const popupElement = document.querySelector(".gm-style-iw");
-            const viewOrder = document.getElementById("view-order");
-            const viewChat = document.getElementById("view-chat");
+
             if (popupElement) {
-              if (viewOrder)
-                viewOrder.addEventListener("click", () => {
-                  let payload = {};
-                  if (order.driver) payload.driverChatId = order.driver?._id;
-                  if (order) {
-                    payload.orderId = order._id;
-                    payload.orderNumber = order.orderId;
-                  }
-                  this.$emit("openOrder", payload);
-                });
-              if (viewChat)
-                viewChat.addEventListener("click", () => {
-                  if (order) this.$emit("openChat", order._id);
-                });
               // Prevent popup from closing while hovered
               popupElement.addEventListener("mouseenter", () => {
                 if (this.activeInfoWindow === infoWindow) {
@@ -811,6 +752,7 @@ export default {
 
     updatePointStatus(id, status) {
       let point = this.markers.get(id);
+      // console.log("updatePointStatus", point, status);
       if (point) point.status = status;
       this.markers.set(id, { ...point });
     },
@@ -888,7 +830,7 @@ export default {
           }
         }
       });
-      if (useBounds && !this.showOnlineMarkers) this.map.fitBounds(bounds);
+      if (useBounds) this.map.fitBounds(bounds);
     },
 
     createInfoWindow(driver, total, order) {
@@ -935,25 +877,25 @@ export default {
                             <div class="map-pop-header">
                                 <div class="map-pop-header-left">
                                     <div class="map-pop-dp-holder">
-                                         <img src="${
-                                           driver?.avatar
-                                             ? `http://api.spamadmin.cloud/files/${driver?.avatar}`
-                                             : "/images/user-placeholder.webp"
-                                         }" width="40" height="40" alt="${
+                                        <!-- if driver dp available -->
+                                        <img src="${
+                                          driver?.avatar
+                                            ? `http://api.spamadmin.cloud/files/${driver?.avatar}`
+                                            : "/images/user-placeholder.webp"
+                                        }" width="40" height="40" alt="${
         driver?.fullName
       }" class="object-fit-cover w-100 h-100">
-
+                                        <!-- \/\/ if driver dp not available \/\/ remove comment of below line -->
+                                        <!-- <p class="map-pop-dp-initials">OS</p> -->
                                     </div>
-                                    <div class="map-pop-cntnt-holder d-flex align-start justify-center flex-column">
+                                    <div class="map-pop-cntnt-holder">
                                         <span class="badge badge-${(driver?.isOnline
                                           ? "Online"
                                           : "Offline"
                                         ).toLowerCase()}-1">${
         driver?.isOnline ? "Online" : "Offline"
       }</span>
-                                        <a href="/staffs/drivers/details/${
-                                          driver._id
-                                        }" class="map-pop-text-1">${driver?.fullName}</a>
+                                        <p class="map-pop-text-1">${driver?.fullName}</p>
                                     </div>
                                 </div>
 
@@ -1013,7 +955,7 @@ export default {
         else if (status?.includes("DELIVERED")) return "car-icon-delivered.png";
         else return "car-icon-pending.png";
       }
-      return "car-icon-with-not-orders.png";
+      return "car-icon-1.png";
     },
     async updateMap(load) {
       if (load) this.getData();
@@ -1024,7 +966,6 @@ export default {
         let newContent = this.createInfoWindow(item.driver, item.total, item.order);
         // let pointKey = `p_${point.destination}`;
         let markerInfo = this.markers.get(item.driver._id);
-        // item.driver.bearing
         if (markerInfo) {
           // marker exists and update
           markerInfo.marker.setPosition(newPosition);
@@ -1077,7 +1018,7 @@ export default {
           markerInfo = this.markers.get(item.driver._id);
           // const customMarker ;
         }
-        // this.updateMarkerRotation(markerInfo.marker, item.driver.bearing);
+        this.updateMarkerRotation(markerInfo.marker, item.driver.bearing);
         if (this.showDriver) {
           if (this.showOnlineMarkers && markerInfo.isOnline)
             markerInfo.marker.setMap(this.map);
@@ -1098,12 +1039,7 @@ export default {
         }
         let mapHaveDirection = this.directions.get(directionKey);
         // let pointInfo = item.order ? this.markers.get(item.order?._id) : null;
-        if (
-          item?.order &&
-          !mapHaveDirection &&
-          this.showDriver &&
-          this.enableDirections
-        ) {
+        if (item?.order && !mapHaveDirection && this.showDriver) {
           // 2. if update clear last direction
           this.calculateAndDisplayRoute(
             { lat: item.driver.lat, lng: item.driver.lng },
@@ -1221,7 +1157,7 @@ export default {
         case "PENDING_DELAY":
         case "PENDING_ROLL_OVER":
           directionsRenderer.setOptions({
-            // map: this.map,
+            map: this.map,
             polylineOptions: {
               strokeColor: this.blueColor, // تغییر رنگ مسیر به سبز
               strokeOpacity: 1.0,
@@ -1235,7 +1171,7 @@ export default {
         case "IN_PROGRESS_DELAY":
         case "IN_PROGRESS_ROLL_OVER":
           directionsRenderer.setOptions({
-            // map: this.map,
+            map: this.map,
             polylineOptions: {
               strokeColor: this.yellowColor, // تغییر رنگ مسیر به سبز
               strokeOpacity: 1.0,
@@ -1249,7 +1185,7 @@ export default {
         case "DELIVERED_DELAYED":
         case "DELIVERED_ROLL_OVER":
           directionsRenderer.setOptions({
-            // map: this.map,
+            map: this.map,
             polylineOptions: {
               strokeColor: this.greyColor,
               strokeOpacity: 1.0,
@@ -1263,7 +1199,7 @@ export default {
         case "CANCELLED_BY_DISPATCHER":
         case "CANCELLED_BY_CLIENT":
           directionsRenderer.setOptions({
-            // map: this.map,
+            map: this.map,
             polylineOptions: {
               strokeColor: this.redColor,
               strokeOpacity: 1.0,

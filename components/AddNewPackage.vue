@@ -91,6 +91,7 @@ export default {
       this.$refs.addProduct.validate();
       if (!this.valid) return;
       this.body.product = this.id;
+      this.body.value = this.body.value / 1000;
       this.loading = true;
       this.$axios({
         url: `/api/v1/product-packages`,

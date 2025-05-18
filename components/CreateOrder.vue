@@ -412,7 +412,6 @@ export default {
             this.dialog = false;
             // location.reload();
             this.$emit("update");
-            this.$root.Notification.success("New order has been created successfully");
           } else if (response.data.message) {
             this.$root.Notification.error(response.data.message);
           }

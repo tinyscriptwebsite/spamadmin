@@ -1,117 +1,70 @@
-<!-- components/Timeline.vue -->
-<template>
-    <div class="timeline-wrapper">
-        <div class="timeline">
-            <div class="timeline-item" v-for="(item, index) in timeline" :key="index">
-                <!-- Date and total -->
-                <div class="timeline-header" @click="toggleExpand(index)">
-                    <div class="timeline-dot"></div>
-                    <div class="date-section">
-                        <p>{{ item.first }}</p>
+    <template>
+        <div>
+            <a text @click="drawer = true" class="black--text d-flex align-center justify-end" rounded>
+                View
+            </a>
+            <v-navigation-drawer v-model="drawer" fixed right width="450" app>
+                <div class="charts-slider-1 active" id="nc-timeline">
+                    <div class="charts-header mb-3">
+                        <p class="charts-title-1">{{ title }}</p>
+                        <a @click="drawer = false" class="charts-closer" title="Close"><i class="fas fa-times"></i></a>
                     </div>
-                    <div class="total-section">
-                        <p>{{ item.second }}</p>
-                    </div>
-                    <div class="arrow">
-                        <v-btn icon v-if="item.expanded">
-                            <i class="fas fa-chevron-up"></i>
-                        </v-btn>
-                        <v-btn icon v-else>
-                            <i class="fas fa-chevron-down"></i>
-                        </v-btn>
+                    <div class="accordion cust-acc-1">
+                        <div v-for="(item, index) in items" :key="item.first" class="accordion-item">
+                            <button class="accordion-button shadow-none collapsed" type="button"
+                                data-bs-toggle="collapse" :data-bs-target="`#pq-acc-${index}`" aria-expanded="false"
+                                :aria-controls="`pq-acc-${index}`">
+                                <div class="col-6">
+                                    <p class="pq-title-1">{{ item.first }}</p>
+                                </div>
+                                <div class="col-6 text-end">
+                                    <p class="pq-text-2 pe-4">{{ item.second }}</p>
+                                </div>
+                            </button>
+                            <div :id="`pq-acc-${index}`" class="accordion-collapse collapse" style="">
+                                <div class="accordion-body">
+                                    <div v-for="detail in item.details" class="row mb-1">
+                                        <div class="d-flex justify-space-between align-lg-center py-0 my-0">
+                                            <p class="pq-title-2 py-0 my-0">
+                                                {{ detail.first }}
+                                            </p>
+                                            <p class="pq-title-2 py-0 my-0">
+                                                {{ detail.second }}
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
-
-                <!-- Expanded details -->
-                <div class="timeline-details" v-if="item.expanded">
-                    <div class="detail-row" v-for="(detail, dIndex) in item.details" :key="dIndex">
-                        <span>{{ detail.first }}</span>
-                        <span class="amount">{{ detail.second }}</span>
-                    </div>
-                </div>
-            </div>
+            </v-navigation-drawer>
         </div>
-    </div>
-</template>
+    </template>
 
 <script>
 export default {
-    name: "Timeline",
     props: {
-        timeline: {
+        title: {
+            type: String,
+            default: "",
+        },
+        items: {
             type: Array,
-            required: true,
+            default() {
+                return [];
+            },
         },
     },
-    methods: {
-        toggleExpand(index) {
-            this.$emit("toggle-expand", index);
+    data() {
+        return {
+            drawer: false,
+        };
+    },
+    watch: {
+        items(val) {
+            console.log(val);
         },
     },
 };
 </script>
-
-<style scoped>
-/* your existing styles */
-.timeline-wrapper {
-    padding-inline: 20px;
-    max-width: 600px;
-}
-
-.timeline {
-    position: relative;
-    padding-left: 20px;
-    border-left: 3px solid #e3eeff;
-}
-
-.timeline-item {
-    position: relative;
-    padding: 8px 0 8px 10px;
-}
-
-.timeline-dot {
-    width: 14px;
-    height: 14px;
-    background-color: #e3eeff;
-    border-radius: 50%;
-    position: absolute;
-    left: -2.75rem;
-    top: 0.8rem;
-}
-
-.timeline-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    cursor: pointer;
-    margin-bottom: 5px;
-    position: relative;
-}
-
-.date-section {
-    flex: 2;
-}
-
-.total-section {
-    flex: 3;
-    text-align: right;
-}
-
-.arrow {
-    flex: 0 0 20px;
-    text-align: right;
-}
-
-.detail-row {
-    display: flex;
-    justify-content: space-between;
-    margin: 2px 0;
-    font-size: 0.9rem;
-    color: #444;
-}
-
-.amount {
-    font-weight: 500;
-    margin-right: 2.6rem;
-}
-</style>

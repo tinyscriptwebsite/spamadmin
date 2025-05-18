@@ -67,3 +67,28 @@ function customscrollbar() {
   }
 }
 customscrollbar();
+
+// notification slider
+$(document).on("click", ".noti-opener", function (event) {
+  console.log("clicked");
+  event.stopPropagation();
+  $(".crm-right-area").addClass("overflow-hidden");
+  $(".noti-slider").addClass("active");
+  $("body").append("<div class='backdrop'></div>");
+});
+$(document).on("click", ".noti-closer", function () {
+  $(".crm-right-area").removeClass("overflow-hidden");
+  $(".noti-slider").removeClass("active");
+  $(".backdrop").fadeOut();
+  setTimeout(() => {
+    $(".backdrop").remove();
+  }, 300);
+});
+$(document).on("click", ".noti-slider", function (event) {
+  event.stopPropagation();
+});
+$(document).on("click", function () {
+  if ($(".noti-slider").hasClass("active")) {
+    $(".noti-closer").trigger("click");
+  }
+});
