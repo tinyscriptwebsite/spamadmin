@@ -48,6 +48,7 @@ export default {
   methods: {
     async getData() {
       try {
+        //let url = `/api/v1/order${this.defaultQuery}&page=${this.page}&limit=${this.limit}&sort=createdAt&fields=destinationLocation,status,destination,order,orderId,address,ETA,ETADuration,ETAValue,driverPointHistory`;
         let url = `/api/v1/order${this.defaultQuery}&page=${this.page}&limit=${this.limit}&sort=createdAt&fields=destinationLocation,status,destination,order,orderId,address,ETA,ETADuration,ETAValue`;
         if (this.driver?.length > 0) url += `&driver=${this.driver}`;
         if (this.city?.length > 0) url += `&city=${this.city}`;
