@@ -1,9 +1,9 @@
     <template>
         <div>
-            <a text @click="drawer = true" class="black--text d-flex align-center justify-end" rounded>
+            <a text @click="drawer = true" class="black--text d-flex align-center justify-center" rounded>
                 View
             </a>
-            <v-navigation-drawer v-model="drawer" fixed right width="450" app>
+            <v-navigation-drawer v-model="drawer" fixed right width="550" app>
                 <div class="charts-slider-1 active" id="nc-timeline">
                     <div class="charts-header mb-3">
                         <p class="charts-title-1">{{ title }}</p>
@@ -28,7 +28,7 @@
                                             <p class="pq-title-2 py-0 my-0">
                                                 {{ detail.first }}
                                             </p>
-                                            <p class="pq-title-2 py-0 my-0">
+                                            <p class="pq-title-2 fw-semibold py-0 my-0">
                                                 {{ detail.second }}
                                             </p>
                                         </div>
@@ -63,7 +63,6 @@ export default {
     },
     watch: {
         items(val) {
-            console.log(val);
         },
     },
 };

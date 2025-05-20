@@ -6,21 +6,21 @@
                     {{ title }}
                 </p>
             </div>
-            <div class="col-3 ![&_button]:p-0">
+            <div class="col-3 p-0">
                 <v-fade-transition v-if="loading" hide-on-leave>
                     <v-skeleton-loader type="card-heading" loading />
                 </v-fade-transition>
-                <Timeline v-else-if="data && data.length > 0 && !loading" :title="title" :items="data" />
+                <Timeline v-else-if="timelineData && timelineData.length > 0" :title="title" :items="timelineData" />
                 <p v-else class="text-muted small">No data available</p>
             </div>
         </div>
         <div class="card-body-1 row align-items-center">
             <div class="col-9">
-                <p class="title-1" v-if="cardData.first !== null && cardData.first !== undefined">
-                    {{ cardData.first }}
+                <p class="title-1">
+                    {{ formattedFirstValue }}
                 </p>
             </div>
-            <div class="col-3 text-end">
+            <div class="col-3 text-center p-0">
                 <p class="card-header-text-2 text-green-1" v-if="cardData.second">
                     {{ cardData.second }}
                 </p>
@@ -54,138 +54,152 @@ export default {
         inventory: {
             type: Object,
             default: () => ({}),
+            validator: (value) => {
+                return true; // Change to false if validation fails
+            }
         },
+        stockTimeline: {
+            type: Array,
+            default: () => [],
+            validator: (value) => {
+                return true;
+            }
+        },
+        soldTimeline: {
+            type: Array,
+            default: () => [],
+            validator: (value) => {
+                return true;
+            }
+        }
     },
     data() {
         return {
             loading: false,
-            data: [],
+            timelineData: [],
             cardData: {
-                first: "",
+                first: null,
                 second: "",
             }
         };
     },
-    mounted() {
+    computed: {
+        formattedFirstValue() {
+            if (this.cardData.first === null || this.cardData.first === undefined) return "N/A";
+
+            if (this.title.includes('Cost') || this.title.includes('Amount')) {
+                return `$${this.cardData.first}`;
+            }
+            if (this.title.includes('Quantity')) {
+                return `${this.cardData.first}`;
+            }
+            return this.cardData.first;
+        }
+    },
+    created() {
         this.setCardData();
-        this.getReport();
+        this.transformTimelineData();
     },
     watch: {
         inventory: {
             handler(newVal) {
-                if (newVal) {
-                    this.setCardData(newVal);
-                }
+                this.setCardData(newVal);
             },
-            immediate: true,
+            deep: true,
+            immediate: true
         },
+        stockTimeline(newVal) {
+            this.transformTimelineData();
+        },
+        soldTimeline(newVal) {
+            this.transformTimelineData();
+        }
     },
     methods: {
-        async getReport() {
+        transformTimelineData() {
             this.loading = true;
-            this.data = [];
 
             try {
-                const endpoints = {
-                    "Purchased Inventory Cost": `/api/v1/inventory/timeline${this.defaultQuery}`,
-                    "Purchased Inventory Quantity": `/api/v1/inventory/timeline${this.defaultQuery}`,
-                    "Inventory Sold Amount": `/api/v1/inventory/sold/timeline${this.defaultQuery}`,
-                    "Inventory Sold Quantity": `/api/v1/inventory/sold/timeline${this.defaultQuery}`,
-                };
-
-                if (!endpoints[this.title]) {
-                    throw new Error(`No endpoint defined for ${this.title}`);
+                let rawData = [];
+                if (this.title.includes('Purchased')) {
+                    rawData = this.stockTimeline;
+                } else {
+                    rawData = this.soldTimeline;
                 }
 
-                const response = await this.$axios({
-                    url: endpoints[this.title],
-                    method: "get",
+                if (!rawData || !Array.isArray(rawData)) {
+                    this.timelineData = [];
+                    return;
+                }
+
+                this.timelineData = rawData.map(item => {
+                    const baseItem = {
+                        first: item.date,
+                        details: item.details?.map(detail => ({
+                            first: this.getDetailFirstText(detail),
+                            second: this.getDetailSecondText(detail)
+                        })) || []
+                    };
+
+                    if (this.title.includes('Cost') || this.title.includes('Amount')) {
+                        baseItem.second = `$${item.totalAmount || 0} (qty: ${item.totalQty || item.totalQuantity || 0} kg)`;
+                    } else {
+                        baseItem.second = `${item.totalQty || item.totalQuantity || 0} kg (cost: $${item.totalAmount || 0})`;
+                    }
+
+                    return baseItem;
                 });
 
-                if (!response?.data?.status) {
-                    throw new Error(response?.data?.message || "Failed to fetch data");
-                }
-                this.data = this.transformData(response.data.data);
             } catch (error) {
-                console.error("Error fetching report:", error);
-                this.$root.Notification.error(error.response?.data?.message || error.message || "An error occurred");
-                this.data = [];
+                this.timelineData = [];
             } finally {
                 this.loading = false;
             }
         },
-        transformData(rawData) {
-            if (!rawData || !Array.isArray(rawData)) return [];
 
-            switch (this.title) {
-                case "Purchased Inventory Cost":
-                    return rawData.map(item => ({
-                        first: item.date,
-                        second: `$${item.totalAmount} (qty: ${item.totalQty} kg)`,
-                        details: item.details?.map(detail => ({
-                            first: `${detail.name} - at ${detail.time} by ${detail.by}`,
-                            second: `$${detail.amount} (qty: ${detail.qty} kg)`
-                        })) || []
-                    }));
-
-                case "Purchased Inventory Quantity":
-                    return rawData.map(item => ({
-                        first: item.date,
-                        second: `${item.totalQty}kg (cost: $${item.totalAmount})`,
-                        details: item.details?.map(detail => ({
-                            first: `${detail.name} - at ${detail.time} by ${detail.by}`,
-                            second: `${detail.qty}kg (cost: $${detail.amount})`
-                        })) || []
-                    }));
-                case "Inventory Sold Amount":
-                    return rawData.map(item => ({
-                        first: item.date,
-                        second: `$${item.totalAmount} (qty: ${item.totalQuantity} kg)`,
-                        details: item.details?.map(detail => ({
-                            first: `#${detail._id.slice(18, 24)
-                                } ${detail.client} - at ${detail.time} by ${detail.by}`,
-                            second: `$${detail.amount} (qty: ${detail.quantity}kg)`
-                        })) || []
-                    }));
-                case "Inventory Sold Quantity":
-                    return rawData.map(item => ({
-                        first: item.date,
-                        second: `${item.totalQuantity}kg (cost: $${item.totalAmount})`,
-                        details: item.details?.map(detail => ({
-                            first: `#${detail._id.slice(18, 24)
-                                } ${detail.client} - at ${detail.time} by ${detail.by}`,
-                            second: `${detail.quantity}kg (cost: $${detail.amount})`
-                        })) || []
-                    }));
-                default:
-                    return rawData;
+        getDetailFirstText(detail) {
+            if (this.title.includes('Purchased')) {
+                return `${detail.product} - at ${detail.time} by ${detail.by}`;
+            } else {
+                return `#${detail._id?.slice(18, 24) || ''} ${detail.client} - at ${detail.time} by ${detail.by}`;
             }
         },
+
+        getDetailSecondText(detail) {
+            if (this.title.includes('Cost') || this.title.includes('Amount')) {
+                return `$${detail.amount || 0} (qty: ${detail.qty || detail.quantity || 0} kg)`;
+            } else {
+                return `${detail.qty || detail.quantity || 0} kg (cost: $${detail.amount || 0})`;
+            }
+        },
+
         setCardData(inventory = this.inventory) {
-            if (!inventory?.inStock) {
-                this.cardData = { first: "N/A", second: "" };
+            if (!inventory) {
+                this.cardData = { first: null, second: "" };
                 return;
             }
+
             const mappings = {
                 "Purchased Inventory Cost": {
-                    first: "$" + inventory.purchasedCost || 0,
+                    first: inventory.purchasedCost,
                     second: inventory.purchasedCostGrowth || "0%"
                 },
                 "Purchased Inventory Quantity": {
-                    first: inventory.purchasedQuantity || 0,
+                    first: inventory.purchasedQuantity,
                     second: inventory.purchasedQuantityGrowth || "0%"
                 },
                 "Inventory Sold Amount": {
-                    first: "$" + inventory.soldAmount || 0,
+                    first: inventory.soldAmount,
                     second: inventory.soldAmountGrowth || "0%"
                 },
                 "Inventory Sold Quantity": {
-                    first: inventory.soldQuantity || 0,
+                    first: inventory.soldQuantity,
                     second: inventory.soldQuantityGrowth || "0%"
                 }
             };
-            this.cardData = mappings[this.title] || { first: "N/A", second: "" };
+
+            this.cardData = mappings[this.title] || { first: null, second: "" };
         }
-    }
+    },
 }
 </script>

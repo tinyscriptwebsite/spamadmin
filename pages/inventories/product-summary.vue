@@ -7,20 +7,20 @@
     <div class="row gx-3">
 
       <div class="col-3 mb-3">
-        <InventoryReport :inventory="inventory" title="Purchased Inventory Cost" v-if="date && inventory"
-          :defaultQuery="`?page=${page}&limit=${limit}&deleted=false${query}`" />
+        <InventoryReport :inventory="inventory" :stockTimeline="stockTimeline" title="Purchased Inventory Cost"
+          v-if="date && inventory" :defaultQuery="`?page=${page}&limit=${limit}&deleted=false${query}`" />
       </div>
       <div class="col-3 mb-3">
-        <InventoryReport :inventory="inventory" title="Purchased Inventory Quantity" v-if="date && inventory"
-          :defaultQuery="`?page=${page}&limit=${limit}&deleted=false${query}`" />
+        <InventoryReport :inventory="inventory" :stockTimeline="stockTimeline" title="Purchased Inventory Quantity"
+          v-if="date && inventory" :defaultQuery="`?page=${page}&limit=${limit}&deleted=false${query}`" />
       </div>
       <div class="col-3 mb-3">
-        <InventoryReport :inventory="inventory" title="Inventory Sold Amount" v-if="date && inventory"
-          :defaultQuery="`?page=${page}&limit=${limit}&deleted=false${query}`" />
+        <InventoryReport :inventory="inventory" :soldTimeline="soldTimeline" title="Inventory Sold Amount"
+          v-if="date && inventory" :defaultQuery="`?page=${page}&limit=${limit}&deleted=false${query}`" />
       </div>
       <div class="col-3 mb-3">
-        <InventoryReport :inventory="inventory" title="Inventory Sold Quantity" v-if="date && inventory"
-          :defaultQuery="`?page=${page}&limit=${limit}&deleted=false${query}`" />
+        <InventoryReport :inventory="inventory" :soldTimeline="soldTimeline" title="Inventory Sold Quantity"
+          v-if="date && inventory" :defaultQuery="`?page=${page}&limit=${limit}&deleted=false${query}`" />
       </div>
 
       <div class="col-4 mb-3">
@@ -33,12 +33,16 @@
               <p class="title-1 ms-3 text-green-1">{{ inventory.inStock }}</p>
             </div>
             <div class="card-header-cntnt-holder col-6 text-end">
-              <InventoryAnalytics title="Today In Stock" :items="inventory.todayInStock" v-if="date && inventory"
-                :defaultQuery="`?page=${page}&limit=${limit}&deleted=false${query}`" />
-              <a href="view-inventory.php" class="d-table ms-auto me-0 text-link-1 opacity-75 border-0 mb-1"><i
-                  class="fas fa-triangle-exclamation me-1"></i> Low Stock Alert: 30kg</a>
-              <a href="in-stock-products.php" class="d-table ms-auto me-0 text-link-1 opacity-75 border-0"><i
-                  class="fas fa-eye me-1"></i> View Products</a>
+              <InventoryAnalytics :analytics="inventoryAnalytics" title="Today In Stock" :items="inventory.todayInStock"
+                v-if="date && inventory" :defaultQuery="`?page=${page}&limit=${limit}&deleted=false${query}`" />
+              <a class="d-table ms-auto me-0 text-link-1 opacity-75 border-0 mb-1">
+                <i class="fas fa-triangle-exclamation me-1"></i> Low Stock Alert: 30kg
+              </a>
+
+              <router-link to="/inventories/in-stock-products"
+                class="d-table ms-auto me-0 text-link-1 opacity-75 border-0">
+                <i class="fas fa-eye me-1"></i> View Products
+              </router-link>
             </div>
           </div>
         </div>
@@ -53,12 +57,15 @@
               <p class="title-1 ms-3 text-orange-1">{{ inventory.lowStock }}</p>
             </div>
             <div class="card-header-cntnt-holder col-6 text-end">
-              <InventoryAnalytics title="Today Low Stock" :items="inventory.lowStock" v-if="date && inventory"
-                :defaultQuery="`?page=${page}&limit=${limit}&deleted=false${query}`" />
-              <a href="view-inventory.php" class="d-table ms-auto me-0 text-link-1 opacity-75 border-0 mb-1"><i
-                  class="fas fa-triangle-exclamation me-1"></i> Low Stock Alert: 30kg</a>
-              <a href="low-stock-products.php" class="d-table ms-auto me-0 text-link-1 opacity-75 border-0"><i
-                  class="fas fa-eye me-1"></i> View Products</a>
+              <InventoryAnalytics title="Today Low Stock" :analytics="inventoryAnalytics" :items="inventory.lowStock"
+                v-if="date && inventory" :defaultQuery="`?page=${page}&limit=${limit}&deleted=false${query}`" />
+              <a class="d-table ms-auto me-0 text-link-1 opacity-75 border-0 mb-1">
+                <i class="fas fa-triangle-exclamation me-1"></i> Low Stock Alert: 30kg
+              </a>
+              <router-link to="/inventories/low-stock-products"
+                class="d-table ms-auto me-0 text-link-1 opacity-75 border-0">
+                <i class="fas fa-eye me-1"></i> View Products
+              </router-link>
             </div>
           </div>
         </div>
@@ -73,12 +80,16 @@
               <p class="title-1 ms-3 text-red-1">{{ inventory.outOfStock }}</p>
             </div>
             <div class="card-header-cntnt-holder col-6 text-end">
-              <InventoryAnalytics title="Today Out of Stock" :items="inventory.outOfStock" v-if="date && inventory"
+              <InventoryAnalytics title="Today Out of Stock" :analytics="inventoryAnalytics"
+                :items="inventory.outOfStock" v-if="date && inventory"
                 :defaultQuery="`?page=${page}&limit=${limit}&deleted=false${query}`" />
-              <a href="view-inventory.php" class="d-table ms-auto me-0 text-link-1 opacity-75 border-0 mb-1"><i
-                  class="fas fa-triangle-exclamation me-1"></i> Low Stock Alert: 30kg</a>
-              <a href="out-stock-products.php" class="d-table ms-auto me-0 text-link-1 opacity-75 border-0"><i
-                  class="fas fa-eye me-1"></i> View Products</a>
+              <a class="d-table ms-auto me-0 text-link-1 opacity-75 border-0 mb-1">
+                <i class="fas fa-triangle-exclamation me-1"></i> Low Stock Alert: 30kg
+              </a>
+              <router-link to="/inventories/out-stock-products"
+                class="d-table ms-auto me-0 text-link-1 opacity-75 border-0">
+                <i class="fas fa-eye me-1"></i> View Products
+              </router-link>
             </div>
           </div>
         </div>
@@ -161,7 +172,6 @@
 
 <script>
 import AddInventory from "~/components/AddInventory.vue";
-import InventoryAnalytics from "~/components/InventoryAnalytics.vue";
 import InventoryReport from "~/components/InventoryReport.vue";
 
 export default {
@@ -285,6 +295,9 @@ export default {
         },
       ],
       inventory: {},
+      stockTimeline: [],
+      soldTimeline: [],
+      inventoryAnalytics: {},
       date: undefined,
     };
   },
@@ -319,21 +332,21 @@ export default {
       this.list = [];
       this.loading = true;
       this.$axios({
-        url: `/api/v1/product?page=${this.page}&limit=${this.limit}&deleted=false${this.query}`, //&createdAt[gte]=${this.date.start}&createdAt[lte]=${this.date.end}
+        url: `/api/v1/product?page=${this.page}&limit=${this.limit}&deleted=false${this.query}`,
         method: "get",
       })
         .then((response) => {
           this.loading = false;
           if (response.data.status) {
             this.inventory = response.data.inventory;
-            // this.inventory.todayInStock = response.data.inventory.filter((item) => item.status == "IN_STOCK")
-            // this.inventory.lowStock = response.data.inventory.filter((item) => item.status == "LOW_STOCK")
-            // this.inventory.outOfStock = response.data.inventory.filter((item) => item.status == "OUT_OF_STOCK")
+            this.stockTimeline = response.data.stockTimeline;
+            this.soldTimeline = response.data.soldTimeline;
+            this.inventoryAnalytics = response.data.inventoryAnalytics;
             this.list = response.data.data;
-          } else if (response.data.message)
+          } else if (response.data.message) {
             this.$root.Notification.error(response.data.message);
-        })
-        .catch((e) => {
+          }
+        }).catch((e) => {
           this.loading = false;
           if (e?.response?.data?.message)
             this.$root.Notification.error(e.response.data.message);
@@ -342,5 +355,3 @@ export default {
   },
 };
 </script>
-
-<style></style>

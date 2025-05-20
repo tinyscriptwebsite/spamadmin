@@ -1,18 +1,18 @@
 import { readFileSync } from "fs";
 const packageJson = JSON.parse(readFileSync("./package.json", "utf-8"));
 // const _API_ADDRESS = "http://localhost:7010";
-const _WEBSITE_ADDRESS = "http://localhost:4555";
+// const _WEBSITE_ADDRESS = "http://localhost:4555";
 const _API_ADDRESS = "https://api.spamadmin.cloud";
-// const _WEBSITE_ADDRESS = "https://spamadmin.cloud";
+const _WEBSITE_ADDRESS = "https://spamadmin.cloud";
 const _APP_NAME = "SPAM FOLDER";
 const googleAPIKey = "AIzaSyCcDsDO0X78kTx_r3_oPP05p8Z8I6KK_lw";
 
 export default {
   ssr: false,
   target: "static",
-  server: {
-    port: 4555,
-  },
+  // server: {
+  //   port: 4555,
+  // },
   publicRuntimeConfig: {
     version: packageJson.version,
   },

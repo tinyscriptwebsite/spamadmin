@@ -34,13 +34,13 @@
 
                     <div class="mt-2 mr-auto">
                         <span class="text-muted">
-                            <i class="fas fa-long-arrow-up me-1 text-success"></i>
+                            <i class="fas" :class="differenceIcon"></i>
                             {{ differenceText }}
                         </span>
                     </div>
                 </div>
                 <div class="second-card p-3 shadow-sm rounded">
-                    <h5 class="mb-3 fw-semibold">Top 5 In Stock</h5>
+                    <h5 class="mb-3 fw-semibold">Top {{ topProducts.length }} In Stock</h5>
 
                     <!-- Donut Chart -->
                     <apexchart type="donut" height="300" :options="donutChartOptions" :series="donutSeries" />
@@ -50,19 +50,16 @@
                         <table class="table table-borderless">
                             <thead>
                                 <tr>
-                                    <th class='text-start'>Product Name
-                                    </th>
-                                    <th class='text-start'>Date & Time
-                                    </th>
-                                    <th class='text-start'>Quantity
-                                    </th>
+                                    <th class='text-start'>Product Name</th>
+                                    <th class='text-start'>Date & Time</th>
+                                    <th class='text-start'>Quantity</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr v-for="(item, index) in products" :key="index">
+                                <tr v-for="(item, index) in topProducts" :key="index">
                                     <td class='text-start'>{{ item.name }}</td>
                                     <td class='text-start'>{{ item.timestamp }}</td>
-                                    <td class='text-start'>{{ item.quantity }}</td>
+                                    <td class='text-start'>{{ formatQuantity(item.totalStock) }}</td>
                                 </tr>
                             </tbody>
                         </table>
@@ -74,35 +71,29 @@
 </template>
 
 <script>
-import ApexCharts from "vue-apexcharts";
+import VueApexCharts from 'vue-apexcharts';
 
 export default {
     components: {
-        apexchart: ApexCharts,
+        apexchart: VueApexCharts,
     },
     props: {
         title: {
             type: String,
-            default: "In Stock",
+            default: "Today In Stock",
         },
-        colorOffset0: {
-            type: String,
-            default: "#FF58AA",
-        },
-        colorOffset100: {
-            type: String,
-            default: "#FF7ABB",
-        },
-        colors: {
-            type: Array,
-            default: () => ["#F41482"],
-        },
+        analytics: {
+            type: Object,
+            default: () => ({}),
+        }
     },
     data() {
         return {
             drawer: false,
             activeTab: "today",
-            differenceText: "300 (22%) more than yesterday",
+            differenceText: "Loading comparison data...",
+            differenceIcon: "fa-equals text-muted",
+            topProducts: [],
             barChartOptions: {
                 chart: {
                     type: "bar",
@@ -121,6 +112,9 @@ export default {
                 },
                 dataLabels: {
                     enabled: true,
+                    formatter: function (val) {
+                        return val > 0 ? val : '';
+                    },
                     style: {
                         colors: ["#000"],
                         fontWeight: "bold",
@@ -132,7 +126,7 @@ export default {
                     colors: ["transparent"],
                 },
                 xaxis: {
-                    categories: ["Today", "Yesterday"],
+                    categories: ["Current", "Previous"],
                     labels: {
                         style: {
                             fontWeight: "bold",
@@ -143,6 +137,11 @@ export default {
                     title: {
                         text: "",
                     },
+                    labels: {
+                        formatter: function (val) {
+                            return val.toFixed(0);
+                        }
+                    }
                 },
                 fill: {
                     opacity: 1,
@@ -157,54 +156,27 @@ export default {
                 legend: {
                     show: false,
                 },
+                responsive: [{
+                    breakpoint: 480,
+                    options: {
+                        chart: {
+                            width: '100%'
+                        }
+                    }
+                }]
             },
-            barSeries: [
-                {
-                    name: "In Stock",
-                    data: [1100, 800],
-                },
-            ],
-            products: [
-                {
-                    name: "Product Name 1",
-                    timestamp: "15 Jan 2025 at 10:23pm",
-                    quantity: "20kg",
-                },
-                {
-                    name: "Product Name 2",
-                    timestamp: "15 Jan 2025 at 10:23pm",
-                    quantity: "302gm",
-                },
-                {
-                    name: "Product Name 3",
-                    timestamp: "15 Jan 2025 at 10:23pm",
-                    quantity: "13kg",
-                },
-                {
-                    name: "Product Name 4",
-                    timestamp: "15 Jan 2025 at 10:23pm",
-                    quantity: "253kg",
-                },
-                {
-                    name: "Product Name 5",
-                    timestamp: "15 Jan 2025 at 10:23pm",
-                    quantity: "640gm",
-                },
-            ],
-            donutSeries: [20, 0.302, 13, 253, 0.64], // Matching order with products
+            barSeries: [{
+                name: "Stock Quantity",
+                data: [0, 0]
+            }],
+            donutSeries: [],
             donutChartOptions: {
-                labels: [
-                    "Product Name 1",
-                    "Product Name 2",
-                    "Product Name 3",
-                    "Product Name 4",
-                    "Product Name 5",
-                ],
+                labels: [],
                 dataLabels: {
                     enabled: false,
                 },
                 legend: {
-                    show: false, // We show custom table instead
+                    show: false,
                 },
                 colors: ["#6a78f2", "#46c1f1", "#84e39c", "#f9c56a", "#fd853a"],
                 stroke: {
@@ -213,54 +185,138 @@ export default {
                 tooltip: {
                     y: {
                         formatter: function (val) {
-                            return `${val}kg`;
+                            return `${val} kg`;
                         },
                     },
                 },
+                plotOptions: {
+                    pie: {
+                        donut: {
+                            labels: {
+                                show: true,
+                                total: {
+                                    show: true,
+                                    label: 'Total',
+                                    formatter: function (w) {
+                                        return w.globals.seriesTotals.reduce((a, b) => a + b, 0).toFixed(2) + ' kg'
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
             },
+            titleMap: {
+                "Today In Stock": "IN_STOCK",
+                "Today Low Stock": "LOW_STOCK",
+                "Today Out of Stock": "OUT_OF_STOCK",
+            }
         }
     },
+    watch: {
+        analytics: {
+            handler(newVal) {
+                if (newVal && Object.keys(newVal).length > 0) {
+                    this.getData(this.activeTab);
+                }
+            },
+            deep: true,
+            immediate: true
+        },
+        activeTab(newVal) {
+            this.getData(newVal);
+        },
+    },
     mounted() {
-        this.getData()
+        this.getData(this.activeTab);
     },
     methods: {
         changeTab(tab) {
             this.activeTab = tab;
-            this.updateChartData(tab);
         },
-        updateChartData(tab) {
-            if (tab === "today") {
-                this.series = [{ name: "In Stock", data: [1100, 800] }];
-                this.differenceText = "300 (22%) more than yesterday";
-                this.chartOptions.xaxis.categories = ["Today", "Yesterday"];
-            } else if (tab === "thisMonth") {
-                this.series = [{ name: "In Stock", data: [12000, 9500] }];
-                this.differenceText = "2500 (26%) more than last month";
-                this.chartOptions.xaxis.categories = ["This Month", "Last Month"];
-            } else if (tab === "lastMonth") {
-                this.series = [{ name: "In Stock", data: [9500, 8700] }];
-                this.differenceText = "800 (9%) more than previous";
-                this.chartOptions.xaxis.categories = ["Last Month", "Previous"];
+        formatQuantity(quantity) {
+            if (!quantity) return '0 kg';
+            return quantity >= 1 ? `${quantity} kg` : `${quantity * 1000} g`;
+        },
+        getData(tab) {
+            const categoryKey = this.titleMap[this.title];
+            if (!categoryKey || !this.analytics || !this.analytics[categoryKey]) {
+                return;
             }
-        },
-        getData() {
-            this.$axios({
-                url: `/api/v1/inventory/stock`,
-                method: "get",
-            }).then((response) => {
-                if (response.data.status) {
-                    this.donutSeries = response.data.data.map((item) => item.quantity);
-                    this.donutChartOptions.labels = response.data.data.map((item) => item.name);
-                } else if (response.data.message)
-                    this.$root.Notification.error(response.data.message);
-            }).catch((e) => {
-                if (e?.response?.data?.message)
-                    this.$root.Notification.error(e.response.data.message);
 
-            })
+            const categoryData = this.analytics[categoryKey];
+            const tabData = categoryData[tab] || [];
+            const allData = categoryData.all || [];
+
+            // Process top 5 products
+            this.topProducts = [...allData]
+                .sort((a, b) => (b.totalStock || 0) - (a.totalStock || 0))
+                .slice(0, 5)
+                .map(item => ({
+                    ...item,
+                    timestamp: item.createdAt ? new Date(item.createdAt).toLocaleString() : 'N/A'
+                }));
+
+            this.donutSeries = this.topProducts.map(item => item.totalStock || 0);
+            this.donutChartOptions.labels = this.topProducts.map(item => item.name);
+
+            // Process bar chart data
+            let currentData = [];
+            let previousData = [];
+            let currentLabel = "Current";
+            let previousLabel = "Previous";
+
+            switch (tab) {
+                case 'today':
+                    currentData = categoryData.today || [];
+                    previousData = []; // No yesterday data in current structure
+                    currentLabel = "Today";
+                    previousLabel = "Yesterday";
+                    break;
+                case 'thisMonth':
+                    currentData = categoryData.thisMonth || [];
+                    previousData = categoryData.lastMonth || [];
+                    currentLabel = "This Month";
+                    previousLabel = "Last Month";
+                    break;
+                case 'lastMonth':
+                    currentData = categoryData.lastMonth || [];
+                    previousData = []; // No previous month data in current structure
+                    currentLabel = "Last Month";
+                    previousLabel = "Previous Month";
+                    break;
+            }
+
+            const currentTotal = currentData.reduce((sum, item) => sum + (item.totalStock || 0), 0);
+            const previousTotal = previousData.reduce((sum, item) => sum + (item.totalStock || 0), 0);
+
+            this.barSeries = [{
+                name: "Stock Quantity",
+                data: [currentTotal, previousTotal]
+            }];
+
+            this.barChartOptions = {
+                ...this.barChartOptions,
+                xaxis: {
+                    ...this.barChartOptions.xaxis,
+                    categories: [currentLabel, previousLabel]
+                }
+            };
+
+            // Calculate difference text
+            if (previousTotal > 0) {
+                const diff = currentTotal - previousTotal;
+                const percentage = Math.round((Math.abs(diff) / previousTotal) * 100);
+
+                this.differenceText = `${Math.abs(diff).toFixed(2)} (${percentage}%) ${diff >= 0 ? 'more' : 'less'} than ${previousLabel.toLowerCase()}`;
+                this.differenceIcon = diff >= 0 ? "fa-long-arrow-up text-success" : "fa-long-arrow-down text-danger";
+            } else {
+                this.differenceText = `No previous data available for comparison`;
+                this.differenceIcon = "fa-equals text-muted";
+            }
         }
     }
-}   
+}
 </script>
 
 <style scoped>
@@ -292,5 +348,29 @@ th {
 td {
     padding-top: 0.5rem;
     padding-bottom: 0.5rem;
+}
+
+.text-link-1 {
+    color: #0033cc;
+    text-decoration: none;
+}
+
+.text-link-1:hover {
+    text-decoration: underline;
+}
+
+.charts-closer {
+    color: #666;
+    font-size: 1.2rem;
+}
+
+.charts-closer:hover {
+    color: #333;
+}
+
+.charts-title-1 {
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: #333;
 }
 </style>

@@ -21,7 +21,7 @@
               <p class="title-1 ms-3">{{ inventory.today }} kg</p>
             </div>
             <div class="card-header-cntnt-holder col-6 text-end">
-              <p class="card-header-text-2 text-green-1">{{ inventory.todayPercentage }}%</p>
+              <p class="card-header-text-2 text-green-1">{{ inventory.todayPercentage }}</p>
             </div>
           </div>
           <div class="card-body-1 row">
