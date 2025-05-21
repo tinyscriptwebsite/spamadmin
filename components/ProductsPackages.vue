@@ -1,17 +1,10 @@
 <template>
   <v-list>
-    <package-item
-      v-for="item in list"
-      :key="item._id"
-      :packageData="{
-        value: item.value,
-        name: item.name,
-        enabled: item.enabled,
-      }"
-      :id="item._id"
-      :totalWeight="totalWeight"
-      :save="save"
-    />
+    <package-item v-for="item in list" :key="item._id" :packageData="{
+      value: item.value,
+      name: item.name,
+      enabled: item.enabled,
+    }" :id="item._id" :totalWeight="totalWeight" :save="save" />
   </v-list>
 </template>
 

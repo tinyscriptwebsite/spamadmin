@@ -239,6 +239,7 @@ export default {
             return quantity >= 1 ? `${quantity} kg` : `${quantity * 1000} g`;
         },
         getData(tab) {
+            if (this.$route.path !== "product-summary") this.getPageData(tab);
             const categoryKey = this.titleMap[this.title];
             if (!categoryKey || !this.analytics || !this.analytics[categoryKey]) {
                 return;
@@ -314,6 +315,9 @@ export default {
                 this.differenceText = `No previous data available for comparison`;
                 this.differenceIcon = "fa-equals text-muted";
             }
+        },
+        getPageData() {
+
         }
     }
 }

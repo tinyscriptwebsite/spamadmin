@@ -1,46 +1,28 @@
 <template>
-  <v-card
-    outlined
-    :disabled="disableItem"
-    :class="
-      hasBeenUpdate
-        ? 'green rounded-lg d-flex align-center justify-content-between px-3 py-1 my-1'
-        : 'rounded-lg d-flex align-center justify-content-between px-3 py-1 my-1'
-    "
-  >
+  <v-card outlined :disabled="disableItem" :class="hasBeenUpdate
+    ? 'green rounded-lg d-flex align-center justify-content-between px-3 py-1 my-1'
+    : 'rounded-lg d-flex align-center justify-content-between px-3 py-1 my-1'
+    ">
     <div class="d-flex align-center">
       <v-checkbox v-model="body.enabled" />
       <p class="ado-package-price">
         {{ packageData?.name }}
-        <span class="ado-package-price"
-          >( {{ calculatePacks(body.value) }} packages)</span
-        >
+        <span class="ado-package-price">( {{ calculatePacks(body.value) }} packages)</span>
       </p>
     </div>
     <div class="d-flex">
       <div class="ado-package-item-right">
-        <a @click="clickMinus" class="ado-package-btn-1 ado-package-btn-1-decrease"
-          ><i class="fas fa-minus"></i
-        ></a>
+        <a @click="clickMinus" class="ado-package-btn-1 ado-package-btn-1-decrease"><i class="fas fa-minus"></i></a>
         <div class="input-group ado-package-item-input-group">
-          <input
-            type="number"
-            class="form-control shadow-none px-3 ado-package-item-input"
-            aria-label="Quantity"
-            v-model.number="body.value"
-          />
-          <select
-            v-model="unit"
-            class="form-select shadow-none py-1 pe-2 ado-package-item-dropdown"
-            aria-label="Measure"
-          >
+          <input type="number" class="form-control shadow-none px-3 ado-package-item-input" aria-label="Quantity"
+            v-model.number="body.value" />
+          <select v-model="unit" class="form-select shadow-none py-1 pe-2 ado-package-item-dropdown"
+            aria-label="Measure">
             <option value="gm" selected="">gm</option>
             <option value="kg">kg</option>
           </select>
         </div>
-        <a @click="clickPlus" class="ado-package-btn-1 ado-package-btn-1-increase"
-          ><i class="fas fa-plus"></i
-        ></a>
+        <a @click="clickPlus" class="ado-package-btn-1 ado-package-btn-1-increase"><i class="fas fa-plus"></i></a>
       </div>
       <v-divider class="ml-4 red" vertical />
       <delete-package v-if="id" :id="id" @update="afterDeletePackage" />

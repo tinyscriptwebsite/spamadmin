@@ -1,98 +1,44 @@
 <template>
-  <div class="row">
-    <div class="row gx-3 align-items-center">
-      <div class="col-3 mb-3">
-        <div class="form-group h-100">
-          <datepicker-component @update="afterUpdateDate" />
+  <Inventories>
+    <div class="row gx-3">
+      <div class="col-3 mb-3" v-for="item in list" :key="item._id">
+        <div class="card rounded-4 p-3 pt-1">
+          <div class="card-header-1 row align-items-center">
+            <div class="col-6 d-inline-flex align-items-center">
+              <p class="card-header-text-1 mb-2" :style="{ color: getStatusColor(item.status).color }">
+                {{ item.name }}
+              </p>
+            </div>
+            <div class="card-header-cntnt-holder col-6 text-end">
+              <router-link :to="`/inventories/view-inventory/${item._id}`"
+                class="d-table ms-auto me-0 text-link-1 opacity-75 border-0 mb-1">
+                <i class="fas fa-triangle-exclamation me-1"></i>
+                Low Stock Alert: {{ item.lowStockAlert }}kg
+              </router-link>
+            </div>
+          </div>
+          <div class="card-header-1 row align-items-center mb-1 px-3">
+            <div class="card-header-img-holder col-12 d-inline-flex align-items-center p-0">
+              <img :src="`/images/inventory-icon-${getStatusColor(item.status).image}.webp`" width="40" height="40"
+                alt="Product F" class="d-block mw-100 h-auto" />
+              <p class="title-1 ms-3" :style="{ color: getStatusColor(item.status).color }">
+                {{ item.totalStock }} kg
+              </p>
+            </div>
+          </div>
+          <div class="card-body-1 row mt-0">
+            <div class="col-6">
+              <router-link :to="`/inventories/view-inventory/${item._id}`" class="text-link-1 opacity-75 border-0"><i
+                  class="fas fa-eye me-1"></i> View</router-link>
+            </div>
+            <div class="col-6 text-end">
+              <InventoryAnalytics :analytics="item.analytics" :title="item.name + ' Today in stock'" />
+            </div>
+          </div>
         </div>
-      </div>
-      <div class="col-9 mb-3 text-end">
-        <add-inventory @update="getData" />
       </div>
     </div>
     <div class="row gx-3">
-      <div class="col-4 mb-3">
-        <div class="card rounded-4 p-3">
-          <div class="card-header-1 row align-items-center">
-            <p class="card-header-text-1 text-dark mb-2">Today In stock</p>
-            <div class="card-header-img-holder col-6 d-inline-flex align-items-center">
-              <img src="/images/inventory-icon-4.webp" width="40" height="40" alt="Today In stock"
-                class="d-block mw-100 h-auto" />
-              <p class="title-1 ms-3">{{ inventory.today }} kg</p>
-            </div>
-            <div class="card-header-cntnt-holder col-6 text-end">
-              <p class="card-header-text-2 text-green-1">{{ inventory.todayPercentage }}</p>
-            </div>
-          </div>
-          <div class="card-body-1 row">
-            <div class="col-6">
-              <a color="text-link-1 ao-analytics-opener opacity-75 fw-semibold" data-id="#ic-timeline"
-                @click="openRightSidebar('addedProduct')">
-                View
-              </a>
-            </div>
-            <div class="col-6 text-end">
-              <a href="javascript:" class="text-link-1 opacity-75 border-0 charts-slider-1-opener"
-                onclick="$('#d-stat-today-tab').trigger('click');"><i class="fas fa-chart-simple me-1"></i>
-                Analytics</a>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="col-4 mb-3">
-        <div class="card rounded-4 p-3">
-          <div class="card-header-1 row align-items-center">
-            <p class="card-header-text-1 text-dark mb-2">This Month In stock</p>
-            <div class="card-header-img-holder col-6 d-inline-flex align-items-center">
-              <img src="/images/inventory-icon-4.webp" width="40" height="40" alt="This Month In stock"
-                class="d-block mw-100 h-auto" />
-              <p class="title-1 ms-3">{{ inventory.thisMonth }} kg</p>
-            </div>
-            <div class="card-header-cntnt-holder col-6 text-end">
-              <p class="card-header-text-2 text-green-1">{{ inventory.thisMonthPercentage }}</p>
-            </div>
-          </div>
-          <div class="card-body-1 row">
-            <div class="col-6">
-              <a color="text-link-1 ao-analytics-opener opacity-75 fw-semibold" data-id="#ic-timeline"
-                @click="openRightSidebar('addedProduct')">
-                View
-              </a>
-            </div>
-            <div class="col-6 text-end">
-              <a href="javascript:" class="text-link-1 opacity-75 border-0 charts-slider-1-opener"
-                onclick="$('#d-stat-tm-tab').trigger('click');"><i class="fas fa-chart-simple me-1"></i> Analytics</a>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="col-4 mb-3">
-        <div class="card rounded-4 p-3">
-          <div class="card-header-1 row align-items-center">
-            <p class="card-header-text-1 text-dark mb-2">Last Month In Stock</p>
-            <div class="card-header-img-holder col-6 d-inline-flex align-items-center">
-              <img src="/images/inventory-icon-4.webp" width="40" height="40" alt="Last Month In Stock"
-                class="d-block mw-100 h-auto" />
-              <p class="title-1 ms-3">{{ inventory.lastMonth }} kg</p>
-            </div>
-            <div class="card-header-cntnt-holder col-6 text-end">
-              <p class="card-header-text-2 text-green-1">{{ inventory.lastMonthPercentage }}</p>
-            </div>
-          </div>
-          <div class="card-body-1 row">
-            <div class="col-6">
-              <a color="text-link-1 ao-analytics-opener opacity-75 fw-semibold" data-id="#ic-timeline"
-                @click="openRightSidebar('addedProduct')">
-                View
-              </a>
-            </div>
-            <div class="col-6 text-end">
-              <a href="javascript:" class="text-link-1 opacity-75 border-0 charts-slider-1-opener"
-                onclick="$('#d-stat-lm-tab').trigger('click');"><i class="fas fa-chart-simple me-1"></i> Analytics</a>
-            </div>
-          </div>
-        </div>
-      </div>
       <div class="row gx-3">
         <v-card flat rounded="xl" class="pa-4 mb-10">
           <div class="cc-header-1 row align-items-center">
@@ -157,12 +103,15 @@
         </v-card>
       </div>
     </div>
-  </div>
+  </Inventories>
 </template>
 
 <script>
+import InventoryAnalytics from '~/components/InventoryAnalytics.vue';
+import Inventories from '~/layouts/Inventories.vue';
+
 export default {
-  layout: "dashboard",
+  layout: 'Inventories',
   beforeCreate() {
     this.$store.commit("page/updateTitle", "Inventory / In Stock Products");
   },
@@ -179,6 +128,7 @@ export default {
       list: [],
       page: 1,
       limit: 500,
+      inventoryAnalytics: {},
       pageCount: 0,
       headers: [
         {
@@ -285,10 +235,21 @@ export default {
   created() {
     this.getData();
   },
-  inject: ['openSidebar'],
   methods: {
     afterUpdateDate(e) {
       this.date = e;
+    },
+    getStatusColor(status) {
+      switch (status) {
+        case 'IN_STOCK':
+          return { color: '#00b159', image: 1 }; // green
+        case 'LOW_STOCK':
+          return { color: '#FF9800', image: 2 }; // orange
+        case 'OUT_OF_STOCK':
+          return { color: '#F44336', image: 3 }; // red
+        default:
+          return '#000'; // fallback color
+      }
     },
     getData() {
       this.list = [];
@@ -301,6 +262,7 @@ export default {
           this.loading = false;
           if (response.data.status) {
             this.inventory = response.data.inventory;
+            this.inventoryAnalytics = response.data.inventoryAnalytics;
             this.list = response.data.data;
           } else if (response.data.message)
             this.$root.Notification.error(response.data.message);

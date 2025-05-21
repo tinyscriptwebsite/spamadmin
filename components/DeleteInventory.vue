@@ -1,9 +1,7 @@
 <template>
   <v-dialog v-model="dialog" max-width="350">
     <template v-slot:activator="{ on, attrs }">
-      <a v-bind="attrs" v-on="on" class="list-action-1 text-red-1" title="Delete"
-        ><i class="fas fa-trash-alt"></i
-      ></a>
+      <a v-bind="attrs" v-on="on" class="list-action-1 text-red-1" title="Delete"><i class="fas fa-trash-alt"></i></a>
     </template>
     <v-card class="pa-4" rounded="xl">
       <div role="document">
@@ -19,22 +17,13 @@
             <p class="fw-medium">Are you sure,<br />you want to delete this product?</p>
             <div class="row mt-3 gx-2">
               <div class="col-6">
-                <button
-                  type="button"
-                  class="btn btn-secondary m-0 w-100 text-center"
-                  @click="dialog = false"
-                >
+                <button type="button" class="btn btn-secondary m-0 w-100 text-center" @click="dialog = false">
                   No
                 </button>
               </div>
               <div class="col-6">
-                <v-btn
-                  type="button"
-                  class="red white--text m-0 w-100 text-center"
-                  depressed
-                  @click="submit"
-                  :loading="loading"
-                >
+                <v-btn type="button" class="red white--text m-0 w-100 text-center" depressed @click="submit"
+                  :loading="loading">
                   Yes
                 </v-btn>
               </div>
@@ -42,7 +31,7 @@
           </div>
         </div>
 
-        
+
       </div>
     </v-card>
   </v-dialog>

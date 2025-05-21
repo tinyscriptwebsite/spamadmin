@@ -1,17 +1,49 @@
 <template>
-  <div class="row">
-    <div class="row gx-3 align-items-center">
-      <div class="col-3 mb-3">
-        <div class="form-group h-100">
-          <datepicker-component @update="afterUpdateDate" />
+  <Inventories>
+    <div class="row gx-3">
+
+      <div class="row gx-3">
+        <div class="col-3 mb-3" v-for="item in list" :key="item._id">
+          <div class="card rounded-4 p-3 pt-1">
+            <div class="card-header-1 row align-items-center">
+              <div class="col-6 d-inline-flex align-items-center">
+                <p class="card-header-text-1 mb-2" :style="{ color: getStatusColor(item.status).color }">
+                  {{ item.name }}
+                </p>
+              </div>
+              <div class="card-header-cntnt-holder col-6 text-end">
+                <router-link :to="`/inventories/view-inventory/${item._id}`"
+                  class="d-table ms-auto me-0 text-link-1 opacity-75 border-0 mb-1">
+                  <i class="fas fa-triangle-exclamation me-1"></i>
+                  Low Stock Alert: {{ item.lowStockAlert }}kg
+                </router-link>
+              </div>
+            </div>
+            <div class="card-header-1 row align-items-center mb-1 px-3">
+              <div class="card-header-img-holder col-12 d-inline-flex align-items-center p-0">
+                <img :src="`/images/inventory-icon-${getStatusColor(item.status).image}.webp`" width="40" height="40"
+                  alt="Product F" class="d-block mw-100 h-auto" />
+                <p class="title-1 ms-3" :style="{ color: getStatusColor(item.status).color }">
+                  {{ item.totalStock }} kg
+                </p>
+              </div>
+            </div>
+            <div class="card-body-1 row mt-0">
+              <div class="col-6">
+                <a href="javascript:" class="text-link-1 opacity-75 border-0"><i class="fas fa-eye me-1"></i> View</a>
+              </div>
+              <div class="col-6 text-end">
+                <a href="javascript:" class="text-link-1 opacity-75 border-0 ao-analytics-opener"
+                  data-id="#charts-slider-1">
+                  <i class="fas fa-chart-simple me-1"></i> Analytics
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
-      <div class="col-9 mb-3 text-end">
-        <add-inventory @update="getData" />
-      </div>
-    </div>
-    <div class="row gx-3">
-      <div class="col-4 mb-3">
+
+      <!-- <div class="col-4 mb-3">
         <div class="card rounded-4 p-3">
           <div class="card-header-1 row align-items-center">
             <p class="card-header-text-1 text-dark mb-2">Today Low stock</p>
@@ -83,7 +115,7 @@
             </div>
           </div>
         </div>
-      </div>
+      </div> -->
       <div class="row gx-3">
         <v-card flat rounded="xl" class="pa-4 mb-10">
           <div class="cc-header-1 row align-items-center">
@@ -148,12 +180,14 @@
         </v-card>
       </div>
     </div>
-  </div>
+  </Inventories>
 </template>
 
 <script>
+import Inventories from '~/layouts/Inventories.vue';
+
 export default {
-  layout: "dashboard",
+  layout: 'Inventories',
   beforeCreate() {
     this.$store.commit("page/updateTitle", "Inventory / Low Stock Products");
   },
@@ -269,7 +303,7 @@ export default {
           cellClass: ["text-no-wrap"],
         },
       ],
-      inventory: {},  
+      inventory: {},
       date: undefined,
     };
   },
@@ -279,6 +313,18 @@ export default {
   methods: {
     afterUpdateDate(e) {
       this.date = e;
+    },
+    getStatusColor(status) {
+      switch (status) {
+        case 'IN_STOCK':
+          return { color: '#4CAF50', image: 1 }; // green
+        case 'LOW_STOCK':
+          return { color: '#FF9800', image: 2 }; // orange
+        case 'OUT_OF_STOCK':
+          return { color: '#F44336', image: 3 }; // red
+        default:
+          return '#000'; // fallback color
+      }
     },
     getData() {
       this.list = [];

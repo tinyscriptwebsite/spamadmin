@@ -25,46 +25,12 @@
           <Notification ref="Notification" />
         </div>
       </div>
-      <!-- <v-navigation-drawer v-model="internalVisible" app right temporary width="350">
-        
-        <v-toolbar flat dense>
-          <v-toolbar-title>{{ title }}</v-toolbar-title>
-          <v-spacer></v-spacer>
-          <v-btn icon @click="close">
-            <v-icon>mdi-close</v-icon>
-          </v-btn>
-        </v-toolbar>
-
-        <v-divider></v-divider>
-
-        <v-card flat class="pa-4">
-          <slot />
-        </v-card>
-      </v-navigation-drawer> -->
-
-      <!-- RIGHT SIDEBAR DRAWER -->
-      <v-navigation-drawer v-model="showSidebar" app right temporary width="550" class="p-2">
-        <v-toolbar flat dense class="">
-          <v-toolbar-title class="fw-semibold">{{ sidebarTitle }}</v-toolbar-title>
-          <v-spacer></v-spacer>
-          <v-btn icon @click="close">
-            <v-icon>mdi-close</v-icon>
-          </v-btn>
-        </v-toolbar>
-
-        <v-divider></v-divider>
-
-        <v-card flat class="pa-4">
-          <component :is="sidebarComponent" v-bind="sidebarProps" />
-        </v-card>
-      </v-navigation-drawer>
     </div>
   </v-app>
 </template>
 
 <script>
 import { Network } from "@capacitor/network";
-
 import { mdiArrowUp } from "@mdi/js";
 import LazyHydrate from "vue-lazy-hydration";
 
@@ -78,16 +44,7 @@ export default {
     return {
       fab: false,
       mdiArrowUp,
-      socket: { connected: true },
-      showSidebar: false,
-      sidebarTitle: '',
-      sidebarComponent: null,
-      sidebarProps: {},
-    };
-  },
-  provide() {
-    return {
-      openSidebar: this.openSidebar,
+      socket: { connected: true }
     };
   },
   computed: {
@@ -125,18 +82,6 @@ export default {
     if (this.$auth.loggedIn) this.createWebSocketConnection();
   },
   methods: {
-    openSidebar(title, component, props = {}) {
-      this.sidebarTitle = title;
-      this.sidebarComponent = component;
-      this.sidebarProps = props;
-      this.showSidebar = true;
-    },
-    close() {
-      this.showSidebar = false;
-      this.sidebarTitle = '';
-      this.sidebarComponent = null;
-      this.sidebarProps = {};
-    },
     async createWebSocketConnection() {
       try {
         this.$store.commit("socket/setSocket", false);
