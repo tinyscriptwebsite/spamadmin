@@ -16,13 +16,8 @@
           <div class="card-header-1 row">
             <p class="card-header-text-1 text-green-1 mb-2">Delivered</p>
             <div class="card-header-img-holder col-3">
-              <img
-                src="/images/delivered-icon-1.webp"
-                width="40"
-                height="40"
-                alt="Delivered"
-                class="d-block mw-100 h-auto"
-              />
+              <img src="/images/delivered-icon-1.webp" width="40" height="40" alt="Delivered"
+                class="d-block mw-100 h-auto" />
             </div>
             <div class="card-header-cntnt-holder col-9 text-end">
               <p class="title-1">17,825</p>
@@ -34,12 +29,8 @@
               <a href="javascript:" class="text-link-1 opacity-75">View Products</a>
             </div>
             <div class="col-6 text-end">
-              <a
-                href="javascript:"
-                class="text-link-1 opacity-75 ao-analytics-opener"
-                data-id="#ao-delivered"
-                >Analytics</a
-              >
+              <a href="javascript:" class="text-link-1 opacity-75 ao-analytics-opener"
+                data-id="#ao-delivered">Analytics</a>
             </div>
           </div>
         </div>
@@ -49,13 +40,8 @@
           <div class="card-header-1 row">
             <p class="card-header-text-1 text-blue-1 mb-2">Pending Delivery</p>
             <div class="card-header-img-holder col-3">
-              <img
-                src="/images/pending-deliveries-icon-1.webp"
-                width="40"
-                height="40"
-                alt="Pending Delivery"
-                class="d-block mw-100 h-auto"
-              />
+              <img src="/images/pending-deliveries-icon-1.webp" width="40" height="40" alt="Pending Delivery"
+                class="d-block mw-100 h-auto" />
             </div>
             <div class="card-header-cntnt-holder col-9 text-end">
               <p class="title-1">17,825</p>
@@ -67,12 +53,7 @@
               <a href="javascript:" class="text-link-1 opacity-75">View Products</a>
             </div>
             <div class="col-6 text-end">
-              <a
-                href="javascript:"
-                class="text-link-1 opacity-75 ao-analytics-opener"
-                data-id="#ao-pd"
-                >Analytics</a
-              >
+              <a href="javascript:" class="text-link-1 opacity-75 ao-analytics-opener" data-id="#ao-pd">Analytics</a>
             </div>
           </div>
         </div>
@@ -82,13 +63,8 @@
           <div class="card-header-1 row">
             <p class="card-header-text-1 text-orange-1 mb-2">In-progress Delivery</p>
             <div class="card-header-img-holder col-3">
-              <img
-                src="/images/in-progress-deliveries-icon-1.webp"
-                width="40"
-                height="40"
-                alt="In-progress Delivery "
-                class="d-block mw-100 h-auto"
-              />
+              <img src="/images/in-progress-deliveries-icon-1.webp" width="40" height="40" alt="In-progress Delivery "
+                class="d-block mw-100 h-auto" />
             </div>
             <div class="card-header-cntnt-holder col-9 text-end">
               <p class="title-1">17,825</p>
@@ -100,12 +76,7 @@
               <a href="javascript:" class="text-link-1 opacity-75">View Products</a>
             </div>
             <div class="col-6 text-end">
-              <a
-                href="javascript:"
-                class="text-link-1 opacity-75 ao-analytics-opener"
-                data-id="#ao-ipd"
-                >Analytics</a
-              >
+              <a href="javascript:" class="text-link-1 opacity-75 ao-analytics-opener" data-id="#ao-ipd">Analytics</a>
             </div>
           </div>
         </div>
@@ -115,13 +86,8 @@
           <div class="card-header-1 row">
             <p class="card-header-text-1 text-red-1 mb-2">Cancelled Delivery</p>
             <div class="card-header-img-holder col-3">
-              <img
-                src="/images/cancelled-icon-1.webp"
-                width="41"
-                height="40"
-                alt="Cancelled Delivery"
-                class="d-block mw-100 h-auto"
-              />
+              <img src="/images/cancelled-icon-1.webp" width="41" height="40" alt="Cancelled Delivery"
+                class="d-block mw-100 h-auto" />
             </div>
             <div class="card-header-cntnt-holder col-9 text-end">
               <p class="title-1">17,825</p>
@@ -133,12 +99,7 @@
               <a href="javascript:" class="text-link-1 opacity-75">View Products</a>
             </div>
             <div class="col-6 text-end">
-              <a
-                href="javascript:"
-                class="text-link-1 opacity-75 ao-analytics-opener"
-                data-id="#ao-cd"
-                >Analytics</a
-              >
+              <a href="javascript:" class="text-link-1 opacity-75 ao-analytics-opener" data-id="#ao-cd">Analytics</a>
             </div>
           </div>
         </div>
@@ -147,9 +108,7 @@
         <div class="card rounded-4 p-3">
           <div class="card-body-1 row align-items-center">
             <div class="col-6">
-              <p
-                class="card-header-text-2 fw-semibold text-dark text-decoration-underline"
-              >
+              <p class="card-header-text-2 fw-semibold text-dark text-decoration-underline">
                 Order Quantity
               </p>
             </div>
@@ -163,9 +122,7 @@
         <div class="card rounded-4 p-3">
           <div class="card-body-1 row align-items-center">
             <div class="col-6">
-              <p
-                class="card-header-text-2 fw-semibold text-dark text-decoration-underline"
-              >
+              <p class="card-header-text-2 fw-semibold text-dark text-decoration-underline">
                 Order Amount
               </p>
             </div>
@@ -179,9 +136,7 @@
         <div class="card rounded-4 p-3">
           <div class="card-body-1 row align-items-center">
             <div class="col-6">
-              <p
-                class="card-header-text-2 fw-semibold text-dark text-decoration-underline"
-              >
+              <p class="card-header-text-2 fw-semibold text-dark text-decoration-underline">
                 Received Amount
               </p>
             </div>
@@ -195,9 +150,7 @@
         <div class="card rounded-4 p-3">
           <div class="card-body-1 row align-items-center">
             <div class="col-6">
-              <p
-                class="card-header-text-2 fw-semibold text-dark text-decoration-underline"
-              >
+              <p class="card-header-text-2 fw-semibold text-dark text-decoration-underline">
                 Collection Amount
               </p>
             </div>
@@ -211,9 +164,7 @@
         <div class="card rounded-4 p-3">
           <div class="card-body-1 row align-items-center">
             <div class="col-6">
-              <p
-                class="card-header-text-2 fw-semibold text-dark text-decoration-underline"
-              >
+              <p class="card-header-text-2 fw-semibold text-dark text-decoration-underline">
                 Roll Over
               </p>
             </div>
@@ -227,9 +178,7 @@
         <div class="card rounded-4 p-3">
           <div class="card-body-1 row align-items-center">
             <div class="col-6">
-              <p
-                class="card-header-text-2 fw-semibold text-dark text-decoration-underline"
-              >
+              <p class="card-header-text-2 fw-semibold text-dark text-decoration-underline">
                 Complaints
               </p>
             </div>
@@ -243,45 +192,23 @@
         <div class="card rounded-4 p-3 h-100">
           <div class="cc-header-1 row align-items-center">
             <div class="cc-header-1-col col-9">
-              <v-text-field
-                type="text"
-                prefix="🔍"
-                placeholder="Search..."
-                id="to-search"
-                outlined
-                hide-details
-                dense
-                class="rounded-lg"
-                v-model="search"
-              />
+              <v-text-field type="text" prefix="🔍" placeholder="Search..." id="to-search" outlined hide-details dense
+                class="rounded-lg" v-model="search" />
             </div>
             <div class="cc-header-1-col col-3">
               <all-order-status-selector @update="afterSelectOrderStatus" />
             </div>
           </div>
-          <v-data-table
-            :headers="headers"
-            multi-sort
-            :page.sync="page"
-            hide-default-footer
-            :items="list"
-            :items-per-page="10"
-            :mobile-breakpoint="0"
-            class="elevation-0"
-            :search="search"
-            :loading="loading"
-            item-key="_id"
-            @page-count="pageCount = $event"
-          >
+          <v-data-table :headers="headers" multi-sort :page.sync="page" hide-default-footer :items="list"
+            :items-per-page="10" :mobile-breakpoint="0" class="elevation-0" :search="search" :loading="loading"
+            item-key="_id" @page-count="pageCount = $event">
             <template #[`item.status`]="{ item }">
-              <span
-                :class="{
-                  'badge badge-red-1': item.status.includes('CANCELLED'),
-                  'badge badge-yellow-1': item.status.includes('PROGRESS'),
-                  'badge badge-green-1': item.status.includes('DELIVERED'),
-                  'badge badge-blue-1': item.status.includes('PENDING'),
-                }"
-              >
+              <span :class="{
+                'badge badge-red-1': item.status.includes('CANCELLED'),
+                'badge badge-yellow-1': item.status.includes('PROGRESS'),
+                'badge badge-green-1': item.status.includes('DELIVERED'),
+                'badge badge-blue-1': item.status.includes('PENDING'),
+              }">
                 {{ item.status.replaceAll("_", " ") }}
               </span>
             </template>
@@ -289,7 +216,7 @@
               <div>
                 {{ item.product?.name }}
                 <br />
-                {{ item.orderQuantity }} gm
+                {{ item.orderQuantity * 1000 }} gm
               </div>
             </template>
             <template #[`item.createdAt`]="{ item }">
@@ -301,22 +228,12 @@
             </template>
             <template #[`item.orderId`]="{ item }">
               <div class="dt-type-numeric dtr-control">
-                <nuxt-link
-                  :to="`/orders/details/${item._id}`"
-                  class="order-id-text-1 text-decoration-none d-block"
-                  >{{ item.orderId }}</nuxt-link
-                >
+                <nuxt-link :to="`/orders/details/${item._id}`" class="order-id-text-1 text-decoration-none d-block">{{
+                  item.orderId }}</nuxt-link>
                 <div class="d-flex align-center justify-start pa-1">
-                  <blocked-history
-                    v-if="item.driver && item.driver?.blocked"
-                    :items="item.driver.blockHistory"
-                  />
+                  <blocked-history v-if="item.driver && item.driver?.blocked" :items="item.driver.blockHistory" />
 
-                  <complaint
-                    v-if="item.hasComplaint"
-                    showingStyle="icon"
-                    :defaultQuery="`?order=${item._id}`"
-                  />
+                  <complaint v-if="item.hasComplaint" showingStyle="icon" :defaultQuery="`?order=${item._id}`" />
                 </div>
               </div>
             </template>
@@ -332,19 +249,12 @@
 
             <template #[`item.customer`]="{ item }">
               <div>
-                <nuxt-link
-                  :to="`/clients/details/${item?.client?._id}`"
-                  class="text-black fw-medium text-decoration-underline mb-1 d-table opacity-75"
-                  >{{ item?.client?.fullName }}</nuxt-link
-                >
+                <nuxt-link :to="`/clients/details/${item?.client?._id}`"
+                  class="text-black fw-medium text-decoration-underline mb-1 d-table opacity-75">{{
+                    item?.client?.fullName }}</nuxt-link>
                 <v-tooltip top>
                   <template v-slot:activator="{ on, attrs }">
-                    <span
-                      class="d-inline-block text-truncate"
-                      style="max-width: 100px"
-                      v-bind="attrs"
-                      v-on="on"
-                    >
+                    <span class="d-inline-block text-truncate" style="max-width: 100px" v-bind="attrs" v-on="on">
                       {{ item?.client?.address }}
                     </span>
                   </template>
@@ -355,42 +265,22 @@
             </template>
             <template #[`item.creator`]="{ item }">
               <div>
-                <a
-                  href="javascript:"
-                  class="text-black fw-medium mb-1 d-table opacity-75"
-                  >{{ item?.creator?.role }}</a
-                >
+                <a href="javascript:" class="text-black fw-medium mb-1 d-table opacity-75">{{ item?.creator?.role }}</a>
                 {{ item?.creator?.fullName }}
               </div>
             </template>
             <template #[`item.actions`]="{ item }">
               <div class="d-flex align-center justify-space-between">
-                <chat-with-person
-                  v-if="item.driver"
-                  :orderId="item._id"
-                  :name="item.driver.fullName"
-                />
-                <nuxt-link
-                  :to="'/orders/details/' + item._id"
-                  class="list-action-1 mx-1"
-                  title="View"
-                  ><i class="fas fa-eye"></i
-                ></nuxt-link>
+                <chat-with-person v-if="item.driver" :orderId="item._id" :name="item.driver.fullName" />
+                <nuxt-link :to="'/orders/details/' + item._id" class="list-action-1 mx-1" title="View"><i
+                    class="fas fa-eye"></i></nuxt-link>
                 <delete-order :id="item._id" :reloadRequired="false" @update="getData" />
               </div>
             </template>
           </v-data-table>
           <div class="d-flex align-center justify-end">
-            <v-pagination
-              v-model="page"
-              class="elevation-0"
-              color="primary"
-              circle
-              total-visible="5"
-              prev-icon="mdi-menu-left"
-              next-icon="mdi-menu-right"
-              :length="pageCount"
-            ></v-pagination>
+            <v-pagination v-model="page" class="elevation-0" color="primary" circle total-visible="5"
+              prev-icon="mdi-menu-left" next-icon="mdi-menu-right" :length="pageCount"></v-pagination>
           </div>
         </div>
       </div>

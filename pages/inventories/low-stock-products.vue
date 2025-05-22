@@ -1,5 +1,5 @@
 <template>
-  <Inventories>
+  <div>
     <div class="row gx-3">
 
       <div class="row gx-3">
@@ -30,13 +30,12 @@
             </div>
             <div class="card-body-1 row mt-0">
               <div class="col-6">
-                <a href="javascript:" class="text-link-1 opacity-75 border-0"><i class="fas fa-eye me-1"></i> View</a>
+                <router-link :to="`/inventories/view-inventory/${item._id}`" class="text-link-1 opacity-75 border-0"><i
+                    class="fas fa-eye me-1"></i> View</router-link>
               </div>
               <div class="col-6 text-end">
-                <a href="javascript:" class="text-link-1 opacity-75 border-0 ao-analytics-opener"
-                  data-id="#charts-slider-1">
-                  <i class="fas fa-chart-simple me-1"></i> Analytics
-                </a>
+                <InStockInventoryAnalytics :analytics="item.inventoryAnalytics"
+                  :title="item.name + ' Today low stock'" />
               </div>
             </div>
           </div>
@@ -127,7 +126,6 @@
               </div>
             </div>
           </div>
-
           <v-data-table :headers="headers" hide-default-footer :items="list" :items-per-page="20" :mobile-breakpoint="0"
             class="elevation-0" :search="search" :page.sync="page" :loading="loading" item-key="_id"
             @page-count="pageCount = $event">
@@ -180,12 +178,10 @@
         </v-card>
       </div>
     </div>
-  </Inventories>
+  </div>
 </template>
 
 <script>
-import Inventories from '~/layouts/Inventories.vue';
-
 export default {
   layout: 'Inventories',
   beforeCreate() {

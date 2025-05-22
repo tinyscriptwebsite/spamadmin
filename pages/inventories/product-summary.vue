@@ -1,80 +1,82 @@
 <template>
   <div>
-    <div class="row">
-      <div class="col-4 mb-3">
-        <div class="card rounded-4 p-3">
-          <div class="card-header-1 row">
-            <div class="card-header-img-holder col-6 d-inline-flex align-items-center flex-wrap">
-              <p class="card-header-text-1 text-green-1 mb-2 d-block w-100">In Stock</p>
-              <img src="/images/inventory-icon-1.webp" width="40" height="40" alt="In Stock"
-                class="d-block mw-100 h-auto" />
-              <p class="title-1 ms-3 text-green-1">{{ inventory?.inStock }}</p>
-            </div>
-            <div class="card-header-cntnt-holder col-6 text-end">
-              <InventoryAnalytics :analytics="inventoryAnalytics" title="Today In Stock" v-if="inventoryAnalytics"
-                :defaultQuery="`?page=${page}&limit=${limit}&deleted=false${query}`" />
-              <router-link to="/inventories/in-stock-products"
-                class="d-table ms-auto me-0 text-link-1 opacity-75 border-0 mb-1">
-                <i class="fas fa-triangle-exclamation me-1"></i> Low Stock Alert: {{productslist ?
-                  productslist.filter(item =>
-                    item.status === 'IN_STOCK').reduce((acc, item) => acc + item.lowStockAlert, 0) : 0}}kg
-              </router-link>
-              <router-link to="/inventories/in-stock-products"
-                class="d-table ms-auto me-0 text-link-1 opacity-75 border-0">
-                <i class="fas fa-eye me-1"></i> View Products
-              </router-link>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="col-4 mb-3">
-        <div class="card rounded-4 p-3">
-          <div class="card-header-1 row">
-            <div class="card-header-img-holder col-6 d-inline-flex align-items-center flex-wrap">
-              <p class="card-header-text-1 text-orange-1 mb-2 d-block w-100">Low Stock</p>
-              <img src="/images/inventory-icon-2.webp" width="40" height="40" alt="Low Stock"
-                class="d-block mw-100 h-auto" />
-              <p class="title-1 ms-3 text-orange-1">{{ inventory?.lowStock }}</p>
-            </div>
-            <div class="card-header-cntnt-holder col-6 text-end">
-              <InventoryAnalytics :analytics="inventoryAnalytics" title="Today Low Stock" v-if="inventoryAnalytics"
-                :defaultQuery="`?page=${page}&limit=${limit}&deleted=false${query}`" />
-              <router-link to="/inventories/in-stock-products"
-                class="d-table ms-auto me-0 text-link-1 opacity-75 border-0 mb-1">
-                <i class="fas fa-triangle-exclamation me-1"></i> Low Stock Alert: {{productslist ?
-                  productslist.filter(item =>
-                    item.status === 'LOW_STOCK').reduce((acc, item) => acc + item.lowStockAlert, 0) : 0}}kg
-              </router-link>
-              <router-link to="/inventories/low-stock-products"
-                class="d-table ms-auto me-0 text-link-1 opacity-75 border-0">
-                <i class="fas fa-eye me-1"></i> View Products
-              </router-link>
+    <div>
+      <div class="row">
+        <div class="col-4 mb-3">
+          <div class="card rounded-4 p-3">
+            <div class="card-header-1 row">
+              <div class="card-header-img-holder col-6 d-inline-flex align-items-center flex-wrap">
+                <p class="card-header-text-1 text-green-1 mb-2 d-block w-100">In Stock</p>
+                <img src="/images/inventory-icon-1.webp" width="40" height="40" alt="In Stock"
+                  class="d-block mw-100 h-auto" />
+                <p class="title-1 ms-3 text-green-1">{{ inventory?.inStock }}</p>
+              </div>
+              <div class="card-header-cntnt-holder col-6 text-end">
+                <InventoryAnalytics :analytics="inventoryAnalytics" title="Today In Stock" v-if="inventoryAnalytics"
+                  :defaultQuery="`?page=${page}&limit=${limit}&deleted=false${query}`" />
+                <router-link v-if="inStockProduct && inStockProduct._id"
+                  :to="`/inventories/view-inventory/${inStockProduct._id}`"
+                  class="d-table ms-auto me-0 text-link-1 opacity-75 border-0 mb-1">
+                  <i class="fas fa-triangle-exclamation me-1"></i>
+                  Low Stock Alert: {{ inStockProduct.lowStockAlert }}kg
+                </router-link>
+                <router-link to="/inventories/in-stock-products"
+                  class="d-table ms-auto me-0 text-link-1 opacity-75 border-0">
+                  <i class="fas fa-eye me-1"></i> View Products
+                </router-link>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-      <div class="col-4 mb-3">
-        <div class="card rounded-4 p-3">
-          <div class="card-header-1 row">
-            <div class="card-header-img-holder col-6 d-inline-flex align-items-center flex-wrap">
-              <p class="card-header-text-1 text-red-1 mb-2 d-block w-100">Out of Stock</p>
-              <img src="/images/inventory-icon-3.webp" width="40" height="40" alt="Out of Stock"
-                class="d-block mw-100 h-auto" />
-              <p class="title-1 ms-3 text-red-1">{{ inventory?.outOfStock }}</p>
+        <div class="col-4 mb-3">
+          <div class="card rounded-4 p-3">
+            <div class="card-header-1 row">
+              <div class="card-header-img-holder col-6 d-inline-flex align-items-center flex-wrap">
+                <p class="card-header-text-1 text-orange-1 mb-2 d-block w-100">Low Stock</p>
+                <img src="/images/inventory-icon-2.webp" width="40" height="40" alt="Low Stock"
+                  class="d-block mw-100 h-auto" />
+                <p class="title-1 ms-3 text-orange-1">{{ inventory?.lowStock }}</p>
+              </div>
+              <div class="card-header-cntnt-holder col-6 text-end">
+                <InventoryAnalytics :analytics="inventoryAnalytics" title="Today Low Stock" v-if="inventoryAnalytics"
+                  :defaultQuery="`?page=${page}&limit=${limit}&deleted=false${query}`" />
+                <router-link v-if="lowStockProduct && lowStockProduct._id"
+                  :to="`/inventories/view-inventory/${lowStockProduct._id}`"
+                  class="d-table ms-auto me-0 text-link-1 opacity-75 border-0 mb-1">
+                  <i class="fas fa-triangle-exclamation me-1"></i>
+                  Low Stock Alert: {{ lowStockProduct.lowStockAlert }}kg
+                </router-link>
+                <router-link to="/inventories/low-stock-products"
+                  class="d-table ms-auto me-0 text-link-1 opacity-75 border-0">
+                  <i class="fas fa-eye me-1"></i> View Products
+                </router-link>
+              </div>
             </div>
-            <div class="card-header-cntnt-holder col-6 text-end">
-              <InventoryAnalytics title="Today Out of Stock" :analytics="inventoryAnalytics" v-if="inventoryAnalytics"
-                :defaultQuery="`?page=${page}&limit=${limit}&deleted=false${query}`" />
-              <router-link to="/inventories/in-stock-products"
-                class="d-table ms-auto me-0 text-link-1 opacity-75 border-0 mb-1">
-                <i class="fas fa-triangle-exclamation me-1"></i> Low Stock Alert: {{productslist ?
-                  productslist.filter(item =>
-                    item.status === 'OUT_OF_STOCK').reduce((acc, item) => acc + item.lowStockAlert, 0) : 0}}kg
-              </router-link>
-              <router-link to="/inventories/out-stock-products"
-                class="d-table ms-auto me-0 text-link-1 opacity-75 border-0">
-                <i class="fas fa-eye me-1"></i> View Products
-              </router-link>
+          </div>
+        </div>
+        <div class="col-4 mb-3">
+          <div class="card rounded-4 p-3">
+            <div class="card-header-1 row">
+              <div class="card-header-img-holder col-6 d-inline-flex align-items-center flex-wrap">
+                <p class="card-header-text-1 text-red-1 mb-2 d-block w-100">Out of Stock</p>
+                <img src="/images/inventory-icon-3.webp" width="40" heig ht="40" alt="Out of Stock"
+                  class="d-block mw-100 h-auto" />
+                <p class="title-1 ms-3 text-red-1">{{ inventory?.outOfStock }}</p>
+              </div>
+              <div class="card-header-cntnt-holder col-6 text-end">
+                <InventoryAnalytics title="Today Out of Stock" :analytics="inventoryAnalytics" v-if="inventoryAnalytics"
+                  :defaultQuery="`?page=${page}&limit=${limit}&deleted=false${query}`" />
+                <router-link v-if="outLowStockProduct && outLowStockProduct._id"
+                  :to="`/inventories/view-inventory/${outLowStockProduct._id}`"
+                  class="d-table ms-auto me-0 text-link-1 opacity-75 border-0 mb-1">
+                  <i class="fas fa-triangle-exclamation me-1"></i>
+                  Low Stock Alert: {{ outLowStockProduct.lowStockAlert }}kg
+                </router-link>
+                <router-link to="/inventories/out-stock-products"
+                  class="d-table ms-auto me-0 text-link-1 opacity-75 border-0">
+                  <i class="fas fa-eye me-1"></i> View Products
+                </router-link>
+              </div>
             </div>
           </div>
         </div>
@@ -157,6 +159,38 @@ export default {
     return {
       title: "Drivers",
     };
+  },
+  computed: {
+    outLowStockProduct() {
+      if (!this.productslist) return null;
+      return this.productslist
+        .filter(item => item.status === 'OUT_OF_STOCK')
+        .sort(
+          (a, b) =>
+            Math.abs(a.totalStock - a.lowStockAlert) -
+            Math.abs(b.totalStock - b.lowStockAlert)
+        )[0];
+    },
+    inStockProduct() {
+      if (!this.productslist) return null;
+      return this.productslist
+        .filter(item => item.status === 'IN_STOCK')
+        .sort(
+          (a, b) =>
+            Math.abs(a.totalStock - a.lowStockAlert) -
+            Math.abs(b.totalStock - b.lowStockAlert)
+        )[0];
+    },
+    lowStockProduct() {
+      if (!this.productslist) return null;
+      return this.productslist
+        .filter(item => item.status === 'LOW_STOCK')
+        .sort(
+          (a, b) =>
+            Math.abs(a.totalStock - a.lowStockAlert) -
+            Math.abs(b.totalStock - b.lowStockAlert)
+        )[0];
+    },
   },
   data() {
     return {

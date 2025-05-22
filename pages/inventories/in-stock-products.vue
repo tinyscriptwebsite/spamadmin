@@ -1,5 +1,5 @@
 <template>
-  <Inventories>
+  <div>
     <div class="row gx-3">
       <div class="col-3 mb-3" v-for="item in list" :key="item._id">
         <div class="card rounded-4 p-3 pt-1">
@@ -32,7 +32,7 @@
                   class="fas fa-eye me-1"></i> View</router-link>
             </div>
             <div class="col-6 text-end">
-              <InventoryAnalytics :analytics="item.analytics" :title="item.name + ' Today in stock'" />
+              <InStockInventoryAnalytics :analytics="item.inventoryAnalytics" :title="item.name + ' Today in stock'" />
             </div>
           </div>
         </div>
@@ -103,12 +103,10 @@
         </v-card>
       </div>
     </div>
-  </Inventories>
+  </div>
 </template>
 
 <script>
-import InventoryAnalytics from '~/components/InventoryAnalytics.vue';
-import Inventories from '~/layouts/Inventories.vue';
 
 export default {
   layout: 'Inventories',
@@ -262,7 +260,7 @@ export default {
           this.loading = false;
           if (response.data.status) {
             this.inventory = response.data.inventory;
-            this.inventoryAnalytics = response.data.inventoryAnalytics;
+            this.inventoryAnalytics = [response.data.inventoryAnalytics];
             this.list = response.data.data;
           } else if (response.data.message)
             this.$root.Notification.error(response.data.message);

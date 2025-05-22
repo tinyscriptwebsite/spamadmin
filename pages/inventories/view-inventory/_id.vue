@@ -282,14 +282,16 @@
           <p class="co-title-1 mb-3">Category</p>
           <div class="form-group mb-3">
             <label class="fw-semibold opacity-50" for="">Stock name</label>
-            <select name="" class="form-select shadow-none" :value="inventory?.category" id="" :disabled="!isEditing">
+            <input type="text" class="form-control shadow-none px-3 ado-package-item-input" aria-label="Quantity"
+              :value="inventory.name" :disabled="!isEditing" />
+            <!-- <select name="" class="form-select shadow-none" :value="inventory.name" id="" :disabled="!isEditing">
               <option value="cf" selected>Category F</option>
               <option value="cg">Category G</option>
               <option value="ch">Category H</option>
               <option value="ci">Category I</option>
               <option value="cj">Category J</option>
               <option value="ck">Category K</option>
-            </select>
+            </select> -->
           </div>
           <div class="form-group">
             <label class="fw-semibold opacity-50" for="">Product Status</label>
@@ -385,32 +387,34 @@ export default {
       this.isEditing = true;
     },
     saveInventory() {
-      const filteredInventory = { ...this.inventory };
-      delete filteredInventory.packages;
-      delete filteredInventory.outOfStockTimes;
-      delete filteredInventory._id;
-      delete filteredInventory.soldQuantity;
-      delete filteredInventory.soldAmount;
-      delete filteredInventory.addedQuantity;
-      delete filteredInventory.status;
-      delete filteredInventory.creator;
-      delete filteredInventory.deleted;
-      delete filteredInventory.createdAt;
-      delete filteredInventory.updatedAt;
-      delete filteredInventory.__v;
-      delete filteredInventory.updatedBy;
+      this.loading = true;
+
+      // Create payload with only allowed fields
+      const payload = {
+        name: this.inventory.name,
+        description: this.inventory.description,
+        // purchasedAmount: this.inventory.purchasedAmount,
+        // sellingPrice: this.inventory.sellingPrice,
+        // quantity: this.inventory.quantity,
+        // totalStock: this.inventory.totalStock,
+        // lowStockAlert: this.inventory.lowStockAlert,
+        // category: this.inventory.category,
+        // status: this.inventory.status
+      };
 
       this.$axios({
         url: `/api/v1/inventory/${this.$route.params.id}`,
         method: "patch",
-        data: filteredInventory,
+        data: payload,
       })
         .then((response) => {
+          this.loading = false;
           this.isEditing = false;
           if (response.data.status) {
-            //this.$emit("update", response.data.data);
+            this.$root.Notification.success("Inventory updated successfully");
+            this.getData(); // Refresh data
           } else if (response.data.message) {
-            //this.$root.Notification.error(response.data.message);
+            this.$root.Notification.error(response.data.message);
           }
         })
         .catch((e) => {
@@ -419,6 +423,7 @@ export default {
             this.$root.Notification.error(e.response.data.message);
           else {
             this.isEditing = false;
+            this.$root.Notification.error("Failed to update inventory");
           }
         });
 
@@ -444,9 +449,32 @@ export default {
           }
         })
         .catch((e) => {
+          this.loading = false;
+          this.$root.Notification.error("Failed to load inventory data");
           //this.$router.go(-1);
         });
     },
+    // Helper methods for quantity adjustments
+    increaseQuantity() {
+      if (this.isEditing) {
+        this.inventory.quantity = (parseFloat(this.inventory.quantity) || 0) + 1;
+      }
+    },
+    decreaseQuantity() {
+      if (this.isEditing && this.inventory.quantity > 0) {
+        this.inventory.quantity = (parseFloat(this.inventory.quantity) || 0) - 1;
+      }
+    },
+    increaseLowStockAlert() {
+      if (this.isEditing) {
+        this.inventory.lowStockAlert = (parseFloat(this.inventory.lowStockAlert) || 0) + 1;
+      }
+    },
+    decreaseLowStockAlert() {
+      if (this.isEditing && this.inventory.lowStockAlert > 0) {
+        this.inventory.lowStockAlert = (parseFloat(this.inventory.lowStockAlert) || 0) - 1;
+      }
+    }
   },
 };
 </script>
