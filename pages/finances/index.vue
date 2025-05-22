@@ -22,7 +22,7 @@
           </div>
           <div class="card-body-1 row align-items-center">
             <div class="col-6">
-              <p class="title-1">$50.2K</p>
+              <p class="title-1">${{ finance?.receiveAmount || 0 }}K</p>
             </div>
             <div class="col-6 text-end">
               <p class="card-header-text-2 text-green-1">+22%</p>
@@ -42,7 +42,7 @@
           </div>
           <div class="card-body-1 row align-items-center">
             <div class="col-6">
-              <p class="title-1">$50.2K</p>
+              <p class="title-1">${{ finance?.totalExpenses || 0 }}K</p>
             </div>
             <div class="col-6 text-end">
               <p class="card-header-text-2 text-green-1">+22%</p>
@@ -104,7 +104,7 @@
           </div>
           <div class="card-body-1 row align-items-center">
             <div class="col-6">
-              <p class="title-1">$50.2K</p>
+              <p class="title-1">${{ finance?.totalStockCost || 0 }}</p>
             </div>
             <div class="col-6 text-end">
               <p class="card-header-text-2 text-green-1">+22%</p>
@@ -126,7 +126,7 @@
           </div>
           <div class="card-body-1 row align-items-center">
             <div class="col-6">
-              <p class="title-1">2,395 kg</p>
+              <p class="title-1">{{ finance?.purchasedQuantity || 0 }}kg</p>
             </div>
             <div class="col-6 text-end">
               <p class="card-header-text-2 text-green-1">+22%</p>
@@ -148,7 +148,7 @@
           </div>
           <div class="card-body-1 row align-items-center">
             <div class="col-6">
-              <p class="title-1">$50.2K</p>
+              <p class="title-1">${{ finance?.soldAmount || 0 }}</p>
             </div>
             <div class="col-6 text-end">
               <p class="card-header-text-2 text-green-1">+22%</p>
@@ -170,7 +170,7 @@
           </div>
           <div class="card-body-1 row align-items-center">
             <div class="col-6">
-              <p class="title-1">2,095 kg</p>
+              <p class="title-1">{{ finance?.soldQuantity || 0 }}kg</p>
             </div>
             <div class="col-6 text-end">
               <p class="card-header-text-2 text-green-1">+22%</p>
@@ -558,6 +558,7 @@ export default {
           labels: { colors: '#3F4753' },
         },
       },
+      finance: null
     };
   },
   beforeCreate() {
@@ -587,6 +588,7 @@ export default {
         const ApexCharts = require('apexcharts');
         try {
           const { data } = await this.$axios.get(`/api/v1/finances?start=${this.start}&end=${this.end}`,);
+          this.finance = data?.data
           this.financechart1options.series = this.financechart1options.series;
           this.financechart1options.xaxis.categories = this.financechart1options.xaxis.categories
 
