@@ -200,6 +200,8 @@ export default {
       search: "",
       query: "",
       page: 1,
+      list: [],
+      date: null,
       inventory: {},
       inventoryAnalytics: {},
       productslist: [], // M
@@ -325,6 +327,9 @@ export default {
           break;
       }
       this.updateList();
+    },
+    list(newVal) {
+      this.productslist = newVal;
     }
   },
   created() {
@@ -332,10 +337,9 @@ export default {
   },
   methods: {
     updateList() {
-      this.productslist = this.list.filter((item) => this.query === "" ? item : item.status === this.query);
+      this.productslist = this.list.filter((item) => !this.query || item.status === this.query);
     },
     getData() {
-      this.list = [];
       this.loading = true;
       this.$axios({
         url: `/api/v1/product?page=${this.page}&limit=${this.limit}&deleted=false`, // &createdAt[gte]=${this.date.start}&createdAt[lte]=${this.date.end}
@@ -346,7 +350,7 @@ export default {
           if (response.data.status) {
             this.inventory = response.data.inventory;
             this.inventoryAnalytics = response.data.inventoryAnalytics;
-            this.productslist = response.data.data;
+            this.list = response.data.data;
           } else if (response.data.message)
             this.$root.Notification.error(response.data.message);
         })

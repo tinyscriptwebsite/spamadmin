@@ -84,12 +84,13 @@ export default {
         afterUpdateDate(e) {
             this.date = e;
             this.getData();
+            console.log(this.date)
         },
         getData() {
             this.list = [];
             this.loading = true;
             this.$axios({
-                url: `/api/v1/product/summary?page=${this.page}&limit=${this.limit}&deleted=false${this.query}`,
+                url: `/api/v1/product/summary?page=${this.page}&limit=${this.limit}&deleted=false${this.query}`, // &createdAt[gte]=${this.date.start}&createdAt[lte]=${this.date.end}`,
                 method: "get",
             })
                 .then((response) => {
@@ -117,7 +118,8 @@ export default {
             getSoldTimeline: () => this.soldTimeline,
             getInventoryAnalytics: () => this.inventoryAnalytics,
             getInventoryQuery: () => this.query,
-            getList: () => this.list
+            getList: () => this.list,
+            getDate: () => this.date
         };
     }
 
