@@ -22,10 +22,10 @@
           </div>
           <div class="card-body-1 row align-items-center">
             <div class="col-6">
-              <p class="title-1">${{ finance?.receiveAmount || 0 }}K</p>
+              <p class="title-1">${{ finance?.currentData?.receiveAmount || 0 }}</p>
             </div>
             <div class="col-6 text-end">
-              <p class="card-header-text-2 text-green-1">+22%</p>
+              <p class="card-header-text-2 text-green-1">{{ finance?.growth?.receiveAmount || 0 }}</p>
             </div>
           </div>
         </div>
@@ -42,10 +42,10 @@
           </div>
           <div class="card-body-1 row align-items-center">
             <div class="col-6">
-              <p class="title-1">${{ finance?.totalExpenses || 0 }}K</p>
+              <p class="title-1">${{ finance?.currentData?.totalExpenses || 0 }}</p>
             </div>
             <div class="col-6 text-end">
-              <p class="card-header-text-2 text-green-1">+22%</p>
+              <p class="card-header-text-2 text-green-1">{{ finance?.growth?.totalExpenses || 0 }}%</p>
             </div>
           </div>
         </div>
@@ -104,10 +104,10 @@
           </div>
           <div class="card-body-1 row align-items-center">
             <div class="col-6">
-              <p class="title-1">${{ finance?.totalStockCost || 0 }}</p>
+              <p class="title-1">${{ finance?.currentData?.totalStockCost || 0 }}</p>
             </div>
             <div class="col-6 text-end">
-              <p class="card-header-text-2 text-green-1">+22%</p>
+              <p class="card-header-text-2 text-green-1">{{ finance?.growth?.totalStockCost || 0 }}</p>
             </div>
           </div>
         </div>
@@ -126,10 +126,10 @@
           </div>
           <div class="card-body-1 row align-items-center">
             <div class="col-6">
-              <p class="title-1">{{ finance?.purchasedQuantity || 0 }}kg</p>
+              <p class="title-1">{{ finance?.currentData?.purchasedQuantity || 0 }}kg</p>
             </div>
             <div class="col-6 text-end">
-              <p class="card-header-text-2 text-green-1">+22%</p>
+              <p class="card-header-text-2 text-green-1">{{ finance?.growth?.purchasedQuantity || 0 }}</p>
             </div>
           </div>
         </div>
@@ -148,10 +148,10 @@
           </div>
           <div class="card-body-1 row align-items-center">
             <div class="col-6">
-              <p class="title-1">${{ finance?.soldAmount || 0 }}</p>
+              <p class="title-1">${{ finance?.currentData?.soldAmount || 0 }}</p>
             </div>
             <div class="col-6 text-end">
-              <p class="card-header-text-2 text-green-1">+22%</p>
+              <p class="card-header-text-2 text-green-1">{{ finance?.growth?.soldAmount || 0 }}</p>
             </div>
           </div>
         </div>
@@ -170,10 +170,10 @@
           </div>
           <div class="card-body-1 row align-items-center">
             <div class="col-6">
-              <p class="title-1">{{ finance?.soldQuantity || 0 }}kg</p>
+              <p class="title-1">{{ finance?.currentData?.soldQuantity || 0 }}kg</p>
             </div>
             <div class="col-6 text-end">
-              <p class="card-header-text-2 text-green-1">+22%</p>
+              <p class="card-header-text-2 text-green-1">{{ finance?.growth?.soldQuantity || 0 }}</p>
             </div>
           </div>
         </div>
@@ -190,10 +190,10 @@
           </div>
           <div class="card-body-1 row align-items-center">
             <div class="col-6">
-              <p class="title-1">$50.2K</p>
+              <p class="title-1">${{ finance?.currentData?.totalCollection || 0 }}</p>
             </div>
             <div class="col-6 text-end">
-              <p class="card-header-text-2 text-green-1">+22%</p>
+              <p class="card-header-text-2 text-green-1">{{ finance?.growth?.totalCollection || 0 }}</p>
             </div>
           </div>
         </div>
@@ -210,10 +210,12 @@
           </div>
           <div class="card-body-1 row align-items-center">
             <div class="col-6">
-              <p class="title-1">$50.2K</p>
+              <p class="title-1">
+              <p class="title-1">${{ finance?.currentData?.driverCost || 0 }}</p>
+              </p>
             </div>
             <div class="col-6 text-end">
-              <p class="card-header-text-2 text-green-1">+22%</p>
+              <p class="card-header-text-2 text-green-1">{{ finance?.growth?.driverCost || 0 }}</p>
             </div>
           </div>
         </div>
@@ -567,7 +569,7 @@ export default {
   methods: {
     // Define the afterUpdateDate method to capture the selected date
     afterUpdateDate: async function (selectedDate) {
-      console.log('Selected date:', selectedDate);
+      console.log('Selected date:', selectedDate, selectedDate?.flag);
 
       // Assuming selectedDate is a string or Date object, format it accordingly.
       // const formattedDate = new Date(selectedDate); // convert to Date object if needed
@@ -575,7 +577,7 @@ export default {
       // Assuming you want to create a start and end date for the selected date:
       const start = new Date(selectedDate.start);
       const end = new Date(selectedDate.end);
-
+      const flag = selectedDate?.flag || "";
       // Set the start and end dates
       start.setHours(0, 0, 0, 0); // Set start time to midnight (00:00)
       end.setHours(23, 59, 59, 999); // Set end time to 23:59:59 (last moment of the day)
@@ -587,7 +589,7 @@ export default {
       if (process.client) {
         const ApexCharts = require('apexcharts');
         try {
-          const { data } = await this.$axios.get(`/api/v1/finances?start=${this.start}&end=${this.end}`,);
+          const { data } = await this.$axios.get(`/api/v1/finances?start=${this.start}&end=${this.end}&flag=${flag}`,);
           this.finance = data?.data
           this.financechart1options.series = this.financechart1options.series;
           this.financechart1options.xaxis.categories = this.financechart1options.xaxis.categories

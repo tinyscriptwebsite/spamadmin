@@ -68,6 +68,7 @@ export default {
               start: moment().startOf("day"),
               end: moment().endOf("day"),
             },
+            Flag: "T"
           },
         },
         {
@@ -77,6 +78,7 @@ export default {
               start: moment().subtract(1, "day").startOf("day"),
               end: moment().subtract(1, "day").endOf("day"),
             },
+            Flag: "Y"
           },
         },
         {
@@ -86,6 +88,7 @@ export default {
               start: moment().subtract(6, "days").startOf("day"),
               end: moment().endOf("day"),
             },
+            Flag: "L7"
           },
         },
         {
@@ -95,6 +98,7 @@ export default {
               start: moment().subtract(29, "days").startOf("day"),
               end: moment().endOf("day"),
             },
+            Flag: "L30"
           },
         },
         {
@@ -104,6 +108,7 @@ export default {
               start: moment().startOf("month"),
               end: moment().endOf("month"),
             },
+            Flag: "TM"
           },
         },
         {
@@ -113,6 +118,7 @@ export default {
               start: moment().subtract(1, "month").startOf("month"),
               end: moment().subtract(1, "month").endOf("month"),
             },
+            Flag: "LM"
           },
         },
       ],
@@ -121,6 +127,20 @@ export default {
   created() {
     this.date = this.items[this.defaultItem].item;
   },
+  // watch: {
+  //   date(newVal) {
+  //     let position = -1;
+  //     this.items.forEach((item, index) => {
+  //       if (item.item.title === newVal.title) position = index;
+  //     });
+  //     this.active = newVal.title;
+  //     this.$emit("update", {
+  //       start: newVal.value.start._d,
+  //       end: newVal.value.end._d,
+  //       position,
+  //     });
+  //   },
+  // },
   watch: {
     date(newVal) {
       let position = -1;
@@ -128,10 +148,12 @@ export default {
         if (item.item.title === newVal.title) position = index;
       });
       this.active = newVal.title;
+
       this.$emit("update", {
         start: newVal.value.start._d,
         end: newVal.value.end._d,
         position,
+        flag: newVal.Flag || null,  // <-- include Flag here
       });
     },
   },
@@ -143,9 +165,21 @@ export default {
       this.$emit("update", {
         start: start._d,
         end: end._d,
+        flag: "",  // custom flag for custom range
       });
       this.active = "Custom Range";
     },
+
+    // saveAndSubmit() {
+    //   this.$refs.dialog.save(this.customRange);
+    //   let start = moment(this.customRange[0]).startOf("day");
+    //   let end = moment(this.customRange[1]).endOf("day");
+    //   this.$emit("update", {
+    //     start: start._d,
+    //     end: end._d,
+    //   });
+    //   this.active = "Custom Range";
+    // },
   },
 };
 </script>
