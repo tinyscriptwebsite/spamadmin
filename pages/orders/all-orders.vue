@@ -20,13 +20,15 @@
                 class="d-block mw-100 h-auto" />
             </div>
             <div class="card-header-cntnt-holder col-9 text-end">
-              <p class="title-1">17,825</p>
+              <p class="title-1">{{ state.delivered }}</p>
               <p class="card-header-text-2 text-green-1">+22%</p>
             </div>
           </div>
           <div class="card-body-1 row">
             <div class="col-6">
-              <a href="javascript:" class="text-link-1 opacity-75">View Products</a>
+              <router-link to="/orders/delivered-orders" class="d-table ms-auto me-0 text-link-1 opacity-75 border-0">
+                View Products
+              </router-link>
             </div>
             <div class="col-6 text-end">
               <a href="javascript:" class="text-link-1 opacity-75 ao-analytics-opener"
@@ -44,13 +46,15 @@
                 class="d-block mw-100 h-auto" />
             </div>
             <div class="card-header-cntnt-holder col-9 text-end">
-              <p class="title-1">17,825</p>
+              <p class="title-1">{{ state.pending }}</p>
               <p class="card-header-text-2 text-red-1">-25%</p>
             </div>
           </div>
           <div class="card-body-1 row">
             <div class="col-6">
-              <a href="javascript:" class="text-link-1 opacity-75">View Products</a>
+              <router-link to="/orders/pending-orders" class="d-table ms-auto me-0 text-link-1 opacity-75 border-0">
+                View Products
+              </router-link>
             </div>
             <div class="col-6 text-end">
               <a href="javascript:" class="text-link-1 opacity-75 ao-analytics-opener" data-id="#ao-pd">Analytics</a>
@@ -67,13 +71,15 @@
                 class="d-block mw-100 h-auto" />
             </div>
             <div class="card-header-cntnt-holder col-9 text-end">
-              <p class="title-1">17,825</p>
+              <p class="title-1">{{ state.inProgress }}</p>
               <p class="card-header-text-2 text-green-1">+49%</p>
             </div>
           </div>
           <div class="card-body-1 row">
             <div class="col-6">
-              <a href="javascript:" class="text-link-1 opacity-75">View Products</a>
+              <router-link to="/orders/in-progress-orders" class="d-table ms-auto me-0 text-link-1 opacity-75 border-0">
+                View Products
+              </router-link>
             </div>
             <div class="col-6 text-end">
               <a href="javascript:" class="text-link-1 opacity-75 ao-analytics-opener" data-id="#ao-ipd">Analytics</a>
@@ -90,13 +96,15 @@
                 class="d-block mw-100 h-auto" />
             </div>
             <div class="card-header-cntnt-holder col-9 text-end">
-              <p class="title-1">17,825</p>
+              <p class="title-1">{{ state.cancle }}</p>
               <p class="card-header-text-2 text-green-1">+1.9%</p>
             </div>
           </div>
           <div class="card-body-1 row">
             <div class="col-6">
-              <a href="javascript:" class="text-link-1 opacity-75">View Products</a>
+              <router-link to="/orders/cancelled-orders" class="d-table ms-auto me-0 text-link-1 opacity-75 border-0">
+                View Products
+              </router-link>
             </div>
             <div class="col-6 text-end">
               <a href="javascript:" class="text-link-1 opacity-75 ao-analytics-opener" data-id="#ao-cd">Analytics</a>
@@ -105,88 +113,25 @@
         </div>
       </div>
       <div class="col-2 mb-3">
-        <div class="card rounded-4 p-3">
-          <div class="card-body-1 row align-items-center">
-            <div class="col-6">
-              <p class="card-header-text-2 fw-semibold text-dark text-decoration-underline">
-                Order Quantity
-              </p>
-            </div>
-            <div class="col-6 text-end">
-              <p class="title-1">1,000 gm</p>
-            </div>
-          </div>
-        </div>
+        <Timeline2 title="Order Quantity" :state="`${state.orderQuantity.value} kg`"
+          :items="state.orderQuantity.timeline" />
       </div>
       <div class="col-2 mb-3">
-        <div class="card rounded-4 p-3">
-          <div class="card-body-1 row align-items-center">
-            <div class="col-6">
-              <p class="card-header-text-2 fw-semibold text-dark text-decoration-underline">
-                Order Amount
-              </p>
-            </div>
-            <div class="col-6 text-end">
-              <p class="title-1">$825</p>
-            </div>
-          </div>
-        </div>
+        <Timeline2 title="Order Amount" :state="`$${state.orderAmount.value}`" :items="state.orderAmount.timeline" />
       </div>
       <div class="col-2 mb-3">
-        <div class="card rounded-4 p-3">
-          <div class="card-body-1 row align-items-center">
-            <div class="col-6">
-              <p class="card-header-text-2 fw-semibold text-dark text-decoration-underline">
-                Received Amount
-              </p>
-            </div>
-            <div class="col-6 text-end">
-              <p class="title-1">$55</p>
-            </div>
-          </div>
-        </div>
+        <Timeline2 title="Received Amount" :state="`$${state.receivedAmount.value}`"
+          :items="state.receivedAmount.timeline" />
       </div>
       <div class="col-2 mb-3">
-        <div class="card rounded-4 p-3">
-          <div class="card-body-1 row align-items-center">
-            <div class="col-6">
-              <p class="card-header-text-2 fw-semibold text-dark text-decoration-underline">
-                Collection Amount
-              </p>
-            </div>
-            <div class="col-6 text-end">
-              <p class="title-1">$20</p>
-            </div>
-          </div>
-        </div>
+        <Timeline2 title="Collection Amount" :state="`$${state.collectionAmount.value}`"
+          :items="state.collectionAmount.timeline" />
       </div>
       <div class="col-2 mb-3">
-        <div class="card rounded-4 p-3">
-          <div class="card-body-1 row align-items-center">
-            <div class="col-6">
-              <p class="card-header-text-2 fw-semibold text-dark text-decoration-underline">
-                Roll Over
-              </p>
-            </div>
-            <div class="col-6 text-end">
-              <p class="title-1">$20</p>
-            </div>
-          </div>
-        </div>
+        <Timeline2 title="Roll-Over" :state="`$${state.rollOverAmount.value}`" :items="state.rollOverAmount.timeline" />
       </div>
       <div class="col-2 mb-3">
-        <div class="card rounded-4 p-3">
-          <div class="card-body-1 row align-items-center">
-            <div class="col-6">
-              <p class="card-header-text-2 fw-semibold text-dark text-decoration-underline">
-                Complaints
-              </p>
-            </div>
-            <div class="col-6 text-end">
-              <p class="title-1">10</p>
-            </div>
-          </div>
-        </div>
+        <Timeline2 title="Complaints" :state="`${state.complaints.value}`" :items="state.complaints.timeline" />
       </div>
       <div class="col-12">
         <div class="card rounded-4 p-3 h-100">
@@ -289,6 +234,11 @@
 </template>
 
 <script>
+import dayjs from 'dayjs';
+import Timeline2 from '~/components/Timeline2.vue';
+import { EOrderStatus } from '~/utils/tyeps';
+import { groupArrayByDate } from '~/utils/utils';
+
 export default {
   layout: "dashboard",
   beforeCreate() {
@@ -304,6 +254,37 @@ export default {
       date: undefined,
       orderStatusQuery: "",
       search: "",
+      state: {
+        delivered: "",
+        pending: "",
+        inProgress: "",
+        cancle: "",
+        orderAmount: {
+          value: 0,
+          timeline: [],
+        },
+        orderQuantity: {
+          value: 0,
+          timeline: [],
+        },
+        rollOverAmount: {
+          value: 0,
+          timeline: [],
+        },
+        complaints: {
+          value: 0,
+          timeline: [],
+        },
+        receivedAmount: {
+          value: 0,
+          timeline: [],
+        },
+        collectionAmount: {
+          value: 0,
+          timeline: [],
+        },
+
+      },
       headers: [
         {
           text: "Order No.",
@@ -464,6 +445,145 @@ export default {
           this.loading = false;
           if (response.data.status) {
             this.list = response.data.data;
+
+            const sumByKey = (key) =>
+              this.list.reduce((total, order) => total + (order[key] || 0), 0);
+
+            // --- Helper methods ---
+            const filterByStatuses = (statuses) =>
+              this.list.filter(order => statuses.includes(order.status));
+
+            // --- Status groups ---
+            const deliveredStatuses = [
+              EOrderStatus.DELIVERED_DELAYED,
+              EOrderStatus.DELIVERED_ON_TIME,
+              EOrderStatus.DELIVERED_ROLL_OVER
+            ];
+
+            const pendingStatuses = [
+              EOrderStatus.PENDING_COLLECTION,
+              EOrderStatus.PENDING_DELAY,
+              EOrderStatus.PENDING_ORDER,
+              EOrderStatus.PENDING_ROLL_OVER
+            ];
+
+            const inProgressStatuses = [
+              EOrderStatus.IN_PROGRESS_COLLECTION,
+              EOrderStatus.IN_PROGRESS_DELAY,
+              EOrderStatus.ORDER_IN_PROGRESS,
+              EOrderStatus.IN_PROGRESS_ROLL_OVER
+            ];
+
+            const cancelledStatuses = [
+              EOrderStatus.CANCELLED_BY_CLIENT,
+              EOrderStatus.CANCELLED_BY_DISPATCHER,
+              EOrderStatus.CANCELLED_BY_DRIVER,
+              EOrderStatus.CANCELLED_BY_SYSTEM
+            ]
+
+            const dateWiseOrders = groupArrayByDate(this.list)
+
+
+            let rollOverDateWiseOrders = groupArrayByDate(this.list)
+              .map(({ date, orders }) => {
+                const rollOverOrders = orders.filter(order => order.rollOver);
+                if (rollOverOrders.length > 0) {
+                  return { date, orders: rollOverOrders };
+                }
+                return null;
+              })
+              .filter(Boolean);
+
+            let complaintDateWiseOrders = groupArrayByDate(this.list)
+              .map(({ date, orders }) => {
+                const complaintOrders = orders.filter(order => order.hasComplaint);
+                if (complaintOrders.length > 0) {
+                  return { date, orders: complaintOrders };
+                }
+                return null;
+              })
+              .filter(Boolean);
+
+            // --- Stats ---
+            const delivered = filterByStatuses(deliveredStatuses).length;
+            const pending = filterByStatuses(pendingStatuses).length;
+            const inProgress = filterByStatuses(inProgressStatuses).length;
+            const cancle = filterByStatuses(cancelledStatuses).length;
+
+            const rollOverOrders = this.list.filter(
+              (order) => order.rollOver
+            )
+
+            const rollOverAmount = rollOverOrders.reduce(
+              (total, order) => total + order.orderAmount,
+              0
+            )
+
+            const complaints = this.list.filter(
+              (order) => order.hasComplaint
+            ).length
+
+            this.state = {
+              delivered,
+              pending,
+              inProgress,
+              cancle,
+              orderQuantity: {
+                value: sumByKey("orderQuantity"),
+                timeline: dateWiseOrders.map((dateWiseOrder) => {
+                  return {
+                    first: dateWiseOrder.date, second: `${dateWiseOrder.orders.reduce((total, order) => total + order.orderQuantity, 0)}kg`, details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.product.name} - at ${dayjs(order.createdAt).format("hh:mma")}`, second: `${order.orderQuantity}kg` } })
+                  }
+                }
+                )
+              },
+              orderAmount: {
+                value: sumByKey("orderAmount"),
+                timeline: dateWiseOrders.map((dateWiseOrder) => {
+                  return {
+                    first: dateWiseOrder.date, second: `$${dateWiseOrder.orders.reduce((total, order) => total + order.orderAmount, 0)}`, details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.client.fullName} - at ${dayjs(order.createdAt).format("hh:mma")} by ${order.driver.fullName}`, second: `$${order.orderAmount}` } })
+                  }
+                }
+                )
+              },
+              receivedAmount: {
+                value: sumByKey("receivedAmount"),
+                timeline: dateWiseOrders.map((dateWiseOrder) => {
+                  return {
+                    first: dateWiseOrder.date, second: `$${dateWiseOrder.orders.reduce((total, order) => total + order.receivedAmount, 0)}`, details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.client.fullName} - at ${dayjs(order.createdAt).format("hh:mma")} by ${order.driver.fullName}`, second: `$${order.receivedAmount}` } })
+                  }
+                }
+                )
+              },
+              collectionAmount: {
+                value: sumByKey("unpaidCollection"),
+                timeline: dateWiseOrders.map((dateWiseOrder) => {
+                  return {
+                    first: dateWiseOrder.date, second: `$${dateWiseOrder.orders.reduce((total, order) => total + order.unpaidCollection, 0)}`, details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.client.fullName} - at ${dayjs(order.createdAt).format("hh:mma")} by ${order.driver.fullName}`, second: `$${order.unpaidCollection}` } })
+                  }
+                }
+                )
+              },
+              rollOverAmount: {
+                value: rollOverAmount,
+                timeline: rollOverDateWiseOrders.map((dateWiseOrder) => {
+                  dateWiseOrder.orders = dateWiseOrder.orders.filter((order) => order.rollOver)
+                  return {
+                    first: dateWiseOrder.date, second: `${dateWiseOrder.orders.reduce((total, order) => total + order.orderQuantity, 0)}kg`, details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.product.name} - at ${dayjs(order.createdAt).format("hh:mma")}`, second: `${order.orderQuantity}kg` } })
+                  }
+                }
+                )
+              },
+              complaints: {
+                value: complaints,
+                timeline: complaintDateWiseOrders.map((dateWiseOrder) => {
+                  return {
+                    first: dateWiseOrder.date, second: `${dateWiseOrder.orders.reduce((total, order) => total + order.orderQuantity, 0)}kg`, details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.product.name} - at ${dayjs(order.createdAt).format("hh:mma")}`, second: `${order.orderQuantity}kg` } })
+                  }
+                }
+                )
+              }
+            };
           } else if (response.data.message)
             this.$root.Notification.error(response.data.message);
         })

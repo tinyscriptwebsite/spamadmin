@@ -14,7 +14,7 @@
           <div class="card-header-1 row align-items-center">
             <p class="card-header-text-1 text-dark mb-2">Total Salary</p>
             <div class="card-header-img-holder col-6 d-inline-flex align-items-center">
-              <p class="title-1">$0K</p>
+              <p class="title-1">${{ state.totalSalary.toLocaleString() }}</p>
             </div>
             <div class="card-header-cntnt-holder col-6 text-end">
               <p class="card-header-text-2 text-green-1">+ 22%</p>
@@ -187,7 +187,7 @@
             <div>
               <span class="font-weight-bold grey--text">{{
                 item.workingArea?.length > 0 ? `${item.workingArea?.length}+` : 0
-                }}</span>
+              }}</span>
               <area-code-review :area="item.workingArea" :mapKey="`map${item._id}`" />
             </div>
           </template>
@@ -1308,6 +1308,9 @@ export default {
     return {
       tabs: ["All", "Online", "Offline", "suspended"],
       querySwitch: 0,
+      state: {
+        totalSalary: 0
+      },
       query: "",
       loading: false,
       search: "",
@@ -1431,6 +1434,14 @@ export default {
           this.loading = false;
           if (response.data.status) {
             this.list = response.data.data;
+
+            const totalSalary = this.list.reduce(
+              (acc, doc) => acc + doc.salary,
+              0
+            );
+            this.state = {
+              totalSalary
+            }
           } else if (response.data.message)
             this.$root.Notification.error(response.data.message);
         })
