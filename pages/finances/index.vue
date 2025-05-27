@@ -422,6 +422,8 @@ export default {
 </script> -->
 
 <script>
+import { formatDateInput } from '~/utils/utils';
+
 export default {
   layout: 'dashboard',
   data() {
@@ -583,8 +585,8 @@ export default {
       end.setHours(23, 59, 59, 999); // Set end time to 23:59:59 (last moment of the day)
 
       // Format the dates into YYYY-MM-DD format
-      this.start = this.formatDate(start);
-      this.end = this.formatDate(end);
+      this.start = formatDateInput(start);
+      this.end = formatDateInput(end);
       // You can now use startDate and endDate in your component or send them to the backend
       if (process.client) {
         const ApexCharts = require('apexcharts');
@@ -603,14 +605,6 @@ export default {
           console.error('Failed to fetch finance chart data:', error);
         }
       }
-    },
-
-    // Helper method to format date to YYYY-MM-DD format
-    formatDate(date) {
-      const year = date.getFullYear();
-      const month = (date.getMonth() + 1).toString().padStart(2, '0');
-      const day = date.getDate().toString().padStart(2, '0');
-      return `${year}-${month}-${day}`;
     },
   },
 };

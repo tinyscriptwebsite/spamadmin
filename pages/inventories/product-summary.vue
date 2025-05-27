@@ -12,7 +12,7 @@
                 <p class="title-1 ms-3 text-green-1">{{ inventory?.inStock }}</p>
               </div>
               <div class="card-header-cntnt-holder col-6 text-end">
-                <InventoryAnalytics :analytics="inventoryAnalytics" title="Today In Stock" v-if="inventoryAnalytics"
+                <InventoryAnalytics :analytics="inventoryAnalytics" title="In Stock" v-if="inventoryAnalytics"
                   :defaultQuery="`?page=${page}&limit=${limit}&deleted=false${query}`" />
                 <router-link v-if="inStockProduct && inStockProduct._id"
                   :to="`/inventories/view-inventory/${inStockProduct._id}`"
@@ -38,7 +38,7 @@
                 <p class="title-1 ms-3 text-orange-1">{{ inventory?.lowStock }}</p>
               </div>
               <div class="card-header-cntnt-holder col-6 text-end">
-                <InventoryAnalytics :analytics="inventoryAnalytics" title="Today Low Stock" v-if="inventoryAnalytics"
+                <InventoryAnalytics :analytics="inventoryAnalytics" title="Low Stock" v-if="inventoryAnalytics"
                   :defaultQuery="`?page=${page}&limit=${limit}&deleted=false${query}`" />
                 <router-link v-if="lowStockProduct && lowStockProduct._id"
                   :to="`/inventories/view-inventory/${lowStockProduct._id}`"
@@ -64,7 +64,7 @@
                 <p class="title-1 ms-3 text-red-1">{{ inventory?.outOfStock }}</p>
               </div>
               <div class="card-header-cntnt-holder col-6 text-end">
-                <InventoryAnalytics title="Today Out of Stock" :analytics="inventoryAnalytics" v-if="inventoryAnalytics"
+                <InventoryAnalytics title="Out of Stock" :analytics="inventoryAnalytics" v-if="inventoryAnalytics"
                   :defaultQuery="`?page=${page}&limit=${limit}&deleted=false${query}`" />
                 <router-link v-if="outLowStockProduct && outLowStockProduct._id"
                   :to="`/inventories/view-inventory/${outLowStockProduct._id}`"

@@ -4,29 +4,14 @@
     <div v-else>
       <div class="row gx-3 align-items-center">
         <div class="col-5 mb-3 d-inline-flex align-items-center">
-          <a
-            @click="$router.go(-1)"
-            class="text-decoration-none me-3 text-dark opacity-75 title-1"
-            ><i class="fas fa-long-arrow-left"></i
-          ></a>
+          <a @click="$router.go(-1)" class="text-decoration-none me-3 text-dark opacity-75 title-1"><i
+              class="fas fa-long-arrow-left"></i></a>
           <div class="od-driver-card">
             <div class="od-driver-card-dp-holder">
-              <img
-                v-if="data?.avatar"
-                :src="`http://api.spamadmin.cloud/files/${data?.avatar}`"
-                :alt="data?.fullName"
-                width="54"
-                height="54"
-                class="object-fit-cover w-100 h-100"
-              />
-              <img
-                v-else
-                src="/images/user-placeholder.webp"
-                :alt="data?.fullName"
-                width="54"
-                height="54"
-                class="object-fit-cover w-100 h-100"
-              />
+              <img v-if="data?.avatar" :src="`http://api.spamadmin.cloud/files/${data?.avatar}`" :alt="data?.fullName"
+                width="54" height="54" class="object-fit-cover w-100 h-100" />
+              <img v-else src="/images/user-placeholder.webp" :alt="data?.fullName" width="54" height="54"
+                class="object-fit-cover w-100 h-100" />
             </div>
             <div class="od-driver-card-cntnt-holder">
               <p class="od-driver-card-status-1 line-height-1">Customer</p>
@@ -43,23 +28,10 @@
           </div>
         </div>
         <div class="col-7 mb-3 text-end d-inline-flex justify-content-end">
-          <complaint
-            v-if="$route.params.id"
-            :defaultQuery="`?people=${$route.params.id}`"
-            :showWithText="true"
-          />
-          <a
-            class="btn-blue-1 me-1 d-inline-block white--text"
-            @click="showAverage = !showAverage"
-            ><img
-              src="/images/orders-icon-1.webp"
-              alt="order"
-              width="16"
-              height="18"
-              class="mw-100 h-auto me-1"
-            />
-            {{ showAverage ? "Hide" : "View" }} Average Orders</a
-          >
+          <complaint v-if="$route.params.id" :defaultQuery="`?people=${$route.params.id}`" :showWithText="true" />
+          <a class="btn-blue-1 me-1 d-inline-block white--text" @click="showAverage = !showAverage"><img
+              src="/images/orders-icon-1.webp" alt="order" width="16" height="18" class="mw-100 h-auto me-1" />
+            {{ showAverage ? "Hide" : "View" }} Average Orders</a>
           <delete-client :showAsBtn="true" @update="afterDeleteClient" />
           <div class="form-group mt-1">
             <datepicker-component />
@@ -68,10 +40,7 @@
       </div>
       <div class="row gx-3">
         <div class="col-2 mb-3">
-          <div
-            class="card rounded-4 p-3 cursor-pointer ao-analytics-opener"
-            data-id="#od-orders"
-          >
+          <div class="card rounded-4 p-3 cursor-pointer ao-analytics-opener" data-id="#od-orders">
             <p class="card-header-text-1 text-dark mb-1">Total Orders</p>
             <div class="row align-items-end">
               <div class="col-lg-8">
@@ -84,10 +53,7 @@
           </div>
         </div>
         <div class="col-2 mb-3">
-          <div
-            class="card rounded-4 p-3 cursor-pointer ao-analytics-opener"
-            data-id="#od-spending"
-          >
+          <div class="card rounded-4 p-3 cursor-pointer ao-analytics-opener" data-id="#od-spending">
             <p class="card-header-text-1 text-dark mb-1">Total Spending</p>
             <div class="row align-items-end">
               <div class="col-lg-8">
@@ -100,10 +66,7 @@
           </div>
         </div>
         <div class="col-2 mb-3">
-          <div
-            class="card rounded-4 p-3 cursor-pointer ao-analytics-opener"
-            data-id="#od-qty"
-          >
+          <div class="card rounded-4 p-3 cursor-pointer ao-analytics-opener" data-id="#od-qty">
             <p class="card-header-text-1 text-dark mb-1">Total Quantity</p>
             <div class="row align-items-end">
               <div class="col-lg-8">
@@ -116,10 +79,7 @@
           </div>
         </div>
         <div class="col-2 mb-3">
-          <div
-            class="card rounded-4 p-3 cursor-pointer ao-analytics-opener"
-            data-id="#od-collection"
-          >
+          <div class="card rounded-4 p-3 cursor-pointer ao-analytics-opener" data-id="#od-collection">
             <p class="card-header-text-1 text-dark mb-1">Unpaid Collection</p>
             <div class="row align-items-end">
               <div class="col-lg-8">
@@ -132,10 +92,7 @@
           </div>
         </div>
         <div class="col-2 mb-3">
-          <div
-            class="card rounded-4 p-3 cursor-pointer ao-analytics-opener"
-            data-id="#pc-collection"
-          >
+          <div class="card rounded-4 p-3 cursor-pointer ao-analytics-opener" data-id="#pc-collection">
             <p class="card-header-text-1 text-dark mb-1">Paid Collection</p>
             <div class="row align-items-end">
               <div class="col-lg-8">
@@ -148,10 +105,7 @@
           </div>
         </div>
         <div class="col-2 mb-3">
-          <div
-            class="card rounded-4 p-3 cursor-pointer ao-analytics-opener"
-            data-id="#cancelled-order-slider"
-          >
+          <div class="card rounded-4 p-3 cursor-pointer ao-analytics-opener" data-id="#cancelled-order-slider">
             <p class="card-header-text-1 text-dark mb-1">Cancelled Orders</p>
             <div class="row align-items-end">
               <div class="col-lg-8">
@@ -165,12 +119,8 @@
         </div>
         <div class="col-12 mb-3">
           <div class="card rounded-4 p-3">
-            <nuxt-link
-              v-if="data"
-              :to="'/clients/edit/' + data?._id"
-              class="od-edit-btn-1 text-blue-1"
-              ><i class="fas fa-pencil"></i
-            ></nuxt-link>
+            <nuxt-link v-if="data" :to="'/clients/edit/' + data?._id" class="od-edit-btn-1 text-blue-1"><i
+                class="fas fa-pencil"></i></nuxt-link>
             <div class="row">
               <div class="col-md-3">
                 <p class="text-1 opacity-50 mb-1">Full Name</p>
@@ -218,7 +168,7 @@ export default {
     this.getData();
   },
   methods: {
-    afterDeleteClient() {},
+    afterDeleteClient() { },
     getData() {
       this.loading = true;
       this.$axios({
