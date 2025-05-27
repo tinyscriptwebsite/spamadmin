@@ -49,7 +49,9 @@
                 <p class="title-1">{{ state.totalOrders.value }}</p>
               </div>
               <div class="col-lg-4 text-end">
-                <p class="card-header-text-2 text-green-1">{{ state.totalOrders.growth }}%</p>
+                <p
+                  :class="`card-header-text-2 ${state.totalOrders.growth?.startsWith('-') ? 'text-red-1' : 'text-green-1'}`">
+                  {{ state.totalOrders.growth }}%</p>
               </div>
             </div>
           </div>
@@ -75,7 +77,9 @@
                 <p class="title-1">{{ state.totalQuantity.value }}kg</p>
               </div>
               <div class="col-lg-4 text-end">
-                <p class="card-header-text-2 text-green-1">{{ state.totalQuantity.growth }}%</p>
+                <p
+                  :class="`card-header-text-2 ${state.totalQuantity.growth?.startsWith('-') ? 'text-red-1' : 'text-green-1'}`">
+                  {{ state.totalQuantity.growth }}%</p>
               </div>
             </div>
           </div>
@@ -88,7 +92,9 @@
                 <p class="title-1">${{ state.unpaidCollection.value }}</p>
               </div>
               <div class="col-lg-4 text-end">
-                <p class="card-header-text-2 text-green-1">{{ state.unpaidCollection.growth }}%</p>
+                <p
+                  :class="`card-header-text-2 ${state.unpaidCollection.growth?.startsWith('-') ? 'text-red-1' : 'text-green-1'}`">
+                  {{ state.unpaidCollection.growth }}%</p>
               </div>
             </div>
           </div>
@@ -101,7 +107,9 @@
                 <p class="title-1">${{ state.paidCollection.value }}</p>
               </div>
               <div class="col-lg-4 text-end">
-                <p class="card-header-text-2 text-green-1">{{ state.paidCollection.growth }}%</p>
+                <p
+                  :class="`card-header-text-2 ${state.paidCollection.growth?.startsWith('-') ? 'text-red-1' : 'text-green-1'}`">
+                  {{ state.paidCollection.growth }}%</p>
               </div>
             </div>
           </div>
@@ -114,7 +122,9 @@
                 <p class="title-1">{{ state.cancelOrders.value }}</p>
               </div>
               <div class="col-lg-4 text-end">
-                <p class="card-header-text-2 text-green-1">{{ state.cancelOrders.growth }}%</p>
+                <p
+                  :class="`card-header-text-2 ${state.cancelOrders.growth?.startsWith('-') ? 'text-red-1' : 'text-green-1'}`">
+                  {{ state.cancelOrders.growth }}%</p>
               </div>
             </div>
           </div>
@@ -140,7 +150,7 @@
           </div>
         </div>
         <v-scale-transition hide-on-leave>
-          <average-orders v-if="showAverage" :defaultQuery="`&client=${data?._id}`" />
+          <average-orders v-if="showAverage" :defaultQuery="`&client=${data?.client._id}`" />
         </v-scale-transition>
         <div class="col-12">
           <div class="card rounded-4 p-3 mb-3">
