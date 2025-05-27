@@ -483,13 +483,15 @@ export default {
         },
 
       },
-      start: `${start.getFullYear()}-${(start.getMonth() + 1)
-        .toString()
-        .padStart(2, '0')}-${start.getDate().toString().padStart(2, '0')}`,
+      list: [],
+      allList: [],
+      // start: `${start.getFullYear()}-${(start.getMonth() + 1)
+      //   .toString()
+      //   .padStart(2, '0')}-${start.getDate().toString().padStart(2, '0')}`,
 
-      end: `${end.getFullYear()}-${(end.getMonth() + 1)
-        .toString()
-        .padStart(2, '0')}-${end.getDate().toString().padStart(2, '0')}`,
+      // end: `${end.getFullYear()}-${(end.getMonth() + 1)
+      //   .toString()
+      //   .padStart(2, '0')}-${end.getDate().toString().padStart(2, '0')}`,
       financechart1: null,
       financechart1options: {
         series: [
@@ -654,24 +656,35 @@ export default {
     //     }
     //   }
     // },
-    afterUpdateDate: async function (selectedDate) {
-      console.log('Selected date:', selectedDate, selectedDate?.flag);
-      this.list = [];
-      const start = new Date(selectedDate.start);
+    afterUpdateDate(selectedDate) {
       const end = new Date(selectedDate.end);
-      const flag = selectedDate?.flag || "";
+      const originalStart = new Date(selectedDate.start);
 
-      start.setHours(0, 0, 0, 0);
+      // Save original range for later filtering
+      this.originalStart = new Date(originalStart);
+      this.originalEnd = new Date(end);
+
+      // Calculate duration (in days)
+      const durationInMs = end - originalStart;
+      const durationInDays = Math.ceil(durationInMs / (1000 * 60 * 60 * 24));
+
+      // Set 3x range
+      const newStart = new Date(end);
+      newStart.setDate(end.getDate() - durationInDays * 3);
+
+      newStart.setHours(0, 0, 0, 0);
       end.setHours(23, 59, 59, 999);
 
-      this.start = this.formatDate(start);
-      this.end = this.formatDate(end);
-
+      this.start = newStart;
+      this.end = end;
+      this.getData();
+    },
+    getData: async function () {
       if (process.client) {
         const ApexCharts = require('apexcharts');
         try {
           const { data } = await this.$axios.get(
-            `/api/v1/finances?start=${this.start}&end=${this.end}&flag=${flag}`
+            `/api/v1/finances?&createdAt[gte]=${this.start}&createdAt[lte]=${this.end}`
           );
           this.finance = data?.data || [];
           this.list = data?.data?.currentData?.reciveAmountDetails
@@ -776,7 +789,7 @@ export default {
           console.error('Failed to fetch finance chart data:', error);
         }
       }
-    },
+    }
   },
 };
 </script>
