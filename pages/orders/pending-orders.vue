@@ -28,7 +28,7 @@
           </div>
           <div class="card-body-1 row">
             <div class="col-6">
-              <a href="javascript:" class="text-link-1 opacity-75 border-0"><i class="fas fa-eye me-1"></i> View</a>
+              <Timeline :items="state.pending.timeline" title="Pending Order" />
             </div>
             <div class="col-6 text-end">
               <OrderAnalytics id="ao-pending" title="Pending Order" :data="this.pending" />
@@ -52,7 +52,7 @@
           </div>
           <div class="card-body-1 row">
             <div class="col-6">
-              <a href="javascript:" class="text-link-1 opacity-75 border-0"><i class="fas fa-eye me-1"></i> View</a>
+              <Timeline :items="state.delay.timeline" title="Pending Delay" />
             </div>
             <div class="col-6 text-end">
               <OrderAnalytics id="ao-pending" title="Pending Delay" :data="this.delay" />
@@ -77,7 +77,7 @@
           </div>
           <div class="card-body-1 row">
             <div class="col-6">
-              <a href="javascript:" class="text-link-1 opacity-75 border-0"><i class="fas fa-eye me-1"></i> View</a>
+              <Timeline :items="state.collection.timeline" title="Pending Collection" />
             </div>
             <div class="col-6 text-end">
               <OrderAnalytics id="ao-pending" title="Pending Collection" :data="this.collection" />
@@ -102,7 +102,7 @@
           </div>
           <div class="card-body-1 row">
             <div class="col-6">
-              <a href="javascript:" class="text-link-1 opacity-75 border-0"><i class="fas fa-eye me-1"></i> View</a>
+              <Timeline :items="state.rollOver.timeline" title="Pending Roll-Over" />
             </div>
             <div class="col-6 text-end">
               <OrderAnalytics id="ao-pending" title="Pending Roll-Over" :data="this.rollOver" />
@@ -203,7 +203,6 @@
 </template>
 
 <script>
-import OrderAnalytics from '~/components/OrderAnalytics.vue';
 import { EOrderStatus } from '~/utils/tyeps';
 import { calculateGrowth, filterByStatuse, groupArrayByDate } from '~/utils/utils';
 
@@ -232,18 +231,22 @@ export default {
         pending: {
           value: 0,
           growth: "",
+          timeline: []
         },
         delay: {
           value: 0,
           growth: "",
+          timeline: []
         },
         collection: {
           value: 0,
           growth: "",
+          timeline: []
         },
         rollOver: {
           value: 0,
           growth: "",
+          timeline: []
         },
       },
       headers: [
@@ -454,42 +457,73 @@ export default {
               return createdAt >= previousStart && createdAt <= previousEnd;
             });
 
-            // const sumByKey = (key) =>
-            //   this.list.reduce((total, order) => total + (order[key] || 0), 0);
+            const pending = filterByStatuse([EOrderStatus.PENDING_ORDER], this.list);
+            const delay = filterByStatuse([EOrderStatus.PENDING_DELAY], this.list);
+            const collection = filterByStatuse([EOrderStatus.PENDING_COLLECTION], this.list);
+            const rollOver = filterByStatuse([EOrderStatus.PENDING_ROLL_OVER], this.list);
 
-            // const dateWiseOrders = groupArrayByDate(this.list)
-
-            const pending = filterByStatuse([EOrderStatus.PENDING_ORDER], this.list).length;
-            const delay = filterByStatuse([EOrderStatus.PENDING_DELAY], this.list).length;
-            const collection = filterByStatuse([EOrderStatus.PENDING_COLLECTION], this.list).length;
-            const rollOver = filterByStatuse([EOrderStatus.PENDING_ROLL_OVER], this.list).length;
+            const dateWisePending = groupArrayByDate(pending)
+            const dateWiseDelay = groupArrayByDate(delay)
+            const dateWiseCollection = groupArrayByDate(collection)
+            const dateWiseRollOver = groupArrayByDate(rollOver)
 
             const prepending = filterByStatuse([EOrderStatus.PENDING_ORDER], previousPeriodOrders).length;
             const predelay = filterByStatuse([EOrderStatus.PENDING_DELAY], previousPeriodOrders).length;
             const precollection = filterByStatuse([EOrderStatus.PENDING_COLLECTION], previousPeriodOrders).length;
             const prerollOver = filterByStatuse([EOrderStatus.PENDING_ROLL_OVER], previousPeriodOrders).length;
 
-            const pendingGrowth = calculateGrowth(pending, prepending);
-            const deleyGrowth = calculateGrowth(delay, predelay);
-            const collectionGrowth = calculateGrowth(collection, precollection);
-            const rollOverGrowth = calculateGrowth(rollOver, prerollOver);
+            const pendingGrowth = calculateGrowth(pending.length, prepending);
+            const deleyGrowth = calculateGrowth(delay.length, predelay);
+            const collectionGrowth = calculateGrowth(collection.length, precollection);
+            const rollOverGrowth = calculateGrowth(rollOver.length, prerollOver);
 
             this.state = {
               pending: {
-                value: pending,
-                growth: pendingGrowth
+                value: pending.length,
+                growth: pendingGrowth,
+                timeline: dateWisePending.map((pendingOrder) => {
+                  return {
+                    first: pendingOrder.date, second: `${pendingOrder.orders.reduce((total, order) => total + order.orderQuantity, 0)}kg`,
+                    details: pendingOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.product.name} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${order.orderQuantity}kg` } })
+                  }
+                }
+                )
               },
               delay: {
-                value: delay,
-                growth: deleyGrowth
+                value: delay.length,
+                growth: deleyGrowth,
+                timeline: dateWiseDelay.map((pendingOrder) => {
+                  return {
+                    first: pendingOrder.date, second: `${pendingOrder.orders.reduce((total, order) => total + order.orderQuantity, 0)}kg`,
+                    details: pendingOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.product.name} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${order.orderQuantity}kg` } })
+                  }
+                }
+                )
+
               },
               collection: {
-                value: collection,
-                growth: collectionGrowth
+                value: collection.length,
+                growth: collectionGrowth,
+                timeline: dateWiseCollection.map((pendingOrder) => {
+                  return {
+                    first: pendingOrder.date, second: `${pendingOrder.orders.reduce((total, order) => total + order.orderQuantity, 0)}kg`,
+                    details: pendingOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.product.name} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${order.orderQuantity}kg` } })
+                  }
+                }
+                )
+
               },
               rollOver: {
-                value: rollOver,
-                growth: rollOverGrowth
+                value: rollOver.length,
+                growth: rollOverGrowth,
+                timeline: dateWiseRollOver.map((pendingOrder) => {
+                  return {
+                    first: pendingOrder.date, second: `${pendingOrder.orders.reduce((total, order) => total + order.orderQuantity, 0)}kg`,
+                    details: pendingOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.product.name} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${order.orderQuantity}kg` } })
+                  }
+                }
+                )
+
               }
             }
 

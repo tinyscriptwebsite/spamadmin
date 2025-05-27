@@ -27,7 +27,7 @@
           </div>
           <div class="card-body-1 row">
             <div class="col-6">
-              <a href="javascript:" class="text-link-1 opacity-75 border-0"><i class="fas fa-eye me-1"></i> View</a>
+              <Timeline :items="state.client.timeline" title="Cancelled by Client" />
             </div>
             <div class="col-6 text-end">
               <OrderAnalytics id="ao-pending" title="Cancelled by Client" :data="this.client" />
@@ -52,7 +52,7 @@
           </div>
           <div class="card-body-1 row">
             <div class="col-6">
-              <a href="javascript:" class="text-link-1 opacity-75 border-0"><i class="fas fa-eye me-1"></i> View</a>
+              <Timeline :items="state.driver.timeline" title="Cancelled by Driver" />
             </div>
             <div class="col-6 text-end">
               <OrderAnalytics id="ao-pending" title="Cancelled by Driver" :data="this.driver" />
@@ -77,7 +77,7 @@
           </div>
           <div class="card-body-1 row">
             <div class="col-6">
-              <a href="javascript:" class="text-link-1 opacity-75 border-0"><i class="fas fa-eye me-1"></i> View</a>
+              <Timeline :items="state.dispatcher.timeline" title="Cancelled by Dispatcher" />
             </div>
             <div class="col-6 text-end">
               <OrderAnalytics id="ao-pending" title="Cancelled by Dispatcher" :data="this.dispatcher" />
@@ -102,7 +102,7 @@
           </div>
           <div class="card-body-1 row">
             <div class="col-6">
-              <a href="javascript:" class="text-link-1 opacity-75 border-0"><i class="fas fa-eye me-1"></i> View</a>
+              <Timeline :items="state.system.timeline" title="Cancelled by System" />
             </div>
             <div class="col-6 text-end">
               <OrderAnalytics id="ao-pending" title="Cancelled by system" :data="this.system" />
@@ -204,7 +204,7 @@
 
 <script>
 import { EOrderStatus } from '~/utils/tyeps';
-import { calculateGrowth, filterByStatuse } from '~/utils/utils';
+import { calculateGrowth, filterByStatuse, groupArrayByDate } from '~/utils/utils';
 
 export default {
   layout: "dashboard",
@@ -231,18 +231,22 @@ export default {
         client: {
           value: 0,
           growth: "",
+          timeline: []
         },
         driver: {
           value: 0,
           growth: "",
+          timeline: []
         },
         dispatcher: {
           value: 0,
           growth: "",
+          timeline: []
         },
         system: {
           value: 0,
           growth: "",
+          timeline: []
         },
       },
       headers: [
@@ -453,42 +457,70 @@ export default {
               return createdAt >= previousStart && createdAt <= previousEnd;
             });
 
-            // const sumByKey = (key) =>
-            //   this.list.reduce((total, order) => total + (order[key] || 0), 0);
+            const client = filterByStatuse([EOrderStatus.CANCELLED_BY_CLIENT], this.list);
+            const driver = filterByStatuse([EOrderStatus.CANCELLED_BY_DRIVER], this.list);
+            const dispatcher = filterByStatuse([EOrderStatus.CANCELLED_BY_DISPATCHER], this.list);
+            const system = filterByStatuse([EOrderStatus.CANCELLED_BY_SYSTEM], this.list);
 
-            // const dateWiseOrders = groupArrayByDate(this.list)
-
-            const client = filterByStatuse([EOrderStatus.CANCELLED_BY_CLIENT], this.list).length;
-            const driver = filterByStatuse([EOrderStatus.CANCELLED_BY_DRIVER], this.list).length;
-            const dispatcher = filterByStatuse([EOrderStatus.CANCELLED_BY_DISPATCHER], this.list).length;
-            const system = filterByStatuse([EOrderStatus.CANCELLED_BY_SYSTEM], this.list).length;
+            const dateWiseClient = groupArrayByDate(client)
+            const dateWiseDriver = groupArrayByDate(driver)
+            const dateWiseDispatcher = groupArrayByDate(dispatcher)
+            const dateWiseSystem = groupArrayByDate(system)
 
             const preClient = filterByStatuse([EOrderStatus.CANCELLED_BY_CLIENT], previousPeriodOrders).length;
             const preDriver = filterByStatuse([EOrderStatus.CANCELLED_BY_DRIVER], previousPeriodOrders).length;
             const preDispatcher = filterByStatuse([EOrderStatus.CANCELLED_BY_DISPATCHER], previousPeriodOrders).length;
             const preSystem = filterByStatuse([EOrderStatus.CANCELLED_BY_SYSTEM], previousPeriodOrders).length;
 
-            const clientGrowth = calculateGrowth(client, preClient);
-            const driverGrowth = calculateGrowth(driver, preDriver);
-            const dispatcherGrowth = calculateGrowth(dispatcher, preDispatcher);
-            const systemGrowth = calculateGrowth(system, preSystem);
+            const clientGrowth = calculateGrowth(client.length, preClient);
+            const driverGrowth = calculateGrowth(driver.length, preDriver);
+            const dispatcherGrowth = calculateGrowth(dispatcher.length, preDispatcher);
+            const systemGrowth = calculateGrowth(system.length, preSystem);
 
             this.state = {
               client: {
-                value: client,
-                growth: clientGrowth
+                value: client.length,
+                growth: clientGrowth,
+                timeline: dateWiseClient.map((pendingOrder) => {
+                  return {
+                    first: pendingOrder.date, second: `${pendingOrder.orders.reduce((total, order) => total + order.orderQuantity, 0)}kg`,
+                    details: pendingOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.product.name} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${order.orderQuantity}kg` } })
+                  }
+                }
+                )
               },
               driver: {
-                value: driver,
-                growth: driverGrowth
+                value: driver.length,
+                growth: driverGrowth,
+                timeline: dateWiseDriver.map((pendingOrder) => {
+                  return {
+                    first: pendingOrder.date, second: `${pendingOrder.orders.reduce((total, order) => total + order.orderQuantity, 0)}kg`,
+                    details: pendingOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.product.name} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${order.orderQuantity}kg` } })
+                  }
+                }
+                )
               },
               dispatcher: {
-                value: dispatcher,
-                growth: dispatcherGrowth
+                value: dispatcher.length,
+                growth: dispatcherGrowth,
+                timeline: dateWiseDispatcher.map((pendingOrder) => {
+                  return {
+                    first: pendingOrder.date, second: `${pendingOrder.orders.reduce((total, order) => total + order.orderQuantity, 0)}kg`,
+                    details: pendingOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.product.name} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${order.orderQuantity}kg` } })
+                  }
+                }
+                )
               },
               system: {
-                value: system,
-                growth: systemGrowth
+                value: system.length,
+                growth: systemGrowth,
+                timeline: dateWiseSystem.map((pendingOrder) => {
+                  return {
+                    first: pendingOrder.date, second: `${pendingOrder.orders.reduce((total, order) => total + order.orderQuantity, 0)}kg`,
+                    details: pendingOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.product.name} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${order.orderQuantity}kg` } })
+                  }
+                }
+                )
               }
             }
 

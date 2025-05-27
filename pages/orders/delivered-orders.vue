@@ -28,7 +28,7 @@
           </div>
           <div class="card-body-1 row">
             <div class="col-6">
-              <a href="javascript:" class="text-link-1 opacity-75 border-0"><i class="fas fa-eye me-1"></i> View</a>
+              <Timeline :items="state.delivered.timeline" title="Delivered On-time" />
             </div>
             <div class="col-6 text-end">
               <OrderAnalytics id="ao-pending" title="Delivered On-time" :data="this.delivered" />
@@ -52,7 +52,7 @@
           </div>
           <div class="card-body-1 row">
             <div class="col-6">
-              <a href="javascript:" class="text-link-1 opacity-75 border-0"><i class="fas fa-eye me-1"></i> View</a>
+              <Timeline :items="state.delay.timeline" title="Delivered Delay" />
             </div>
             <div class="col-6 text-end">
               <OrderAnalytics id="ao-pending" title="Delivered Delay" :data="this.delay" />
@@ -77,7 +77,7 @@
           </div>
           <div class="card-body-1 row">
             <div class="col-6">
-              <a href="javascript:" class="text-link-1 opacity-75 border-0"><i class="fas fa-eye me-1"></i> View</a>
+              <Timeline :items="state.rollOver.timeline" title="Delivered Roll-Over" />
             </div>
             <div class="col-6 text-end">
               <OrderAnalytics id="ao-pending" title="Delivered Roll-Over" :data="this.rollOver" />
@@ -179,7 +179,7 @@
 
 <script>
 import { EOrderStatus } from '~/utils/tyeps';
-import { calculateGrowth, filterByStatuse } from '~/utils/utils';
+import { calculateGrowth, filterByStatuse, groupArrayByDate } from '~/utils/utils';
 
 export default {
   layout: "dashboard",
@@ -206,14 +206,17 @@ export default {
         delivered: {
           value: 0,
           growth: "",
+          timeline: []
         },
         delay: {
           value: 0,
           growth: "",
+          timeline: []
         },
         rollOver: {
           value: 0,
           growth: "",
+          timeline: []
         },
       },
       headers: [
@@ -426,30 +429,55 @@ export default {
 
             // const dateWiseOrders = groupArrayByDate(this.list)
 
-            const delivered = filterByStatuse([EOrderStatus.DELIVERED_ON_TIME], this.list).length;
-            const delay = filterByStatuse([EOrderStatus.DELIVERED_DELAYED], this.list).length;
-            const rollOver = filterByStatuse([EOrderStatus.DELIVERED_ROLL_OVER], this.list).length;
+            const delivered = filterByStatuse([EOrderStatus.DELIVERED_ON_TIME], this.list)
+            const delay = filterByStatuse([EOrderStatus.DELIVERED_DELAYED], this.list)
+            const rollOver = filterByStatuse([EOrderStatus.DELIVERED_ROLL_OVER], this.list)
+
+            const dateWiseDelivered = groupArrayByDate(delivered)
+            const dateWiseDelay = groupArrayByDate(delay)
+            const dateWiseRollOver = groupArrayByDate(rollOver)
 
             const preDelivered = filterByStatuse([EOrderStatus.DELIVERED_ON_TIME], previousPeriodOrders).length;
             const predelay = filterByStatuse([EOrderStatus.DELIVERED_DELAYED], previousPeriodOrders).length;
             const prerollOver = filterByStatuse([EOrderStatus.DELIVERED_ROLL_OVER], previousPeriodOrders).length;
 
-            const deliveredGrowth = calculateGrowth(delivered, preDelivered);
-            const deleyGrowth = calculateGrowth(delay, predelay);
-            const rollOverGrowth = calculateGrowth(rollOver, prerollOver);
+            const deliveredGrowth = calculateGrowth(delivered.length, preDelivered);
+            const deleyGrowth = calculateGrowth(delay.length, predelay);
+            const rollOverGrowth = calculateGrowth(rollOver.length, prerollOver);
 
             this.state = {
               delivered: {
-                value: delivered,
-                growth: deliveredGrowth
+                value: delivered.length,
+                growth: deliveredGrowth,
+                timeline: dateWiseDelivered.map((pendingOrder) => {
+                  return {
+                    first: pendingOrder.date, second: `${pendingOrder.orders.reduce((total, order) => total + order.orderQuantity, 0)}kg`,
+                    details: pendingOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.product.name} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${order.orderQuantity}kg` } })
+                  }
+                }
+                )
               },
               delay: {
-                value: delay,
-                growth: deleyGrowth
+                value: delay.length,
+                growth: deleyGrowth,
+                timeline: dateWiseDelay.map((pendingOrder) => {
+                  return {
+                    first: pendingOrder.date, second: `${pendingOrder.orders.reduce((total, order) => total + order.orderQuantity, 0)}kg`,
+                    details: pendingOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.product.name} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${order.orderQuantity}kg` } })
+                  }
+                }
+                )
               },
               rollOver: {
-                value: rollOver,
-                growth: rollOverGrowth
+                value: rollOver.length,
+                growth: rollOverGrowth,
+                timeline: dateWiseRollOver.map((pendingOrder) => {
+                  return {
+                    first: pendingOrder.date, second: `${pendingOrder.orders.reduce((total, order) => total + order.orderQuantity, 0)}kg`,
+                    details: pendingOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.product.name} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${order.orderQuantity}kg` } })
+                  }
+                }
+                )
               }
             }
 
