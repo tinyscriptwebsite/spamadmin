@@ -50,32 +50,22 @@
         </div>
     </template>
 
-<script>
-export default {
-    props: {
-        title: {
-            type: String,
-            default: "",
-        },
-        state: {
-            type: String,
-            default: "",
-        },
-        items: {
-            type: Array,
-            default() {
-                return [];
-            },
-        },
-    },
-    data() {
-        return {
-            drawer: false,
-        };
-    },
-    watch: {
-        items(val) {
-        },
-    },
-};
-</script>
+<script setup>
+  import { ref } from 'vue'
+  import { defineExpose } from 'vue'
+
+  const props = defineProps({
+    title: String,
+    state: String,
+    items: Array
+  })
+  
+  const drawer = ref(false)
+  
+  // Expose this method to parent
+  function openDrawer() {
+    drawer.value = true
+  }
+  defineExpose({ openDrawer })
+  </script>
+  

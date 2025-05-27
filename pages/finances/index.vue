@@ -17,7 +17,8 @@
               </p>
             </div>
             <div class="col-3 text-end">
-              <a href="javascript:" class="text-link-1 ao-analytics-opener opacity-75" data-id="#tr-timeline">View</a>
+              <a href="javascript:" class="text-link-1 ao-analytics-opener opacity-75"
+                @click="openTimeline('Received Amount', state.receivedAmount.value, state.receivedAmount.timeline)">View</a>
             </div>
           </div>
           <div class="card-body-1 row align-items-center">
@@ -37,7 +38,8 @@
               <p class="card-header-text-1 text-dark mb-2">Total Expenses</p>
             </div>
             <div class="col-3 text-end">
-              <a href="javascript:" class="text-link-1 ao-analytics-opener opacity-75" data-id="#te-timeline">View</a>
+              <a href="javascript:" class="text-link-1 ao-analytics-opener opacity-75"
+                @click="openTimeline('Total Expenses', state.totalExpenses.value, state.totalExpenses.timeline)">View</a>
             </div>
           </div>
           <div class="card-body-1 row align-items-center">
@@ -45,7 +47,7 @@
               <p class="title-1">${{ finance?.currentData?.totalExpenses || 0 }}</p>
             </div>
             <div class="col-6 text-end">
-              <p class="card-header-text-2 text-green-1">{{ finance?.growth?.totalExpenses || 0 }}%</p>
+              <p class="card-header-text-2 text-green-1">{{ finance?.growth?.totalExpenses || 0 }}</p>
             </div>
           </div>
         </div>
@@ -266,6 +268,9 @@
         </div>
       </div>
     </div>
+    <Timeline2 ref="timelineRef" :title="timelineTitle" :state="timelineState" :items="timelineItems" />
+    <!-- <Timeline2 ref="timelineRef" title="Received Amount" :state="`$${state.receivedAmount.value}`"
+      :items="state.receivedAmount.timeline" /> -->
   </div>
 </template>
 
@@ -422,7 +427,37 @@ export default {
 </script> -->
 
 <script>
+import { ref } from 'vue';
+import Timeline2 from '~/components/Timeline2.vue';
+import { groupArrayByDate } from '~/utils/utils';
+
 export default {
+  components: { Timeline2 },
+  setup() {
+    const timelineRef = ref(null)
+    const timelineTitle = ref('')
+    const timelineState = ref('')
+    const timelineItems = ref([])
+
+    function openTimeline(title, stateValue, items) {
+      timelineTitle.value = title
+      timelineState.value = `$${stateValue}`
+      timelineItems.value = items
+
+      if (timelineRef.value?.openDrawer) {
+        timelineRef.value.openDrawer()
+      } else {
+        console.warn('timelineRef or openDrawer method not found')
+      }
+    }
+    return {
+      timelineRef,
+      timelineTitle,
+      timelineState,
+      timelineItems,
+      openTimeline,
+    }
+  },
   layout: 'dashboard',
   data() {
     // Get current date
@@ -433,6 +468,21 @@ export default {
     // Last day of current month
     const end = new Date(today.getFullYear(), today.getMonth() + 1, 0);
     return {
+      state: {
+        delivered: "",
+        pending: "",
+        inProgress: "",
+        cancle: "",
+        receivedAmount: {
+          value: 0,
+          timeline: [],
+        },
+        totalExpenses: {
+          value: 0,
+          timeline: [],
+        },
+
+      },
       start: `${start.getFullYear()}-${(start.getMonth() + 1)
         .toString()
         .padStart(2, '0')}-${start.getDate().toString().padStart(2, '0')}`,
@@ -568,37 +618,160 @@ export default {
   },
   methods: {
     // Define the afterUpdateDate method to capture the selected date
+    // afterUpdateDate: async function (selectedDate) {
+    //   console.log('Selected date:', selectedDate, selectedDate?.flag);
+
+    //   // Assuming selectedDate is a string or Date object, format it accordingly.
+    //   // const formattedDate = new Date(selectedDate); // convert to Date object if needed
+    //   // console.log(formattedDate)
+    //   // Assuming you want to create a start and end date for the selected date:
+    //   const start = new Date(selectedDate.start);
+    //   const end = new Date(selectedDate.end);
+    //   const flag = selectedDate?.flag || "";
+    //   // Set the start and end dates
+    //   start.setHours(0, 0, 0, 0); // Set start time to midnight (00:00)
+    //   end.setHours(23, 59, 59, 999); // Set end time to 23:59:59 (last moment of the day)
+
+    //   // Format the dates into YYYY-MM-DD format
+    //   this.start = this.formatDate(start);
+    //   this.end = this.formatDate(end);
+    //   // You can now use startDate and endDate in your component or send them to the backend
+    //   if (process.client) {
+    //     const ApexCharts = require('apexcharts');
+    //     try {
+    //       const { data } = await this.$axios.get(`/api/v1/finances?start=${this.start}&end=${this.end}&flag=${flag}`,);
+    //       this.finance = data?.data
+    //       this.financechart1options.series = this.financechart1options.series;
+    //       this.financechart1options.xaxis.categories = this.financechart1options.xaxis.categories
+
+    //       this.financechart1 = new ApexCharts(
+    //         document.querySelector('#financechart1'),
+    //         this.financechart1options
+    //       );
+    //       this.financechart1.render();
+    //     } catch (error) {
+    //       console.error('Failed to fetch finance chart data:', error);
+    //     }
+    //   }
+    // },
     afterUpdateDate: async function (selectedDate) {
       console.log('Selected date:', selectedDate, selectedDate?.flag);
-
-      // Assuming selectedDate is a string or Date object, format it accordingly.
-      // const formattedDate = new Date(selectedDate); // convert to Date object if needed
-      // console.log(formattedDate)
-      // Assuming you want to create a start and end date for the selected date:
+      this.list = [];
       const start = new Date(selectedDate.start);
       const end = new Date(selectedDate.end);
       const flag = selectedDate?.flag || "";
-      // Set the start and end dates
-      start.setHours(0, 0, 0, 0); // Set start time to midnight (00:00)
-      end.setHours(23, 59, 59, 999); // Set end time to 23:59:59 (last moment of the day)
 
-      // Format the dates into YYYY-MM-DD format
+      start.setHours(0, 0, 0, 0);
+      end.setHours(23, 59, 59, 999);
+
       this.start = this.formatDate(start);
       this.end = this.formatDate(end);
-      // You can now use startDate and endDate in your component or send them to the backend
+
       if (process.client) {
         const ApexCharts = require('apexcharts');
         try {
-          const { data } = await this.$axios.get(`/api/v1/finances?start=${this.start}&end=${this.end}&flag=${flag}`,);
-          this.finance = data?.data
+          const { data } = await this.$axios.get(
+            `/api/v1/finances?start=${this.start}&end=${this.end}&flag=${flag}`
+          );
+          this.finance = data?.data || [];
+          this.list = data?.data?.currentData?.reciveAmountDetails
+          const dateWiseFinance = groupArrayByDate(this.list);
+
+          const totalReceived = this.list.reduce(
+            (total, item) => total + (item.receivedAmount || 0),
+            0
+          );
+
+          const receivedTimeline = dateWiseFinance.map((entry) => {
+            return {
+              first: entry.date,
+              second: `$${entry.orders.reduce((sum, item) => sum + (item.receivedAmount || 0), 0)}`,
+              details: entry.orders.map((order) => { return { first: `#${order.orderId} - ${order.client.fullName} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName}`, second: `$${order.receivedAmount}` } })
+            };
+          });
+
+          this.state.receivedAmount = {
+            value: totalReceived,
+            timeline: receivedTimeline
+          };
+
+          const expenseTimeline = dateWiseFinance.map(dayEntry => {
+            const { date, orders } = dayEntry;
+
+            // Flatten all inventories from all orders for that day
+            const allInventories = orders.flatMap(order =>
+              (order.inventories || []).map(inventory => ({
+                stockCost: inventory.stockCost || 0,
+                addedBy: order.creatorName || 'Unknown',   // Use order creator or some suitable property
+                role: order.creatorRole || 'Unknown',
+                product: inventory.product || '',
+                createdAt: inventory.createdAt || ''
+              }))
+            );
+
+            // Flatten all payments from all orders for that day
+            const allPayments = orders.flatMap(order =>
+              (order.payments || []).map(payment => ({
+                amount: payment.amount || 0,
+                tag: payment.tag || '',
+                createdAt: payment.createdAt || '',
+                role: order.creatorRole,
+                description: payment.description || '',
+                // You can enrich more from order.driver or payment.creator if needed
+                driverName: order.driver?.fullName || 'Unknown',
+              }))
+            );
+
+            // Format details for inventories
+            const inventoryDetails = allInventories.map(inv => ({
+              first: `Inventory added by ${inv.role}`,
+              second: `$${inv.stockCost}`
+            }));
+
+            // Format details for payments
+            const paymentDetails = allPayments.map(pay => ({
+
+              first: `${pay.driverName} - Salary paid by ${pay.role}`,
+              second: `$${pay.amount}`
+            }));
+
+            // Combine both details
+            const combinedDetails = [...paymentDetails, ...inventoryDetails];
+
+            // Calculate total expense for the day
+            const totalOfDay = combinedDetails.reduce((sum, item) => {
+              const amount = parseFloat(item.second.replace('$', '')) || 0;
+              return sum + amount;
+            }, 0);
+
+            return {
+              first: date,
+              second: `$${totalOfDay}`,
+              details: combinedDetails
+            };
+          });
+
+          // If you want total across all days:
+          const totalExpenses = expenseTimeline.reduce((sum, day) => {
+            return sum + parseFloat(day.second.replace('$', '')) || 0;
+          }, 0);
+
+          this.state.totalExpenses = {
+            value: totalExpenses,
+            timeline: expenseTimeline
+          };
+
+
+          // ---------- 📈 Render chart if needed ----------
           this.financechart1options.series = this.financechart1options.series;
-          this.financechart1options.xaxis.categories = this.financechart1options.xaxis.categories
+          this.financechart1options.xaxis.categories = this.financechart1options.xaxis.categories;
 
           this.financechart1 = new ApexCharts(
             document.querySelector('#financechart1'),
             this.financechart1options
           );
           this.financechart1.render();
+
         } catch (error) {
           console.error('Failed to fetch finance chart data:', error);
         }
