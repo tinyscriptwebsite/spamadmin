@@ -20,8 +20,10 @@
                 class="d-block mw-100 h-auto" />
             </div>
             <div class="card-header-cntnt-holder col-9 text-end">
-              <p class="title-1">{{ state.delivered }}</p>
-              <p class="card-header-text-2 text-green-1">+22%</p>
+              <p class="title-1">{{ state.delivered.value }}</p>
+              <p
+                :class="`card-header-text-2 ${state?.delivered?.growth?.startsWith('-') ? 'text-red-1' : 'text-green-1'}`">
+                {{ state.delivered.growth }}%</p>
             </div>
           </div>
           <div class="card-body-1 row">
@@ -31,8 +33,7 @@
               </router-link>
             </div>
             <div class="col-6 text-end">
-              <a href="javascript:" class="text-link-1 opacity-75 ao-analytics-opener"
-                data-id="#ao-delivered">Analytics</a>
+              <OrderAnalytics id="ao-pending" title="Delivered" :data="delivered" />
             </div>
           </div>
         </div>
@@ -46,8 +47,10 @@
                 class="d-block mw-100 h-auto" />
             </div>
             <div class="card-header-cntnt-holder col-9 text-end">
-              <p class="title-1">{{ state.pending }}</p>
-              <p class="card-header-text-2 text-red-1">-25%</p>
+              <p class="title-1">{{ state.pending.value }}</p>
+              <p
+                :class="`card-header-text-2 ${state?.pending?.growth?.startsWith('-') ? 'text-red-1' : 'text-green-1'}`">
+                {{ state.pending.growth }}%</p>
             </div>
           </div>
           <div class="card-body-1 row">
@@ -57,7 +60,7 @@
               </router-link>
             </div>
             <div class="col-6 text-end">
-              <a href="javascript:" class="text-link-1 opacity-75 ao-analytics-opener" data-id="#ao-pd">Analytics</a>
+              <OrderAnalytics id="ao-pending" title="Pending" :data="this.pending" />
             </div>
           </div>
         </div>
@@ -71,8 +74,10 @@
                 class="d-block mw-100 h-auto" />
             </div>
             <div class="card-header-cntnt-holder col-9 text-end">
-              <p class="title-1">{{ state.inProgress }}</p>
-              <p class="card-header-text-2 text-green-1">+49%</p>
+              <p class="title-1">{{ state.inProgress.value }}</p>
+              <p
+                :class="`card-header-text-2 ${state?.inProgress?.growth?.startsWith('-') ? 'text-red-1' : 'text-green-1'}`">
+                {{ state.inProgress.growth }}%</p>
             </div>
           </div>
           <div class="card-body-1 row">
@@ -82,7 +87,7 @@
               </router-link>
             </div>
             <div class="col-6 text-end">
-              <a href="javascript:" class="text-link-1 opacity-75 ao-analytics-opener" data-id="#ao-ipd">Analytics</a>
+              <OrderAnalytics id="ao-pending" title="In Progress Delivery" :data="this.inProgress" />
             </div>
           </div>
         </div>
@@ -96,8 +101,10 @@
                 class="d-block mw-100 h-auto" />
             </div>
             <div class="card-header-cntnt-holder col-9 text-end">
-              <p class="title-1">{{ state.cancle }}</p>
-              <p class="card-header-text-2 text-green-1">+1.9%</p>
+              <p class="title-1">{{ state.cancle.value }}</p>
+              <p
+                :class="`card-header-text-2 ${state?.cancle?.growth?.startsWith('-') ? 'text-red-1' : 'text-green-1'}`">
+                {{ state.cancle.growth }}%</p>
             </div>
           </div>
           <div class="card-body-1 row">
@@ -107,7 +114,7 @@
               </router-link>
             </div>
             <div class="col-6 text-end">
-              <a href="javascript:" class="text-link-1 opacity-75 ao-analytics-opener" data-id="#ao-cd">Analytics</a>
+              <OrderAnalytics id="ao-pending" title="Cancelled" :data="this.cancelled" />
             </div>
           </div>
         </div>
@@ -210,7 +217,8 @@
             </template>
             <template #[`item.creator`]="{ item }">
               <div>
-                <a href="javascript:" class="text-black fw-medium mb-1 d-table opacity-75">{{ item?.creator?.role }}</a>
+                <a href="javascript:" class="text-black fw-medium mb-1 d-table opacity-75">{{ item?.creator?.role
+                }}</a>
                 {{ item?.creator?.fullName }}
               </div>
             </template>
@@ -235,9 +243,9 @@
 
 <script>
 import moment from 'moment';
+import OrderAnalytics from '~/components/OrderAnalytics.vue';
 import Timeline2 from '~/components/Timeline2.vue';
-import { EOrderStatus } from '~/utils/tyeps';
-import { groupArrayByDate } from '~/utils/utils';
+import { calculateGrowth, cancelledStatuses, deliveredStatuses, filterByStatuse, groupArrayByDate, inProgressStatuses, pendingStatuses } from '~/utils/utils';
 
 export default {
   layout: "dashboard",
@@ -248,6 +256,7 @@ export default {
     return {
       loading: false,
       list: [],
+      allList: [],
       page: 1,
       limit: 500,
       pageCount: 0,
@@ -255,10 +264,22 @@ export default {
       orderStatusQuery: "",
       search: "",
       state: {
-        delivered: "",
-        pending: "",
-        inProgress: "",
-        cancle: "",
+        delivered: {
+          value: 0,
+          growth: "",
+        },
+        pending: {
+          value: 0,
+          growth: "",
+        },
+        inProgress: {
+          value: 0,
+          growth: ""
+        },
+        cancle: {
+          value: 0,
+          growth: "",
+        },
         orderAmount: {
           value: 0,
           timeline: [],
@@ -420,6 +441,20 @@ export default {
       ],
     };
   },
+  computed: {
+    delivered() {
+      return this.allList.filter(order => deliveredStatuses.includes(order.status));
+    },
+    pending() {
+      return this.allList.filter(order => pendingStatuses.includes(order.status));
+    },
+    inProgress() {
+      return this.allList.filter(order => inProgressStatuses.includes(order.status));
+    },
+    cancelled() {
+      return this.allList.filter(order => cancelledStatuses.includes(order.status));
+    },
+  },
   methods: {
     afterCreateNewOrder() {
       this.getData();
@@ -430,59 +465,69 @@ export default {
       } else this.orderStatusQuery = `&status=${newVal}`;
       this.getData();
     },
-    afterUpdateDate(e) {
-      this.date = e;
+    afterUpdateDate(selectedDate) {
+      const end = new Date(selectedDate.end);
+      const originalStart = new Date(selectedDate.start);
+
+      // Save original range for later filtering
+      this.originalStart = new Date(originalStart);
+      this.originalEnd = new Date(end);
+
+      // Calculate duration (in days)
+      const durationInMs = end - originalStart;
+      const durationInDays = Math.ceil(durationInMs / (1000 * 60 * 60 * 24));
+
+      // Set 3x range
+      const newStart = new Date(end);
+      newStart.setDate(end.getDate() - durationInDays * 3);
+
+      newStart.setHours(0, 0, 0, 0);
+      end.setHours(23, 59, 59, 999);
+
+      this.start = newStart;
+      this.end = end;
       this.getData();
     },
     getData() {
       this.list = [];
       this.loading = true;
       this.$axios({
-        url: `/api/v1/order?page=${this.page}&limit=${this.limit}&deleted=false${this.orderStatusQuery}&createdAt[gte]=${this.date.start}&createdAt[lte]=${this.date.end}`,
+        url: `/api/v1/order?page=${this.page}&limit=${this.limit}&deleted=false${this.orderStatusQuery}&createdAt[gte]=${this.start}&createdAt[lte]=${this.end}`,
         method: "get",
       })
         .then((response) => {
           this.loading = false;
           if (response.data.status) {
-            this.list = response.data.data;
+            this.allList = response.data.data;
+            // Filter to show only orders within original selected range
+            const originalStart = new Date(this.originalStart);
+            const originalEnd = new Date(this.originalEnd);
+            originalStart.setHours(0, 0, 0, 0);
+            originalEnd.setHours(23, 59, 59, 999);
 
+            this.list = this.allList.filter(order => {
+              const createdAt = new Date(order.createdAt);
+              return createdAt >= originalStart && createdAt <= originalEnd;
+            });
+            // Filter data for the previous same-sized range
+            const previousStart = new Date(originalStart);
+            previousStart.setDate(originalStart.getDate() - (originalEnd - originalStart) / (1000 * 60 * 60 * 24));
+
+            const previousEnd = new Date(originalStart);
+            previousEnd.setDate(originalStart.getDate() - 1);
+
+            previousStart.setHours(0, 0, 0, 0);
+            previousEnd.setHours(23, 59, 59, 999);
+
+            const previousPeriodOrders = this.allList.filter(order => {
+              const createdAt = new Date(order.createdAt);
+              return createdAt >= previousStart && createdAt <= previousEnd;
+            });
             const sumByKey = (key) =>
               this.list.reduce((total, order) => total + (order[key] || 0), 0);
 
             // --- Helper methods ---
-            const filterByStatuses = (statuses) =>
-              this.list.filter(order => statuses.includes(order.status));
-
-            // --- Status groups ---
-            const deliveredStatuses = [
-              EOrderStatus.DELIVERED_DELAYED,
-              EOrderStatus.DELIVERED_ON_TIME,
-              EOrderStatus.DELIVERED_ROLL_OVER
-            ];
-
-            const pendingStatuses = [
-              EOrderStatus.PENDING_COLLECTION,
-              EOrderStatus.PENDING_DELAY,
-              EOrderStatus.PENDING_ORDER,
-              EOrderStatus.PENDING_ROLL_OVER
-            ];
-
-            const inProgressStatuses = [
-              EOrderStatus.IN_PROGRESS_COLLECTION,
-              EOrderStatus.IN_PROGRESS_DELAY,
-              EOrderStatus.ORDER_IN_PROGRESS,
-              EOrderStatus.IN_PROGRESS_ROLL_OVER
-            ];
-
-            const cancelledStatuses = [
-              EOrderStatus.CANCELLED_BY_CLIENT,
-              EOrderStatus.CANCELLED_BY_DISPATCHER,
-              EOrderStatus.CANCELLED_BY_DRIVER,
-              EOrderStatus.CANCELLED_BY_SYSTEM
-            ]
-
             const dateWiseOrders = groupArrayByDate(this.list)
-
 
             let rollOverDateWiseOrders = groupArrayByDate(this.list)
               .map(({ date, orders }) => {
@@ -504,11 +549,21 @@ export default {
               })
               .filter(Boolean);
 
-            // --- Stats ---
-            const delivered = filterByStatuses(deliveredStatuses).length;
-            const pending = filterByStatuses(pendingStatuses).length;
-            const inProgress = filterByStatuses(inProgressStatuses).length;
-            const cancle = filterByStatuses(cancelledStatuses).length;
+            // --- Stats ---  
+            const delivered = filterByStatuse(deliveredStatuses, this.list).length;
+            const pending = filterByStatuse(pendingStatuses, this.list).length;
+            const inProgress = filterByStatuse(inProgressStatuses, this.list).length;
+            const cancle = filterByStatuse(cancelledStatuses, this.list).length;
+
+            const deliveredPrevious = filterByStatuse(deliveredStatuses, previousPeriodOrders).length;
+            const pendingPrevious = filterByStatuse(pendingStatuses, previousPeriodOrders).length;
+            const inProgressPrevious = filterByStatuse(inProgressStatuses, previousPeriodOrders).length;
+            const cancelledPrevious = filterByStatuse(cancelledStatuses, previousPeriodOrders).length;
+
+            const deliveredGrowth = calculateGrowth(delivered, deliveredPrevious);
+            const pendingGrowth = calculateGrowth(pending, pendingPrevious);
+            const inProgressGrowth = calculateGrowth(inProgress, inProgressPrevious);
+            const cancelledGrowth = calculateGrowth(cancle, cancelledPrevious);
 
             const rollOverOrders = this.list.filter(
               (order) => order.rollOver
@@ -518,16 +573,26 @@ export default {
               (total, order) => total + order.orderAmount,
               0
             )
-
             const complaints = this.list.filter(
               (order) => order.hasComplaint
             ).length
-
             this.state = {
-              delivered,
-              pending,
-              inProgress,
-              cancle,
+              delivered: {
+                value: delivered,
+                growth: deliveredGrowth
+              },
+              pending: {
+                value: pending,
+                growth: pendingGrowth
+              },
+              inProgress: {
+                value: inProgress,
+                growth: inProgressGrowth
+              },
+              cancle: {
+                value: cancle,
+                growth: cancelledGrowth
+              },
               orderQuantity: {
                 value: sumByKey("orderQuantity"),
                 timeline: dateWiseOrders.map((dateWiseOrder) => {

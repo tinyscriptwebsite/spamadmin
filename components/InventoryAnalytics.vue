@@ -7,7 +7,7 @@
         <v-navigation-drawer v-model="drawer" fixed right width="550" app>
             <div class="charts-slider-1 active" id="nc-timeline">
                 <div class="charts-header mb-3 d-flex justify-content-between align-items-center">
-                    <p class="charts-title-1 mb-0">{{ title }}</p>
+                    <p class="charts-title-1 mb-0">{{ tabMap[activeTab] + " " + title }}</p>
                     <a @click="drawer = false" class="charts-closer" title="Close"><i class="fas fa-times"></i></a>
                 </div>
 
@@ -207,9 +207,14 @@ export default {
                 }
             },
             titleMap: {
-                "Today In Stock": "IN_STOCK",
-                "Today Low Stock": "LOW_STOCK",
-                "Today Out of Stock": "OUT_OF_STOCK",
+                "In Stock": "IN_STOCK",
+                "Low Stock": "LOW_STOCK",
+                "Out of Stock": "OUT_OF_STOCK",
+            },
+            tabMap: {
+                "today": "Today",
+                "thisMonth": "This Month",
+                "lastMonth": "Last Month"
             }
         }
     },
