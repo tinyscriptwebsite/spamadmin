@@ -30,8 +30,9 @@
                                     ${{ state.purchasedCost.value }}
                                 </p>
                             </div>
-                            <div class="col-3 text-center p-0">
-                                <p class="card-header-text-2 text-green-1">
+                            <div :class="`col-3 text-center p-0 ${state?.purchasedCost?.growth?.startsWith('-')
+                                ? '!text-red-1' : 'text-green-1'}`">
+                                <p class="card-header-text-2">
                                     {{ state.purchasedCost.growth }}%
                                 </p>
                             </div>
@@ -62,9 +63,10 @@
                                     {{ state.purchasedQuantity.value }}
                                 </p>
                             </div>
-                            <div class="col-3 text-center p-0">
-                                <p class="card-header-text-2 text-green-1">
-                                    {{ state.purchasedQuantity.growth }}
+                            <div :class="`col-3 text-center p-0 ${state?.purchasedQuantity?.growth?.startsWith('-')
+                                ? 'text-red-1' : 'text-green-1'}`">
+                                <p class="card-header-text-2">
+                                    {{ state.purchasedQuantity.growth }}%
                                 </p>
                             </div>
                         </div>
@@ -93,9 +95,10 @@
                                     {{ state.SoldCost.value }}
                                 </p>
                             </div>
-                            <div class="col-3 text-center p-0">
-                                <p class="card-header-text-2 text-green-1">
-                                    {{ state.SoldCost.growth }}
+                            <div :class="`col-3 text-center p-0 ${state?.SoldCost?.growth?.startsWith('-')
+                                ? 'text-red-1' : 'text-green-1'}`">
+                                <p class=" card-header-text-2">
+                                    {{ state.SoldCost.growth }}%
                                 </p>
                             </div>
                         </div>
@@ -124,9 +127,10 @@
                                     {{ state.SoldQuantity.value }}
                                 </p>
                             </div>
-                            <div class="col-3 text-center p-0">
-                                <p class="card-header-text-2 text-green-1">
-                                    {{ state.SoldQuantity.growth }}
+                            <div :class="`col-3 text-center p-0 ${state?.SoldQuantity?.growth?.startsWith('-')
+                                ? 'text-red-1' : 'text-green-1'}`">
+                                <p class="card-header-text-2">
+                                    {{ state.SoldQuantity.growth }}%
                                 </p>
                             </div>
                         </div>
@@ -143,6 +147,8 @@
 import AddInventory from "~/components/AddInventory.vue";
 import InventoryReport from "~/components/InventoryReport.vue";
 import Dashboard from "~/components/DashboardWrapper.vue";
+import { calculateGrowth, groupArrayByDate } from "~/utils/utils";
+import moment from "moment";
 
 export default {
     components: { Dashboard, AddInventory, InventoryReport },
@@ -188,6 +194,7 @@ export default {
     },
     methods: {
         afterUpdateDate(selectedDate) {
+            this.date = selectedDate;
             const end = new Date(selectedDate.end);
             const originalStart = new Date(selectedDate.start);
 
@@ -208,6 +215,7 @@ export default {
 
             this.start = newStart;
             this.end = end;
+            console.log(this.date)
             this.getData();
         },
         getData() {
@@ -264,7 +272,6 @@ export default {
                             return createdAt >= previousStart && createdAt <= previousEnd;
                         });
                         const sumbyKey = (key, list) => list.reduce((total, date) => total + (date[key] || 0), 0);
-
                         const purchasedCostValue = sumbyKey('stockCost', this.inventoryList)
                         const purchasedQuantityValue = sumbyKey('addStock', this.inventoryList)
                         const soldCostValue = sumbyKey('receivedAmount', this.orderList)
@@ -279,31 +286,52 @@ export default {
                         const purchasedQuantityGrowth = calculateGrowth(purchasedQuantityValue, purchasedQuantityValuePre)
                         const soldCostGrowth = calculateGrowth(soldCostValue, soldCostValuePre)
                         const soldQuantityGrowth = calculateGrowth(soldQuantityValue, soldQuantityValuePre)
-
-
-                        // const dateWiseOrders = groupArrayByDate(this.list)
-                        // const dateWiseOrders = groupArrayByDate(this.list)
-                        // const dateWiseOrders = groupArrayByDate(this.list)
+                        const dateWiseOrders = groupArrayByDate(this.orderList)
+                        const dateWiseInventorys = groupArrayByDate(this.inventoryList)
                         this.state = {
                             purchasedCost: {
                                 value: purchasedCostValue,
                                 growth: purchasedCostGrowth,
-                                timeline: []
+                                timeline: dateWiseInventorys.map((dateWiseinevory) => {
+                                    return {
+                                        first: dateWiseinevory.date, second: `$${dateWiseinevory.orders.reduce((total, order) => total + order.stockCost, 0)} (qty: ${dateWiseinevory.orders.reduce((total, order) => total + order.addStock, 0)} kg)`,
+                                        details: dateWiseinevory.orders.map((order) => { return { first: `${order.product.name} - at ${moment(order.createdAt).format("hh:mma")} By ${order.creator.fullName}`, second: `$${order.stockCost} (qty: ${order.addStock}kg)` } })
+                                    }
+                                }
+                                )
                             },
                             purchasedQuantity: {
                                 value: purchasedQuantityValue,
                                 growth: purchasedQuantityGrowth,
-                                timeline: []
+                                timeline: dateWiseInventorys.map((dateWiseinevory) => {
+                                    return {
+                                        first: dateWiseinevory.date, second: `${dateWiseinevory.orders.reduce((total, order) => total + order.addStock, 0)} kg (cost: $${dateWiseinevory.orders.reduce((total, order) => total + order.stockCost, 0)})`,
+                                        details: dateWiseinevory.orders.map((order) => { return { first: `${order.product.name} - at ${moment(order.createdAt).format("hh:mma")} By ${order.creator.fullName}`, second: `${order.addStock}kg (cost: $${order.stockCost})` } })
+                                    }
+                                }
+                                )
                             },
                             SoldCost: {
                                 value: soldCostValue,
                                 growth: soldCostGrowth,
-                                timeline: []
+                                timeline: dateWiseOrders.map((dateWiseOrder) => {
+                                    return {
+                                        first: dateWiseOrder.date, second: `$${dateWiseOrder.orders.reduce((total, order) => total + order.receivedAmount, 0)} (qty: ${dateWiseOrder.orders.reduce((total, order) => total + order.orderQuantity, 0)}kg)`,
+                                        details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.client.fullName} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName}`, second: `$${order.receivedAmount} (qty: ${order.orderQuantity}kg)` } })
+                                    }
+                                }
+                                )
                             },
                             SoldQuantity: {
                                 value: soldQuantityValue,
                                 growth: soldQuantityGrowth,
-                                timeline: []
+                                timeline: dateWiseOrders.map((dateWiseOrder) => {
+                                    return {
+                                        first: dateWiseOrder.date, second: `${dateWiseOrder.orders.reduce((total, order) => total + order.orderQuantity, 0)} kg (cost: $${dateWiseOrder.orders.reduce((total, order) => total + order.receivedAmount, 0)})`,
+                                        details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.client.fullName} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName}`, second: `${order.orderQuantity} kg (cost: $${order.receivedAmount})` } })
+                                    }
+                                }
+                                )
                             }
                         }
 
@@ -319,11 +347,6 @@ export default {
     },
     provide() {
         return {
-            getInventory: () => this.inventory,
-            getStockTimeline: () => this.stockTimeline,
-            getSoldTimeline: () => this.soldTimeline,
-            getInventoryAnalytics: () => this.inventoryAnalytics,
-            getInventoryQuery: () => this.query,
             getDate: () => this.date
         };
     }

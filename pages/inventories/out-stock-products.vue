@@ -1,5 +1,5 @@
 <template>
-  <Inventories>
+  <div>
     <div class="row gx-3">
       <div class="row gx-3">
         <div class="col-3 mb-3" v-for="item in list" :key="item._id">
@@ -177,12 +177,10 @@
         </v-card>
       </div>
     </div>
-  </Inventories>
+  </div>
 </template>
 
 <script>
-import Inventories from '~/layouts/Inventories.vue';
-
 export default {
   layout: 'Inventories',
   beforeCreate() {
@@ -304,12 +302,33 @@ export default {
       date: undefined,
     };
   },
-  created() {
-    this.getData();
+  inject: ['getDate'],
+  mounted() {
+    console.log('Reactive date:', this.getDate()); // Call the function
   },
   methods: {
-    afterUpdateDate(e) {
-      this.date = e;
+    afterUpdateDate(selectedDate) {
+      const end = new Date(selectedDate.end);
+      const originalStart = new Date(selectedDate.start);
+
+      // Save original range for later filtering
+      this.originalStart = new Date(originalStart);
+      this.originalEnd = new Date(end);
+
+      // Calculate duration (in days)
+      const durationInMs = end - originalStart;
+      const durationInDays = Math.ceil(durationInMs / (1000 * 60 * 60 * 24));
+
+      // Set 3x range
+      const newStart = new Date(end);
+      newStart.setDate(end.getDate() - durationInDays * 3);
+
+      newStart.setHours(0, 0, 0, 0);
+      end.setHours(23, 59, 59, 999);
+
+      this.start = newStart;
+      this.end = end;
+      this.getData();
     },
     getStatusColor(status) {
       switch (status) {
