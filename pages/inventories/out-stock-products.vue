@@ -193,6 +193,21 @@ export default {
     };
   },
   inject: ['getDate'],
+  computed: {
+    layoutDate() {
+      return this.getDate(); // this returns { start, end }
+    }
+  },
+  watch: {
+    layoutDate: {
+      deep: true,
+      handler(newVal) {
+        this.afterUpdateDate(newVal)
+        console.log("func", this.getData()); // Fetch new data when date changes
+      }
+    }
+  },
+
   data() {
     return {
       loading: false,
@@ -303,15 +318,12 @@ export default {
       date: undefined,
     };
   },
-
   mounted() {
-    console.log('Reactive date:', this.getDate()); // Call the function
+    console.log('Reactive date: fgfgf', this.getDate()); // Call the function
   },
-
   methods: {
-    afterUpdateDate(selectedDate) {
-      const end = new Date(selectedDate.end);
-      const originalStart = new Date(selectedDate.start);
+    afterUpdateDate() {
+      const { start: originalStart, end } = this.layoutDate;
 
       // Save original range for later filtering
       this.originalStart = new Date(originalStart);
