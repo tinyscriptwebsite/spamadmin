@@ -215,7 +215,6 @@ export default {
 
             this.start = newStart;
             this.end = end;
-            console.log(this.date)
             this.getData();
         },
         getData() {
@@ -267,10 +266,7 @@ export default {
                             const createdAt = new Date(order.createdAt);
                             return createdAt >= previousStart && createdAt <= previousEnd;
                         });
-                        const previousPeriodProducts = this.productsAllList.filter(product => {
-                            const createdAt = new Date(product.createdAt);
-                            return createdAt >= previousStart && createdAt <= previousEnd;
-                        });
+
                         const sumbyKey = (key, list) => list.reduce((total, date) => total + (date[key] || 0), 0);
                         const purchasedCostValue = sumbyKey('stockCost', this.inventoryList)
                         const purchasedQuantityValue = sumbyKey('addStock', this.inventoryList)

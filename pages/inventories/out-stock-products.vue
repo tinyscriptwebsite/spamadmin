@@ -203,7 +203,6 @@ export default {
       deep: true,
       handler(newVal) {
         this.afterUpdateDate(newVal)
-        console.log("func", this.getData()); // Fetch new data when date changes
       }
     }
   },

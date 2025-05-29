@@ -204,7 +204,6 @@
 </template>
 
 <script>
-import OrderAnalytics from '~/components/OrderAnalytics.vue';
 import { EOrderStatus } from '~/utils/tyeps';
 import { calculateGrowth, filterByStatuse, groupArrayByDate } from '~/utils/utils';
 
