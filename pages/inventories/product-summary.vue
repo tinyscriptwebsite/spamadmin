@@ -192,6 +192,7 @@ export default {
         )[0];
     },
   },
+  inject: ['getDate'],
   data() {
     return {
       tabs: ["All", "In Stock", "Low Stock", "Out Of Stock"],
@@ -333,6 +334,7 @@ export default {
     }
   },
   created() {
+    console.log(this.getDate());
     this.getData();
   },
   methods: {
