@@ -200,7 +200,8 @@ export default {
     "body.addStock"(newVal) {
       let stockChange = 0;
       if (this.addStockUnit === "kg") {
-        let addStockInGm = newVal; // convert to gm
+        let addStockInGm = newVal * 1000; // convert to gm
+        // let addStockInGm = newVal; // convert to gm
         this.addStockChanges = addStockInGm;
         stockChange = this.body.totalStock + this.addStockChanges;
       } else if (this.addStockUnit === "gm") {

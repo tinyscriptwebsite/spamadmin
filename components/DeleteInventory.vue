@@ -55,7 +55,7 @@ export default {
     submit() {
       this.loading = true;
       this.$axios({
-        url: `/api/v1/inventory/${this.id}`,
+        url: `/api/v1/product/${this.id}`,
         method: "delete",
       })
         .then((response) => {
