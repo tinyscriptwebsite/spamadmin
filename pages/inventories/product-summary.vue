@@ -178,8 +178,6 @@ export default {
       search: "",
       query: "",
       page: 1,
-      list: [],
-      date: null,
       inventory: {},
       inventoryAnalytics: {},
       productsList: [],
@@ -329,6 +327,7 @@ export default {
   },
   mounted() {
     console.log('Reactive date: fgfgf', this.getDate()); // Call the function
+    this.afterUpdateDate()
   },
   watch: {
     layoutDate: {
