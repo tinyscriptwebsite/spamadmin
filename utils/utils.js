@@ -29,13 +29,19 @@ export const formatDateInput = (date) => {
   return `${year}-${month}-${day}`;
 };
 
+// export const calculateGrowth = (current, previous) => {
+//   const diff = current - previous;
+//   return diff > 0
+//     ? "+" + (Math.abs(diff) * 100).toFixed(0)
+//     : diff === 0
+//     ? "" + (Math.abs(diff) * 100).toFixed(0)
+//     : "-" + (Math.abs(diff) * 100).toFixed(0);
+// };
+
 export const calculateGrowth = (current, previous) => {
-  const diff = current - previous;
-  return diff > 0
-    ? "+" + Math.abs(diff) * 100
-    : diff === 0
-    ? "" + Math.abs(diff) * 100
-    : "-" + Math.abs(diff) * 100;
+  if (!previous) return "0";
+  const change = ((current - previous) / previous) * 100;
+  return `${change.toFixed(2)}`;
 };
 
 export function getDateRange(tab) {

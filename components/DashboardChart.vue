@@ -1,11 +1,6 @@
 <template>
-  <v-card
-    max-height="180"
-    height="180"
-    flat
-    @click="dialog = true"
-    class="rounded-4 overflow-hidden text-decoration-none slider-1-opener d-flex align-center justify-center"
-  >
+  <div class="card rounded-4 overflow-hidden text-decoration-none slider-1-opener" data-id="#tmr-chart"
+    @click="dialog = true">
     <div v-if="loading" class="d-flex align-center justify-center">
       <v-progress-circular color="amber" indeterminate />
     </div>
@@ -19,17 +14,9 @@
             </div>
             <div class="large-chart-holder-1 border rounded-3 p-3">
               <div class="d-flex align-center justify-end">
-                <datepicker-component
-                  :defaultItem="defaultDatePickerItem"
-                  @update="afterUpdateDate"
-                />
+                <datepicker-component :defaultItem="defaultDatePickerItem" @update="afterUpdateDate" />
               </div>
-              <apexchart
-                id="lo"
-                v-if="!loadingLargeOptions"
-                :options="largeOptions"
-                :series="largeSeries"
-              ></apexchart>
+              <apexchart id="lo" v-if="!loadingLargeOptions" :options="largeOptions" :series="largeSeries"></apexchart>
             </div>
           </div>
         </v-card>
@@ -39,17 +26,17 @@
           <p class="card-header-text-1">{{ title }}</p>
           <p class="title-1">{{ total }}</p>
         </div>
-        <!-- <div class="col-4 py-2 px-4 text-end">
-        <p class="card-header-text-2 text-red-1">-22%</p>
-      </div> -->
+        <div class="col-4 py-2 px-4 text-end">
+          <p class="card-header-text-2 text-green-1">+22%</p>
+        </div>
         <div class="col-12">
           <div class="custom-chart-holder1">
-            <apexchart v-if="!loading" :options="options" :series="series"></apexchart>
+            <apexchart id="lo" :options="options" :series="series"></apexchart>
           </div>
         </div>
       </div>
     </div>
-  </v-card>
+  </div>
 </template>
 
 <script>

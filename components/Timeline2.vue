@@ -47,25 +47,25 @@
                     </div>
                 </div>
             </v-navigation-drawer>
+            <div v-if="drawer" @click="drawer = false" class="backdrop"></div>
         </div>
     </template>
 
 <script setup>
-  import { ref } from 'vue'
-  import { defineExpose } from 'vue'
+import { ref } from 'vue'
+import { defineExpose } from 'vue'
 
-  const props = defineProps({
+const props = defineProps({
     title: String,
     state: String,
     items: Array
-  })
-  
-  const drawer = ref(false)
-  
-  // Expose this method to parent
-  function openDrawer() {
+})
+
+const drawer = ref(false)
+
+// Expose this method to parent
+function openDrawer() {
     drawer.value = true
-  }
-  defineExpose({ openDrawer })
-  </script>
-  
+}
+defineExpose({ openDrawer })
+</script>

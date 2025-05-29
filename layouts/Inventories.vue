@@ -7,22 +7,130 @@
             </div>
             <div class="row gx-3">
                 <div class="col-3 mb-3">
-                    <InventoryReport :inventory="inventory" :stockTimeline="stockTimeline"
-                        title="Purchased Inventory Cost" v-if="date && inventory"
-                        :defaultQuery="`?page=${page}&limit=${limit}&deleted=false${query}`" />
+                    <div class="card rounded-4 p-3">
+                        <div class="card-header-1 row align-items-center">
+                            <div class="col-9">
+                                <p class="card-header-text-1 text-dark mb-0">
+                                    Purchased Inventory Cost
+                                </p>
+                            </div>
+                            <div class="col-3 p-0">
+                                <v-fade-transition v-if="loading" hide-on-leave>
+                                    <v-skeleton-loader type="card-heading" loading />
+                                </v-fade-transition>
+                                <Timeline v-else-if="state.purchasedCost && state.purchasedCost.timeline.length > 0"
+                                    :items="state.purchasedCost.timeline"
+                                    title="Added Product (Purchased Inventory Cost)" />
+                                <p v-else class="text-muted small">No data available</p>
+                            </div>
+                        </div>
+                        <div class="card-body-1 row align-items-center">
+                            <div class="col-9">
+                                <p class="title-1">
+                                    ${{ state.purchasedCost.value }}
+                                </p>
+                            </div>
+                            <div class="col-3 text-center p-0">
+                                <p class="card-header-text-2 text-green-1">
+                                    {{ state.purchasedCost.growth }}%
+                                </p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
                 <div class="col-3 mb-3">
-                    <InventoryReport :inventory="inventory" :stockTimeline="stockTimeline"
-                        title="Purchased Inventory Quantity" v-if="date && inventory"
-                        :defaultQuery="`?page=${page}&limit=${limit}&deleted=false${query}`" />
+                    <div class="card rounded-4 p-3">
+                        <div class="card-header-1 row align-items-center">
+                            <div class="col-9">
+                                <p class="card-header-text-1 text-dark mb-0">
+                                    Purchased Inventory Quantity
+                                </p>
+                            </div>
+                            <div class="col-3 p-0">
+                                <v-fade-transition v-if="loading" hide-on-leave>
+                                    <v-skeleton-loader type="card-heading" loading />
+                                </v-fade-transition>
+                                <Timeline
+                                    v-else-if="state.purchasedQuantity && state.purchasedQuantity.timeline.length > 0"
+                                    title="Purchased Quantity" :items="state.purchasedQuantity.timeline" />
+                                <p v-else class="text-muted small">No data available</p>
+                            </div>
+                        </div>
+                        <div class="card-body-1 row align-items-center">
+                            <div class="col-9">
+                                <p class="title-1">
+                                    {{ state.purchasedQuantity.value }}
+                                </p>
+                            </div>
+                            <div class="col-3 text-center p-0">
+                                <p class="card-header-text-2 text-green-1">
+                                    {{ state.purchasedQuantity.growth }}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
                 <div class="col-3 mb-3">
-                    <InventoryReport :inventory="inventory" :soldTimeline="soldTimeline" title="Inventory Sold Amount"
-                        v-if="date && inventory" :defaultQuery="`?page=${page}&limit=${limit}&deleted=false${query}`" />
+                    <div class="card rounded-4 p-3">
+                        <div class="card-header-1 row align-items-center">
+                            <div class="col-9">
+                                <p class="card-header-text-1 text-dark mb-0">
+                                    Inventory Sold Amount
+                                </p>
+                            </div>
+                            <div class="col-3 p-0">
+                                <v-fade-transition v-if="loading" hide-on-leave>
+                                    <v-skeleton-loader type="card-heading" loading />
+                                </v-fade-transition>
+                                <Timeline v-else-if="state.SoldCost && state.SoldCost.timeline.length > 0"
+                                    title="Sold Cost" :items="state.SoldCost.timeline" />
+                                <p v-else class="text-muted small">No data available</p>
+                            </div>
+                        </div>
+                        <div class="card-body-1 row align-items-center">
+                            <div class="col-9">
+                                <p class="title-1">
+                                    {{ state.SoldCost.value }}
+                                </p>
+                            </div>
+                            <div class="col-3 text-center p-0">
+                                <p class="card-header-text-2 text-green-1">
+                                    {{ state.SoldCost.growth }}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
                 <div class="col-3 mb-3">
-                    <InventoryReport :inventory="inventory" :soldTimeline="soldTimeline" title="Inventory Sold Quantity"
-                        v-if="date && inventory" :defaultQuery="`?page=${page}&limit=${limit}&deleted=false${query}`" />
+                    <div class="card rounded-4 p-3">
+                        <div class="card-header-1 row align-items-center">
+                            <div class="col-9">
+                                <p class="card-header-text-1 text-dark mb-0">
+                                    Inventory Sold Quantity
+                                </p>
+                            </div>
+                            <div class="col-3 p-0">
+                                <v-fade-transition v-if="loading" hide-on-leave>
+                                    <v-skeleton-loader type="card-heading" loading />
+                                </v-fade-transition>
+                                <Timeline v-else-if="state.SoldQuantity && state.SoldQuantity.timeline.length > 0"
+                                    title="Sold Quantity" :items="state.SoldQuantity.timeline" />
+                                <p v-else class="text-muted small">No data available</p>
+                            </div>
+                        </div>
+                        <div class="card-body-1 row align-items-center">
+                            <div class="col-9">
+                                <p class="title-1">
+                                    {{ state.SoldQuantity.value }}
+                                </p>
+                            </div>
+                            <div class="col-3 text-center p-0">
+                                <p class="card-header-text-2 text-green-1">
+                                    {{ state.SoldQuantity.growth }}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -40,67 +148,165 @@ export default {
     components: { Dashboard, AddInventory, InventoryReport },
     data() {
         return {
-            inventory: {},
-            stockTimeline: [],
-            soldTimeline: [],
-            inventoryAnalytics: {},
+            state: {
+                purchasedCost: {
+                    value: 0,
+                    growth: "",
+                    timeline: []
+                },
+                purchasedQuantity: {
+                    value: 0,
+                    growth: "",
+                    timeline: []
+                },
+                SoldCost: {
+                    value: 0,
+                    growth: "",
+                    timeline: []
+                },
+                SoldQuantity: {
+                    value: 0,
+                    growth: "",
+                    timeline: []
+                }
+            },
+            inventoryList: [],
+            orderList: [],
+            productsList: [],
+            inventoryAllList: [],
+            orderAllList: [],
+            productsAllList: [],
             date: undefined,
             querySwitch: 0,
             query: "",
             loading: false,
             search: "",
-            list: [],
             page: 1,
             limit: 500,
             pageCount: 0,
         }
     },
-    watch: {
-        querySwitch(newVal) {
-            switch (newVal) {
-                case 0:
-                    this.query = "";
-                    break;
-                case 1:
-                    this.query = "&status=IN_STOCK";
-                    break;
-                case 2:
-                    this.query = "&status=LOW_STOCK";
-                    break;
-                case 3:
-                    this.query = "&status=OUT_OF_STOCK";
-                    break;
-
-                default:
-                    break;
-            }
-            this.getData();
-        },
-    },
-    mounted() {
-        this.getData();
-    },
     methods: {
-        afterUpdateDate(e) {
-            this.date = e;
+        afterUpdateDate(selectedDate) {
+            const end = new Date(selectedDate.end);
+            const originalStart = new Date(selectedDate.start);
+
+            // Save original range for later filtering
+            this.originalStart = new Date(originalStart);
+            this.originalEnd = new Date(end);
+
+            // Calculate duration (in days)
+            const durationInMs = end - originalStart;
+            const durationInDays = Math.ceil(durationInMs / (1000 * 60 * 60 * 24));
+
+            // Set 3x range
+            const newStart = new Date(end);
+            newStart.setDate(end.getDate() - durationInDays * 3);
+
+            newStart.setHours(0, 0, 0, 0);
+            end.setHours(23, 59, 59, 999);
+
+            this.start = newStart;
+            this.end = end;
             this.getData();
-            console.log(this.date)
         },
         getData() {
-            this.list = [];
+            // this.list = [];
             this.loading = true;
             this.$axios({
-                url: `/api/v1/product/summary?page=${this.page}&limit=${this.limit}&deleted=false${this.query}`, // &createdAt[gte]=${this.date.start}&createdAt[lte]=${this.date.end}`,
+                url: `/api/v1/product/summary?page=${this.page}&limit=${this.limit}&deleted=false${this.query}&createdAt[gte]=${this.start}&createdAt[lte]=${this.end}`,
                 method: "get",
             })
                 .then((response) => {
-                    this.loading = false;
+                    this.loading = false
                     if (response.data.status) {
-                        this.inventory = response.data.inventory;
-                        this.stockTimeline = response.data.stockTimeline;
-                        this.soldTimeline = response.data.soldTimeline;
-                        this.inventoryAnalytics = response.data.inventoryAnalytics;
-                        this.list = response.data.data;
+                        this.inventoryAllList = response.data.inventory;
+                        this.orderAllList = response.data.order;
+                        this.productsAllList = response.data.products;
+                        // Filter to show only orders within original selected range
+                        const originalStart = new Date(this.originalStart);
+                        const originalEnd = new Date(this.originalEnd);
+                        originalStart.setHours(0, 0, 0, 0);
+                        originalEnd.setHours(23, 59, 59, 999);
+
+                        this.inventoryList = this.inventoryAllList.filter(inventory => {
+                            const createdAt = new Date(inventory.createdAt);
+                            return createdAt >= originalStart && createdAt <= originalEnd;
+                        });
+                        this.orderList = this.orderAllList.filter(order => {
+                            const createdAt = new Date(order.createdAt);
+                            return createdAt >= originalStart && createdAt <= originalEnd;
+                        });
+                        this.productsList = this.productsAllList.filter(product => {
+                            const createdAt = new Date(product.createdAt);
+                            return createdAt >= originalStart && createdAt <= originalEnd;
+                        });
+                        // Filter data for the previous same-sized range
+                        const previousStart = new Date(originalStart);
+                        previousStart.setDate(originalStart.getDate() - (originalEnd - originalStart) / (1000 * 60 * 60 * 24));
+
+                        const previousEnd = new Date(originalStart);
+                        previousEnd.setDate(originalStart.getDate() - 1);
+
+                        previousStart.setHours(0, 0, 0, 0);
+                        previousEnd.setHours(23, 59, 59, 999);
+
+                        const previousPeriodInventorys = this.inventoryAllList.filter(inventory => {
+                            const createdAt = new Date(inventory.createdAt);
+                            return createdAt >= previousStart && createdAt <= previousEnd;
+                        });
+                        const previousPeriodOrders = this.orderAllList.filter(order => {
+                            const createdAt = new Date(order.createdAt);
+                            return createdAt >= previousStart && createdAt <= previousEnd;
+                        });
+                        const previousPeriodProducts = this.productsAllList.filter(product => {
+                            const createdAt = new Date(product.createdAt);
+                            return createdAt >= previousStart && createdAt <= previousEnd;
+                        });
+                        const sumbyKey = (key, list) => list.reduce((total, date) => total + (date[key] || 0), 0);
+
+                        const purchasedCostValue = sumbyKey('stockCost', this.inventoryList)
+                        const purchasedQuantityValue = sumbyKey('addStock', this.inventoryList)
+                        const soldCostValue = sumbyKey('receivedAmount', this.orderList)
+                        const soldQuantityValue = sumbyKey('orderQuantity', this.orderList)
+
+                        const purchasedCostValuePre = sumbyKey('stockCost', previousPeriodInventorys)
+                        const purchasedQuantityValuePre = sumbyKey('addStock', previousPeriodInventorys)
+                        const soldCostValuePre = sumbyKey('receivedAmount', previousPeriodOrders)
+                        const soldQuantityValuePre = sumbyKey('orderQuantity', previousPeriodOrders)
+
+                        const purchasedCostGrowth = calculateGrowth(purchasedCostValue, purchasedCostValuePre)
+                        const purchasedQuantityGrowth = calculateGrowth(purchasedQuantityValue, purchasedQuantityValuePre)
+                        const soldCostGrowth = calculateGrowth(soldCostValue, soldCostValuePre)
+                        const soldQuantityGrowth = calculateGrowth(soldQuantityValue, soldQuantityValuePre)
+
+
+                        // const dateWiseOrders = groupArrayByDate(this.list)
+                        // const dateWiseOrders = groupArrayByDate(this.list)
+                        // const dateWiseOrders = groupArrayByDate(this.list)
+                        this.state = {
+                            purchasedCost: {
+                                value: purchasedCostValue,
+                                growth: purchasedCostGrowth,
+                                timeline: []
+                            },
+                            purchasedQuantity: {
+                                value: purchasedQuantityValue,
+                                growth: purchasedQuantityGrowth,
+                                timeline: []
+                            },
+                            SoldCost: {
+                                value: soldCostValue,
+                                growth: soldCostGrowth,
+                                timeline: []
+                            },
+                            SoldQuantity: {
+                                value: soldQuantityValue,
+                                growth: soldQuantityGrowth,
+                                timeline: []
+                            }
+                        }
+
                     } else if (response.data.message) {
                         this.$root.Notification.error(response.data.message);
                     }
@@ -118,7 +324,6 @@ export default {
             getSoldTimeline: () => this.soldTimeline,
             getInventoryAnalytics: () => this.inventoryAnalytics,
             getInventoryQuery: () => this.query,
-            getList: () => this.list,
             getDate: () => this.date
         };
     }
