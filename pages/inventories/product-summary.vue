@@ -10,7 +10,7 @@
                 <img src="/images/inventory-icon-1.webp" width="40" height="40" alt="In Stock"
                   class="d-block mw-100 h-auto" />
                 <p class="title-1 ms-3 text-green-1">{{productsList.filter(item => item.status ===
-                  'IN_STOCK').reduce((a, b) => a + b.totalStock, 0)}}</p>
+                  'IN_STOCK').length}}</p>
               </div>
               <div class="card-header-cntnt-holder col-6 text-end">
                 <InventoryAnalytics title="In Stock" :data="productsList.filter(item => item.status ===
@@ -37,7 +37,7 @@
                 <img src="/images/inventory-icon-2.webp" width="40" height="40" alt="Low Stock"
                   class="d-block mw-100 h-auto" />
                 <p class="title-1 ms-3 text-orange-1">{{productsList.filter(item => item.status ===
-                  'LOW_STOCK').reduce((a, b) => a + b.totalStock, 0)}}
+                  'LOW_STOCK').length}}
                 </p>
               </div>
               <div class="card-header-cntnt-holder col-6 text-end">
@@ -65,7 +65,7 @@
                 <img src="/images/inventory-icon-3.webp" width="40" heig ht="40" alt="Out of Stock"
                   class="d-block mw-100 h-auto" />
                 <p class="title-1 ms-3 text-red-1">{{productsList.filter(item => item.status ===
-                  'OUT_OF_STOCK').reduce((a, b) => a + b.totalStock, 0)}}
+                  'OUT_OF_STOCK').length}}
                 </p>
               </div>
               <div class="card-header-cntnt-holder col-6 text-end">
@@ -110,9 +110,9 @@
             </v-card>
           </div>
         </div>
-        <v-data-table :headers="headers" hide-default-footer :items="productsList" :items-per-page="20"
-          :mobile-breakpoint="0" class="elevation-0" :search="search" :page.sync="page" :loading="loading"
-          item-key="_id" @page-count="pageCount = $event">
+        <v-data-table :headers="headers" hide-default-footer :items="list" :items-per-page="20" :mobile-breakpoint="0"
+          class="elevation-0" :search="search" :page.sync="page" :loading="loading" item-key="_id"
+          @page-count="pageCount = $event">
           <template #[`item.soldAmount`]="{ item }"> ${{ item?.soldAmount }} </template>
           <template #[`item.soldQuantity`]="{ item }">
             {{ Number(item?.soldQuantity).toFixed(3) }} kg
@@ -283,6 +283,7 @@ export default {
         },
       ],
       date: undefined,
+      list: []
     };
   },
   computed: {
@@ -356,12 +357,10 @@ export default {
       }
       this.updateList();
     },
-    list(newVal) {
-      this.productsList = newVal;
-    }
   },
   methods: {
     afterUpdateDate() {
+      if (this.layoutDate == null) return
       const { start: originalStart, end } = this.layoutDate;
 
       // Save original range for later filtering
@@ -384,7 +383,7 @@ export default {
       this.getData();
     },
     updateList() {
-      this.productsList = this.list.filter((item) => !this.query || item.status === this.query);
+      this.list = this.productsList.filter((item) => !this.query || item.status === this.query);
     },
     getData() {
       this.loading = true;
@@ -405,6 +404,7 @@ export default {
               const createdAt = new Date(product.createdAt);
               return createdAt >= originalStart && createdAt <= originalEnd;
             });
+            this.list = this.productsList
             // Filter data for the previous same-sized range
             const previousStart = new Date(originalStart);
             previousStart.setDate(originalStart.getDate() - (originalEnd - originalStart) / (1000 * 60 * 60 * 24));
@@ -419,8 +419,6 @@ export default {
               const createdAt = new Date(product.createdAt);
               return createdAt >= previousStart && createdAt <= previousEnd;
             });
-
-
           } else if (response.data.message)
             this.$root.Notification.error(response.data.message);
         })

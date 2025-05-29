@@ -1,6 +1,6 @@
 <template>
     <div>
-        <a @click="drawer = true" class="d-table ms-auto me-0 text-link-1 opacity-75 border-0 mb-1">
+        <a @click="drawer = true" class="me-0 text-link-1 opacity-75 border-0 mb-1">
             <div class="d-flex"><i class="fas fa-chart-simple me-1"></i> Analytics</div>
         </a>
 
@@ -41,6 +41,7 @@
                 </div>
             </div>
         </v-navigation-drawer>
+        <div v-if="drawer" @click="drawer = false" class="backdrop"></div>
     </div>
 </template>
 

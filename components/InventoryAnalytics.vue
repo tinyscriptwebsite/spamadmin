@@ -67,6 +67,7 @@
                 </div>
             </div>
         </v-navigation-drawer>
+        <div v-if="drawer" @click="drawer = false" class="backdrop"></div>
     </div>
 </template>
 
@@ -167,11 +168,11 @@ export default {
                 }]
             },
             barSeries: [{
-                name: "Delivery",
+                name: "Stock",
                 data: [0, 0]
             }],
             donutSeries: [{
-                name: "Delivery",
+                name: "Stock",
                 data: [0, 0]
             }],
             donutChartOptions: {
