@@ -32,13 +32,13 @@
                   class="fas fa-eye me-1"></i> View</router-link>
             </div>
             <div class="col-6 text-end">
-              <InStockInventoryAnalytics :analytics="item.inventoryAnalytics" :title="item.name + ' Today in stock'" />
+              <InStockInventoryAnalytics :data=productsList :title="item.name + ' Today in stock'" />
             </div>
           </div>
         </div>
       </div>
     </div>
-    <div class="row gx-3">
+    <div class=" row gx-3">
       <div class="row gx-3">
         <v-card flat rounded="xl" class="pa-4 mb-10">
           <div class="cc-header-1 row align-items-center">
@@ -121,12 +121,11 @@ export default {
       loading: false,
       search: "",
       inventory: {},
-      inventoryAnalytics: {},
+      inventoryAnalytics: [],
       productsList: [],
       productslistAll: [],
       page: 1,
       limit: 500,
-      inventoryAnalytics: {},
       pageCount: 0,
       headers: [
         {
@@ -292,6 +291,12 @@ export default {
           this.loading = false;
           if (response.data.status) {
             this.productslistAll = response.data.products
+            this.inventoryAnalytics = response.data.products.map(product => ({
+              productId: product._id,
+              productName: product.name,
+              inventories: product.inventories || []
+            }));
+
             // Filter to show only orders within original selected range
             const originalStart = new Date(this.originalStart);
             const originalEnd = new Date(this.originalEnd);

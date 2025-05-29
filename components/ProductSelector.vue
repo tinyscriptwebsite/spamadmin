@@ -58,7 +58,7 @@ export default {
         .then((response) => {
           this.loading = false;
           if (response.data.status) {
-            this.items = response.data.data;
+            this.items = response.data.products;
           } else if (response.data.message) {
             this.$root.Notification.error(response.data.message);
           }

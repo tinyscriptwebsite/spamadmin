@@ -33,7 +33,8 @@
                     class="fas fa-eye me-1"></i> View</router-link>
               </div>
               <div class="col-6 text-end">
-                <InStockInventoryAnalytics :analytics="item.productsList" :title="item.name + ' Today out of stock'" />
+                <InStockInventoryAnalytics :analytics="item.inventoryAnalytics"
+                  :title="item.name + ' Today out of stock'" />
               </div>
             </div>
           </div>
