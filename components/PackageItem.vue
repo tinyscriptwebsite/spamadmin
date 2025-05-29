@@ -15,7 +15,7 @@
         <a @click="clickMinus" class="ado-package-btn-1 ado-package-btn-1-decrease"><i class="fas fa-minus"></i></a>
         <div class="input-group ado-package-item-input-group">
           <input type="number" class="form-control shadow-none px-3 ado-package-item-input" aria-label="Quantity"
-            v-model.number="body.value" />
+            v-model.number="body.value" disabled />
           <select v-model="unit" class="form-select shadow-none py-1 pe-2 ado-package-item-dropdown"
             aria-label="Measure">
             <option value="gm" selected="">gm</option>
