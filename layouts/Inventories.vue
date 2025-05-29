@@ -60,7 +60,7 @@
                         <div class="card-body-1 row align-items-center">
                             <div class="col-9">
                                 <p class="title-1">
-                                    {{ state.purchasedQuantity.value }}
+                                    {{ state.purchasedQuantity.value }}kg
                                 </p>
                             </div>
                             <div :class="`col-3 text-center p-0 ${state?.purchasedQuantity?.growth?.startsWith('-')
@@ -92,7 +92,7 @@
                         <div class="card-body-1 row align-items-center">
                             <div class="col-9">
                                 <p class="title-1">
-                                    {{ state.SoldCost.value }}
+                                    ${{ state.SoldCost.value }}
                                 </p>
                             </div>
                             <div :class="`col-3 text-center p-0 ${state?.SoldCost?.growth?.startsWith('-')
@@ -124,7 +124,7 @@
                         <div class="card-body-1 row align-items-center">
                             <div class="col-9">
                                 <p class="title-1">
-                                    {{ state.SoldQuantity.value }}
+                                    {{ state.SoldQuantity.value }} kg
                                 </p>
                             </div>
                             <div :class="`col-3 text-center p-0 ${state?.SoldQuantity?.growth?.startsWith('-')
