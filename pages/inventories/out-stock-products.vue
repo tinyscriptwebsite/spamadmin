@@ -192,6 +192,7 @@ export default {
       script: [],
     };
   },
+  inject: ['getDate'],
   data() {
     return {
       loading: false,
@@ -302,10 +303,11 @@ export default {
       date: undefined,
     };
   },
-  inject: ['getDate'],
+
   mounted() {
     console.log('Reactive date:', this.getDate()); // Call the function
   },
+
   methods: {
     afterUpdateDate(selectedDate) {
       const end = new Date(selectedDate.end);
