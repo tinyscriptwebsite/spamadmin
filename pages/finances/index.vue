@@ -796,7 +796,7 @@ export default {
           const orders = this.orderlist
           const Receivable = filterByStatuse(deliveredStatuses, orders);
           const Collection = filterByStatuse(deliveredStatuses, orders);
-          const DriverCost = Payments.filter(p => p.tag === 'DRIVER');
+          const DriverCost = this.paymentsList.filter(p => p.tag === 'DRIVER');
           const totalReceivable = sumByKey('receivedAmount', Receivable);
           const totalCollection = sumByKey('unpaidCollection', Collection);
           const totalInventoryCost = sumByKey('stockCost', Inventory);
