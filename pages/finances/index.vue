@@ -847,7 +847,8 @@ export default {
           const dateWisedriver = groupArrayByDate(DriverCost);
           const dateWisePurchased = groupArrayByDate(Inventory);
           const dateWiseSold = groupArrayByDate(this.orderlist);
-
+          const dateWiseNetProfit = groupArrayByDate([...this.orderlist, ...Payments, ...Inventory]);
+          console.log(dateWiseNetProfit)
           const receivableGrowth = calculateGrowth(totalReceivable, prevReceivable);
           const CollectionGrowth = calculateGrowth(totalCollection, prevCollection);
           const expensesGrowth = calculateGrowth(totalExpenses, prevTotalExpenses);
@@ -916,30 +917,43 @@ export default {
               value: grossProfit,
               growth: grossProfitGrowth,
               timeline: dateWiseReceivable.map((dateWiseOrder) => {
-                console.log("dateWiseOrder", dateWiseOrder)
                 return {
                   first: dateWiseOrder.date,
                   second: `$${dateWiseOrder.orders.reduce((sum, order) => {
                     const revenue = order.receivedAmount || 0;
-                    const cogs = (order.product?.soldQuantity || 0) > 0 ? (order.stockCost || 0) : 0;
-                    const profit = revenue - cogs;
-                    // console.log("profit", sum, order.product?.soldAmount, order.stockCost, revenue - cogs)
-                    return sum + profit;
+                    return sum + revenue;
                   }, 0)}`,
                   details: dateWiseOrder.orders.map((order) => {
                     return {
-                      first: ` ${order.product.name} - at ${moment(order.createdAt).format("hh:mma")} by ${order.creator.fullName} `, second: `$${order.stockCost || 0
-                        } (qty: $${order.addStock || 0} kg)`
+                      first: ` ${order.product.name} - at ${moment(order.createdAt).format("hh:mma")} by ${order.creator.fullName} `, second: `$${order.receivedAmount || 0
+                        }`
                     }
                   })
                 }
               })
 
             },
+
             totalNetProfit: {
               value: netProfit,
               growth: netProfitGrowth,
-              timeline: []
+              timeline: dateWiseNetProfit.map((dateWiseOrder) => {
+                const expenses = dateWiseOrder.orders.reduce((sum, order) => sum + (order.amount ?? order.stockCost ?? 0), 0);
+                return {
+                  first: dateWiseOrder.date,
+                  second: `$${dateWiseOrder.orders.reduce((sum, order) => {
+                    const revenue = order.receivedAmount || 0;
+                    return sum + revenue;
+                  }, 0) - expenses}`,
+                  details: dateWiseOrder.orders.map((order) => {
+                    let first = "Gross Profit"
+                    let second = 0
+                    if (order.amount) return { first: "Salary Expense", second: "-" + order.amount || 0 }
+                    else if (order.stockCost) return { first: "Inventory Expense", second: "-" + order.stockCost || 0 }
+                    else return { first: "Gross Profit", second: order.receivedAmount || 0 }
+                  })
+                }
+              })
 
             },
 
@@ -949,11 +963,11 @@ export default {
               timeline: dateWisePurchased.map((dateWiseOrder) => {
                 return {
                   first: dateWiseOrder.date,
-                  second: `${dateWiseOrder.orders.reduce((sum, order) => sum + (order.addStock || 0), 0)} kg (cost: $${dateWiseOrder.orders.reduce((sum, order) => sum + (order.stockCost || 0), 0).toLocaleString()})`,
+                  second: `${dateWiseOrder.orders.reduce((sum, order) => sum + (order.addStock || 0), 0)} kg(cost: $${dateWiseOrder.orders.reduce((sum, order) => sum + (order.stockCost || 0), 0).toLocaleString()})`,
                   details: dateWiseOrder.orders.map((order) => {
                     return {
                       first: ` ${order.product.name} - at ${moment(order.createdAt).format("hh:mma")} by ${order.creator.fullName} `, second: `${order.addStock || 0
-                        } kg (cost: $${order.stockCost || 0})`
+                        } kg(cost: $${order.stockCost || 0})`
                     }
                   })
                 }
@@ -965,8 +979,14 @@ export default {
               timeline: dateWiseSold.map((dateWiseOrder) => {
                 return {
                   first: dateWiseOrder.date,
-                  second: `$${dateWiseOrder.orders.reduce((total, order) => total + order.receivedAmount, 0)} (qty: ${dateWiseOrder.orders.reduce((total, order) => total + order.orderQuantity, 0)}kg)`,
-                  details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.client.fullName} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName}`, second: `$${order.receivedAmount} (qty: ${order.orderQuantity}kg)` } })
+                  second: `$${dateWiseOrder.orders.reduce((total, order) => total + order.receivedAmount, 0)} (qty: ${dateWiseOrder.orders.reduce((total, order) => total + order.orderQuantity, 0)
+                    }kg)`,
+                  details: dateWiseOrder.orders.map((order) => {
+                    return {
+                      first: `#${order.orderId} - ${order.client.fullName} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName} `, second: `$${order.receivedAmount} (qty: ${order.orderQuantity
+                        }kg)`
+                    }
+                  })
                 }
               }
               )
@@ -977,8 +997,8 @@ export default {
 
               timeline: dateWiseSold.map((dateWiseOrder) => {
                 return {
-                  first: dateWiseOrder.date, second: `${dateWiseOrder.orders.reduce((total, order) => total + order.orderQuantity, 0)} kg (cost: $${dateWiseOrder.orders.reduce((total, order) => total + order.receivedAmount, 0)})`,
-                  details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.client.fullName} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName}`, second: `${order.orderQuantity} kg (cost: $${order.receivedAmount})` } })
+                  first: dateWiseOrder.date, second: `${dateWiseOrder.orders.reduce((total, order) => total + order.orderQuantity, 0)} kg(cost: $${dateWiseOrder.orders.reduce((total, order) => total + order.receivedAmount, 0)})`,
+                  details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.client.fullName} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName} `, second: `${order.orderQuantity} kg(cost: $${order.receivedAmount})` } })
                 }
               }
               )
