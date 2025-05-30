@@ -408,7 +408,7 @@ export default {
       this.list = [];
       this.loading = true;
       this.$axios({
-        url: `/api/v1/order/delivered?page=${this.page}&limit=${this.limit}`,
+        url: `/api/v1/order/delivered?page=${this.page}&limit=${this.limit}&deleted=false`,
         method: "get",
       })
         .then((response) => {
