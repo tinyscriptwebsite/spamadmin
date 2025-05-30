@@ -28,7 +28,7 @@
             <div class="col-6 text-end">
               <p
                 :class="`card-header-text-2 ${state?.totalReceivable?.growth?.startsWith('-') ? 'text-red-1' : 'text-green-1'}`">
-                {{ state.totalReceivable.growth }}</p>
+                {{ state.totalReceivable.growth }}%</p>
             </div>
           </div>
         </div>
@@ -51,7 +51,7 @@
             <div class="col-6 text-end">
               <p
                 :class="`card-header-text-2 ${state?.totalExpenses?.growth?.startsWith('-') ? 'text-red-1' : 'text-green-1'}`">
-                {{ state?.totalExpenses.growth }}</p>
+                {{ state?.totalExpenses.growth }}%</p>
             </div>
           </div>
         </div>
@@ -74,7 +74,7 @@
             <div class="col-6 text-end">
               <p
                 :class="`card-header-text-2 ${state?.totalGrossProfit?.growth?.startsWith('-') ? 'text-red-1' : 'text-green-1'}`">
-                {{ state?.totalGrossProfit.growth }}</p>
+                {{ state?.totalGrossProfit.growth }}%</p>
             </div>
           </div>
         </div>
@@ -97,7 +97,7 @@
             <div class="col-6 text-end">
               <p
                 :class="`card-header-text-2 ${state?.totalNetProfit?.growth?.startsWith('-') ? 'text-red-1' : 'text-green-1'}`">
-                {{ state?.totalNetProfit.growth }}</p>
+                {{ state?.totalNetProfit.growth }}%</p>
             </div>
           </div>
         </div>
@@ -120,7 +120,7 @@
               <p class="title-1">${{ state?.totalPICost.value || 0 }}</p>
             </div>
             <div class="col-6 text-end">
-              <p class="card-header-text-2 text-green-1">{{ state?.totalPICost?.growth }}</p>
+              <p class="card-header-text-2 text-green-1">{{ state?.totalPICost?.growth }}%</p>
             </div>
           </div>
         </div>
@@ -145,7 +145,7 @@
             <div class="col-6 text-end">
               <p
                 :class="`card-header-text-2 ${state?.totalPIQuantity?.growth?.startsWith('-') ? 'text-red-1' : 'text-green-1'}`">
-                {{ state?.totalPIQuantity?.growth }}</p>
+                {{ state?.totalPIQuantity?.growth }}%</p>
             </div>
           </div>
         </div>
@@ -170,7 +170,7 @@
             <div class="col-6 text-end">
               <p
                 :class="`card-header-text-2 ${state?.totalInvSoldAmount?.growth?.startsWith('-') ? 'text-red-1' : 'text-green-1'}`">
-                {{ state?.totalInvSoldAmount?.growth || 0 }}</p>
+                {{ state?.totalInvSoldAmount?.growth || 0 }}%</p>
             </div>
           </div>
         </div>
@@ -195,7 +195,7 @@
             <div class="col-6 text-end">
               <p
                 :class="`card-header-text-2 ${state?.totalInvSoldQuantity?.growth?.startsWith('-') ? 'text-red-1' : 'text-green-1'}`">
-                {{ state?.totalInvSoldQuantity?.growth || 0 }}</p>
+                {{ state?.totalInvSoldQuantity?.growth || 0 }}%</p>
             </div>
           </div>
         </div>
@@ -218,7 +218,7 @@
             <div class="col-6 text-end">
               <p
                 :class="`card-header-text-2 ${state?.totalCollection?.growth?.startsWith('-') ? 'text-red-1' : 'text-green-1'}`">
-                {{ state?.totalCollection?.growth || 0 }}</p>
+                {{ state?.totalCollection?.growth || 0 }}%</p>
             </div>
           </div>
         </div>
@@ -243,7 +243,7 @@
             <div class="col-6 text-end">
               <p
                 :class="`card-header-text-2 ${state?.totalDriverCost?.growth?.startsWith('-') ? 'text-red-1' : 'text-green-1'}`">
-                {{ state?.totalDriverCost?.growth || 0 }}</p>
+                {{ state?.totalDriverCost?.growth || 0 }}%</p>
             </div>
           </div>
         </div>
