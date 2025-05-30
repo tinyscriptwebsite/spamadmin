@@ -8,7 +8,7 @@
           <v-skeleton-loader v-if="loading" type="card-heading" min-width="100" max-height="40" class="pa-0 ma-0"
             loading></v-skeleton-loader>
         </v-fade-transition>
-        <p v-if="!loading" class="title-1 ms-3">{{ data?.count }}</p>
+        <p v-if="!loading" class="title-1 ms-3">{{ data?.count || 0 }}</p>
       </div>
     </div>
     <div class="card-body-1 row">

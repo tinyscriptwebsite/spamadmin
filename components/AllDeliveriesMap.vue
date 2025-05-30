@@ -10,41 +10,25 @@
         <div class="map-holder-1-info-holder-1 rounded-top-4 rounded-bottom-0 mr-2">
           <div class="row gx-2">
             <div class="col-3">
-              <v-card
-                rounded="lg"
-                class="py-1 px-3 d-flex align-center justify-space-between"
-                flat
-              >
+              <v-card rounded="lg" class="py-1 px-3 d-flex align-center justify-space-between" flat>
                 <p class="fw-semibold text-blue-1">Pending</p>
                 <p class="title-1">{{ total?.totalPending }}</p>
               </v-card>
             </div>
             <div class="col-3">
-              <v-card
-                rounded="lg"
-                class="py-1 px-3 d-flex align-center justify-space-between"
-                flat
-              >
+              <v-card rounded="lg" class="py-1 px-3 d-flex align-center justify-space-between" flat>
                 <p class="fw-semibold text-orange-1">In-Progress</p>
                 <p class="title-1">{{ total?.totalInProgress }}</p>
               </v-card>
             </div>
             <div class="col-3">
-              <v-card
-                rounded="lg"
-                class="py-1 px-3 d-flex align-center justify-space-between"
-                flat
-              >
+              <v-card rounded="lg" class="py-1 px-3 d-flex align-center justify-space-between" flat>
                 <p class="fw-semibold text-green-1">Delivered</p>
                 <p class="title-1">{{ total?.totalDelivered }}</p>
               </v-card>
             </div>
             <div class="col-3">
-              <v-card
-                rounded="lg"
-                class="py-1 px-3 d-flex align-center justify-space-between"
-                flat
-              >
+              <v-card rounded="lg" class="py-1 px-3 d-flex align-center justify-space-between" flat>
                 <p class="fw-semibold text-red-1">Cancelled</p>
                 <p class="title-1">{{ total?.totalCancelled }}</p>
               </v-card>
@@ -52,30 +36,15 @@
           </div>
         </div>
         <div class="map-holder-1-info-holder-2">
-          <div
-            :class="{
-              'map-holder-1-info-holder-2-item mb-1 dr-on-map-toggle-1 ': true,
-              active: onlineIsActive,
-            }"
-            @click="toggleOnlineMarkers"
-          >
+          <div :class="{
+            'map-holder-1-info-holder-2-item mb-1 dr-on-map-toggle-1 ': true,
+            active: onlineIsActive,
+          }" @click="toggleOnlineMarkers">
             <div class="map-holder-1-info-holder-2-item-dp-holder">
-              <img
-                v-if="!onlineIsActive"
-                src="/images/online-icon-1.webp"
-                width="40"
-                height="40"
-                alt="online"
-                class="d-block mw-100 h-auto me-3"
-              />
-              <img
-                v-else
-                src="/images/online-icon-1-bright.webp"
-                width="40"
-                height="40"
-                alt="online"
-                class="d-block mw-100 h-auto me-3"
-              />
+              <img v-if="!onlineIsActive" src="/images/online-icon-1.webp" width="40" height="40" alt="online"
+                class="d-block mw-100 h-auto me-3" />
+              <img v-else src="/images/online-icon-1-bright.webp" width="40" height="40" alt="online"
+                class="d-block mw-100 h-auto me-3" />
             </div>
             <div class="map-holder-1-info-holder-2-item-cntn-holder">
               <p class="fw-semibold">
@@ -83,30 +52,15 @@
               </p>
             </div>
           </div>
-          <div
-            :class="{
-              'map-holder-1-info-holder-2-item mb-1 dr-on-map-toggle-1 ': true,
-              active: offlineIsActive,
-            }"
-            @click="toggleOfflineMarkers"
-          >
+          <div :class="{
+            'map-holder-1-info-holder-2-item mb-1 dr-on-map-toggle-1 ': true,
+            active: offlineIsActive,
+          }" @click="toggleOfflineMarkers">
             <div class="map-holder-1-info-holder-2-item-dp-holder">
-              <img
-                v-if="offlineIsActive"
-                src="/images/offline-icon-1-bright.webp"
-                width="40"
-                height="40"
-                alt="offline"
-                class="d-block mw-100 h-auto me-3"
-              />
-              <img
-                v-else
-                src="/images/offline-icon-1.webp"
-                width="40"
-                height="40"
-                alt="offline"
-                class="d-block mw-100 h-auto me-3"
-              />
+              <img v-if="offlineIsActive" src="/images/offline-icon-1-bright.webp" width="40" height="40" alt="offline"
+                class="d-block mw-100 h-auto me-3" />
+              <img v-else src="/images/offline-icon-1.webp" width="40" height="40" alt="offline"
+                class="d-block mw-100 h-auto me-3" />
             </div>
             <div class="map-holder-1-info-holder-2-item-cntn-holder">
               <p class="fw-semibold">
@@ -115,97 +69,48 @@
             </div>
           </div>
 
-          <v-card
-            class="d-flex white align-start justify-center flex-column pa-1 rounded-xl pa-1 mb-1"
-            outlined
-            flat
-            max-width="200"
-            min-height="60"
-          >
-            <v-text-field
-              style="position: absolute; z-index: 2"
-              label="search on map"
-              placeholder="Country or City or state"
-              background-color="white"
-              persistent-placeholder
-              class="rounded-xl ma-1"
-              dense
-              hide-details
-              outlined
-              v-model="searchAddressInput"
-              :loading="searchAddressLoading"
-              @keydown.enter="searchLocation"
-            />
+          <v-card class="d-flex white align-start justify-center flex-column pa-1 rounded-xl pa-1 mb-1" outlined flat
+            max-width="200" min-height="60">
+            <v-text-field style="position: absolute; z-index: 2" label="search on map"
+              placeholder="Country or City or state" background-color="white" persistent-placeholder
+              class="rounded-xl ma-1" dense hide-details outlined v-model="searchAddressInput"
+              :loading="searchAddressLoading" @keydown.enter="searchLocation" />
           </v-card>
-          <v-card
-            class="d-flex white align-start justify-center flex-column pa-1 rounded-xl pt-2 mb-1"
-            outlined
-            flat
-            max-width="200"
-          >
+          <v-card class="d-flex white align-start justify-center flex-column pa-1 rounded-xl pt-2 mb-1" outlined flat
+            max-width="200">
             <div class="d-flex align-center justify-center">
-              <v-select
-                v-model="updateMarkerEachTime"
-                :items="[
-                  {
-                    title: 'Live',
-                    value: 3 * 1000,
-                  },
-                  {
-                    title: 'Normal',
-                    value: 5 * 1000,
-                  },
-                  {
-                    title: '1 minute',
-                    value: 60 * 1000,
-                  },
-                  {
-                    title: 'cool polling',
-                    value: 2 * 60 * 1000,
-                  },
-                ]"
-                :menu-props="{
-                  nudgeBottom: 50 + 'px',
-                  zIndex: 999,
-                  rounded: 'xl',
-                }"
-                item-text="title"
-                item-value="value"
-                outlined
-                label="Update Map Timer"
-                class="rounded-xl mt-2"
-                dense
-                hide-details
-              />
-              <v-btn
-                icon
-                outlined
-                class="mx-1 my-0 py-0 rounded-xl"
-                large
-                @click="interrupt"
-              >
+              <v-select v-model="updateMarkerEachTime" :items="[
+                {
+                  title: 'Live',
+                  value: 3 * 1000,
+                },
+                {
+                  title: 'Normal',
+                  value: 5 * 1000,
+                },
+                {
+                  title: '1 minute',
+                  value: 60 * 1000,
+                },
+                {
+                  title: 'cool polling',
+                  value: 2 * 60 * 1000,
+                },
+              ]" :menu-props="{
+                nudgeBottom: 50 + 'px',
+                zIndex: 999,
+                rounded: 'xl',
+              }" item-text="title" item-value="value" outlined label="Update Map Timer" class="rounded-xl mt-2" dense
+                hide-details />
+              <v-btn icon outlined class="mx-1 my-0 py-0 rounded-xl" large @click="interrupt">
                 <v-icon v-if="!getInterval">{{ mdiPlay }}</v-icon>
                 <v-icon color="success" v-else>{{ mdiStop }}</v-icon>
               </v-btn>
             </div>
-            <v-checkbox
-              v-model="enableDirections"
-              hide-details
-              class="rounded-xl"
-              background-color="white"
-              label="Directions"
-              :on-icon="mdiCheck"
-              :off-icon="mdiCircleOutline"
-            />
-            <v-checkbox
-              v-model="enableTrafficLayer"
-              hide-details
-              class="rounded-xl"
-              background-color="white"
-              label="Traffic"
-              :on-icon="mdiCheck"
-              :off-icon="mdiCircleOutline"
-            />
+            <v-checkbox v-model="enableDirections" hide-details class="rounded-xl" background-color="white"
+              label="Directions" :on-icon="mdiCheck" :off-icon="mdiCircleOutline" />
+            <v-checkbox v-model="enableTrafficLayer" hide-details class="rounded-xl" background-color="white"
+              label="Traffic" :on-icon="mdiCheck" :off-icon="mdiCircleOutline" />
           </v-card>
         </div>
       </div>
@@ -733,27 +638,23 @@ export default {
                                 <div class="map-pop-header-left">
                                     <div class="map-pop-dp-holder">
                                         <!-- if driver dp available -->
-                                        <img src="${
-                                          driver?.driver?.avatar
-                                            ? `http://api.spamadmin.cloud/files/${driver?.driver?.avatar}`
-                                            : "/images/user-placeholder.webp"
-                                        }" width="40" height="40" alt="${
-        driver?.driver?.fullName
-      }" class="object-fit-cover w-100 h-100">
+                                        <img src="${driver?.driver?.avatar
+          ? `http://api.spamadmin.cloud/files/${driver?.driver?.avatar}`
+          : "/images/user-placeholder.webp"
+        }" width="40" height="40" alt="${driver?.driver?.fullName
+        }" class="object-fit-cover w-100 h-100">
                                         <!-- \/\/ if driver dp not available \/\/ remove comment of below line -->
                                         <!-- <p class="map-pop-dp-initials">OS</p> -->
                                     </div>
                                     <div class="map-pop-cntnt-holder">
                                         <span class="badge badge-${(driver?.driver
-                                          ?.isOnline
-                                          ? "Online"
-                                          : "Offline"
-                                        ).toLowerCase()}-1">${
-        driver?.driver?.isOnline ? "Online" : "Offline"
-      }</span>
-                                        <p class="map-pop-text-1">${
-                                          driver?.driver?.fullName
-                                        }</p>
+          ?.isOnline
+          ? "Online"
+          : "Offline"
+        ).toLowerCase()}-1">${driver?.driver?.isOnline ? "Online" : "Offline"
+        }</span>
+                                        <p class="map-pop-text-1">${driver?.driver?.fullName
+        }</p>
                                     </div>
                                 </div>
 

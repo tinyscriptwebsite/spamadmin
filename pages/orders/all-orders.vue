@@ -489,7 +489,6 @@ export default {
       this.getData();
     },
     getData() {
-      this.list = [];
       this.loading = true;
       this.$axios({
         url: `/api/v1/order?page=${this.page}&limit=${this.limit}&deleted=false${this.orderStatusQuery}&createdAt[gte]=${this.start}&createdAt[lte]=${this.end}`,
@@ -597,7 +596,7 @@ export default {
                 value: sumByKey("orderQuantity"),
                 timeline: dateWiseOrders.map((dateWiseOrder) => {
                   return {
-                    first: dateWiseOrder.date, second: `${dateWiseOrder.orders.reduce((total, order) => total + order.orderQuantity, 0)}kg`, 
+                    first: dateWiseOrder.date, second: `${dateWiseOrder.orders.reduce((total, order) => total + order.orderQuantity, 0)}kg`,
                     details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.product.name} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${order.orderQuantity}kg` } })
                   }
                 }

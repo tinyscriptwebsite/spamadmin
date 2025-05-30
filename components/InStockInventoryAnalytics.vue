@@ -7,7 +7,7 @@
         <v-navigation-drawer v-model="drawer" fixed right width="550" app>
             <div class="charts-slider-1 active" id="nc-timeline">
                 <div class="charts-header mb-3 d-flex justify-content-between align-items-center">
-                    <p class="charts-title-1 mb-0">{{ title }}</p>
+                    <p class="charts-title-1 mb-0">{{ tabMap[activeTab] + " " + title }}</p>
                     <a @click="drawer = false" class="charts-closer" title="Close"><i class="fas fa-times"></i></a>
                 </div>
 
@@ -41,11 +41,13 @@
                 </div>
             </div>
         </v-navigation-drawer>
+        <div v-if="drawer" @click="drawer = false" class="backdrop"></div>
     </div>
 </template>
 
 <script>
 import VueApexCharts from 'vue-apexcharts';
+import { getDateRange } from '~/utils/utils';
 
 export default {
     components: {
@@ -54,11 +56,11 @@ export default {
     props: {
         title: {
             type: String,
-            default: "Today In Stock",
+            default: "Today Delivered",
         },
-        analytics: {
-            type: Object,
-            default: () => ({}),
+        data: {
+            type: Array,
+            default: () => ([]),
         }
     },
     data() {
@@ -123,7 +125,7 @@ export default {
                 tooltip: {
                     y: {
                         formatter: function (val) {
-                            return `${val} kg`;
+                            return `${val}`;
                         },
                     },
                 },
@@ -140,10 +142,13 @@ export default {
                 }]
             },
             barSeries: [{
-                name: "Stock Quantity",
+                name: "Add Stock",
                 data: [0, 0]
             }],
-            donutSeries: [],
+            donutSeries: [{
+                name: "Add Stock",
+                data: [0, 0]
+            }],
             donutChartOptions: {
                 labels: [],
                 dataLabels: {
@@ -156,18 +161,11 @@ export default {
                 stroke: {
                     width: 1,
                 },
-                tooltip: {
-                    y: {
-                        formatter: function (val) {
-                            return `${val} kg`;
-                        },
-                    },
-                },
                 plotOptions: {
                     pie: {
                         donut: {
                             labels: {
-                                show: true,
+                                show: false,
                                 total: {
                                     show: true,
                                     label: 'Total',
@@ -180,113 +178,122 @@ export default {
                     }
                 }
             },
-            titleMap: {
-                "Today In Stock": "IN_STOCK",
-                "Today Low Stock": "LOW_STOCK",
-                "Today Out of Stock": "OUT_OF_STOCK",
+            tabMap: {
+                "today": "Today",
+                "thisMonth": "This Month",
+                "lastMonth": "Last Month"
             }
         }
     },
     watch: {
-        analytics: {
-            handler(newVal) {
-                if (newVal && Object.keys(newVal).length > 0) {
-                    this.getData(this.activeTab);
-                }
-            },
-            deep: true,
-            immediate: true
+        activeTab: {
+            immediate: true,
+            handler() {
+                this.updateChartData();
+            }
         },
-        activeTab(newVal) {
-            this.getData(newVal);
-        },
-    },
-    mounted() {
-        this.getData(this.activeTab);
+        data: {
+            immediate: true,
+            handler() {
+                this.updateChartData();
+            }
+        }
     },
     methods: {
         changeTab(tab) {
             this.activeTab = tab;
         },
         formatQuantity(quantity) {
-            if (!quantity) return '0 kg';
-            return quantity >= 1 ? `${quantity} kg` : `${quantity * 1000} g`;
+            return quantity ? `${quantity}` : '0';
         },
-        getData(tab) {
-            const categoryData = this.analytics;
-            const allData = categoryData.all || [];
+        filterDataByDateRange(data, startDate, endDate) {
+            return data.filter(item => {
+                const createdAt = new Date(item.updatedAt);
+                return createdAt >= startDate && createdAt <= endDate;
+            });
+        },
+        calculateTotalQuantity(data) {
+            return data.reduce((total, item) => total + item.addStock, 0);
+        },
+        updateChartData() {
+            if (!this.data || this.data.length === 0) return;
 
-            // Process top 5 products
-            this.topProducts = [...allData]
-                .sort((a, b) => (b.totalStock || 0) - (a.totalStock || 0))
-                .slice(0, 5)
-                .map(item => ({
-                    ...item,
-                    timestamp: item.updatedAt ? new Date(item.updatedAt).toLocaleString() : 'N/A'
-                }));
+            const { startDate, endDate, compareStartDate, compareEndDate } = getDateRange(this.activeTab);
 
-            this.donutSeries = this.topProducts.map(item => item.totalStock || 0);
-            this.donutChartOptions.labels = this.topProducts.map(item => item.name);
+            // Filter data for current period and comparison period
+            const currentData = this.filterDataByDateRange(this.data, startDate, endDate);
+            const compareData = this.filterDataByDateRange(this.data, compareStartDate, compareEndDate);
 
-            // Process bar chart data
-            let currentData = [];
-            let previousData = [];
-            let currentLabel = "Current";
-            let previousLabel = "Previous";
+            // Calculate totals
+            const currentTotal = this.calculateTotalQuantity(currentData);
+            const compareTotal = this.calculateTotalQuantity(compareData);
 
-            switch (tab) {
-                case 'today':
-                    currentData = categoryData.today || [];
-                    previousData = []; // No yesterday data in current structure
-                    currentLabel = "Today";
-                    previousLabel = "Yesterday";
-                    break;
-                case 'thisMonth':
-                    currentData = categoryData.thisMonth || [];
-                    previousData = categoryData.lastMonth || [];
-                    currentLabel = "This Month";
-                    previousLabel = "Last Month";
-                    break;
-                case 'lastMonth':
-                    currentData = categoryData.lastMonth || [];
-                    previousData = []; // No previous month data in current structure
-                    currentLabel = "Last Month";
-                    previousLabel = "Previous Month";
-                    break;
-            }
-
-            const currentTotal = currentData.reduce((sum, item) => sum + (item.totalStock || 0), 0);
-            const previousTotal = previousData.reduce((sum, item) => sum + (item.totalStock || 0), 0);
-
+            // Update bar chart data
             this.barSeries = [{
-                name: "Stock Quantity",
-                data: [currentTotal, previousTotal]
+                name: "Add Stock",
+                data: [currentTotal, compareTotal]
             }];
 
-            this.barChartOptions = {
-                ...this.barChartOptions,
-                xaxis: {
-                    ...this.barChartOptions.xaxis,
-                    categories: [currentLabel, previousLabel]
-                }
-            };
+            // Update difference text and icon
+            const difference = currentTotal - compareTotal;
+            const percentage = compareTotal > 0 ? Math.abs((difference / compareTotal) * 100) : 0;
 
-            // Calculate difference text
-            if (previousTotal > 0) {
-                const diff = currentTotal - previousTotal;
-                const percentage = Math.round((Math.abs(diff) / previousTotal) * 100);
-
-                this.differenceText = `${Math.abs(diff).toFixed(2)} (${percentage}%) ${diff >= 0 ? 'more' : 'less'} than ${previousLabel.toLowerCase()}`;
-                this.differenceIcon = diff >= 0 ? "fa-long-arrow-up text-success" : "fa-long-arrow-down text-danger";
+            if (difference > 0) {
+                this.differenceIcon = "fa-arrow-up text-success";
+                this.differenceText = `↑ ${difference} (${percentage.toFixed(0)}%) more than ${this.getComparisonLabel()}`;
+            } else if (difference < 0) {
+                this.differenceIcon = "fa-arrow-down text-danger";
+                this.differenceText = `↓ ${Math.abs(difference)} (${percentage.toFixed(0)}%) less than ${this.getComparisonLabel()}`;
             } else {
-                this.differenceText = `No previous data available for comparison`;
                 this.differenceIcon = "fa-equals text-muted";
+                this.differenceText = `No change from ${this.getComparisonLabel()}`;
+            }
+            // Update donut chart with top products
+            this.updateTopProducts(currentData);
+        },
+        getComparisonLabel() {
+            switch (this.activeTab) {
+                case 'today': return 'yesterday';
+                case 'thisMonth': return 'last month';
+                case 'lastMonth': return 'previous month';
+                default: return 'previous period';
             }
         },
+        updateTopProducts(data) {
+            const productMap = {};
+
+            data.forEach(item => {
+                const productId = item.product?._id;
+                if (!productMap[productId]) {
+                    productMap[productId] = {
+                        name: item.name,
+                        totalStock: item.totalStock || 0,
+                        latestTimestamp: moment(item.updatedAt)  // Keep as moment
+                    };
+                }
+
+                productMap[productId].totalStock = item.totalStock || 0;
+
+                const itemDate = moment(item.updatedAt);
+                if (itemDate.isAfter(productMap[productId].latestTimestamp)) {
+                    productMap[productId].latestTimestamp = itemDate;  // Keep as moment
+                }
+            });
+            this.topProducts = Object.values(productMap)
+                .sort((a, b) => b.totalStock - a.totalStock)
+                .slice(0, 5);
+            // Format only for display
+            this.topProducts.forEach(product => {
+                product.timestamp = product.latestTimestamp.format("DD MMM YYYY [at] h:mma");
+            });
+            // Update donut chart data (assuming orderQuantity is stored)
+            this.donutSeries = this.topProducts.map(p => p.totalStock); // probably meant totalStock
+            this.donutChartOptions.labels = this.topProducts.map(p => p.name);
+        }
+
     }
 }
 </script>
-
 <style scoped>
 .first-card {
     border: 1px solid #ddd;

@@ -1,6 +1,7 @@
     <template>
         <div>
-            <a text @click="drawer = true" class="black--text d-flex align-center justify-center" rounded>
+            <a @click="drawer = true" class="card rounded-4 p-3 cursor-pointer ao-analytics-opener"
+                data-id="#oq-timeline">
                 View
             </a>
             <v-navigation-drawer v-model="drawer" fixed right width="550" app>
@@ -14,7 +15,7 @@
                             <button class="accordion-button shadow-none collapsed" type="button"
                                 data-bs-toggle="collapse" :data-bs-target="`#pq-acc-${index}`" aria-expanded="false"
                                 :aria-controls="`pq-acc-${index}`">
-                                <div class="col-6">
+                                <div class="col-6 px-0">
                                     <p class="pq-title-1">{{ item.first }}</p>
                                 </div>
                                 <div class="col-6 text-end">
@@ -28,7 +29,7 @@
                                             <p class="pq-title-2 py-0 my-0">
                                                 {{ detail.first }}
                                             </p>
-                                            <p class="pq-title-2 fw-semibold py-0 my-0">
+                                            <p class="pq-title-2 fw-semibold py-0 my-0 pr-4">
                                                 {{ detail.second }}
                                             </p>
                                         </div>
@@ -39,31 +40,25 @@
                     </div>
                 </div>
             </v-navigation-drawer>
+            <div v-if="drawer" @click="drawer = false" class="backdrop"></div>
         </div>
     </template>
 
-<script>
-export default {
-    props: {
-        title: {
-            type: String,
-            default: "",
-        },
-        items: {
-            type: Array,
-            default() {
-                return [];
-            },
-        },
-    },
-    data() {
-        return {
-            drawer: false,
-        };
-    },
-    watch: {
-        items(val) {
-        },
-    },
-};
+<script setup>
+import { ref } from 'vue'
+import { defineExpose } from 'vue'
+
+const props = defineProps({
+    title: String,
+    state: String,
+    items: Array
+})
+
+const drawer = ref(false)
+
+// Expose this method to parent
+function openDrawer() {
+    drawer.value = true
+}
+defineExpose({ openDrawer })
 </script>

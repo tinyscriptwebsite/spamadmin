@@ -6,6 +6,7 @@
           <LazyHydrate when-idle>
             <DatePickerMap :defaultItem="0" @update="afterUpdateDate" />
           </LazyHydrate>
+          
         </div>
       </div>
       <div class="col-3 mb-4">

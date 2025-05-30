@@ -11,54 +11,27 @@
     <v-card class="pa-4">
       <v-card-title class="font-weight-bold">Add New Package</v-card-title>
       <v-form v-model="valid" ref="addProduct" @submit.prevent="submit" class="pa-4">
-        <v-text-field
-          label="Name"
-          :rules="required"
-          outlined
-          placeholder="$50"
-          persistent-placeholder
-          class="rounded-lg mt-5"
-          v-model="body.name"
-        ></v-text-field>
-        <v-text-field
-          label="Description"
-          outlined
-          persistent-placeholder
-          class="rounded-lg mt-5"
-          v-model="body.description"
-        ></v-text-field>
-        <v-text-field
-          v-model.number="body.value"
-          class="rounded-lg"
-          label="Value"
-          persistent-placeholder
-          suffix="gm"
-          placeholder="10"
-          rows="5"
-          :rules="required"
-          outlined
-        ></v-text-field>
-        <v-text-field
-          v-model.number="body.amount"
-          class="rounded-lg"
-          label="Amount"
-          persistent-placeholder
-          placeholder="10"
-          rows="5"
-          :rules="required"
-          outlined
-        ></v-text-field>
-        <v-btn
-          depressed
-          x-large
-          rounded
-          class="rounded-lg"
-          block
-          color="primary"
-          :loading="loading"
-          type="'submit"
-          >submit</v-btn
-        >
+        <v-text-field label="Name" :rules="required" outlined placeholder="$50" persistent-placeholder
+          class="rounded-lg mt-5" v-model="body.name"></v-text-field>
+        <v-text-field label="Description" outlined persistent-placeholder class="rounded-lg mt-5"
+          v-model="body.description"></v-text-field>
+
+        <v-select v-model="body.value" :items="[
+          { text: '0.40gm', value: 0.40 },
+          { text: '0.90gm', value: 0.90 },
+          { text: '3.2gm', value: 3.2 },
+          { text: '6.3gm', value: 6.3 }
+        ]" item-text="text" item-value="value" label="Select Value" outlined suffix="gm"
+          :rules="[v => !!v || 'Value is required']" />
+
+
+        <!-- <v-text-field v-model.number="body.value" class="rounded-lg" label="Value" persistent-placeholder suffix="gm"
+          placeholder="10" rows="5" :rules="required" outlined></v-text-field> -->
+
+        <v-text-field v-model.number="body.amount" class="rounded-lg" label="Amount" persistent-placeholder
+          placeholder="10" rows="5" :rules="required" outlined></v-text-field>
+        <v-btn depressed x-large rounded class="rounded-lg" block color="primary" :loading="loading"
+          type="'submit">submit</v-btn>
       </v-form>
     </v-card>
   </v-dialog>
@@ -91,7 +64,8 @@ export default {
       this.$refs.addProduct.validate();
       if (!this.valid) return;
       this.body.product = this.id;
-      this.body.value = this.body.value / 1000;
+      this.body.value = this.body.value
+      // this.body.value = this.body.value / 1000;
       this.loading = true;
       this.$axios({
         url: `/api/v1/product-packages`,

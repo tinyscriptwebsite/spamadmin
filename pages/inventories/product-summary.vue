@@ -9,16 +9,17 @@
                 <p class="card-header-text-1 text-green-1 mb-2 d-block w-100">In Stock</p>
                 <img src="/images/inventory-icon-1.webp" width="40" height="40" alt="In Stock"
                   class="d-block mw-100 h-auto" />
-                <p class="title-1 ms-3 text-green-1">{{ inventory?.inStock }}</p>
+                <p class="title-1 ms-3 text-green-1">{{productsList.filter(item => item.status ===
+                  'IN_STOCK').length}}</p>
               </div>
               <div class="card-header-cntnt-holder col-6 text-end">
-                <InventoryAnalytics :analytics="inventoryAnalytics" title="In Stock" v-if="inventoryAnalytics"
-                  :defaultQuery="`?page=${page}&limit=${limit}&deleted=false${query}`" />
+                <InventoryAnalytics title="In Stock" :data="productsList.filter(item => item.status ===
+                  'IN_STOCK')" />
                 <router-link v-if="inStockProduct && inStockProduct._id"
                   :to="`/inventories/view-inventory/${inStockProduct._id}`"
                   class="d-table ms-auto me-0 text-link-1 opacity-75 border-0 mb-1">
                   <i class="fas fa-triangle-exclamation me-1"></i>
-                  Low Stock Alert: {{ inStockProduct.lowStockAlert }}kg
+                  Low Stock Alert: {{ inStockProduct?.lowStockAlert.toFixed(2) }}kg
                 </router-link>
                 <router-link to="/inventories/in-stock-products"
                   class="d-table ms-auto me-0 text-link-1 opacity-75 border-0">
@@ -35,16 +36,18 @@
                 <p class="card-header-text-1 text-orange-1 mb-2 d-block w-100">Low Stock</p>
                 <img src="/images/inventory-icon-2.webp" width="40" height="40" alt="Low Stock"
                   class="d-block mw-100 h-auto" />
-                <p class="title-1 ms-3 text-orange-1">{{ inventory?.lowStock }}</p>
+                <p class="title-1 ms-3 text-orange-1">{{productsList.filter(item => item.status ===
+                  'LOW_STOCK').length}}
+                </p>
               </div>
               <div class="card-header-cntnt-holder col-6 text-end">
-                <InventoryAnalytics :analytics="inventoryAnalytics" title="Low Stock" v-if="inventoryAnalytics"
-                  :defaultQuery="`?page=${page}&limit=${limit}&deleted=false${query}`" />
+                <InventoryAnalytics title="Low Stock" :data="productsList.filter(item => item.status ===
+                  'LOW_STOCK')" />
                 <router-link v-if="lowStockProduct && lowStockProduct._id"
                   :to="`/inventories/view-inventory/${lowStockProduct._id}`"
                   class="d-table ms-auto me-0 text-link-1 opacity-75 border-0 mb-1">
                   <i class="fas fa-triangle-exclamation me-1"></i>
-                  Low Stock Alert: {{ lowStockProduct.lowStockAlert }}kg
+                  Low Stock Alert: {{ lowStockProduct.lowStockAlert.toFixed(2) }}kg
                 </router-link>
                 <router-link to="/inventories/low-stock-products"
                   class="d-table ms-auto me-0 text-link-1 opacity-75 border-0">
@@ -61,16 +64,21 @@
                 <p class="card-header-text-1 text-red-1 mb-2 d-block w-100">Out of Stock</p>
                 <img src="/images/inventory-icon-3.webp" width="40" heig ht="40" alt="Out of Stock"
                   class="d-block mw-100 h-auto" />
-                <p class="title-1 ms-3 text-red-1">{{ inventory?.outOfStock }}</p>
+                <p class="title-1 ms-3 text-red-1">{{productsList.filter(item => item.status ===
+                  'OUT_OF_STOCK').length}}
+                </p>
               </div>
               <div class="card-header-cntnt-holder col-6 text-end">
-                <InventoryAnalytics title="Out of Stock" :analytics="inventoryAnalytics" v-if="inventoryAnalytics"
-                  :defaultQuery="`?page=${page}&limit=${limit}&deleted=false${query}`" />
+                <InventoryAnalytics title="Out of Stock" :data="productsList.filter(item => item.status ===
+                  'OUT_OF_STOCK')" />
+
+                <!-- <InventoryAnalytics title="Out of Stock" :analytics="inventoryAnalytics" v-if="inventoryAnalytics"
+                  :defaultQuery="`?page=${page}&limit=${limit}&deleted=false${query}`" /> -->
                 <router-link v-if="outLowStockProduct && outLowStockProduct._id"
                   :to="`/inventories/view-inventory/${outLowStockProduct._id}`"
                   class="d-table ms-auto me-0 text-link-1 opacity-75 border-0 mb-1">
                   <i class="fas fa-triangle-exclamation me-1"></i>
-                  Low Stock Alert: {{ outLowStockProduct.lowStockAlert }}kg
+                  Low Stock Alert: {{ outLowStockProduct.lowStockAlert.toFixed(2) }}kg
                 </router-link>
                 <router-link to="/inventories/out-stock-products"
                   class="d-table ms-auto me-0 text-link-1 opacity-75 border-0">
@@ -102,9 +110,9 @@
             </v-card>
           </div>
         </div>
-        <v-data-table :headers="headers" hide-default-footer :items="productslist" :items-per-page="20"
-          :mobile-breakpoint="0" class="elevation-0" :search="search" :page.sync="page" :loading="loading"
-          item-key="_id" @page-count="pageCount = $event">
+        <v-data-table :headers="headers" hide-default-footer :items="list" :items-per-page="20" :mobile-breakpoint="0"
+          class="elevation-0" :search="search" :page.sync="page" :loading="loading" item-key="_id"
+          @page-count="pageCount = $event">
           <template #[`item.soldAmount`]="{ item }"> ${{ item?.soldAmount }} </template>
           <template #[`item.soldQuantity`]="{ item }">
             {{ Number(item?.soldQuantity).toFixed(3) }} kg
@@ -147,6 +155,7 @@
 
 <script>
 import AddInventory from "~/components/AddInventory.vue";
+import InventoryAnalytics from "~/components/InventoryAnalytics.vue";
 import InventoryReport from "~/components/InventoryReport.vue";
 
 export default {
@@ -160,38 +169,7 @@ export default {
       title: "Drivers",
     };
   },
-  computed: {
-    outLowStockProduct() {
-      if (!this.productslist) return null;
-      return this.productslist
-        .filter(item => item.status === 'OUT_OF_STOCK')
-        .sort(
-          (a, b) =>
-            Math.abs(a.totalStock - a.lowStockAlert) -
-            Math.abs(b.totalStock - b.lowStockAlert)
-        )[0];
-    },
-    inStockProduct() {
-      if (!this.productslist) return null;
-      return this.productslist
-        .filter(item => item.status === 'IN_STOCK')
-        .sort(
-          (a, b) =>
-            Math.abs(a.totalStock - a.lowStockAlert) -
-            Math.abs(b.totalStock - b.lowStockAlert)
-        )[0];
-    },
-    lowStockProduct() {
-      if (!this.productslist) return null;
-      return this.productslist
-        .filter(item => item.status === 'LOW_STOCK')
-        .sort(
-          (a, b) =>
-            Math.abs(a.totalStock - a.lowStockAlert) -
-            Math.abs(b.totalStock - b.lowStockAlert)
-        )[0];
-    },
-  },
+  inject: ['getDate'],
   data() {
     return {
       tabs: ["All", "In Stock", "Low Stock", "Out Of Stock"],
@@ -200,11 +178,10 @@ export default {
       search: "",
       query: "",
       page: 1,
-      list: [],
-      date: null,
       inventory: {},
       inventoryAnalytics: {},
-      productslist: [], // M
+      productsList: [],
+      productslistAll: [],
       limit: 500,
       pageCount: 0,
       headers: [
@@ -305,9 +282,61 @@ export default {
           cellClass: ["text-no-wrap"],
         },
       ],
+      date: undefined,
+      list: []
     };
   },
+  computed: {
+    layoutDate() {
+      return this.getDate(); // this returns { start, end }
+    },
+    outLowStockProduct() {
+      if (!this.productsList) return null;
+      const copy = [...this.productsList]
+      return copy
+        .filter(item => item.status === 'OUT_OF_STOCK')
+        .sort(
+          (a, b) =>
+            Math.abs(a.totalStock - a.lowStockAlert) -
+            Math.abs(b.totalStock - b.lowStockAlert)
+        )[0] || [];
+    },
+    inStockProduct() {
+      if (!this.productsList) return null;
+      const copy = [...this.productsList]
+      const data = copy
+        .filter(item => item.status === 'IN_STOCK')
+        .sort(
+          (a, b) =>
+            Math.abs(a.totalStock - a.lowStockAlert) -
+            Math.abs(b.totalStock - b.lowStockAlert)
+        )[0] || [];
+      return data
+    },
+    lowStockProduct() {
+      if (!this.productsList) return null;
+      const copy = [...this.productsList]
+      const data = copy
+        .filter(item => item.status === 'LOW_STOCK')
+        .sort(
+          (a, b) =>
+            Math.abs(a.totalStock - a.lowStockAlert) -
+            Math.abs(b.totalStock - b.lowStockAlert)
+        )[0] || [];
+      return data
+    },
+  },
+  mounted() {
+    console.log('Reactive date: fgfgf', this.getDate()); // Call the function
+    this.afterUpdateDate()
+  },
   watch: {
+    layoutDate: {
+      deep: true,
+      handler(newVal) {
+        this.afterUpdateDate(newVal)
+      }
+    },
     querySwitch(newVal) {
       switch (newVal) {
         case 0:
@@ -328,29 +357,68 @@ export default {
       }
       this.updateList();
     },
-    list(newVal) {
-      this.productslist = newVal;
-    }
-  },
-  created() {
-    this.getData();
   },
   methods: {
+    afterUpdateDate() {
+      if (this.layoutDate == null) return
+      const { start: originalStart, end } = this.layoutDate;
+
+      // Save original range for later filtering
+      this.originalStart = new Date(originalStart);
+      this.originalEnd = new Date(end);
+
+      // Calculate duration (in days)
+      const durationInMs = end - originalStart;
+      const durationInDays = Math.ceil(durationInMs / (1000 * 60 * 60 * 24));
+
+      // Set 3x range
+      const newStart = new Date(end);
+      newStart.setDate(end.getDate() - durationInDays * 3);
+
+      newStart.setHours(0, 0, 0, 0);
+      end.setHours(23, 59, 59, 999);
+
+      this.start = newStart;
+      this.end = end;
+      this.getData();
+    },
     updateList() {
-      this.productslist = this.list.filter((item) => !this.query || item.status === this.query);
+      this.list = this.productsList.filter((item) => !this.query || item.status === this.query);
     },
     getData() {
       this.loading = true;
       this.$axios({
-        url: `/api/v1/product?page=${this.page}&limit=${this.limit}&deleted=false`, // &createdAt[gte]=${this.date.start}&createdAt[lte]=${this.date.end}
+        url: `/api/v1/product?page=${this.page}&limit=${this.limit}&deleted=false&createdAt[gte]=${this.start}&createdAt[lte]=${this.end}`,
         method: "get",
       })
         .then((response) => {
           this.loading = false;
           if (response.data.status) {
-            this.inventory = response.data.inventory;
-            this.inventoryAnalytics = response.data.inventoryAnalytics;
-            this.list = response.data.data;
+            this.productslistAll = response.data.products
+            // Filter to show only orders within original selected range
+            const originalStart = new Date(this.originalStart);
+            const originalEnd = new Date(this.originalEnd);
+            originalStart.setHours(0, 0, 0, 0);
+            originalEnd.setHours(23, 59, 59, 999);
+            this.productsList = this.productslistAll.filter(product => {
+              const createdAt = new Date(product.createdAt);
+              return createdAt >= originalStart && createdAt <= originalEnd;
+            });
+            this.list = this.productsList
+            // Filter data for the previous same-sized range
+            const previousStart = new Date(originalStart);
+            previousStart.setDate(originalStart.getDate() - (originalEnd - originalStart) / (1000 * 60 * 60 * 24));
+
+            const previousEnd = new Date(originalStart);
+            previousEnd.setDate(originalStart.getDate() - 1);
+
+            previousStart.setHours(0, 0, 0, 0);
+            previousEnd.setHours(23, 59, 59, 999);
+
+            const previousPeriodProducts = this.productsAllList.filter(product => {
+              const createdAt = new Date(product.createdAt);
+              return createdAt >= previousStart && createdAt <= previousEnd;
+            });
           } else if (response.data.message)
             this.$root.Notification.error(response.data.message);
         })

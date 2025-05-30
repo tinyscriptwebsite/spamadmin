@@ -3,7 +3,7 @@
     <div class="row gx-3">
 
       <div class="row gx-3">
-        <div class="col-3 mb-3" v-for="item in list" :key="item._id">
+        <div class="col-3 mb-3" v-for="item in productsList" :key="item._id">
           <div class="card rounded-4 p-3 pt-1">
             <div class="card-header-1 row align-items-center">
               <div class="col-6 d-inline-flex align-items-center">
@@ -15,7 +15,7 @@
                 <router-link :to="`/inventories/view-inventory/${item._id}`"
                   class="d-table ms-auto me-0 text-link-1 opacity-75 border-0 mb-1">
                   <i class="fas fa-triangle-exclamation me-1"></i>
-                  Low Stock Alert: {{ item.lowStockAlert }}kg
+                  Low Stock Alert: {{ item.lowStockAlert.toFixed(2) }}kg
                 </router-link>
               </div>
             </div>
@@ -24,7 +24,7 @@
                 <img :src="`/images/inventory-icon-${getStatusColor(item.status).image}.webp`" width="40" height="40"
                   alt="Product F" class="d-block mw-100 h-auto" />
                 <p class="title-1 ms-3" :style="{ color: getStatusColor(item.status).color }">
-                  {{ item.totalStock }} kg
+                  {{ item.totalStock.toFixed(2) }} kg
                 </p>
               </div>
             </div>
@@ -34,87 +34,12 @@
                     class="fas fa-eye me-1"></i> View</router-link>
               </div>
               <div class="col-6 text-end">
-                <InStockInventoryAnalytics :analytics="item.inventoryAnalytics"
-                  :title="item.name + ' Today low stock'" />
+                <InStockInventoryAnalytics :data=item.inventories :title="item.name + ' Today Low stock'" />
               </div>
             </div>
           </div>
         </div>
       </div>
-
-      <!-- <div class="col-4 mb-3">
-        <div class="card rounded-4 p-3">
-          <div class="card-header-1 row align-items-center">
-            <p class="card-header-text-1 text-dark mb-2">Today Low stock</p>
-            <div class="card-header-img-holder col-6 d-inline-flex align-items-center">
-              <img src="/images/inventory-icon-4.webp" width="40" height="40" alt="Today Low stock"
-                class="d-block mw-100 h-auto" />
-              <p class="title-1 ms-3">{{ inventory.today }} kg</p>
-            </div>
-            <div class="card-header-cntnt-holder col-6 text-end">
-              <p class="card-header-text-2 text-green-1">{{ inventory.todayPercentage }}</p>
-            </div>
-          </div>
-          <div class="card-body-1 row">
-            <div class="col-6">
-              <a href="javascript:" class="text-link-1 opacity-75 border-0"><i class="fas fa-eye me-1"></i> View</a>
-            </div>
-            <div class="col-6 text-end">
-              <a href="javascript:" class="text-link-1 opacity-75 border-0 charts-slider-1-opener"
-                onclick="$('#d-stat-today-tab').trigger('click');"><i class="fas fa-chart-simple me-1"></i>
-                Analytics</a>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="col-4 mb-3">
-        <div class="card rounded-4 p-3">
-          <div class="card-header-1 row align-items-center">
-            <p class="card-header-text-1 text-dark mb-2">This Month Low stock</p>
-            <div class="card-header-img-holder col-6 d-inline-flex align-items-center">
-              <img src="/images/inventory-icon-4.webp" width="40" height="40" alt="This Month Low stock"
-                class="d-block mw-100 h-auto" />
-              <p class="title-1 ms-3">{{ inventory.thisMonth }} kg</p>
-            </div>
-            <div class="card-header-cntnt-holder col-6 text-end">
-              <p class="card-header-text-2 text-green-1">{{ inventory.thisMonthPercentage }}</p>
-            </div>
-          </div>
-          <div class="card-body-1 row">
-            <div class="col-6">
-              <a href="javascript:" class="text-link-1 opacity-75 border-0"><i class="fas fa-eye me-1"></i> View</a>
-            </div>
-            <div class="col-6 text-end">
-              <a href="javascript:" class="text-link-1 opacity-75 border-0 charts-slider-1-opener"
-                onclick="$('#d-stat-tm-tab').trigger('click');"><i class="fas fa-chart-simple me-1"></i> Analytics</a>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="col-4 mb-3">
-        <div class="card rounded-4 p-3">
-          <div class="card-header-1 row align-items-center">
-            <p class="card-header-text-1 text-dark mb-2">Last Month Low Stock</p>
-            <div class="card-header-img-holder col-6 d-inline-flex align-items-center">
-              <img src="/images/inventory-icon-4.webp" width="40" height="40" alt="Last Month Low Stock"
-                class="d-block mw-100 h-auto" />
-              <p class="title-1 ms-3">{{ inventory.lastMonth }} kg</p>
-            </div>
-            <div class="card-header-cntnt-holder col-6 text-end">
-              <p class="card-header-text-2 text-green-1">{{ inventory.lastMonthPercentage }}</p>
-            </div>
-          </div>
-          <div class="card-body-1 row">
-            <div class="col-6">
-              <a href="javascript:" class="text-link-1 opacity-75 border-0"><i class="fas fa-eye me-1"></i> View</a>
-            </div>
-            <div class="col-6 text-end">
-              <a href="javascript:" class="text-link-1 opacity-75 border-0 charts-slider-1-opener"
-                onclick="$('#d-stat-lm-tab').trigger('click');"><i class="fas fa-chart-simple me-1"></i> Analytics</a>
-            </div>
-          </div>
-        </div>
-      </div> -->
       <div class="row gx-3">
         <v-card flat rounded="xl" class="pa-4 mb-10">
           <div class="cc-header-1 row align-items-center">
@@ -126,9 +51,9 @@
               </div>
             </div>
           </div>
-          <v-data-table :headers="headers" hide-default-footer :items="list" :items-per-page="20" :mobile-breakpoint="0"
-            class="elevation-0" :search="search" :page.sync="page" :loading="loading" item-key="_id"
-            @page-count="pageCount = $event">
+          <v-data-table :headers="headers" hide-default-footer :items="productsList" :items-per-page="20"
+            :mobile-breakpoint="0" class="elevation-0" :search="search" :page.sync="page" :loading="loading"
+            item-key="_id" @page-count="pageCount = $event">
             <template #[`item.soldAmount`]="{ item }">
               ${{ item?.soldAmount }}
             </template>
@@ -161,12 +86,8 @@
             </template>
             <template #[`item.actions`]="{ item }">
               <div class="list-actions">
-                <!-- <nuxt-link
-                  :to="`/inventories/view-inventory/${item._id}`"
-                  class="list-action-1"
-                  title="View"
-                  ><i class="fas fa-eye"></i
-                ></nuxt-link> -->
+                <nuxt-link :to="`/inventories/view-inventory/${item._id}`" class="list-action-1" title="View"><i
+                    class="fas fa-eye"></i></nuxt-link>
                 <delete-inventory :id="item._id" @update="getData" />
               </div>
             </template>
@@ -193,11 +114,14 @@ export default {
       script: [],
     };
   },
+  inject: ['getDate'],
   data() {
     return {
       loading: false,
       search: "",
-      list: [],
+      productsList: [],
+      productslistAll: [],
+      date: undefined,
       page: 1,
       limit: 500,
       pageCount: 0,
@@ -299,16 +223,48 @@ export default {
           cellClass: ["text-no-wrap"],
         },
       ],
-      inventory: {},
-      date: undefined,
     };
   },
-  created() {
-    this.getData();
+  computed: {
+    layoutDate() {
+      return this.getDate(); // this returns { start, end }
+    },
+  },
+  mounted() {
+    console.log('Reactive date: fgfgf', this.getDate()); // Call the function
+    this.afterUpdateDate()
+  },
+  watch: {
+    layoutDate: {
+      deep: true,
+      handler(newVal) {
+        this.afterUpdateDate(newVal)
+      }
+    },
   },
   methods: {
-    afterUpdateDate(e) {
-      this.date = e;
+    afterUpdateDate() {
+      if (this.layoutDate == null) return
+      const end = this.layoutDate?.end;
+      const originalStart = this.layoutDate.start
+      // Save original range for later filtering
+      this.originalStart = new Date(originalStart);
+      this.originalEnd = new Date(end);
+
+      // Calculate duration (in days)
+      const durationInMs = end - originalStart;
+      const durationInDays = Math.ceil(durationInMs / (1000 * 60 * 60 * 24));
+
+      // Set 3x range
+      const newStart = new Date(end);
+      newStart.setDate(end.getDate() - durationInDays * 3);
+
+      newStart.setHours(0, 0, 0, 0);
+      end.setHours(23, 59, 59, 999);
+
+      this.start = newStart;
+      this.end = end;
+      this.getData();
     },
     getStatusColor(status) {
       switch (status) {
@@ -326,14 +282,36 @@ export default {
       this.list = [];
       this.loading = true;
       this.$axios({
-        url: `/api/v1/product?page=${this.page}&limit=${this.limit}&deleted=false&status=LOW_STOCK`, // &createdAt[gte]=${this.date.start}&createdAt[lte]=${this.date.end}
+        url: `/api/v1/product?page=${this.page}&limit=${this.limit}&deleted=false&status=LOW_STOCK&createdAt[gte]=${this.start}&createdAt[lte]=${this.end}`,
         method: "get",
       })
         .then((response) => {
           this.loading = false;
           if (response.data.status) {
-            this.inventory = response.data.inventory;
-            this.list = response.data.data;
+            this.productslistAll = response.data.products
+            // Filter to show only orders within original selected range
+            const originalStart = new Date(this.originalStart);
+            const originalEnd = new Date(this.originalEnd);
+            originalStart.setHours(0, 0, 0, 0);
+            originalEnd.setHours(23, 59, 59, 999);
+            this.productsList = this.productslistAll.filter(product => {
+              const createdAt = new Date(product.createdAt);
+              return createdAt >= originalStart && createdAt <= originalEnd;
+            });
+            // Filter data for the previous same-sized range
+            const previousStart = new Date(originalStart);
+            previousStart.setDate(originalStart.getDate() - (originalEnd - originalStart) / (1000 * 60 * 60 * 24));
+
+            const previousEnd = new Date(originalStart);
+            previousEnd.setDate(originalStart.getDate() - 1);
+
+            previousStart.setHours(0, 0, 0, 0);
+            previousEnd.setHours(23, 59, 59, 999);
+
+            const previousPeriodProducts = this.productsAllList.filter(product => {
+              const createdAt = new Date(product.createdAt);
+              return createdAt >= previousStart && createdAt <= previousEnd;
+            });
           } else if (response.data.message)
             this.$root.Notification.error(response.data.message);
         })

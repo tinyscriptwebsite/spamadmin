@@ -1,8 +1,8 @@
 <template>
-  <Inventories>
+  <div>
     <div class="row gx-3">
       <div class="row gx-3">
-        <div class="col-3 mb-3" v-for="item in list" :key="item._id">
+        <div class="col-3 mb-3" v-for="item in productsList" :key="item._id">
           <div class="card rounded-4 p-3 pt-1">
             <div class="card-header-1 row align-items-center">
               <div class="col-6 d-inline-flex align-items-center">
@@ -14,7 +14,7 @@
                 <router-link :to="`/inventories/view-inventory/${item._id}`"
                   class="d-table ms-auto me-0 text-link-1 opacity-75 border-0 mb-1">
                   <i class="fas fa-triangle-exclamation me-1"></i>
-                  Low Stock Alert: {{ item.lowStockAlert }}kg
+                  Low Stock Alert: {{ item.lowStockAlert.toFixed(2) }}kg
                 </router-link>
               </div>
             </div>
@@ -23,7 +23,7 @@
                 <img :src="`/images/inventory-icon-${getStatusColor(item.status).image}.webp`" width="40" height="40"
                   alt="Product F" class="d-block mw-100 h-auto" />
                 <p class="title-1 ms-3" :style="{ color: getStatusColor(item.status).color }">
-                  {{ item.totalStock }} kg
+                  {{ item.totalStock.toFixed(2) }} kg
                 </p>
               </div>
             </div>
@@ -33,8 +33,7 @@
                     class="fas fa-eye me-1"></i> View</router-link>
               </div>
               <div class="col-6 text-end">
-                <InStockInventoryAnalytics :analytics="item.inventoryAnalytics"
-                  :title="item.name + ' Today out of stock'" />
+                <InStockInventoryAnalytics :data=item.inventories :title="item.name + ' Today Out of stock'" />
               </div>
             </div>
           </div>
@@ -125,9 +124,9 @@
             </div>
           </div>
 
-          <v-data-table :headers="headers" hide-default-footer :items="list" :items-per-page="20" :mobile-breakpoint="0"
-            class="elevation-0" :search="search" :page.sync="page" :loading="loading" item-key="_id"
-            @page-count="pageCount = $event">
+          <v-data-table :headers="headers" hide-default-footer :items="productsList" :items-per-page="20"
+            :mobile-breakpoint="0" class="elevation-0" :search="search" :page.sync="page" :loading="loading"
+            item-key="_id" @page-count="pageCount = $event">
             <template #[`item.soldAmount`]="{ item }">
               ${{ item?.soldAmount }}
             </template>
@@ -160,12 +159,8 @@
             </template>
             <template #[`item.actions`]="{ item }">
               <div class="list-actions">
-                <!-- <nuxt-link
-                  :to="`/inventories/view-inventory/${item._id}`"
-                  class="list-action-1"
-                  title="View"
-                  ><i class="fas fa-eye"></i
-                ></nuxt-link> -->
+                <nuxt-link :to="`/inventories/view-inventory/${item._id}`" class="list-action-1" title="View"><i
+                    class="fas fa-eye"></i></nuxt-link>
                 <delete-inventory :id="item._id" @update="getData" />
               </div>
             </template>
@@ -177,12 +172,10 @@
         </v-card>
       </div>
     </div>
-  </Inventories>
+  </div>
 </template>
 
 <script>
-import Inventories from '~/layouts/Inventories.vue';
-
 export default {
   layout: 'Inventories',
   beforeCreate() {
@@ -194,11 +187,27 @@ export default {
       script: [],
     };
   },
+  inject: ['getDate'],
+  computed: {
+    layoutDate() {
+      return this.getDate(); // this returns { start, end }
+    }
+  },
+  watch: {
+    layoutDate: {
+      deep: true,
+      handler(newVal) {
+        this.afterUpdateDate(newVal)
+      }
+    }
+  },
+
   data() {
     return {
       loading: false,
       search: "",
-      list: [],
+      productsList: [],
+      productslistAll: [],
       page: 1,
       limit: 500,
       pageCount: 0,
@@ -304,12 +313,28 @@ export default {
       date: undefined,
     };
   },
-  created() {
-    this.getData();
-  },
   methods: {
-    afterUpdateDate(e) {
-      this.date = e;
+    afterUpdateDate() {
+      const { start: originalStart, end } = this.layoutDate;
+
+      // Save original range for later filtering
+      this.originalStart = new Date(originalStart);
+      this.originalEnd = new Date(end);
+
+      // Calculate duration (in days)
+      const durationInMs = end - originalStart;
+      const durationInDays = Math.ceil(durationInMs / (1000 * 60 * 60 * 24));
+
+      // Set 3x range
+      const newStart = new Date(end);
+      newStart.setDate(end.getDate() - durationInDays * 3);
+
+      newStart.setHours(0, 0, 0, 0);
+      end.setHours(23, 59, 59, 999);
+
+      this.start = newStart;
+      this.end = end;
+      this.getData();
     },
     getStatusColor(status) {
       switch (status) {
@@ -324,17 +349,39 @@ export default {
       }
     },
     getData() {
-      this.list = [];
       this.loading = true;
       this.$axios({
-        url: `/api/v1/product?page=${this.page}&limit=${this.limit}&deleted=false&status=OUT_OF_STOCK`, // &createdAt[gte]=${this.date.start}&createdAt[lte]=${this.date.end}
+        url: `/api/v1/product?page=${this.page}&limit=${this.limit}&deleted=false&status=OUT_OF_STOCK&createdAt[gte]=${this.start}&createdAt[lte]=${this.end}`,
         method: "get",
       })
         .then((response) => {
           this.loading = false;
           if (response.data.status) {
-            this.inventory = response.data.inventory;
-            this.list = response.data.data;
+            this.productslistAll = response.data.products
+            // Filter to show only orders within original selected range
+            const originalStart = new Date(this.originalStart);
+            const originalEnd = new Date(this.originalEnd);
+            originalStart.setHours(0, 0, 0, 0);
+            originalEnd.setHours(23, 59, 59, 999);
+            this.productsList = this.productslistAll.filter(product => {
+              const createdAt = new Date(product.createdAt);
+              return createdAt >= originalStart && createdAt <= originalEnd;
+            });
+            // Filter data for the previous same-sized range
+            const previousStart = new Date(originalStart);
+            previousStart.setDate(originalStart.getDate() - (originalEnd - originalStart) / (1000 * 60 * 60 * 24));
+
+            const previousEnd = new Date(originalStart);
+            previousEnd.setDate(originalStart.getDate() - 1);
+
+            previousStart.setHours(0, 0, 0, 0);
+            previousEnd.setHours(23, 59, 59, 999);
+
+            const previousPeriodProducts = this.productsAllList.filter(product => {
+              const createdAt = new Date(product.createdAt);
+              return createdAt >= previousStart && createdAt <= previousEnd;
+            });
+
           } else if (response.data.message)
             this.$root.Notification.error(response.data.message);
         })
