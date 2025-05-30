@@ -1,9 +1,11 @@
     <template>
         <div>
-            <a @click="drawer = true" class="card rounded-4 p-3 cursor-pointer ao-analytics-opener"
-                data-id="#oq-timeline">
-                View
-            </a>
+            <!-- Use a named slot for the trigger button -->
+            <slot name="trigger" :openDrawer="openDrawer">
+                <!-- Fallback if no slot is provided -->
+                <a @click="drawer = true" class="text-link-1 opacity-75">View</a>
+            </slot>
+
             <v-navigation-drawer v-model="drawer" fixed right width="550" app>
                 <div class="charts-slider-1 active" id="nc-timeline">
                     <div class="charts-header mb-3">

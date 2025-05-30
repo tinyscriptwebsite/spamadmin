@@ -28,12 +28,12 @@
           </div>
           <div class="card-body-1 row">
             <div class="col-6">
-              <router-link to="/orders/delivered-orders" class="d-table ms-auto me-0 text-link-1 opacity-75 border-0">
+              <router-link to="/orders/delivered-orders" class="text-link-1 opacity-75">
                 View Products
               </router-link>
             </div>
             <div class="col-6 text-end">
-              <OrderAnalytics id="ao-pending" title="Delivered" :data="delivered" />
+              <OrderAnalytics id="ao-pending" title="Delivered" :data="delivered" statusType="Delivered At" />
             </div>
           </div>
         </div>
@@ -55,12 +55,12 @@
           </div>
           <div class="card-body-1 row">
             <div class="col-6">
-              <router-link to="/orders/pending-orders" class="d-table ms-auto me-0 text-link-1 opacity-75 border-0">
+              <router-link to="/orders/pending-orders" class="text-link-1 opacity-75">
                 View Products
               </router-link>
             </div>
             <div class="col-6 text-end">
-              <OrderAnalytics id="ao-pending" title="Pending" :data="this.pending" />
+              <OrderAnalytics id="ao-pending" title="Pending" :data="this.pending" statusType="Pending At" />
             </div>
           </div>
         </div>
@@ -82,12 +82,13 @@
           </div>
           <div class="card-body-1 row">
             <div class="col-6">
-              <router-link to="/orders/in-progress-orders" class="d-table ms-auto me-0 text-link-1 opacity-75 border-0">
+              <router-link to="/orders/in-progress-orders" class="text-link-1 opacity-75">
                 View Products
               </router-link>
             </div>
             <div class="col-6 text-end">
-              <OrderAnalytics id="ao-pending" title="In Progress Delivery" :data="this.inProgress" />
+              <OrderAnalytics id="ao-pending" title="In Progress Delivery" :data="this.inProgress"
+                statusType="In Progress At" />
             </div>
           </div>
         </div>
@@ -109,12 +110,12 @@
           </div>
           <div class="card-body-1 row">
             <div class="col-6">
-              <router-link to="/orders/cancelled-orders" class="d-table ms-auto me-0 text-link-1 opacity-75 border-0">
+              <router-link to="/orders/cancelled-orders" class="text-link-1 opacity-75">
                 View Products
               </router-link>
             </div>
             <div class="col-6 text-end">
-              <OrderAnalytics id="ao-pending" title="Cancelled" :data="this.cancelled" />
+              <OrderAnalytics id="ao-pending" title="Cancelled" :data="this.cancelled" statusType="Cancelled At" />
             </div>
           </div>
         </div>

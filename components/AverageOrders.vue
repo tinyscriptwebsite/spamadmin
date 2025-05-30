@@ -103,7 +103,6 @@ export default {
       })
         .then((response) => {
           if (response.data.status) {
-            console.log(response.data);
             this.series.push({
               name: "Average orders",
               data: response.data.data.series.seriesAverageOrders,

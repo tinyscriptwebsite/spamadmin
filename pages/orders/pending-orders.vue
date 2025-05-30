@@ -28,10 +28,15 @@
           </div>
           <div class="card-body-1 row">
             <div class="col-6">
-              <Timeline :items="state.pending.timeline" title="Pending Order" />
+              <Timeline :items="state.pending.timeline" title="Pending Order">
+                <template #trigger="{ openDrawer }">
+                  <a href="javascript:" @click="openDrawer" class="text-link-1 opacity-75 border-0">
+                    <i class="fas fa-eye me-1"></i> View</a>
+                </template>
+              </Timeline>
             </div>
             <div class="col-6 text-end">
-              <OrderAnalytics id="ao-pending" title="Pending Order" :data="this.pending" />
+              <OrderAnalytics id="ao-pending" title="Pending Order" :data="this.pending" statusType="Pending At" />
             </div>
           </div>
         </div>
@@ -52,10 +57,15 @@
           </div>
           <div class="card-body-1 row">
             <div class="col-6">
-              <Timeline :items="state.delay.timeline" title="Pending Delay" />
+              <Timeline :items="state.delay.timeline" title="Pending Delay">
+                <template #trigger="{ openDrawer }">
+                  <a href="javascript:" @click="openDrawer" class="text-link-1 opacity-75 border-0">
+                    <i class="fas fa-eye me-1"></i> View</a>
+                </template>
+              </Timeline>
             </div>
             <div class="col-6 text-end">
-              <OrderAnalytics id="ao-pending" title="Pending Delay" :data="this.delay" />
+              <OrderAnalytics id="ao-pending" title="Pending Delay" :data="this.delay" statusType="Pending At" />
             </div>
           </div>
         </div>
@@ -77,10 +87,16 @@
           </div>
           <div class="card-body-1 row">
             <div class="col-6">
-              <Timeline :items="state.collection.timeline" title="Pending Collection" />
+              <Timeline :items="state.collection.timeline" title="Pending Collection">
+                <template #trigger="{ openDrawer }">
+                  <a href="javascript:" @click="openDrawer" class="text-link-1 opacity-75 border-0">
+                    <i class="fas fa-eye me-1"></i> View</a>
+                </template>
+              </Timeline>
             </div>
             <div class="col-6 text-end">
-              <OrderAnalytics id="ao-pending" title="Pending Collection" :data="this.collection" />
+              <OrderAnalytics id="ao-pending" title="Pending Collection" :data="this.collection"
+                statusType="Pending At" />
             </div>
           </div>
         </div>
@@ -102,10 +118,15 @@
           </div>
           <div class="card-body-1 row">
             <div class="col-6">
-              <Timeline :items="state.rollOver.timeline" title="Pending Roll-Over" />
+              <Timeline :items="state.rollOver.timeline" title="Pending Roll-Over">
+                <template #trigger="{ openDrawer }">
+                  <a href="javascript:" @click="openDrawer" class="text-link-1 opacity-75 border-0">
+                    <i class="fas fa-eye me-1"></i> View</a>
+                </template>
+              </Timeline>
             </div>
             <div class="col-6 text-end">
-              <OrderAnalytics id="ao-pending" title="Pending Roll-Over" :data="this.rollOver" />
+              <OrderAnalytics id="ao-pending" title="Pending Roll-Over" :data="this.rollOver" statusType="Pending At" />
             </div>
           </div>
         </div>

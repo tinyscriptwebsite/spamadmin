@@ -1,7 +1,7 @@
 <template>
     <div>
-        <a @click="drawer = true" class="d-table ms-auto me-0 text-link-1 opacity-75 border-0 mb-1">
-            <div class="d-flex"><i class="fas fa-chart-simple me-1"></i> Analytics</div>
+        <a @click="drawer = true" class="d-table ms-auto me-0 text-link-1 opacity-75 ao-analytics-opener border-0 mb-1">
+            <i class="fas fa-chart-simple me-1"></i> <span>Analytics</span>
         </a>
 
         <v-navigation-drawer v-model="drawer" fixed right width="550" app>
@@ -51,7 +51,7 @@
                             <thead>
                                 <tr>
                                     <th class='text-start'>Order Id</th>
-                                    <th class='text-start'>Delivered At</th>
+                                    <th class='text-start'>{{ statusType }}</th>
                                     <th class='text-start'>Amount</th>
                                 </tr>
                             </thead>
@@ -67,6 +67,7 @@
                 </div>
             </div>
         </v-navigation-drawer>
+        <div v-if="drawer" @click="drawer = false" class="backdrop"></div>
     </div>
 </template>
 
@@ -82,6 +83,10 @@ export default {
         title: {
             type: String,
             default: "Today Delivered",
+        },
+        statusType: {
+            type: String,
+            default: "Delivered At",
         },
         data: {
             type: Array,

@@ -27,10 +27,16 @@
           </div>
           <div class="card-body-1 row">
             <div class="col-6">
-              <Timeline :items="state.client.timeline" title="Cancelled by Client" />
+              <Timeline :items="state.client.timeline" title="Cancelled by Client">
+                <template #trigger="{ openDrawer }">
+                  <a href="javascript:" @click="openDrawer" class="text-link-1 opacity-75 border-0">
+                    <i class="fas fa-eye me-1"></i> View</a>
+                </template>
+              </Timeline>
             </div>
             <div class="col-6 text-end">
-              <OrderAnalytics id="ao-pending" title="Cancelled by Client" :data="this.client" />
+              <OrderAnalytics id="ao-pending" title="Cancelled by Client" :data="this.client"
+                statusType="Cancelled At" />
             </div>
           </div>
         </div>
@@ -52,10 +58,16 @@
           </div>
           <div class="card-body-1 row">
             <div class="col-6">
-              <Timeline :items="state.driver.timeline" title="Cancelled by Driver" />
+              <Timeline :items="state.driver.timeline" title="Cancelled by Driver">
+                <template #trigger="{ openDrawer }">
+                  <a href="javascript:" @click="openDrawer" class="text-link-1 opacity-75 border-0">
+                    <i class="fas fa-eye me-1"></i> View</a>
+                </template>
+              </Timeline>
             </div>
             <div class="col-6 text-end">
-              <OrderAnalytics id="ao-pending" title="Cancelled by Driver" :data="this.driver" />
+              <OrderAnalytics id="ao-pending" title="Cancelled by Driver" :data="this.driver"
+                statusType="Cancelled At" />
             </div>
           </div>
         </div>
@@ -77,10 +89,16 @@
           </div>
           <div class="card-body-1 row">
             <div class="col-6">
-              <Timeline :items="state.dispatcher.timeline" title="Cancelled by Dispatcher" />
+              <Timeline :items="state.dispatcher.timeline" title="Cancelled by Dispatcher">
+                <template #trigger="{ openDrawer }">
+                  <a href="javascript:" @click="openDrawer" class="text-link-1 opacity-75 border-0">
+                    <i class="fas fa-eye me-1"></i> View</a>
+                </template>
+              </Timeline>
             </div>
             <div class="col-6 text-end">
-              <OrderAnalytics id="ao-pending" title="Cancelled by Dispatcher" :data="this.dispatcher" />
+              <OrderAnalytics id="ao-pending" title="Cancelled by Dispatcher" :data="this.dispatcher"
+                statusType="Cancelled At" />
             </div>
           </div>
         </div>
@@ -102,10 +120,16 @@
           </div>
           <div class="card-body-1 row">
             <div class="col-6">
-              <Timeline :items="state.system.timeline" title="Cancelled by System" />
+              <Timeline :items="state.system.timeline" title="Cancelled by System">
+                <template #trigger="{ openDrawer }">
+                  <a href="javascript:" @click="openDrawer" class="text-link-1 opacity-75 border-0">
+                    <i class="fas fa-eye me-1"></i> View</a>
+                </template>
+              </Timeline>
             </div>
             <div class="col-6 text-end">
-              <OrderAnalytics id="ao-pending" title="Cancelled by system" :data="this.system" />
+              <OrderAnalytics id="ao-pending" title="Cancelled by system" :data="this.system"
+                statusType="Cancelled At" />
             </div>
           </div>
         </div>

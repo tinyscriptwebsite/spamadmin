@@ -28,7 +28,12 @@
           </div>
           <div class="card-body-1 row">
             <div class="col-6">
-              <Timeline :items="state.delivered.timeline" title="Delivered On-time" />
+              <Timeline :items="state.delivered.timeline" title="Delivered On-time" statusType="Delivered At">
+                <template #trigger="{ openDrawer }">
+                  <a href="javascript:" @click="openDrawer" class="text-link-1 opacity-75 border-0">
+                    <i class="fas fa-eye me-1"></i> View</a>
+                </template>
+              </Timeline>
             </div>
             <div class="col-6 text-end">
               <OrderAnalytics id="ao-pending" title="Delivered On-time" :data="this.delivered" />
@@ -52,7 +57,12 @@
           </div>
           <div class="card-body-1 row">
             <div class="col-6">
-              <Timeline :items="state.delay.timeline" title="Delivered Delay" />
+              <Timeline :items="state.delay.timeline" title="Delivered Delay" statusType="Delivered At">
+                <template #trigger="{ openDrawer }">
+                  <a href="javascript:" @click="openDrawer" class="text-link-1 opacity-75 border-0">
+                    <i class="fas fa-eye me-1"></i> View</a>
+                </template>
+              </Timeline>
             </div>
             <div class="col-6 text-end">
               <OrderAnalytics id="ao-pending" title="Delivered Delay" :data="this.delay" />
@@ -77,7 +87,12 @@
           </div>
           <div class="card-body-1 row">
             <div class="col-6">
-              <Timeline :items="state.rollOver.timeline" title="Delivered Roll-Over" />
+              <Timeline :items="state.rollOver.timeline" title="Delivered Roll-Over" statusType="Delivered At">
+                <template #trigger="{ openDrawer }">
+                  <a href="javascript:" @click="openDrawer" class="text-link-1 opacity-75 border-0">
+                    <i class="fas fa-eye me-1"></i> View</a>
+                </template>
+              </Timeline>
             </div>
             <div class="col-6 text-end">
               <OrderAnalytics id="ao-pending" title="Delivered Roll-Over" :data="this.rollOver" />
