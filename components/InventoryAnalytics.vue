@@ -256,7 +256,7 @@ export default {
 
             // Update bar chart data
             this.barSeries = [{
-                name: "Delivered",
+                name: "Products",
                 data: [currentTotal, compareTotal]
             }];
 

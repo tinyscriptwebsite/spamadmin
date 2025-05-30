@@ -3,48 +3,24 @@
     <p class="co-title-2">Products</p>
     <v-row>
       <v-col cols="12" sm="6">
-        <v-select
-          v-model="selectedProducts"
-          label="Products"
-          :items="products"
-          outlined
-          class="rounded-lg mt-3"
-          item-value="_id"
-          item-text="name"
-          hide-details
-          :loading="loading"
-          :menu-props="{
+        <v-select v-model="selectedProducts" label="Products" :items="products" outlined class="rounded-lg mt-3"
+          item-value="_id" item-text="name" hide-details :loading="loading" :menu-props="{
             nudgeBottom: 60 + 'px',
             zIndex: 999,
             rounded: 'lg',
-          }"
-        ></v-select>
+          }"></v-select>
       </v-col>
       <v-col cols="12" sm="6">
-        <v-select
-          v-model="selectedPackages"
-          label="Packages"
-          :items="packages"
-          outlined
-          class="rounded-lg mt-3"
-          item-value="_id"
-          item-text="name"
-          hide-details
-          :loading="loading"
-          :menu-props="{
+        <v-select v-model="selectedPackages" label="Packages" :items="packages" outlined class="rounded-lg mt-3"
+          item-value="_id" item-text="name" hide-details :loading="loading" :menu-props="{
             nudgeBottom: 60 + 'px',
             zIndex: 999,
             rounded: 'lg',
-          }"
-        ></v-select>
+          }"></v-select>
       </v-col>
     </v-row>
 
-    <add-new-package
-      v-if="selectedProducts"
-      :id="selectedProducts"
-      @update="afterCreateNewPackage"
-    />
+    <add-new-package v-if="selectedProducts" :id="selectedProducts" @update="afterCreateNewPackage" />
   </div>
 </template>
 
@@ -87,7 +63,7 @@ export default {
         .then((response) => {
           this.loading = false;
           if (response.data.status) {
-            this.products = response.data.data;
+            this.products = response.data.products;
           } else if (response.data.message)
             this.$root.Notification.error(response.data.message);
         })

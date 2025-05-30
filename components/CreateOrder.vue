@@ -1,9 +1,8 @@
 <template>
   <v-dialog v-model="dialog" fullscreen>
     <template v-slot:activator="{ on, attrs }">
-      <v-btn large depressed v-bind="attrs" v-on="on" class="blue d-table ms-auto white--text rounded-lg"
-        ><i class="fas fa-plus me-1"></i> Create Order</v-btn
-      >
+      <v-btn large depressed v-bind="attrs" v-on="on" class="blue d-table ms-auto white--text rounded-lg"><i
+          class="fas fa-plus me-1"></i> Create Order</v-btn>
     </template>
     <v-card class="pa-10" rounded="xl">
       <div class="pa-10">
@@ -13,17 +12,10 @@
               <p class="co-title-1">Add Order</p>
             </div>
             <div class="col-md-6 text-end">
-              <a class="btn-bordered-1 me-2 d-inline-block" @click="dialog = false"
-                ><i class="fas fa-times me-1"></i> Close</a
-              >
-              <v-btn
-                class="btn-blue-1 blue white--text d-inline-block"
-                @click="submit"
-                :loading="loading"
-                large
-                depressed
-                ><i class="fas fa-save me-1"></i> Save</v-btn
-              >
+              <a class="btn-bordered-1 me-2 d-inline-block" @click="dialog = false"><i class="fas fa-times me-1"></i>
+                Close</a>
+              <v-btn class="btn-blue-1 blue white--text d-inline-block" @click="submit" :loading="loading" large
+                depressed><i class="fas fa-save me-1"></i> Save</v-btn>
             </div>
           </div>
         </div>
@@ -36,77 +28,52 @@
           <div class="col-md-6">
             <div class="form-group">
               <label class="fw-semibold" for="">Full Name</label>
-              <input
-                v-model="client.fullName"
-                type="text"
-                class="form-control shadow-none"
-                placeholder="Enter Full Name"
-              />
+              <input v-model="client.fullName" type="text" class="form-control shadow-none"
+                placeholder="Enter Full Name" />
             </div>
           </div>
           <div class="col-md-6">
             <div class="form-group">
               <label class="fw-semibold" for="">Phone Number</label>
               <div class="input-group ao-input-group">
-                <input
-                  v-model="client.phone"
-                  type="text"
-                  class="form-control shadow-none"
-                  placeholder="Enter Phone Number"
-                />
+                <input v-model="client.phone" type="text" class="form-control shadow-none"
+                  placeholder="Enter Phone Number" />
               </div>
             </div>
           </div>
           <div class="col-md-12">
             <div class="form-group">
               <label class="fw-semibold" for="">Home Address</label>
-              <auto-complete-google
-                id="address"
-                :defaultValue="client.address"
-                placeholder="Enter Home address"
+              <auto-complete-google id="address" :defaultValue="client.address" placeholder="Enter Home address"
                 @update="
                   (e) => {
                     client.address = e;
                   }
-                "
-              />
+                " />
             </div>
           </div>
           <div class="col-md-6">
             <div class="form-group">
               <label class="fw-semibold" for="">City</label>
-              <input
-                type="text"
-                v-model="client.city"
-                class="form-control shadow-none"
-                placeholder="Enter City"
-              />
+              <input type="text" v-model="client.city" class="form-control shadow-none" placeholder="Enter City" />
             </div>
           </div>
           <div class="col-md-6">
             <div class="form-group">
               <label class="fw-semibold" for="">Postal Code</label>
-              <auto-complete-google
-                id="postalCode"
-                :defaultValue="client.postalCode"
-                placeholder="Enter Postal Code"
+              <auto-complete-google id="postalCode" :defaultValue="client.postalCode" placeholder="Enter Postal Code"
                 @update="
                   (e) => {
                     client.postalCode = e;
                   }
-                "
-              />
+                " />
             </div>
           </div>
           <div class="col-md-6">
             <div class="form-group">
               <label class="fw-semibold" for="">Country</label>
-              <select
-                v-model="client.country"
-                class="form-control select-control-1 shadow-none"
-                name="country"
-                id="countries"
-              >
+              <select v-model="client.country" class="form-control select-control-1 shadow-none" name="country"
+                id="countries">
                 <option value="">Select Country</option>
                 <option value="AF">Afghanistan</option>
                 <option value="AL">Albania</option>
@@ -309,12 +276,8 @@
           <div class="col-md-6">
             <div class="form-group">
               <label class="fw-semibold" for="">Province</label>
-              <select
-                v-model="client.province"
-                class="form-control select-control-1 shadow-none"
-                name="province"
-                id="province1"
-              >
+              <select v-model="client.province" class="form-control select-control-1 shadow-none" name="province"
+                id="province1">
                 <option value="">Select Province</option>
                 <option value="AB">Alberta</option>
                 <option value="BC">British Columbia</option>
@@ -338,12 +301,8 @@
             <add-order-product-info @update="afterSelectPackage" />
           </v-col>
           <v-col cols="12" sm="6">
-            <driver-suggest
-              :key="driverSuggestKey"
-              v-if="clientId || client.postalCode"
-              :postalCode="client.postalCode"
-              @update="afterSelectDriver"
-            />
+            <driver-suggest :key="driverSuggestKey" v-if="clientId || client.postalCode" :postalCode="client.postalCode"
+              @update="afterSelectDriver" />
           </v-col>
         </v-row>
       </div>

@@ -28,10 +28,16 @@
           </div>
           <div class="card-body-1 row">
             <div class="col-6">
-              <Timeline :items="state.inProgress.timeline" title="Order In-Progress" />
+              <Timeline :items="state.inProgress.timeline" title="Order In-Progress">
+                <template #trigger="{ openDrawer }">
+                  <a href="javascript:" @click="openDrawer" class="text-link-1 opacity-75 border-0">
+                    <i class="fas fa-eye me-1"></i> View</a>
+                </template>
+              </Timeline>
             </div>
             <div class="col-6 text-end">
-              <OrderAnalytics id="ao-pending" title="Order In-Progress" :data="this.inProgress" />
+              <OrderAnalytics id="ao-pending" title="Order In-Progress" :data="this.inProgress"
+                statusType="In Progress At" />
             </div>
           </div>
         </div>
@@ -52,11 +58,17 @@
           </div>
           <div class="card-body-1 row">
             <div class="col-6">
-              <Timeline :items="state.delay.timeline" title="Order In-Progress" />
+              <Timeline :items="state.delay.timeline" title="Order In-Progress">
+                <template #trigger="{ openDrawer }">
+                  <a href="javascript:" @click="openDrawer" class="text-link-1 opacity-75 border-0">
+                    <i class="fas fa-eye me-1"></i> View</a>
+                </template>
+              </Timeline>
 
             </div>
             <div class="col-6 text-end">
-              <OrderAnalytics id="ao-pending" title="In-Progress Delay" :data="this.delay" />
+              <OrderAnalytics id="ao-pending" title="In-Progress Delay" :data="this.delay"
+                statusType="In Progress At" />
             </div>
           </div>
         </div>
@@ -78,10 +90,16 @@
           </div>
           <div class="card-body-1 row">
             <div class="col-6">
-              <Timeline :items="state.collection.timeline" title="In-Progress Collection" />
+              <Timeline :items="state.collection.timeline" title="In-Progress Collection">
+                <template #trigger="{ openDrawer }">
+                  <a href="javascript:" @click="openDrawer" class="text-link-1 opacity-75 border-0">
+                    <i class="fas fa-eye me-1"></i> View</a>
+                </template>
+              </Timeline>
             </div>
             <div class="col-6 text-end">
-              <OrderAnalytics id="ao-pending" title="In-Progress Collection" :data="this.collection" />
+              <OrderAnalytics id="ao-pending" title="In-Progress Collection" :data="this.collection"
+                statusType="In Progress At" />
             </div>
           </div>
         </div>
@@ -103,10 +121,16 @@
           </div>
           <div class="card-body-1 row">
             <div class="col-6">
-              <Timeline :items="state.rollOver.timeline" title="In-Progress Roll-Over" />
+              <Timeline :items="state.rollOver.timeline" title="In-Progress Roll-Over">
+                <template #trigger="{ openDrawer }">
+                  <a href="javascript:" @click="openDrawer" class="text-link-1 opacity-75 border-0">
+                    <i class="fas fa-eye me-1"></i> View</a>
+                </template>
+              </Timeline>
             </div>
             <div class="col-6 text-end">
-              <OrderAnalytics id="ao-pending" title="In-Progress Roll-Over" :data="this.rollOver" />
+              <OrderAnalytics id="ao-pending" title="In-Progress Roll-Over" :data="this.rollOver"
+                statusType="In Progress At" />
             </div>
           </div>
         </div>

@@ -64,7 +64,9 @@
                 <p class="title-1">${{ state.totalSpending.value }}</p>
               </div>
               <div class="col-lg-4 text-end">
-                <p class="card-header-text-2 text-red-1">{{ state.totalSpending.growth }}%</p>
+                <p
+                  :class="`card-header-text-2 ${state.totalSpending.growth?.startsWith('-') ? 'text-red-1' : 'text-green-1'}`">
+                  {{ state.totalSpending.growth }}%</p>
               </div>
             </div>
           </div>
