@@ -1,6 +1,6 @@
     <template>
         <div>
-            <div @click="drawer = true" class="card rounded-4 p-3 cursor-pointer ao-analytics-opener"
+            <!-- <div @click="drawer = true" class="card rounded-4 p-3 cursor-pointer ao-analytics-opener"
                 data-id="#oq-timeline">
                 <div class="card-body-1 row align-items-center">
                     <div class="col-7 pe-0">
@@ -10,7 +10,7 @@
                         <p class="card-header-text-2 fw-bold">{{ state }}</p>
                     </div>
                 </div>
-            </div>
+            </div> -->
             <v-navigation-drawer v-model="drawer" fixed right width="550" app>
                 <div class="charts-slider-1 active" id="nc-timeline">
                     <div class="charts-header mb-3">
