@@ -53,7 +53,6 @@
 
 <script setup>
 import { ref } from 'vue'
-import { defineExpose } from 'vue'
 
 const props = defineProps({
     title: String,
