@@ -13,7 +13,7 @@
               <router-link :to="`/inventories/view-inventory/${item._id}`"
                 class="d-table ms-auto me-0 text-link-1 opacity-75 border-0 mb-1">
                 <i class="fas fa-triangle-exclamation me-1"></i>
-                Low Stock Alert: {{ item.lowStockAlert }}kg
+                Low Stock Alert: {{ item.lowStockAlert.toFixed(2) }}kg
               </router-link>
             </div>
           </div>
@@ -22,7 +22,7 @@
               <img :src="`/images/inventory-icon-${getStatusColor(item.status).image}.webp`" width="40" height="40"
                 alt="Product F" class="d-block mw-100 h-auto" />
               <p class="title-1 ms-3" :style="{ color: getStatusColor(item.status).color }">
-                {{ item.totalStock }} kg
+                {{ item.totalStock.toFixed(2) }} kg
               </p>
             </div>
           </div>
