@@ -112,7 +112,7 @@
             </div>
             <div class="col-3 text-end">
               <a href="javascript:" class="text-link-1 ao-analytics-opener opacity-75"
-                @click="openTimeline('Purchased Inventory Cost', state.totalPICost.value, state.totalPICost.timeline)">View</a>
+                @click="openTimeline('Added Product (Purchased Inventory Cost)', state.totalPICost.value, state.totalPICost.timeline)">View</a>
             </div>
           </div>
           <div class="card-body-1 row align-items-center">
@@ -135,7 +135,7 @@
             </div>
             <div class="col-3 text-end">
               <a href="javascript:" class="text-link-1 ao-analytics-opener opacity-75"
-                @click="openTimeline('Purchased Inventory Quantity', state.totalPIQuantity.value, state.totalPIQuantity.timeline)">View</a>
+                @click="openTimeline('Added Product (Purchased Inventory Quantity)', state.totalPIQuantity.value, state.totalPIQuantity.timeline)">View</a>
             </div>
           </div>
           <div class="card-body-1 row align-items-center">
@@ -160,7 +160,7 @@
             </div>
             <div class="col-3 text-end">
               <a href="javascript:" class="text-link-1 ao-analytics-opener opacity-75"
-                @click="openTimeline('Inventory Sold Amount', state.totalInvSoldAmount.value, state.totalInvSoldAmount.timeline)">View</a>
+                @click="openTimeline('Sold Amount', state.totalInvSoldAmount.value, state.totalInvSoldAmount.timeline)">View</a>
             </div>
           </div>
           <div class="card-body-1 row align-items-center">
@@ -185,7 +185,7 @@
             </div>
             <div class="col-3 text-end">
               <a href="javascript:" class="text-link-1 ao-analytics-opener opacity-75"
-                @click="openTimeline(' Inventory Sold Quantity', state.totalInvSoldQuantity.value, state.totalInvSoldQuantity.timeline)">View</a>
+                @click="openTimeline('Sold Quantity', state.totalInvSoldQuantity.value, state.totalInvSoldQuantity.timeline)">View</a>
             </div>
           </div>
           <div class="card-body-1 row align-items-center">
