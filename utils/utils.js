@@ -39,6 +39,7 @@ export const formatDateInput = (date) => {
 // };
 
 export const calculateGrowth = (current, previous) => {
+  console.log("current, previous", current, previous);
   if (!previous) return "0";
   const change = ((current - previous) / previous) * 100;
   return `${change.toFixed(0)}`;

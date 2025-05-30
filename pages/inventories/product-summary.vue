@@ -19,7 +19,7 @@
                   :to="`/inventories/view-inventory/${inStockProduct._id}`"
                   class="d-table ms-auto me-0 text-link-1 opacity-75 border-0 mb-1">
                   <i class="fas fa-triangle-exclamation me-1"></i>
-                  Low Stock Alert: {{ inStockProduct?.lowStockAlert }}kg
+                  Low Stock Alert: {{ inStockProduct?.lowStockAlert.toFixed(2) }}kg
                 </router-link>
                 <router-link to="/inventories/in-stock-products"
                   class="d-table ms-auto me-0 text-link-1 opacity-75 border-0">
@@ -47,7 +47,7 @@
                   :to="`/inventories/view-inventory/${lowStockProduct._id}`"
                   class="d-table ms-auto me-0 text-link-1 opacity-75 border-0 mb-1">
                   <i class="fas fa-triangle-exclamation me-1"></i>
-                  Low Stock Alert: {{ lowStockProduct.lowStockAlert }}kg
+                  Low Stock Alert: {{ lowStockProduct.lowStockAlert.toFixed(2) }}kg
                 </router-link>
                 <router-link to="/inventories/low-stock-products"
                   class="d-table ms-auto me-0 text-link-1 opacity-75 border-0">
@@ -78,7 +78,7 @@
                   :to="`/inventories/view-inventory/${outLowStockProduct._id}`"
                   class="d-table ms-auto me-0 text-link-1 opacity-75 border-0 mb-1">
                   <i class="fas fa-triangle-exclamation me-1"></i>
-                  Low Stock Alert: {{ outLowStockProduct.lowStockAlert }}kg
+                  Low Stock Alert: {{ outLowStockProduct.lowStockAlert.toFixed(2) }}kg
                 </router-link>
                 <router-link to="/inventories/out-stock-products"
                   class="d-table ms-auto me-0 text-link-1 opacity-75 border-0">

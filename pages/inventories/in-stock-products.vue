@@ -32,7 +32,7 @@
                   class="fas fa-eye me-1"></i> View</router-link>
             </div>
             <div class="col-6 text-end">
-              <InStockInventoryAnalytics :data=productsList :title="item.name + ' Today in stock'" />
+              <InStockInventoryAnalytics :data=item.inventories :title="item.name + ' Today in stock'" />
             </div>
           </div>
         </div>
@@ -306,6 +306,7 @@ export default {
               const createdAt = new Date(product.createdAt);
               return createdAt >= originalStart && createdAt <= originalEnd;
             });
+            console.log(this.productsList);
             // Filter data for the previous same-sized range
             const previousStart = new Date(originalStart);
             previousStart.setDate(originalStart.getDate() - (originalEnd - originalStart) / (1000 * 60 * 60 * 24));
