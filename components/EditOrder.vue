@@ -5,23 +5,22 @@
             <!-- Fallback if no slot is provided -->
             <a @click="drawer = true" class="text-link-1 opacity-75">View</a>
         </slot>
-        <v-navigation-drawer v-model="drawer" fixed right width="1200" app>
+        <v-navigation-drawer v-model="drawer" fixed right width="1300" app>
             <div class="active" id="nc-timeline">
                 <div class="charts-header mb-3">
                     <p class="charts-title-1">{{ title }}</p>
                     <a @click="drawer = false" class="charts-closer" title="Close"><i class="fas fa-times"></i></a>
                 </div>
-                <div class="co-slider active">
+                <div class="co-slider active text-start">
                     <div class="co-header mb-3 pb-3 border-bottom">
                         <div class="row align-items-center">
                             <div class="col-md-6">
-                                <p class="co-title-1">Edit Order</p>
+                                <p class="co-title-1 text-start">Edit Order</p>
                             </div>
                             <div class="col-md-6 text-end">
-                                <a href="javascript:" class="co-closer btn-bordered-1 me-2 d-inline-block"><i
+                                <a @click="drawer = false" class="co-closer btn-bordered-1 me-2 d-inline-block"><i
                                         class="fas fa-times me-1"></i> Close</a>
-                                <a href="javascript:" class="co-closer btn-blue-1 d-inline-block"><i
-                                        class="fas fa-save me-1"></i>
+                                <a class="btn-blue-1 me-1 d-inline-block white--text"><i class="fas fa-save me-1"></i>
                                     Save</a>
                             </div>
                         </div>
@@ -511,46 +510,28 @@
                                     <option value="YE">Yemen</option>
                                     <option value="ZM">Zambia</option>
                                     <option value="ZW">Zimbabwe</option>
-                                </select><span class="select2 select2-container select2-container--default" dir="ltr"
-                                    data-select2-id="select2-data-7-qbwq" style="width: 612.2px;"><span
-                                        class="selection"><span class="select2-selection select2-selection--single"
-                                            role="combobox" aria-haspopup="true" aria-expanded="false" tabindex="0"
-                                            aria-disabled="false" aria-labelledby="select2-countries-container"
-                                            aria-controls="select2-countries-container"><span
-                                                class="select2-selection__rendered" id="select2-countries-container"
-                                                role="textbox" aria-readonly="true" title="Select Country">Select
-                                                Country</span><span class="select2-selection__arrow"
-                                                role="presentation"><b
-                                                    role="presentation"></b></span></span></span><span
-                                        class="dropdown-wrapper" aria-hidden="true"></span></span>
+                                </select>
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="form-group">
                                 <label class="fw-semibold" for="">Province</label>
-                                <select class="form-control select-control-1 shadow-none select2-hidden-accessible"
-                                    name="province" id="province1" data-select2-id="select2-data-province1"
-                                    tabindex="-1" aria-hidden="true">
-                                    <option value="" data-select2-id="select2-data-10-jkim">Select Province</option>
-                                    <option value="AF">Province 1</option>
-                                    <option value="AL">Province 2</option>
-                                    <option value="DZ">Province 3</option>
-                                    <option value="AS">Province 4</option>
-                                    <option value="AD">Province 5</option>
-                                    <option value="AO">Province 6</option>
-                                    <option value="AI">Province 7</option>
-                                </select><span class="select2 select2-container select2-container--default" dir="ltr"
-                                    data-select2-id="select2-data-9-s4t7" style="width: 612.2px;"><span
-                                        class="selection"><span class="select2-selection select2-selection--single"
-                                            role="combobox" aria-haspopup="true" aria-expanded="false" tabindex="0"
-                                            aria-disabled="false" aria-labelledby="select2-province1-container"
-                                            aria-controls="select2-province1-container"><span
-                                                class="select2-selection__rendered" id="select2-province1-container"
-                                                role="textbox" aria-readonly="true" title="Select Province">Select
-                                                Province</span><span class="select2-selection__arrow"
-                                                role="presentation"><b
-                                                    role="presentation"></b></span></span></span><span
-                                        class="dropdown-wrapper" aria-hidden="true"></span></span>
+                                <select class="form-control shadow-none" id="disprovince">
+                                    <option value="">Select Province</option>
+                                    <option value="AB">Alberta</option>
+                                    <option value="BC">British Columbia</option>
+                                    <option value="MB">Manitoba</option>
+                                    <option value="NB">New Brunswick</option>
+                                    <option value="NL">Newfoundland and Labrador</option>
+                                    <option value="NS">Nova Scotia</option>
+                                    <option value="NT">Northwest Territories</option>
+                                    <option value="NU">Nunavut</option>
+                                    <option value="ON">Ontario</option>
+                                    <option value="PE">Prince Edward Island</option>
+                                    <option value="QC">Quebec</option>
+                                    <option value="SK">Saskatchewan</option>
+                                    <option value="YT">Yukon</option>
+                                </select>
                             </div>
                         </div>
                     </form>
