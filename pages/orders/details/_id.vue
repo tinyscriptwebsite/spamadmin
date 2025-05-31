@@ -184,7 +184,7 @@
                   !data?.status.includes('CANCELLED') &&
                   !data?.status.includes('DELIVERED')
                 " :id="data?._id" @update="afterCancelOrder" />
-                <v-btn outlined large disabled depressed v-if="data?.status.includes('PENDING_ORDER')"
+                <v-btn outlined large depressed v-if="data?.status.includes('PENDING_ORDER')"
                   class="btn-blue-bordered-1 d-inline-block co-slider-opener mx-1">Edit Order</v-btn>
                 <reorder v-if="
                   data?.status.includes('DELIVERED') &&

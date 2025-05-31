@@ -1,16 +1,10 @@
 <template>
   <v-dialog v-model="dialog" max-width="350">
     <template v-slot:activator="{ on, attrs }">
-      <a
-        v-bind="attrs"
-        v-on="on"
-        v-if="showAsBtn"
-        class="btn-red-1 d-inline-block me-1 white--text"
-        ><i class="fas fa-trash-alt me-1"></i> Delete Client</a
-      >
-      <a v-else v-bind="attrs" v-on="on" class="list-action-1 text-red-1" title="Delete"
-        ><i class="fas fa-trash-alt"></i
-      ></a>
+      <a v-bind="attrs" v-on="on" v-if="showAsBtn" class="btn-red-1 d-inline-block me-1 white--text"><i
+          class="fas fa-trash-alt me-1"></i> Delete Client</a>
+      <a v-else v-bind="attrs" v-on="on" class="list-action-1 text-red-1" title="Delete"><i
+          class="fas fa-trash-alt"></i></a>
     </template>
     <v-card class="pa-4" rounded="xl">
       <div role="document">
@@ -25,22 +19,13 @@
             <p class="fw-medium">Are you sure,<br />you want to delete this client?</p>
             <div class="row mt-3 gx-2">
               <div class="col-6">
-                <button
-                  type="button"
-                  class="btn btn-secondary m-0 w-100 text-center"
-                  @click="dialog = false"
-                >
+                <button type="button" class="btn btn-secondary m-0 w-100 text-center" @click="dialog = false">
                   No
                 </button>
               </div>
               <div class="col-6">
-                <v-btn
-                  type="button"
-                  class="red white--text m-0 w-100 text-center"
-                  depressed
-                  @click="submit"
-                  :loading="loading"
-                >
+                <v-btn type="button" class="red white--text m-0 w-100 text-center" depressed @click="submit"
+                  :loading="loading">
                   Yes
                 </v-btn>
               </div>
@@ -82,6 +67,7 @@ export default {
           if (response.data.status) {
             this.dialog = false;
             if (!this.showAsBtn) this.$emit("update");
+            this.$router.push("/clients/all-clients");
           } else if (response.data.message) {
             this.$root.Notification.error(response.data.message);
           }

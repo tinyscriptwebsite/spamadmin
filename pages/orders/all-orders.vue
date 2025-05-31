@@ -121,25 +121,106 @@
         </div>
       </div>
       <div class="col-2 mb-3">
-        <Timeline2 title="Order Quantity" :state="`${state.orderQuantity.value} kg`"
-          :items="state.orderQuantity.timeline" />
+        <Timeline title="Order Quantity" :items="state.orderQuantity.timeline">
+          <template #trigger="{ openDrawer }">
+            <div @click="openDrawer" class="card rounded-4 p-3 cursor-pointer ao-analytics-opener"
+              data-id="#oq-timeline">
+              <div class="card-body-1 row align-items-center">
+                <div class="col-7 pe-0">
+                  <p class="card-header-text-1 fw-medium text-dark text-decoration-underline">Order Quantity</p>
+                </div>
+                <div class="col-5 ps-2 text-end">
+                  <p class="card-header-text-2 fw-bold">{{ state.orderQuantity.value }}kg</p>
+                </div>
+              </div>
+            </div>
+          </template>
+        </Timeline>
       </div>
       <div class="col-2 mb-3">
-        <Timeline2 title="Order Amount" :state="`$${state.orderAmount.value}`" :items="state.orderAmount.timeline" />
+        <Timeline title="Order Amount" :items="state.orderAmount.timeline">
+          <template #trigger="{ openDrawer }">
+            <div @click="openDrawer" class="card rounded-4 p-3 cursor-pointer ao-analytics-opener"
+              data-id="#oq-timeline">
+              <div class="card-body-1 row align-items-center">
+                <div class="col-7 pe-0">
+                  <p class="card-header-text-1 fw-medium text-dark text-decoration-underline">Order Amount</p>
+                </div>
+                <div class="col-5 ps-2 text-end">
+                  <p class="card-header-text-2 fw-bold">${{ state.orderAmount.value }}</p>
+                </div>
+              </div>
+            </div>
+          </template>
+        </Timeline>
       </div>
       <div class="col-2 mb-3">
-        <Timeline2 title="Received Amount" :state="`$${state.receivedAmount.value}`"
-          :items="state.receivedAmount.timeline" />
+        <Timeline title="Received Amount" :items="state.receivedAmount.timeline">
+          <template #trigger="{ openDrawer }">
+            <div @click="openDrawer" class="card rounded-4 p-3 cursor-pointer ao-analytics-opener"
+              data-id="#oq-timeline">
+              <div class="card-body-1 row align-items-center">
+                <div class="col-7 pe-0">
+                  <p class="card-header-text-1 fw-medium text-dark text-decoration-underline">Received Amount</p>
+                </div>
+                <div class="col-5 ps-2 text-end">
+                  <p class="card-header-text-2 fw-bold">${{ state.receivedAmount.value }}</p>
+                </div>
+              </div>
+            </div>
+          </template>
+        </Timeline>
       </div>
       <div class="col-2 mb-3">
-        <Timeline2 title="Collection Amount" :state="`$${state.collectionAmount.value}`"
-          :items="state.collectionAmount.timeline" />
+        <Timeline title="Collection Amount" :items="state.collectionAmount.timeline">
+          <template #trigger="{ openDrawer }">
+            <div @click="openDrawer" class="card rounded-4 p-3 cursor-pointer ao-analytics-opener"
+              data-id="#oq-timeline">
+              <div class="card-body-1 row align-items-center">
+                <div class="col-7 pe-0">
+                  <p class="card-header-text-1 fw-medium text-dark text-decoration-underline">Collection Amount</p>
+                </div>
+                <div class="col-5 ps-2 text-end">
+                  <p class="card-header-text-2 fw-bold">${{ state.collectionAmount.value }}</p>
+                </div>
+              </div>
+            </div>
+          </template>
+        </Timeline>
       </div>
       <div class="col-2 mb-3">
-        <Timeline2 title="Roll-Over" :state="`$${state.rollOverAmount.value}`" :items="state.rollOverAmount.timeline" />
+        <Timeline title="Roll-Over" :items="state.rollOverAmount.timeline">
+          <template #trigger="{ openDrawer }">
+            <div @click="openDrawer" class="card rounded-4 p-3 cursor-pointer ao-analytics-opener"
+              data-id="#oq-timeline">
+              <div class="card-body-1 row align-items-center">
+                <div class="col-7 pe-0">
+                  <p class="card-header-text-1 fw-medium text-dark text-decoration-underline">Roll-Over Amount</p>
+                </div>
+                <div class="col-5 ps-2 text-end">
+                  <p class="card-header-text-2 fw-bold">${{ state.rollOverAmount.value }}</p>
+                </div>
+              </div>
+            </div>
+          </template>
+        </Timeline>
       </div>
       <div class="col-2 mb-3">
-        <Timeline2 title="Complaints" :state="`${state.complaints.value}`" :items="state.complaints.timeline" />
+        <Timeline title="Complaints" :items="state.complaints.timeline">
+          <template #trigger="{ openDrawer }">
+            <div @click="openDrawer" class="card rounded-4 p-3 cursor-pointer ao-analytics-opener"
+              data-id="#oq-timeline">
+              <div class="card-body-1 row align-items-center">
+                <div class="col-7 pe-0">
+                  <p class="card-header-text-1 fw-medium text-dark text-decoration-underline">Complaints</p>
+                </div>
+                <div class="col-5 ps-2 text-end">
+                  <p class="card-header-text-2 fw-bold">{{ state.complaints.value }}kg</p>
+                </div>
+              </div>
+            </div>
+          </template>
+        </Timeline>
       </div>
       <div class="col-12">
         <div class="card rounded-4 p-3 h-100">
@@ -244,8 +325,6 @@
 
 <script>
 import moment from 'moment';
-import OrderAnalytics from '~/components/OrderAnalytics.vue';
-import Timeline2 from '~/components/Timeline2.vue';
 import { calculateGrowth, cancelledStatuses, deliveredStatuses, filterByStatuse, groupArrayByDate, inProgressStatuses, pendingStatuses } from '~/utils/utils';
 
 export default {

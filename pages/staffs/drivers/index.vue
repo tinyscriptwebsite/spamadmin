@@ -189,7 +189,7 @@
             <div>
               <span class="font-weight-bold grey--text">{{
                 item.workingArea?.length > 0 ? `${item.workingArea?.length}+` : 0
-                }}</span>
+              }}</span>
               <area-code-review :area="item.workingArea" :mapKey="`map${item._id}`" />
             </div>
           </template>

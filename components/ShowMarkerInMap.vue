@@ -1,12 +1,7 @@
 <template>
   <v-dialog v-model="dialog" max-width="450">
     <template v-slot:activator="{ on, attrs }">
-      <a
-        v-bind="attrs"
-        v-on="on"
-        class="text-link-2 text-blue-1 border-blue-1 map-toggler-1 mt-2 d-table"
-        >Show Map</a
-      >
+      <a v-bind="attrs" v-on="on" class="text-link-2 text-blue-1 border-blue-1 map-toggler-1 mt-2 d-table">Show Map</a>
     </template>
     <v-card rounded="xl" class="pa-4">
       <div class="charts-header mb-3">
