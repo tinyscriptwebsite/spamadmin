@@ -1,6 +1,14 @@
 <template>
     <div class="card rounded-4 p-3 h-100">
-        <p class="co-title-1 mb-3">Driver Details</p>
+        <div class="d-inline-flex gap-2 align-items-center justify-content-between">
+            <p class="co-title-1 mb-3">Driver Details</p>
+            <div class="col-md-6 text-end">
+                <a class="btn-bordered-1 me-2 d-inline-block" @click="$router.go(-1)"><i class="fas fa-times me-1"></i>
+                    Close</a>
+                <v-btn :loading="loading" large class="blue rounded-lg white--text" depressed @click="submit"><i
+                        class="fas fa-save me-1"></i> Save</v-btn>
+            </div>
+        </div>
         <div class="row">
             <div class="col-md-6">
                 <div class="form-group mb-3">
@@ -44,7 +52,7 @@
                         (e) => {
                             body.address = e;
                         }
-                    " />
+                    " @updateT="afterUpdateT" />
                 </div>
             </div>
             <div class="col-md-12">
@@ -64,7 +72,7 @@
             <div class="col-md-6">
                 <div class="form-group mb-3">
                     <label class="fw-medium opacity-50 mb-1" for="postalCode">Postal Code</label>
-                    <auto-complete-google id="postalCode" placeholder="Enter your zip code" @updateT="
+                    <auto-complete-google id="postalCode" placeholder="Enter your zip code" @update="
                         (e) => {
                             body.postalCode = e;
                         }
@@ -688,6 +696,11 @@ export default {
         };
     },
     methods: {
+        afterUpdateT(e) {
+            console.log(e);
+            this.body.city = e.city;
+            this.body.postalCode = e.name;
+        },
         convertTimeStringToNumber(timeString) {
             if (typeof timeString !== "string") {
                 throw new Error("Input must be a string");
@@ -749,6 +762,7 @@ export default {
                     this.loading = false;
                     if (response.data.status) {
                         this.dialog = false;
+                        this.$router.push("/staffs/drivers");
                         // location.reload(true);
                         this.$emit("update");
                     } else if (response.data.message) {

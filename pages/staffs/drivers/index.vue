@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="d-flex align-center justify-space-between mb-3">
-      <datepicker-component />
+      <datepicker-component @update="afterUpdateDate" />
       <div class="d-flex align-center justify-space-between">
         <user-selector />
         <v-divider vertical class="px-1" />
@@ -16,10 +16,11 @@
           <div class="card-header-1 row align-items-center">
             <p class="card-header-text-1 text-dark mb-2">Total Salary</p>
             <div class="card-header-img-holder col-6 d-inline-flex align-items-center">
-              <p class="title-1">${{ state.totalSalary.toLocaleString() }}</p>
+              <p class="title-1">${{ state?.totalSalary?.value || 0 }}</p>
             </div>
             <div class="card-header-cntnt-holder col-6 text-end">
-              <p class="card-header-text-2 text-green-1">+ 22%</p>
+              <p :class="`card-header-text-2 ${getGrowthColor(state?.totalSalary?.growth)}`">
+                {{ state?.totalSalary?.growth }}%</p>
             </div>
           </div>
           <div class="card-body-1 row">
@@ -41,10 +42,11 @@
           <div class="card-header-1 row align-items-center">
             <p class="card-header-text-1 text-dark mb-2">Total Order Delivered</p>
             <div class="card-header-img-holder col-6 d-inline-flex align-items-center">
-              <p class="title-1">9,825</p>
+              <p class="title-1">${{ state.totalOrderDeliverd?.value || 0 }}</p>
             </div>
             <div class="card-header-cntnt-holder col-6 text-end">
-              <p class="card-header-text-2 text-red-1">- 22%</p>
+              <p :class="`card-header-text-2 ${getGrowthColor(state?.totalOrderDeliverd?.growth)}`">
+                {{ state.totalOrderDeliverd?.growth }}%</p>
             </div>
           </div>
           <div class="card-body-1 row">
@@ -66,10 +68,11 @@
           <div class="card-header-1 row align-items-center">
             <p class="card-header-text-1 text-dark mb-2">Total Received Amount</p>
             <div class="card-header-img-holder col-6 d-inline-flex align-items-center">
-              <p class="title-1">$100</p>
+              <p class="title-1">${{ state.totalReceivable?.value || 0 }}</p>
             </div>
             <div class="card-header-cntnt-holder col-6 text-end">
-              <p class="card-header-text-2 text-green-1">+ 22%</p>
+              <p :class="`card-header-text-2 ${getGrowthColor(state.totalReceivable?.growth)}`">
+                {{ state.totalReceivable?.growth }}%</p>
             </div>
           </div>
           <div class="card-body-1 row">
@@ -91,10 +94,11 @@
           <div class="card-header-1 row align-items-center">
             <p class="card-header-text-1 text-dark mb-2">Product Quantity</p>
             <div class="card-header-img-holder col-6 d-inline-flex align-items-center">
-              <p class="title-1">980 kg</p>
+              <p class="title-1">${{ state.totalProductQuantity?.value || 0 }}</p>
             </div>
             <div class="card-header-cntnt-holder col-6 text-end">
-              <p class="card-header-text-2 text-green-1">+ 22%</p>
+              <p :class="`card-header-text-2 ${getGrowthColor(state.totalProductQuantity?.growth)}`">
+                {{ state.totalProductQuantity?.growth }}%</p>
             </div>
           </div>
           <div class="card-body-1 row">
@@ -174,9 +178,9 @@
           </div>
         </div>
 
-        <v-data-table :headers="headers" hide-default-footer :items="list" :items-per-page="20" :mobile-breakpoint="0"
-          class="elevation-0" :search="search" :page.sync="page" :loading="loading" item-key="_id"
-          @page-count="pageCount = $event">
+        <v-data-table :headers="headers" hide-default-footer :items="customerList" :items-per-page="20"
+          :mobile-breakpoint="0" class="elevation-0" :search="search" :page.sync="page" :loading="loading"
+          item-key="_id" @page-count="pageCount = $event">
           <template #[`item.delivered`]="{ item }"> {{ item.delivered }} gm </template>
           <template #[`item.revenue`]="{ item }"> ${{ item.revenue }} </template>
           <template #[`item.paidCollection`]="{ item }">
@@ -189,7 +193,7 @@
             <div>
               <span class="font-weight-bold grey--text">{{
                 item.workingArea?.length > 0 ? `${item.workingArea?.length}+` : 0
-                }}</span>
+              }}</span>
               <area-code-review :area="item.workingArea" :mapKey="`map${item._id}`" />
             </div>
           </template>
@@ -1287,6 +1291,8 @@
 </template>
 
 <script>
+import { calculateGrowth, deliveredStatuses, filterByStatuse, growthColor } from '~/utils/utils';
+
 export default {
   layout: "dashboard",
   beforeCreate() {
@@ -1295,15 +1301,6 @@ export default {
   head() {
     return {
       title: "Drivers",
-      script: [
-        {
-          src:
-            "https://maps.googleapis.com/maps/api/js?key=AIzaSyBexXVXQ0Y0FKNo8bxql4epvWZ20e4onWQ&libraries=places",
-          type: "text/javascript",
-          async: true,
-          defer: true,
-        },
-      ],
     };
   },
   data() {
@@ -1311,12 +1308,35 @@ export default {
       tabs: ["All", "Online", "Offline", "suspended"],
       querySwitch: 0,
       state: {
-        totalSalary: 0
+        totalSalary: {
+          value: 0,
+          growth: "",
+          timeline: []
+        },
+        totalOrderDeliverd: {
+          value: 0,
+          growth: "",
+          timeline: []
+        },
+        totalReceivable: {
+          value: 0,
+          growth: "",
+          timeline: []
+        },
+        totalProductQuantity: {
+          value: 0,
+          growth: "",
+          timeline: []
+        },
       },
       query: "",
       loading: false,
       search: "",
       list: [],
+      orderlist: [],
+      orderAllList: [],
+      customerList: [],
+      customerAllList: [],
       page: 1,
       limit: 500,
       pageCount: 0,
@@ -1399,9 +1419,6 @@ export default {
       ],
     };
   },
-  created() {
-    this.getData();
-  },
   watch: {
     querySwitch(newVal) {
       switch (newVal) {
@@ -1425,34 +1442,233 @@ export default {
     },
   },
   methods: {
-    getData() {
-      this.list = [];
-      this.loading = true;
-      this.$axios({
-        url: `/api/v1/customer/driver?page=${this.page}&limit=${this.limit}&deleted=false${this.query}`,
-        method: "get",
-      })
-        .then((response) => {
-          this.loading = false;
-          if (response.data.status) {
-            this.list = response.data.data;
-
-            const totalSalary = this.list.reduce(
-              (acc, doc) => acc + doc.salary,
-              0
-            );
-            this.state = {
-              totalSalary
-            }
-          } else if (response.data.message)
-            this.$root.Notification.error(response.data.message);
-        })
-        .catch((e) => {
-          this.loading = false;
-          if (e?.response?.data?.message)
-            this.$root.Notification.error(e.response.data.message);
-        });
+    getGrowthColor(value) {
+      return growthColor(value);
     },
+    afterUpdateDate(selectedDate) {
+      const end = new Date(selectedDate.end);
+      const originalStart = new Date(selectedDate.start);
+
+      // Save original range for later filtering
+      this.originalStart = new Date(originalStart);
+      this.originalEnd = new Date(end);
+      // Calculate duration (in days)
+      const durationInMs = end - originalStart;
+      const durationInDays = Math.ceil(durationInMs / (1000 * 60 * 60 * 24));
+
+      // Set 3x range
+      const newStart = new Date(end);
+      newStart.setDate(end.getDate() - durationInDays * 3);
+
+      newStart.setHours(0, 0, 0, 0);
+      end.setHours(23, 59, 59, 999);
+
+      this.start = newStart;
+      this.end = end;
+      this.getData();
+    },
+
+
+    getData: async function () {
+      if (process.client) {
+        try {
+          const { data } = await this.$axios.get(
+            `/api/v1/customer/driver?page=${this.page}&limit=${this.limit}&deleted=false${this.query}&createdAt[gte]=${this.start}&createdAt[lte]=${this.end}`
+          );
+          this.orderAllList = data?.data.orderDocs || []
+          this.customerAllList = data?.data.customerDocs || []
+          this.list = data.data?.customerDocs;
+          // Filter to show only orders within original selected range
+          const originalStart = new Date(this.originalStart);
+          const originalEnd = new Date(this.originalEnd);
+          originalStart.setHours(0, 0, 0, 0);
+          originalEnd.setHours(23, 59, 59, 999);
+
+          this.orderlist = this.orderAllList.filter(order => {
+            const createdAt = new Date(order.createdAt);
+            return createdAt >= originalStart && createdAt <= originalEnd;
+          });
+          this.customerList = this.customerAllList.filter(order => {
+            const createdAt = new Date(order.createdAt);
+            return createdAt >= originalStart && createdAt <= originalEnd;
+          })
+          // Filter data for the previous same-sized range
+          const previousStart = new Date(originalStart);
+          previousStart.setDate(originalStart.getDate() - (originalEnd - originalStart) / (1000 * 60 * 60 * 24));
+
+          const previousEnd = new Date(originalStart);
+          previousEnd.setDate(originalStart.getDate() - 1);
+          previousStart.setHours(0, 0, 0, 0);
+          previousEnd.setHours(23, 59, 59, 999);
+          const previousPeriodOrders = this.orderAllList.filter(order => {
+            const createdAt = new Date(order.createdAt);
+
+            return createdAt >= previousStart && createdAt <= previousEnd;
+          });
+          const previousPeriodCustomers = this.customerAllList.filter(order => {
+            const createdAt = new Date(order.createdAt);
+            return createdAt >= previousStart && createdAt <= previousEnd;
+          });
+          const sumByKey = (key, list) => list.reduce((total, date) => total + (date[key] || 0), 0);
+          const customers = this.customerList;
+          const orders = this.orderlist
+          const Receivable = filterByStatuse(deliveredStatuses, orders);
+          const orderDeliverd = filterByStatuse(deliveredStatuses, orders);
+
+          const Salary = sumByKey('salary', customers);
+          const OrderDeliverd = sumByKey('order', orderDeliverd);
+          const ReceivableAmount = sumByKey('receivedAmount', Receivable);
+          const ProductQuantity = sumByKey('orderQuantity', orders);
+
+          const prevReceivableList = filterByStatuse(deliveredStatuses, previousPeriodOrders);
+          const prevOrderDeliverdList = filterByStatuse(deliveredStatuses, previousPeriodOrders);
+
+          const prevTotalSalary = sumByKey('salary', previousPeriodCustomers);
+          const prevtotalOrderDeliverd = sumByKey('order', prevOrderDeliverdList);
+          const prevReceivable = sumByKey('receivedAmount', prevReceivableList);
+          const prevtotalProductQuantity = sumByKey('orderQuantity', previousPeriodOrders);
+
+          const SalaryGrowth = calculateGrowth(Salary, prevTotalSalary);
+          const OrderDeliverdGrowth = calculateGrowth(OrderDeliverd, prevtotalOrderDeliverd);
+          const receivableGrowth = calculateGrowth(ReceivableAmount, prevReceivable);
+          const ProductQuantityGrowth = calculateGrowth(ProductQuantity, prevtotalProductQuantity);
+
+          this.state = {
+            totalSalary: {
+              value: Salary,
+              growth: SalaryGrowth,
+            },
+            totalOrderDeliverd: {
+              value: OrderDeliverd,
+              growth: OrderDeliverdGrowth,
+            },
+            totalProductQuantity: {
+              value: ProductQuantity,
+              growth: ProductQuantityGrowth,
+            },
+            totalReceivable: {
+              value: ReceivableAmount,
+              growth: receivableGrowth,
+              // timeline: dateWiseReceivable.map((dateWiseOrder) => {
+              //   return {
+              //     first: dateWiseOrder.date, second: `$${dateWiseOrder.orders.reduce((total, order) => total + order.receivedAmount, 0)}`,
+              //     details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.client.fullName} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName}`, second: `$${order.receivedAmount}` } })
+              //   }
+              // }
+              // )
+            },
+
+          }
+
+
+
+
+
+        } catch (error) {
+          console.error('Failed to fetch finance chart data:', error);
+        }
+      }
+    }
+
+    // getData() {
+    //   this.list = [];
+    //   this.loading = true;
+    //   this.$axios({
+    //     url: `/api/v1/customer/driver?page=${this.page}&limit=${this.limit}&deleted=false${this.query}&createdAt[gte]=${this.start}&createdAt[lte]=${this.end}`,
+    //     method: "get",
+    //   })
+    //     .then((response) => {
+    //       this.loading = false;
+    //       if (response.data.status) {
+    //         const orders = response.data?.orderDocs || [];
+    //         const customers = response.data?.customerDocs || [];
+
+    //         // Store original lists
+    //         this.orderAllList = orders;
+    //         this.customerAllList = customers;
+    //         console.log("orders", orders, customers)
+    //         // Filter to show only orders within original selected range
+    //         const originalStart = new Date(this.originalStart);
+    //         const originalEnd = new Date(this.originalEnd);
+    //         originalStart.setHours(0, 0, 0, 0);
+    //         originalEnd.setHours(23, 59, 59, 999);
+
+    //         this.orderlist = this.orderAllList.filter(order => {
+    //           const createdAt = new Date(order.createdAt);
+    //           return createdAt >= originalStart && createdAt <= originalEnd;
+    //         });
+    //         this.customerList = this.customerAllList.filter(order => {
+    //           const createdAt = new Date(order.createdAt);
+    //           return createdAt >= originalStart && createdAt <= originalEnd;
+    //         });
+    //         // Filter data for the previous same-sized range
+    //         const previousStart = new Date(originalStart);
+    //         previousStart.setDate(originalStart.getDate() - (originalEnd - originalStart) / (1000 * 60 * 60 * 24));
+
+    //         const previousEnd = new Date(originalStart);
+    //         previousEnd.setDate(originalStart.getDate() - 1);
+    //         previousStart.setHours(0, 0, 0, 0);
+    //         previousEnd.setHours(23, 59, 59, 999);
+    //         const previousPeriodOrders = this.orderAllList.filter(order => {
+    //           const createdAt = new Date(order.createdAt);
+
+    //           return createdAt >= previousStart && createdAt <= previousEnd;
+    //         });
+    //         const previousPeriodCustomers = this.customerAllList.filter(order => {
+    //           const createdAt = new Date(order.createdAt);
+    //           return createdAt >= previousStart && createdAt <= previousEnd;
+    //         });
+
+
+
+    //         this.list = response.data.data?.customerDocs;
+
+    //         const totalSalary = this.list.reduce(
+    //           (acc, doc) => acc + doc.salary,
+    //           0
+    //         );
+    //         this.state = {
+    //           totalSalary
+    //         }
+    //       } else if (response.data.message)
+    //         this.$root.Notification.error(response.data.message);
+    //     })
+    //     .catch((e) => {
+    //       this.loading = false;
+    //       if (e?.response?.data?.message)
+    //         this.$root.Notification.error(e.response.data.message);
+    //     });
+    // },
   },
+  // methods: {
+  //   getData() {
+  //     this.list = [];
+  //     this.loading = true;
+  //     this.$axios({
+  //       url: `/api/v1/customer/driver?page=${this.page}&limit=${this.limit}&deleted=false${this.query}`,
+  //       method: "get",
+  //     })
+  //       .then((response) => {
+  //         this.loading = false;
+  //         if (response.data.status) {
+  //           this.list = response.data.data;
+
+  //           const totalSalary = this.list.reduce(
+  //             (acc, doc) => acc + doc.salary,
+  //             0
+  //           );
+  //           this.state = {
+  //             totalSalary
+  //           }
+  //         } else if (response.data.message)
+  //           this.$root.Notification.error(response.data.message);
+  //       })
+  //       .catch((e) => {
+  //         this.loading = false;
+  //         if (e?.response?.data?.message)
+  //           this.$root.Notification.error(e.response.data.message);
+  //       });
+  //   },
+  // },
 };
 </script>
