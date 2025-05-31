@@ -29,15 +29,6 @@ export const formatDateInput = (date) => {
   return `${year}-${month}-${day}`;
 };
 
-// export const calculateGrowth = (current, previous) => {
-//   const diff = current - previous;
-//   return diff > 0
-//     ? "+" + (Math.abs(diff) * 100).toFixed(0)
-//     : diff === 0
-//     ? "" + (Math.abs(diff) * 100).toFixed(0)
-//     : "-" + (Math.abs(diff) * 100).toFixed(0);
-// };
-
 export const calculateGrowth = (current, previous) => {
   if (!previous) return "0";
 
@@ -45,7 +36,6 @@ export const calculateGrowth = (current, previous) => {
   const sign = change >= 0 ? "+" : ""; // Add "+" for positive growth
   return `${sign}${change.toFixed(2)}`;
 };
-
 
 export function getDateRange(tab) {
   const now = new Date();
@@ -123,3 +113,7 @@ export const cancelledStatuses = [
 
 export const sumByKey = (key, list) =>
   list.reduce((total, order) => total + (order[key] || 0), 0);
+
+export const growthColor = (growth) => {
+  return String(growth).startsWith("-") ? "text-red-1" : "text-green-1";
+};

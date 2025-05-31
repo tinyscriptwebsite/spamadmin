@@ -32,7 +32,7 @@
                                                 {{ detail.first }}
                                             </p>
                                             <p class="pq-title-2 fw-semibold py-0 my-0 pr-4">
-                                                {{ detail.second }}
+                                                {{ detail.second || "" }}
                                             </p>
                                         </div>
                                     </div>
@@ -51,7 +51,6 @@ import { ref } from 'vue'
 
 const props = defineProps({
     title: String,
-    state: String,
     items: Array
 })
 

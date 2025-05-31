@@ -21,7 +21,7 @@
               <p class="title-1 ms-3">{{ state.client.value }}</p>
             </div>
             <div class="card-header-cntnt-holder col-6 text-end">
-              <p :class="`card-header-text-2 ${state.client.growth?.startsWith('-') ? 'text-red-1' : 'text-green-1'}`">
+              <p :class="`card-header-text-2 ${getGrowthColor(state?.client?.growth)}`">
                 {{ state.client.growth }}%</p>
             </div>
           </div>
@@ -51,8 +51,7 @@
               <p class="title-1 ms-3">{{ state.driver.value }}</p>
             </div>
             <div class="card-header-cntnt-holder col-6 text-end">
-              <p
-                :class="`card-header-text-2 ${state?.driver?.growth?.startsWith('-') ? 'text-red-1' : 'text-green-1'}`">
+              <p :class="`card-header-text-2 ${getGrowthColor(state?.driver?.growth)}`">
                 {{ state.driver.growth }}%</p>
             </div>
           </div>
@@ -82,8 +81,7 @@
               <p class="title-1 ms-3">{{ state.dispatcher.value }}</p>
             </div>
             <div class="card-header-cntnt-holder col-6 text-end">
-              <p
-                :class="`card-header-text-2 ${state?.dispatcher?.growth?.startsWith('-') ? 'text-red-1' : 'text-green-1'}`">
+              <p :class="`card-header-text-2 ${getGrowthColor(state?.dispatcher?.growth)}`">
                 {{ state.dispatcher.growth }}%</p>
             </div>
           </div>
@@ -113,8 +111,7 @@
               <p class="title-1 ms-3">{{ state.system.value }}</p>
             </div>
             <div class="card-header-cntnt-holder col-6 text-end">
-              <p
-                :class="`card-header-text-2 ${state?.system?.growth?.startsWith('-') ? 'text-red-1' : 'text-green-1'}`">
+              <p :class="`card-header-text-2 ${getGrowthColor(state?.system?.growth)}`">
                 {{ state.system.growth }}%</p>
             </div>
           </div>
@@ -228,7 +225,7 @@
 
 <script>
 import { EOrderStatus } from '~/utils/tyeps';
-import { calculateGrowth, filterByStatuse, groupArrayByDate } from '~/utils/utils';
+import { calculateGrowth, filterByStatuse, groupArrayByDate, growthColor } from '~/utils/utils';
 
 export default {
   layout: "dashboard",
@@ -445,6 +442,9 @@ export default {
       this.start = newStart;
       this.end = end;
       this.getData();
+    },
+    getGrowthColor(value) {
+      return growthColor(value);
     },
     getData() {
       this.list = [];

@@ -5,7 +5,9 @@
       <div class="d-flex align-center justify-space-between">
         <user-selector />
         <v-divider vertical class="px-1" />
-        <add-driver @update="getData" />
+        <!-- <add-driver @update="getData" /> -->
+        <nuxt-link to="/staffs/drivers/adddriver"
+          class="btn-blue-1 text-decoration-none d-table ms-auto white--text">Add Driver</nuxt-link>
       </div>
     </div>
     <div class="row gx-3">
@@ -187,7 +189,7 @@
             <div>
               <span class="font-weight-bold grey--text">{{
                 item.workingArea?.length > 0 ? `${item.workingArea?.length}+` : 0
-              }}</span>
+                }}</span>
               <area-code-review :area="item.workingArea" :mapKey="`map${item._id}`" />
             </div>
           </template>

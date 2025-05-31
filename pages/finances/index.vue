@@ -26,8 +26,7 @@
               <p class="title-1">${{ state.totalReceivable.value || 0 }}</p>
             </div>
             <div class="col-6 text-end">
-              <p
-                :class="`card-header-text-2 ${state?.totalReceivable?.growth?.startsWith('-') ? 'text-red-1' : 'text-green-1'}`">
+              <p :class="`card-header-text-2 ${getGrowthColor(state.totalReceivable.growth)}`">
                 {{ state.totalReceivable.growth }}%</p>
             </div>
           </div>
@@ -49,8 +48,7 @@
               <p class="title-1">${{ state.totalExpenses?.value || 0 }}</p>
             </div>
             <div class="col-6 text-end">
-              <p
-                :class="`card-header-text-2 ${state?.totalExpenses?.growth?.startsWith('-') ? 'text-red-1' : 'text-green-1'}`">
+              <p :class="`card-header-text-2 ${getGrowthColor(state?.totalExpenses?.growth)}`">
                 {{ state?.totalExpenses.growth }}%</p>
             </div>
           </div>
@@ -72,8 +70,7 @@
               <p class="title-1">${{ state.totalGrossProfit?.value || 0 }}</p>
             </div>
             <div class="col-6 text-end">
-              <p
-                :class="`card-header-text-2 ${state?.totalGrossProfit?.growth?.startsWith('-') ? 'text-red-1' : 'text-green-1'}`">
+              <p :class="`card-header-text-2 ${getGrowthColor(state?.totalGrossProfit?.growth)}`">
                 {{ state?.totalGrossProfit.growth }}%</p>
             </div>
           </div>
@@ -454,7 +451,7 @@ export default {
 <script>
 import { ref } from 'vue';
 import Timeline2 from '~/components/Timeline2.vue';
-import { calculateGrowth, deliveredStatuses, filterByStatuse, groupArrayByDate } from '~/utils/utils';
+import { calculateGrowth, deliveredStatuses, filterByStatuse, groupArrayByDate, growthColor } from '~/utils/utils';
 
 export default {
   components: { Timeline2 },
@@ -678,43 +675,9 @@ export default {
     this.$store.commit('page/updateTitle', 'Finances');
   },
   methods: {
-    // Define the afterUpdateDate method to capture the selected date
-    // afterUpdateDate: async function (selectedDate) {
-    //   console.log('Selected date:', selectedDate, selectedDate?.flag);
-
-    //   // Assuming selectedDate is a string or Date object, format it accordingly.
-    //   // const formattedDate = new Date(selectedDate); // convert to Date object if needed
-    //   // console.log(formattedDate)
-    //   // Assuming you want to create a start and end date for the selected date:
-    //   const start = new Date(selectedDate.start);
-    //   const end = new Date(selectedDate.end);
-    //   const flag = selectedDate?.flag || "";
-    //   // Set the start and end dates
-    //   start.setHours(0, 0, 0, 0); // Set start time to midnight (00:00)
-    //   end.setHours(23, 59, 59, 999); // Set end time to 23:59:59 (last moment of the day)
-
-    //   // Format the dates into YYYY-MM-DD format
-    //   this.start = this.formatDate(start);
-    //   this.end = this.formatDate(end);
-    //   // You can now use startDate and endDate in your component or send them to the backend
-    //   if (process.client) {
-    //     const ApexCharts = require('apexcharts');
-    //     try {
-    //       const { data } = await this.$axios.get(`/api/v1/finances?start=${this.start}&end=${this.end}&flag=${flag}`,);
-    //       this.finance = data?.data
-    //       this.financechart1options.series = this.financechart1options.series;
-    //       this.financechart1options.xaxis.categories = this.financechart1options.xaxis.categories
-
-    //       this.financechart1 = new ApexCharts(
-    //         document.querySelector('#financechart1'),
-    //         this.financechart1options
-    //       );
-    //       this.financechart1.render();
-    //     } catch (error) {
-    //       console.error('Failed to fetch finance chart data:', error);
-    //     }
-    //   }
-    // },
+    getGrowthColor(value) {
+      return growthColor(value);
+    },
     afterUpdateDate(selectedDate) {
       const end = new Date(selectedDate.end);
       const originalStart = new Date(selectedDate.start);
@@ -884,7 +847,7 @@ export default {
                     0
                   )}`,
                   details: dateWiseOrder.orders.map((order) => {
-                    const name = order?.product?.name || order?.customer?.fullName || 'N/A';
+                    const name = order?.product?.name || order?.customer?.fullName || order.tag || 'N/A';
                     const amount = order.amount ?? order.stockCost ?? 0;
 
                     return {
