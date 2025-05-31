@@ -29,10 +29,7 @@
                 data-id="#ts-timeline"><i class="fas fa-eye me-1"></i> View</a>
             </div>
             <div class="col-6 text-end">
-              <a href="javascript:" class="text-link-1 opacity-75 ao-analytics-opener border-0" data-id="#ts-charts"><i
-                  class="fas fa-chart-simple me-1"></i>
-                Analytics
-              </a>
+              <ReusableAnalytics title="Total Salary" :data="customerList" calcKey="salary" />
             </div>
           </div>
         </div>
@@ -55,10 +52,7 @@
                 data-id="#to-timeline"><i class="fas fa-eye me-1"></i> View</a>
             </div>
             <div class="col-6 text-end">
-              <a href="javascript:" class="text-link-1 opacity-75 ao-analytics-opener border-0" data-id="#to-charts"><i
-                  class="fas fa-chart-simple me-1"></i>
-                Analytics
-              </a>
+              <ReusableAnalytics title="Total Order Delivered" :data="analytics" calcKey="order" />
             </div>
           </div>
         </div>
@@ -1291,6 +1285,7 @@
 </template>
 
 <script>
+import ReusableAnalytics from '~/components/ReusableAnalytics.vue';
 import { calculateGrowth, deliveredStatuses, filterByStatuse, growthColor } from '~/utils/utils';
 
 export default {
@@ -1337,6 +1332,7 @@ export default {
       orderAllList: [],
       customerList: [],
       customerAllList: [],
+      analytics: [],
       page: 1,
       limit: 500,
       pageCount: 0,
@@ -1514,7 +1510,7 @@ export default {
           const orders = this.orderlist
           const Receivable = filterByStatuse(deliveredStatuses, orders);
           const orderDeliverd = filterByStatuse(deliveredStatuses, orders);
-
+          this.analytics = Receivable
           const Salary = sumByKey('salary', customers);
           const OrderDeliverd = sumByKey('order', orderDeliverd);
           const ReceivableAmount = sumByKey('receivedAmount', Receivable);
