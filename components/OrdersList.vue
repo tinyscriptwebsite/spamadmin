@@ -47,8 +47,12 @@
             <cancel-order v-if="
               !item.status.includes('CANCELLED') && !item.status.includes('DELIVERED')
             " :id="item._id" @update="afterCancelOrder" />
-            <v-btn outlined large disabled depressed v-if="item.status.includes('PENDING_ORDER')"
-              class="btn-blue-bordered-1 d-inline-block co-slider-opener mx-1">Edit Order</v-btn>
+            <EditOrder>
+              <template #trigger="{ openDrawer }">
+                <v-btn @click="openDrawer" outlined large v-if="item.status.includes('PENDING_ORDER')"
+                  class="btn-blue-bordered-1 d-inline-block co-slider-opener mx-1">Edit Order</v-btn>
+              </template>
+            </EditOrder>
             <reorder v-if="
               item.status.includes('DELIVERED') &&
               item.client &&
@@ -127,11 +131,8 @@
                   <td>
                     <nuxt-link v-if="item.driver" :to="'/staffs/drivers/details/' + item.driver?._id"
                       class="text-decoration-none order-id-text-1 d-block">{{ item.driver?.fullName }}</nuxt-link>
-                    <!-- <a
-                      class="badge badge-red-2 text-decoration-none mt-1 red white--text"
-                      data-id="#blocked-list"
-                      ><i class="fas fa-ban me-1"></i> Blocked</a
-                    > -->
+                    <a v-if="item.driver.blocked" class="badge badge-red-2 text-decoration-none mt-1 red white--text"
+                      data-id="#blocked-list"><i class="fas fa-ban me-1"></i> Blocked</a>
                   </td>
                   <td>{{ item.product?.name }}</td>
                   <td class="dt-type-numeric">${{ item.orderAmount }}</td>
@@ -168,7 +169,7 @@
             <div class="row g-2 mt-0">
               <div class="col-3">
                 <div class="card shadow-none border-light-2 py-2 px-3">
-                  <p class="card-header-text-1 fw-medium">Order Quantity</p>
+                  <p class="card-header-text-1 fw-medium">Sold Quantity</p>
                   <p class="card-header-text-2">{{ item.orderQuantity * 1000 }}gm</p>
                 </div>
               </div>
@@ -226,11 +227,11 @@
               </div>
             </div>
             <!-- "destinationLocation": {
-                "type": "Point",
-                "coordinates": [
-                    -79.5668412,
-                    43.5696565
-                ]
+            "type": "Point",
+            "coordinates": [
+            -79.5668412,
+            43.5696565
+            ]
             }, -->
             <show-marker-in-map v-if="item.destinationLocation.coordinates.length" :locations="[
               {
@@ -248,6 +249,8 @@
 </template>
 
 <script>
+import EditOrder from './EditOrder.vue';
+
 export default {
   props: {
     showFilter: {
@@ -258,21 +261,11 @@ export default {
       type: String,
       default: "",
     },
-    start: {
+    originalEnd: {
       type: Date,
-      default: "",
-    },
-    end: {
-      type: Date,
-      default: "",
     },
     originalStart: {
       type: Date,
-      default: "",
-    },
-    originalEnd: {
-      type: Date,
-      default: "",
     },
   },
   data() {
@@ -285,17 +278,8 @@ export default {
     };
   },
   watch: {
-    search(newVal) { },
     defaultQuery(newVal) {
       this.getData();
-    },
-    start(newVal) {
-    },
-    end(newVal) {
-    },
-    originalStart(newVal) {
-    },
-    originalEnd(newVal) {
     },
   },
   computed: {
@@ -308,7 +292,6 @@ export default {
     },
   },
   mounted() {
-    // this.addGoogleMapScript();
     this.getData();
   },
   methods: {
@@ -327,14 +310,6 @@ export default {
       } else this.orderStatusQuery = `&status=${newVal}`;
       this.getData();
     },
-    // addGoogleMapScript() {
-    //   if (!window.google || !window.google.maps) {
-    //     var script = document.createElement("script");
-    //     script.src =
-    //       "https://maps.googleapis.com/maps/api/js?key=AIzaSyBexXVXQ0Y0FKNo8bxql4epvWZ20e4onWQ";
-    //     document.head.appendChild(script);
-    //   }
-    // },
     getData() {
       this.loading = true;
       this.$axios({
@@ -345,7 +320,6 @@ export default {
           this.loading = false;
           if (response.data.status) {
             this.allList = response.data.data;
-
             // Filter to show only orders within original selected range
             const originalStart = new Date(this.originalStart);
             const originalEnd = new Date(this.originalEnd);

@@ -31,8 +31,7 @@
         </Timeline>
       </div>
       <div class="col-6 text-end">
-        <a href="javascript:" class="text-link-1 opacity-75 ao-analytics-opener" data-id="#os-charts"><i
-            class="fas fa-chart-simple me-1"></i> Analytics</a>
+        <ClientAnalytics id="ao-pending" :title="`${title}`" :data="list" statusType="Created At" />
       </div>
     </div>
   </div>
@@ -41,6 +40,7 @@
 <script>
 import { calculateGrowth, groupArrayByDate, growthColor } from '~/utils/utils';
 import Timeline from './Timeline.vue';
+import moment from 'moment';
 
 export default {
   props: {
@@ -140,22 +140,16 @@ export default {
             });
 
             const dateWiseClients = groupArrayByDate(this.list);
-
             this.state = {
               count: this.list.length,
               growth: calculateGrowth(this.list.length, previousPeriodClients.length),
-              timline: dateWiseClients.map((item) => {
+              timeline: dateWiseClients.map((dateWiseOrder) => {
                 return {
-                  first: item.date,
-                  second: item.orders.length,
-                  details: item.orders.map((order) => {
-                    const first = `${order.fullName} - onboard - at ${order.createdAt} by ${order?.creator?.fullName || "N/A"}`
-                    console.log(first, this.title)
-                    return { first }
-                  })
+                  first: dateWiseOrder.date, second: dateWiseOrder.orders.length,
+                  details: dateWiseOrder.orders.map((order) => { return { first: `${order.fullName} - onboard at - ${moment(order.createdAt).format("hh:mma")} by ${order?.creator?.fullName || "N/A"}` } })
                 }
               }),
-              analytics: response.data.analytics
+              analytics: dateWiseClients
             }
 
           } else if (response.data.message)
