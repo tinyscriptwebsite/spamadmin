@@ -282,7 +282,7 @@ export default {
               this.map.fitBounds(this.postalCodePolygon.getBounds());
               this.map.setZoom(17);
             } catch (error) {
-              console.log(error);
+              // console.log(error);
             }
           }
         }
@@ -317,7 +317,7 @@ export default {
               this.map.fitBounds(this.cityPolygon.getBounds());
               this.map.setZoom(17);
             } catch (error) {
-              console.log(error);
+              // console.log(error);
             }
           }
         }

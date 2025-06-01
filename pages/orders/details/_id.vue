@@ -49,8 +49,7 @@
                 <p class="title-1">{{ state.totalOrders.value }}</p>
               </div>
               <div class="col-lg-4 text-end">
-                <p
-                  :class="`card-header-text-2 ${state.totalOrders.growth?.startsWith('-') ? 'text-red-1' : 'text-green-1'}`">
+                <p :class="`card-header-text-2 ${getGrowthColor(state.totalOrders.growth)}`">
                   {{ state.totalOrders.growth }}%</p>
               </div>
             </div>
@@ -64,8 +63,7 @@
                 <p class="title-1">${{ state.totalSpending.value }}</p>
               </div>
               <div class="col-lg-4 text-end">
-                <p
-                  :class="`card-header-text-2 ${state.totalSpending.growth?.startsWith('-') ? 'text-red-1' : 'text-green-1'}`">
+                <p :class="`card-header-text-2 ${getGrowthColor(state.totalSpending.growth)}`">
                   {{ state.totalSpending.growth }}%</p>
               </div>
             </div>
@@ -79,8 +77,7 @@
                 <p class="title-1">{{ state.totalQuantity.value }}kg</p>
               </div>
               <div class="col-lg-4 text-end">
-                <p
-                  :class="`card-header-text-2 ${state.totalQuantity.growth?.startsWith('-') ? 'text-red-1' : 'text-green-1'}`">
+                <p :class="`card-header-text-2 ${getGrowthColor(state.totalQuantity.growth)}`">
                   {{ state.totalQuantity.growth }}%</p>
               </div>
             </div>
@@ -94,8 +91,7 @@
                 <p class="title-1">${{ state.unpaidCollection.value }}</p>
               </div>
               <div class="col-lg-4 text-end">
-                <p
-                  :class="`card-header-text-2 ${state.unpaidCollection.growth?.startsWith('-') ? 'text-red-1' : 'text-green-1'}`">
+                <p :class="`card-header-text-2 ${getGrowthColor(state.unpaidCollection.growth)}`">
                   {{ state.unpaidCollection.growth }}%</p>
               </div>
             </div>
@@ -109,8 +105,7 @@
                 <p class="title-1">${{ state.paidCollection.value }}</p>
               </div>
               <div class="col-lg-4 text-end">
-                <p
-                  :class="`card-header-text-2 ${state.paidCollection.growth?.startsWith('-') ? 'text-red-1' : 'text-green-1'}`">
+                <p :class="`card-header-text-2 ${getGrowthColor(state.paidCollection.growth)}`">
                   {{ state.paidCollection.growth }}%</p>
               </div>
             </div>
@@ -124,8 +119,7 @@
                 <p class="title-1">{{ state.cancelOrders.value }}</p>
               </div>
               <div class="col-lg-4 text-end">
-                <p
-                  :class="`card-header-text-2 ${state.cancelOrders.growth?.startsWith('-') ? 'text-red-1' : 'text-green-1'}`">
+                <p :class="`card-header-text-2 ${getGrowthColor(state.cancelOrders.growth)}`">
                   {{ state.cancelOrders.growth }}%</p>
               </div>
             </div>
@@ -442,6 +436,9 @@ export default {
     this.loadData();
   },
   methods: {
+    getGrowthColor(value) {
+      return calculateGrowth(value);
+    },
     afterUpdateDate(selectedDate) {
       const end = new Date(selectedDate.end);
       const originalStart = new Date(selectedDate.start);

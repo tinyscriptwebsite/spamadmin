@@ -231,7 +231,7 @@ export default {
     },
   },
   mounted() {
-    console.log('Reactive date: fgfgf', this.getDate()); // Call the function
+    // console.log('Reactive date: fgfgf', this.getDate()); // Call the function
     this.afterUpdateDate()
   },
   watch: {

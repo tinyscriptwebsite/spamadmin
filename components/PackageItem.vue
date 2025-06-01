@@ -86,7 +86,7 @@ export default {
       } else if (unit === "gm") {
         this.body.value = value * 1000;
       } else {
-        console.log("invalid unit");
+        // console.log("invalid unit");
       }
     },
 
@@ -122,7 +122,7 @@ export default {
     calculatePacks(weightPerPack) {
       let wpp = weightPerPack;
       if (this.unit === "kg") wpp = weightPerPack * 1000;
-      // console.log(this.totalWeight, wpp, this.unit);
+      // // console.log(this.totalWeight, wpp, this.unit);
       switch (this.unit) {
         case "gm":
           return Math.floor(this.totalWeight / wpp);

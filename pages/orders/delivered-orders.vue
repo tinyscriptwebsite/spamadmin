@@ -22,7 +22,7 @@
             </div>
             <div class="card-header-cntnt-holder col-6 text-end">
               <p
-                :class="`card-header-text-2 ${state.delivered.growth?.startsWith('-') ? 'text-red-1' : 'text-green-1'}`">
+                :class="`card-header-text-2 ${getGrowthColor(state.delivered.growth)}`">
                 {{ state.delivered.growth }}%</p>
             </div>
           </div>
@@ -51,7 +51,7 @@
               <p class="title-1 ms-3">{{ state.delay.value }}</p>
             </div>
             <div class="card-header-cntnt-holder col-6 text-end">
-              <p :class="`card-header-text-2 ${state?.delay?.growth?.startsWith('-') ? 'text-red-1' : 'text-green-1'}`">
+              <p :class="`card-header-text-2 ${getGrowthColor(state?.delay?.growth)}`">
                 {{ state.delay.growth }}%</p>
             </div>
           </div>
@@ -81,7 +81,7 @@
             </div>
             <div class="card-header-cntnt-holder col-6 text-end">
               <p
-                :class="`card-header-text-2 ${state?.rollOver?.growth?.startsWith('-') ? 'text-red-1' : 'text-green-1'}`">
+                :class="`card-header-text-2 ${getGrowthColor(state?.rollOver?.growth)}`">
                 {{ state.rollOver.growth }}%</p>
             </div>
           </div>
@@ -194,7 +194,7 @@
 
 <script>
 import { EOrderStatus } from '~/utils/tyeps';
-import { calculateGrowth, filterByStatuse, groupArrayByDate } from '~/utils/utils';
+import { calculateGrowth, filterByStatuse, groupArrayByDate, growthColor } from '~/utils/utils';
 
 export default {
   layout: "dashboard",
@@ -403,6 +403,9 @@ export default {
       this.start = newStart;
       this.end = end;
       this.getData();
+    },
+    getGrowthColor(value) {
+      return growthColor(value);
     },
     getData() {
       this.list = [];

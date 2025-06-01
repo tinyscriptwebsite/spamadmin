@@ -234,7 +234,7 @@ export default {
     },
   },
   mounted() {
-    console.log('Reactive date: fgfgf', this.getDate()); // Call the function
+    // console.log('Reactive date: fgfgf', this.getDate()); // Call the function
     this.afterUpdateDate()
   },
   watch: {
@@ -306,7 +306,7 @@ export default {
               const createdAt = new Date(product.createdAt);
               return createdAt >= originalStart && createdAt <= originalEnd;
             });
-            console.log(this.productsList);
+            // console.log(this.productsList);
             // Filter data for the previous same-sized range
             const previousStart = new Date(originalStart);
             previousStart.setDate(originalStart.getDate() - (originalEnd - originalStart) / (1000 * 60 * 60 * 24));

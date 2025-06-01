@@ -1582,7 +1582,7 @@ export default {
     //         // Store original lists
     //         this.orderAllList = orders;
     //         this.customerAllList = customers;
-    //         console.log("orders", orders, customers)
+    //         // console.log("orders", orders, customers)
     //         // Filter to show only orders within original selected range
     //         const originalStart = new Date(this.originalStart);
     //         const originalEnd = new Date(this.originalEnd);

@@ -35,7 +35,7 @@ export default {
   },
   watch: {
     text(newVal) {
-      console.log(newVal);
+      // console.log(newVal);
       if (newVal) this.$emit("update", newVal);
     },
     defaultValue(newVal) {
@@ -61,14 +61,14 @@ export default {
       const autocompleteAddress = new google.maps.places.Autocomplete(inputField, {
         language: "en",
       });
-      console.log(autocompleteAddress);
+      // console.log(autocompleteAddress);
       autocompleteAddress.setFields(this.fields);
 
       autocompleteAddress.addListener("place_changed", () => {
         const place = autocompleteAddress.getPlace();
-        // console.log(place);
+        // // console.log(place);
         if (place && place.formatted_address) this.text = place.formatted_address;
-        console.log(place);
+        // console.log(place);
         this.$emit("updateT", {
           name: place.name,
           address: place.formatted_address,

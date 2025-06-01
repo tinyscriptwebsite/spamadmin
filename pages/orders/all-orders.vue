@@ -21,8 +21,7 @@
             </div>
             <div class="card-header-cntnt-holder col-9 text-end">
               <p class="title-1">{{ state.delivered.value }}</p>
-              <p
-                :class="`card-header-text-2 ${state?.delivered?.growth?.startsWith('-') ? 'text-red-1' : 'text-green-1'}`">
+              <p :class="`card-header-text-2 ${getGrowthColor(state?.delivered?.growth)}`">
                 {{ state.delivered.growth }}%</p>
             </div>
           </div>
@@ -48,8 +47,7 @@
             </div>
             <div class="card-header-cntnt-holder col-9 text-end">
               <p class="title-1">{{ state.pending.value }}</p>
-              <p
-                :class="`card-header-text-2 ${state?.pending?.growth?.startsWith('-') ? 'text-red-1' : 'text-green-1'}`">
+              <p :class="`card-header-text-2 ${getGrowthColor(state?.pending?.growth)}`">
                 {{ state.pending.growth }}%</p>
             </div>
           </div>
@@ -75,8 +73,7 @@
             </div>
             <div class="card-header-cntnt-holder col-9 text-end">
               <p class="title-1">{{ state.inProgress.value }}</p>
-              <p
-                :class="`card-header-text-2 ${state?.inProgress?.growth?.startsWith('-') ? 'text-red-1' : 'text-green-1'}`">
+              <p :class="`card-header-text-2 ${getGrowthColor(state?.inProgress?.growth)}`">
                 {{ state.inProgress.growth }}%</p>
             </div>
           </div>
@@ -103,8 +100,7 @@
             </div>
             <div class="card-header-cntnt-holder col-9 text-end">
               <p class="title-1">{{ state.cancle.value }}</p>
-              <p
-                :class="`card-header-text-2 ${state?.cancle?.growth?.startsWith('-') ? 'text-red-1' : 'text-green-1'}`">
+              <p :class="`card-header-text-2 ${getGrowthColor(state?.cancle?.growth)}`">
                 {{ state.cancle.growth }}%</p>
             </div>
           </div>
@@ -325,7 +321,7 @@
 
 <script>
 import moment from 'moment';
-import { calculateGrowth, cancelledStatuses, deliveredStatuses, filterByStatuse, groupArrayByDate, inProgressStatuses, pendingStatuses } from '~/utils/utils';
+import { calculateGrowth, cancelledStatuses, deliveredStatuses, filterByStatuse, groupArrayByDate, growthColor, inProgressStatuses, pendingStatuses } from '~/utils/utils';
 
 export default {
   layout: "dashboard",
@@ -538,6 +534,9 @@ export default {
   methods: {
     afterCreateNewOrder() {
       this.getData();
+    },
+    getGrowthColor(value) {
+      return growthColor(value);
     },
     afterSelectOrderStatus(newVal) {
       if (newVal === "") {

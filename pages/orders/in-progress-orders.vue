@@ -22,7 +22,7 @@
             </div>
             <div class="card-header-cntnt-holder col-6 text-end">
               <p
-                :class="`card-header-text-2 ${state?.inProgress?.growth?.startsWith('-') ? 'text-red-1' : 'text-green-1'}`">
+                :class="`card-header-text-2 ${getGrowthColor(state?.inProgress?.growth)}`">
                 {{ state.inProgress.growth }}%</p>
             </div>
           </div>
@@ -52,7 +52,7 @@
               <p class="title-1 ms-3">{{ state.delay.value }}</p>
             </div>
             <div class="card-header-cntnt-holder col-6 text-end">
-              <p :class="`card-header-text-2 ${state?.delay?.growth?.startsWith('-') ? 'text-red-1' : 'text-green-1'}`">
+              <p :class="`card-header-text-2 ${getGrowthColor(state?.delay?.growth)}`">
                 {{ state.delay.growth }}%</p>
             </div>
           </div>
@@ -84,7 +84,7 @@
             </div>
             <div class="card-header-cntnt-holder col-6 text-end">
               <p
-                :class="`card-header-text-2 ${state?.collection?.growth?.startsWith('-') ? 'text-red-1' : 'text-green-1'}`">
+                :class="`card-header-text-2 ${getGrowthColor(state?.collection?.growth)}`">
                 {{ state.collection.growth }}%</p>
             </div>
           </div>
@@ -115,7 +115,7 @@
             </div>
             <div class="card-header-cntnt-holder col-6 text-end">
               <p
-                :class="`card-header-text-2 ${state?.rollOver?.growth?.startsWith('-') ? 'text-red-1' : 'text-green-1'}`">
+                :class="`card-header-text-2 ${getGrowthColor(state?.rollOver?.growth)}`">
                 {{ state.rollOver.growth }}%</p>
             </div>
           </div>
@@ -229,7 +229,7 @@
 
 <script>
 import { EOrderStatus } from '~/utils/tyeps';
-import { calculateGrowth, filterByStatuse, groupArrayByDate } from '~/utils/utils';
+import { calculateGrowth, filterByStatuse, groupArrayByDate, growthColor } from '~/utils/utils';
 
 export default {
   layout: "dashboard",
@@ -428,6 +428,9 @@ export default {
     },
   },
   methods: {
+    getGrowthColor(value) {
+      return growthColor(value);
+    },
     afterUpdateDate(selectedDate) {
       const end = new Date(selectedDate.end);
       const originalStart = new Date(selectedDate.start);

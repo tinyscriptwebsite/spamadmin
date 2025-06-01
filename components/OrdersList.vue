@@ -47,7 +47,7 @@
             <cancel-order v-if="
               !item.status.includes('CANCELLED') && !item.status.includes('DELIVERED')
             " :id="item._id" @update="afterCancelOrder" />
-            <EditOrder>
+            <EditOrder v-if="item.status.includes('PENDING_ORDER')" :id="item._id">
               <template #trigger="{ openDrawer }">
                 <v-btn @click="openDrawer" outlined large v-if="item.status.includes('PENDING_ORDER')"
                   class="btn-blue-bordered-1 d-inline-block co-slider-opener mx-1">Edit Order</v-btn>

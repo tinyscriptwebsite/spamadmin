@@ -34,7 +34,7 @@ export const calculateGrowth = (current, previous) => {
 
   const change = ((current - previous) / Math.abs(previous)) * 100;
   const sign = change >= 0 ? "+" : ""; // Add "+" for positive growth
-  return `${sign}${change.toFixed(2)}`;
+  return `${sign}${change.toFixed(0)}`;
 };
 
 export function getDateRange(tab) {

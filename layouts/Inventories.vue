@@ -30,8 +30,7 @@
                                     ${{ state.purchasedCost.value }}
                                 </p>
                             </div>
-                            <div :class="`col-3 text-center p-0 ${state?.purchasedCost?.growth?.startsWith('-')
-                                ? '!text-red-1' : 'text-green-1'}`">
+                            <div :class="`col-3 text-center p-0 ${getGrowthColor(state?.purchasedCost?.growth)}`">
                                 <p class="card-header-text-2">
                                     {{ state.purchasedCost.growth }}%
                                 </p>
@@ -63,8 +62,7 @@
                                     {{ state.purchasedQuantity.value }}kg
                                 </p>
                             </div>
-                            <div :class="`col-3 text-center p-0 ${state?.purchasedQuantity?.growth?.startsWith('-')
-                                ? 'text-red-1' : 'text-green-1'}`">
+                            <div :class="`col-3 text-center p-0 ${getGrowthColor(state?.purchasedQuantity?.growth)}`">
                                 <p class="card-header-text-2">
                                     {{ state.purchasedQuantity.growth }}%
                                 </p>
@@ -95,8 +93,7 @@
                                     ${{ state.SoldCost.value }}
                                 </p>
                             </div>
-                            <div :class="`col-3 text-center p-0 ${state?.SoldCost?.growth?.startsWith('-')
-                                ? 'text-red-1' : 'text-green-1'}`">
+                            <div :class="`col-3 text-center p-0 ${getGrowthColor(state?.SoldCost?.growth)}`">
                                 <p class=" card-header-text-2">
                                     {{ state.SoldCost.growth }}%
                                 </p>
@@ -127,8 +124,7 @@
                                     {{ state.SoldQuantity.value }} kg
                                 </p>
                             </div>
-                            <div :class="`col-3 text-center p-0 ${state?.SoldQuantity?.growth?.startsWith('-')
-                                ? 'text-red-1' : 'text-green-1'}`">
+                            <div :class="`col-3 text-center p-0 ${getGrowthColor(state?.SoldQuantity?.growth)}`">
                                 <p class="card-header-text-2">
                                     {{ state.SoldQuantity.growth }}%
                                 </p>
@@ -147,7 +143,7 @@
 import AddInventory from "~/components/AddInventory.vue";
 import InventoryReport from "~/components/InventoryReport.vue";
 import Dashboard from "~/components/DashboardWrapper.vue";
-import { calculateGrowth, groupArrayByDate } from "~/utils/utils";
+import { calculateGrowth, groupArrayByDate, growthColor } from "~/utils/utils";
 import moment from "moment";
 
 export default {
@@ -193,6 +189,9 @@ export default {
         }
     },
     methods: {
+        getGrowthColor(value) {
+            return growthColor(value);
+        },
         afterUpdateDate(selectedDate) {
             this.date = selectedDate;
             const end = new Date(selectedDate.end);

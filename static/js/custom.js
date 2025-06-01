@@ -70,7 +70,7 @@ customscrollbar();
 
 // notification slider
 $(document).on("click", ".noti-opener", function (event) {
-  console.log("clicked");
+  // console.log("clicked");
   event.stopPropagation();
   $(".crm-right-area").addClass("overflow-hidden");
   $(".noti-slider").addClass("active");
