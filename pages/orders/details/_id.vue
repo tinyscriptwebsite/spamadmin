@@ -74,7 +74,7 @@
             <p class="card-header-text-1 text-dark mb-1">Total Quantity</p>
             <div class="row align-items-end">
               <div class="col-lg-8">
-                <p class="title-1">{{ state.totalQuantity.value }}kg</p>
+                <p class="title-1">{{ state.totalQuantity.value / 1000 }}kg</p>
               </div>
               <div class="col-lg-4 text-end">
                 <p :class="`card-header-text-2 ${getGrowthColor(state.totalQuantity.growth)}`">
@@ -268,7 +268,7 @@
                       </td>
                       <td>{{ data?.product?.name }}</td>
                       <td class="dt-type-numeric">${{ data?.orderAmount }}</td>
-                      <td>{{ data?.orderQuantity * 1000 }}gm</td>
+                      <td>{{ data?.orderQuantity }}gm</td>
                       <td>
                         {{ new Date(data?.createdAt).toDateString("ca") }} <br />
                         {{ $timeAgo.format(new Date(data?.createdAt)) }}
@@ -302,7 +302,7 @@
                   <div class="col-3">
                     <div class="card shadow-none border-light-2 py-2 px-3">
                       <p class="card-header-text-1 fw-medium">Order Quantity</p>
-                      <p class="card-header-text-2">{{ data.orderQuantity * 1000 }}gm</p>
+                      <p class="card-header-text-2">{{ data.orderQuantity }}gm</p>
                     </div>
                   </div>
                   <div class="col-3">

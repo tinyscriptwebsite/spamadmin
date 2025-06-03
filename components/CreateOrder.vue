@@ -21,7 +21,7 @@
         </div>
         <div class="d-flex align-center justify-space-between">
           <p class="co-title-2 mb-3">Client Details</p>
-          <search-by-number @update="afterFindClient" />
+          <!-- <search-by-number @update="afterFindClient" /> -->
         </div>
 
         <form action="" class="row g-3">
@@ -369,7 +369,6 @@ export default {
           this.loading = false;
           if (response.data.status) {
             this.dialog = false;
-            // location.reload();
             this.$emit("update");
           } else if (response.data.message) {
             this.$root.Notification.error(response.data.message);

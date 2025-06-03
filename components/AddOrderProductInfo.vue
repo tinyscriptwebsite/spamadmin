@@ -20,11 +20,13 @@
       </v-col>
     </v-row>
 
-    <add-new-package v-if="selectedProducts" :id="selectedProducts" @update="afterCreateNewPackage" />
+    <!-- <add-new-package v-if="selectedProducts" :id="selectedProducts" @update="afterCreateNewPackage" /> -->
   </div>
 </template>
 
 <script>
+import { calculatePackageDistribution } from '~/utils/utils';
+
 export default {
   data() {
     return {
@@ -64,6 +66,7 @@ export default {
           this.loading = false;
           if (response.data.status) {
             this.products = response.data.products;
+            // console.log()
           } else if (response.data.message)
             this.$root.Notification.error(response.data.message);
         })
@@ -72,25 +75,16 @@ export default {
           if (e?.response?.data?.message)
             this.$root.Notification.error(e.response.data.message);
         });
+      this.loading = false;
     },
     loadPackages() {
       this.loading = true;
-      this.$axios({
-        url: `/api/v1/product-packages?page=1&limit=100&deleted=false&product=${this.selectedProducts}`,
-        method: "get",
-      })
-        .then((response) => {
-          this.loading = false;
-          if (response.data.status) {
-            this.packages = response.data.data;
-          } else if (response.data.message)
-            this.$root.Notification.error(response.data.message);
-        })
-        .catch((e) => {
-          this.loading = false;
-          if (e?.response?.data?.message)
-            this.$root.Notification.error(e.response.data.message);
-        });
+
+      const selectedProduct = this.products.find(
+        (product) => product._id === this.selectedProducts
+      );
+      this.packages = calculatePackageDistribution(selectedProduct.totalStock).result
+      this.loading = false;
     },
   },
 };

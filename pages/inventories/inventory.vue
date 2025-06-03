@@ -246,16 +246,16 @@
               ${{ item?.product?.soldAmount }}
             </template>
             <template #[`item.soldQuantity`]="{ item }">
-              {{ Number(item?.product?.soldQuantity).toFixed(3) }} kg
+              {{ Number(item?.product?.soldQuantity).toFixed(3)/ 1000 }} kg
             </template>
             <template #[`item.addedBy`]="{ item }">
               {{ item?.creator?.fullName }}
             </template>
             <template #[`item.newStockAlert`]="{ item }">
-              {{ Number(item?.lowStockAlert).toFixed(3) }} kg
+              {{ Number(item?.lowStockAlert).toFixed(3)/ 1000 }} kg
             </template>
             <template #[`item.added`]="{ item }">
-              {{ Number(item?.totalStock).toFixed(5) }} kg
+              {{ Number(item?.addStock).toFixed(5)/ 1000 }} kg
             </template>
             <!-- <template #[`item.product`]="{ item }">
               <v-btn

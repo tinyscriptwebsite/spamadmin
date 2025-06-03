@@ -31,7 +31,7 @@
               <td>
                 <most-selling-area-driver-view :items="item.drivers" />
               </td>
-              <td>{{ item.orderQuantity / 1000 }}kg</td>
+              <td>{{ item.orderQuantity}}kg</td>
               <td>${{ item.paidCollection }}</td>
               <td
                 :class="{

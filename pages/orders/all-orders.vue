@@ -126,7 +126,7 @@
                   <p class="card-header-text-1 fw-medium text-dark text-decoration-underline">Order Quantity</p>
                 </div>
                 <div class="col-5 ps-2 text-end">
-                  <p class="card-header-text-2 fw-bold">{{ state.orderQuantity.value }}kg</p>
+                  <p class="card-header-text-2 fw-bold">{{ (state.orderQuantity.value / 1000).toFixed(5) }}kg</p>
                 </div>
               </div>
             </div>
@@ -246,7 +246,7 @@
               <div>
                 {{ item.product?.name }}
                 <br />
-                {{ item.orderQuantity * 1000 }} gm
+                {{ item.orderQuantity }} gm
               </div>
             </template>
             <template #[`item.createdAt`]="{ item }">
@@ -675,8 +675,8 @@ export default {
                 value: sumByKey("orderQuantity"),
                 timeline: dateWiseOrders.map((dateWiseOrder) => {
                   return {
-                    first: dateWiseOrder.date, second: `${dateWiseOrder.orders.reduce((total, order) => total + order.orderQuantity, 0)}kg`,
-                    details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.product.name} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${order.orderQuantity}kg` } })
+                    first: dateWiseOrder.date, second: `${dateWiseOrder.orders.reduce((total, order) => total + order.orderQuantity, 0) / 1000}kg`,
+                    details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.product.name} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${order.orderQuantity / 1000}kg` } })
                   }
                 }
                 )

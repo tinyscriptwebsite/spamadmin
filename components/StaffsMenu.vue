@@ -33,7 +33,7 @@
       <!-- <nuxt-link to="/staffs/dispatchers" class="sidebar-sublink white--text"
             >Dispatchers</nuxt-link
           > -->
-      <nuxt-link to="/staffs/drivers" class="sidebar-sublink white--text"
+      <nuxt-link to="/staffs/drivers" :class="{ active: $route.path === '/staffs/drivers' }" class="sidebar-sublink white--text"
         >Drivers</nuxt-link
       >
     </div>

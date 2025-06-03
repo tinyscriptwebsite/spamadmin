@@ -117,3 +117,37 @@ export const sumByKey = (key, list) =>
 export const growthColor = (growth) => {
   return String(growth).startsWith("-") ? "text-red-1" : "text-green-1";
 };
+
+export const calculatePackageDistribution = (totalWeightInGrams = 0) => {
+  const packages = [
+    { name: "$500", cost: 500, weight: 6.3 },
+    { name: "$300", cost: 300, weight: 3.2 },
+    { name: "$100", cost: 100, weight: 0.9 },
+    { name: "$50", cost: 50, weight: 0.4 },
+  ];
+
+  let remainingWeight = totalWeightInGrams || 0;
+  const result = [];
+
+  for (const pkg of packages) {
+    const count = Math.floor(remainingWeight / pkg.weight);
+    const usedWeight = parseFloat((count * pkg.weight).toFixed(4));
+    const totalValue = count * pkg.cost;
+    result.push({
+      name: pkg.name,
+      costPerPackage: pkg.cost,
+      value: pkg.weight,
+      packagesUsed: count,
+      totalWeightUsed: usedWeight,
+      totalValue: totalValue,
+    });
+
+    remainingWeight -= usedWeight;
+  }
+
+  // result.push({
+  //   // leftoverWeight: parseFloat(remainingWeight.toFixed(4)),
+  // });
+
+  return { result, remainingWeight: parseFloat(remainingWeight.toFixed(4)) };
+};

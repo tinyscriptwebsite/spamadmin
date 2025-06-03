@@ -1,12 +1,12 @@
 <template>
   <v-snackbar
     v-model="showSnackbar"
-    rounded="xl"
+    rounded="2xl"
     shaped
     :color="color"
     :timeout="timer"
     top
-    right
+    center
     class="pa-4"
   >
     <h3 class="font-weight-bold text-h5">{{ message }}</h3>

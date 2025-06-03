@@ -21,8 +21,7 @@
               <p class="title-1 ms-3">{{ state.inProgress.value }}</p>
             </div>
             <div class="card-header-cntnt-holder col-6 text-end">
-              <p
-                :class="`card-header-text-2 ${getGrowthColor(state?.inProgress?.growth)}`">
+              <p :class="`card-header-text-2 ${getGrowthColor(state?.inProgress?.growth)}`">
                 {{ state.inProgress.growth }}%</p>
             </div>
           </div>
@@ -83,8 +82,7 @@
               <p class="title-1 ms-3">{{ state.collection.value }}</p>
             </div>
             <div class="card-header-cntnt-holder col-6 text-end">
-              <p
-                :class="`card-header-text-2 ${getGrowthColor(state?.collection?.growth)}`">
+              <p :class="`card-header-text-2 ${getGrowthColor(state?.collection?.growth)}`">
                 {{ state.collection.growth }}%</p>
             </div>
           </div>
@@ -114,8 +112,7 @@
               <p class="title-1 ms-3">{{ state.rollOver.value }}</p>
             </div>
             <div class="card-header-cntnt-holder col-6 text-end">
-              <p
-                :class="`card-header-text-2 ${getGrowthColor(state?.rollOver?.growth)}`">
+              <p :class="`card-header-text-2 ${getGrowthColor(state?.rollOver?.growth)}`">
                 {{ state.rollOver.growth }}%</p>
             </div>
           </div>
@@ -164,7 +161,7 @@
               <div>
                 {{ item.product?.name }}
                 <br />
-                {{ item.orderQuantity * 1000 }} gm
+                {{ item.orderQuantity }} gm
               </div>
             </template>
             <template #[`item.createdAt`]="{ item }">
@@ -516,8 +513,8 @@ export default {
                 growth: inProgressGrowth,
                 timeline: dateWiseInProgress.map((pendingOrder) => {
                   return {
-                    first: pendingOrder.date, second: `${pendingOrder.orders.reduce((total, order) => total + order.orderQuantity, 0)}kg`,
-                    details: pendingOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.product.name} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${order.orderQuantity}kg` } })
+                    first: pendingOrder.date, second: `${pendingOrder.orders.reduce((total, order) => total + order.orderQuantity, 0) / 1000}kg`,
+                    details: pendingOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.product.name} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${order.orderQuantity / 1000}kg` } })
                   }
                 }
                 )
@@ -527,8 +524,8 @@ export default {
                 growth: deleyGrowth,
                 timeline: dateWiseDelay.map((pendingOrder) => {
                   return {
-                    first: pendingOrder.date, second: `${pendingOrder.orders.reduce((total, order) => total + order.orderQuantity, 0)}kg`,
-                    details: pendingOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.product.name} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${order.orderQuantity}kg` } })
+                    first: pendingOrder.date, second: `${pendingOrder.orders.reduce((total, order) => total + order.orderQuantity, 0) / 1000}kg`,
+                    details: pendingOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.product.name} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${order.orderQuantity / 1000}kg` } })
                   }
                 }
                 )
@@ -538,8 +535,8 @@ export default {
                 growth: collectionGrowth,
                 timeline: dateWiseCollection.map((pendingOrder) => {
                   return {
-                    first: pendingOrder.date, second: `${pendingOrder.orders.reduce((total, order) => total + order.orderQuantity, 0)}kg`,
-                    details: pendingOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.product.name} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${order.orderQuantity}kg` } })
+                    first: pendingOrder.date, second: `${pendingOrder.orders.reduce((total, order) => total + order.orderQuantity, 0) / 1000}kg`,
+                    details: pendingOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.product.name} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${order.orderQuantity / 1000}kg` } })
                   }
                 }
                 )
@@ -549,8 +546,8 @@ export default {
                 growth: rollOverGrowth,
                 timeline: dateWiseRollOver.map((pendingOrder) => {
                   return {
-                    first: pendingOrder.date, second: `${pendingOrder.orders.reduce((total, order) => total + order.orderQuantity, 0)}kg`,
-                    details: pendingOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.product.name} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${order.orderQuantity}kg` } })
+                    first: pendingOrder.date, second: `${pendingOrder.orders.reduce((total, order) => total + order.orderQuantity, 0) / 1000}kg`,
+                    details: pendingOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.product.name} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${order.orderQuantity / 1000}kg` } })
                   }
                 }
                 )

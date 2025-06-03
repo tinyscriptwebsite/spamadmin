@@ -65,7 +65,7 @@ export default {
   },
   watch: {
     save(newVal) {
-      if (newVal) this.updatePackage();
+      // if (newVal) this.updatePackage();
     },
     unit(newVal) {
       this.convertWeight(this.body.value, newVal);

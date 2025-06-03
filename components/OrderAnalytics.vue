@@ -243,7 +243,7 @@ export default {
             });
         },
         calculateTotalQuantity(data) {
-            return data.reduce((total, item) => 1, 0);
+            return data.reduce((total, item) => total + 1, 0);
         },
         updateChartData() {
             if (!this.data || this.data.length === 0) return;
@@ -260,7 +260,7 @@ export default {
 
             // Update bar chart data
             this.barSeries = [{
-                name: "Delivered",
+                name: this.title,
                 data: [currentTotal, compareTotal]
             }];
 
@@ -293,6 +293,7 @@ export default {
             const productMap = {};
 
             data.forEach(item => {
+                console.log(item);
                 const productId = item.product?._id;
                 if (!productMap[productId]) {
                     productMap[productId] = {

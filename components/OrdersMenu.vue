@@ -32,19 +32,19 @@
         'd-block': paths.includes($route.path) || active,
       }"
     >
-      <nuxt-link to="/orders/all-orders" class="sidebar-sublink white--text"
+      <nuxt-link to="/orders/all-orders" :class="{ active: $route.path === '/orders/all-orders' }" class="sidebar-sublink white--text"
         >All Orders</nuxt-link
       >
-      <nuxt-link to="/orders/pending-orders" class="sidebar-sublink white--text"
+      <nuxt-link to="/orders/pending-orders" :class="{ active: $route.path === '/orders/pending-orders' }" class="sidebar-sublink white--text"
         >Pending</nuxt-link
       >
-      <nuxt-link to="/orders/in-progress-orders" class="sidebar-sublink white--text"
+      <nuxt-link to="/orders/in-progress-orders" :class="{ active: $route.path === '/orders/in-progress-orders' }" class="sidebar-sublink white--text"
         >In-progress</nuxt-link
       >
-      <nuxt-link to="/orders/delivered-orders" class="sidebar-sublink white--text"
+      <nuxt-link to="/orders/delivered-orders" :class="{ active: $route.path === '/orders/delivered-orders' }" class="sidebar-sublink white--text"
         >Delivered</nuxt-link
       >
-      <nuxt-link to="/orders/cancelled-orders" class="sidebar-sublink white--text"
+      <nuxt-link to="/orders/cancelled-orders" :class="{ active: $route.path === '/orders/cancelled-orders' }" class="sidebar-sublink white--text"
         >Cancelled</nuxt-link
       >
     </div>

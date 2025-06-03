@@ -1,6 +1,11 @@
 <template>
   <div>
+    <div class="d-flex align-center justify-space-between">
+      <datepicker-component @update="afterUpdateDate" />
+      <add-inventory @update="getData" />
+    </div>
     <div>
+      <ProductSummery :date="date" />
       <div class="row">
         <div class="col-4 mb-3">
           <div class="card rounded-4 p-3">
@@ -19,7 +24,7 @@
                   :to="`/inventories/view-inventory/${inStockProduct._id}`"
                   class="d-table ms-auto me-0 text-link-1 opacity-75 border-0 mb-1">
                   <i class="fas fa-triangle-exclamation me-1"></i>
-                  Low Stock Alert: {{ inStockProduct?.lowStockAlert.toFixed(2) }}kg
+                  Low Stock Alert: {{ inStockProduct?.lowStockAlert.toFixed(2) / 1000 }}kg
                 </router-link>
                 <router-link to="/inventories/in-stock-products"
                   class="d-table ms-auto me-0 text-link-1 opacity-75 border-0">
@@ -47,7 +52,7 @@
                   :to="`/inventories/view-inventory/${lowStockProduct._id}`"
                   class="d-table ms-auto me-0 text-link-1 opacity-75 border-0 mb-1">
                   <i class="fas fa-triangle-exclamation me-1"></i>
-                  Low Stock Alert: {{ lowStockProduct.lowStockAlert.toFixed(2) }}kg
+                  Low Stock Alert: {{ lowStockProduct.lowStockAlert.toFixed(2) / 1000 }}kg
                 </router-link>
                 <router-link to="/inventories/low-stock-products"
                   class="d-table ms-auto me-0 text-link-1 opacity-75 border-0">
@@ -71,14 +76,11 @@
               <div class="card-header-cntnt-holder col-6 text-end">
                 <InventoryAnalytics title="Out of Stock" :data="productsList.filter(item => item.status ===
                   'OUT_OF_STOCK')" />
-
-                <!-- <InventoryAnalytics title="Out of Stock" :analytics="inventoryAnalytics" v-if="inventoryAnalytics"
-                  :defaultQuery="`?page=${page}&limit=${limit}&deleted=false${query}`" /> -->
                 <router-link v-if="outLowStockProduct && outLowStockProduct._id"
                   :to="`/inventories/view-inventory/${outLowStockProduct._id}`"
                   class="d-table ms-auto me-0 text-link-1 opacity-75 border-0 mb-1">
                   <i class="fas fa-triangle-exclamation me-1"></i>
-                  Low Stock Alert: {{ outLowStockProduct.lowStockAlert.toFixed(2) }}kg
+                  Low Stock Alert: {{ outLowStockProduct.lowStockAlert.toFixed(2) / 1000 }}kg
                 </router-link>
                 <router-link to="/inventories/out-stock-products"
                   class="d-table ms-auto me-0 text-link-1 opacity-75 border-0">
@@ -115,16 +117,16 @@
           @page-count="pageCount = $event">
           <template #[`item.soldAmount`]="{ item }"> ${{ item?.soldAmount }} </template>
           <template #[`item.soldQuantity`]="{ item }">
-            {{ Number(item?.soldQuantity).toFixed(3) }} kg
+            {{ Number(item?.soldQuantity).toFixed(3) / 1000 }} kg
           </template>
           <template #[`item.addedBy`]="{ item }">
             {{ item?.creator?.fullName }}
           </template>
           <template #[`item.newStockAlert`]="{ item }">
-            {{ Number(item.lowStockAlert).toFixed(3) }} kg
+            {{ Number(item.lowStockAlert).toFixed(3) / 1000 }} kg
           </template>
           <template #[`item.totalStock`]="{ item }">
-            {{ Number(item.totalStock).toFixed(5) }} kg
+            {{ Number(item.totalStock).toFixed(5) / 1000 }} kg
           </template>
           <template #[`item.status`]="{ item }">
             <span v-if="item?.status === 'IN_STOCK'" class="badge badge-green-1">In Stock</span>
@@ -155,12 +157,12 @@
 
 <script>
 import AddInventory from "~/components/AddInventory.vue";
-import InventoryAnalytics from "~/components/InventoryAnalytics.vue";
 import InventoryReport from "~/components/InventoryReport.vue";
+import ProductSummery from "~/components/ProductSummery.vue";
 
 export default {
   components: { AddInventory, InventoryReport },
-  layout: "Inventories",
+  layout: "dashboard",
   beforeCreate() {
     this.$store.commit("page/updateTitle", "Inventory / Product Summary");
   },
@@ -169,7 +171,6 @@ export default {
       title: "Drivers",
     };
   },
-  inject: ['getDate'],
   data() {
     return {
       tabs: ["All", "In Stock", "Low Stock", "Out Of Stock"],
@@ -178,6 +179,7 @@ export default {
       search: "",
       query: "",
       page: 1,
+      date: {},
       inventory: {},
       inventoryAnalytics: {},
       productsList: [],
@@ -282,14 +284,10 @@ export default {
           cellClass: ["text-no-wrap"],
         },
       ],
-      date: undefined,
       list: []
     };
   },
   computed: {
-    layoutDate() {
-      return this.getDate(); // this returns { start, end }
-    },
     outLowStockProduct() {
       if (!this.productsList) return null;
       const copy = [...this.productsList]
@@ -326,17 +324,7 @@ export default {
       return data
     },
   },
-  mounted() {
-    // console.log('Reactive date: fgfgf', this.getDate()); // Call the function
-    this.afterUpdateDate()
-  },
   watch: {
-    layoutDate: {
-      deep: true,
-      handler(newVal) {
-        this.afterUpdateDate(newVal)
-      }
-    },
     querySwitch(newVal) {
       switch (newVal) {
         case 0:
@@ -359,9 +347,10 @@ export default {
     },
   },
   methods: {
-    afterUpdateDate() {
-      if (this.layoutDate == null) return
-      const { start: originalStart, end } = this.layoutDate;
+    afterUpdateDate(selectedDate) {
+      this.date = selectedDate;
+      const end = new Date(selectedDate.end);
+      const originalStart = new Date(selectedDate.start);
 
       // Save original range for later filtering
       this.originalStart = new Date(originalStart);
@@ -387,6 +376,8 @@ export default {
     },
     getData() {
       this.loading = true;
+      this.date = this.date;
+
       this.$axios({
         url: `/api/v1/product?page=${this.page}&limit=${this.limit}&deleted=false&createdAt[gte]=${this.start}&createdAt[lte]=${this.end}`,
         method: "get",
@@ -415,10 +406,6 @@ export default {
             previousStart.setHours(0, 0, 0, 0);
             previousEnd.setHours(23, 59, 59, 999);
 
-            const previousPeriodProducts = this.productsAllList.filter(product => {
-              const createdAt = new Date(product.createdAt);
-              return createdAt >= previousStart && createdAt <= previousEnd;
-            });
           } else if (response.data.message)
             this.$root.Notification.error(response.data.message);
         })

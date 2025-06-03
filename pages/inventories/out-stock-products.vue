@@ -1,6 +1,11 @@
 <template>
   <div>
-    <div class="row gx-3">
+    <div>
+      <div class="d-flex align-center justify-space-between">
+        <datepicker-component @update="afterUpdateDate" />
+        <add-inventory @update="getData" />
+      </div>
+      <ProductSummery :date="date" />
       <div class="row gx-3">
         <div class="col-3 mb-3" v-for="item in productsList" :key="item._id">
           <div class="card rounded-4 p-3 pt-1">
@@ -14,7 +19,7 @@
                 <router-link :to="`/inventories/view-inventory/${item._id}`"
                   class="d-table ms-auto me-0 text-link-1 opacity-75 border-0 mb-1">
                   <i class="fas fa-triangle-exclamation me-1"></i>
-                  Low Stock Alert: {{ item.lowStockAlert.toFixed(2) }}kg
+                  Low Stock Alert: {{ item.lowStockAlert.toFixed(2) / 1000 }}kg
                 </router-link>
               </div>
             </div>
@@ -23,7 +28,7 @@
                 <img :src="`/images/inventory-icon-${getStatusColor(item.status).image}.webp`" width="40" height="40"
                   alt="Product F" class="d-block mw-100 h-auto" />
                 <p class="title-1 ms-3" :style="{ color: getStatusColor(item.status).color }">
-                  {{ item.totalStock.toFixed(2) }} kg
+                  {{ item.totalStock.toFixed(2) / 1000 }} kg
                 </p>
               </div>
             </div>
@@ -131,13 +136,13 @@
               ${{ item?.soldAmount }}
             </template>
             <template #[`item.soldQuantity`]="{ item }">
-              {{ Number(item?.soldQuantity).toFixed(3) }} kg
+              {{ Number(item?.soldQuantity).toFixed(3) / 1000 }} kg
             </template>
             <template #[`item.newStockAlert`]="{ item }">
-              {{ Number(item.lowStockAlert).toFixed(3) }} kg
+              {{ Number(item.lowStockAlert).toFixed(3) / 1000 }} kg
             </template>
             <template #[`item.totalStock`]="{ item }">
-              {{ Number(item.totalStock).toFixed(5) }} kg
+              {{ Number(item.totalStock).toFixed(5) / 1000 }} kg
             </template>
             <!-- <template #[`item.name`]="{ item }">
               <v-btn
@@ -177,7 +182,7 @@
 
 <script>
 export default {
-  layout: 'Inventories',
+  layout: 'dashboard',
   beforeCreate() {
     this.$store.commit("page/updateTitle", "Inventory / Out of Stock Products");
   },
@@ -187,21 +192,6 @@ export default {
       script: [],
     };
   },
-  inject: ['getDate'],
-  computed: {
-    layoutDate() {
-      return this.getDate(); // this returns { start, end }
-    }
-  },
-  watch: {
-    layoutDate: {
-      deep: true,
-      handler(newVal) {
-        this.afterUpdateDate(newVal)
-      }
-    }
-  },
-
   data() {
     return {
       loading: false,
@@ -314,8 +304,10 @@ export default {
     };
   },
   methods: {
-    afterUpdateDate() {
-      const { start: originalStart, end } = this.layoutDate;
+    afterUpdateDate(selectedDate) {
+      this.date = selectedDate;
+      const end = new Date(selectedDate.end);
+      const originalStart = new Date(selectedDate.start);
 
       // Save original range for later filtering
       this.originalStart = new Date(originalStart);
@@ -350,6 +342,8 @@ export default {
     },
     getData() {
       this.loading = true;
+      this.date = this.date;
+
       this.$axios({
         url: `/api/v1/product?page=${this.page}&limit=${this.limit}&deleted=false&status=OUT_OF_STOCK&createdAt[gte]=${this.start}&createdAt[lte]=${this.end}`,
         method: "get",

@@ -117,7 +117,7 @@ export default {
             });
             this.options.xaxis.categories = response.data.data.series.categories;
             this.customValue0 = ` (${response.data.data?.totalAverage?.avgDayOfYear}) `;
-            this.customValue1 = ` (${response.data.data?.totalAverage?.avgQuantity * 1000} gm) `;
+            this.customValue1 = ` (${response.data.data?.totalAverage?.avgQuantity} gm) `;
             this.customValue2 = ` ($${response.data.data?.totalAverage?.avgReceivedAmount}) `;
             this.loading = false;
           } else if (response.data.message)

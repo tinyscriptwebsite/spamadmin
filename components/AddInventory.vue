@@ -44,13 +44,12 @@
             </div>
             <div class="form-group mb-3">
               <label class="fw-medium opacity-50 mb-1" for="">Product Name</label>
-              <input required v-model="name" type="text" disabled class="form-control shadow-none"
-                placeholder="Product Name" />
+              <input required v-model="name" type="text" class="form-control shadow-none" placeholder="Product Name" />
             </div>
             <div class="form-group mb-3">
               <label class="fw-medium opacity-50 mb-1" for="">Description</label>
-              <textarea required v-model="description" disabled class="form-control shadow-none"
-                placeholder="Description" rows="7"></textarea>
+              <textarea required v-model="description" class="form-control shadow-none" placeholder="Description"
+                rows="7"></textarea>
             </div>
             <div class="form-group mb-3">
               <label class="fw-medium opacity-50 mb-1" for="">Sold Stock</label>
@@ -121,8 +120,8 @@
                       <input required v-model="body.lowStockAlert" type="number"
                         class="form-control shadow-none px-3 ado-package-item-input" aria-label="Quantity"
                         value="0.40" />
-                      <select disabled class="form-select shadow-none py-1 pe-2 ado-package-item-dropdown"
-                        aria-label="Measure">
+                      <select v-model="lowStockAlertUnit"
+                        class="form-select shadow-none py-1 pe-2 ado-package-item-dropdown" aria-label="Measure">
                         <option value="gm" selected="">gm</option>
                         <option value="kg">kg</option>
                       </select>
@@ -135,7 +134,7 @@
             </div>
             <div class="d-flex align-center justify-space-between">
               <p class="co-title-2 mt-4 mb-2">Converted to Packages</p>
-              <add-new-package v-if="product" :id="product" @update="afterAddNewPackage" />
+              <!-- <add-new-package v-if="product" :id="product" @update="afterAddNewPackage" /> -->
             </div>
             <products-packages v-if="product" :id="product" :save="update" :totalWeight="totalStockAfterChange"
               :key="'package_' + renderPackageList" />
@@ -181,6 +180,7 @@ export default {
       description: "",
       status: undefined,
       addStockUnit: "gm",
+      lowStockAlertUnit: "gm",
       addStockChanges: 0,
       body: {
         stockCost: undefined,
@@ -197,11 +197,13 @@ export default {
     addStockUnit(newVal) {
       this.body.addStock = this.convertWeight(this.body.addStock, newVal);
     },
+    lowStockAlertUnit(newVal) {
+      this.body.lowStockAlert = this.convertWeight(this.body.lowStockAlert, newVal);
+    },
     "body.addStock"(newVal) {
       let stockChange = 0;
       if (this.addStockUnit === "kg") {
         let addStockInGm = newVal * 1000; // convert to gm
-        // let addStockInGm = newVal; // convert to gm
         this.addStockChanges = addStockInGm;
         stockChange = this.body.totalStock + this.addStockChanges;
       } else if (this.addStockUnit === "gm") {
@@ -256,19 +258,19 @@ export default {
     afterAddNewPackage() {
       this.renderPackageList += 1;
     },
-    afterCreateNewProduct() {
+    afterCreateNewProduct(value) {
       this.renderProductList += 1;
+      this.afterSelectProduct(value);
     },
     afterSelectProduct(payload) {
       this.product = payload._id;
       this.name = payload.name;
       this.description = payload.description;
       this.status = payload.status;
-
       this.body.addStock = payload.addStock;
-      this.body.lowStockAlert = payload.lowStockAlert * 1000;
+      this.body.lowStockAlert = payload.lowStockAlert;
       this.body.soldStock = payload.soldStock;
-      this.body.totalStock = payload.totalStock * 1000;
+      this.body.totalStock = payload.totalStock;
       this.totalStockAfterChange = payload.totalStock;
     },
     submit() {
@@ -286,11 +288,17 @@ export default {
         this.loading = false;
         return;
       }
-      if (this.addStockUnit === "gm") {
-        this.body.addStock = this.body.addStock / 1000;
+
+      if (this.addStockUnit === "kg") {
+        this.body.addStock = this.body.addStock * 1000;
       };
-      this.body.totalStock = this.body.totalStock / 1000;
-      this.body.lowStockAlert = this.body.lowStockAlert / 1000;
+
+      if (this.lowStockAlertUnit === "kg") {
+        this.body.lowStockAlert = this.body.lowStockAlert * 1000;
+      };
+
+      this.body.totalStock = this.body.totalStock;
+
       this.$axios({
         url: `/api/v1/inventory`,
         method: "post",
@@ -300,10 +308,8 @@ export default {
           this.loading = false;
           if (response.data.status) {
             this.dialog = false;
-            // setTimeout(() => {
-            //   location.reload();
-            // }, 2000);
             this.$emit("update");
+            location.reload();
           } else if (response.data.message) {
             this.$root.Notification.error(response.data.message);
           }
