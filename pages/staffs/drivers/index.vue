@@ -24,9 +24,13 @@
             </div>
           </div>
           <div class="card-body-1 row">
-            <div class="col-6">
+            <!-- <div class="col-6">
               <a href="javascript:" class="text-link-1 opacity-75 ao-analytics-opener border-0"
                 data-id="#ts-timeline"><i class="fas fa-eye me-1"></i> View</a>
+            </div> -->
+            <div class="col-6">
+              <a href="javascript:" class="text-link-1 ao-analytics-opener opacity-75"
+                @click="openTimeline('Total Salary', state.totalSalary?.value, state.totalSalary?.timeline)">View</a>
             </div>
             <div class="col-6 text-end">
               <ReusableAnalytics title="Total Salary" :data="customerList" calcKey="salary" />
@@ -48,8 +52,8 @@
           </div>
           <div class="card-body-1 row">
             <div class="col-6">
-              <a href="javascript:" class="text-link-1 opacity-75 ao-analytics-opener border-0"
-                data-id="#to-timeline"><i class="fas fa-eye me-1"></i> View</a>
+              <a href="javascript:" class="text-link-1 ao-analytics-opener opacity-75"
+                @click="openTimeline('Total Order Delivered', state.totalOrderDeliverd?.value, state.totalOrderDeliverd?.timeline)">View</a>
             </div>
             <div class="col-6 text-end">
               <ReusableAnalytics title="Total Order Delivered" :data="analytics" calcKey="order" />
@@ -71,14 +75,11 @@
           </div>
           <div class="card-body-1 row">
             <div class="col-6">
-              <a href="javascript:" class="text-link-1 opacity-75 ao-analytics-opener border-0"
-                data-id="#tsa-timeline"><i class="fas fa-eye me-1"></i> View</a>
+              <a href="javascript:" class="text-link-1 ao-analytics-opener opacity-75"
+                @click="openTimeline('Total Received Amount', state.totalReceivable?.value, state.totalReceivable?.timeline)">View</a>
             </div>
             <div class="col-6 text-end">
-              <a href="javascript:" class="text-link-1 opacity-75 ao-analytics-opener border-0" data-id="#tsa-charts"><i
-                  class="fas fa-chart-simple me-1"></i>
-                Analytics
-              </a>
+              <ReusableAnalytics title="Total Received Amount" :data="analytics" calcKey="receivedAmount" />
             </div>
           </div>
         </div>
@@ -97,59 +98,71 @@
           </div>
           <div class="card-body-1 row">
             <div class="col-6">
-              <a href="javascript:" class="text-link-1 opacity-75 ao-analytics-opener border-0"
-                data-id="#psq-timeline"><i class="fas fa-eye me-1"></i> View</a>
+              <a href="javascript:" class="text-link-1 ao-analytics-opener opacity-75"
+                @click="openTimeline('Product Quantity', state.totalProductQuantity?.value, state.totalProductQuantity?.timeline)">View</a>
             </div>
             <div class="col-6 text-end">
-              <a href="javascript:" class="text-link-1 opacity-75 ao-analytics-opener border-0" data-id="#psq-charts"><i
-                  class="fas fa-chart-simple me-1"></i>
-                Analytics
-              </a>
+              <ReusableAnalytics title="Product Quantity" :data="analytics" calcKey="orderQuantity" />
             </div>
           </div>
         </div>
       </div>
       <div class="col-4 mb-3">
-        <div class="card rounded-4 p-3">
-          <div class="card-body-1 row align-items-center collection-opener cursor-pointer">
-            <div class="col-6">
-              <p class="card-header-text-2 fw-semibold text-dark text-decoration-underline">
-                Unpaid Collection
-              </p>
+        <Timeline title="Unpaid Collection" :items="state.TotalUnpaidCollection?.timeline">
+          <template #trigger="{ openDrawer }">
+            <div @click="openDrawer" class="card rounded-4 p-4 cursor-pointer ao-analytics-opener"
+              data-id="#oq-timeline">
+              <div class="card-body-1 row align-items-center">
+                <div class="col-7 pe-0">
+                  <p class="card-header-text-2 fw-semibold text-dark text-decoration-underline">
+                    Unpaid Collection
+                  </p>
+                </div>
+                <div class="col-5 ps-2 text-end">
+                  <p class="card-header-text-2 fw-bold">${{ state.TotalUnpaidCollection?.value }}</p>
+                </div>
+              </div>
             </div>
-            <div class="col-6 text-end">
-              <p class="title-1">$980</p>
-            </div>
-          </div>
-        </div>
+          </template>
+        </Timeline>
       </div>
       <div class="col-4 mb-3">
-        <div class="card rounded-4 p-3">
-          <div class="card-body-1 row align-items-center collection-opener cursor-pointer">
-            <div class="col-6">
-              <p class="card-header-text-2 fw-semibold text-dark text-decoration-underline">
-                Received Collection
-              </p>
+        <Timeline title="Received Collection" :items="state.TotalReceivedCollection?.timeline">
+          <template #trigger="{ openDrawer }">
+            <div @click="openDrawer" class="card rounded-4 p-4 cursor-pointer ao-analytics-opener"
+              data-id="#oq-timeline">
+              <div class="card-body-1 row align-items-center">
+                <div class="col-7 pe-0">
+                  <p class="card-header-text-2 fw-semibold text-dark text-decoration-underline">
+                    Received Collection
+                  </p>
+                </div>
+                <div class="col-5 ps-2 text-end">
+                  <p class="card-header-text-2 fw-bold">${{ state.TotalReceivedCollection?.value }}</p>
+                </div>
+              </div>
             </div>
-            <div class="col-6 text-end">
-              <p class="title-1">$980</p>
-            </div>
-          </div>
-        </div>
+          </template>
+        </Timeline>
       </div>
       <div class="col-4 mb-3">
-        <div class="card rounded-4 p-3">
-          <div class="card-body-1 row align-items-center rollover-opener cursor-pointer">
-            <div class="col-6">
-              <p class="card-header-text-2 fw-semibold text-dark text-decoration-underline">
-                Rollover
-              </p>
+        <Timeline title="Roll-Over" :items="state.TotalRollOver?.timeline">
+          <template #trigger="{ openDrawer }">
+            <div @click="openDrawer" class="card rounded-4 p-4 cursor-pointer ao-analytics-opener"
+              data-id="#oq-timeline">
+              <div class="card-body-1 row align-items-center">
+                <div class="col-7 pe-0">
+                  <p class="card-header-text-2 fw-semibold text-dark text-decoration-underline">
+                    Rollover
+                  </p>
+                </div>
+                <div class="col-5 ps-2 text-end">
+                  <p class="card-header-text-2 fw-bold">${{ state.TotalRollOver?.value }}</p>
+                </div>
+              </div>
             </div>
-            <div class="col-6 text-end">
-              <p class="title-1">50</p>
-            </div>
-          </div>
-        </div>
+          </template>
+        </Timeline>
       </div>
     </div>
     <div class="row gx-3">
@@ -229,1066 +242,46 @@
       </v-card>
     </div>
 
-    <!-- <?php /* collection slider */?> -->
-    <div class="collection-slider">
-      <div class="di-header mb-3">
-        <p class="di-title-1">Unpaid Collection</p>
-        <a href="javascript:" class="collection-closer" title="Close"><i class="fas fa-times"></i></a>
-      </div>
-      <div class="accordion cust-acc-1">
-        <div class="accordion-item">
-          <button class="accordion-button shadow-none" type="button" data-bs-toggle="collapse"
-            data-bs-target="#pq-acc-1" aria-expanded="true" aria-controls="pq-acc-1">
-            <div class="col-6">
-              <p class="pq-title-1">12 Dec 2023</p>
-            </div>
-            <div class="col-6 text-end">
-              <p class="pq-text-1 pe-4">$50</p>
-            </div>
-          </button>
-          <div id="pq-acc-1" class="accordion-collapse collapse show">
-            <div class="accordion-body">
-              <div class="row mb-1">
-                <div class="col-9">
-                  <p class="pq-title-2">#302011 - John Doe - At 9:30pm by Driver name</p>
-                </div>
-                <div class="col-3 text-end">
-                  <p class="pq-text-2 pe-3">$20</p>
-                </div>
-              </div>
-              <div class="row mb-1">
-                <div class="col-9">
-                  <p class="pq-title-2">#302012 - John Doe - At 9:30pm by Driver name</p>
-                </div>
-                <div class="col-3 text-end">
-                  <p class="pq-text-2 pe-3">$30</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="accordion-item">
-          <button class="accordion-button shadow-none collapsed" type="button" data-bs-toggle="collapse"
-            data-bs-target="#pq-acc-2" aria-expanded="false" aria-controls="pq-acc-2">
-            <div class="col-6">
-              <p class="pq-title-1">11 Dec 2023</p>
-            </div>
-            <div class="col-6 text-end">
-              <p class="pq-text-1 pe-4">$50</p>
-            </div>
-          </button>
-          <div id="pq-acc-2" class="accordion-collapse collapse">
-            <div class="accordion-body">
-              <div class="row mb-1">
-                <div class="col-9">
-                  <p class="pq-title-2">#302011 - John Doe - At 9:30pm by Driver name</p>
-                </div>
-                <div class="col-3 text-end">
-                  <p class="pq-text-2 pe-3">$20</p>
-                </div>
-              </div>
-              <div class="row mb-1">
-                <div class="col-9">
-                  <p class="pq-title-2">#302012 - John Doe - At 9:30pm by Driver name</p>
-                </div>
-                <div class="col-3 text-end">
-                  <p class="pq-text-2 pe-3">$30</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="accordion-item">
-          <button class="accordion-button shadow-none collapsed" type="button" data-bs-toggle="collapse"
-            data-bs-target="#pq-acc-3" aria-expanded="false" aria-controls="pq-acc-3">
-            <div class="col-6">
-              <p class="pq-title-1">10 Dec 2023</p>
-            </div>
-            <div class="col-6 text-end">
-              <p class="pq-text-1 pe-4">$50</p>
-            </div>
-          </button>
-          <div id="pq-acc-3" class="accordion-collapse collapse">
-            <div class="accordion-body">
-              <div class="row mb-1">
-                <div class="col-9">
-                  <p class="pq-title-2">#302011 - John Doe - At 9:30pm by Driver name</p>
-                </div>
-                <div class="col-3 text-end">
-                  <p class="pq-text-2 pe-3">$20</p>
-                </div>
-              </div>
-              <div class="row mb-1">
-                <div class="col-9">
-                  <p class="pq-title-2">#302012 - John Doe - At 9:30pm by Driver name</p>
-                </div>
-                <div class="col-3 text-end">
-                  <p class="pq-text-2 pe-3">$30</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="accordion-item">
-          <button class="accordion-button shadow-none collapsed" type="button" data-bs-toggle="collapse"
-            data-bs-target="#pq-acc-4" aria-expanded="false" aria-controls="pq-acc-4">
-            <div class="col-6">
-              <p class="pq-title-1">09 Dec 2023</p>
-            </div>
-            <div class="col-6 text-end">
-              <p class="pq-text-1 pe-4">$50</p>
-            </div>
-          </button>
-          <div id="pq-acc-4" class="accordion-collapse collapse">
-            <div class="accordion-body">
-              <div class="row mb-1">
-                <div class="col-9">
-                  <p class="pq-title-2">#302011 - John Doe - At 9:30pm by Driver name</p>
-                </div>
-                <div class="col-3 text-end">
-                  <p class="pq-text-2 pe-3">$20</p>
-                </div>
-              </div>
-              <div class="row mb-1">
-                <div class="col-9">
-                  <p class="pq-title-2">#302012 - John Doe - At 9:30pm by Driver name</p>
-                </div>
-                <div class="col-3 text-end">
-                  <p class="pq-text-2 pe-3">$30</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <!-- <?php /* rollover slider */?> -->
-    <div class="rollover-slider">
-      <div class="di-header mb-3">
-        <p class="di-title-1">Roll-Over</p>
-        <a href="javascript:" class="rollover-closer" title="Close"><i class="fas fa-times"></i></a>
-      </div>
-      <div class="accordion cust-acc-1">
-        <div class="accordion-item">
-          <button class="accordion-button shadow-none" type="button" data-bs-toggle="collapse"
-            data-bs-target="#sq-acc-1" aria-expanded="true" aria-controls="sq-acc-1">
-            <div class="col-6">
-              <p class="pq-title-1">12 Dec 2023</p>
-            </div>
-            <div class="col-6 text-end">
-              <p class="pq-text-1 pe-4">25 kg</p>
-            </div>
-          </button>
-          <div id="sq-acc-1" class="accordion-collapse collapse show">
-            <div class="accordion-body">
-              <div class="row mb-1">
-                <div class="col-9">
-                  <p class="pq-title-2">Product F: Not delivered at 10:30 pm</p>
-                </div>
-                <div class="col-3 text-end">
-                  <p class="pq-text-2 pe-3">20 kg</p>
-                </div>
-              </div>
-              <div class="row mb-1">
-                <div class="col-9">
-                  <p class="pq-title-2">Product H: Not delivered at 8:30 pm</p>
-                </div>
-                <div class="col-3 text-end">
-                  <p class="pq-text-2 pe-3">5 kg</p>
-                </div>
-              </div>
-              <div class="row mb-1">
-                <div class="col-9">
-                  <p class="pq-title-2">#302011 - John Doe - At 4:30pm by Driver name</p>
-                </div>
-                <div class="col-3 text-end">
-                  <p class="pq-text-2 pe-3">5 kg</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="accordion-item">
-          <button class="accordion-button shadow-none collapsed" type="button" data-bs-toggle="collapse"
-            data-bs-target="#sq-acc-2" aria-expanded="false" aria-controls="sq-acc-2">
-            <div class="col-6">
-              <p class="pq-title-1">11 Dec 2023</p>
-            </div>
-            <div class="col-6 text-end">
-              <p class="pq-text-1 pe-4">60 kg</p>
-            </div>
-          </button>
-          <div id="sq-acc-2" class="accordion-collapse collapse">
-            <div class="accordion-body">
-              <div class="row mb-1">
-                <div class="col-9">
-                  <p class="pq-title-2">Product F: Not delivered at 10:30 pm</p>
-                </div>
-                <div class="col-3 text-end">
-                  <p class="pq-text-2 pe-3">20 kg</p>
-                </div>
-              </div>
-              <div class="row mb-1">
-                <div class="col-9">
-                  <p class="pq-title-2">Product H: Not delivered at 8:30 pm</p>
-                </div>
-                <div class="col-3 text-end">
-                  <p class="pq-text-2 pe-3">5 kg</p>
-                </div>
-              </div>
-              <div class="row mb-1">
-                <div class="col-9">
-                  <p class="pq-title-2">#302011 - John Doe - At 4:30pm by Driver name</p>
-                </div>
-                <div class="col-3 text-end">
-                  <p class="pq-text-2 pe-3">5 kg</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="accordion-item">
-          <button class="accordion-button shadow-none collapsed" type="button" data-bs-toggle="collapse"
-            data-bs-target="#sq-acc-3" aria-expanded="false" aria-controls="sq-acc-3">
-            <div class="col-6">
-              <p class="pq-title-1">10 Dec 2023</p>
-            </div>
-            <div class="col-6 text-end">
-              <p class="pq-text-1 pe-4">100 kg</p>
-            </div>
-          </button>
-          <div id="sq-acc-3" class="accordion-collapse collapse">
-            <div class="accordion-body">
-              <div class="row mb-1">
-                <div class="col-9">
-                  <p class="pq-title-2">Product F: Not delivered at 10:30 pm</p>
-                </div>
-                <div class="col-3 text-end">
-                  <p class="pq-text-2 pe-3">20 kg</p>
-                </div>
-              </div>
-              <div class="row mb-1">
-                <div class="col-9">
-                  <p class="pq-title-2">Product H: Not delivered at 8:30 pm</p>
-                </div>
-                <div class="col-3 text-end">
-                  <p class="pq-text-2 pe-3">5 kg</p>
-                </div>
-              </div>
-              <div class="row mb-1">
-                <div class="col-9">
-                  <p class="pq-title-2">#302011 - John Doe - At 4:30pm by Driver name</p>
-                </div>
-                <div class="col-3 text-end">
-                  <p class="pq-text-2 pe-3">5 kg</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="accordion-item">
-          <button class="accordion-button shadow-none collapsed" type="button" data-bs-toggle="collapse"
-            data-bs-target="#sq-acc-4" aria-expanded="false" aria-controls="sq-acc-4">
-            <div class="col-6">
-              <p class="pq-title-1">09 Dec 2023</p>
-            </div>
-            <div class="col-6 text-end">
-              <p class="pq-text-1 pe-4">703 kg</p>
-            </div>
-          </button>
-          <div id="sq-acc-4" class="accordion-collapse collapse">
-            <div class="accordion-body">
-              <div class="row mb-1">
-                <div class="col-9">
-                  <p class="pq-title-2">Product F: Not delivered at 10:30 pm</p>
-                </div>
-                <div class="col-3 text-end">
-                  <p class="pq-text-2 pe-3">20 kg</p>
-                </div>
-              </div>
-              <div class="row mb-1">
-                <div class="col-9">
-                  <p class="pq-title-2">Product H: Not delivered at 8:30 pm</p>
-                </div>
-                <div class="col-3 text-end">
-                  <p class="pq-text-2 pe-3">5 kg</p>
-                </div>
-              </div>
-              <div class="row mb-1">
-                <div class="col-9">
-                  <p class="pq-title-2">#302011 - John Doe - At 4:30pm by Driver name</p>
-                </div>
-                <div class="col-3 text-end">
-                  <p class="pq-text-2 pe-3">5 kg</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
 
-    <!-- <?php /* charts slider */?> -->
-    <div class="charts-slider-1" id="ts-charts">
-      <div class="charts-header mb-3">
-        <p class="charts-title-1">Total Salary</p>
-        <a href="javascript:" class="charts-closer" title="Close"><i class="fas fa-times"></i></a>
-      </div>
-      <div class="charts-holder-1">
-        <div class="charts-holder-1-header row">
-          <div class="col-5">
-            <p class="charts-holder-1-title-1">Statistics</p>
-          </div>
-          <div class="col-7 d-inline-flex justify-content-between">
-            <div class="nav nav-pills me-0 ms-auto d-stat-pills" role="tablist" aria-orientation="vertical">
-              <button class="nav-link active" id="d-stat-today-tab" data-bs-toggle="pill" data-bs-target="#d-stat-today"
-                type="button" role="tab" aria-controls="d-stat-today" aria-selected="true">
-                Today
-              </button>
-              <button class="nav-link" id="d-stat-tm-tab" data-bs-toggle="pill" data-bs-target="#d-stat-tm"
-                type="button" role="tab" aria-controls="d-stat-tm" aria-selected="false">
-                This month
-              </button>
-              <button class="nav-link" id="d-stat-lm-tab" data-bs-toggle="pill" data-bs-target="#d-tat-lm" type="button"
-                role="tab" aria-controls="d-tat-lm" aria-selected="false">
-                Last month
-              </button>
-            </div>
-          </div>
-        </div>
-        <div class="charts-holder-1-body">
-          <div class="tab-content d-stat-tabs">
-            <div class="tab-pane active show" id="d-stat-today" role="tabpanel" aria-labelledby="d-stat-today-tab"
-              tabindex="0">
-              <div id="dcharttoday"></div>
-              <p class="d-stat-text-1">
-                <i class="fas fa-long-arrow-up me-1 text-green-1"></i> 300 (22%) more than
-                yesterday
-              </p>
-            </div>
-            <div class="tab-pane" id="d-stat-tm" role="tabpanel" aria-labelledby="d-stat-tm-tab" tabindex="0">
-              <div id="dcharttm"></div>
-              <p class="d-stat-text-1">
-                <i class="fas fa-long-arrow-up me-1 text-green-1"></i> 300 (22%) more than
-                last month
-              </p>
-            </div>
-            <div class="tab-pane" id="d-tat-lm" role="tabpanel" aria-labelledby="d-stat-lm-tab" tabindex="0">
-              <div id="dchartlm"></div>
-              <p class="d-stat-text-1">
-                <i class="fas fa-long-arrow-down me-1 text-red-1"></i> 300 (-22%) less
-                than November 2024
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="charts-slider-1" id="to-charts">
-      <div class="charts-header mb-3">
-        <p class="charts-title-1">Total Order Delivered</p>
-        <a href="javascript:" class="charts-closer" title="Close"><i class="fas fa-times"></i></a>
-      </div>
-      <div class="charts-holder-1">
-        <div class="charts-holder-1-header row">
-          <div class="col-5">
-            <p class="charts-holder-1-title-1">Statistics</p>
-          </div>
-          <div class="col-7 d-inline-flex justify-content-between">
-            <div class="nav nav-pills me-0 ms-auto d-stat-pills" role="tablist" aria-orientation="vertical">
-              <button class="nav-link active" id="to-d-stat-today-tab" data-bs-toggle="pill"
-                data-bs-target="#to-d-stat-today" type="button" role="tab" aria-controls="to-d-stat-today"
-                aria-selected="true">
-                Today
-              </button>
-              <button class="nav-link" id="to-d-stat-tm-tab" data-bs-toggle="pill" data-bs-target="#to-d-stat-tm"
-                type="button" role="tab" aria-controls="to-d-stat-tm" aria-selected="false">
-                This month
-              </button>
-              <button class="nav-link" id="to-d-stat-lm-tab" data-bs-toggle="pill" data-bs-target="#to-d-stat-lm"
-                type="button" role="tab" aria-controls="to-d-stat-lm" aria-selected="false">
-                Last month
-              </button>
-            </div>
-          </div>
-        </div>
-        <div class="charts-holder-1-body">
-          <div class="tab-content d-stat-tabs">
-            <div class="tab-pane active show" id="to-d-stat-today" role="tabpanel" aria-labelledby="to-d-stat-today-tab"
-              tabindex="0">
-              <div id="todcharttoday"></div>
-              <p class="d-stat-text-1">
-                <i class="fas fa-long-arrow-up me-1 text-green-1"></i> 300 (22%) more than
-                yesterday
-              </p>
-            </div>
-            <div class="tab-pane" id="to-d-stat-tm" role="tabpanel" aria-labelledby="to-d-stat-tm-tab" tabindex="0">
-              <div id="todcharttm"></div>
-              <p class="d-stat-text-1">
-                <i class="fas fa-long-arrow-up me-1 text-green-1"></i> 300 (22%) more than
-                last month
-              </p>
-            </div>
-            <div class="tab-pane" id="to-d-stat-lm" role="tabpanel" aria-labelledby="to-d-stat-lm-tab" tabindex="0">
-              <div id="todchartlm"></div>
-              <p class="d-stat-text-1">
-                <i class="fas fa-long-arrow-down me-1 text-red-1"></i> 300 (-22%) less
-                than November 2024
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="charts-slider-1" id="tsa-charts">
-      <div class="charts-header mb-3">
-        <p class="charts-title-1">Total Received Amount</p>
-        <a href="javascript:" class="charts-closer" title="Close"><i class="fas fa-times"></i></a>
-      </div>
-      <div class="charts-holder-1">
-        <div class="charts-holder-1-header row">
-          <div class="col-5">
-            <p class="charts-holder-1-title-1">Statistics</p>
-          </div>
-          <div class="col-7 d-inline-flex justify-content-between">
-            <div class="nav nav-pills me-0 ms-auto d-stat-pills" role="tablist" aria-orientation="vertical">
-              <button class="nav-link active" id="tsa-d-stat-today-tab" data-bs-toggle="pill"
-                data-bs-target="#tsa-d-stat-today" type="button" role="tab" aria-controls="tsa-d-stat-today"
-                aria-selected="true">
-                Today
-              </button>
-              <button class="nav-link" id="tsa-d-stat-tm-tab" data-bs-toggle="pill" data-bs-target="#tsa-d-stat-tm"
-                type="button" role="tab" aria-controls="tsa-d-stat-tm" aria-selected="false">
-                This month
-              </button>
-              <button class="nav-link" id="tsa-d-stat-lm-tab" data-bs-toggle="pill" data-bs-target="#tsa-d-stat-lm"
-                type="button" role="tab" aria-controls="tsa-d-stat-lm" aria-selected="false">
-                Last month
-              </button>
-            </div>
-          </div>
-        </div>
-        <div class="charts-holder-1-body">
-          <div class="tab-content d-stat-tabs">
-            <div class="tab-pane active show" id="tsa-d-stat-today" role="tabpanel"
-              aria-labelledby="tsa-d-stat-today-tab" tabindex="0">
-              <div id="tsadcharttoday"></div>
-              <p class="d-stat-text-1">
-                <i class="fas fa-long-arrow-up me-1 text-green-1"></i> 300 (22%) more than
-                yesterday
-              </p>
-            </div>
-            <div class="tab-pane" id="tsa-d-stat-tm" role="tabpanel" aria-labelledby="tsa-d-stat-tm-tab" tabindex="0">
-              <div id="tsadcharttm"></div>
-              <p class="d-stat-text-1">
-                <i class="fas fa-long-arrow-up me-1 text-green-1"></i> 300 (22%) more than
-                last month
-              </p>
-            </div>
-            <div class="tab-pane" id="tsa-d-stat-lm" role="tabpanel" aria-labelledby="tsa-d-stat-lm-tab" tabindex="0">
-              <div id="tsadchartlm"></div>
-              <p class="d-stat-text-1">
-                <i class="fas fa-long-arrow-down me-1 text-red-1"></i> 300 (-22%) less
-                than November 2024
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="charts-slider-1" id="psq-charts">
-      <div class="charts-header mb-3">
-        <p class="charts-title-1">Product Quantity</p>
-        <a href="javascript:" class="charts-closer" title="Close"><i class="fas fa-times"></i></a>
-      </div>
-      <div class="charts-holder-1">
-        <div class="charts-holder-1-header row">
-          <div class="col-5">
-            <p class="charts-holder-1-title-1">Statistics</p>
-          </div>
-          <div class="col-7 d-inline-flex justify-content-between">
-            <div class="nav nav-pills me-0 ms-auto d-stat-pills" role="tablist" aria-orientation="vertical">
-              <button class="nav-link active" id="psq-d-stat-today-tab" data-bs-toggle="pill"
-                data-bs-target="#psq-d-stat-today" type="button" role="tab" aria-controls="psq-d-stat-today"
-                aria-selected="true">
-                Today
-              </button>
-              <button class="nav-link" id="psq-d-stat-tm-tab" data-bs-toggle="pill" data-bs-target="#psq-d-stat-tm"
-                type="button" role="tab" aria-controls="psq-d-stat-tm" aria-selected="false">
-                This month
-              </button>
-              <button class="nav-link" id="psq-d-stat-lm-tab" data-bs-toggle="pill" data-bs-target="#psq-d-stat-lm"
-                type="button" role="tab" aria-controls="psq-d-stat-lm" aria-selected="false">
-                Last month
-              </button>
-            </div>
-          </div>
-        </div>
-        <div class="charts-holder-1-body">
-          <div class="tab-content d-stat-tabs">
-            <div class="tab-pane active show" id="psq-d-stat-today" role="tabpanel"
-              aria-labelledby="psq-d-stat-today-tab" tabindex="0">
-              <div id="psqdcharttoday"></div>
-              <p class="d-stat-text-1">
-                <i class="fas fa-long-arrow-up me-1 text-green-1"></i> 300 (22%) more than
-                yesterday
-              </p>
-            </div>
-            <div class="tab-pane" id="psq-d-stat-tm" role="tabpanel" aria-labelledby="psq-d-stat-tm-tab" tabindex="0">
-              <div id="psqdcharttm"></div>
-              <p class="d-stat-text-1">
-                <i class="fas fa-long-arrow-up me-1 text-green-1"></i> 300 (22%) more than
-                last month
-              </p>
-            </div>
-            <div class="tab-pane" id="psq-d-stat-lm" role="tabpanel" aria-labelledby="psq-d-stat-lm-tab" tabindex="0">
-              <div id="psqdchartlm"></div>
-              <p class="d-stat-text-1">
-                <i class="fas fa-long-arrow-down me-1 text-red-1"></i> 300 (-22%) less
-                than November 2024
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <!-- <?php /* timeline slider */?> -->
-    <div class="charts-slider-1" id="ts-timeline">
-      <div class="charts-header mb-3">
-        <p class="charts-title-1">Total Salary</p>
-        <a href="javascript:" class="charts-closer" title="Close"><i class="fas fa-times"></i></a>
-      </div>
-      <div class="accordion cust-acc-1">
-        <div class="accordion-item">
-          <button class="accordion-button shadow-none" type="button" data-bs-toggle="collapse"
-            data-bs-target="#pq-acc-1" aria-expanded="true" aria-controls="pq-acc-1">
-            <div class="col-6">
-              <p class="pq-title-1">12 Dec 2023</p>
-            </div>
-            <div class="col-6 text-end">
-              <p class="pq-text-1 pe-4">25 kg</p>
-            </div>
-          </button>
-          <div id="pq-acc-1" class="accordion-collapse collapse show">
-            <div class="accordion-body">
-              <div class="row mb-1">
-                <div class="col-9">
-                  <p class="pq-title-2">Product F - at 8:00am by Dispatcher</p>
-                </div>
-                <div class="col-3 text-end">
-                  <p class="pq-text-2 pe-3">20 kg</p>
-                </div>
-              </div>
-              <div class="row mb-1">
-                <div class="col-9">
-                  <p class="pq-title-2">Product G - at 8:00am By Master</p>
-                </div>
-                <div class="col-3 text-end">
-                  <p class="pq-text-2 pe-3">5 kg</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="accordion-item">
-          <button class="accordion-button shadow-none collapsed" type="button" data-bs-toggle="collapse"
-            data-bs-target="#pq-acc-2" aria-expanded="false" aria-controls="pq-acc-2">
-            <div class="col-6">
-              <p class="pq-title-1">11 Dec 2023</p>
-            </div>
-            <div class="col-6 text-end">
-              <p class="pq-text-1 pe-4">60 kg</p>
-            </div>
-          </button>
-          <div id="pq-acc-2" class="accordion-collapse collapse">
-            <div class="accordion-body">
-              <div class="row mb-1">
-                <div class="col-9">
-                  <p class="pq-title-2">Product F - at 8:00am by Dispatcher</p>
-                </div>
-                <div class="col-3 text-end">
-                  <p class="pq-text-2 pe-3">20 kg</p>
-                </div>
-              </div>
-              <div class="row mb-1">
-                <div class="col-9">
-                  <p class="pq-title-2">Product G - at 8:00am By Master</p>
-                </div>
-                <div class="col-3 text-end">
-                  <p class="pq-text-2 pe-3">5 kg</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="accordion-item">
-          <button class="accordion-button shadow-none collapsed" type="button" data-bs-toggle="collapse"
-            data-bs-target="#pq-acc-3" aria-expanded="false" aria-controls="pq-acc-3">
-            <div class="col-6">
-              <p class="pq-title-1">10 Dec 2023</p>
-            </div>
-            <div class="col-6 text-end">
-              <p class="pq-text-1 pe-4">100 kg</p>
-            </div>
-          </button>
-          <div id="pq-acc-3" class="accordion-collapse collapse">
-            <div class="accordion-body">
-              <div class="row mb-1">
-                <div class="col-9">
-                  <p class="pq-title-2">Product F - at 8:00am by Dispatcher</p>
-                </div>
-                <div class="col-3 text-end">
-                  <p class="pq-text-2 pe-3">20 kg</p>
-                </div>
-              </div>
-              <div class="row mb-1">
-                <div class="col-9">
-                  <p class="pq-title-2">Product G - at 8:00am By Master</p>
-                </div>
-                <div class="col-3 text-end">
-                  <p class="pq-text-2 pe-3">5 kg</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="accordion-item">
-          <button class="accordion-button shadow-none collapsed" type="button" data-bs-toggle="collapse"
-            data-bs-target="#pq-acc-4" aria-expanded="false" aria-controls="pq-acc-4">
-            <div class="col-6">
-              <p class="pq-title-1">09 Dec 2023</p>
-            </div>
-            <div class="col-6 text-end">
-              <p class="pq-text-1 pe-4">703 kg</p>
-            </div>
-          </button>
-          <div id="pq-acc-4" class="accordion-collapse collapse">
-            <div class="accordion-body">
-              <div class="row mb-1">
-                <div class="col-9">
-                  <p class="pq-title-2">Product F - at 8:00am by Dispatcher</p>
-                </div>
-                <div class="col-3 text-end">
-                  <p class="pq-text-2 pe-3">20 kg</p>
-                </div>
-              </div>
-              <div class="row mb-1">
-                <div class="col-9">
-                  <p class="pq-title-2">Product G - at 8:00am By Master</p>
-                </div>
-                <div class="col-3 text-end">
-                  <p class="pq-text-2 pe-3">5 kg</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="charts-slider-1" id="to-timeline">
-      <div class="charts-header mb-3">
-        <p class="charts-title-1">Total Order Delivered</p>
-        <a href="javascript:" class="charts-closer" title="Close"><i class="fas fa-times"></i></a>
-      </div>
-      <div class="accordion cust-acc-1">
-        <div class="accordion-item">
-          <button class="accordion-button shadow-none" type="button" data-bs-toggle="collapse"
-            data-bs-target="#to-acc-1" aria-expanded="true" aria-controls="to-acc-1">
-            <div class="col-6">
-              <p class="pq-title-1">12 Dec 2023</p>
-            </div>
-            <div class="col-6 text-end">
-              <p class="pq-text-1 pe-4">25 kg</p>
-            </div>
-          </button>
-          <div id="to-acc-1" class="accordion-collapse collapse show">
-            <div class="accordion-body">
-              <div class="row mb-1">
-                <div class="col-9">
-                  <p class="pq-title-2">Product F - at 8:00am by Dispatcher</p>
-                </div>
-                <div class="col-3 text-end">
-                  <p class="pq-text-2 pe-3">20 kg</p>
-                </div>
-              </div>
-              <div class="row mb-1">
-                <div class="col-9">
-                  <p class="pq-title-2">Product G - at 8:00am By Master</p>
-                </div>
-                <div class="col-3 text-end">
-                  <p class="pq-text-2 pe-3">5 kg</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="accordion-item">
-          <button class="accordion-button shadow-none collapsed" type="button" data-bs-toggle="collapse"
-            data-bs-target="#to-acc-2" aria-expanded="false" aria-controls="to-acc-2">
-            <div class="col-6">
-              <p class="pq-title-1">11 Dec 2023</p>
-            </div>
-            <div class="col-6 text-end">
-              <p class="pq-text-1 pe-4">60 kg</p>
-            </div>
-          </button>
-          <div id="to-acc-2" class="accordion-collapse collapse">
-            <div class="accordion-body">
-              <div class="row mb-1">
-                <div class="col-9">
-                  <p class="pq-title-2">Product F - at 8:00am by Dispatcher</p>
-                </div>
-                <div class="col-3 text-end">
-                  <p class="pq-text-2 pe-3">20 kg</p>
-                </div>
-              </div>
-              <div class="row mb-1">
-                <div class="col-9">
-                  <p class="pq-title-2">Product G - at 8:00am By Master</p>
-                </div>
-                <div class="col-3 text-end">
-                  <p class="pq-text-2 pe-3">5 kg</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="accordion-item">
-          <button class="accordion-button shadow-none collapsed" type="button" data-bs-toggle="collapse"
-            data-bs-target="#to-acc-3" aria-expanded="false" aria-controls="to-acc-3">
-            <div class="col-6">
-              <p class="pq-title-1">10 Dec 2023</p>
-            </div>
-            <div class="col-6 text-end">
-              <p class="pq-text-1 pe-4">100 kg</p>
-            </div>
-          </button>
-          <div id="to-acc-3" class="accordion-collapse collapse">
-            <div class="accordion-body">
-              <div class="row mb-1">
-                <div class="col-9">
-                  <p class="pq-title-2">Product F - at 8:00am by Dispatcher</p>
-                </div>
-                <div class="col-3 text-end">
-                  <p class="pq-text-2 pe-3">20 kg</p>
-                </div>
-              </div>
-              <div class="row mb-1">
-                <div class="col-9">
-                  <p class="pq-title-2">Product G - at 8:00am By Master</p>
-                </div>
-                <div class="col-3 text-end">
-                  <p class="pq-text-2 pe-3">5 kg</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="accordion-item">
-          <button class="accordion-button shadow-none collapsed" type="button" data-bs-toggle="collapse"
-            data-bs-target="#to-acc-4" aria-expanded="false" aria-controls="to-acc-4">
-            <div class="col-6">
-              <p class="pq-title-1">09 Dec 2023</p>
-            </div>
-            <div class="col-6 text-end">
-              <p class="pq-text-1 pe-4">703 kg</p>
-            </div>
-          </button>
-          <div id="to-acc-4" class="accordion-collapse collapse">
-            <div class="accordion-body">
-              <div class="row mb-1">
-                <div class="col-9">
-                  <p class="pq-title-2">Product F - at 8:00am by Dispatcher</p>
-                </div>
-                <div class="col-3 text-end">
-                  <p class="pq-text-2 pe-3">20 kg</p>
-                </div>
-              </div>
-              <div class="row mb-1">
-                <div class="col-9">
-                  <p class="pq-title-2">Product G - at 8:00am By Master</p>
-                </div>
-                <div class="col-3 text-end">
-                  <p class="pq-text-2 pe-3">5 kg</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="charts-slider-1" id="tsa-timeline">
-      <div class="charts-header mb-3">
-        <p class="charts-title-1">Total Received Amount</p>
-        <a href="javascript:" class="charts-closer" title="Close"><i class="fas fa-times"></i></a>
-      </div>
-      <div class="accordion cust-acc-1">
-        <div class="accordion-item">
-          <button class="accordion-button shadow-none" type="button" data-bs-toggle="collapse"
-            data-bs-target="#tsa-acc-1" aria-expanded="true" aria-controls="tsa-acc-1">
-            <div class="col-6">
-              <p class="pq-title-1">12 Dec 2023</p>
-            </div>
-            <div class="col-6 text-end">
-              <p class="pq-text-1 pe-4">25 kg</p>
-            </div>
-          </button>
-          <div id="tsa-acc-1" class="accordion-collapse collapse show">
-            <div class="accordion-body">
-              <div class="row mb-1">
-                <div class="col-9">
-                  <p class="pq-title-2">Product F - at 8:00am by Dispatcher</p>
-                </div>
-                <div class="col-3 text-end">
-                  <p class="pq-text-2 pe-3">20 kg</p>
-                </div>
-              </div>
-              <div class="row mb-1">
-                <div class="col-9">
-                  <p class="pq-title-2">Product G - at 8:00am By Master</p>
-                </div>
-                <div class="col-3 text-end">
-                  <p class="pq-text-2 pe-3">5 kg</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="accordion-item">
-          <button class="accordion-button shadow-none collapsed" type="button" data-bs-toggle="collapse"
-            data-bs-target="#tsa-acc-2" aria-expanded="false" aria-controls="tsa-acc-2">
-            <div class="col-6">
-              <p class="pq-title-1">11 Dec 2023</p>
-            </div>
-            <div class="col-6 text-end">
-              <p class="pq-text-1 pe-4">60 kg</p>
-            </div>
-          </button>
-          <div id="tsa-acc-2" class="accordion-collapse collapse">
-            <div class="accordion-body">
-              <div class="row mb-1">
-                <div class="col-9">
-                  <p class="pq-title-2">Product F - at 8:00am by Dispatcher</p>
-                </div>
-                <div class="col-3 text-end">
-                  <p class="pq-text-2 pe-3">20 kg</p>
-                </div>
-              </div>
-              <div class="row mb-1">
-                <div class="col-9">
-                  <p class="pq-title-2">Product G - at 8:00am By Master</p>
-                </div>
-                <div class="col-3 text-end">
-                  <p class="pq-text-2 pe-3">5 kg</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="accordion-item">
-          <button class="accordion-button shadow-none collapsed" type="button" data-bs-toggle="collapse"
-            data-bs-target="#tsa-acc-3" aria-expanded="false" aria-controls="tsa-acc-3">
-            <div class="col-6">
-              <p class="pq-title-1">10 Dec 2023</p>
-            </div>
-            <div class="col-6 text-end">
-              <p class="pq-text-1 pe-4">100 kg</p>
-            </div>
-          </button>
-          <div id="tsa-acc-3" class="accordion-collapse collapse">
-            <div class="accordion-body">
-              <div class="row mb-1">
-                <div class="col-9">
-                  <p class="pq-title-2">Product F - at 8:00am by Dispatcher</p>
-                </div>
-                <div class="col-3 text-end">
-                  <p class="pq-text-2 pe-3">20 kg</p>
-                </div>
-              </div>
-              <div class="row mb-1">
-                <div class="col-9">
-                  <p class="pq-title-2">Product G - at 8:00am By Master</p>
-                </div>
-                <div class="col-3 text-end">
-                  <p class="pq-text-2 pe-3">5 kg</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="accordion-item">
-          <button class="accordion-button shadow-none collapsed" type="button" data-bs-toggle="collapse"
-            data-bs-target="#tsa-acc-4" aria-expanded="false" aria-controls="tsa-acc-4">
-            <div class="col-6">
-              <p class="pq-title-1">09 Dec 2023</p>
-            </div>
-            <div class="col-6 text-end">
-              <p class="pq-text-1 pe-4">703 kg</p>
-            </div>
-          </button>
-          <div id="tsa-acc-4" class="accordion-collapse collapse">
-            <div class="accordion-body">
-              <div class="row mb-1">
-                <div class="col-9">
-                  <p class="pq-title-2">Product F - at 8:00am by Dispatcher</p>
-                </div>
-                <div class="col-3 text-end">
-                  <p class="pq-text-2 pe-3">20 kg</p>
-                </div>
-              </div>
-              <div class="row mb-1">
-                <div class="col-9">
-                  <p class="pq-title-2">Product G - at 8:00am By Master</p>
-                </div>
-                <div class="col-3 text-end">
-                  <p class="pq-text-2 pe-3">5 kg</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="charts-slider-1" id="psq-timeline">
-      <div class="charts-header mb-3">
-        <p class="charts-title-1">Product Quantity</p>
-        <a href="javascript:" class="charts-closer" title="Close"><i class="fas fa-times"></i></a>
-      </div>
-      <div class="accordion cust-acc-1">
-        <div class="accordion-item">
-          <button class="accordion-button shadow-none" type="button" data-bs-toggle="collapse"
-            data-bs-target="#psq-acc-1" aria-expanded="true" aria-controls="psq-acc-1">
-            <div class="col-6">
-              <p class="pq-title-1">12 Dec 2023</p>
-            </div>
-            <div class="col-6 text-end">
-              <p class="pq-text-1 pe-4">25 kg</p>
-            </div>
-          </button>
-          <div id="psq-acc-1" class="accordion-collapse collapse show">
-            <div class="accordion-body">
-              <div class="row mb-1">
-                <div class="col-9">
-                  <p class="pq-title-2">Product F - at 8:00am by Dispatcher</p>
-                </div>
-                <div class="col-3 text-end">
-                  <p class="pq-text-2 pe-3">20 kg</p>
-                </div>
-              </div>
-              <div class="row mb-1">
-                <div class="col-9">
-                  <p class="pq-title-2">Product G - at 8:00am By Master</p>
-                </div>
-                <div class="col-3 text-end">
-                  <p class="pq-text-2 pe-3">5 kg</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="accordion-item">
-          <button class="accordion-button shadow-none collapsed" type="button" data-bs-toggle="collapse"
-            data-bs-target="#psq-acc-2" aria-expanded="false" aria-controls="psq-acc-2">
-            <div class="col-6">
-              <p class="pq-title-1">11 Dec 2023</p>
-            </div>
-            <div class="col-6 text-end">
-              <p class="pq-text-1 pe-4">60 kg</p>
-            </div>
-          </button>
-          <div id="psq-acc-2" class="accordion-collapse collapse">
-            <div class="accordion-body">
-              <div class="row mb-1">
-                <div class="col-9">
-                  <p class="pq-title-2">Product F - at 8:00am by Dispatcher</p>
-                </div>
-                <div class="col-3 text-end">
-                  <p class="pq-text-2 pe-3">20 kg</p>
-                </div>
-              </div>
-              <div class="row mb-1">
-                <div class="col-9">
-                  <p class="pq-title-2">Product G - at 8:00am By Master</p>
-                </div>
-                <div class="col-3 text-end">
-                  <p class="pq-text-2 pe-3">5 kg</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="accordion-item">
-          <button class="accordion-button shadow-none collapsed" type="button" data-bs-toggle="collapse"
-            data-bs-target="#psq-acc-3" aria-expanded="false" aria-controls="psq-acc-3">
-            <div class="col-6">
-              <p class="pq-title-1">10 Dec 2023</p>
-            </div>
-            <div class="col-6 text-end">
-              <p class="pq-text-1 pe-4">100 kg</p>
-            </div>
-          </button>
-          <div id="psq-acc-3" class="accordion-collapse collapse">
-            <div class="accordion-body">
-              <div class="row mb-1">
-                <div class="col-9">
-                  <p class="pq-title-2">Product F - at 8:00am by Dispatcher</p>
-                </div>
-                <div class="col-3 text-end">
-                  <p class="pq-text-2 pe-3">20 kg</p>
-                </div>
-              </div>
-              <div class="row mb-1">
-                <div class="col-9">
-                  <p class="pq-title-2">Product G - at 8:00am By Master</p>
-                </div>
-                <div class="col-3 text-end">
-                  <p class="pq-text-2 pe-3">5 kg</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="accordion-item">
-          <button class="accordion-button shadow-none collapsed" type="button" data-bs-toggle="collapse"
-            data-bs-target="#psq-acc-4" aria-expanded="false" aria-controls="psq-acc-4">
-            <div class="col-6">
-              <p class="pq-title-1">09 Dec 2023</p>
-            </div>
-            <div class="col-6 text-end">
-              <p class="pq-text-1 pe-4">703 kg</p>
-            </div>
-          </button>
-          <div id="psq-acc-4" class="accordion-collapse collapse">
-            <div class="accordion-body">
-              <div class="row mb-1">
-                <div class="col-9">
-                  <p class="pq-title-2">Product F - at 8:00am by Dispatcher</p>
-                </div>
-                <div class="col-3 text-end">
-                  <p class="pq-text-2 pe-3">20 kg</p>
-                </div>
-              </div>
-              <div class="row mb-1">
-                <div class="col-9">
-                  <p class="pq-title-2">Product G - at 8:00am By Master</p>
-                </div>
-                <div class="col-3 text-end">
-                  <p class="pq-text-2 pe-3">5 kg</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+
+    <Timeline2 ref="timelineRef" :title="timelineTitle" :state="timelineState" :items="timelineItems" />
   </div>
 </template>
 
 <script>
+import { ref } from 'vue';
 import ReusableAnalytics from '~/components/ReusableAnalytics.vue';
-import { calculateGrowth, deliveredStatuses, filterByStatuse, growthColor } from '~/utils/utils';
+import Timeline from '~/components/Timeline.vue';
+import Timeline2 from '~/components/Timeline2.vue';
+import { calculateGrowth, deliveredStatuses, filterByStatuse, groupArrayByDate, growthColor } from '~/utils/utils';
 
 export default {
+  components: { Timeline2 },
+  setup() {
+    const timelineRef = ref(null)
+    const timelineTitle = ref('')
+    const timelineState = ref('')
+    const timelineItems = ref([])
+
+    function openTimeline(title, stateValue, items) {
+
+      timelineTitle.value = title
+      timelineState.value = `$${stateValue}`
+      timelineItems.value = items
+      if (timelineRef.value?.openDrawer) {
+        timelineRef.value.openDrawer()
+      } else {
+        console.warn('timelineRef or openDrawer method not found')
+      }
+    }
+    return {
+      timelineRef,
+      timelineTitle,
+      timelineState,
+      timelineItems,
+      openTimeline,
+    }
+  },
   layout: "dashboard",
   beforeCreate() {
     this.$store.commit("page/updateTitle", "Staff / Drivers");
@@ -1323,6 +316,18 @@ export default {
           growth: "",
           timeline: []
         },
+        TotalUnpaidCollection: {
+          value: 0,
+          timeline: []
+        },
+        TotalReceivedCollection: {
+          value: 0,
+          timeline: []
+        },
+        TotalRollOver: {
+          value: 0,
+          timeline: []
+        }
       },
       query: "",
       loading: false,
@@ -1508,6 +513,7 @@ export default {
           const sumByKey = (key, list) => list.reduce((total, date) => total + (date[key] || 0), 0);
           const customers = this.customerList;
           const orders = this.orderlist
+
           const Receivable = filterByStatuse(deliveredStatuses, orders);
           const orderDeliverd = filterByStatuse(deliveredStatuses, orders);
           this.analytics = Receivable
@@ -1515,7 +521,18 @@ export default {
           const OrderDeliverd = sumByKey('order', orderDeliverd);
           const ReceivableAmount = sumByKey('receivedAmount', Receivable);
           const ProductQuantity = sumByKey('orderQuantity', orders);
+          const unpaidCollection = sumByKey('unpaidCollection', orders);
+          const reciveCollection = sumByKey('paidCollection', orders);
+          const totalRecivecollection = unpaidCollection + reciveCollection
 
+          const rollOverOrders = this.orderlist.filter(
+            (order) => order.rollOver
+          )
+
+          const rollOverAmount = rollOverOrders.reduce(
+            (total, order) => total + order.orderAmount,
+            0
+          )
           const prevReceivableList = filterByStatuse(deliveredStatuses, previousPeriodOrders);
           const prevOrderDeliverdList = filterByStatuse(deliveredStatuses, previousPeriodOrders);
 
@@ -1529,6 +546,15 @@ export default {
           const receivableGrowth = calculateGrowth(ReceivableAmount, prevReceivable);
           const ProductQuantityGrowth = calculateGrowth(ProductQuantity, prevtotalProductQuantity);
 
+
+          const dateWisedriver = groupArrayByDate(customers);
+          const dateWiseToalOrdersDeliverd = groupArrayByDate(this.orderlist);
+          const dateWiseOrdersTotalRecieveAmount = groupArrayByDate(this.orderlist);
+          const dateWiseOrdersProductQuantity = groupArrayByDate(this.orderlist);
+          const dateWiseUnpaidCollection = groupArrayByDate(this.orderlist);
+          const dateWiseRecieveCollection = groupArrayByDate(this.orderlist);
+          const dateWiseRollOver = groupArrayByDate(this.orderlist);
+
           this.state = {
             totalSalary: {
               value: Salary,
@@ -1537,21 +563,80 @@ export default {
             totalOrderDeliverd: {
               value: OrderDeliverd,
               growth: OrderDeliverdGrowth,
+              timeline: dateWiseToalOrdersDeliverd.map((dateWiseOrder) => {
+                return {
+                  first: dateWiseOrder.date,
+                  second: `$${dateWiseOrder.orders.reduce((total, order) => total + order.product?.soldAmount, 0)}`,
+                  details: dateWiseOrder.orders.map((order) => {
+                    return {
+                      first: `#${order.orderId} - ${order.product.name} - at ${moment(order.createdAt).format("hh:mma")}`,
+                      second: `$${order.product?.soldAmount}`
+                    }
+                  })
+                }
+              }
+              )
             },
             totalProductQuantity: {
               value: ProductQuantity,
               growth: ProductQuantityGrowth,
+              timeline: dateWiseOrdersProductQuantity.map((dateWiseOrder) => {
+                console.log("dateWiseOrders", dateWiseOrder)
+                return {
+                  first: dateWiseOrder.date, second: `${dateWiseOrder.orders.reduce((total, order) => total + order.orderQuantity, 0)}kg`,
+                  details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.product.name} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName}`, second: `${order.orderQuantity}kg` } })
+                }
+              }
+              )
             },
             totalReceivable: {
               value: ReceivableAmount,
               growth: receivableGrowth,
-              // timeline: dateWiseReceivable.map((dateWiseOrder) => {
-              //   return {
-              //     first: dateWiseOrder.date, second: `$${dateWiseOrder.orders.reduce((total, order) => total + order.receivedAmount, 0)}`,
-              //     details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.client.fullName} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName}`, second: `$${order.receivedAmount}` } })
-              //   }
-              // }
-              // )
+              timeline: dateWiseOrdersTotalRecieveAmount.map((dateWiseOrder) => {
+                return {
+                  first: dateWiseOrder.date, second: `$${dateWiseOrder.orders.reduce((total, order) => total + order.receivedAmount, 0)}`,
+                  details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.client.fullName} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName}`, second: `$${order.receivedAmount}` } })
+                }
+              }
+              )
+            },
+            TotalUnpaidCollection: {
+              value: unpaidCollection,
+              timeline: dateWiseUnpaidCollection.map((dateWiseOrder) => {
+                return {
+                  first: dateWiseOrder.date, second: `$${dateWiseOrder.orders.reduce((total, order) => total + order.unpaidCollection, 0)}`, details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.client.fullName} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName}`, second: `$${order.unpaidCollection}` } })
+                }
+              }
+              )
+            },
+            TotalReceivedCollection: {
+              value: totalRecivecollection,
+              timeline: dateWiseRecieveCollection.map((dateWiseOrder) => {
+                return {
+                  first: dateWiseOrder.date,
+                  second: `$${dateWiseOrder.orders.reduce(
+                    (total, order) => total + (order.unpaidCollection || 0) + (order.paidCollection || 0),
+                    0
+                  )}`,
+                  details: dateWiseOrder.orders.map((order) => {
+                    return {
+                      first: `#${order.orderId} - ${order.client.fullName} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName}`,
+                      second: `$${order.unpaidCollection + order.paidCollection}`
+                    }
+                  })
+                }
+              }
+              )
+            },
+            TotalRollOver: {
+              value: rollOverAmount,
+              timeline: dateWiseRollOver.map((dateWiseOrder) => {
+                dateWiseOrder.orders = dateWiseOrder.orders.filter((order) => order.rollOver)
+                return {
+                  first: dateWiseOrder.date, second: `${dateWiseOrder.orders.reduce((total, order) => total + order.orderQuantity, 0)}kg`, details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.product.name} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${order.orderQuantity}kg` } })
+                }
+              }
+              )
             },
 
           }
