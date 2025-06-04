@@ -208,7 +208,7 @@ export default {
         },
         filterDataByDateRange(data, startDate, endDate) {
             return data.filter(item => {
-                const createdAt = new Date(item.updatedAt);
+                const createdAt = new Date(item.createdAt);
                 return createdAt >= startDate && createdAt <= endDate;
             });
         },

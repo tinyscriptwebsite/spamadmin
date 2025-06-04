@@ -84,7 +84,7 @@ export default {
       const selectedProduct = this.products.find(
         (product) => product._id === this.selectedProducts
       );
-      this.packages = calculatePackageDistribution(selectedProduct.totalStock).result
+      this.packages = calculatePackageDistribution(selectedProduct.totalStock).result.filter((item) => item.name !== "Left Over")
       this.loading = false;
     },
   },
