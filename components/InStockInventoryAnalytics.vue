@@ -59,7 +59,7 @@
                                 <tr v-for="(item, index) in topProducts" :key="index">
                                     <td class='text-start'>{{ item.name }}</td>
                                     <td class='text-start'>{{ item.timestamp }}</td>
-                                    <td class='text-start'>{{ item.totalStock / 1000 }}kg</td>
+                                    <td class='text-start'>{{ (item.totalStock / 1000).toFixed(5) }}kg</td>
                                 </tr>
                             </tbody>
                         </table>
@@ -320,7 +320,7 @@ export default {
                 product.timestamp = product.latestTimestamp.format("DD MMM YYYY [at] h:mma");
             });
             // Update donut chart data (assuming orderQuantity is stored)
-            this.donutSeries = this.topProducts.map(p => p.totalStock / 1000); // probably meant totalStock
+            this.donutSeries = this.topProducts.map(p => (p.totalStock / 1000).toFixed(0)); // probably meant totalStock
             this.donutChartOptions.labels = this.topProducts.map(p => p.name);
         }
 
