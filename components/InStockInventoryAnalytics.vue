@@ -225,8 +225,8 @@ export default {
             const compareData = this.filterDataByDateRange(this.data, compareStartDate, compareEndDate);
 
             // Calculate totals
-            const currentTotal = this.calculateTotalQuantity(currentData);
-            const compareTotal = this.calculateTotalQuantity(compareData);
+            const currentTotal = this.calculateTotalQuantity(currentData) / 1000;
+            const compareTotal = this.calculateTotalQuantity(compareData) / 1000;
 
             // Update bar chart data
             this.barSeries = [{

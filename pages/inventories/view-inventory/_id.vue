@@ -180,8 +180,8 @@
                         {{ ppackage.value }}gm</p>
                     </div>
                     <div class="ado-package-item-right" v-if="ppackage.name !== 'Left Over'">
-                      <a href="javascript:" class="ado-package-btn-1 ado-package-btn-1-decrease"><i
-                          class="fas fa-minus"></i></a>
+                      <!-- <a href="javascript:" class="ado-package-btn-1 ado-package-btn-1-decrease"><i
+                          class="fas fa-minus"></i></a> -->
                       <div class="input-group ado-package-item-input-group">
                         <input type="text" class="form-control shadow-none px-3 ado-package-item-input"
                           aria-label="Quantity" :value="ppackage.value" :disabled="!isEditing" />
@@ -191,8 +191,8 @@
                           <option value="kg">kg</option>
                         </select>
                       </div>
-                      <a href="javascript:" class="ado-package-btn-1 ado-package-btn-1-increase"><i
-                          class="fas fa-plus"></i></a>
+                      <!-- <a href="javascript:" class="ado-package-btn-1 ado-package-btn-1-increase"><i
+                          class="fas fa-plus"></i></a> -->
                     </div>
                   </label>
                 </div>
@@ -318,8 +318,9 @@ export default {
         addStock: this.inventory.addStock,
         totalStock: this.inventory.totalStock,
         lowStockAlert: this.inventory.lowStockAlert,
-        stockCost: +this.inventory.purchasedAmount
+        stockCost: +this.inventory.purchasedAmount || 0,
       };
+
       this.$axios({
         url: `/api/v1/inventory/${this.$route.params.id}`,
         method: "patch",
@@ -364,7 +365,7 @@ export default {
           if (response.data.status) {
             this.inventory = response.data.data;
             this.inventory.packages = calculatePackageDistribution(this.inventory.totalStock).result;
-            this.inventory.addStock = this.inventory.addStock / 1000
+            this.inventory.addStock = 0
             this.inventory.lowStockAlert = this.inventory.lowStockAlert / 1000
             this.inventory.inventTotalStock = this.inventory?.totalStock / 1000
           } else if (response.data.message) {
