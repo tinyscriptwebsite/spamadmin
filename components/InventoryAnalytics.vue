@@ -234,7 +234,7 @@ export default {
         },
         filterDataByDateRange(data, startDate, endDate) {
             return data.filter(item => {
-                const createdAt = new Date(item.updatedAt);
+                const createdAt = new Date(item.createdAt);
                 return createdAt >= startDate && createdAt <= endDate;
             });
         },
@@ -248,7 +248,9 @@ export default {
 
             // Filter data for current period and comparison period
             const currentData = this.filterDataByDateRange(this.data, startDate, endDate);
+            // console.log("currentData", currentData);
             const compareData = this.filterDataByDateRange(this.data, compareStartDate, compareEndDate);
+            // console.log("compareData", compareData);
             // Calculate totals
             const currentTotal = this.calculateTotalQuantity(currentData);
             const compareTotal = this.calculateTotalQuantity(compareData);

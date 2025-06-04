@@ -18,7 +18,7 @@
                   'IN_STOCK').length}}</p>
               </div>
               <div class="card-header-cntnt-holder col-6 text-end">
-                <InventoryAnalytics title="In Stock" :data="productsList.filter(item => item.status ===
+                <InventoryAnalytics title="In Stock" :data="productslistAll.filter(item => item.status ===
                   'IN_STOCK')" />
                 <router-link v-if="inStockProduct && inStockProduct._id"
                   :to="`/inventories/view-inventory/${inStockProduct._id}`"
@@ -46,7 +46,7 @@
                 </p>
               </div>
               <div class="card-header-cntnt-holder col-6 text-end">
-                <InventoryAnalytics title="Low Stock" :data="productsList.filter(item => item.status ===
+                <InventoryAnalytics title="Low Stock" :data="productslistAll.filter(item => item.status ===
                   'LOW_STOCK')" />
                 <router-link v-if="lowStockProduct && lowStockProduct._id"
                   :to="`/inventories/view-inventory/${lowStockProduct._id}`"
@@ -74,7 +74,7 @@
                 </p>
               </div>
               <div class="card-header-cntnt-holder col-6 text-end">
-                <InventoryAnalytics title="Out of Stock" :data="productsList.filter(item => item.status ===
+                <InventoryAnalytics title="Out of Stock" :data="productslistAll.filter(item => item.status ===
                   'OUT_OF_STOCK')" />
                 <router-link v-if="outLowStockProduct && outLowStockProduct._id"
                   :to="`/inventories/view-inventory/${outLowStockProduct._id}`"
