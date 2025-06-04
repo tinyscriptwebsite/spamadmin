@@ -95,6 +95,16 @@ export default {
             type: String
         },
         headers: { type: Array, default: () => [], },
+        keys: {
+            type: Object,
+            required: true,
+            default: () => ({}),
+            // default: () => ({
+            //     nameKey: "name",
+            //     quantityKey: "orderQuantity",
+            //     dateKey: "updatedAt",
+            // }),
+        },
     },
     data() {
         return {
@@ -304,19 +314,26 @@ export default {
         },
         updateTopProducts(data) {
             const productMap = {};
-
+            const { idKey, nameKey, quantityKey, dateKey } = this.keys;
             data.forEach(item => {
                 console.log(item, "item");
-                const productId = item?._id;
+                const productId = item[idKey];
                 if (!productMap[productId]) {
                     productMap[productId] = {
-                        name: item.name,
-                        totalStock: item.totalStock / 1000 || 0,
-                        latestTimestamp: moment(item.updatedAt)  // Keep as moment
+                        name: item?.[nameKey],
+                        totalStock: item?.[quantityKey] || 0,
+                        latestTimestamp: moment(item[dateKey])  // Keep as moment
                     };
                 }
+                // if (!productMap[productId]) {
+                //     productMap[productId] = {
+                //         name: item.orderId,
+                //         totalStock: item.orderQuantity || 0,
+                //         latestTimestamp: moment(item.updatedAt)  // Keep as moment
+                //     };
+                // }
 
-                productMap[productId].totalStock = item.totalStock / 1000 || 0;
+                // productMap[productId].orderQuantity = item.orderQuantity || 0;
 
                 const itemDate = moment(item.updatedAt);
                 if (itemDate.isAfter(productMap[productId].latestTimestamp)) {
