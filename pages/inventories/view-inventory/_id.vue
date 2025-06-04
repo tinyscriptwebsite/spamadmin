@@ -37,7 +37,7 @@
           <div class="col-md-4 mb-3">
             <div class="card rounded-4 p-3">
               <p class="card-header-text-1 mb-1">Total Stock</p>
-              <p class="title-1">{{ inventory?.totalStock }} kg</p>
+              <p class="title-1">{{ inventory?.totalStock / 1000 }} kg</p>
             </div>
           </div>
           <div class="col-md-4 mb-3">
@@ -129,7 +129,7 @@
                     <label class="fw-medium opacity-50 mb-1" for="">Total Stock</label>
                     <div class="input-group ado-package-item-input-group mw-100">
                       <input type="text" class="form-control shadow-none px-3 ado-package-item-input"
-                        aria-label="Quantity" v-model="inventory.totalStock" disabled />
+                        aria-label="Quantity" v-model="inventory.inventTotalStock" disabled />
                       <select class="form-select shadow-none py-1 pe-2 ado-package-item-dropdown" aria-label="Measure"
                         disabled>
                         <option value="gm">gm</option>
@@ -243,6 +243,7 @@ export default {
         sellingPrice: "",
         addStock: "",
         totalStock: "",
+        inventTotalStock: "",
         lowStockAlert: "",
         category: "",
         addStockChanges: 0,
@@ -346,7 +347,7 @@ export default {
             this.inventory = response.data.data;
             this.inventory.packages = calculatePackageDistribution(this.inventory.totalStock).result;
             this.inventory.lowStockAlert = this.inventory.lowStockAlert / 1000
-            this.inventory.totalStock = this.inventory?.totalStock / 1000
+            this.inventory.inventTotalStock = this.inventory?.totalStock / 1000
           } else if (response.data.message) {
             this.$root.Notification.error(response.data.message);
           }
