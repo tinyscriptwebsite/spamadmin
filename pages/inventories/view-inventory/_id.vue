@@ -439,44 +439,17 @@ export default {
     // Helper methods for quantity adjustments
 
     increaseQuantity() {
-      if (!this.isEditing) return;
-
-      switch (this.addStockUnit) {
-        case "gm":
-          this.inventory.addStock = Number((parseFloat(this.inventory.addStock || 0) + 1).toFixed(2));
-          break;
-
-        case "kg":
-          this.inventory.addStock = Number((parseFloat(this.inventory.addStock || 0) + 0.1).toFixed(2));
-          break;
-
-        default:
-          break;
+      if (this.isEditing) {
+        this.inventory.addStock = (parseFloat(this.inventory.addStock) || 0) + 1;
       }
     },
     decreaseQuantity() {
-      if (!this.isEditing) return;
-      switch (this.addStockUnit) {
-        case "gm":
-          if (this.inventory.addStock > 1) {
-            this.inventory.addStock = Number((this.inventory.addStock - 1).toFixed(2));
-          }
-          break;
-
-        case "kg":
-          if (this.inventory.addStock > 0.1) {
-            this.inventory.addStock = Number((this.inventory.addStock - 0.1).toFixed(2));
-          }
-          break;
-
-        default:
-          // Optional fallback for unexpected units
-          break;
+      // if (this.isEditing && this.inventory.quantity > 0) {
+      if (this.isEditing) {
+        this.inventory.addStock = (parseFloat(this.inventory.addStock) || 0) - 1;
       }
     },
-
     increaseLowStockAlert() {
-      if (!this.isEditing) return;
       if (this.isEditing) {
         this.inventory.lowStockAlert = (parseFloat(this.inventory.lowStockAlert) || 0) + 1;
       }
