@@ -5,12 +5,16 @@
     ">
     <div class="d-flex align-center">
       <v-checkbox v-model="body.enabled" />
-      <p class="ado-package-price">
+      <p class="ado-package-price" v-if="body.name !== 'Left Over'">
         {{ packageData?.name }}
         <span class="ado-package-price">( {{ calculatePacks(body.value) }} packages)</span>
       </p>
+      <p class="ado-package-price" v-else>
+        {{ packageData?.name }}
+        <span class="ado-package-price">{{ body.value }}gm</span>
+      </p>
     </div>
-    <div class="d-flex">
+    <div class="d-flex" v-if="body.name !== 'Left Over'">
       <div class="ado-package-item-right">
         <a @click="clickMinus" class="ado-package-btn-1 ado-package-btn-1-decrease"><i class="fas fa-minus"></i></a>
         <div class="input-group ado-package-item-input-group">
@@ -25,7 +29,7 @@
         <a @click="clickPlus" class="ado-package-btn-1 ado-package-btn-1-increase"><i class="fas fa-plus"></i></a>
       </div>
       <v-divider class="ml-4 red" vertical />
-      <delete-package v-if="id" :id="id" @update="afterDeletePackage" />
+      <!-- <delete-package v-if="id" :id="id" @update="afterDeletePackage" /> -->
     </div>
   </v-card>
 </template>
@@ -74,6 +78,8 @@ export default {
   created() {
     this.body.enabled = this.packageData.enabled || false;
     this.body.value = this.packageData.value || 0;
+    this.body.name = this.packageData.name || 0;
+    console.log(this.body)
   },
   methods: {
     afterDeletePackage() {
