@@ -52,6 +52,9 @@
                 <p :class="`card-header-text-2 ${getGrowthColor(state.totalOrders.growth)}`">
                   {{ state.totalOrders.growth }}%</p>
               </div>
+              <!-- <ReusableAnalytics title="Total Salary" :data="list" calcKey="order" /> -->
+              <ReusableInventoryAnalytics title="In Stock" :data="list" calcKey="order"
+                :headers="['Order Id', 'Quantity', 'Amount']" />
             </div>
           </div>
         </div>
@@ -66,6 +69,8 @@
                 <p :class="`card-header-text-2 ${getGrowthColor(state.totalSpending.growth)}`">
                   {{ state.totalSpending.growth }}%</p>
               </div>
+              <ReusableInventoryAnalytics title="In Stock" :data="list" calcKey="order"
+                :headers="['Product Name', 'Date & Time', '	Amount']" />
             </div>
           </div>
         </div>
@@ -387,7 +392,8 @@
 </template>
 
 <script>
-import { calculateGrowth, sumByKey } from '~/utils/utils';
+import ReusableInventoryAnalytics from '~/components/ReusableInventoryAnalytics.vue';
+import { calculateGrowth, growthColor, sumByKey } from '~/utils/utils';
 
 export default {
   layout: "dashboard",
@@ -398,6 +404,7 @@ export default {
     return {
       loading: false,
       data: null,
+      list: [],
       search: "",
       showAverage: false,
       start: null,
@@ -437,7 +444,7 @@ export default {
   },
   methods: {
     getGrowthColor(value) {
-      return calculateGrowth(value);
+      return growthColor(value);
     },
     afterUpdateDate(selectedDate) {
       const end = new Date(selectedDate.end);
@@ -464,7 +471,7 @@ export default {
       this.loadData();
     },
     getOrdersList({ current, all, prev }) {
-
+      this.list = all
       const totalOrders = current.length
       const totalSpending = sumByKey("orderAmount", current)
       const totalQuantity = sumByKey("orderQuantity", current)
