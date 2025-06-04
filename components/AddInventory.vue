@@ -214,6 +214,7 @@ export default {
         // console.log("invalid unit");
       }
       this.totalStockAfterChange = stockChange;
+      console.log("test", this.totalStockAfterChange)
     },
   },
   methods: {

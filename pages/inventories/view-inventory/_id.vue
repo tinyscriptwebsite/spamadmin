@@ -101,9 +101,9 @@
                         <input type="text" class="form-control shadow-none px-3 ado-package-item-input"
                           aria-label="Quantity" v-model="inventory.addStock" :disabled="!isEditing" />
                         <select class="form-select shadow-none py-1 pe-2 ado-package-item-dropdown" aria-label="Measure"
-                          :disabled="!isEditing">
+                          :disabled="!isEditing" v-model="addStockUnit">
+                          <option value="kg" selected="kg">kg</option>
                           <option value="gm">gm</option>
-                          <option value="kg" selected="">kg</option>
                         </select>
                       </div>
                       <a @click="increaseQuantity" class="ado-package-btn-1 ado-package-btn-1-increase ms-2"><i
@@ -175,7 +175,7 @@
                     <input type="checkbox" name="" id="checkmark1" class="ado-package-check" :disabled="!isEditing" />
                     <div class="ado-package-item-left"></div>
                     <div class="ado-package-item-center">
-                      <p class="ado-package-price">{{ ppackage.name }} ({{ Math.floor(inventory.totalStock /
+                      <p class="ado-package-price">{{ ppackage.name }} ({{ Math.floor(totalStockAfterChange * 1000 /
                         ppackage.value) }}
                         packages)</p>
                     </div>
@@ -236,6 +236,10 @@ export default {
     return {
       isEditing: false,
       loading: false,
+      addStockUnit: "kg",
+      lowStockAlertUnit: "kg",
+      addStockChanges: 0,
+      totalStockAfterChange: 0,
       inventory: {
         name: "",
         description: "",
@@ -246,9 +250,6 @@ export default {
         inventTotalStock: "",
         lowStockAlert: "",
         category: "",
-        addStockChanges: 0,
-        addStockUnit: "kg",
-        lowStockAlertUnit: "kg",
         packages: [
           {
             name: "50$",
@@ -270,24 +271,35 @@ export default {
       this.inventory.lowStockAlert = this.convertWeight(this.inventory.lowStockAlert, newVal);
     },
     "inventory.addStock"(newVal) {
-
       let stockChange = 0;
       if (this.addStockUnit === "kg") {
-        console.log("newVal", newVal)
-        let addStockInGm = newVal; // convert to gm
-        console.log("test", addStockInGm)
+        let addStockInGm = Number(newVal); // convert to gm
         this.addStockChanges = addStockInGm;
-        stockChange = this.inventory.totalStock + this.addStockChanges;
-        console.log("test1", stockChange);
+        stockChange = Number(this.inventory.inventTotalStock) + Number(this.addStockChanges);
+        console.log(stockChange);
       } else if (this.addStockUnit === "gm") {
         this.addStockChanges = newVal / 1000;
-        stockChange = this.body.totalStock + this.addStockChanges;
-        // console.log(stockChange);
+        stockChange = Number(this.inventory.inventTotalStock) + Number(this.addStockChanges);
+        console.log(stockChange);
       } else {
         // console.log("invalid unit");
       }
       this.totalStockAfterChange = stockChange;
+      console.log("test1", this.totalStockAfterChange)
     },
+    // 'inventory.addStock': function (newVal) {
+    //   let stockChange = 0;
+    //   if (this.addStockUnit === 'kg') {
+    //     const addStockInGm = newVal;
+    //     this.addStockChanges = addStockInGm;
+    //     stockChange = this.inventory.totalStock + this.addStockChanges;
+    //   } else if (this.addStockUnit === 'gm') {
+    //     this.addStockChanges = newVal / 1000;
+    //     stockChange = this.inventory.totalStock + this.addStockChanges;
+    //   }
+    //   this.totalStockAfterChange = stockChange;
+    // }
+
   },
   methods: {
     toggleEdit() {
@@ -297,6 +309,9 @@ export default {
     saveInventory() {
       this.loading = true;
 
+      if (this.addStockUnit === "kg") {
+        this.inventory.addStock = this.inventory.addStock * 1000;
+      };
       // Create payload with only allowed fields
       const payload = {
         name: this.inventory.name,
