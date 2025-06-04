@@ -211,7 +211,7 @@
                   <p class="card-header-text-1 fw-medium text-dark text-decoration-underline">Complaints</p>
                 </div>
                 <div class="col-5 ps-2 text-end">
-                  <p class="card-header-text-2 fw-bold">{{ state.complaints.value }}kg</p>
+                  <p class="card-header-text-2 fw-bold">{{ state.complaints.value }}</p>
                 </div>
               </div>
             </div>

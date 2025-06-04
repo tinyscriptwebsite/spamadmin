@@ -39,6 +39,32 @@
                         </span>
                     </div>
                 </div>
+                <div class="second-card p-3 shadow-sm rounded">
+                    <h5 class="mb-3 fw-semibold">Top {{ topProducts.length }} In Stock</h5>
+
+                    <!-- Donut Chart -->
+                    <apexchart type="donut" height="300" :options="donutChartOptions" :series="donutSeries" />
+
+                    <!-- Table -->
+                    <div class="mt-4">
+                        <table class="table table-borderless">
+                            <thead>
+                                <tr>
+                                    <th class='text-start'>Product Name</th>
+                                    <th class='text-start'>Date & Time</th>
+                                    <th class='text-start'>Quantity</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr v-for="(item, index) in topProducts" :key="index">
+                                    <td class='text-start'>{{ item.name }}</td>
+                                    <td class='text-start'>{{ item.timestamp }}</td>
+                                    <td class='text-start'>{{ item.totalStock / 1000 }}kg</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
             </div>
         </v-navigation-drawer>
         <div v-if="drawer" @click="drawer = false" class="backdrop"></div>
@@ -59,8 +85,11 @@ export default {
             default: "Today Delivered",
         },
         data: {
-            type: Array,
-            default: () => ([]),
+            type: Object,
+            default: () => ({
+                inventories: [],
+                products: [],
+            }),
         }
     },
     data() {
@@ -216,13 +245,13 @@ export default {
             return data.reduce((total, item) => total + item.addStock, 0);
         },
         updateChartData() {
-            if (!this.data || this.data.length === 0) return;
+            if (!this.data.inventories || this.data.inventories.length === 0) return;
 
             const { startDate, endDate, compareStartDate, compareEndDate } = getDateRange(this.activeTab);
 
             // Filter data for current period and comparison period
-            const currentData = this.filterDataByDateRange(this.data, startDate, endDate);
-            const compareData = this.filterDataByDateRange(this.data, compareStartDate, compareEndDate);
+            const currentData = this.filterDataByDateRange(this.data.inventories, startDate, endDate);
+            const compareData = this.filterDataByDateRange(this.data.inventories, compareStartDate, compareEndDate);
 
             // Calculate totals
             const currentTotal = this.calculateTotalQuantity(currentData) / 1000;
@@ -248,8 +277,12 @@ export default {
                 this.differenceIcon = "fa-equals text-muted";
                 this.differenceText = `No change from ${this.getComparisonLabel()}`;
             }
+
+            // Filter data for current period and comparison period
+            const currentProductData = this.filterDataByDateRange(this.data.products, startDate, endDate);
+
             // Update donut chart with top products
-            this.updateTopProducts(currentData);
+            this.updateTopProducts(currentProductData);
         },
         getComparisonLabel() {
             switch (this.activeTab) {
@@ -263,7 +296,7 @@ export default {
             const productMap = {};
 
             data.forEach(item => {
-                const productId = item.product?._id;
+                const productId = item?._id;
                 if (!productMap[productId]) {
                     productMap[productId] = {
                         name: item.name,
@@ -287,7 +320,7 @@ export default {
                 product.timestamp = product.latestTimestamp.format("DD MMM YYYY [at] h:mma");
             });
             // Update donut chart data (assuming orderQuantity is stored)
-            this.donutSeries = this.topProducts.map(p => p.totalStock); // probably meant totalStock
+            this.donutSeries = this.topProducts.map(p => p.totalStock / 1000); // probably meant totalStock
             this.donutChartOptions.labels = this.topProducts.map(p => p.name);
         }
 
