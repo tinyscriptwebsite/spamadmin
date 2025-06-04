@@ -37,13 +37,13 @@
           <div class="col-md-4 mb-3">
             <div class="card rounded-4 p-3">
               <p class="card-header-text-1 mb-1">Total Stock</p>
-              <p class="title-1">{{ inventory?.totalStock / 1000 }} kg</p>
+              <p class="title-1">{{ inventory?.totalStock }} kg</p>
             </div>
           </div>
           <div class="col-md-4 mb-3">
             <div class="card rounded-4 p-3">
               <p class="card-header-text-1 mb-1">Low Stock Alert</p>
-              <p class="title-1">{{ inventory?.lowStockAlert / 1000 }} kg</p>
+              <p class="title-1">{{ inventory?.lowStockAlert }} kg</p>
             </div>
           </div>
           <div class="col-md-4 mb-3">
@@ -345,7 +345,8 @@ export default {
           if (response.data.status) {
             this.inventory = response.data.data;
             this.inventory.packages = calculatePackageDistribution(this.inventory.totalStock).result;
-
+            this.inventory.lowStockAlert = this.inventory.lowStockAlert / 1000
+            this.inventory.totalStock = this.inventory?.totalStock / 1000
           } else if (response.data.message) {
             this.$root.Notification.error(response.data.message);
           }
