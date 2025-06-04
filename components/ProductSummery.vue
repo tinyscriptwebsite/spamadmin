@@ -287,7 +287,7 @@ export default {
                                 )
                             },
                             purchasedQuantity: {
-                                value: fixedQuantity(purchasedQuantityValue),
+                                value: fixed5Quantity(purchasedQuantityValue),
                                 growth: purchasedQuantityGrowth,
                                 timeline: dateWiseInventorys.map((dateWiseinevory) => {
                                     return {
@@ -309,7 +309,7 @@ export default {
                                 )
                             },
                             SoldQuantity: {
-                                value: fixedQuantity(soldQuantityValue),
+                                value: fixed5Quantity(soldQuantityValue),
                                 growth: soldQuantityGrowth,
                                 timeline: dateWiseOrders.map((dateWiseOrder) => {
                                     return {

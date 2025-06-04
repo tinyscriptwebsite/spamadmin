@@ -139,10 +139,6 @@
                   </div>
                 </div>
                 <div class="col-md-6">
-                  <!-- <div class="form-group mb-3">
-                                            <label class="fw-medium opacity-50 mb-1" for="">Low Stock Alert</label>
-                                            <input type="text" class="form-control shadow-none" placeholder="Enter low stock value" v-model="inventory.lowStockAlert" :disabled="!isEditing">
-                                        </div> -->
                   <div class="form-group mb-3">
                     <label class="fw-medium opacity-50 mb-1" for="">Low Stock Alert</label>
                     <div class="d-flex align-items-center">
@@ -152,7 +148,8 @@
                         <input type="text" class="form-control shadow-none px-3 ado-package-item-input"
                           placeholder="Enter low stock value" v-model="inventory.lowStockAlert"
                           :disabled="!isEditing" />
-                        <select class="form-select shadow-none py-1 pe-2 ado-package-item-dropdown" aria-label="Measure"
+                        <select v-model="lowStockAlertUnit"
+                          class="form-select shadow-none py-1 pe-2 ado-package-item-dropdown" aria-label="Measure"
                           :disabled="!isEditing">
                           <option value="gm">gm</option>
                           <option value="kg" selected="">kg</option>
@@ -175,11 +172,14 @@
                     <input type="checkbox" name="" id="checkmark1" class="ado-package-check" :disabled="!isEditing" />
                     <div class="ado-package-item-left"></div>
                     <div class="ado-package-item-center">
-                      <p class="ado-package-price">{{ ppackage.name }} ({{ Math.floor(totalStockAfterChange * 1000 /
-                        ppackage.value) }}
+                      <p class="ado-package-price" v-if="ppackage.name !== 'Left Over'">{{ ppackage.name }} ({{
+                        Math.floor(totalStockAfterChange * 1000 /
+                          ppackage.value) }}
                         packages)</p>
+                      <p class="ado-package-price" v-else-if="ppackage.name === 'Left Over'">{{ ppackage.name }}
+                        {{ ppackage.value }}gm</p>
                     </div>
-                    <div class="ado-package-item-right">
+                    <div class="ado-package-item-right" v-if="ppackage.name !== 'Left Over'">
                       <a href="javascript:" class="ado-package-btn-1 ado-package-btn-1-decrease"><i
                           class="fas fa-minus"></i></a>
                       <div class="input-group ado-package-item-input-group">
@@ -276,35 +276,29 @@ export default {
         let addStockInGm = Number(newVal); // convert to gm
         this.addStockChanges = addStockInGm;
         stockChange = Number(this.inventory.inventTotalStock) + Number(this.addStockChanges);
-        console.log(stockChange);
       } else if (this.addStockUnit === "gm") {
         this.addStockChanges = newVal / 1000;
         stockChange = Number(this.inventory.inventTotalStock) + Number(this.addStockChanges);
-        console.log(stockChange);
       } else {
         // console.log("invalid unit");
       }
       this.totalStockAfterChange = stockChange;
-      console.log("test1", this.totalStockAfterChange)
     },
-    // 'inventory.addStock': function (newVal) {
-    //   let stockChange = 0;
-    //   if (this.addStockUnit === 'kg') {
-    //     const addStockInGm = newVal;
-    //     this.addStockChanges = addStockInGm;
-    //     stockChange = this.inventory.totalStock + this.addStockChanges;
-    //   } else if (this.addStockUnit === 'gm') {
-    //     this.addStockChanges = newVal / 1000;
-    //     stockChange = this.inventory.totalStock + this.addStockChanges;
-    //   }
-    //   this.totalStockAfterChange = stockChange;
-    // }
-
   },
   methods: {
     toggleEdit() {
       this.originalInventory = { ...this.inventory };
       this.isEditing = true;
+    },
+    convertWeight(value, unit) {
+      if (value <= 0) return 0;
+      if (unit === "kg") {
+        return value / 1000;
+      } else if (unit === "gm") {
+        return value * 1000;
+      } else {
+        // console.log("invalid unit");
+      }
     },
     saveInventory() {
       this.loading = true;
@@ -312,12 +306,20 @@ export default {
       if (this.addStockUnit === "kg") {
         this.inventory.addStock = this.inventory.addStock * 1000;
       };
+
+      if (this.lowStockAlertUnit === "kg") {
+        this.inventory.lowStockAlert = this.inventory.lowStockAlert * 1000;
+      };
+
       // Create payload with only allowed fields
       const payload = {
         name: this.inventory.name,
         description: this.inventory.description,
+        addStock: this.inventory.addStock,
+        totalStock: this.inventory.totalStock,
+        lowStockAlert: this.inventory.lowStockAlert,
+        stockCost: +this.inventory.purchasedAmount
       };
-
       this.$axios({
         url: `/api/v1/inventory/${this.$route.params.id}`,
         method: "patch",
@@ -328,7 +330,9 @@ export default {
           this.isEditing = false;
           if (response.data.status) {
             this.$root.Notification.success("Inventory updated successfully");
-            this.getData(); // Refresh data
+            this.lowStockAlertUnit = "kg";
+            this.addStockUnit = "kg";
+            this.getData();
           } else if (response.data.message) {
             this.$root.Notification.error(response.data.message);
           }
@@ -343,7 +347,6 @@ export default {
           }
         });
 
-      // ✅ Save logic (API call or update Vuex state)
       this.isEditing = false;
     },
     cancelEdit() {
@@ -361,6 +364,7 @@ export default {
           if (response.data.status) {
             this.inventory = response.data.data;
             this.inventory.packages = calculatePackageDistribution(this.inventory.totalStock).result;
+            this.inventory.addStock = this.inventory.addStock / 1000
             this.inventory.lowStockAlert = this.inventory.lowStockAlert / 1000
             this.inventory.inventTotalStock = this.inventory?.totalStock / 1000
           } else if (response.data.message) {

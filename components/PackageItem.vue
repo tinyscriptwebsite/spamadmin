@@ -79,7 +79,6 @@ export default {
     this.body.enabled = this.packageData.enabled || false;
     this.body.value = this.packageData.value || 0;
     this.body.name = this.packageData.name || 0;
-    console.log(this.body)
   },
   methods: {
     afterDeletePackage() {

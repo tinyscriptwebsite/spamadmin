@@ -205,16 +205,13 @@ export default {
         let addStockInGm = newVal; // convert to gm
         this.addStockChanges = addStockInGm;
         stockChange = this.body.totalStock + this.addStockChanges;
-        console.log(stockChange);
       } else if (this.addStockUnit === "gm") {
         this.addStockChanges = newVal / 1000;
         stockChange = this.body.totalStock + this.addStockChanges;
-        console.log(stockChange);
       } else {
         // console.log("invalid unit");
       }
       this.totalStockAfterChange = stockChange;
-      console.log("test", this.totalStockAfterChange)
     },
   },
   methods: {

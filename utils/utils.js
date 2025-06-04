@@ -144,10 +144,11 @@ export const calculatePackageDistribution = (totalWeightInGrams = 0) => {
 
     remainingWeight -= usedWeight;
   }
-
-  // result.push({
-  //   // leftoverWeight: parseFloat(remainingWeight.toFixed(4)),
-  // });
+  result.push({
+    name: "Left Over",
+    value: parseFloat(remainingWeight.toFixed(4)),
+    enabled: false,
+  });
 
   return { result, remainingWeight: parseFloat(remainingWeight.toFixed(4)) };
 };
