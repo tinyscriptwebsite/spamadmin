@@ -87,6 +87,9 @@ export default {
         data: {
             type: Array,
             default: () => ([]),
+        },
+        calcKey: {
+            type: String
         }
     },
     data() {
@@ -238,22 +241,21 @@ export default {
                 return createdAt >= startDate && createdAt <= endDate;
             });
         },
-        calculateTotalQuantity(data) {
-            return data.reduce((total, item) => 1 + total, 0);
+        calculateTotalQuantity(data, key) {
+            return data.reduce((total, item) => total + (item[key] || 0), 0);
         },
         updateChartData() {
             if (!this.data || this.data.length === 0) return;
 
             const { startDate, endDate, compareStartDate, compareEndDate } = getDateRange(this.activeTab);
-
             // Filter data for current period and comparison period
             const currentData = this.filterDataByDateRange(this.data, startDate, endDate);
             // console.log("currentData", currentData);
             const compareData = this.filterDataByDateRange(this.data, compareStartDate, compareEndDate);
             // console.log("compareData", compareData);
             // Calculate totals
-            const currentTotal = this.calculateTotalQuantity(currentData);
-            const compareTotal = this.calculateTotalQuantity(compareData);
+            const currentTotal = this.calculateTotalQuantity(currentData, this.calcKey);
+            const compareTotal = this.calculateTotalQuantity(compareData, this.calcKey);
 
             // Update bar chart data
             this.barSeries = [{

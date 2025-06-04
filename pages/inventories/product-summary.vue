@@ -386,6 +386,12 @@ export default {
           this.loading = false;
           if (response.data.status) {
             this.productslistAll = response.data.products
+            // this.productslistAll = response.data.products.map((item, i) => {
+            //   return {
+            //     ...item,
+            //     count: 1
+            //   }
+            // })
             // Filter to show only orders within original selected range
             const originalStart = new Date(this.originalStart);
             const originalEnd = new Date(this.originalEnd);
@@ -395,6 +401,7 @@ export default {
               const createdAt = new Date(product.createdAt);
               return createdAt >= originalStart && createdAt <= originalEnd;
             });
+            console.log("test", this.productslistAll, this.productsList)
             this.list = this.productsList
             // Filter data for the previous same-sized range
             const previousStart = new Date(originalStart);
