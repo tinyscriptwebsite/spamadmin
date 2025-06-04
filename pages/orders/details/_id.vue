@@ -54,7 +54,12 @@
               </div>
               <!-- <ReusableAnalytics title="Total Salary" :data="list" calcKey="order" /> -->
               <ReusableInventoryAnalytics title="In Stock" :data="list" calcKey="order"
-                :headers="['Order Id', 'Quantity', 'Amount']" />
+                :headers="['Order Id', 'Quantity', '	Amount']" :keys="{
+                  idKey: '_id',
+                  nameKey: 'orderId',
+                  quantityKey: 'orderQuantity',
+                  dateKey: 'orderAmount'
+                }" />
             </div>
           </div>
         </div>
@@ -70,7 +75,12 @@
                   {{ state.totalSpending.growth }}%</p>
               </div>
               <ReusableInventoryAnalytics title="In Stock" :data="list" calcKey="order"
-                :headers="['Product Name', 'Date & Time', '	Amount']" />
+                :headers="['Product Name', 'Date & Time', '	Amount']" :keys="{
+                  idKey: '_id',
+                  nameKey: 'orderId',
+                  quantityKey: 'orderQuantity',
+                  dateKey: 'updatedAt'
+                }" />
             </div>
           </div>
         </div>
