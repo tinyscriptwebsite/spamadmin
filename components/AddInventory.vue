@@ -288,7 +288,7 @@ export default {
         this.body.lowStockAlert = this.body.lowStockAlert * 1000;
       };
 
-      this.body.totalStock = this.body.totalStock;
+      this.body.totalStock = this.body.totalStock * 1000;
 
       this.$axios({
         url: `/api/v1/inventory`,
