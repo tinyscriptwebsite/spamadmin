@@ -40,26 +40,6 @@ export default {
       this.loading = true;
       const list = calculatePackageDistribution(this.totalWeight)
       this.list = list.result
-      // this.$axios({
-      //   url: `/api/v1/product-packages?deleted=false&product=${this.id}`,
-      //   method: "get",
-      // })
-      //   .then((response) => {
-      //     this.loading = false;
-      //     if (response.data.status) {
-      //       this.list = response.data.data;
-      //     } else if (response.data.message) {
-      //       this.$root.Notification.error(response.data.message);
-      //     }
-      //   })
-      //   .catch((e) => {
-      //     this.loading = false;
-      //     if (e?.response?.data?.message)
-      //       this.$root.Notification.error(e.response.data.message);
-      //     else {
-      //       this.dialog = false;
-      //     }
-      //   });
     },
   },
 };

@@ -288,17 +288,16 @@ export default {
             const productMap = {};
 
             data.forEach(item => {
-                console.log(item);
                 const productId = item?._id;
                 if (!productMap[productId]) {
                     productMap[productId] = {
                         name: item.name,
-                        totalStock: item.totalStock / 1000 || 0,
+                        totalStock: item.totalStock || 0,
                         latestTimestamp: moment(item.updatedAt)  // Keep as moment
                     };
                 }
 
-                productMap[productId].totalStock = item.totalStock / 1000 || 0;
+                productMap[productId].totalStock = item.totalStock || 0;
 
                 const itemDate = moment(item.updatedAt);
                 if (itemDate.isAfter(productMap[productId].latestTimestamp)) {
@@ -313,7 +312,7 @@ export default {
                 product.timestamp = product.latestTimestamp.format("DD MMM YYYY [at] h:mma");
             });
             // Update donut chart data (assuming orderQuantity is stored)
-            this.donutSeries = this.topProducts.map(p => p.totalStock / 1000); // probably meant totalStock
+            this.donutSeries = this.topProducts.map(p => p.totalStock); // probably meant totalStock
             this.donutChartOptions.labels = this.topProducts.map(p => p.name);
         }
 

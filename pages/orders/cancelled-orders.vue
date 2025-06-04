@@ -160,7 +160,7 @@
               <div>
                 {{ item.product?.name }}
                 <br />
-                {{ item.orderQuantity }} gm
+                {{ item.orderQuantity.toFixed(5) }} gm
               </div>
             </template>
             <template #[`item.createdAt`]="{ item }">
@@ -168,7 +168,7 @@
               <!-- {{ $timeAgo.format(new Date(item.updatedAt)) }} -->
             </template>
             <template #[`item.orderQuantity`]="{ item }">
-              {{ item.orderQuantity }} gm
+              {{ item.orderQuantity.toFixed(5) }} gm
             </template>
             <template #[`item.orderId`]="{ item }">
               <div class="dt-type-numeric dtr-control">
@@ -507,8 +507,8 @@ export default {
                 growth: clientGrowth,
                 timeline: dateWiseClient.map((pendingOrder) => {
                   return {
-                    first: pendingOrder.date, second: `${pendingOrder.orders.reduce((total, order) => total + order.orderQuantity, 0)/1000}kg`,
-                    details: pendingOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.product.name} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${order.orderQuantity/1000}kg` } })
+                    first: pendingOrder.date, second: `${pendingOrder.orders.reduce((total, order) => total + order.orderQuantity, 0) / 1000}kg`,
+                    details: pendingOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.product.name} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${order.orderQuantity / 1000}kg` } })
                   }
                 }
                 )
@@ -518,8 +518,8 @@ export default {
                 growth: driverGrowth,
                 timeline: dateWiseDriver.map((pendingOrder) => {
                   return {
-                    first: pendingOrder.date, second: `${pendingOrder.orders.reduce((total, order) => total + order.orderQuantity, 0)/1000}kg`,
-                    details: pendingOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.product.name} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${order.orderQuantity/1000}kg` } })
+                    first: pendingOrder.date, second: `${pendingOrder.orders.reduce((total, order) => total + order.orderQuantity, 0) / 1000}kg`,
+                    details: pendingOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.product.name} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${order.orderQuantity / 1000}kg` } })
                   }
                 }
                 )
@@ -529,8 +529,8 @@ export default {
                 growth: dispatcherGrowth,
                 timeline: dateWiseDispatcher.map((pendingOrder) => {
                   return {
-                    first: pendingOrder.date, second: `${pendingOrder.orders.reduce((total, order) => total + order.orderQuantity, 0)/1000}kg`,
-                    details: pendingOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.product.name} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${order.orderQuantity/1000}kg` } })
+                    first: pendingOrder.date, second: `${pendingOrder.orders.reduce((total, order) => total + order.orderQuantity, 0) / 1000}kg`,
+                    details: pendingOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.product.name} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${order.orderQuantity / 1000}kg` } })
                   }
                 }
                 )
@@ -540,8 +540,8 @@ export default {
                 growth: systemGrowth,
                 timeline: dateWiseSystem.map((pendingOrder) => {
                   return {
-                    first: pendingOrder.date, second: `${pendingOrder.orders.reduce((total, order) => total + order.orderQuantity, 0)/1000}kg`,
-                    details: pendingOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.product.name} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${order.orderQuantity/1000}kg` } })
+                    first: pendingOrder.date, second: `${pendingOrder.orders.reduce((total, order) => total + order.orderQuantity, 0) / 1000}kg`,
+                    details: pendingOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.product.name} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${order.orderQuantity / 1000}kg` } })
                   }
                 }
                 )

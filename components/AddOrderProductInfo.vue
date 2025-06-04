@@ -11,8 +11,8 @@
           }"></v-select>
       </v-col>
       <v-col cols="12" sm="6">
-        <v-select v-model="selectedPackages" label="Packages" :items="packages" outlined class="rounded-lg mt-3"
-          item-value="_id" item-text="name" hide-details :loading="loading" :menu-props="{
+        <v-select multiple v-model="selectedPackages" label="Packages" :items="packages" outlined
+          class="rounded-lg mt-3" item-value="_id" item-text="name" hide-details :loading="loading" :menu-props="{
             nudgeBottom: 60 + 'px',
             zIndex: 999,
             rounded: 'lg',
@@ -45,11 +45,12 @@ export default {
       this.loadPackages();
     },
     selectedPackages(newVal) {
-      if (newVal)
+      if (newVal) {
         this.$emit("update", {
           package: this.selectedPackages,
           product: this.selectedProducts,
         });
+      }
     },
   },
   methods: {

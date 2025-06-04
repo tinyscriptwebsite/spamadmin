@@ -51,7 +51,7 @@
                 <div class="card-body-1 row align-items-center">
                     <div class="col-9">
                         <p class="title-1">
-                            {{ state.purchasedQuantity.value / 1000 }}kg
+                            {{ state.purchasedQuantity.value }}kg
                         </p>
                     </div>
                     <div :class="`col-3 text-center p-0 ${getGrowthColor(state?.purchasedQuantity?.growth)}`">
@@ -113,7 +113,7 @@
                 <div class="card-body-1 row align-items-center">
                     <div class="col-9">
                         <p class="title-1">
-                            {{ state.SoldQuantity.value / 1000 }} kg
+                            {{ state.SoldQuantity.value }} kg
                         </p>
                     </div>
                     <div :class="`col-3 text-center p-0 ${getGrowthColor(state?.SoldQuantity?.growth)}`">
@@ -129,7 +129,7 @@
 
 <script>
 import InventoryReport from "~/components/InventoryReport.vue";
-import { calculateGrowth, groupArrayByDate, growthColor } from "~/utils/utils";
+import { calculateGrowth, fixed5Quantity, fixedQuantity, groupArrayByDate, growthColor } from "~/utils/utils";
 import moment from "moment";
 
 export default {
@@ -287,12 +287,12 @@ export default {
                                 )
                             },
                             purchasedQuantity: {
-                                value: purchasedQuantityValue,
+                                value: fixedQuantity(purchasedQuantityValue),
                                 growth: purchasedQuantityGrowth,
                                 timeline: dateWiseInventorys.map((dateWiseinevory) => {
                                     return {
-                                        first: dateWiseinevory.date, second: `${dateWiseinevory.orders.reduce((total, order) => total + order.addStock, 0) / 1000} kg (cost: $${dateWiseinevory.orders.reduce((total, order) => total + order.stockCost, 0)})`,
-                                        details: dateWiseinevory.orders.map((order) => { return { first: `${order.product.name} - at ${moment(order.createdAt).format("hh:mma")} By ${order.creator.fullName}`, second: `${order.addStock / 1000}kg (cost: $${order.stockCost})` } })
+                                        first: dateWiseinevory.date, second: `${fixedQuantity(dateWiseinevory.orders.reduce((total, order) => total + order.addStock, 0))} kg (cost: $${dateWiseinevory.orders.reduce((total, order) => total + order.stockCost, 0)})`,
+                                        details: dateWiseinevory.orders.map((order) => { return { first: `${order.product.name} - at ${moment(order.createdAt).format("hh:mma")} By ${order.creator.fullName}`, second: `${fixedQuantity(order.addStock)}kg (cost: $${order.stockCost})` } })
                                     }
                                 }
                                 )
@@ -302,19 +302,19 @@ export default {
                                 growth: soldCostGrowth,
                                 timeline: dateWiseOrders.map((dateWiseOrder) => {
                                     return {
-                                        first: dateWiseOrder.date, second: `$${dateWiseOrder.orders.reduce((total, order) => total + order.receivedAmount, 0)} (qty: ${(dateWiseOrder.orders.reduce((total, order) => total + order.orderQuantity, 0) / 1000).toFixed(5)}kg)`,
-                                        details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.client.fullName} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName}`, second: `$${order.receivedAmount} (qty: ${(order.orderQuantity / 1000).toFixed(5)}kg)` } })
+                                        first: dateWiseOrder.date, second: `$${dateWiseOrder.orders.reduce((total, order) => total + order.receivedAmount, 0)} (qty: ${fixed5Quantity(dateWiseOrder.orders.reduce((total, order) => total + order.orderQuantity, 0))}kg)`,
+                                        details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.client.fullName} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName}`, second: `$${order.receivedAmount} (qty: ${fixed5Quantity(order.orderQuantity)}kg)` } })
                                     }
                                 }
                                 )
                             },
                             SoldQuantity: {
-                                value: soldQuantityValue.toFixed(5),
+                                value: fixedQuantity(soldQuantityValue),
                                 growth: soldQuantityGrowth,
                                 timeline: dateWiseOrders.map((dateWiseOrder) => {
                                     return {
-                                        first: dateWiseOrder.date, second: `${(dateWiseOrder.orders.reduce((total, order) => total + order.orderQuantity, 0) / 1000).toFixed(5)} kg (cost: $${dateWiseOrder.orders.reduce((total, order) => total + order.receivedAmount, 0)})`,
-                                        details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.client.fullName} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName}`, second: `${order.orderQuantity / 1000} kg (cost: $${order.receivedAmount})` } })
+                                        first: dateWiseOrder.date, second: `${fixed5Quantity(dateWiseOrder.orders.reduce((total, order) => total + order.orderQuantity, 0))} kg (cost: $${dateWiseOrder.orders.reduce((total, order) => total + order.receivedAmount, 0)})`,
+                                        details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.client.fullName} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName}`, second: `${fixed5Quantity(order.orderQuantity)} kg (cost: $${order.receivedAmount})` } })
                                     }
                                 }
                                 )

@@ -27,8 +27,15 @@
         <form action="" class="row g-3">
           <div class="col-md-6">
             <div class="form-group">
-              <label class="fw-semibold" for="">Full Name</label>
+              <label class="fw-semibold" for="">First Name</label>
               <input v-model="client.fullName" type="text" class="form-control shadow-none"
+                placeholder="Enter Full Name" />
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="form-group">
+              <label class="fw-semibold" for="">Last Name</label>
+              <input v-model="client.lastName" type="text" class="form-control shadow-none"
                 placeholder="Enter Full Name" />
             </div>
           </div>
@@ -41,7 +48,7 @@
               </div>
             </div>
           </div>
-          <div class="col-md-12">
+          <div class="col-md-6">
             <div class="form-group">
               <label class="fw-semibold" for="">Home Address</label>
               <auto-complete-google id="address" :defaultValue="client.address" placeholder="Enter Home address"

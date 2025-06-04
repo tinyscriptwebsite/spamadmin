@@ -293,7 +293,6 @@ export default {
             const productMap = {};
 
             data.forEach(item => {
-                console.log(item);
                 const productId = item.product?._id;
                 if (!productMap[productId]) {
                     productMap[productId] = {

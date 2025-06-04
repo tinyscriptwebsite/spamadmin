@@ -10,77 +10,35 @@
       </div>
       <v-row>
         <v-col cols="12">
-          <v-autocomplete
-            v-model="selected"
-            :items="list"
-            outlined
-            class="rounded-lg mt-3"
-            color="blue-grey lighten-2"
-            placeholder="Please select the driver"
-            item-text="fullName"
-            item-value="_id"
-            counter
-            clearable
-            :clear-icon="mdiClose"
-            :menu-props="{
+          <v-autocomplete v-model="selected" :items="list" outlined class="rounded-lg mt-3" color="blue-grey lighten-2"
+            placeholder="Please select the driver" item-text="fullName" item-value="_id" counter clearable
+            :clear-icon="mdiClose" :menu-props="{
               nudgeBottom: 20 + 'px',
               zIndex: 999,
               rounded: 'lg',
-            }"
-          >
+            }">
             <template v-slot:item="data">
               <v-list-item-avatar>
-                <img
-                  v-if="data.item?.avatar"
-                  :src="`http://api.spamadmin.cloud/files/${data.item?.avatar}`"
-                  :alt="data.item?.fullName"
-                  width="54"
-                  height="54"
-                  class="object-fit-cover w-100 h-100"
-                />
-                <img
-                  v-else
-                  src="/images/user-placeholder.webp"
-                  :alt="data.item?.fullName"
-                  width="54"
-                  height="54"
-                  class="object-fit-cover w-100 h-100"
-                />
+                <img v-if="data.item?.avatar" :src="`http://api.spamadmin.cloud/files/${data.item?.avatar}`"
+                  :alt="data.item?.fullName" width="54" height="54" class="object-fit-cover w-100 h-100" />
+                <img v-else src="/images/user-placeholder.webp" :alt="data.item?.fullName" width="54" height="54"
+                  class="object-fit-cover w-100 h-100" />
               </v-list-item-avatar>
               <v-list-item-content>
                 <v-list-item-title>
                   <p class="ado-driver-name1 mb-1">
                     {{ data.item.fullName }}
-                    <span
-                      v-if="data.item.status === 'Available'"
-                      class="badge badge-green-1 ms-2"
-                      >Available</span
-                    >
-                    <span
-                      v-else-if="data.item.status === 'NoCapacity'"
-                      class="badge badge-orange-1 ms-2"
-                      >NoCapacity</span
-                    >
-                    <span
-                      v-else-if="data.item.status === 'Unavailable'"
-                      class="badge badge-red-1 ms-2"
-                      >Unavailable</span
-                    >
-                    <span
-                      v-else-if="data.item.status === 'Offline'"
-                      class="badge badge-red-1 ms-2"
-                      >Offline</span
-                    >
-                    <span
-                      v-else-if="data.item.status === 'in-progress'"
-                      class="badge badge-yellow-1 ms-2"
-                      >in-progress</span
-                    >
+                    <span v-if="data.item.status === 'Available'" class="badge badge-green-1 ms-2">Available</span>
+                    <span v-else-if="data.item.status === 'NoCapacity'"
+                      class="badge badge-orange-1 ms-2">NoCapacity</span>
+                    <span v-else-if="data.item.status === 'Unavailable'"
+                      class="badge badge-red-1 ms-2">Unavailable</span>
+                    <span v-else-if="data.item.status === 'Offline'" class="badge badge-red-1 ms-2">Offline</span>
+                    <span v-else-if="data.item.status === 'in-progress'"
+                      class="badge badge-yellow-1 ms-2">in-progress</span>
                   </p>
                 </v-list-item-title>
-                <v-list-item-subtitle
-                  >Area Code : {{ data.item.area.join(", ") }}</v-list-item-subtitle
-                >
+                <v-list-item-subtitle>Area Code : {{ data.item.area.join(", ") }}</v-list-item-subtitle>
               </v-list-item-content>
             </template>
           </v-autocomplete>
