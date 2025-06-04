@@ -18,8 +18,8 @@
                   'IN_STOCK').length}}</p>
               </div>
               <div class="card-header-cntnt-holder col-6 text-end">
-                <InventoryAnalytics title="In Stock" :data="productsList.filter(item => item.status ===
-                  'IN_STOCK')" />
+                <InventoryAnalytics title="In Stock" :data="productslistAll.filter(item => item.status ===
+                  'IN_STOCK')" calcKey="count" />
                 <router-link v-if="inStockProduct && inStockProduct._id"
                   :to="`/inventories/view-inventory/${inStockProduct._id}`"
                   class="d-table ms-auto me-0 text-link-1 opacity-75 border-0 mb-1">
@@ -46,8 +46,8 @@
                 </p>
               </div>
               <div class="card-header-cntnt-holder col-6 text-end">
-                <InventoryAnalytics title="Low Stock" :data="productsList.filter(item => item.status ===
-                  'LOW_STOCK')" />
+                <InventoryAnalytics title="Low Stock" :data="productslistAll.filter(item => item.status ===
+                  'LOW_STOCK')" calcKey="LOW_STOCK" />
                 <router-link v-if="lowStockProduct && lowStockProduct._id"
                   :to="`/inventories/view-inventory/${lowStockProduct._id}`"
                   class="d-table ms-auto me-0 text-link-1 opacity-75 border-0 mb-1">
@@ -74,8 +74,8 @@
                 </p>
               </div>
               <div class="card-header-cntnt-holder col-6 text-end">
-                <InventoryAnalytics title="Out of Stock" :data="productsList.filter(item => item.status ===
-                  'OUT_OF_STOCK')" />
+                <InventoryAnalytics title="Out of Stock" :data="productslistAll.filter(item => item.status ===
+                  'OUT_OF_STOCK')" calcKey="OUT_OF_STOCK" />
                 <router-link v-if="outLowStockProduct && outLowStockProduct._id"
                   :to="`/inventories/view-inventory/${outLowStockProduct._id}`"
                   class="d-table ms-auto me-0 text-link-1 opacity-75 border-0 mb-1">
@@ -386,6 +386,12 @@ export default {
           this.loading = false;
           if (response.data.status) {
             this.productslistAll = response.data.products
+            // this.productslistAll = response.data.products.map((item, i) => {
+            //   return {
+            //     ...item,
+            //     count: 1
+            //   }
+            // })
             // Filter to show only orders within original selected range
             const originalStart = new Date(this.originalStart);
             const originalEnd = new Date(this.originalEnd);
@@ -395,6 +401,7 @@ export default {
               const createdAt = new Date(product.createdAt);
               return createdAt >= originalStart && createdAt <= originalEnd;
             });
+            console.log("test", this.productslistAll, this.productsList)
             this.list = this.productsList
             // Filter data for the previous same-sized range
             const previousStart = new Date(originalStart);

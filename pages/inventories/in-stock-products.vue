@@ -295,6 +295,7 @@ export default {
               const createdAt = new Date(product.createdAt);
               return createdAt >= originalStart && createdAt <= originalEnd;
             });
+            console.log("item.inventories", this.productslistAll)
             // console.log(this.productsList);
             // Filter data for the previous same-sized range
             const previousStart = new Date(originalStart);
