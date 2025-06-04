@@ -4,12 +4,8 @@
     <div v-else>
       <div class="row gx-3 align-items-center">
         <div class="col-7 mb-2 d-inline-flex align-items-center">
-          <v-btn
-            icon
-            @click="$router.go(-1)"
-            class="text-decoration-none me-3 text-dark opacity-75 title-1"
-            ><i class="fas fa-long-arrow-left"></i
-          ></v-btn>
+          <v-btn icon @click="$router.go(-1)" class="text-decoration-none me-3 text-dark opacity-75 title-1"><i
+              class="fas fa-long-arrow-left"></i></v-btn>
           <div class="od-driver-card flex-grow-1">
             <span class="od-driver-status bg-green-1"></span>
 
@@ -376,14 +372,13 @@
             <div class="tab-pane fade show active py-3" id="disd-tab-item-2" role="tabpanel"
               aria-labelledby="disd-tab-2" tabindex="0">
               <!-- driver live status -->
-              <orders-list @order-lists="getOrdersList" :showFilter="false"
-                v-if="customerAllList && this.start && this.end"
+              <orders-list @order-lists="getOrdersList" :showFilter="false" v-if="driver && this.start && this.end"
                 :defaultQuery="`&driver=${$route.params.id}&createdAt[gte]=${start}&createdAt[lte]=${end}`"
                 :start="start" :end="end" :originalStart="originalStart" :originalEnd="originalEnd" />
             </div>
             <div class="tab-pane fade py-3" id="disd-tab-item-3" role="tabpanel" aria-labelledby="disd-tab-3"
               tabindex="0">
-              <orders-list @order-lists="getOrdersList" v-if="customerAllList && this.start && this.end"
+              <orders-list @order-lists="getOrdersList" v-if="driver && this.start && this.end"
                 :defaultQuery="`&driver=${$route.params.id}&createdAt[gte]=${start}&createdAt[lte]=${end}`"
                 :start="start" :end="end" :originalStart="originalStart" :originalEnd="originalEnd" />
 
@@ -531,20 +526,42 @@
                 </div>
               </div>
             </div>
+            <!-- <div class="tab-pane fade py-3" id="disd-tab-item-5" role="tabpanel" aria-labelledby="disd-tab-5"
+              tabindex="0" v-if="driver && driver.length">
+              <div v-for="(item, index) in driver" :key="item._id || index">
+                <div class="row">
+                  <div class="col-md-10">
+                    <p class="text-1 fw-medium">
+                      {{ item.totalHours || 0 }} hrs Payment - Paid by {{ item?.creator?.fullName || 'Unknown' }} -
+                      {{ moment(item.createdAt).format("DD-MMM-YYYY") }} at
+                      {{ moment(item.createdAt).format("hh:mma") }}
+                    </p>
+                  </div>
+                  <div class="col-md-2 text-end">
+                    <p class="text-1 fw-bold">${{ item.amount || 0 }}</p>
+                  </div>
+                </div>
+                <hr v-if="index < driver.length - 1" />
+              </div>
+            </div> -->
+
+
             <div class="tab-pane fade py-3" id="disd-tab-item-5" role="tabpanel" aria-labelledby="disd-tab-5"
               tabindex="0">
               <div class="row">
                 <div class="col-md-10">
                   <p class="text-1 fw-medium">
-                    50 hrs Payment - Paid by Master - 12 Dec 2023 at 9:30 pm
+                    {{ driver.totalHours || 0 }} hrs Payment - Paid by {{ driver?.creator?.fullName || 'Unknown' }} -
+                    {{ moment(driver.createdAt).format("DD-MMM-YYYY") }} at
+                    {{ moment(driver.createdAt).format("hh:mma") }}
                   </p>
                 </div>
                 <div class="col-md-2 text-end">
-                  <p class="text-1 fw-bold">$340</p>
+                  <p class="text-1 fw-bold">{{ driver.salary }}</p>
                 </div>
               </div>
               <hr />
-              <div class="row">
+              <!-- <div class="row">
                 <div class="col-md-10">
                   <p class="text-1 fw-medium">
                     55 hrs Payment - Paid by Master - 12 November 2023 at 9:30 pm
@@ -608,7 +625,7 @@
                 <div class="col-md-2 text-end">
                   <p class="text-1 fw-bold">$320</p>
                 </div>
-              </div>
+              </div> -->
               <hr />
             </div>
             <div class="tab-pane fade py-3" id="disd-tab-item-6" role="tabpanel" aria-labelledby="disd-tab-6"
@@ -1360,6 +1377,8 @@ export default {
       originalStart: null,
       originalEnd: null,
       orderlist: [],
+      orderAllList: [],
+      customerAllList: [],
       state: {
         totalDeliveries: {
           value: 0,
@@ -1449,6 +1468,10 @@ export default {
       this.getData();
     },
     getOrdersList({ current, all, prev }) {
+
+      this.orderlist = current
+
+
       const ReceivableStatus = filterByStatuse(deliveredStatuses, current);
       const orderDeliverd = filterByStatuse(deliveredStatuses, current);
       const Receivable = sumByKey("receivedAmount", ReceivableStatus)
@@ -1659,21 +1682,43 @@ export default {
         }
       }
     },
-    getData: async function () {
-      if (process.client) {
-        try {
-          const { data } = await this.$axios.get(
-            `/api/v1/customer/driver/${this.$route.params.id}`
-          );
-          this.orderAllList = data?.data.orderDocs || [];
-          this.customerAllList = data?.data.doc || [];
-          this.driver = data.data?.doc;
-
-        } catch (error) {
-          console.error("Error fetching data:", error);
-        }
-      }
-    }
+    // getData: async function () {
+    //   if (process.client) {
+    //     try {
+    //       const { data } = await this.$axios.get(
+    //         `/api/v1/customer/driver/${this.$route.params.id}`
+    //       );
+    //       this.orderAllList = data?.data.orderDocs || [];
+    //       this.customerAllList = data?.data.doc || [];
+    //       this.driver = data.data?.doc;
+    //       console.log("test", this.driver)
+    //     } catch (error) {
+    //       console.error("Error fetching data:", error);
+    //     }
+    //   }
+    // }
+    getData() {
+      this.loading = true;
+      this.$axios({
+        url: `/api/v1/customer/driver/${this.$route.params.id}`,
+        method: "get",
+      })
+        .then((response) => {
+          this.loading = false;
+          if (response.data.status) {
+            this.driver = response.data.data.doc;
+            this.orderAllList = response?.data?.data.orderDocs || [];
+            this.customerAllList = response?.data?.data || [];
+            console.log("test", this.customerAllList)
+          } else if (response.data.message)
+            this.$root.Notification.error(response.data.message);
+        })
+        .catch((e) => {
+          this.loading = false;
+          if (e?.response?.data?.message)
+            this.$root.Notification.error(e.response.data.message);
+        });
+    },
   },
 };
 </script>
