@@ -24,7 +24,7 @@
                   :to="`/inventories/view-inventory/${inStockProduct._id}`"
                   class="d-table ms-auto me-0 text-link-1 opacity-75 border-0 mb-1">
                   <i class="fas fa-triangle-exclamation me-1"></i>
-                  Low Stock Alert: {{ inStockProduct?.lowStockAlert.toFixed(2) / 1000 }}kg
+                  Low Stock Alert: {{ (inStockProduct?.lowStockAlert / 1000).toFixed(2) }}kg
                 </router-link>
                 <router-link to="/inventories/in-stock-products"
                   class="d-table ms-auto me-0 text-link-1 opacity-75 border-0">
@@ -52,7 +52,7 @@
                   :to="`/inventories/view-inventory/${lowStockProduct._id}`"
                   class="d-table ms-auto me-0 text-link-1 opacity-75 border-0 mb-1">
                   <i class="fas fa-triangle-exclamation me-1"></i>
-                  Low Stock Alert: {{ lowStockProduct.lowStockAlert.toFixed(2) / 1000 }}kg
+                  Low Stock Alert: {{ (lowStockProduct.lowStockAlert / 1000).toFixed(2) }}kg
                 </router-link>
                 <router-link to="/inventories/low-stock-products"
                   class="d-table ms-auto me-0 text-link-1 opacity-75 border-0">
@@ -80,7 +80,7 @@
                   :to="`/inventories/view-inventory/${outLowStockProduct._id}`"
                   class="d-table ms-auto me-0 text-link-1 opacity-75 border-0 mb-1">
                   <i class="fas fa-triangle-exclamation me-1"></i>
-                  Low Stock Alert: {{ outLowStockProduct.lowStockAlert.toFixed(2) / 1000 }}kg
+                  Low Stock Alert: {{ (outLowStockProduct.lowStockAlert / 1000).toFixed(2) }}kg
                 </router-link>
                 <router-link to="/inventories/out-stock-products"
                   class="d-table ms-auto me-0 text-link-1 opacity-75 border-0">
@@ -117,16 +117,16 @@
           @page-count="pageCount = $event">
           <template #[`item.soldAmount`]="{ item }"> ${{ item?.soldAmount }} </template>
           <template #[`item.soldQuantity`]="{ item }">
-            {{ Number(item?.soldQuantity).toFixed(3) / 1000 }} kg
+            {{ Number(item?.soldQuantity / 1000).toFixed(3) }} kg
           </template>
           <template #[`item.addedBy`]="{ item }">
             {{ item?.creator?.fullName }}
           </template>
           <template #[`item.newStockAlert`]="{ item }">
-            {{ Number(item.lowStockAlert).toFixed(3) / 1000 }} kg
+            {{ Number(item.lowStockAlert / 1000).toFixed(3) }} kg
           </template>
           <template #[`item.totalStock`]="{ item }">
-            {{ Number(item.totalStock).toFixed(5) / 1000 }} kg
+            {{ Number(item.totalStock / 1000).toFixed(5) }} kg
           </template>
           <template #[`item.status`]="{ item }">
             <span v-if="item?.status === 'IN_STOCK'" class="badge badge-green-1">In Stock</span>

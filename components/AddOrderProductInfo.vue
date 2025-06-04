@@ -66,7 +66,7 @@ export default {
         .then((response) => {
           this.loading = false;
           if (response.data.status) {
-            this.products = response.data.products;
+            this.products = response.data.products.filter((product) => product.totalStock > 0.4);
             // console.log()
           } else if (response.data.message)
             this.$root.Notification.error(response.data.message);

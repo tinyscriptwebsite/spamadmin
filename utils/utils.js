@@ -130,19 +130,20 @@ export const calculatePackageDistribution = (totalWeightInGrams = 0) => {
   const result = [];
 
   for (const pkg of packages) {
-    const count = Math.floor(remainingWeight / pkg.weight);
-    const usedWeight = parseFloat((count * pkg.weight).toFixed(4));
-    const totalValue = count * pkg.cost;
-    result.push({
-      name: pkg.name,
-      costPerPackage: pkg.cost,
-      value: pkg.weight,
-      packagesUsed: count,
-      totalWeightUsed: usedWeight,
-      totalValue: totalValue,
-    });
-
-    remainingWeight -= usedWeight;
+    if (totalWeightInGrams >= pkg.weight) {
+      const count = Math.floor(remainingWeight / pkg.weight);
+      const usedWeight = parseFloat((count * pkg.weight).toFixed(4));
+      const totalValue = count * pkg.cost;
+      result.push({
+        name: pkg.name,
+        costPerPackage: pkg.cost,
+        value: pkg.weight,
+        packagesUsed: count,
+        totalWeightUsed: usedWeight,
+        totalValue: totalValue,
+      });
+      remainingWeight -= usedWeight;
+    }
   }
   result.push({
     name: "Left Over",
