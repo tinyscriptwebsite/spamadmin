@@ -87,8 +87,8 @@
                         class="form-control shadow-none px-3 ado-package-item-input" />
                       <select class="form-select shadow-none py-1 pe-2 ado-package-item-dropdown" aria-label="Measure"
                         v-model="addStockUnit">
-                        <option value="kg" selected="kg">kg</option>
-                        <option value="gm">gm</option>
+                        <option value="gm" selected="">gm</option>
+                        <option value="kg">kg</option>
                       </select>
                     </div>
                     <a @click="increaseStock" class="ado-package-btn-1 ado-package-btn-1-increase ms-2"><i
@@ -104,8 +104,8 @@
                       class="form-control shadow-none px-3 ado-package-item-input" aria-label="Quantity" value="0.40" />
                     <select class="form-select shadow-none py-1 pe-2 ado-package-item-dropdown" aria-label="Measure"
                       disabled>
-                      <option value="kg" selected="kg">kg</option>
-                      <option value="gm">gm</option>
+                      <option value="gm" selected="">gm</option>
+                      <option value="kg">kg</option>
                     </select>
                   </div>
                 </div>
@@ -118,11 +118,12 @@
                         class="fas fa-minus"></i></a>
                     <div class="input-group ado-package-item-input-group">
                       <input required v-model="body.lowStockAlert" type="number"
-                        class="form-control shadow-none px-3 ado-package-item-input" aria-label="Quantity" />
+                        class="form-control shadow-none px-3 ado-package-item-input" aria-label="Quantity"
+                        value="0.40" />
                       <select v-model="lowStockAlertUnit"
                         class="form-select shadow-none py-1 pe-2 ado-package-item-dropdown" aria-label="Measure">
-                        <option value="kg" selected="kg">kg</option>
-                        <option value="gm">gm</option>
+                        <option value="gm" selected="">gm</option>
+                        <option value="kg">kg</option>
                       </select>
                     </div>
                     <a @click="increaseLowStockAlert" class="ado-package-btn-1 ado-package-btn-1-increase ms-2"><i
@@ -135,7 +136,7 @@
               <p class="co-title-2 mt-4 mb-2">Converted to Packages</p>
               <!-- <add-new-package v-if="product" :id="product" @update="afterAddNewPackage" /> -->
             </div>
-            <products-packages v-if="product" :id="product" :save="update" :totalWeight="totalStockAfterChange * 1000"
+            <products-packages v-if="product" :id="product" :save="update" :totalWeight="totalStockAfterChange"
               :key="'package_' + renderPackageList" />
           </div>
           <div class="col-md-3 position-sticky top-0">
@@ -178,8 +179,8 @@ export default {
       name: "",
       description: "",
       status: undefined,
-      addStockUnit: "kg",
-      lowStockAlertUnit: "kg",
+      addStockUnit: "gm",
+      lowStockAlertUnit: "gm",
       addStockChanges: 0,
       body: {
         stockCost: undefined,
@@ -202,14 +203,12 @@ export default {
     "body.addStock"(newVal) {
       let stockChange = 0;
       if (this.addStockUnit === "kg") {
-        let addStockInGm = newVal; // convert to gm
+        let addStockInGm = newVal * 1000; // convert to gm
         this.addStockChanges = addStockInGm;
         stockChange = this.body.totalStock + this.addStockChanges;
-        // console.log(stockChange);
       } else if (this.addStockUnit === "gm") {
-        this.addStockChanges = newVal / 1000;
+        this.addStockChanges = newVal
         stockChange = this.body.totalStock + this.addStockChanges;
-        // console.log(stockChange);
       } else {
         // console.log("invalid unit");
       }
@@ -249,14 +248,10 @@ export default {
     increaseStock() {
       switch (this.addStockUnit) {
         case "gm":
-          this.inventory.addStock = Number((parseFloat(this.inventory.addStock || 0) + 1).toFixed(2));
+          this.body.addStock = Number(Number(this.body.addStock + 0.1).toFixed(2));
           break;
-
         case "kg":
-          this.inventory.addStock = Number((parseFloat(this.inventory.addStock || 0) + 0.1).toFixed(2));
-          break;
-
-        default:
+          this.body.addStock = Number(Number(this.body.addStock + 0.1).toFixed(2));
           break;
       }
     },
@@ -273,16 +268,26 @@ export default {
       this.description = payload.description;
       this.status = payload.status;
       this.body.addStock = payload.addStock;
-      this.body.lowStockAlert = payload.lowStockAlert / 1000;
+      this.body.lowStockAlert = payload.lowStockAlert;
       this.body.soldStock = payload.soldStock;
-      this.body.totalStock = payload.totalStock / 1000;
-      this.totalStockAfterChange = payload.totalStock / 1000;
+      this.body.totalStock = payload.totalStock;
+      this.totalStockAfterChange = payload.totalStock;
     },
     submit() {
       if (!this.product) return;
       this.loading = true;
       this.update += 1;
       this.body.product = this.product;
+      if (this.body.addStock <= 0) {
+        this.$root.Notification.error("Add Stock can't be 0");
+        this.loading = false;
+        return;
+      }
+      else if (this.body.stockCost <= 0) {
+        this.$root.Notification.error("Stock cost can't be 0");
+        this.loading = false;
+        return;
+      }
 
       if (this.addStockUnit === "kg") {
         this.body.addStock = this.body.addStock * 1000;
@@ -292,12 +297,12 @@ export default {
         this.body.lowStockAlert = this.body.lowStockAlert * 1000;
       };
 
-      this.body.totalStock = this.body.totalStock * 1000;
+      this.body.totalStock = this.body.totalStock;
 
       this.$axios({
         url: `/api/v1/inventory`,
         method: "post",
-        data: { ...this.body, name: this.name, description: this.description },
+        data: this.body,
       })
         .then((response) => {
           this.loading = false;
