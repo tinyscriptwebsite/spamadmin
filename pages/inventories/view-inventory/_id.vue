@@ -37,13 +37,13 @@
           <div class="col-md-4 mb-3">
             <div class="card rounded-4 p-3">
               <p class="card-header-text-1 mb-1">Total Stock</p>
-              <p class="title-1">{{ inventory?.totalStock }} kg</p>
+              <p class="title-1">{{ inventory?.totalStock / 1000 }} kg</p>
             </div>
           </div>
           <div class="col-md-4 mb-3">
             <div class="card rounded-4 p-3">
               <p class="card-header-text-1 mb-1">Low Stock Alert</p>
-              <p class="title-1">{{ inventory?.lowStockAlert }} kg</p>
+              <p class="title-1">{{ inventory?.lowStockAlert / 1000 }} kg</p>
             </div>
           </div>
           <div class="col-md-4 mb-3">
@@ -95,18 +95,18 @@
                   <div class="form-group mb-3">
                     <label class="fw-medium opacity-50 mb-1" for="">Add Stock</label>
                     <div class="d-flex align-items-center">
-                      <a href="javascript:" class="ado-package-btn-1 ado-package-btn-1-decrease me-2"><i
+                      <a @click="decreaseQuantity" class="ado-package-btn-1 ado-package-btn-1-decrease me-2"><i
                           class="fas fa-minus"></i></a>
                       <div class="input-group ado-package-item-input-group">
                         <input type="text" class="form-control shadow-none px-3 ado-package-item-input"
-                          aria-label="Quantity" v-model="inventory.quantity" :disabled="!isEditing" />
+                          aria-label="Quantity" v-model="inventory.addStock" :disabled="!isEditing" />
                         <select class="form-select shadow-none py-1 pe-2 ado-package-item-dropdown" aria-label="Measure"
                           :disabled="!isEditing">
                           <option value="gm">gm</option>
                           <option value="kg" selected="">kg</option>
                         </select>
                       </div>
-                      <a href="javascript:" class="ado-package-btn-1 ado-package-btn-1-increase ms-2"><i
+                      <a @click="increaseQuantity" class="ado-package-btn-1 ado-package-btn-1-increase ms-2"><i
                           class="fas fa-plus"></i></a>
                     </div>
                   </div>
@@ -119,7 +119,7 @@
                         <p class="fw-semibold">$</p>
                       </div>
                       <input type="text" class="form-control shadow-none" placeholder="Enter Price"
-                        v-model="inventory.sellingPrice" :disabled="!isEditing">
+                        v-model="inventory.sellingPrice" disabled>
                     </div>
                   </div>
                 </div>
@@ -129,9 +129,9 @@
                     <label class="fw-medium opacity-50 mb-1" for="">Total Stock</label>
                     <div class="input-group ado-package-item-input-group mw-100">
                       <input type="text" class="form-control shadow-none px-3 ado-package-item-input"
-                        aria-label="Quantity" v-model="inventory.totalStock" :disabled="!isEditing" />
+                        aria-label="Quantity" v-model="inventory.totalStock" disabled />
                       <select class="form-select shadow-none py-1 pe-2 ado-package-item-dropdown" aria-label="Measure"
-                        :disabled="!isEditing">
+                        disabled>
                         <option value="gm">gm</option>
                         <option value="kg" selected="">kg</option>
                       </select>
@@ -146,7 +146,7 @@
                   <div class="form-group mb-3">
                     <label class="fw-medium opacity-50 mb-1" for="">Low Stock Alert</label>
                     <div class="d-flex align-items-center">
-                      <a href="javascript:" class="ado-package-btn-1 ado-package-btn-1-decrease me-2"><i
+                      <a @click="decreaseLowStockAlert" class="ado-package-btn-1 ado-package-btn-1-decrease me-2"><i
                           class="fas fa-minus"></i></a>
                       <div class="input-group ado-package-item-input-group">
                         <input type="text" class="form-control shadow-none px-3 ado-package-item-input"
@@ -158,7 +158,7 @@
                           <option value="kg" selected="">kg</option>
                         </select>
                       </div>
-                      <a href="javascript:" class="ado-package-btn-1 ado-package-btn-1-increase ms-2"><i
+                      <a @click="increaseLowStockAlert" class="ado-package-btn-1 ado-package-btn-1-increase ms-2"><i
                           class="fas fa-plus"></i></a>
                     </div>
                   </div>
@@ -321,10 +321,13 @@ export default {
         description: "",
         purchasedAmount: "",
         sellingPrice: "",
-        quantity: "",
+        addStock: "",
         totalStock: "",
         lowStockAlert: "",
         category: "",
+        addStockChanges: 0,
+        addStockUnit: "kg",
+        lowStockAlertUnit: "kg",
         packages: [
           {
             name: "50$",
@@ -337,6 +340,33 @@ export default {
   },
   created() {
     this.getData();
+  },
+  watch: {
+    addStockUnit(newVal) {
+      this.inventory.addStock = this.convertWeight(this.inventory.addStock, newVal);
+    },
+    lowStockAlertUnit(newVal) {
+      this.inventory.lowStockAlert = this.convertWeight(this.inventory.lowStockAlert, newVal);
+    },
+    "inventory.addStock"(newVal) {
+
+      let stockChange = 0;
+      if (this.addStockUnit === "kg") {
+        console.log("newVal", newVal)
+        let addStockInGm = newVal; // convert to gm
+        console.log("test", addStockInGm)
+        this.addStockChanges = addStockInGm;
+        stockChange = this.inventory.totalStock + this.addStockChanges;
+        console.log("test1", stockChange);
+      } else if (this.addStockUnit === "gm") {
+        this.addStockChanges = newVal / 1000;
+        stockChange = this.body.totalStock + this.addStockChanges;
+        // console.log(stockChange);
+      } else {
+        // console.log("invalid unit");
+      }
+      this.totalStockAfterChange = stockChange;
+    },
   },
   methods: {
     toggleEdit() {
@@ -395,6 +425,7 @@ export default {
           if (response.data.status) {
             this.inventory = response.data.data;
             this.inventory.packages = calculatePackageDistribution(this.inventory.totalStock).result;
+
           } else if (response.data.message) {
             this.$root.Notification.error(response.data.message);
           }
@@ -406,17 +437,46 @@ export default {
         });
     },
     // Helper methods for quantity adjustments
+
     increaseQuantity() {
-      if (this.isEditing) {
-        this.inventory.quantity = (parseFloat(this.inventory.quantity) || 0) + 1;
+      if (!this.isEditing) return;
+
+      switch (this.addStockUnit) {
+        case "gm":
+          this.inventory.addStock = Number((parseFloat(this.inventory.addStock || 0) + 1).toFixed(2));
+          break;
+
+        case "kg":
+          this.inventory.addStock = Number((parseFloat(this.inventory.addStock || 0) + 0.1).toFixed(2));
+          break;
+
+        default:
+          break;
       }
     },
     decreaseQuantity() {
-      if (this.isEditing && this.inventory.quantity > 0) {
-        this.inventory.quantity = (parseFloat(this.inventory.quantity) || 0) - 1;
+      if (!this.isEditing) return;
+      switch (this.addStockUnit) {
+        case "gm":
+          if (this.inventory.addStock > 1) {
+            this.inventory.addStock = Number((this.inventory.addStock - 1).toFixed(2));
+          }
+          break;
+
+        case "kg":
+          if (this.inventory.addStock > 0.1) {
+            this.inventory.addStock = Number((this.inventory.addStock - 0.1).toFixed(2));
+          }
+          break;
+
+        default:
+          // Optional fallback for unexpected units
+          break;
       }
     },
+
     increaseLowStockAlert() {
+      if (!this.isEditing) return;
       if (this.isEditing) {
         this.inventory.lowStockAlert = (parseFloat(this.inventory.lowStockAlert) || 0) + 1;
       }

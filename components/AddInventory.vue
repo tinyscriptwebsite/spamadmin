@@ -249,10 +249,14 @@ export default {
     increaseStock() {
       switch (this.addStockUnit) {
         case "gm":
-          this.body.addStock = Number(Number(this.body.addStock + 0.1).toFixed(2));
+          this.inventory.addStock = Number((parseFloat(this.inventory.addStock || 0) + 1).toFixed(2));
           break;
+
         case "kg":
-          this.body.addStock = Number(Number(this.body.addStock + 0.1).toFixed(2));
+          this.inventory.addStock = Number((parseFloat(this.inventory.addStock || 0) + 0.1).toFixed(2));
+          break;
+
+        default:
           break;
       }
     },
