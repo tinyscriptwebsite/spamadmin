@@ -196,78 +196,6 @@
                     </div>
                   </label>
                 </div>
-                <!-- <div class="col-md-12">
-                  <label class="ado-package-item" for="checkmark2">
-                    <input type="checkbox" name="" id="checkmark2" class="ado-package-check" :disabled="!isEditing" />
-                    <div class="ado-package-item-left"></div>
-                    <div class="ado-package-item-center">
-                      <p class="ado-package-price">$100 (22 packages)</p>
-                    </div>
-                    <div class="ado-package-item-right">
-                      <a href="javascript:" class="ado-package-btn-1 ado-package-btn-1-decrease"><i
-                          class="fas fa-minus"></i></a>
-                      <div class="input-group ado-package-item-input-group">
-                        <input type="text" class="form-control shadow-none px-3 ado-package-item-input"
-                          aria-label="Quantity" value="0.90" :disabled="!isEditing" />
-                        <select class="form-select shadow-none py-1 pe-2 ado-package-item-dropdown" aria-label="Measure"
-                          :disabled="!isEditing">
-                          <option value="gm">gm</option>
-                          <option value="kg" selected="">kg</option>
-                        </select>
-                      </div>
-                      <a href="javascript:" class="ado-package-btn-1 ado-package-btn-1-increase"><i
-                          class="fas fa-plus"></i></a>
-                    </div>
-                  </label>
-                </div>
-                <div class="col-md-12">
-                  <label class="ado-package-item" for="checkmark3">
-                    <input type="checkbox" name="" id="checkmark3" class="ado-package-check" :disabled="!isEditing" />
-                    <div class="ado-package-item-left"></div>
-                    <div class="ado-package-item-center">
-                      <p class="ado-package-price">$300 (10 packages)</p>
-                    </div>
-                    <div class="ado-package-item-right">
-                      <a href="javascript:" class="ado-package-btn-1 ado-package-btn-1-decrease"><i
-                          class="fas fa-minus"></i></a>
-                      <div class="input-group ado-package-item-input-group">
-                        <input type="text" class="form-control shadow-none px-3 ado-package-item-input"
-                          aria-label="Quantity" value="0.90" :disabled="!isEditing" />
-                        <select class="form-select shadow-none py-1 pe-2 ado-package-item-dropdown" aria-label="Measure"
-                          :disabled="!isEditing">
-                          <option value="gm">gm</option>
-                          <option value="kg" selected="">kg</option>
-                        </select>
-                      </div>
-                      <a href="javascript:" class="ado-package-btn-1 ado-package-btn-1-increase"><i
-                          class="fas fa-plus"></i></a>
-                    </div>
-                  </label>
-                </div>
-                <div class="col-md-12">
-                  <label class="ado-package-item" for="checkmark4">
-                    <input type="checkbox" name="" id="checkmark4" class="ado-package-check" :disabled="!isEditing" />
-                    <div class="ado-package-item-left"></div>
-                    <div class="ado-package-item-center">
-                      <p class="ado-package-price">$500 (2 packages)</p>
-                    </div>
-                    <div class="ado-package-item-right">
-                      <a href="javascript:" class="ado-package-btn-1 ado-package-btn-1-decrease"><i
-                          class="fas fa-minus"></i></a>
-                      <div class="input-group ado-package-item-input-group">
-                        <input type="text" class="form-control shadow-none px-3 ado-package-item-input"
-                          aria-label="Quantity" value="0.90" :disabled="!isEditing" />
-                        <select class="form-select shadow-none py-1 pe-2 ado-package-item-dropdown" aria-label="Measure"
-                          :disabled="!isEditing">
-                          <option value="gm">gm</option>
-                          <option value="kg" selected="">kg</option>
-                        </select>
-                      </div>
-                      <a href="javascript:" class="ado-package-btn-1 ado-package-btn-1-increase"><i
-                          class="fas fa-plus"></i></a>
-                    </div>
-                  </label>
-                </div> -->
               </div>
             </div>
           </div>
@@ -281,14 +209,6 @@
             <label class="fw-semibold opacity-50" for="">Stock name</label>
             <input type="text" class="form-control shadow-none px-3 ado-package-item-input" aria-label="Quantity"
               :value="inventory.name" :disabled="!isEditing" />
-            <!-- <select name="" class="form-select shadow-none" :value="inventory.name" id="" :disabled="!isEditing">
-              <option value="cf" selected>Category F</option>
-              <option value="cg">Category G</option>
-              <option value="ch">Category H</option>
-              <option value="ci">Category I</option>
-              <option value="cj">Category J</option>
-              <option value="ck">Category K</option>
-            </select> -->
           </div>
           <div class="form-group">
             <label class="fw-semibold opacity-50" for="">Product Status</label>
