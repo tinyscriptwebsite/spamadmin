@@ -320,7 +320,7 @@ export default {
                 product.timestamp = product.latestTimestamp.format("DD MMM YYYY [at] h:mma");
             });
             // Update donut chart data (assuming orderQuantity is stored)
-            this.donutSeries = this.topProducts.map(p => (p.totalStock / 1000).toFixed(0)); // probably meant totalStock
+            this.donutSeries = this.topProducts.map(p => p.totalStock / 1000); // probably meant totalStock
             this.donutChartOptions.labels = this.topProducts.map(p => p.name);
         }
 
