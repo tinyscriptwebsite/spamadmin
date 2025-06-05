@@ -200,7 +200,8 @@
                   height="40" alt="icon" class="mw-100 h-auto mb-1" />
                 <img v-else src="/images/delivery-icon-1.svg" width="40" height="40" alt="icon"
                   class="mw-100 h-auto mb-1" />
-                <p class="timeline-text-1">Delivery Started</p>
+                <p class="timeline-text-1">{{ item?.status.includes("PENDING") ? "Pending"
+                      : item?.status.includes("PROGRESS") ? "Delivery in Progress" : "Delivered" }}</p>
                 <p class="timeline-text-2">{{ item.deliveryStarted || "-" }}</p>
               </div>
               <div v-for="line in item.timeline" :key="line._id" class="de-h-timeline-item">
