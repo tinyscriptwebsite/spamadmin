@@ -17,23 +17,28 @@
                             <button class="accordion-button shadow-none collapsed" type="button"
                                 data-bs-toggle="collapse" :data-bs-target="`#pq-acc-${index}`" aria-expanded="false"
                                 :aria-controls="`pq-acc-${index}`">
-                                <div class="col-6 px-0">
-                                    <p class="pq-title-1">{{ item.first }}</p>
-                                </div>
-                                <div class="col-6 text-end">
-                                    <p class="pq-text-2 pe-4">{{ item.second }}</p>
+                                <div class="pq-header-row"
+                                    style="display: grid; grid-template-columns: 1fr auto; align-items: start; width: 100%;">
+                                    <div class="pq-title-1">
+                                        {{ item.first }}
+                                    </div>
+                                    <div class="pq-text-2 text-end ps-3" style="word-break: break-word;">
+                                        {{ item.second }}
+                                    </div>
                                 </div>
                             </button>
-                            <div :id="`pq-acc-${index}`" class="accordion-collapse collapse" style="">
+                            <div :id="`pq-acc-${index}`" class="accordion-collapse collapse">
                                 <div class="accordion-body">
-                                    <div v-for="detail in item.details" class="row mb-1">
-                                        <div class="d-flex justify-space-between align-lg-center py-0 my-0">
-                                            <p class="pq-title-2 py-0 my-0">
+                                    <div v-for="detail in item.details" class="mb-2">
+                                        <div class="pq-detail-row"
+                                            style="display: grid; grid-template-columns: 1fr auto; align-items: start;">
+                                            <div class="pq-title-2 pe-2">
                                                 {{ detail.first }}
-                                            </p>
-                                            <p class="pq-title-2 fw-semibold py-0 my-0 pr-4">
+                                            </div>
+                                            <div class="pq-title-2 fw-semibold text-end ps-3"
+                                                style="word-break: break-word;">
                                                 {{ detail.second || "" }}
-                                            </p>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
