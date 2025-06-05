@@ -32,13 +32,19 @@ export default {
       list: [],
     };
   },
+  watch: {
+    totalWeight(newVal) {
+      this.loadInfo(newVal);
+    },
+  },
   mounted() {
     this.loadInfo();
   },
   methods: {
-    loadInfo() {
+    loadInfo(totalWeight) {
       this.loading = true;
-      const list = calculatePackageDistribution(this.totalWeight)
+      const list = calculatePackageDistribution(totalWeight)
+      console.log(list)
       this.list = list.result
     },
   },

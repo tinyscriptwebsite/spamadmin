@@ -118,7 +118,7 @@ export const growthColor = (growth) => {
   return String(growth).startsWith("-") ? "text-red-1" : "text-green-1";
 };
 
-export const calculatePackageDistribution = (totalWeightInGrams = 0) => {
+export const calculatePackageDistribution = (totalWeightInGrams = 0, from) => {
   const packages = [
     { name: "$500", cost: 500, weight: 6.3 },
     { name: "$300", cost: 300, weight: 3.2 },
@@ -130,9 +130,25 @@ export const calculatePackageDistribution = (totalWeightInGrams = 0) => {
   const result = [];
 
   for (const pkg of packages) {
-    if (totalWeightInGrams >= pkg.weight) {
+    console.log(from);
+    if (from === "create") {
+      if (totalWeightInGrams >= pkg.weight) {
+        const count = Math.floor(remainingWeight / pkg.weight);
+        let usedWeight = parseFloat((count * pkg.weight).toFixed(4));
+        const totalValue = count * pkg.cost;
+        result.push({
+          name: pkg.name,
+          costPerPackage: pkg.cost,
+          value: pkg.weight,
+          packagesUsed: count,
+          totalWeightUsed: usedWeight,
+          totalValue: totalValue,
+        });
+        remainingWeight -= usedWeight;
+      }
+    } else {
       const count = Math.floor(remainingWeight / pkg.weight);
-      const usedWeight = parseFloat((count * pkg.weight).toFixed(4));
+      let usedWeight = parseFloat((count * pkg.weight).toFixed(4));
       const totalValue = count * pkg.cost;
       result.push({
         name: pkg.name,

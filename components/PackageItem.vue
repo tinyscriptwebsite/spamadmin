@@ -5,11 +5,11 @@
     ">
     <div class="d-flex align-center">
       <v-checkbox v-model="body.enabled" />
-      <p class="ado-package-price" v-if="body.name !== 'Left Over'">
+      <p class="ado-package-price" v-if="body.name.startsWith('$')">
         {{ packageData?.name }}
         <span class="ado-package-price">( {{ calculatePacks(body.value) }} packages)</span>
       </p>
-      <p class="ado-package-price" v-else="body.name === 'Left Over'">
+      <p class="ado-package-price" v-else-if="body.name === 'Left Over'">
         {{ packageData?.name }}
         <span class="ado-package-price">{{ body.value }}gm</span>
       </p>
@@ -79,6 +79,7 @@ export default {
     this.body.enabled = this.packageData.enabled || false;
     this.body.value = this.packageData.value || 0;
     this.body.name = this.packageData.name || 0;
+    console.log(this.body)
   },
   methods: {
     afterDeletePackage() {

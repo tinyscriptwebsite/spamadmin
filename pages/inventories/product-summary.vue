@@ -20,12 +20,12 @@
               <div class="card-header-cntnt-holder col-6 text-end">
                 <InventoryAnalytics title="In Stock" :data="productslistAll.filter(item => item.status ===
                   'IN_STOCK')" />
-                <router-link v-if="inStockProduct && inStockProduct._id"
+                <!-- <router-link v-if="inStockProduct && inStockProduct._id"
                   :to="`/inventories/view-inventory/${inStockProduct._id}`"
                   class="d-table ms-auto me-0 text-link-1 opacity-75 border-0 mb-1">
                   <i class="fas fa-triangle-exclamation me-1"></i>
                   Low Stock Alert: {{ (inStockProduct?.lowStockAlert / 1000).toFixed(2) }}kg
-                </router-link>
+                </router-link> -->
                 <router-link to="/inventories/in-stock-products"
                   class="d-table ms-auto me-0 text-link-1 opacity-75 border-0">
                   <i class="fas fa-eye me-1"></i> View Products
@@ -48,12 +48,12 @@
               <div class="card-header-cntnt-holder col-6 text-end">
                 <InventoryAnalytics title="Low Stock" :data="productslistAll.filter(item => item.status ===
                   'LOW_STOCK')" />
-                <router-link v-if="lowStockProduct && lowStockProduct._id"
+                <!-- <router-link v-if="lowStockProduct && lowStockProduct._id"
                   :to="`/inventories/view-inventory/${lowStockProduct._id}`"
                   class="d-table ms-auto me-0 text-link-1 opacity-75 border-0 mb-1">
                   <i class="fas fa-triangle-exclamation me-1"></i>
                   Low Stock Alert: {{ (lowStockProduct.lowStockAlert / 1000).toFixed(2) }}kg
-                </router-link>
+                </router-link> -->
                 <router-link to="/inventories/low-stock-products"
                   class="d-table ms-auto me-0 text-link-1 opacity-75 border-0">
                   <i class="fas fa-eye me-1"></i> View Products
@@ -76,12 +76,12 @@
               <div class="card-header-cntnt-holder col-6 text-end">
                 <InventoryAnalytics title="Out of Stock" :data="productslistAll.filter(item => item.status ===
                   'OUT_OF_STOCK')" />
-                <router-link v-if="outLowStockProduct && outLowStockProduct._id"
+                <!-- <router-link v-if="outLowStockProduct && outLowStockProduct._id"
                   :to="`/inventories/view-inventory/${outLowStockProduct._id}`"
                   class="d-table ms-auto me-0 text-link-1 opacity-75 border-0 mb-1">
                   <i class="fas fa-triangle-exclamation me-1"></i>
                   Low Stock Alert: {{ (outLowStockProduct.lowStockAlert / 1000).toFixed(2) }}kg
-                </router-link>
+                </router-link> -->
                 <router-link to="/inventories/out-stock-products"
                   class="d-table ms-auto me-0 text-link-1 opacity-75 border-0">
                   <i class="fas fa-eye me-1"></i> View Products
