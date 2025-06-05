@@ -43,7 +43,7 @@
           <div class="card-header-1 row align-items-center">
             <p class="card-header-text-1 text-dark mb-2">Total Order Delivered</p>
             <div class="card-header-img-holder col-6 d-inline-flex align-items-center">
-              <p class="title-1">${{ state.totalOrderDeliverd?.value || 0 }}</p>
+              <p class="title-1">{{ state.totalOrderDeliverd?.value || 0 }}</p>
             </div>
             <div class="card-header-cntnt-holder col-6 text-end">
               <p :class="`card-header-text-2 ${getGrowthColor(state?.totalOrderDeliverd?.growth)}`">
@@ -89,7 +89,7 @@
           <div class="card-header-1 row align-items-center">
             <p class="card-header-text-1 text-dark mb-2">Product Quantity</p>
             <div class="card-header-img-holder col-6 d-inline-flex align-items-center">
-              <p class="title-1">${{ state.totalProductQuantity?.value || 0 }}</p>
+              <p class="title-1">{{ state.totalProductQuantity?.value || 0 }}kg</p>
             </div>
             <div class="card-header-cntnt-holder col-6 text-end">
               <p :class="`card-header-text-2 ${getGrowthColor(state.totalProductQuantity?.growth)}`">
@@ -253,7 +253,7 @@ import { ref } from 'vue';
 import ReusableAnalytics from '~/components/ReusableAnalytics.vue';
 import Timeline from '~/components/Timeline.vue';
 import Timeline2 from '~/components/Timeline2.vue';
-import { calculateGrowth, deliveredStatuses, filterByStatuse, groupArrayByDate, growthColor } from '~/utils/utils';
+import { calculateGrowth, deliveredStatuses, filterByStatuse, fixed5Quantity, groupArrayByDate, growthColor } from '~/utils/utils';
 
 export default {
   components: { Timeline2 },
@@ -518,7 +518,7 @@ export default {
           const orderDeliverd = filterByStatuse(deliveredStatuses, orders);
           this.analytics = Receivable
           const Salary = sumByKey('salary', customers);
-          const OrderDeliverd = sumByKey('order', orderDeliverd);
+          const OrderDeliverd = orderDeliverd.length;
           const ReceivableAmount = sumByKey('receivedAmount', Receivable);
           const ProductQuantity = sumByKey('orderQuantity', orders);
           const unpaidCollection = sumByKey('unpaidCollection', orders);
@@ -578,7 +578,7 @@ export default {
               )
             },
             totalProductQuantity: {
-              value: ProductQuantity,
+              value: fixed5Quantity(ProductQuantity),
               growth: ProductQuantityGrowth,
               timeline: dateWiseOrdersProductQuantity.map((dateWiseOrder) => {
                 //  console.log("dateWiseOrders", dateWiseOrder)

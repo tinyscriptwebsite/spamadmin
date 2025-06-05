@@ -4,12 +4,8 @@
     <div v-else>
       <div class="row gx-3 align-items-center">
         <div class="col-7 mb-2 d-inline-flex align-items-center">
-          <v-btn
-            icon
-            @click="$router.go(-1)"
-            class="text-decoration-none me-3 text-dark opacity-75 title-1"
-            ><i class="fas fa-long-arrow-left"></i
-          ></v-btn>
+          <v-btn icon @click="$router.go(-1)" class="text-decoration-none me-3 text-dark opacity-75 title-1"><i
+              class="fas fa-long-arrow-left"></i></v-btn>
           <div class="od-driver-card flex-grow-1">
             <span class="od-driver-status bg-green-1"></span>
 
@@ -1306,12 +1302,10 @@
 </template>
 
 <script>
-import { difference } from "@turf/turf";
 import moment from "moment";
 import { ref } from "vue";
 import ReusableAnalytics from "~/components/ReusableAnalytics.vue";
 import Timeline2 from "~/components/Timeline2.vue";
-import Timeline from '~/components/Timeline.vue';
 import { calculateGrowth, cancelledStatuses, deliveredStatuses, filterByStatuse, groupArrayByDate, growthColor, inProgressStatuses, pendingStatuses, sumByKey } from "~/utils/utils";
 
 export default {
@@ -1360,6 +1354,9 @@ export default {
       originalStart: null,
       originalEnd: null,
       orderlist: [],
+      orderAlllist: [],
+      customerAllList: [],
+      customerList: [],
       state: {
         totalDeliveries: {
           value: 0,
@@ -1529,7 +1526,7 @@ export default {
               first: day.date,
               second: `$${day.orders.reduce((sum, order) => sum + (order.receivedAmount || 0), 0)}`,
               details: day.orders.map(order => ({
-                first: `#${order.orderId} - ${order.product.name} deliverd to ${order.client.fullName}- at ${moment(order.createdAt).format("hh:mma")}`,
+                first: `#${order.orderId} - ${order.product?.name || "NA"} deliverd to ${order.client.fullName}- at ${moment(order.createdAt).format("hh:mma")}`,
                 second: `$${order.receivedAmount || 0}`
               }))
             }))

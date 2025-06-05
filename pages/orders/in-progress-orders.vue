@@ -545,6 +545,7 @@ export default {
                 value: rollOver.length,
                 growth: rollOverGrowth,
                 timeline: dateWiseRollOver.map((pendingOrder) => {
+                  console.log(pendingOrder)
                   return {
                     first: pendingOrder.date, second: `${pendingOrder.orders.reduce((total, order) => total + order.orderQuantity, 0) / 1000}kg`,
                     details: pendingOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.product.name} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${order.orderQuantity / 1000}kg` } })

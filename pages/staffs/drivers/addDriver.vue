@@ -12,15 +12,23 @@
         <div class="row">
             <div class="col-md-6">
                 <div class="form-group mb-3">
-                    <label class="fw-medium opacity-50 mb-1" for="">Driver Name</label>
+                    <label class="fw-medium opacity-50 mb-1" for="">First Name</label>
                     <input required v-model="body.fullName" type="text" class="form-control shadow-none"
-                        placeholder="Enter full name" />
+                        placeholder="Enter first name" />
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group mb-3">
+                    <label class="fw-medium opacity-50 mb-1" for="">Last Name</label>
+                    <input required v-model="body.lastName" type="text" class="form-control shadow-none"
+                        placeholder="Enter last name" />
                 </div>
             </div>
             <div class="col-md-6">
                 <div class="form-group mb-3">
                     <label class="fw-medium opacity-50 mb-1" for="">Date of Birth</label>
-                    <input required v-model="body.dob" type="text" class="form-control shadow-none"
+                    <!-- <v-date-input label="Date input"></v-date-input> -->
+                    <input required v-model="body.dob" type="date" class="form-control shadow-none"
                         placeholder="DD/MM/YYYY" id="dob1" />
                 </div>
             </div>
@@ -55,7 +63,7 @@
                     " @updateT="afterUpdateT" />
                 </div>
             </div>
-            <div class="col-md-12">
+            <div class="col-md-6">
                 <div class="form-group mb-3">
                     <label class="fw-medium opacity-50 mb-1" for="">Driver License Number</label>
                     <input v-model="body.driverLicenseNumber" type="text" class="form-control shadow-none"
@@ -325,7 +333,30 @@
             more...</a>
 
         <v-divider />
-
+        <p class="co-title-2 mt-4 mb-2">Personal Identification</p>
+        <label class="fw-medium opacity-50 mb-1" for="">Upload Driver License (Font and back side)</label>
+        <div class="row mt-4 mb-3">
+            <div class="col-md-6">
+                <form action="/" class="dropzone dz-clickable h-100 dz-max-files-reached" id="dlfront">
+                    <div class="dz-default dz-message">
+                        <img src="/images/upload.webp" alt="Upload" width="100" height="100"
+                            class="dl-upload-img-placeholder-1">
+                        <p class="dlupload-text-1">Select your file or drag and drop it here</p>
+                        <p class="dlupload-text-2">Front side</p>
+                    </div>
+                </form>
+            </div>
+            <div class="col-md-6">
+                <form action="/" class="dropzone dz-clickable h-100 dz-max-files-reached" id="dlback">
+                    <div class="dz-default dz-message">
+                        <img src="/images/upload.webp" alt="Upload" width="100" height="100"
+                            class="dl-upload-img-placeholder-1">
+                        <p class="dlupload-text-1">Select your file or drag and drop it here</p>
+                        <p class="dlupload-text-2">Back side</p>
+                    </div>
+                </form>
+            </div>
+        </div>
         <p class="co-title-1 mb-3">Work Schedule</p>
         <div class="row">
             <div class="col-md-12">
@@ -639,47 +670,48 @@ export default {
             thursday: false,
             thursdayPayload: {
                 dayOfWeek: 1,
-                start: "02:00",
-                end: "14:00",
+                start: "12:00",
+                end: "07:00",
             },
             friday: false,
             fridayPayload: {
                 dayOfWeek: 1,
-                start: "02:00",
-                end: "14:00",
+                start: "12:00",
+                end: "07:00",
             },
             sunday: false,
             sundayPayload: {
                 dayOfWeek: 1,
-                start: "02:00",
-                end: "14:00",
+                start: "12:00",
+                end: "07:00",
             },
             monday: false,
             mondayPayload: {
                 dayOfWeek: 1,
-                start: "02:00",
-                end: "14:00",
+                start: "14:00",
+                end: "02:00",
             },
             tuesday: false,
             tuesdayPayload: {
                 dayOfWeek: 1,
-                start: "02:00",
-                end: "14:00",
+                start: "12:00",
+                end: "07:00",
             },
             wednesday: false,
             wednesdayPayload: {
                 dayOfWeek: 1,
-                start: "02:00",
-                end: "14:00",
+                start: "12:00",
+                end: "07:00",
             },
             saturday: false,
             saturdayPayload: {
                 dayOfWeek: 1,
-                start: "02:00",
-                end: "14:00",
+                start: "12:00",
+                end: "07:00",
             },
             body: {
                 fullName: "",
+                lastName: "",
                 address: "",
                 city: "",
                 province: "",
