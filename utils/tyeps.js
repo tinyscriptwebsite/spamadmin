@@ -335,3 +335,25415 @@ export const provincesList = [
   { code: "LD", name: "Lakshadweep" },
   { code: "PY", name: "Puducherry" },
 ];
+
+export const orderProvinces = [
+  {
+    name: "Badakhshan",
+    country_code: "AF",
+    state_code: "BDS",
+  },
+  {
+    name: "Badghis",
+    country_code: "AF",
+    state_code: "BDG",
+  },
+  {
+    name: "Baghlan",
+    country_code: "AF",
+    state_code: "BGL",
+  },
+  {
+    name: "Balkh",
+    country_code: "AF",
+    state_code: "BAL",
+  },
+  {
+    name: "Bamyan",
+    country_code: "AF",
+    state_code: "BAM",
+  },
+  {
+    name: "Daykundi",
+    country_code: "AF",
+    state_code: "DAY",
+  },
+  {
+    name: "Farah",
+    country_code: "AF",
+    state_code: "FRA",
+  },
+  {
+    name: "Faryab",
+    country_code: "AF",
+    state_code: "FYB",
+  },
+  {
+    name: "Ghazni",
+    country_code: "AF",
+    state_code: "GHA",
+  },
+  {
+    name: "Ghōr",
+    country_code: "AF",
+    state_code: "GHO",
+  },
+  {
+    name: "Helmand",
+    country_code: "AF",
+    state_code: "HEL",
+  },
+  {
+    name: "Herat",
+    country_code: "AF",
+    state_code: "HER",
+  },
+  {
+    name: "Jowzjan",
+    country_code: "AF",
+    state_code: "JOW",
+  },
+  {
+    name: "Kabul",
+    country_code: "AF",
+    state_code: "KAB",
+  },
+  {
+    name: "Kandahar",
+    country_code: "AF",
+    state_code: "KAN",
+  },
+  {
+    name: "Kapisa",
+    country_code: "AF",
+    state_code: "KAP",
+  },
+  {
+    name: "Khost",
+    country_code: "AF",
+    state_code: "KHO",
+  },
+  {
+    name: "Kunar",
+    country_code: "AF",
+    state_code: "KNR",
+  },
+  {
+    name: "Kunduz Province",
+    country_code: "AF",
+    state_code: "KDZ",
+  },
+  {
+    name: "Laghman",
+    country_code: "AF",
+    state_code: "LAG",
+  },
+  {
+    name: "Logar",
+    country_code: "AF",
+    state_code: "LOG",
+  },
+  {
+    name: "Nangarhar",
+    country_code: "AF",
+    state_code: "NAN",
+  },
+  {
+    name: "Nimruz",
+    country_code: "AF",
+    state_code: "NIM",
+  },
+  {
+    name: "Nuristan",
+    country_code: "AF",
+    state_code: "NUR",
+  },
+  {
+    name: "Paktia",
+    country_code: "AF",
+    state_code: "PIA",
+  },
+  {
+    name: "Paktika",
+    country_code: "AF",
+    state_code: "PKA",
+  },
+  {
+    name: "Panjshir",
+    country_code: "AF",
+    state_code: "PAN",
+  },
+  {
+    name: "Parwan",
+    country_code: "AF",
+    state_code: "PAR",
+  },
+  {
+    name: "Samangan",
+    country_code: "AF",
+    state_code: "SAM",
+  },
+  {
+    name: "Sar-e Pol",
+    country_code: "AF",
+    state_code: "SAR",
+  },
+  {
+    name: "Takhar",
+    country_code: "AF",
+    state_code: "TAK",
+  },
+  {
+    name: "Urozgan",
+    country_code: "AF",
+    state_code: "URU",
+  },
+  {
+    name: "Zabul",
+    country_code: "AF",
+    state_code: "ZAB",
+  },
+  {
+    name: "Berat",
+    country_code: "AL",
+    state_code: "BR",
+  },
+  {
+    name: "Berat",
+    country_code: "AL",
+    state_code: "01",
+  },
+  {
+    name: "Bulqizë",
+    country_code: "AL",
+    state_code: "BU",
+  },
+  {
+    name: "Delvinë",
+    country_code: "AL",
+    state_code: "DL",
+  },
+  {
+    name: "Devoll",
+    country_code: "AL",
+    state_code: "DV",
+  },
+  {
+    name: "Dibër",
+    country_code: "AL",
+    state_code: "09",
+  },
+  {
+    name: "Dibër",
+    country_code: "AL",
+    state_code: "DI",
+  },
+  {
+    name: "Durrës",
+    country_code: "AL",
+    state_code: "DR",
+  },
+  {
+    name: "Durrës",
+    country_code: "AL",
+    state_code: "02",
+  },
+  {
+    name: "Elbasan",
+    country_code: "AL",
+    state_code: "03",
+  },
+  {
+    name: "Fier",
+    country_code: "AL",
+    state_code: "FR",
+  },
+  {
+    name: "Fier",
+    country_code: "AL",
+    state_code: "04",
+  },
+  {
+    name: "Gjirokastër",
+    country_code: "AL",
+    state_code: "GJ",
+  },
+  {
+    name: "Gjirokastër",
+    country_code: "AL",
+    state_code: "05",
+  },
+  {
+    name: "Gramsh",
+    country_code: "AL",
+    state_code: "GR",
+  },
+  {
+    name: "Has",
+    country_code: "AL",
+    state_code: "HA",
+  },
+  {
+    name: "Kavajë",
+    country_code: "AL",
+    state_code: "KA",
+  },
+  {
+    name: "Kolonjë",
+    country_code: "AL",
+    state_code: "ER",
+  },
+  {
+    name: "Korçë",
+    country_code: "AL",
+    state_code: "06",
+  },
+  {
+    name: "Korçë",
+    country_code: "AL",
+    state_code: "KO",
+  },
+  {
+    name: "Krujë",
+    country_code: "AL",
+    state_code: "KR",
+  },
+  {
+    name: "Kuçovë",
+    country_code: "AL",
+    state_code: "KC",
+  },
+  {
+    name: "Kukës",
+    country_code: "AL",
+    state_code: "KU",
+  },
+  {
+    name: "Kukës",
+    country_code: "AL",
+    state_code: "07",
+  },
+  {
+    name: "Kurbin",
+    country_code: "AL",
+    state_code: "KB",
+  },
+  {
+    name: "Lezhë",
+    country_code: "AL",
+    state_code: "08",
+  },
+  {
+    name: "Lezhë",
+    country_code: "AL",
+    state_code: "LE",
+  },
+  {
+    name: "Librazhd",
+    country_code: "AL",
+    state_code: "LB",
+  },
+  {
+    name: "Lushnjë",
+    country_code: "AL",
+    state_code: "LU",
+  },
+  {
+    name: "Malësi e Madhe",
+    country_code: "AL",
+    state_code: "MM",
+  },
+  {
+    name: "Mallakastër",
+    country_code: "AL",
+    state_code: "MK",
+  },
+  {
+    name: "Mat",
+    country_code: "AL",
+    state_code: "MT",
+  },
+  {
+    name: "Mirditë",
+    country_code: "AL",
+    state_code: "MR",
+  },
+  {
+    name: "Peqin",
+    country_code: "AL",
+    state_code: "PQ",
+  },
+  {
+    name: "Përmet",
+    country_code: "AL",
+    state_code: "PR",
+  },
+  {
+    name: "Pogradec",
+    country_code: "AL",
+    state_code: "PG",
+  },
+  {
+    name: "Pukë",
+    country_code: "AL",
+    state_code: "PU",
+  },
+  {
+    name: "Sarandë",
+    country_code: "AL",
+    state_code: "SR",
+  },
+  {
+    name: "Shkodër",
+    country_code: "AL",
+    state_code: "10",
+  },
+  {
+    name: "Shkodër",
+    country_code: "AL",
+    state_code: "SH",
+  },
+  {
+    name: "Skrapar",
+    country_code: "AL",
+    state_code: "SK",
+  },
+  {
+    name: "Tepelenë",
+    country_code: "AL",
+    state_code: "TE",
+  },
+  {
+    name: "Tirana",
+    country_code: "AL",
+    state_code: "TR",
+  },
+  {
+    name: "Tirana",
+    country_code: "AL",
+    state_code: "11",
+  },
+  {
+    name: "Tropojë",
+    country_code: "AL",
+    state_code: "TP",
+  },
+  {
+    name: "Vlorë",
+    country_code: "AL",
+    state_code: "12",
+  },
+  {
+    name: "Vlorë",
+    country_code: "AL",
+    state_code: "VL",
+  },
+  {
+    name: "Adrar",
+    country_code: "DZ",
+    state_code: "01",
+  },
+  {
+    name: "Aïn Defla",
+    country_code: "DZ",
+    state_code: "44",
+  },
+  {
+    name: "Aïn Témouchent",
+    country_code: "DZ",
+    state_code: "46",
+  },
+  {
+    name: "Algiers",
+    country_code: "DZ",
+    state_code: "16",
+  },
+  {
+    name: "Annaba",
+    country_code: "DZ",
+    state_code: "23",
+  },
+  {
+    name: "Batna",
+    country_code: "DZ",
+    state_code: "05",
+  },
+  {
+    name: "Béchar",
+    country_code: "DZ",
+    state_code: "08",
+  },
+  {
+    name: "Béjaïa",
+    country_code: "DZ",
+    state_code: "06",
+  },
+  {
+    name: "Béni Abbès",
+    country_code: "DZ",
+    state_code: "53",
+  },
+  {
+    name: "Biskra",
+    country_code: "DZ",
+    state_code: "07",
+  },
+  {
+    name: "Blida",
+    country_code: "DZ",
+    state_code: "09",
+  },
+  {
+    name: "Bordj Baji Mokhtar",
+    country_code: "DZ",
+    state_code: "52",
+  },
+  {
+    name: "Bordj Bou Arréridj",
+    country_code: "DZ",
+    state_code: "34",
+  },
+  {
+    name: "Bouïra",
+    country_code: "DZ",
+    state_code: "10",
+  },
+  {
+    name: "Boumerdès",
+    country_code: "DZ",
+    state_code: "35",
+  },
+  {
+    name: "Chlef",
+    country_code: "DZ",
+    state_code: "02",
+  },
+  {
+    name: "Constantine",
+    country_code: "DZ",
+    state_code: "25",
+  },
+  {
+    name: "Djanet",
+    country_code: "DZ",
+    state_code: "56",
+  },
+  {
+    name: "Djelfa",
+    country_code: "DZ",
+    state_code: "17",
+  },
+  {
+    name: "El Bayadh",
+    country_code: "DZ",
+    state_code: "32",
+  },
+  {
+    name: "El M'ghair",
+    country_code: "DZ",
+    state_code: "49",
+  },
+  {
+    name: "El Menia",
+    country_code: "DZ",
+    state_code: "50",
+  },
+  {
+    name: "El Oued",
+    country_code: "DZ",
+    state_code: "39",
+  },
+  {
+    name: "El Tarf",
+    country_code: "DZ",
+    state_code: "36",
+  },
+  {
+    name: "Ghardaïa",
+    country_code: "DZ",
+    state_code: "47",
+  },
+  {
+    name: "Guelma",
+    country_code: "DZ",
+    state_code: "24",
+  },
+  {
+    name: "Illizi",
+    country_code: "DZ",
+    state_code: "33",
+  },
+  {
+    name: "In Guezzam",
+    country_code: "DZ",
+    state_code: "58",
+  },
+  {
+    name: "In Salah",
+    country_code: "DZ",
+    state_code: "57",
+  },
+  {
+    name: "Jijel",
+    country_code: "DZ",
+    state_code: "18",
+  },
+  {
+    name: "Khenchela",
+    country_code: "DZ",
+    state_code: "40",
+  },
+  {
+    name: "Laghouat",
+    country_code: "DZ",
+    state_code: "03",
+  },
+  {
+    name: "M'Sila",
+    country_code: "DZ",
+    state_code: "28",
+  },
+  {
+    name: "Mascara",
+    country_code: "DZ",
+    state_code: "29",
+  },
+  {
+    name: "Médéa",
+    country_code: "DZ",
+    state_code: "26",
+  },
+  {
+    name: "Mila",
+    country_code: "DZ",
+    state_code: "43",
+  },
+  {
+    name: "Mostaganem",
+    country_code: "DZ",
+    state_code: "27",
+  },
+  {
+    name: "Naama",
+    country_code: "DZ",
+    state_code: "45",
+  },
+  {
+    name: "Oran",
+    country_code: "DZ",
+    state_code: "31",
+  },
+  {
+    name: "Ouargla",
+    country_code: "DZ",
+    state_code: "30",
+  },
+  {
+    name: "Ouled Djellal",
+    country_code: "DZ",
+    state_code: "51",
+  },
+  {
+    name: "Oum El Bouaghi",
+    country_code: "DZ",
+    state_code: "04",
+  },
+  {
+    name: "Relizane",
+    country_code: "DZ",
+    state_code: "48",
+  },
+  {
+    name: "Saïda",
+    country_code: "DZ",
+    state_code: "20",
+  },
+  {
+    name: "Sétif",
+    country_code: "DZ",
+    state_code: "19",
+  },
+  {
+    name: "Sidi Bel Abbès",
+    country_code: "DZ",
+    state_code: "22",
+  },
+  {
+    name: "Skikda",
+    country_code: "DZ",
+    state_code: "21",
+  },
+  {
+    name: "Souk Ahras",
+    country_code: "DZ",
+    state_code: "41",
+  },
+  {
+    name: "Tamanghasset",
+    country_code: "DZ",
+    state_code: "11",
+  },
+  {
+    name: "Tébessa",
+    country_code: "DZ",
+    state_code: "12",
+  },
+  {
+    name: "Tiaret",
+    country_code: "DZ",
+    state_code: "14",
+  },
+  {
+    name: "Timimoun",
+    country_code: "DZ",
+    state_code: "54",
+  },
+  {
+    name: "Tindouf",
+    country_code: "DZ",
+    state_code: "37",
+  },
+  {
+    name: "Tipasa",
+    country_code: "DZ",
+    state_code: "42",
+  },
+  {
+    name: "Tissemsilt",
+    country_code: "DZ",
+    state_code: "38",
+  },
+  {
+    name: "Tizi Ouzou",
+    country_code: "DZ",
+    state_code: "15",
+  },
+  {
+    name: "Tlemcen",
+    country_code: "DZ",
+    state_code: "13",
+  },
+  {
+    name: "Touggourt",
+    country_code: "DZ",
+    state_code: "55",
+  },
+  {
+    name: "Eastern",
+    country_code: "AS",
+    state_code: "02",
+  },
+  {
+    name: "Manuʻa",
+    country_code: "AS",
+    state_code: "03",
+  },
+  {
+    name: "Rose",
+    country_code: "AS",
+    state_code: "05",
+  },
+  {
+    name: "Swains",
+    country_code: "AS",
+    state_code: "04",
+  },
+  {
+    name: "Western",
+    country_code: "AS",
+    state_code: "01",
+  },
+  {
+    name: "Andorra la Vella",
+    country_code: "AD",
+    state_code: "07",
+  },
+  {
+    name: "Canillo",
+    country_code: "AD",
+    state_code: "02",
+  },
+  {
+    name: "Encamp",
+    country_code: "AD",
+    state_code: "03",
+  },
+  {
+    name: "Escaldes-Engordany",
+    country_code: "AD",
+    state_code: "08",
+  },
+  {
+    name: "La Massana",
+    country_code: "AD",
+    state_code: "04",
+  },
+  {
+    name: "Ordino",
+    country_code: "AD",
+    state_code: "05",
+  },
+  {
+    name: "Sant Julià de Lòria",
+    country_code: "AD",
+    state_code: "06",
+  },
+  {
+    name: "Bengo",
+    country_code: "AO",
+    state_code: "BGO",
+  },
+  {
+    name: "Benguela",
+    country_code: "AO",
+    state_code: "BGU",
+  },
+  {
+    name: "Bié",
+    country_code: "AO",
+    state_code: "BIE",
+  },
+  {
+    name: "Cabinda",
+    country_code: "AO",
+    state_code: "CAB",
+  },
+  {
+    name: "Cuando Cubango",
+    country_code: "AO",
+    state_code: "CCU",
+  },
+  {
+    name: "Cuanza",
+    country_code: "AO",
+    state_code: "CUS",
+  },
+  {
+    name: "Cuanza Norte",
+    country_code: "AO",
+    state_code: "CNO",
+  },
+  {
+    name: "Cunene",
+    country_code: "AO",
+    state_code: "CNN",
+  },
+  {
+    name: "Huambo",
+    country_code: "AO",
+    state_code: "HUA",
+  },
+  {
+    name: "Huíla",
+    country_code: "AO",
+    state_code: "HUI",
+  },
+  {
+    name: "Luanda",
+    country_code: "AO",
+    state_code: "LUA",
+  },
+  {
+    name: "Lunda Norte",
+    country_code: "AO",
+    state_code: "LNO",
+  },
+  {
+    name: "Lunda Sul",
+    country_code: "AO",
+    state_code: "LSU",
+  },
+  {
+    name: "Malanje",
+    country_code: "AO",
+    state_code: "MAL",
+  },
+  {
+    name: "Moxico",
+    country_code: "AO",
+    state_code: "MOX",
+  },
+  {
+    name: "Uíge",
+    country_code: "AO",
+    state_code: "UIG",
+  },
+  {
+    name: "Zaire",
+    country_code: "AO",
+    state_code: "ZAI",
+  },
+  {
+    name: "Barbuda",
+    country_code: "AG",
+    state_code: "10",
+  },
+  {
+    name: "Redonda",
+    country_code: "AG",
+    state_code: "11",
+  },
+  {
+    name: "Saint George",
+    country_code: "AG",
+    state_code: "03",
+  },
+  {
+    name: "Saint John",
+    country_code: "AG",
+    state_code: "04",
+  },
+  {
+    name: "Saint Mary",
+    country_code: "AG",
+    state_code: "05",
+  },
+  {
+    name: "Saint Paul",
+    country_code: "AG",
+    state_code: "06",
+  },
+  {
+    name: "Saint Peter",
+    country_code: "AG",
+    state_code: "07",
+  },
+  {
+    name: "Saint Philip",
+    country_code: "AG",
+    state_code: "08",
+  },
+  {
+    name: "Autonomous City of Buenos Aires",
+    country_code: "AR",
+    state_code: "C",
+  },
+  {
+    name: "Buenos Aires",
+    country_code: "AR",
+    state_code: "B",
+  },
+  {
+    name: "Catamarca",
+    country_code: "AR",
+    state_code: "K",
+  },
+  {
+    name: "Chaco",
+    country_code: "AR",
+    state_code: "H",
+  },
+  {
+    name: "Chubut",
+    country_code: "AR",
+    state_code: "U",
+  },
+  {
+    name: "Córdoba",
+    country_code: "AR",
+    state_code: "X",
+  },
+  {
+    name: "Corrientes",
+    country_code: "AR",
+    state_code: "W",
+  },
+  {
+    name: "Entre Ríos",
+    country_code: "AR",
+    state_code: "E",
+  },
+  {
+    name: "Formosa",
+    country_code: "AR",
+    state_code: "P",
+  },
+  {
+    name: "Jujuy",
+    country_code: "AR",
+    state_code: "Y",
+  },
+  {
+    name: "La Pampa",
+    country_code: "AR",
+    state_code: "L",
+  },
+  {
+    name: "La Rioja",
+    country_code: "AR",
+    state_code: "F",
+  },
+  {
+    name: "Mendoza",
+    country_code: "AR",
+    state_code: "M",
+  },
+  {
+    name: "Misiones",
+    country_code: "AR",
+    state_code: "N",
+  },
+  {
+    name: "Neuquén",
+    country_code: "AR",
+    state_code: "Q",
+  },
+  {
+    name: "Río Negro",
+    country_code: "AR",
+    state_code: "R",
+  },
+  {
+    name: "Salta",
+    country_code: "AR",
+    state_code: "A",
+  },
+  {
+    name: "San Juan",
+    country_code: "AR",
+    state_code: "J",
+  },
+  {
+    name: "San Luis",
+    country_code: "AR",
+    state_code: "D",
+  },
+  {
+    name: "Santa Cruz",
+    country_code: "AR",
+    state_code: "Z",
+  },
+  {
+    name: "Santa Fe",
+    country_code: "AR",
+    state_code: "S",
+  },
+  {
+    name: "Santiago del Estero",
+    country_code: "AR",
+    state_code: "G",
+  },
+  {
+    name: "Tierra del Fuego",
+    country_code: "AR",
+    state_code: "V",
+  },
+  {
+    name: "Tucumán",
+    country_code: "AR",
+    state_code: "T",
+  },
+  {
+    name: "Aragatsotn",
+    country_code: "AM",
+    state_code: "AG",
+  },
+  {
+    name: "Ararat",
+    country_code: "AM",
+    state_code: "AR",
+  },
+  {
+    name: "Armavir",
+    country_code: "AM",
+    state_code: "AV",
+  },
+  {
+    name: "Gegharkunik",
+    country_code: "AM",
+    state_code: "GR",
+  },
+  {
+    name: "Kotayk",
+    country_code: "AM",
+    state_code: "KT",
+  },
+  {
+    name: "Lori",
+    country_code: "AM",
+    state_code: "LO",
+  },
+  {
+    name: "Shirak",
+    country_code: "AM",
+    state_code: "SH",
+  },
+  {
+    name: "Syunik",
+    country_code: "AM",
+    state_code: "SU",
+  },
+  {
+    name: "Tavush",
+    country_code: "AM",
+    state_code: "TV",
+  },
+  {
+    name: "Vayots Dzor",
+    country_code: "AM",
+    state_code: "VD",
+  },
+  {
+    name: "Yerevan",
+    country_code: "AM",
+    state_code: "ER",
+  },
+  {
+    name: "Australian Capital Territory",
+    country_code: "AU",
+    state_code: "ACT",
+  },
+  {
+    name: "New South Wales",
+    country_code: "AU",
+    state_code: "NSW",
+  },
+  {
+    name: "Northern Territory",
+    country_code: "AU",
+    state_code: "NT",
+  },
+  {
+    name: "Queensland",
+    country_code: "AU",
+    state_code: "QLD",
+  },
+  {
+    name: "South Australia",
+    country_code: "AU",
+    state_code: "SA",
+  },
+  {
+    name: "Tasmania",
+    country_code: "AU",
+    state_code: "TAS",
+  },
+  {
+    name: "Victoria",
+    country_code: "AU",
+    state_code: "VIC",
+  },
+  {
+    name: "Western Australia",
+    country_code: "AU",
+    state_code: "WA",
+  },
+  {
+    name: "Burgenland",
+    country_code: "AT",
+    state_code: "1",
+  },
+  {
+    name: "Carinthia",
+    country_code: "AT",
+    state_code: "2",
+  },
+  {
+    name: "Lower Austria",
+    country_code: "AT",
+    state_code: "3",
+  },
+  {
+    name: "Salzburg",
+    country_code: "AT",
+    state_code: "5",
+  },
+  {
+    name: "Styria",
+    country_code: "AT",
+    state_code: "6",
+  },
+  {
+    name: "Tyrol",
+    country_code: "AT",
+    state_code: "7",
+  },
+  {
+    name: "Upper Austria",
+    country_code: "AT",
+    state_code: "4",
+  },
+  {
+    name: "Vienna",
+    country_code: "AT",
+    state_code: "9",
+  },
+  {
+    name: "Vorarlberg",
+    country_code: "AT",
+    state_code: "8",
+  },
+  {
+    name: "Absheron",
+    country_code: "AZ",
+    state_code: "ABS",
+  },
+  {
+    name: "Agdam",
+    country_code: "AZ",
+    state_code: "AGM",
+  },
+  {
+    name: "Agdash",
+    country_code: "AZ",
+    state_code: "AGS",
+  },
+  {
+    name: "Aghjabadi",
+    country_code: "AZ",
+    state_code: "AGC",
+  },
+  {
+    name: "Agstafa",
+    country_code: "AZ",
+    state_code: "AGA",
+  },
+  {
+    name: "Agsu",
+    country_code: "AZ",
+    state_code: "AGU",
+  },
+  {
+    name: "Astara",
+    country_code: "AZ",
+    state_code: "AST",
+  },
+  {
+    name: "Babek",
+    country_code: "AZ",
+    state_code: "BAB",
+  },
+  {
+    name: "Baku",
+    country_code: "AZ",
+    state_code: "BA",
+  },
+  {
+    name: "Balakan",
+    country_code: "AZ",
+    state_code: "BAL",
+  },
+  {
+    name: "Barda",
+    country_code: "AZ",
+    state_code: "BAR",
+  },
+  {
+    name: "Beylagan",
+    country_code: "AZ",
+    state_code: "BEY",
+  },
+  {
+    name: "Bilasuvar",
+    country_code: "AZ",
+    state_code: "BIL",
+  },
+  {
+    name: "Dashkasan",
+    country_code: "AZ",
+    state_code: "DAS",
+  },
+  {
+    name: "Fizuli",
+    country_code: "AZ",
+    state_code: "FUZ",
+  },
+  {
+    name: "Ganja",
+    country_code: "AZ",
+    state_code: "GA",
+  },
+  {
+    name: "Gədəbəy",
+    country_code: "AZ",
+    state_code: "GAD",
+  },
+  {
+    name: "Gobustan",
+    country_code: "AZ",
+    state_code: "QOB",
+  },
+  {
+    name: "Goranboy",
+    country_code: "AZ",
+    state_code: "GOR",
+  },
+  {
+    name: "Goychay",
+    country_code: "AZ",
+    state_code: "GOY",
+  },
+  {
+    name: "Goygol",
+    country_code: "AZ",
+    state_code: "GYG",
+  },
+  {
+    name: "Hajigabul",
+    country_code: "AZ",
+    state_code: "HAC",
+  },
+  {
+    name: "Imishli",
+    country_code: "AZ",
+    state_code: "IMI",
+  },
+  {
+    name: "Ismailli",
+    country_code: "AZ",
+    state_code: "ISM",
+  },
+  {
+    name: "Jabrayil",
+    country_code: "AZ",
+    state_code: "CAB",
+  },
+  {
+    name: "Jalilabad",
+    country_code: "AZ",
+    state_code: "CAL",
+  },
+  {
+    name: "Julfa",
+    country_code: "AZ",
+    state_code: "CUL",
+  },
+  {
+    name: "Kalbajar",
+    country_code: "AZ",
+    state_code: "KAL",
+  },
+  {
+    name: "Kangarli",
+    country_code: "AZ",
+    state_code: "KAN",
+  },
+  {
+    name: "Khachmaz",
+    country_code: "AZ",
+    state_code: "XAC",
+  },
+  {
+    name: "Khizi",
+    country_code: "AZ",
+    state_code: "XIZ",
+  },
+  {
+    name: "Khojali",
+    country_code: "AZ",
+    state_code: "XCI",
+  },
+  {
+    name: "Kurdamir",
+    country_code: "AZ",
+    state_code: "KUR",
+  },
+  {
+    name: "Lachin",
+    country_code: "AZ",
+    state_code: "LAC",
+  },
+  {
+    name: "Lankaran",
+    country_code: "AZ",
+    state_code: "LAN",
+  },
+  {
+    name: "Lankaran",
+    country_code: "AZ",
+    state_code: "LA",
+  },
+  {
+    name: "Lerik",
+    country_code: "AZ",
+    state_code: "LER",
+  },
+  {
+    name: "Martuni",
+    country_code: "AZ",
+    state_code: "XVD",
+  },
+  {
+    name: "Masally",
+    country_code: "AZ",
+    state_code: "MAS",
+  },
+  {
+    name: "Mingachevir",
+    country_code: "AZ",
+    state_code: "MI",
+  },
+  {
+    name: "Nakhchivan",
+    country_code: "AZ",
+    state_code: "NX",
+  },
+  {
+    name: "Neftchala",
+    country_code: "AZ",
+    state_code: "NEF",
+  },
+  {
+    name: "Oghuz",
+    country_code: "AZ",
+    state_code: "OGU",
+  },
+  {
+    name: "Ordubad",
+    country_code: "AZ",
+    state_code: "ORD",
+  },
+  {
+    name: "Qabala",
+    country_code: "AZ",
+    state_code: "QAB",
+  },
+  {
+    name: "Qakh",
+    country_code: "AZ",
+    state_code: "QAX",
+  },
+  {
+    name: "Qazakh",
+    country_code: "AZ",
+    state_code: "QAZ",
+  },
+  {
+    name: "Quba",
+    country_code: "AZ",
+    state_code: "QBA",
+  },
+  {
+    name: "Qubadli",
+    country_code: "AZ",
+    state_code: "QBI",
+  },
+  {
+    name: "Qusar",
+    country_code: "AZ",
+    state_code: "QUS",
+  },
+  {
+    name: "Saatly",
+    country_code: "AZ",
+    state_code: "SAT",
+  },
+  {
+    name: "Sabirabad",
+    country_code: "AZ",
+    state_code: "SAB",
+  },
+  {
+    name: "Sadarak",
+    country_code: "AZ",
+    state_code: "SAD",
+  },
+  {
+    name: "Salyan",
+    country_code: "AZ",
+    state_code: "SAL",
+  },
+  {
+    name: "Samukh",
+    country_code: "AZ",
+    state_code: "SMX",
+  },
+  {
+    name: "Shabran",
+    country_code: "AZ",
+    state_code: "SBN",
+  },
+  {
+    name: "Shahbuz",
+    country_code: "AZ",
+    state_code: "SAH",
+  },
+  {
+    name: "Shaki",
+    country_code: "AZ",
+    state_code: "SA",
+  },
+  {
+    name: "Shaki",
+    country_code: "AZ",
+    state_code: "SAK",
+  },
+  {
+    name: "Shamakhi",
+    country_code: "AZ",
+    state_code: "SMI",
+  },
+  {
+    name: "Shamkir",
+    country_code: "AZ",
+    state_code: "SKR",
+  },
+  {
+    name: "Sharur",
+    country_code: "AZ",
+    state_code: "SAR",
+  },
+  {
+    name: "Shirvan",
+    country_code: "AZ",
+    state_code: "SR",
+  },
+  {
+    name: "Shusha",
+    country_code: "AZ",
+    state_code: "SUS",
+  },
+  {
+    name: "Siazan",
+    country_code: "AZ",
+    state_code: "SIY",
+  },
+  {
+    name: "Sumqayit",
+    country_code: "AZ",
+    state_code: "SM",
+  },
+  {
+    name: "Tartar",
+    country_code: "AZ",
+    state_code: "TAR",
+  },
+  {
+    name: "Tovuz",
+    country_code: "AZ",
+    state_code: "TOV",
+  },
+  {
+    name: "Ujar",
+    country_code: "AZ",
+    state_code: "UCA",
+  },
+  {
+    name: "Yardymli",
+    country_code: "AZ",
+    state_code: "YAR",
+  },
+  {
+    name: "Yevlakh",
+    country_code: "AZ",
+    state_code: "YE",
+  },
+  {
+    name: "Yevlakh",
+    country_code: "AZ",
+    state_code: "YEV",
+  },
+  {
+    name: "Zangilan",
+    country_code: "AZ",
+    state_code: "ZAN",
+  },
+  {
+    name: "Zaqatala",
+    country_code: "AZ",
+    state_code: "ZAQ",
+  },
+  {
+    name: "Zardab",
+    country_code: "AZ",
+    state_code: "ZAR",
+  },
+  {
+    name: "Capital",
+    country_code: "BH",
+    state_code: "13",
+  },
+  {
+    name: "Central",
+    country_code: "BH",
+    state_code: "16",
+  },
+  {
+    name: "Muharraq",
+    country_code: "BH",
+    state_code: "15",
+  },
+  {
+    name: "Northern",
+    country_code: "BH",
+    state_code: "17",
+  },
+  {
+    name: "Southern",
+    country_code: "BH",
+    state_code: "14",
+  },
+  {
+    name: "Barisal ",
+    country_code: "BD",
+    state_code: "A",
+  },
+  {
+    name: "Chittagong ",
+    country_code: "BD",
+    state_code: "B",
+  },
+  {
+    name: "Dhaka ",
+    country_code: "BD",
+    state_code: "C",
+  },
+  {
+    name: "Khulna ",
+    country_code: "BD",
+    state_code: "D",
+  },
+  {
+    name: "Mymensingh ",
+    country_code: "BD",
+    state_code: "H",
+  },
+  {
+    name: "Rajshahi ",
+    country_code: "BD",
+    state_code: "E",
+  },
+  {
+    name: "Rangpur ",
+    country_code: "BD",
+    state_code: "F",
+  },
+  {
+    name: "Sylhet ",
+    country_code: "BD",
+    state_code: "G",
+  },
+  {
+    name: "Christ Church",
+    country_code: "BB",
+    state_code: "01",
+  },
+  {
+    name: "Saint Andrew",
+    country_code: "BB",
+    state_code: "02",
+  },
+  {
+    name: "Saint George",
+    country_code: "BB",
+    state_code: "03",
+  },
+  {
+    name: "Saint James",
+    country_code: "BB",
+    state_code: "04",
+  },
+  {
+    name: "Saint John",
+    country_code: "BB",
+    state_code: "05",
+  },
+  {
+    name: "Saint Joseph",
+    country_code: "BB",
+    state_code: "06",
+  },
+  {
+    name: "Saint Lucy",
+    country_code: "BB",
+    state_code: "07",
+  },
+  {
+    name: "Saint Michael",
+    country_code: "BB",
+    state_code: "08",
+  },
+  {
+    name: "Saint Peter",
+    country_code: "BB",
+    state_code: "09",
+  },
+  {
+    name: "Saint Philip",
+    country_code: "BB",
+    state_code: "10",
+  },
+  {
+    name: "Saint Thomas",
+    country_code: "BB",
+    state_code: "11",
+  },
+  {
+    name: "Brest",
+    country_code: "BY",
+    state_code: "BR",
+  },
+  {
+    name: "Gomel",
+    country_code: "BY",
+    state_code: "HO",
+  },
+  {
+    name: "Grodno",
+    country_code: "BY",
+    state_code: "HR",
+  },
+  {
+    name: "Minsk",
+    country_code: "BY",
+    state_code: "MI",
+  },
+  {
+    name: "Minsk",
+    country_code: "BY",
+    state_code: "HM",
+  },
+  {
+    name: "Mogilev",
+    country_code: "BY",
+    state_code: "MA",
+  },
+  {
+    name: "Vitebsk",
+    country_code: "BY",
+    state_code: "VI",
+  },
+  {
+    name: "Antwerp",
+    country_code: "BE",
+    state_code: "VAN",
+  },
+  {
+    name: "Brussels-Capital ",
+    country_code: "BE",
+    state_code: "BRU",
+  },
+  {
+    name: "East Flanders",
+    country_code: "BE",
+    state_code: "VOV",
+  },
+  {
+    name: "Flanders",
+    country_code: "BE",
+    state_code: "VLG",
+  },
+  {
+    name: "Flemish Brabant",
+    country_code: "BE",
+    state_code: "VBR",
+  },
+  {
+    name: "Hainaut",
+    country_code: "BE",
+    state_code: "WHT",
+  },
+  {
+    name: "Liège",
+    country_code: "BE",
+    state_code: "WLG",
+  },
+  {
+    name: "Limburg",
+    country_code: "BE",
+    state_code: "VLI",
+  },
+  {
+    name: "Luxembourg",
+    country_code: "BE",
+    state_code: "WLX",
+  },
+  {
+    name: "Namur",
+    country_code: "BE",
+    state_code: "WNA",
+  },
+  {
+    name: "Wallonia",
+    country_code: "BE",
+    state_code: "WAL",
+  },
+  {
+    name: "Walloon Brabant",
+    country_code: "BE",
+    state_code: "WBR",
+  },
+  {
+    name: "West Flanders",
+    country_code: "BE",
+    state_code: "VWV",
+  },
+  {
+    name: "Belize",
+    country_code: "BZ",
+    state_code: "BZ",
+  },
+  {
+    name: "Cayo",
+    country_code: "BZ",
+    state_code: "CY",
+  },
+  {
+    name: "Corozal",
+    country_code: "BZ",
+    state_code: "CZL",
+  },
+  {
+    name: "Orange Walk",
+    country_code: "BZ",
+    state_code: "OW",
+  },
+  {
+    name: "Stann Creek",
+    country_code: "BZ",
+    state_code: "SC",
+  },
+  {
+    name: "Toledo",
+    country_code: "BZ",
+    state_code: "TOL",
+  },
+  {
+    name: "Alibori",
+    country_code: "BJ",
+    state_code: "AL",
+  },
+  {
+    name: "Atakora",
+    country_code: "BJ",
+    state_code: "AK",
+  },
+  {
+    name: "Atlantique",
+    country_code: "BJ",
+    state_code: "AQ",
+  },
+  {
+    name: "Borgou",
+    country_code: "BJ",
+    state_code: "BO",
+  },
+  {
+    name: "Collines",
+    country_code: "BJ",
+    state_code: "CO",
+  },
+  {
+    name: "Donga",
+    country_code: "BJ",
+    state_code: "DO",
+  },
+  {
+    name: "Kouffo",
+    country_code: "BJ",
+    state_code: "KO",
+  },
+  {
+    name: "Littoral",
+    country_code: "BJ",
+    state_code: "LI",
+  },
+  {
+    name: "Mono",
+    country_code: "BJ",
+    state_code: "MO",
+  },
+  {
+    name: "Ouémé",
+    country_code: "BJ",
+    state_code: "OU",
+  },
+  {
+    name: "Plateau",
+    country_code: "BJ",
+    state_code: "PL",
+  },
+  {
+    name: "Zou",
+    country_code: "BJ",
+    state_code: "ZO",
+  },
+  {
+    name: "Devonshire",
+    country_code: "BM",
+    state_code: "DEV",
+  },
+  {
+    name: "Hamilton",
+    country_code: "BM",
+    state_code: "HA",
+  },
+  {
+    name: "Paget",
+    country_code: "BM",
+    state_code: "PAG",
+  },
+  {
+    name: "Pembroke",
+    country_code: "BM",
+    state_code: "PEM",
+  },
+  {
+    name: "Saint George's",
+    country_code: "BM",
+    state_code: "SGE",
+  },
+  {
+    name: "Sandys",
+    country_code: "BM",
+    state_code: "SAN",
+  },
+  {
+    name: "Smith's",
+    country_code: "BM",
+    state_code: "SMI",
+  },
+  {
+    name: "Southampton",
+    country_code: "BM",
+    state_code: "SOU",
+  },
+  {
+    name: "Warwick",
+    country_code: "BM",
+    state_code: "WAR",
+  },
+  {
+    name: "Bumthang ",
+    country_code: "BT",
+    state_code: "33",
+  },
+  {
+    name: "Chukha ",
+    country_code: "BT",
+    state_code: "12",
+  },
+  {
+    name: "Dagana ",
+    country_code: "BT",
+    state_code: "22",
+  },
+  {
+    name: "Gasa ",
+    country_code: "BT",
+    state_code: "GA",
+  },
+  {
+    name: "Haa ",
+    country_code: "BT",
+    state_code: "13",
+  },
+  {
+    name: "Lhuntse ",
+    country_code: "BT",
+    state_code: "44",
+  },
+  {
+    name: "Mongar ",
+    country_code: "BT",
+    state_code: "42",
+  },
+  {
+    name: "Paro ",
+    country_code: "BT",
+    state_code: "11",
+  },
+  {
+    name: "Pemagatshel ",
+    country_code: "BT",
+    state_code: "43",
+  },
+  {
+    name: "Punakha ",
+    country_code: "BT",
+    state_code: "23",
+  },
+  {
+    name: "Samdrup Jongkhar ",
+    country_code: "BT",
+    state_code: "45",
+  },
+  {
+    name: "Samtse ",
+    country_code: "BT",
+    state_code: "14",
+  },
+  {
+    name: "Sarpang ",
+    country_code: "BT",
+    state_code: "31",
+  },
+  {
+    name: "Thimphu ",
+    country_code: "BT",
+    state_code: "15",
+  },
+  {
+    name: "Trashi Yangtse\t",
+    country_code: "BT",
+    state_code: "TY",
+  },
+  {
+    name: "Trashigang ",
+    country_code: "BT",
+    state_code: "41",
+  },
+  {
+    name: "Trongsa ",
+    country_code: "BT",
+    state_code: "32",
+  },
+  {
+    name: "Tsirang ",
+    country_code: "BT",
+    state_code: "21",
+  },
+  {
+    name: "Wangdue Phodrang ",
+    country_code: "BT",
+    state_code: "24",
+  },
+  {
+    name: "Zhemgang ",
+    country_code: "BT",
+    state_code: "34",
+  },
+  {
+    name: "Beni",
+    country_code: "BO",
+    state_code: "B",
+  },
+  {
+    name: "Chuquisaca",
+    country_code: "BO",
+    state_code: "H",
+  },
+  {
+    name: "Cochabamba",
+    country_code: "BO",
+    state_code: "C",
+  },
+  {
+    name: "La Paz",
+    country_code: "BO",
+    state_code: "L",
+  },
+  {
+    name: "Oruro",
+    country_code: "BO",
+    state_code: "O",
+  },
+  {
+    name: "Pando",
+    country_code: "BO",
+    state_code: "N",
+  },
+  {
+    name: "Potosí",
+    country_code: "BO",
+    state_code: "P",
+  },
+  {
+    name: "Santa Cruz",
+    country_code: "BO",
+    state_code: "S",
+  },
+  {
+    name: "Tarija",
+    country_code: "BO",
+    state_code: "T",
+  },
+  {
+    name: "Bonaire",
+    country_code: "BQ",
+    state_code: "BQ1",
+  },
+  {
+    name: "Saba",
+    country_code: "BQ",
+    state_code: "BQ2",
+  },
+  {
+    name: "Sint Eustatius",
+    country_code: "BQ",
+    state_code: "BQ3",
+  },
+  {
+    name: "Bosnian Podrinje",
+    country_code: "BA",
+    state_code: "05",
+  },
+  {
+    name: "Brčko",
+    country_code: "BA",
+    state_code: "BRC",
+  },
+  {
+    name: "Canton 10",
+    country_code: "BA",
+    state_code: "10",
+  },
+  {
+    name: "Central Bosnia",
+    country_code: "BA",
+    state_code: "06",
+  },
+  {
+    name: "Federation of Bosnia and Herzegovina",
+    country_code: "BA",
+    state_code: "BIH",
+  },
+  {
+    name: "Herzegovina-Neretva",
+    country_code: "BA",
+    state_code: "07",
+  },
+  {
+    name: "Posavina",
+    country_code: "BA",
+    state_code: "02",
+  },
+  {
+    name: "Republika Srpska",
+    country_code: "BA",
+    state_code: "SRP",
+  },
+  {
+    name: "Sarajevo",
+    country_code: "BA",
+    state_code: "09",
+  },
+  {
+    name: "Tuzla",
+    country_code: "BA",
+    state_code: "03",
+  },
+  {
+    name: "Una-Sana",
+    country_code: "BA",
+    state_code: "01",
+  },
+  {
+    name: "West Herzegovina",
+    country_code: "BA",
+    state_code: "08",
+  },
+  {
+    name: "Zenica-Doboj",
+    country_code: "BA",
+    state_code: "04",
+  },
+  {
+    name: "Central",
+    country_code: "BW",
+    state_code: "CE",
+  },
+  {
+    name: "Ghanzi",
+    country_code: "BW",
+    state_code: "GH",
+  },
+  {
+    name: "Kgalagadi",
+    country_code: "BW",
+    state_code: "KG",
+  },
+  {
+    name: "Kgatleng",
+    country_code: "BW",
+    state_code: "KL",
+  },
+  {
+    name: "Kweneng",
+    country_code: "BW",
+    state_code: "KW",
+  },
+  {
+    name: "Ngamiland",
+    country_code: "BW",
+    state_code: "NG",
+  },
+  {
+    name: "North-East",
+    country_code: "BW",
+    state_code: "NE",
+  },
+  {
+    name: "North-West",
+    country_code: "BW",
+    state_code: "NW",
+  },
+  {
+    name: "South-East",
+    country_code: "BW",
+    state_code: "SE",
+  },
+  {
+    name: "Southern",
+    country_code: "BW",
+    state_code: "SO",
+  },
+  {
+    name: "Acre",
+    country_code: "BR",
+    state_code: "AC",
+  },
+  {
+    name: "Alagoas",
+    country_code: "BR",
+    state_code: "AL",
+  },
+  {
+    name: "Amapá",
+    country_code: "BR",
+    state_code: "AP",
+  },
+  {
+    name: "Amazonas",
+    country_code: "BR",
+    state_code: "AM",
+  },
+  {
+    name: "Bahia",
+    country_code: "BR",
+    state_code: "BA",
+  },
+  {
+    name: "Ceará",
+    country_code: "BR",
+    state_code: "CE",
+  },
+  {
+    name: "Distrito Federal",
+    country_code: "BR",
+    state_code: "DF",
+  },
+  {
+    name: "Espírito Santo",
+    country_code: "BR",
+    state_code: "ES",
+  },
+  {
+    name: "Goiás",
+    country_code: "BR",
+    state_code: "GO",
+  },
+  {
+    name: "Maranhão",
+    country_code: "BR",
+    state_code: "MA",
+  },
+  {
+    name: "Mato Grosso",
+    country_code: "BR",
+    state_code: "MT",
+  },
+  {
+    name: "Mato Grosso do Sul",
+    country_code: "BR",
+    state_code: "MS",
+  },
+  {
+    name: "Minas Gerais",
+    country_code: "BR",
+    state_code: "MG",
+  },
+  {
+    name: "Pará",
+    country_code: "BR",
+    state_code: "PA",
+  },
+  {
+    name: "Paraíba",
+    country_code: "BR",
+    state_code: "PB",
+  },
+  {
+    name: "Paraná",
+    country_code: "BR",
+    state_code: "PR",
+  },
+  {
+    name: "Pernambuco",
+    country_code: "BR",
+    state_code: "PE",
+  },
+  {
+    name: "Piauí",
+    country_code: "BR",
+    state_code: "PI",
+  },
+  {
+    name: "Rio de Janeiro",
+    country_code: "BR",
+    state_code: "RJ",
+  },
+  {
+    name: "Rio Grande do Norte",
+    country_code: "BR",
+    state_code: "RN",
+  },
+  {
+    name: "Rio Grande do Sul",
+    country_code: "BR",
+    state_code: "RS",
+  },
+  {
+    name: "Rondônia",
+    country_code: "BR",
+    state_code: "RO",
+  },
+  {
+    name: "Roraima",
+    country_code: "BR",
+    state_code: "RR",
+  },
+  {
+    name: "Santa Catarina",
+    country_code: "BR",
+    state_code: "SC",
+  },
+  {
+    name: "São Paulo",
+    country_code: "BR",
+    state_code: "SP",
+  },
+  {
+    name: "Sergipe",
+    country_code: "BR",
+    state_code: "SE",
+  },
+  {
+    name: "Tocantins",
+    country_code: "BR",
+    state_code: "TO",
+  },
+  {
+    name: "Belait",
+    country_code: "BN",
+    state_code: "BE",
+  },
+  {
+    name: "Brunei-Muara",
+    country_code: "BN",
+    state_code: "BM",
+  },
+  {
+    name: "Temburong",
+    country_code: "BN",
+    state_code: "TE",
+  },
+  {
+    name: "Tutong",
+    country_code: "BN",
+    state_code: "TU",
+  },
+  {
+    name: "Blagoevgrad",
+    country_code: "BG",
+    state_code: "01",
+  },
+  {
+    name: "Burgas",
+    country_code: "BG",
+    state_code: "02",
+  },
+  {
+    name: "Dobrich",
+    country_code: "BG",
+    state_code: "08",
+  },
+  {
+    name: "Gabrovo",
+    country_code: "BG",
+    state_code: "07",
+  },
+  {
+    name: "Haskovo",
+    country_code: "BG",
+    state_code: "26",
+  },
+  {
+    name: "Kardzhali",
+    country_code: "BG",
+    state_code: "09",
+  },
+  {
+    name: "Kyustendil",
+    country_code: "BG",
+    state_code: "10",
+  },
+  {
+    name: "Lovech",
+    country_code: "BG",
+    state_code: "11",
+  },
+  {
+    name: "Montana",
+    country_code: "BG",
+    state_code: "12",
+  },
+  {
+    name: "Pazardzhik",
+    country_code: "BG",
+    state_code: "13",
+  },
+  {
+    name: "Pernik",
+    country_code: "BG",
+    state_code: "14",
+  },
+  {
+    name: "Pleven",
+    country_code: "BG",
+    state_code: "15",
+  },
+  {
+    name: "Plovdiv",
+    country_code: "BG",
+    state_code: "16",
+  },
+  {
+    name: "Razgrad",
+    country_code: "BG",
+    state_code: "17",
+  },
+  {
+    name: "Ruse",
+    country_code: "BG",
+    state_code: "18",
+  },
+  {
+    name: "Shumen",
+    country_code: "BG",
+    state_code: "27",
+  },
+  {
+    name: "Silistra",
+    country_code: "BG",
+    state_code: "19",
+  },
+  {
+    name: "Sliven",
+    country_code: "BG",
+    state_code: "20",
+  },
+  {
+    name: "Smolyan",
+    country_code: "BG",
+    state_code: "21",
+  },
+  {
+    name: "Sofia",
+    country_code: "BG",
+    state_code: "23",
+  },
+  {
+    name: "Sofia City",
+    country_code: "BG",
+    state_code: "22",
+  },
+  {
+    name: "Stara Zagora",
+    country_code: "BG",
+    state_code: "24",
+  },
+  {
+    name: "Targovishte",
+    country_code: "BG",
+    state_code: "25",
+  },
+  {
+    name: "Varna",
+    country_code: "BG",
+    state_code: "03",
+  },
+  {
+    name: "Veliko Tarnovo",
+    country_code: "BG",
+    state_code: "04",
+  },
+  {
+    name: "Vidin",
+    country_code: "BG",
+    state_code: "05",
+  },
+  {
+    name: "Vratsa",
+    country_code: "BG",
+    state_code: "06",
+  },
+  {
+    name: "Yambol",
+    country_code: "BG",
+    state_code: "28",
+  },
+  {
+    name: "Balé",
+    country_code: "BF",
+    state_code: "BAL",
+  },
+  {
+    name: "Bam",
+    country_code: "BF",
+    state_code: "BAM",
+  },
+  {
+    name: "Banwa",
+    country_code: "BF",
+    state_code: "BAN",
+  },
+  {
+    name: "Bazèga",
+    country_code: "BF",
+    state_code: "BAZ",
+  },
+  {
+    name: "Boucle du Mouhoun",
+    country_code: "BF",
+    state_code: "01",
+  },
+  {
+    name: "Bougouriba",
+    country_code: "BF",
+    state_code: "BGR",
+  },
+  {
+    name: "Boulgou",
+    country_code: "BF",
+    state_code: "BLG",
+  },
+  {
+    name: "Boulkiemde",
+    country_code: "BF",
+    state_code: "BLK",
+  },
+  {
+    name: "Cascades",
+    country_code: "BF",
+    state_code: "02",
+  },
+  {
+    name: "Centre",
+    country_code: "BF",
+    state_code: "03",
+  },
+  {
+    name: "Centre-Est",
+    country_code: "BF",
+    state_code: "04",
+  },
+  {
+    name: "Centre-Nord",
+    country_code: "BF",
+    state_code: "05",
+  },
+  {
+    name: "Centre-Ouest",
+    country_code: "BF",
+    state_code: "06",
+  },
+  {
+    name: "Centre-Sud",
+    country_code: "BF",
+    state_code: "07",
+  },
+  {
+    name: "Comoé",
+    country_code: "BF",
+    state_code: "COM",
+  },
+  {
+    name: "Est",
+    country_code: "BF",
+    state_code: "08",
+  },
+  {
+    name: "Ganzourgou",
+    country_code: "BF",
+    state_code: "GAN",
+  },
+  {
+    name: "Gnagna",
+    country_code: "BF",
+    state_code: "GNA",
+  },
+  {
+    name: "Gourma",
+    country_code: "BF",
+    state_code: "GOU",
+  },
+  {
+    name: "Hauts-Bassins",
+    country_code: "BF",
+    state_code: "09",
+  },
+  {
+    name: "Houet",
+    country_code: "BF",
+    state_code: "HOU",
+  },
+  {
+    name: "Ioba",
+    country_code: "BF",
+    state_code: "IOB",
+  },
+  {
+    name: "Kadiogo",
+    country_code: "BF",
+    state_code: "KAD",
+  },
+  {
+    name: "Kénédougou",
+    country_code: "BF",
+    state_code: "KEN",
+  },
+  {
+    name: "Komondjari",
+    country_code: "BF",
+    state_code: "KMD",
+  },
+  {
+    name: "Kompienga",
+    country_code: "BF",
+    state_code: "KMP",
+  },
+  {
+    name: "Kossi",
+    country_code: "BF",
+    state_code: "KOS",
+  },
+  {
+    name: "Koulpélogo",
+    country_code: "BF",
+    state_code: "KOP",
+  },
+  {
+    name: "Kouritenga",
+    country_code: "BF",
+    state_code: "KOT",
+  },
+  {
+    name: "Kourwéogo",
+    country_code: "BF",
+    state_code: "KOW",
+  },
+  {
+    name: "Léraba",
+    country_code: "BF",
+    state_code: "LER",
+  },
+  {
+    name: "Loroum",
+    country_code: "BF",
+    state_code: "LOR",
+  },
+  {
+    name: "Mouhoun",
+    country_code: "BF",
+    state_code: "MOU",
+  },
+  {
+    name: "Nahouri",
+    country_code: "BF",
+    state_code: "NAO",
+  },
+  {
+    name: "Namentenga",
+    country_code: "BF",
+    state_code: "NAM",
+  },
+  {
+    name: "Nayala",
+    country_code: "BF",
+    state_code: "NAY",
+  },
+  {
+    name: "Nord",
+    country_code: "BF",
+    state_code: "10",
+  },
+  {
+    name: "Noumbiel",
+    country_code: "BF",
+    state_code: "NOU",
+  },
+  {
+    name: "Oubritenga",
+    country_code: "BF",
+    state_code: "OUB",
+  },
+  {
+    name: "Oudalan",
+    country_code: "BF",
+    state_code: "OUD",
+  },
+  {
+    name: "Passoré",
+    country_code: "BF",
+    state_code: "PAS",
+  },
+  {
+    name: "Plateau-Central",
+    country_code: "BF",
+    state_code: "11",
+  },
+  {
+    name: "Poni",
+    country_code: "BF",
+    state_code: "PON",
+  },
+  {
+    name: "Sahel",
+    country_code: "BF",
+    state_code: "12",
+  },
+  {
+    name: "Sanguié",
+    country_code: "BF",
+    state_code: "SNG",
+  },
+  {
+    name: "Sanmatenga",
+    country_code: "BF",
+    state_code: "SMT",
+  },
+  {
+    name: "Séno",
+    country_code: "BF",
+    state_code: "SEN",
+  },
+  {
+    name: "Sissili",
+    country_code: "BF",
+    state_code: "SIS",
+  },
+  {
+    name: "Soum",
+    country_code: "BF",
+    state_code: "SOM",
+  },
+  {
+    name: "Sourou",
+    country_code: "BF",
+    state_code: "SOR",
+  },
+  {
+    name: "Sud-Ouest",
+    country_code: "BF",
+    state_code: "13",
+  },
+  {
+    name: "Tapoa",
+    country_code: "BF",
+    state_code: "TAP",
+  },
+  {
+    name: "Tuy",
+    country_code: "BF",
+    state_code: "TUI",
+  },
+  {
+    name: "Yagha",
+    country_code: "BF",
+    state_code: "YAG",
+  },
+  {
+    name: "Yatenga",
+    country_code: "BF",
+    state_code: "YAT",
+  },
+  {
+    name: "Ziro",
+    country_code: "BF",
+    state_code: "ZIR",
+  },
+  {
+    name: "Zondoma",
+    country_code: "BF",
+    state_code: "ZON",
+  },
+  {
+    name: "Zoundwéogo",
+    country_code: "BF",
+    state_code: "ZOU",
+  },
+  {
+    name: "Bubanza",
+    country_code: "BI",
+    state_code: "BB",
+  },
+  {
+    name: "Bujumbura Mairie",
+    country_code: "BI",
+    state_code: "BM",
+  },
+  {
+    name: "Bujumbura Rural",
+    country_code: "BI",
+    state_code: "BL",
+  },
+  {
+    name: "Bururi",
+    country_code: "BI",
+    state_code: "BR",
+  },
+  {
+    name: "Cankuzo",
+    country_code: "BI",
+    state_code: "CA",
+  },
+  {
+    name: "Cibitoke",
+    country_code: "BI",
+    state_code: "CI",
+  },
+  {
+    name: "Gitega",
+    country_code: "BI",
+    state_code: "GI",
+  },
+  {
+    name: "Karuzi",
+    country_code: "BI",
+    state_code: "KR",
+  },
+  {
+    name: "Kayanza",
+    country_code: "BI",
+    state_code: "KY",
+  },
+  {
+    name: "Kirundo",
+    country_code: "BI",
+    state_code: "KI",
+  },
+  {
+    name: "Makamba",
+    country_code: "BI",
+    state_code: "MA",
+  },
+  {
+    name: "Muramvya",
+    country_code: "BI",
+    state_code: "MU",
+  },
+  {
+    name: "Muyinga",
+    country_code: "BI",
+    state_code: "MY",
+  },
+  {
+    name: "Mwaro",
+    country_code: "BI",
+    state_code: "MW",
+  },
+  {
+    name: "Ngozi",
+    country_code: "BI",
+    state_code: "NG",
+  },
+  {
+    name: "Rumonge",
+    country_code: "BI",
+    state_code: "RM",
+  },
+  {
+    name: "Rutana",
+    country_code: "BI",
+    state_code: "RT",
+  },
+  {
+    name: "Ruyigi",
+    country_code: "BI",
+    state_code: "RY",
+  },
+  {
+    name: "Banteay Meanchey",
+    country_code: "KH",
+    state_code: "1",
+  },
+  {
+    name: "Battambang",
+    country_code: "KH",
+    state_code: "2",
+  },
+  {
+    name: "Kampong Cham",
+    country_code: "KH",
+    state_code: "3",
+  },
+  {
+    name: "Kampong Chhnang",
+    country_code: "KH",
+    state_code: "4",
+  },
+  {
+    name: "Kampong Speu",
+    country_code: "KH",
+    state_code: "5",
+  },
+  {
+    name: "Kampong Thom",
+    country_code: "KH",
+    state_code: "6",
+  },
+  {
+    name: "Kampot",
+    country_code: "KH",
+    state_code: "7",
+  },
+  {
+    name: "Kandal",
+    country_code: "KH",
+    state_code: "8",
+  },
+  {
+    name: "Kep",
+    country_code: "KH",
+    state_code: "23",
+  },
+  {
+    name: "Koh Kong",
+    country_code: "KH",
+    state_code: "9",
+  },
+  {
+    name: "Kratie",
+    country_code: "KH",
+    state_code: "10",
+  },
+  {
+    name: "Mondulkiri",
+    country_code: "KH",
+    state_code: "11",
+  },
+  {
+    name: "Oddar Meanchey",
+    country_code: "KH",
+    state_code: "22",
+  },
+  {
+    name: "Pailin",
+    country_code: "KH",
+    state_code: "24",
+  },
+  {
+    name: "Phnom Penh",
+    country_code: "KH",
+    state_code: "12",
+  },
+  {
+    name: "Preah Vihear",
+    country_code: "KH",
+    state_code: "13",
+  },
+  {
+    name: "Prey Veng",
+    country_code: "KH",
+    state_code: "14",
+  },
+  {
+    name: "Pursat",
+    country_code: "KH",
+    state_code: "15",
+  },
+  {
+    name: "Ratanakiri",
+    country_code: "KH",
+    state_code: "16",
+  },
+  {
+    name: "Siem Reap",
+    country_code: "KH",
+    state_code: "17",
+  },
+  {
+    name: "Sihanoukville",
+    country_code: "KH",
+    state_code: "18",
+  },
+  {
+    name: "Stung Treng",
+    country_code: "KH",
+    state_code: "19",
+  },
+  {
+    name: "Svay Rieng",
+    country_code: "KH",
+    state_code: "20",
+  },
+  {
+    name: "Takeo",
+    country_code: "KH",
+    state_code: "21",
+  },
+  {
+    name: "Adamawa",
+    country_code: "CM",
+    state_code: "AD",
+  },
+  {
+    name: "Centre",
+    country_code: "CM",
+    state_code: "CE",
+  },
+  {
+    name: "East",
+    country_code: "CM",
+    state_code: "ES",
+  },
+  {
+    name: "Far North",
+    country_code: "CM",
+    state_code: "EN",
+  },
+  {
+    name: "Littoral",
+    country_code: "CM",
+    state_code: "LT",
+  },
+  {
+    name: "North",
+    country_code: "CM",
+    state_code: "NO",
+  },
+  {
+    name: "Northwest",
+    country_code: "CM",
+    state_code: "NW",
+  },
+  {
+    name: "South",
+    country_code: "CM",
+    state_code: "SU",
+  },
+  {
+    name: "Southwest",
+    country_code: "CM",
+    state_code: "SW",
+  },
+  {
+    name: "West",
+    country_code: "CM",
+    state_code: "OU",
+  },
+  {
+    name: "Alberta",
+    country_code: "CA",
+    state_code: "AB",
+  },
+  {
+    name: "British Columbia",
+    country_code: "CA",
+    state_code: "BC",
+  },
+  {
+    name: "Manitoba",
+    country_code: "CA",
+    state_code: "MB",
+  },
+  {
+    name: "New Brunswick",
+    country_code: "CA",
+    state_code: "NB",
+  },
+  {
+    name: "Newfoundland and Labrador",
+    country_code: "CA",
+    state_code: "NL",
+  },
+  {
+    name: "Northwest Territories",
+    country_code: "CA",
+    state_code: "NT",
+  },
+  {
+    name: "Nova Scotia",
+    country_code: "CA",
+    state_code: "NS",
+  },
+  {
+    name: "Nunavut",
+    country_code: "CA",
+    state_code: "NU",
+  },
+  {
+    name: "Ontario",
+    country_code: "CA",
+    state_code: "ON",
+  },
+  {
+    name: "Prince Edward Island",
+    country_code: "CA",
+    state_code: "PE",
+  },
+  {
+    name: "Quebec",
+    country_code: "CA",
+    state_code: "QC",
+  },
+  {
+    name: "Saskatchewan",
+    country_code: "CA",
+    state_code: "SK",
+  },
+  {
+    name: "Yukon",
+    country_code: "CA",
+    state_code: "YT",
+  },
+  {
+    name: "Barlavento Islands",
+    country_code: "CV",
+    state_code: "B",
+  },
+  {
+    name: "Boa Vista",
+    country_code: "CV",
+    state_code: "BV",
+  },
+  {
+    name: "Brava",
+    country_code: "CV",
+    state_code: "BR",
+  },
+  {
+    name: "Maio",
+    country_code: "CV",
+    state_code: "MA",
+  },
+  {
+    name: "Mosteiros",
+    country_code: "CV",
+    state_code: "MO",
+  },
+  {
+    name: "Paul",
+    country_code: "CV",
+    state_code: "PA",
+  },
+  {
+    name: "Porto Novo",
+    country_code: "CV",
+    state_code: "PN",
+  },
+  {
+    name: "Praia",
+    country_code: "CV",
+    state_code: "PR",
+  },
+  {
+    name: "Ribeira Brava",
+    country_code: "CV",
+    state_code: "RB",
+  },
+  {
+    name: "Ribeira Grande",
+    country_code: "CV",
+    state_code: "RG",
+  },
+  {
+    name: "Ribeira Grande de Santiago",
+    country_code: "CV",
+    state_code: "RS",
+  },
+  {
+    name: "Sal",
+    country_code: "CV",
+    state_code: "SL",
+  },
+  {
+    name: "Santa Catarina",
+    country_code: "CV",
+    state_code: "CA",
+  },
+  {
+    name: "Santa Catarina do Fogo",
+    country_code: "CV",
+    state_code: "CF",
+  },
+  {
+    name: "Santa Cruz",
+    country_code: "CV",
+    state_code: "CR",
+  },
+  {
+    name: "São Domingos",
+    country_code: "CV",
+    state_code: "SD",
+  },
+  {
+    name: "São Filipe",
+    country_code: "CV",
+    state_code: "SF",
+  },
+  {
+    name: "São Lourenço dos Órgãos",
+    country_code: "CV",
+    state_code: "SO",
+  },
+  {
+    name: "São Miguel",
+    country_code: "CV",
+    state_code: "SM",
+  },
+  {
+    name: "São Vicente",
+    country_code: "CV",
+    state_code: "SV",
+  },
+  {
+    name: "Sotavento Islands",
+    country_code: "CV",
+    state_code: "S",
+  },
+  {
+    name: "Tarrafal",
+    country_code: "CV",
+    state_code: "TA",
+  },
+  {
+    name: "Tarrafal de São Nicolau",
+    country_code: "CV",
+    state_code: "TS",
+  },
+  {
+    name: "Cayman Brac",
+    country_code: "KY",
+    state_code: "NULL",
+  },
+  {
+    name: "Grand Cayman",
+    country_code: "KY",
+    state_code: "NULL",
+  },
+  {
+    name: "Little Cayman",
+    country_code: "KY",
+    state_code: "NULL",
+  },
+  {
+    name: "Bamingui-Bangoran",
+    country_code: "CF",
+    state_code: "BB",
+  },
+  {
+    name: "Bangui",
+    country_code: "CF",
+    state_code: "BGF",
+  },
+  {
+    name: "Basse-Kotto",
+    country_code: "CF",
+    state_code: "BK",
+  },
+  {
+    name: "Haut-Mbomou",
+    country_code: "CF",
+    state_code: "HM",
+  },
+  {
+    name: "Haute-Kotto",
+    country_code: "CF",
+    state_code: "HK",
+  },
+  {
+    name: "Kémo",
+    country_code: "CF",
+    state_code: "KG",
+  },
+  {
+    name: "Lobaye",
+    country_code: "CF",
+    state_code: "LB",
+  },
+  {
+    name: "Mambéré-Kadéï",
+    country_code: "CF",
+    state_code: "HS",
+  },
+  {
+    name: "Mbomou",
+    country_code: "CF",
+    state_code: "MB",
+  },
+  {
+    name: "Nana-Grébizi",
+    country_code: "CF",
+    state_code: "KB",
+  },
+  {
+    name: "Nana-Mambéré",
+    country_code: "CF",
+    state_code: "NM",
+  },
+  {
+    name: "Ombella-M'Poko",
+    country_code: "CF",
+    state_code: "MP",
+  },
+  {
+    name: "Ouaka",
+    country_code: "CF",
+    state_code: "UK",
+  },
+  {
+    name: "Ouham",
+    country_code: "CF",
+    state_code: "AC",
+  },
+  {
+    name: "Ouham-Pendé",
+    country_code: "CF",
+    state_code: "OP",
+  },
+  {
+    name: "Sangha-Mbaéré",
+    country_code: "CF",
+    state_code: "SE",
+  },
+  {
+    name: "Vakaga",
+    country_code: "CF",
+    state_code: "VK",
+  },
+  {
+    name: "Bahr el Gazel",
+    country_code: "TD",
+    state_code: "BG",
+  },
+  {
+    name: "Batha",
+    country_code: "TD",
+    state_code: "BA",
+  },
+  {
+    name: "Borkou",
+    country_code: "TD",
+    state_code: "BO",
+  },
+  {
+    name: "Chari-Baguirmi",
+    country_code: "TD",
+    state_code: "CB",
+  },
+  {
+    name: "Ennedi-Est",
+    country_code: "TD",
+    state_code: "EE",
+  },
+  {
+    name: "Ennedi-Ouest",
+    country_code: "TD",
+    state_code: "EO",
+  },
+  {
+    name: "Guéra",
+    country_code: "TD",
+    state_code: "GR",
+  },
+  {
+    name: "Hadjer-Lamis",
+    country_code: "TD",
+    state_code: "HL",
+  },
+  {
+    name: "Kanem",
+    country_code: "TD",
+    state_code: "KA",
+  },
+  {
+    name: "Lac",
+    country_code: "TD",
+    state_code: "LC",
+  },
+  {
+    name: "Logone Occidental",
+    country_code: "TD",
+    state_code: "LO",
+  },
+  {
+    name: "Logone Oriental",
+    country_code: "TD",
+    state_code: "LR",
+  },
+  {
+    name: "Mandoul",
+    country_code: "TD",
+    state_code: "MA",
+  },
+  {
+    name: "Mayo-Kebbi Est",
+    country_code: "TD",
+    state_code: "ME",
+  },
+  {
+    name: "Mayo-Kebbi Ouest",
+    country_code: "TD",
+    state_code: "MO",
+  },
+  {
+    name: "Moyen-Chari",
+    country_code: "TD",
+    state_code: "MC",
+  },
+  {
+    name: "N'Djamena",
+    country_code: "TD",
+    state_code: "ND",
+  },
+  {
+    name: "Ouaddaï",
+    country_code: "TD",
+    state_code: "OD",
+  },
+  {
+    name: "Salamat",
+    country_code: "TD",
+    state_code: "SA",
+  },
+  {
+    name: "Sila",
+    country_code: "TD",
+    state_code: "SI",
+  },
+  {
+    name: "Tandjilé",
+    country_code: "TD",
+    state_code: "TA",
+  },
+  {
+    name: "Tibesti",
+    country_code: "TD",
+    state_code: "TI",
+  },
+  {
+    name: "Wadi Fira",
+    country_code: "TD",
+    state_code: "WF",
+  },
+  {
+    name: "Aisén del General Carlos Ibañez del Campo",
+    country_code: "CL",
+    state_code: "AI",
+  },
+  {
+    name: "Antofagasta",
+    country_code: "CL",
+    state_code: "AN",
+  },
+  {
+    name: "Arica y Parinacota",
+    country_code: "CL",
+    state_code: "AP",
+  },
+  {
+    name: "Atacama",
+    country_code: "CL",
+    state_code: "AT",
+  },
+  {
+    name: "Biobío",
+    country_code: "CL",
+    state_code: "BI",
+  },
+  {
+    name: "Coquimbo",
+    country_code: "CL",
+    state_code: "CO",
+  },
+  {
+    name: "La Araucanía",
+    country_code: "CL",
+    state_code: "AR",
+  },
+  {
+    name: "Libertador General Bernardo O'Higgins",
+    country_code: "CL",
+    state_code: "LI",
+  },
+  {
+    name: "Los Lagos",
+    country_code: "CL",
+    state_code: "LL",
+  },
+  {
+    name: "Los Ríos",
+    country_code: "CL",
+    state_code: "LR",
+  },
+  {
+    name: "Magallanes y de la Antártica Chilena",
+    country_code: "CL",
+    state_code: "MA",
+  },
+  {
+    name: "Maule",
+    country_code: "CL",
+    state_code: "ML",
+  },
+  {
+    name: "Ñuble",
+    country_code: "CL",
+    state_code: "NB",
+  },
+  {
+    name: "Región Metropolitana de Santiago",
+    country_code: "CL",
+    state_code: "RM",
+  },
+  {
+    name: "Tarapacá",
+    country_code: "CL",
+    state_code: "TA",
+  },
+  {
+    name: "Valparaíso",
+    country_code: "CL",
+    state_code: "VS",
+  },
+  {
+    name: "Anhui",
+    country_code: "CN",
+    state_code: "AH",
+  },
+  {
+    name: "Beijing",
+    country_code: "CN",
+    state_code: "BJ",
+  },
+  {
+    name: "Chongqing",
+    country_code: "CN",
+    state_code: "CQ",
+  },
+  {
+    name: "Fujian",
+    country_code: "CN",
+    state_code: "FJ",
+  },
+  {
+    name: "Gansu",
+    country_code: "CN",
+    state_code: "GS",
+  },
+  {
+    name: "Guangdong",
+    country_code: "CN",
+    state_code: "GD",
+  },
+  {
+    name: "Guangxi Zhuang",
+    country_code: "CN",
+    state_code: "GX",
+  },
+  {
+    name: "Guizhou",
+    country_code: "CN",
+    state_code: "GZ",
+  },
+  {
+    name: "Hainan",
+    country_code: "CN",
+    state_code: "HI",
+  },
+  {
+    name: "Hebei",
+    country_code: "CN",
+    state_code: "HE",
+  },
+  {
+    name: "Heilongjiang",
+    country_code: "CN",
+    state_code: "HL",
+  },
+  {
+    name: "Henan",
+    country_code: "CN",
+    state_code: "HA",
+  },
+  {
+    name: "Hong Kong SAR",
+    country_code: "CN",
+    state_code: "HK",
+  },
+  {
+    name: "Hubei",
+    country_code: "CN",
+    state_code: "HB",
+  },
+  {
+    name: "Hunan",
+    country_code: "CN",
+    state_code: "HN",
+  },
+  {
+    name: "Inner Mongolia",
+    country_code: "CN",
+    state_code: "NM",
+  },
+  {
+    name: "Jiangsu",
+    country_code: "CN",
+    state_code: "JS",
+  },
+  {
+    name: "Jiangxi",
+    country_code: "CN",
+    state_code: "JX",
+  },
+  {
+    name: "Jilin",
+    country_code: "CN",
+    state_code: "JL",
+  },
+  {
+    name: "Liaoning",
+    country_code: "CN",
+    state_code: "LN",
+  },
+  {
+    name: "Macau SAR",
+    country_code: "CN",
+    state_code: "MO",
+  },
+  {
+    name: "Ningxia Huizu",
+    country_code: "CN",
+    state_code: "NX",
+  },
+  {
+    name: "Qinghai",
+    country_code: "CN",
+    state_code: "QH",
+  },
+  {
+    name: "Shaanxi",
+    country_code: "CN",
+    state_code: "SN",
+  },
+  {
+    name: "Shandong",
+    country_code: "CN",
+    state_code: "SD",
+  },
+  {
+    name: "Shanghai",
+    country_code: "CN",
+    state_code: "SH",
+  },
+  {
+    name: "Shanxi",
+    country_code: "CN",
+    state_code: "SX",
+  },
+  {
+    name: "Sichuan",
+    country_code: "CN",
+    state_code: "SC",
+  },
+  {
+    name: "Taiwan",
+    country_code: "CN",
+    state_code: "TW",
+  },
+  {
+    name: "Tianjin",
+    country_code: "CN",
+    state_code: "TJ",
+  },
+  {
+    name: "Xinjiang",
+    country_code: "CN",
+    state_code: "XJ",
+  },
+  {
+    name: "Xizang",
+    country_code: "CN",
+    state_code: "XZ",
+  },
+  {
+    name: "Yunnan",
+    country_code: "CN",
+    state_code: "YN",
+  },
+  {
+    name: "Zhejiang",
+    country_code: "CN",
+    state_code: "ZJ",
+  },
+  {
+    name: "Amazonas",
+    country_code: "CO",
+    state_code: "AMA",
+  },
+  {
+    name: "Antioquia",
+    country_code: "CO",
+    state_code: "ANT",
+  },
+  {
+    name: "Arauca",
+    country_code: "CO",
+    state_code: "ARA",
+  },
+  {
+    name: "Atlántico",
+    country_code: "CO",
+    state_code: "ATL",
+  },
+  {
+    name: "Bogotá D.C.",
+    country_code: "CO",
+    state_code: "DC",
+  },
+  {
+    name: "Bolívar",
+    country_code: "CO",
+    state_code: "BOL",
+  },
+  {
+    name: "Boyacá",
+    country_code: "CO",
+    state_code: "BOY",
+  },
+  {
+    name: "Caldas",
+    country_code: "CO",
+    state_code: "CAL",
+  },
+  {
+    name: "Caquetá",
+    country_code: "CO",
+    state_code: "CAQ",
+  },
+  {
+    name: "Casanare",
+    country_code: "CO",
+    state_code: "CAS",
+  },
+  {
+    name: "Cauca",
+    country_code: "CO",
+    state_code: "CAU",
+  },
+  {
+    name: "Cesar",
+    country_code: "CO",
+    state_code: "CES",
+  },
+  {
+    name: "Chocó",
+    country_code: "CO",
+    state_code: "CHO",
+  },
+  {
+    name: "Córdoba",
+    country_code: "CO",
+    state_code: "COR",
+  },
+  {
+    name: "Cundinamarca",
+    country_code: "CO",
+    state_code: "CUN",
+  },
+  {
+    name: "Guainía",
+    country_code: "CO",
+    state_code: "GUA",
+  },
+  {
+    name: "Guaviare",
+    country_code: "CO",
+    state_code: "GUV",
+  },
+  {
+    name: "Huila",
+    country_code: "CO",
+    state_code: "HUI",
+  },
+  {
+    name: "La Guajira",
+    country_code: "CO",
+    state_code: "LAG",
+  },
+  {
+    name: "Magdalena",
+    country_code: "CO",
+    state_code: "MAG",
+  },
+  {
+    name: "Meta",
+    country_code: "CO",
+    state_code: "MET",
+  },
+  {
+    name: "Nariño",
+    country_code: "CO",
+    state_code: "NAR",
+  },
+  {
+    name: "Norte de Santander",
+    country_code: "CO",
+    state_code: "NSA",
+  },
+  {
+    name: "Putumayo",
+    country_code: "CO",
+    state_code: "PUT",
+  },
+  {
+    name: "Quindío",
+    country_code: "CO",
+    state_code: "QUI",
+  },
+  {
+    name: "Risaralda",
+    country_code: "CO",
+    state_code: "RIS",
+  },
+  {
+    name: "San Andrés, Providencia y Santa Catalina",
+    country_code: "CO",
+    state_code: "SAP",
+  },
+  {
+    name: "Santander",
+    country_code: "CO",
+    state_code: "SAN",
+  },
+  {
+    name: "Sucre",
+    country_code: "CO",
+    state_code: "SUC",
+  },
+  {
+    name: "Tolima",
+    country_code: "CO",
+    state_code: "TOL",
+  },
+  {
+    name: "Valle del Cauca",
+    country_code: "CO",
+    state_code: "VAC",
+  },
+  {
+    name: "Vaupés",
+    country_code: "CO",
+    state_code: "VAU",
+  },
+  {
+    name: "Vichada",
+    country_code: "CO",
+    state_code: "VID",
+  },
+  {
+    name: "Anjouan",
+    country_code: "KM",
+    state_code: "A",
+  },
+  {
+    name: "Grande Comore",
+    country_code: "KM",
+    state_code: "G",
+  },
+  {
+    name: "Mohéli",
+    country_code: "KM",
+    state_code: "M",
+  },
+  {
+    name: "Bouenza",
+    country_code: "CG",
+    state_code: "11",
+  },
+  {
+    name: "Brazzaville",
+    country_code: "CG",
+    state_code: "BZV",
+  },
+  {
+    name: "Cuvette",
+    country_code: "CG",
+    state_code: "8",
+  },
+  {
+    name: "Cuvette-Ouest",
+    country_code: "CG",
+    state_code: "15",
+  },
+  {
+    name: "Kouilou",
+    country_code: "CG",
+    state_code: "5",
+  },
+  {
+    name: "Lékoumou",
+    country_code: "CG",
+    state_code: "2",
+  },
+  {
+    name: "Likouala",
+    country_code: "CG",
+    state_code: "7",
+  },
+  {
+    name: "Niari",
+    country_code: "CG",
+    state_code: "9",
+  },
+  {
+    name: "Plateaux",
+    country_code: "CG",
+    state_code: "14",
+  },
+  {
+    name: "Pointe-Noire",
+    country_code: "CG",
+    state_code: "16",
+  },
+  {
+    name: "Pool",
+    country_code: "CG",
+    state_code: "12",
+  },
+  {
+    name: "Sangha",
+    country_code: "CG",
+    state_code: "13",
+  },
+  {
+    name: "Alajuela",
+    country_code: "CR",
+    state_code: "A",
+  },
+  {
+    name: "Cartago",
+    country_code: "CR",
+    state_code: "C",
+  },
+  {
+    name: "Guanacaste",
+    country_code: "CR",
+    state_code: "G",
+  },
+  {
+    name: "Heredia",
+    country_code: "CR",
+    state_code: "H",
+  },
+  {
+    name: "Limón",
+    country_code: "CR",
+    state_code: "L",
+  },
+  {
+    name: "Puntarenas",
+    country_code: "CR",
+    state_code: "P",
+  },
+  {
+    name: "San José",
+    country_code: "CR",
+    state_code: "SJ",
+  },
+  {
+    name: "Abidjan",
+    country_code: "CI",
+    state_code: "AB",
+  },
+  {
+    name: "Agnéby",
+    country_code: "CI",
+    state_code: "16",
+  },
+  {
+    name: "Bafing",
+    country_code: "CI",
+    state_code: "17",
+  },
+  {
+    name: "Bas-Sassandra",
+    country_code: "CI",
+    state_code: "BS",
+  },
+  {
+    name: "Bas-Sassandra",
+    country_code: "CI",
+    state_code: "09",
+  },
+  {
+    name: "Comoé",
+    country_code: "CI",
+    state_code: "CM",
+  },
+  {
+    name: "Denguélé",
+    country_code: "CI",
+    state_code: "DN",
+  },
+  {
+    name: "Denguélé",
+    country_code: "CI",
+    state_code: "10",
+  },
+  {
+    name: "Dix-Huit Montagnes",
+    country_code: "CI",
+    state_code: "06",
+  },
+  {
+    name: "Fromager",
+    country_code: "CI",
+    state_code: "18",
+  },
+  {
+    name: "Gôh-Djiboua",
+    country_code: "CI",
+    state_code: "GD",
+  },
+  {
+    name: "Haut-Sassandra",
+    country_code: "CI",
+    state_code: "02",
+  },
+  {
+    name: "Lacs",
+    country_code: "CI",
+    state_code: "07",
+  },
+  {
+    name: "Lacs",
+    country_code: "CI",
+    state_code: "LC",
+  },
+  {
+    name: "Lagunes",
+    country_code: "CI",
+    state_code: "01",
+  },
+  {
+    name: "Lagunes",
+    country_code: "CI",
+    state_code: "LG",
+  },
+  {
+    name: "Marahoué",
+    country_code: "CI",
+    state_code: "12",
+  },
+  {
+    name: "Montagnes",
+    country_code: "CI",
+    state_code: "MG",
+  },
+  {
+    name: "Moyen-Cavally",
+    country_code: "CI",
+    state_code: "19",
+  },
+  {
+    name: "Moyen-Comoé",
+    country_code: "CI",
+    state_code: "05",
+  },
+  {
+    name: "N'zi-Comoé",
+    country_code: "CI",
+    state_code: "11",
+  },
+  {
+    name: "Sassandra-Marahoué",
+    country_code: "CI",
+    state_code: "SM",
+  },
+  {
+    name: "Savanes",
+    country_code: "CI",
+    state_code: "03",
+  },
+  {
+    name: "Sud-Bandama",
+    country_code: "CI",
+    state_code: "15",
+  },
+  {
+    name: "Sud-Comoé",
+    country_code: "CI",
+    state_code: "13",
+  },
+  {
+    name: "Vallée du Bandama",
+    country_code: "CI",
+    state_code: "04",
+  },
+  {
+    name: "Vallée du Bandama",
+    country_code: "CI",
+    state_code: "VB",
+  },
+  {
+    name: "Woroba",
+    country_code: "CI",
+    state_code: "WR",
+  },
+  {
+    name: "Worodougou",
+    country_code: "CI",
+    state_code: "14",
+  },
+  {
+    name: "Yamoussoukro",
+    country_code: "CI",
+    state_code: "YM",
+  },
+  {
+    name: "Zanzan",
+    country_code: "CI",
+    state_code: "ZZ",
+  },
+  {
+    name: "Bjelovar-Bilogora",
+    country_code: "HR",
+    state_code: "07",
+  },
+  {
+    name: "Brod-Posavina",
+    country_code: "HR",
+    state_code: "12",
+  },
+  {
+    name: "Dubrovnik-Neretva",
+    country_code: "HR",
+    state_code: "19",
+  },
+  {
+    name: "Istria",
+    country_code: "HR",
+    state_code: "18",
+  },
+  {
+    name: "Karlovac",
+    country_code: "HR",
+    state_code: "04",
+  },
+  {
+    name: "Koprivnica-Križevci",
+    country_code: "HR",
+    state_code: "06",
+  },
+  {
+    name: "Krapina-Zagorje",
+    country_code: "HR",
+    state_code: "02",
+  },
+  {
+    name: "Lika-Senj",
+    country_code: "HR",
+    state_code: "09",
+  },
+  {
+    name: "Međimurje",
+    country_code: "HR",
+    state_code: "20",
+  },
+  {
+    name: "Osijek-Baranja",
+    country_code: "HR",
+    state_code: "14",
+  },
+  {
+    name: "Požega-Slavonia",
+    country_code: "HR",
+    state_code: "11",
+  },
+  {
+    name: "Primorje-Gorski Kotar",
+    country_code: "HR",
+    state_code: "08",
+  },
+  {
+    name: "Šibenik-Knin",
+    country_code: "HR",
+    state_code: "15",
+  },
+  {
+    name: "Sisak-Moslavina",
+    country_code: "HR",
+    state_code: "03",
+  },
+  {
+    name: "Split-Dalmatia",
+    country_code: "HR",
+    state_code: "17",
+  },
+  {
+    name: "Varaždin",
+    country_code: "HR",
+    state_code: "05",
+  },
+  {
+    name: "Virovitica-Podravina",
+    country_code: "HR",
+    state_code: "10",
+  },
+  {
+    name: "Vukovar-Syrmia",
+    country_code: "HR",
+    state_code: "16",
+  },
+  {
+    name: "Zadar",
+    country_code: "HR",
+    state_code: "13",
+  },
+  {
+    name: "Zagreb",
+    country_code: "HR",
+    state_code: "01",
+  },
+  {
+    name: "Zagreb",
+    country_code: "HR",
+    state_code: "21",
+  },
+  {
+    name: "Artemisa",
+    country_code: "CU",
+    state_code: "15",
+  },
+  {
+    name: "Camagüey",
+    country_code: "CU",
+    state_code: "09",
+  },
+  {
+    name: "Ciego de Ávila",
+    country_code: "CU",
+    state_code: "08",
+  },
+  {
+    name: "Cienfuegos",
+    country_code: "CU",
+    state_code: "06",
+  },
+  {
+    name: "Granma",
+    country_code: "CU",
+    state_code: "12",
+  },
+  {
+    name: "Guantánamo",
+    country_code: "CU",
+    state_code: "14",
+  },
+  {
+    name: "Havana",
+    country_code: "CU",
+    state_code: "03",
+  },
+  {
+    name: "Holguín",
+    country_code: "CU",
+    state_code: "11",
+  },
+  {
+    name: "Isla de la Juventud",
+    country_code: "CU",
+    state_code: "99",
+  },
+  {
+    name: "Las Tunas",
+    country_code: "CU",
+    state_code: "10",
+  },
+  {
+    name: "Matanzas",
+    country_code: "CU",
+    state_code: "04",
+  },
+  {
+    name: "Mayabeque",
+    country_code: "CU",
+    state_code: "16",
+  },
+  {
+    name: "Pinar del Río",
+    country_code: "CU",
+    state_code: "01",
+  },
+  {
+    name: "Sancti Spíritus",
+    country_code: "CU",
+    state_code: "07",
+  },
+  {
+    name: "Santiago de Cuba",
+    country_code: "CU",
+    state_code: "13",
+  },
+  {
+    name: "Villa Clara",
+    country_code: "CU",
+    state_code: "05",
+  },
+  {
+    name: "Famagusta (Mağusa)",
+    country_code: "CY",
+    state_code: "04",
+  },
+  {
+    name: "Kyrenia (Keryneia)",
+    country_code: "CY",
+    state_code: "06",
+  },
+  {
+    name: "Larnaca (Larnaka)",
+    country_code: "CY",
+    state_code: "03",
+  },
+  {
+    name: "Limassol (Leymasun)",
+    country_code: "CY",
+    state_code: "02",
+  },
+  {
+    name: "Nicosia (Lefkoşa)",
+    country_code: "CY",
+    state_code: "01",
+  },
+  {
+    name: "Paphos (Pafos)",
+    country_code: "CY",
+    state_code: "05",
+  },
+  {
+    name: "Benešov",
+    country_code: "CZ",
+    state_code: "201",
+  },
+  {
+    name: "Beroun",
+    country_code: "CZ",
+    state_code: "202",
+  },
+  {
+    name: "Blansko",
+    country_code: "CZ",
+    state_code: "641",
+  },
+  {
+    name: "Břeclav",
+    country_code: "CZ",
+    state_code: "644",
+  },
+  {
+    name: "Brno-město",
+    country_code: "CZ",
+    state_code: "642",
+  },
+  {
+    name: "Brno-venkov",
+    country_code: "CZ",
+    state_code: "643",
+  },
+  {
+    name: "Bruntál",
+    country_code: "CZ",
+    state_code: "801",
+  },
+  {
+    name: "Česká Lípa",
+    country_code: "CZ",
+    state_code: "511",
+  },
+  {
+    name: "České Budějovice",
+    country_code: "CZ",
+    state_code: "311",
+  },
+  {
+    name: "Český Krumlov",
+    country_code: "CZ",
+    state_code: "312",
+  },
+  {
+    name: "Cheb",
+    country_code: "CZ",
+    state_code: "411",
+  },
+  {
+    name: "Chomutov",
+    country_code: "CZ",
+    state_code: "422",
+  },
+  {
+    name: "Chrudim",
+    country_code: "CZ",
+    state_code: "531",
+  },
+  {
+    name: "Děčín",
+    country_code: "CZ",
+    state_code: "421",
+  },
+  {
+    name: "Domažlice",
+    country_code: "CZ",
+    state_code: "321",
+  },
+  {
+    name: "Frýdek-Místek",
+    country_code: "CZ",
+    state_code: "802",
+  },
+  {
+    name: "Havlíčkův Brod",
+    country_code: "CZ",
+    state_code: "631",
+  },
+  {
+    name: "Hodonín",
+    country_code: "CZ",
+    state_code: "645",
+  },
+  {
+    name: "Hradec Králové",
+    country_code: "CZ",
+    state_code: "521",
+  },
+  {
+    name: "Jablonec nad Nisou",
+    country_code: "CZ",
+    state_code: "512",
+  },
+  {
+    name: "Jeseník",
+    country_code: "CZ",
+    state_code: "711",
+  },
+  {
+    name: "Jičín",
+    country_code: "CZ",
+    state_code: "522",
+  },
+  {
+    name: "Jihlava",
+    country_code: "CZ",
+    state_code: "632",
+  },
+  {
+    name: "Jihočeský kraj",
+    country_code: "CZ",
+    state_code: "31",
+  },
+  {
+    name: "Jihomoravský kraj",
+    country_code: "CZ",
+    state_code: "64",
+  },
+  {
+    name: "Jindřichův Hradec",
+    country_code: "CZ",
+    state_code: "313",
+  },
+  {
+    name: "Karlovarský kraj",
+    country_code: "CZ",
+    state_code: "41",
+  },
+  {
+    name: "Karlovy Vary",
+    country_code: "CZ",
+    state_code: "412",
+  },
+  {
+    name: "Karviná",
+    country_code: "CZ",
+    state_code: "803",
+  },
+  {
+    name: "Kladno",
+    country_code: "CZ",
+    state_code: "203",
+  },
+  {
+    name: "Klatovy",
+    country_code: "CZ",
+    state_code: "322",
+  },
+  {
+    name: "Kolín",
+    country_code: "CZ",
+    state_code: "204",
+  },
+  {
+    name: "Kraj Vysočina",
+    country_code: "CZ",
+    state_code: "63",
+  },
+  {
+    name: "Královéhradecký kraj",
+    country_code: "CZ",
+    state_code: "52",
+  },
+  {
+    name: "Kroměříž",
+    country_code: "CZ",
+    state_code: "721",
+  },
+  {
+    name: "Kutná Hora",
+    country_code: "CZ",
+    state_code: "205",
+  },
+  {
+    name: "Liberec",
+    country_code: "CZ",
+    state_code: "513",
+  },
+  {
+    name: "Liberecký kraj",
+    country_code: "CZ",
+    state_code: "51",
+  },
+  {
+    name: "Litoměřice",
+    country_code: "CZ",
+    state_code: "423",
+  },
+  {
+    name: "Louny",
+    country_code: "CZ",
+    state_code: "424",
+  },
+  {
+    name: "Mělník",
+    country_code: "CZ",
+    state_code: "206",
+  },
+  {
+    name: "Mladá Boleslav",
+    country_code: "CZ",
+    state_code: "207",
+  },
+  {
+    name: "Moravskoslezský kraj",
+    country_code: "CZ",
+    state_code: "80",
+  },
+  {
+    name: "Most",
+    country_code: "CZ",
+    state_code: "425",
+  },
+  {
+    name: "Náchod",
+    country_code: "CZ",
+    state_code: "523",
+  },
+  {
+    name: "Nový Jičín",
+    country_code: "CZ",
+    state_code: "804",
+  },
+  {
+    name: "Nymburk",
+    country_code: "CZ",
+    state_code: "208",
+  },
+  {
+    name: "Olomouc",
+    country_code: "CZ",
+    state_code: "712",
+  },
+  {
+    name: "Olomoucký kraj",
+    country_code: "CZ",
+    state_code: "71",
+  },
+  {
+    name: "Opava",
+    country_code: "CZ",
+    state_code: "805",
+  },
+  {
+    name: "Ostrava-město",
+    country_code: "CZ",
+    state_code: "806",
+  },
+  {
+    name: "Pardubice",
+    country_code: "CZ",
+    state_code: "532",
+  },
+  {
+    name: "Pardubický kraj",
+    country_code: "CZ",
+    state_code: "53",
+  },
+  {
+    name: "Pelhřimov",
+    country_code: "CZ",
+    state_code: "633",
+  },
+  {
+    name: "Písek",
+    country_code: "CZ",
+    state_code: "314",
+  },
+  {
+    name: "Plzeň-jih",
+    country_code: "CZ",
+    state_code: "324",
+  },
+  {
+    name: "Plzeň-město",
+    country_code: "CZ",
+    state_code: "323",
+  },
+  {
+    name: "Plzeň-sever",
+    country_code: "CZ",
+    state_code: "325",
+  },
+  {
+    name: "Plzeňský kraj",
+    country_code: "CZ",
+    state_code: "32",
+  },
+  {
+    name: "Prachatice",
+    country_code: "CZ",
+    state_code: "315",
+  },
+  {
+    name: "Praha-východ",
+    country_code: "CZ",
+    state_code: "209",
+  },
+  {
+    name: "Praha-západ",
+    country_code: "CZ",
+    state_code: "20A",
+  },
+  {
+    name: "Praha, Hlavní město",
+    country_code: "CZ",
+    state_code: "10",
+  },
+  {
+    name: "Přerov",
+    country_code: "CZ",
+    state_code: "714",
+  },
+  {
+    name: "Příbram",
+    country_code: "CZ",
+    state_code: "20B",
+  },
+  {
+    name: "Prostějov",
+    country_code: "CZ",
+    state_code: "713",
+  },
+  {
+    name: "Rakovník",
+    country_code: "CZ",
+    state_code: "20C",
+  },
+  {
+    name: "Rokycany",
+    country_code: "CZ",
+    state_code: "326",
+  },
+  {
+    name: "Rychnov nad Kněžnou",
+    country_code: "CZ",
+    state_code: "524",
+  },
+  {
+    name: "Semily",
+    country_code: "CZ",
+    state_code: "514",
+  },
+  {
+    name: "Sokolov",
+    country_code: "CZ",
+    state_code: "413",
+  },
+  {
+    name: "Strakonice",
+    country_code: "CZ",
+    state_code: "316",
+  },
+  {
+    name: "Středočeský kraj",
+    country_code: "CZ",
+    state_code: "20",
+  },
+  {
+    name: "Šumperk",
+    country_code: "CZ",
+    state_code: "715",
+  },
+  {
+    name: "Svitavy",
+    country_code: "CZ",
+    state_code: "533",
+  },
+  {
+    name: "Tábor",
+    country_code: "CZ",
+    state_code: "317",
+  },
+  {
+    name: "Tachov",
+    country_code: "CZ",
+    state_code: "327",
+  },
+  {
+    name: "Teplice",
+    country_code: "CZ",
+    state_code: "426",
+  },
+  {
+    name: "Třebíč",
+    country_code: "CZ",
+    state_code: "634",
+  },
+  {
+    name: "Trutnov",
+    country_code: "CZ",
+    state_code: "525",
+  },
+  {
+    name: "Uherské Hradiště",
+    country_code: "CZ",
+    state_code: "722",
+  },
+  {
+    name: "Ústecký kraj",
+    country_code: "CZ",
+    state_code: "42",
+  },
+  {
+    name: "Ústí nad Labem",
+    country_code: "CZ",
+    state_code: "427",
+  },
+  {
+    name: "Ústí nad Orlicí",
+    country_code: "CZ",
+    state_code: "534",
+  },
+  {
+    name: "Vsetín",
+    country_code: "CZ",
+    state_code: "723",
+  },
+  {
+    name: "Vyškov",
+    country_code: "CZ",
+    state_code: "646",
+  },
+  {
+    name: "Žďár nad Sázavou",
+    country_code: "CZ",
+    state_code: "635",
+  },
+  {
+    name: "Zlín",
+    country_code: "CZ",
+    state_code: "724",
+  },
+  {
+    name: "Zlínský kraj",
+    country_code: "CZ",
+    state_code: "72",
+  },
+  {
+    name: "Znojmo",
+    country_code: "CZ",
+    state_code: "647",
+  },
+  {
+    name: "Bas-Uélé",
+    country_code: "CD",
+    state_code: "BU",
+  },
+  {
+    name: "Équateur",
+    country_code: "CD",
+    state_code: "EQ",
+  },
+  {
+    name: "Haut-Katanga",
+    country_code: "CD",
+    state_code: "HK",
+  },
+  {
+    name: "Haut-Lomami",
+    country_code: "CD",
+    state_code: "HL",
+  },
+  {
+    name: "Haut-Uélé",
+    country_code: "CD",
+    state_code: "HU",
+  },
+  {
+    name: "Ituri",
+    country_code: "CD",
+    state_code: "IT",
+  },
+  {
+    name: "Kasaï",
+    country_code: "CD",
+    state_code: "KS",
+  },
+  {
+    name: "Kasaï Central",
+    country_code: "CD",
+    state_code: "KC",
+  },
+  {
+    name: "Kasaï Oriental",
+    country_code: "CD",
+    state_code: "KE",
+  },
+  {
+    name: "Kinshasa",
+    country_code: "CD",
+    state_code: "KN",
+  },
+  {
+    name: "Kongo Central",
+    country_code: "CD",
+    state_code: "BC",
+  },
+  {
+    name: "Kwango",
+    country_code: "CD",
+    state_code: "KG",
+  },
+  {
+    name: "Kwilu",
+    country_code: "CD",
+    state_code: "KL",
+  },
+  {
+    name: "Lomami",
+    country_code: "CD",
+    state_code: "LO",
+  },
+  {
+    name: "Lualaba",
+    country_code: "CD",
+    state_code: "LU",
+  },
+  {
+    name: "Mai-Ndombe",
+    country_code: "CD",
+    state_code: "MN",
+  },
+  {
+    name: "Maniema",
+    country_code: "CD",
+    state_code: "MA",
+  },
+  {
+    name: "Mongala",
+    country_code: "CD",
+    state_code: "MO",
+  },
+  {
+    name: "Nord-Kivu",
+    country_code: "CD",
+    state_code: "NK",
+  },
+  {
+    name: "Nord-Ubangi",
+    country_code: "CD",
+    state_code: "NU",
+  },
+  {
+    name: "Sankuru",
+    country_code: "CD",
+    state_code: "SA",
+  },
+  {
+    name: "Sud-Kivu",
+    country_code: "CD",
+    state_code: "SK",
+  },
+  {
+    name: "Sud-Ubangi",
+    country_code: "CD",
+    state_code: "SU",
+  },
+  {
+    name: "Tanganyika",
+    country_code: "CD",
+    state_code: "TA",
+  },
+  {
+    name: "Tshopo",
+    country_code: "CD",
+    state_code: "TO",
+  },
+  {
+    name: "Tshuapa",
+    country_code: "CD",
+    state_code: "TU",
+  },
+  {
+    name: "Central Denmark",
+    country_code: "DK",
+    state_code: "82",
+  },
+  {
+    name: "Denmark",
+    country_code: "DK",
+    state_code: "84",
+  },
+  {
+    name: "North Denmark",
+    country_code: "DK",
+    state_code: "81",
+  },
+  {
+    name: "Southern Denmark",
+    country_code: "DK",
+    state_code: "83",
+  },
+  {
+    name: "Zealand",
+    country_code: "DK",
+    state_code: "85",
+  },
+  {
+    name: "Ali Sabieh",
+    country_code: "DJ",
+    state_code: "AS",
+  },
+  {
+    name: "Arta",
+    country_code: "DJ",
+    state_code: "AR",
+  },
+  {
+    name: "Dikhil",
+    country_code: "DJ",
+    state_code: "DI",
+  },
+  {
+    name: "Djibouti",
+    country_code: "DJ",
+    state_code: "DJ",
+  },
+  {
+    name: "Obock",
+    country_code: "DJ",
+    state_code: "OB",
+  },
+  {
+    name: "Tadjourah",
+    country_code: "DJ",
+    state_code: "TA",
+  },
+  {
+    name: "Saint Andrew",
+    country_code: "DM",
+    state_code: "02",
+  },
+  {
+    name: "Saint David",
+    country_code: "DM",
+    state_code: "03",
+  },
+  {
+    name: "Saint George",
+    country_code: "DM",
+    state_code: "04",
+  },
+  {
+    name: "Saint John",
+    country_code: "DM",
+    state_code: "05",
+  },
+  {
+    name: "Saint Joseph",
+    country_code: "DM",
+    state_code: "06",
+  },
+  {
+    name: "Saint Luke",
+    country_code: "DM",
+    state_code: "07",
+  },
+  {
+    name: "Saint Mark",
+    country_code: "DM",
+    state_code: "08",
+  },
+  {
+    name: "Saint Patrick",
+    country_code: "DM",
+    state_code: "09",
+  },
+  {
+    name: "Saint Paul",
+    country_code: "DM",
+    state_code: "10",
+  },
+  {
+    name: "Saint Peter",
+    country_code: "DM",
+    state_code: "11",
+  },
+  {
+    name: "Azua",
+    country_code: "DO",
+    state_code: "02",
+  },
+  {
+    name: "Baoruco",
+    country_code: "DO",
+    state_code: "03",
+  },
+  {
+    name: "Barahona",
+    country_code: "DO",
+    state_code: "04",
+  },
+  {
+    name: "Dajabón",
+    country_code: "DO",
+    state_code: "05",
+  },
+  {
+    name: "Distrito Nacional",
+    country_code: "DO",
+    state_code: "01",
+  },
+  {
+    name: "Duarte",
+    country_code: "DO",
+    state_code: "06",
+  },
+  {
+    name: "El Seibo",
+    country_code: "DO",
+    state_code: "08",
+  },
+  {
+    name: "Espaillat",
+    country_code: "DO",
+    state_code: "09",
+  },
+  {
+    name: "Hato Mayor",
+    country_code: "DO",
+    state_code: "30",
+  },
+  {
+    name: "Hermanas Mirabal",
+    country_code: "DO",
+    state_code: "19",
+  },
+  {
+    name: "Independencia",
+    country_code: "DO",
+    state_code: "10",
+  },
+  {
+    name: "La Altagracia",
+    country_code: "DO",
+    state_code: "11",
+  },
+  {
+    name: "La Romana",
+    country_code: "DO",
+    state_code: "12",
+  },
+  {
+    name: "La Vega",
+    country_code: "DO",
+    state_code: "13",
+  },
+  {
+    name: "María Trinidad Sánchez",
+    country_code: "DO",
+    state_code: "14",
+  },
+  {
+    name: "Monseñor Nouel",
+    country_code: "DO",
+    state_code: "28",
+  },
+  {
+    name: "Monte Cristi",
+    country_code: "DO",
+    state_code: "15",
+  },
+  {
+    name: "Monte Plata",
+    country_code: "DO",
+    state_code: "29",
+  },
+  {
+    name: "Pedernales",
+    country_code: "DO",
+    state_code: "16",
+  },
+  {
+    name: "Peravia",
+    country_code: "DO",
+    state_code: "17",
+  },
+  {
+    name: "Puerto Plata",
+    country_code: "DO",
+    state_code: "18",
+  },
+  {
+    name: "Samaná",
+    country_code: "DO",
+    state_code: "20",
+  },
+  {
+    name: "San Cristóbal",
+    country_code: "DO",
+    state_code: "21",
+  },
+  {
+    name: "San José de Ocoa",
+    country_code: "DO",
+    state_code: "31",
+  },
+  {
+    name: "San Juan",
+    country_code: "DO",
+    state_code: "22",
+  },
+  {
+    name: "San Pedro de Macorís",
+    country_code: "DO",
+    state_code: "23",
+  },
+  {
+    name: "Sánchez Ramírez",
+    country_code: "DO",
+    state_code: "24",
+  },
+  {
+    name: "Santiago",
+    country_code: "DO",
+    state_code: "25",
+  },
+  {
+    name: "Santiago Rodríguez",
+    country_code: "DO",
+    state_code: "26",
+  },
+  {
+    name: "Santo Domingo",
+    country_code: "DO",
+    state_code: "32",
+  },
+  {
+    name: "Valverde",
+    country_code: "DO",
+    state_code: "27",
+  },
+  {
+    name: "Azuay",
+    country_code: "EC",
+    state_code: "A",
+  },
+  {
+    name: "Bolívar",
+    country_code: "EC",
+    state_code: "B",
+  },
+  {
+    name: "Cañar",
+    country_code: "EC",
+    state_code: "F",
+  },
+  {
+    name: "Carchi",
+    country_code: "EC",
+    state_code: "C",
+  },
+  {
+    name: "Chimborazo",
+    country_code: "EC",
+    state_code: "H",
+  },
+  {
+    name: "Cotopaxi",
+    country_code: "EC",
+    state_code: "X",
+  },
+  {
+    name: "El Oro",
+    country_code: "EC",
+    state_code: "O",
+  },
+  {
+    name: "Esmeraldas",
+    country_code: "EC",
+    state_code: "E",
+  },
+  {
+    name: "Galápagos",
+    country_code: "EC",
+    state_code: "W",
+  },
+  {
+    name: "Guayas",
+    country_code: "EC",
+    state_code: "G",
+  },
+  {
+    name: "Imbabura",
+    country_code: "EC",
+    state_code: "I",
+  },
+  {
+    name: "Loja",
+    country_code: "EC",
+    state_code: "L",
+  },
+  {
+    name: "Los Ríos",
+    country_code: "EC",
+    state_code: "R",
+  },
+  {
+    name: "Manabí",
+    country_code: "EC",
+    state_code: "M",
+  },
+  {
+    name: "Morona-Santiago",
+    country_code: "EC",
+    state_code: "S",
+  },
+  {
+    name: "Napo",
+    country_code: "EC",
+    state_code: "N",
+  },
+  {
+    name: "Orellana",
+    country_code: "EC",
+    state_code: "D",
+  },
+  {
+    name: "Pastaza",
+    country_code: "EC",
+    state_code: "Y",
+  },
+  {
+    name: "Pichincha",
+    country_code: "EC",
+    state_code: "P",
+  },
+  {
+    name: "Santa Elena",
+    country_code: "EC",
+    state_code: "SE",
+  },
+  {
+    name: "Santo Domingo de los Tsáchilas",
+    country_code: "EC",
+    state_code: "SD",
+  },
+  {
+    name: "Sucumbíos",
+    country_code: "EC",
+    state_code: "U",
+  },
+  {
+    name: "Tungurahua",
+    country_code: "EC",
+    state_code: "T",
+  },
+  {
+    name: "Zamora Chinchipe",
+    country_code: "EC",
+    state_code: "Z",
+  },
+  {
+    name: "Alexandria",
+    country_code: "EG",
+    state_code: "ALX",
+  },
+  {
+    name: "Aswan",
+    country_code: "EG",
+    state_code: "ASN",
+  },
+  {
+    name: "Asyut",
+    country_code: "EG",
+    state_code: "AST",
+  },
+  {
+    name: "Beheira",
+    country_code: "EG",
+    state_code: "BH",
+  },
+  {
+    name: "Beni Suef",
+    country_code: "EG",
+    state_code: "BNS",
+  },
+  {
+    name: "Cairo",
+    country_code: "EG",
+    state_code: "C",
+  },
+  {
+    name: "Dakahlia",
+    country_code: "EG",
+    state_code: "DK",
+  },
+  {
+    name: "Damietta",
+    country_code: "EG",
+    state_code: "DT",
+  },
+  {
+    name: "Faiyum",
+    country_code: "EG",
+    state_code: "FYM",
+  },
+  {
+    name: "Gharbia",
+    country_code: "EG",
+    state_code: "GH",
+  },
+  {
+    name: "Giza",
+    country_code: "EG",
+    state_code: "GZ",
+  },
+  {
+    name: "Ismailia",
+    country_code: "EG",
+    state_code: "IS",
+  },
+  {
+    name: "Kafr El-Sheikh",
+    country_code: "EG",
+    state_code: "KFS",
+  },
+  {
+    name: "Luxor",
+    country_code: "EG",
+    state_code: "LX",
+  },
+  {
+    name: "Matrouh",
+    country_code: "EG",
+    state_code: "MT",
+  },
+  {
+    name: "Minya",
+    country_code: "EG",
+    state_code: "MN",
+  },
+  {
+    name: "Monufia",
+    country_code: "EG",
+    state_code: "MNF",
+  },
+  {
+    name: "New Valley",
+    country_code: "EG",
+    state_code: "WAD",
+  },
+  {
+    name: "North Sinai",
+    country_code: "EG",
+    state_code: "SIN",
+  },
+  {
+    name: "Port Said",
+    country_code: "EG",
+    state_code: "PTS",
+  },
+  {
+    name: "Qalyubia",
+    country_code: "EG",
+    state_code: "KB",
+  },
+  {
+    name: "Qena",
+    country_code: "EG",
+    state_code: "KN",
+  },
+  {
+    name: "Red Sea",
+    country_code: "EG",
+    state_code: "BA",
+  },
+  {
+    name: "Sharqia",
+    country_code: "EG",
+    state_code: "SHR",
+  },
+  {
+    name: "Sohag",
+    country_code: "EG",
+    state_code: "SHG",
+  },
+  {
+    name: "South Sinai",
+    country_code: "EG",
+    state_code: "JS",
+  },
+  {
+    name: "Suez",
+    country_code: "EG",
+    state_code: "SUZ",
+  },
+  {
+    name: "Ahuachapán",
+    country_code: "SV",
+    state_code: "AH",
+  },
+  {
+    name: "Cabañas",
+    country_code: "SV",
+    state_code: "CA",
+  },
+  {
+    name: "Chalatenango",
+    country_code: "SV",
+    state_code: "CH",
+  },
+  {
+    name: "Cuscatlán",
+    country_code: "SV",
+    state_code: "CU",
+  },
+  {
+    name: "La Libertad",
+    country_code: "SV",
+    state_code: "LI",
+  },
+  {
+    name: "La Paz",
+    country_code: "SV",
+    state_code: "PA",
+  },
+  {
+    name: "La Unión ",
+    country_code: "SV",
+    state_code: "UN",
+  },
+  {
+    name: "Morazán",
+    country_code: "SV",
+    state_code: "MO",
+  },
+  {
+    name: "San Miguel",
+    country_code: "SV",
+    state_code: "SM",
+  },
+  {
+    name: "San Salvador",
+    country_code: "SV",
+    state_code: "SS",
+  },
+  {
+    name: "San Vicente",
+    country_code: "SV",
+    state_code: "SV",
+  },
+  {
+    name: "Santa Ana",
+    country_code: "SV",
+    state_code: "SA",
+  },
+  {
+    name: "Sonsonate",
+    country_code: "SV",
+    state_code: "SO",
+  },
+  {
+    name: "Usulután",
+    country_code: "SV",
+    state_code: "US",
+  },
+  {
+    name: "Annobón",
+    country_code: "GQ",
+    state_code: "AN",
+  },
+  {
+    name: "Bioko Norte",
+    country_code: "GQ",
+    state_code: "BN",
+  },
+  {
+    name: "Bioko Sur",
+    country_code: "GQ",
+    state_code: "BS",
+  },
+  {
+    name: "Centro Sur",
+    country_code: "GQ",
+    state_code: "CS",
+  },
+  {
+    name: "Insular",
+    country_code: "GQ",
+    state_code: "I",
+  },
+  {
+    name: "Kié-Ntem",
+    country_code: "GQ",
+    state_code: "KN",
+  },
+  {
+    name: "Litoral",
+    country_code: "GQ",
+    state_code: "LI",
+  },
+  {
+    name: "Río Muni",
+    country_code: "GQ",
+    state_code: "C",
+  },
+  {
+    name: "Wele-Nzas",
+    country_code: "GQ",
+    state_code: "WN",
+  },
+  {
+    name: "Anseba",
+    country_code: "ER",
+    state_code: "AN",
+  },
+  {
+    name: "Debub",
+    country_code: "ER",
+    state_code: "DU",
+  },
+  {
+    name: "Gash-Barka",
+    country_code: "ER",
+    state_code: "GB",
+  },
+  {
+    name: "Maekel",
+    country_code: "ER",
+    state_code: "MA",
+  },
+  {
+    name: "Northern Red Sea",
+    country_code: "ER",
+    state_code: "SK",
+  },
+  {
+    name: "Southern Red Sea",
+    country_code: "ER",
+    state_code: "DK",
+  },
+  {
+    name: "Harju",
+    country_code: "EE",
+    state_code: "37",
+  },
+  {
+    name: "Hiiu",
+    country_code: "EE",
+    state_code: "39",
+  },
+  {
+    name: "Ida-Viru",
+    country_code: "EE",
+    state_code: "44",
+  },
+  {
+    name: "Järva",
+    country_code: "EE",
+    state_code: "51",
+  },
+  {
+    name: "Jõgeva",
+    country_code: "EE",
+    state_code: "49",
+  },
+  {
+    name: "Lääne",
+    country_code: "EE",
+    state_code: "57",
+  },
+  {
+    name: "Lääne-Viru",
+    country_code: "EE",
+    state_code: "59",
+  },
+  {
+    name: "Pärnu",
+    country_code: "EE",
+    state_code: "67",
+  },
+  {
+    name: "Põlva",
+    country_code: "EE",
+    state_code: "65",
+  },
+  {
+    name: "Rapla",
+    country_code: "EE",
+    state_code: "70",
+  },
+  {
+    name: "Saare",
+    country_code: "EE",
+    state_code: "74",
+  },
+  {
+    name: "Tartu",
+    country_code: "EE",
+    state_code: "78",
+  },
+  {
+    name: "Valga",
+    country_code: "EE",
+    state_code: "82",
+  },
+  {
+    name: "Viljandi",
+    country_code: "EE",
+    state_code: "84",
+  },
+  {
+    name: "Võru",
+    country_code: "EE",
+    state_code: "86",
+  },
+  {
+    name: "Hhohho",
+    country_code: "SZ",
+    state_code: "HH",
+  },
+  {
+    name: "Lubombo",
+    country_code: "SZ",
+    state_code: "LU",
+  },
+  {
+    name: "Manzini",
+    country_code: "SZ",
+    state_code: "MA",
+  },
+  {
+    name: "Shiselweni",
+    country_code: "SZ",
+    state_code: "SH",
+  },
+  {
+    name: "Addis Ababa",
+    country_code: "ET",
+    state_code: "AA",
+  },
+  {
+    name: "Afar",
+    country_code: "ET",
+    state_code: "AF",
+  },
+  {
+    name: "Amhara",
+    country_code: "ET",
+    state_code: "AM",
+  },
+  {
+    name: "Benishangul-Gumuz",
+    country_code: "ET",
+    state_code: "BE",
+  },
+  {
+    name: "Dire Dawa",
+    country_code: "ET",
+    state_code: "DD",
+  },
+  {
+    name: "Gambela",
+    country_code: "ET",
+    state_code: "GA",
+  },
+  {
+    name: "Harari",
+    country_code: "ET",
+    state_code: "HA",
+  },
+  {
+    name: "Oromia",
+    country_code: "ET",
+    state_code: "OR",
+  },
+  {
+    name: "Somali",
+    country_code: "ET",
+    state_code: "SO",
+  },
+  {
+    name: "Southern Nations, Nationalities, and Peoples'",
+    country_code: "ET",
+    state_code: "SN",
+  },
+  {
+    name: "Tigray",
+    country_code: "ET",
+    state_code: "TI",
+  },
+  {
+    name: "Eysturoy",
+    country_code: "FO",
+    state_code: "EY",
+  },
+  {
+    name: "Northern Isles",
+    country_code: "FO",
+    state_code: "NO",
+  },
+  {
+    name: "Sandoy",
+    country_code: "FO",
+    state_code: "SA",
+  },
+  {
+    name: "Streymoy",
+    country_code: "FO",
+    state_code: "ST",
+  },
+  {
+    name: "Suðuroy",
+    country_code: "FO",
+    state_code: "SU",
+  },
+  {
+    name: "Vágar",
+    country_code: "FO",
+    state_code: "VA",
+  },
+  {
+    name: "Ba",
+    country_code: "FJ",
+    state_code: "01",
+  },
+  {
+    name: "Bua",
+    country_code: "FJ",
+    state_code: "02",
+  },
+  {
+    name: "Cakaudrove",
+    country_code: "FJ",
+    state_code: "03",
+  },
+  {
+    name: "Central",
+    country_code: "FJ",
+    state_code: "C",
+  },
+  {
+    name: "Eastern",
+    country_code: "FJ",
+    state_code: "E",
+  },
+  {
+    name: "Kadavu",
+    country_code: "FJ",
+    state_code: "04",
+  },
+  {
+    name: "Lau",
+    country_code: "FJ",
+    state_code: "05",
+  },
+  {
+    name: "Lomaiviti",
+    country_code: "FJ",
+    state_code: "06",
+  },
+  {
+    name: "Macuata",
+    country_code: "FJ",
+    state_code: "07",
+  },
+  {
+    name: "Nadroga-Navosa",
+    country_code: "FJ",
+    state_code: "08",
+  },
+  {
+    name: "Naitasiri",
+    country_code: "FJ",
+    state_code: "09",
+  },
+  {
+    name: "Namosi",
+    country_code: "FJ",
+    state_code: "10",
+  },
+  {
+    name: "Northern",
+    country_code: "FJ",
+    state_code: "N",
+  },
+  {
+    name: "Ra",
+    country_code: "FJ",
+    state_code: "11",
+  },
+  {
+    name: "Rewa",
+    country_code: "FJ",
+    state_code: "12",
+  },
+  {
+    name: "Rotuma",
+    country_code: "FJ",
+    state_code: "R",
+  },
+  {
+    name: "Serua",
+    country_code: "FJ",
+    state_code: "13",
+  },
+  {
+    name: "Tailevu",
+    country_code: "FJ",
+    state_code: "14",
+  },
+  {
+    name: "Western",
+    country_code: "FJ",
+    state_code: "W",
+  },
+  {
+    name: "Åland Islands",
+    country_code: "FI",
+    state_code: "01",
+  },
+  {
+    name: "Central Finland",
+    country_code: "FI",
+    state_code: "08",
+  },
+  {
+    name: "Central Ostrobothnia",
+    country_code: "FI",
+    state_code: "07",
+  },
+  {
+    name: "Finland Proper",
+    country_code: "FI",
+    state_code: "19",
+  },
+  {
+    name: "Kainuu",
+    country_code: "FI",
+    state_code: "05",
+  },
+  {
+    name: "Kymenlaakso",
+    country_code: "FI",
+    state_code: "09",
+  },
+  {
+    name: "Lapland",
+    country_code: "FI",
+    state_code: "10",
+  },
+  {
+    name: "North Karelia",
+    country_code: "FI",
+    state_code: "13",
+  },
+  {
+    name: "Northern Ostrobothnia",
+    country_code: "FI",
+    state_code: "14",
+  },
+  {
+    name: "Northern Savonia",
+    country_code: "FI",
+    state_code: "15",
+  },
+  {
+    name: "Ostrobothnia",
+    country_code: "FI",
+    state_code: "12",
+  },
+  {
+    name: "Päijänne Tavastia",
+    country_code: "FI",
+    state_code: "16",
+  },
+  {
+    name: "Pirkanmaa",
+    country_code: "FI",
+    state_code: "11",
+  },
+  {
+    name: "Satakunta",
+    country_code: "FI",
+    state_code: "17",
+  },
+  {
+    name: "South Karelia",
+    country_code: "FI",
+    state_code: "02",
+  },
+  {
+    name: "Southern Ostrobothnia",
+    country_code: "FI",
+    state_code: "03",
+  },
+  {
+    name: "Southern Savonia",
+    country_code: "FI",
+    state_code: "04",
+  },
+  {
+    name: "Tavastia Proper",
+    country_code: "FI",
+    state_code: "06",
+  },
+  {
+    name: "Uusimaa",
+    country_code: "FI",
+    state_code: "18",
+  },
+  {
+    name: "Ain",
+    country_code: "FR",
+    state_code: "01",
+  },
+  {
+    name: "Aisne",
+    country_code: "FR",
+    state_code: "02",
+  },
+  {
+    name: "Allier",
+    country_code: "FR",
+    state_code: "03",
+  },
+  {
+    name: "Alpes-de-Haute-Provence",
+    country_code: "FR",
+    state_code: "04",
+  },
+  {
+    name: "Alpes-Maritimes",
+    country_code: "FR",
+    state_code: "06",
+  },
+  {
+    name: "Alsace",
+    country_code: "FR",
+    state_code: "6AE",
+  },
+  {
+    name: "Ardèche",
+    country_code: "FR",
+    state_code: "07",
+  },
+  {
+    name: "Ardennes",
+    country_code: "FR",
+    state_code: "08",
+  },
+  {
+    name: "Ariège",
+    country_code: "FR",
+    state_code: "09",
+  },
+  {
+    name: "Aube",
+    country_code: "FR",
+    state_code: "10",
+  },
+  {
+    name: "Aude",
+    country_code: "FR",
+    state_code: "11",
+  },
+  {
+    name: "Auvergne-Rhône-Alpes",
+    country_code: "FR",
+    state_code: "ARA",
+  },
+  {
+    name: "Aveyron",
+    country_code: "FR",
+    state_code: "12",
+  },
+  {
+    name: "Bas-Rhin",
+    country_code: "FR",
+    state_code: "67",
+  },
+  {
+    name: "Bouches-du-Rhône",
+    country_code: "FR",
+    state_code: "13",
+  },
+  {
+    name: "Bourgogne-Franche-Comté",
+    country_code: "FR",
+    state_code: "BFC",
+  },
+  {
+    name: "Bretagne",
+    country_code: "FR",
+    state_code: "BRE",
+  },
+  {
+    name: "Calvados",
+    country_code: "FR",
+    state_code: "14",
+  },
+  {
+    name: "Cantal",
+    country_code: "FR",
+    state_code: "15",
+  },
+  {
+    name: "Centre-Val de Loire",
+    country_code: "FR",
+    state_code: "CVL",
+  },
+  {
+    name: "Charente",
+    country_code: "FR",
+    state_code: "16",
+  },
+  {
+    name: "Charente-Maritime",
+    country_code: "FR",
+    state_code: "17",
+  },
+  {
+    name: "Cher",
+    country_code: "FR",
+    state_code: "18",
+  },
+  {
+    name: "Clipperton",
+    country_code: "FR",
+    state_code: "CP",
+  },
+  {
+    name: "Corrèze",
+    country_code: "FR",
+    state_code: "19",
+  },
+  {
+    name: "Corse",
+    country_code: "FR",
+    state_code: "20R",
+  },
+  {
+    name: "Corse-du-Sud",
+    country_code: "FR",
+    state_code: "2A",
+  },
+  {
+    name: "Côte-d'Or",
+    country_code: "FR",
+    state_code: "21",
+  },
+  {
+    name: "Côtes-d'Armor",
+    country_code: "FR",
+    state_code: "22",
+  },
+  {
+    name: "Creuse",
+    country_code: "FR",
+    state_code: "23",
+  },
+  {
+    name: "Deux-Sèvres",
+    country_code: "FR",
+    state_code: "79",
+  },
+  {
+    name: "Dordogne",
+    country_code: "FR",
+    state_code: "24",
+  },
+  {
+    name: "Doubs",
+    country_code: "FR",
+    state_code: "25",
+  },
+  {
+    name: "Drôme",
+    country_code: "FR",
+    state_code: "26",
+  },
+  {
+    name: "Essonne",
+    country_code: "FR",
+    state_code: "91",
+  },
+  {
+    name: "Eure",
+    country_code: "FR",
+    state_code: "27",
+  },
+  {
+    name: "Eure-et-Loir",
+    country_code: "FR",
+    state_code: "28",
+  },
+  {
+    name: "Finistère",
+    country_code: "FR",
+    state_code: "29",
+  },
+  {
+    name: "French Guiana",
+    country_code: "FR",
+    state_code: "973",
+  },
+  {
+    name: "French Polynesia",
+    country_code: "FR",
+    state_code: "PF",
+  },
+  {
+    name: "French Southern and Antarctic Lands",
+    country_code: "FR",
+    state_code: "TF",
+  },
+  {
+    name: "Gard",
+    country_code: "FR",
+    state_code: "30",
+  },
+  {
+    name: "Gers",
+    country_code: "FR",
+    state_code: "32",
+  },
+  {
+    name: "Gironde",
+    country_code: "FR",
+    state_code: "33",
+  },
+  {
+    name: "Grand-Est",
+    country_code: "FR",
+    state_code: "GES",
+  },
+  {
+    name: "Guadeloupe",
+    country_code: "FR",
+    state_code: "971",
+  },
+  {
+    name: "Haut-Rhin",
+    country_code: "FR",
+    state_code: "68",
+  },
+  {
+    name: "Haute-Corse",
+    country_code: "FR",
+    state_code: "2B",
+  },
+  {
+    name: "Haute-Garonne",
+    country_code: "FR",
+    state_code: "31",
+  },
+  {
+    name: "Haute-Loire",
+    country_code: "FR",
+    state_code: "43",
+  },
+  {
+    name: "Haute-Marne",
+    country_code: "FR",
+    state_code: "52",
+  },
+  {
+    name: "Haute-Saône",
+    country_code: "FR",
+    state_code: "70",
+  },
+  {
+    name: "Haute-Savoie",
+    country_code: "FR",
+    state_code: "74",
+  },
+  {
+    name: "Haute-Vienne",
+    country_code: "FR",
+    state_code: "87",
+  },
+  {
+    name: "Hautes-Alpes",
+    country_code: "FR",
+    state_code: "05",
+  },
+  {
+    name: "Hautes-Pyrénées",
+    country_code: "FR",
+    state_code: "65",
+  },
+  {
+    name: "Hauts-de-France",
+    country_code: "FR",
+    state_code: "HDF",
+  },
+  {
+    name: "Hauts-de-Seine",
+    country_code: "FR",
+    state_code: "92",
+  },
+  {
+    name: "Hérault",
+    country_code: "FR",
+    state_code: "34",
+  },
+  {
+    name: "Île-de-France",
+    country_code: "FR",
+    state_code: "IDF",
+  },
+  {
+    name: "Ille-et-Vilaine",
+    country_code: "FR",
+    state_code: "35",
+  },
+  {
+    name: "Indre",
+    country_code: "FR",
+    state_code: "36",
+  },
+  {
+    name: "Indre-et-Loire",
+    country_code: "FR",
+    state_code: "37",
+  },
+  {
+    name: "Isère",
+    country_code: "FR",
+    state_code: "38",
+  },
+  {
+    name: "Jura",
+    country_code: "FR",
+    state_code: "39",
+  },
+  {
+    name: "La Réunion",
+    country_code: "FR",
+    state_code: "974",
+  },
+  {
+    name: "Landes",
+    country_code: "FR",
+    state_code: "40",
+  },
+  {
+    name: "Loir-et-Cher",
+    country_code: "FR",
+    state_code: "41",
+  },
+  {
+    name: "Loire",
+    country_code: "FR",
+    state_code: "42",
+  },
+  {
+    name: "Loire-Atlantique",
+    country_code: "FR",
+    state_code: "44",
+  },
+  {
+    name: "Loiret",
+    country_code: "FR",
+    state_code: "45",
+  },
+  {
+    name: "Lot",
+    country_code: "FR",
+    state_code: "46",
+  },
+  {
+    name: "Lot-et-Garonne",
+    country_code: "FR",
+    state_code: "47",
+  },
+  {
+    name: "Lozère",
+    country_code: "FR",
+    state_code: "48",
+  },
+  {
+    name: "Maine-et-Loire",
+    country_code: "FR",
+    state_code: "49",
+  },
+  {
+    name: "Manche",
+    country_code: "FR",
+    state_code: "50",
+  },
+  {
+    name: "Marne",
+    country_code: "FR",
+    state_code: "51",
+  },
+  {
+    name: "Martinique",
+    country_code: "FR",
+    state_code: "972",
+  },
+  {
+    name: "Mayenne",
+    country_code: "FR",
+    state_code: "53",
+  },
+  {
+    name: "Mayotte",
+    country_code: "FR",
+    state_code: "976",
+  },
+  {
+    name: "Métropole de Lyon",
+    country_code: "FR",
+    state_code: "69M",
+  },
+  {
+    name: "Meurthe-et-Moselle",
+    country_code: "FR",
+    state_code: "54",
+  },
+  {
+    name: "Meuse",
+    country_code: "FR",
+    state_code: "55",
+  },
+  {
+    name: "Morbihan",
+    country_code: "FR",
+    state_code: "56",
+  },
+  {
+    name: "Moselle",
+    country_code: "FR",
+    state_code: "57",
+  },
+  {
+    name: "Nièvre",
+    country_code: "FR",
+    state_code: "58",
+  },
+  {
+    name: "Nord",
+    country_code: "FR",
+    state_code: "59",
+  },
+  {
+    name: "Normandie",
+    country_code: "FR",
+    state_code: "NOR",
+  },
+  {
+    name: "Nouvelle-Aquitaine",
+    country_code: "FR",
+    state_code: "NAQ",
+  },
+  {
+    name: "Occitanie",
+    country_code: "FR",
+    state_code: "OCC",
+  },
+  {
+    name: "Oise",
+    country_code: "FR",
+    state_code: "60",
+  },
+  {
+    name: "Orne",
+    country_code: "FR",
+    state_code: "61",
+  },
+  {
+    name: "Paris",
+    country_code: "FR",
+    state_code: "75C",
+  },
+  {
+    name: "Pas-de-Calais",
+    country_code: "FR",
+    state_code: "62",
+  },
+  {
+    name: "Pays-de-la-Loire",
+    country_code: "FR",
+    state_code: "PDL",
+  },
+  {
+    name: "Provence-Alpes-Côte-d’Azur",
+    country_code: "FR",
+    state_code: "PAC",
+  },
+  {
+    name: "Puy-de-Dôme",
+    country_code: "FR",
+    state_code: "63",
+  },
+  {
+    name: "Pyrénées-Atlantiques",
+    country_code: "FR",
+    state_code: "64",
+  },
+  {
+    name: "Pyrénées-Orientales",
+    country_code: "FR",
+    state_code: "66",
+  },
+  {
+    name: "Rhône",
+    country_code: "FR",
+    state_code: "69",
+  },
+  {
+    name: "Saint Pierre and Miquelon",
+    country_code: "FR",
+    state_code: "PM",
+  },
+  {
+    name: "Saint-Barthélemy",
+    country_code: "FR",
+    state_code: "BL",
+  },
+  {
+    name: "Saint-Martin",
+    country_code: "FR",
+    state_code: "MF",
+  },
+  {
+    name: "Saône-et-Loire",
+    country_code: "FR",
+    state_code: "71",
+  },
+  {
+    name: "Sarthe",
+    country_code: "FR",
+    state_code: "72",
+  },
+  {
+    name: "Savoie",
+    country_code: "FR",
+    state_code: "73",
+  },
+  {
+    name: "Seine-et-Marne",
+    country_code: "FR",
+    state_code: "77",
+  },
+  {
+    name: "Seine-Maritime",
+    country_code: "FR",
+    state_code: "76",
+  },
+  {
+    name: "Seine-Saint-Denis",
+    country_code: "FR",
+    state_code: "93",
+  },
+  {
+    name: "Somme",
+    country_code: "FR",
+    state_code: "80",
+  },
+  {
+    name: "Tarn",
+    country_code: "FR",
+    state_code: "81",
+  },
+  {
+    name: "Tarn-et-Garonne",
+    country_code: "FR",
+    state_code: "82",
+  },
+  {
+    name: "Territoire de Belfort",
+    country_code: "FR",
+    state_code: "90",
+  },
+  {
+    name: "Val-d'Oise",
+    country_code: "FR",
+    state_code: "95",
+  },
+  {
+    name: "Val-de-Marne",
+    country_code: "FR",
+    state_code: "94",
+  },
+  {
+    name: "Var",
+    country_code: "FR",
+    state_code: "83",
+  },
+  {
+    name: "Vaucluse",
+    country_code: "FR",
+    state_code: "84",
+  },
+  {
+    name: "Vendée",
+    country_code: "FR",
+    state_code: "85",
+  },
+  {
+    name: "Vienne",
+    country_code: "FR",
+    state_code: "86",
+  },
+  {
+    name: "Vosges",
+    country_code: "FR",
+    state_code: "88",
+  },
+  {
+    name: "Wallis and Futuna",
+    country_code: "FR",
+    state_code: "WF",
+  },
+  {
+    name: "Yonne",
+    country_code: "FR",
+    state_code: "89",
+  },
+  {
+    name: "Yvelines",
+    country_code: "FR",
+    state_code: "78",
+  },
+  {
+    name: "Austral Islands",
+    country_code: "PF",
+    state_code: "01",
+  },
+  {
+    name: "Leeward Islands",
+    country_code: "PF",
+    state_code: "02",
+  },
+  {
+    name: "Marquesas Islands",
+    country_code: "PF",
+    state_code: "03",
+  },
+  {
+    name: "Tuamotu-Gambier",
+    country_code: "PF",
+    state_code: "04",
+  },
+  {
+    name: "Windward Islands",
+    country_code: "PF",
+    state_code: "05",
+  },
+  {
+    name: "Estuaire",
+    country_code: "GA",
+    state_code: "1",
+  },
+  {
+    name: "Haut-Ogooué",
+    country_code: "GA",
+    state_code: "2",
+  },
+  {
+    name: "Moyen-Ogooué",
+    country_code: "GA",
+    state_code: "3",
+  },
+  {
+    name: "Ngounié",
+    country_code: "GA",
+    state_code: "4",
+  },
+  {
+    name: "Nyanga",
+    country_code: "GA",
+    state_code: "5",
+  },
+  {
+    name: "Ogooué-Ivindo",
+    country_code: "GA",
+    state_code: "6",
+  },
+  {
+    name: "Ogooué-Lolo",
+    country_code: "GA",
+    state_code: "7",
+  },
+  {
+    name: "Ogooué-Maritime",
+    country_code: "GA",
+    state_code: "8",
+  },
+  {
+    name: "Woleu-Ntem",
+    country_code: "GA",
+    state_code: "9",
+  },
+  {
+    name: "Abkhazia",
+    country_code: "GE",
+    state_code: "AB",
+  },
+  {
+    name: "Adjara",
+    country_code: "GE",
+    state_code: "AJ",
+  },
+  {
+    name: "Guria",
+    country_code: "GE",
+    state_code: "GU",
+  },
+  {
+    name: "Imereti",
+    country_code: "GE",
+    state_code: "IM",
+  },
+  {
+    name: "Kakheti",
+    country_code: "GE",
+    state_code: "KA",
+  },
+  {
+    name: "Kvemo Kartli",
+    country_code: "GE",
+    state_code: "KK",
+  },
+  {
+    name: "Mtskheta-Mtianeti",
+    country_code: "GE",
+    state_code: "MM",
+  },
+  {
+    name: "Racha-Lechkhumi and Kvemo Svaneti",
+    country_code: "GE",
+    state_code: "RL",
+  },
+  {
+    name: "Samegrelo-Zemo Svaneti",
+    country_code: "GE",
+    state_code: "SZ",
+  },
+  {
+    name: "Samtskhe-Javakheti",
+    country_code: "GE",
+    state_code: "SJ",
+  },
+  {
+    name: "Shida Kartli",
+    country_code: "GE",
+    state_code: "SK",
+  },
+  {
+    name: "Tbilisi",
+    country_code: "GE",
+    state_code: "TB",
+  },
+  {
+    name: "Baden-Württemberg",
+    country_code: "DE",
+    state_code: "BW",
+  },
+  {
+    name: "Bavaria",
+    country_code: "DE",
+    state_code: "BY",
+  },
+  {
+    name: "Berlin",
+    country_code: "DE",
+    state_code: "BE",
+  },
+  {
+    name: "Brandenburg",
+    country_code: "DE",
+    state_code: "BB",
+  },
+  {
+    name: "Bremen",
+    country_code: "DE",
+    state_code: "HB",
+  },
+  {
+    name: "Hamburg",
+    country_code: "DE",
+    state_code: "HH",
+  },
+  {
+    name: "Hessen",
+    country_code: "DE",
+    state_code: "HE",
+  },
+  {
+    name: "Lower Saxony",
+    country_code: "DE",
+    state_code: "NI",
+  },
+  {
+    name: "Mecklenburg-Vorpommern",
+    country_code: "DE",
+    state_code: "MV",
+  },
+  {
+    name: "North Rhine-Westphalia",
+    country_code: "DE",
+    state_code: "NW",
+  },
+  {
+    name: "Rhineland-Palatinate",
+    country_code: "DE",
+    state_code: "RP",
+  },
+  {
+    name: "Saarland",
+    country_code: "DE",
+    state_code: "SL",
+  },
+  {
+    name: "Saxony",
+    country_code: "DE",
+    state_code: "SN",
+  },
+  {
+    name: "Saxony-Anhalt",
+    country_code: "DE",
+    state_code: "ST",
+  },
+  {
+    name: "Schleswig-Holstein",
+    country_code: "DE",
+    state_code: "SH",
+  },
+  {
+    name: "Thuringia",
+    country_code: "DE",
+    state_code: "TH",
+  },
+  {
+    name: "Ahafo",
+    country_code: "GH",
+    state_code: "AF",
+  },
+  {
+    name: "Ashanti",
+    country_code: "GH",
+    state_code: "AH",
+  },
+  {
+    name: "Bono",
+    country_code: "GH",
+    state_code: "BO",
+  },
+  {
+    name: "Bono East",
+    country_code: "GH",
+    state_code: "BE",
+  },
+  {
+    name: "Central",
+    country_code: "GH",
+    state_code: "CP",
+  },
+  {
+    name: "Eastern",
+    country_code: "GH",
+    state_code: "EP",
+  },
+  {
+    name: "Greater Accra",
+    country_code: "GH",
+    state_code: "AA",
+  },
+  {
+    name: "North East",
+    country_code: "GH",
+    state_code: "NE",
+  },
+  {
+    name: "Northern",
+    country_code: "GH",
+    state_code: "NP",
+  },
+  {
+    name: "Oti",
+    country_code: "GH",
+    state_code: "OT",
+  },
+  {
+    name: "Savannah",
+    country_code: "GH",
+    state_code: "SV",
+  },
+  {
+    name: "Upper East",
+    country_code: "GH",
+    state_code: "UE",
+  },
+  {
+    name: "Upper West",
+    country_code: "GH",
+    state_code: "UW",
+  },
+  {
+    name: "Volta",
+    country_code: "GH",
+    state_code: "TV",
+  },
+  {
+    name: "Western",
+    country_code: "GH",
+    state_code: "WP",
+  },
+  {
+    name: "Western North",
+    country_code: "GH",
+    state_code: "WN",
+  },
+  {
+    name: "Achaea",
+    country_code: "GR",
+    state_code: "13",
+  },
+  {
+    name: "Aetolia-Acarnania",
+    country_code: "GR",
+    state_code: "01",
+  },
+  {
+    name: "Arcadia",
+    country_code: "GR",
+    state_code: "12",
+  },
+  {
+    name: "Argolis",
+    country_code: "GR",
+    state_code: "11",
+  },
+  {
+    name: "Attica",
+    country_code: "GR",
+    state_code: "I",
+  },
+  {
+    name: "Boeotia",
+    country_code: "GR",
+    state_code: "03",
+  },
+  {
+    name: "Central Greece",
+    country_code: "GR",
+    state_code: "H",
+  },
+  {
+    name: "Central Macedonia",
+    country_code: "GR",
+    state_code: "B",
+  },
+  {
+    name: "Chania",
+    country_code: "GR",
+    state_code: "94",
+  },
+  {
+    name: "Corfu",
+    country_code: "GR",
+    state_code: "22",
+  },
+  {
+    name: "Corinthia",
+    country_code: "GR",
+    state_code: "15",
+  },
+  {
+    name: "Crete",
+    country_code: "GR",
+    state_code: "M",
+  },
+  {
+    name: "Drama",
+    country_code: "GR",
+    state_code: "52",
+  },
+  {
+    name: "East Attica",
+    country_code: "GR",
+    state_code: "A2",
+  },
+  {
+    name: "East Macedonia and Thrace",
+    country_code: "GR",
+    state_code: "A",
+  },
+  {
+    name: "Epirus",
+    country_code: "GR",
+    state_code: "D",
+  },
+  {
+    name: "Euboea",
+    country_code: "GR",
+    state_code: "04",
+  },
+  {
+    name: "Grevena",
+    country_code: "GR",
+    state_code: "51",
+  },
+  {
+    name: "Imathia ",
+    country_code: "GR",
+    state_code: "53",
+  },
+  {
+    name: "Ioannina",
+    country_code: "GR",
+    state_code: "33",
+  },
+  {
+    name: "Ionian Islands",
+    country_code: "GR",
+    state_code: "F",
+  },
+  {
+    name: "Karditsa",
+    country_code: "GR",
+    state_code: "41",
+  },
+  {
+    name: "Kastoria",
+    country_code: "GR",
+    state_code: "56",
+  },
+  {
+    name: "Kefalonia",
+    country_code: "GR",
+    state_code: "23",
+  },
+  {
+    name: "Kilkis",
+    country_code: "GR",
+    state_code: "57",
+  },
+  {
+    name: "Kozani",
+    country_code: "GR",
+    state_code: "58",
+  },
+  {
+    name: "Laconia",
+    country_code: "GR",
+    state_code: "16",
+  },
+  {
+    name: "Larissa",
+    country_code: "GR",
+    state_code: "42",
+  },
+  {
+    name: "Lefkada",
+    country_code: "GR",
+    state_code: "24",
+  },
+  {
+    name: "Pella",
+    country_code: "GR",
+    state_code: "59",
+  },
+  {
+    name: "Peloponnese",
+    country_code: "GR",
+    state_code: "J",
+  },
+  {
+    name: "Phthiotis",
+    country_code: "GR",
+    state_code: "06",
+  },
+  {
+    name: "Preveza",
+    country_code: "GR",
+    state_code: "34",
+  },
+  {
+    name: "Serres",
+    country_code: "GR",
+    state_code: "62",
+  },
+  {
+    name: "South Aegean",
+    country_code: "GR",
+    state_code: "L",
+  },
+  {
+    name: "Thessaloniki",
+    country_code: "GR",
+    state_code: "54",
+  },
+  {
+    name: "West Greece",
+    country_code: "GR",
+    state_code: "G",
+  },
+  {
+    name: "West Macedonia",
+    country_code: "GR",
+    state_code: "C",
+  },
+  {
+    name: "Avannaata",
+    country_code: "GL",
+    state_code: "AV",
+  },
+  {
+    name: "Kujalleq",
+    country_code: "GL",
+    state_code: "KU",
+  },
+  {
+    name: "Qeqertalik",
+    country_code: "GL",
+    state_code: "QT",
+  },
+  {
+    name: "Qeqqata",
+    country_code: "GL",
+    state_code: "QE",
+  },
+  {
+    name: "Sermersooq",
+    country_code: "GL",
+    state_code: "SM",
+  },
+  {
+    name: "Carriacou",
+    country_code: "GD",
+    state_code: "10",
+  },
+  {
+    name: "Saint Andrew",
+    country_code: "GD",
+    state_code: "01",
+  },
+  {
+    name: "Saint David",
+    country_code: "GD",
+    state_code: "02",
+  },
+  {
+    name: "Saint George",
+    country_code: "GD",
+    state_code: "03",
+  },
+  {
+    name: "Saint John",
+    country_code: "GD",
+    state_code: "04",
+  },
+  {
+    name: "Saint Mark",
+    country_code: "GD",
+    state_code: "05",
+  },
+  {
+    name: "Saint Patrick",
+    country_code: "GD",
+    state_code: "06",
+  },
+  {
+    name: "Basse-Terre",
+    country_code: "GP",
+    state_code: "01",
+  },
+  {
+    name: "Pointe-à-Pitre",
+    country_code: "GP",
+    state_code: "02",
+  },
+  {
+    name: "Alta Verapaz ",
+    country_code: "GT",
+    state_code: "16",
+  },
+  {
+    name: "Baja Verapaz ",
+    country_code: "GT",
+    state_code: "15",
+  },
+  {
+    name: "Chimaltenango ",
+    country_code: "GT",
+    state_code: "04",
+  },
+  {
+    name: "Chiquimula ",
+    country_code: "GT",
+    state_code: "20",
+  },
+  {
+    name: "El Progreso ",
+    country_code: "GT",
+    state_code: "02",
+  },
+  {
+    name: "Escuintla ",
+    country_code: "GT",
+    state_code: "05",
+  },
+  {
+    name: "Guatemala ",
+    country_code: "GT",
+    state_code: "01",
+  },
+  {
+    name: "Huehuetenango ",
+    country_code: "GT",
+    state_code: "13",
+  },
+  {
+    name: "Izabal ",
+    country_code: "GT",
+    state_code: "18",
+  },
+  {
+    name: "Jalapa ",
+    country_code: "GT",
+    state_code: "21",
+  },
+  {
+    name: "Jutiapa ",
+    country_code: "GT",
+    state_code: "22",
+  },
+  {
+    name: "Petén ",
+    country_code: "GT",
+    state_code: "17",
+  },
+  {
+    name: "Quetzaltenango ",
+    country_code: "GT",
+    state_code: "09",
+  },
+  {
+    name: "Quiché ",
+    country_code: "GT",
+    state_code: "14",
+  },
+  {
+    name: "Retalhuleu ",
+    country_code: "GT",
+    state_code: "11",
+  },
+  {
+    name: "Sacatepéquez ",
+    country_code: "GT",
+    state_code: "03",
+  },
+  {
+    name: "San Marcos ",
+    country_code: "GT",
+    state_code: "12",
+  },
+  {
+    name: "Santa Rosa ",
+    country_code: "GT",
+    state_code: "06",
+  },
+  {
+    name: "Sololá ",
+    country_code: "GT",
+    state_code: "07",
+  },
+  {
+    name: "Suchitepéquez ",
+    country_code: "GT",
+    state_code: "10",
+  },
+  {
+    name: "Totonicapán ",
+    country_code: "GT",
+    state_code: "08",
+  },
+  {
+    name: "Zacapa",
+    country_code: "GT",
+    state_code: "19",
+  },
+  {
+    name: "Alderney",
+    country_code: "GG",
+    state_code: "04",
+  },
+  {
+    name: "Castel",
+    country_code: "GG",
+    state_code: "01",
+  },
+  {
+    name: "Forest",
+    country_code: "GG",
+    state_code: "02",
+  },
+  {
+    name: "Sark",
+    country_code: "GG",
+    state_code: "07",
+  },
+  {
+    name: "St Andrew",
+    country_code: "GG",
+    state_code: "03",
+  },
+  {
+    name: "St Martin",
+    country_code: "GG",
+    state_code: "05",
+  },
+  {
+    name: "St Peter Port",
+    country_code: "GG",
+    state_code: "06",
+  },
+  {
+    name: "St Pierre du Bois",
+    country_code: "GG",
+    state_code: "08",
+  },
+  {
+    name: "St Sampson",
+    country_code: "GG",
+    state_code: "09",
+  },
+  {
+    name: "St Saviour",
+    country_code: "GG",
+    state_code: "10",
+  },
+  {
+    name: "Torteval",
+    country_code: "GG",
+    state_code: "11",
+  },
+  {
+    name: "Vale",
+    country_code: "GG",
+    state_code: "12",
+  },
+  {
+    name: "Beyla",
+    country_code: "GN",
+    state_code: "BE",
+  },
+  {
+    name: "Boffa",
+    country_code: "GN",
+    state_code: "BF",
+  },
+  {
+    name: "Boké",
+    country_code: "GN",
+    state_code: "B",
+  },
+  {
+    name: "Boké",
+    country_code: "GN",
+    state_code: "BK",
+  },
+  {
+    name: "Conakry",
+    country_code: "GN",
+    state_code: "C",
+  },
+  {
+    name: "Coyah",
+    country_code: "GN",
+    state_code: "CO",
+  },
+  {
+    name: "Dabola",
+    country_code: "GN",
+    state_code: "DB",
+  },
+  {
+    name: "Dalaba",
+    country_code: "GN",
+    state_code: "DL",
+  },
+  {
+    name: "Dinguiraye",
+    country_code: "GN",
+    state_code: "DI",
+  },
+  {
+    name: "Dubréka",
+    country_code: "GN",
+    state_code: "DU",
+  },
+  {
+    name: "Faranah",
+    country_code: "GN",
+    state_code: "F",
+  },
+  {
+    name: "Faranah",
+    country_code: "GN",
+    state_code: "FA",
+  },
+  {
+    name: "Forécariah",
+    country_code: "GN",
+    state_code: "FO",
+  },
+  {
+    name: "Fria",
+    country_code: "GN",
+    state_code: "FR",
+  },
+  {
+    name: "Gaoual",
+    country_code: "GN",
+    state_code: "GA",
+  },
+  {
+    name: "Guéckédou",
+    country_code: "GN",
+    state_code: "GU",
+  },
+  {
+    name: "Kankan",
+    country_code: "GN",
+    state_code: "KA",
+  },
+  {
+    name: "Kankan",
+    country_code: "GN",
+    state_code: "K",
+  },
+  {
+    name: "Kérouané",
+    country_code: "GN",
+    state_code: "KE",
+  },
+  {
+    name: "Kindia",
+    country_code: "GN",
+    state_code: "D",
+  },
+  {
+    name: "Kindia",
+    country_code: "GN",
+    state_code: "KD",
+  },
+  {
+    name: "Kissidougou",
+    country_code: "GN",
+    state_code: "KS",
+  },
+  {
+    name: "Koubia",
+    country_code: "GN",
+    state_code: "KB",
+  },
+  {
+    name: "Koundara",
+    country_code: "GN",
+    state_code: "KN",
+  },
+  {
+    name: "Kouroussa",
+    country_code: "GN",
+    state_code: "KO",
+  },
+  {
+    name: "Labé",
+    country_code: "GN",
+    state_code: "LA",
+  },
+  {
+    name: "Labé",
+    country_code: "GN",
+    state_code: "L",
+  },
+  {
+    name: "Lélouma",
+    country_code: "GN",
+    state_code: "LE",
+  },
+  {
+    name: "Lola",
+    country_code: "GN",
+    state_code: "LO",
+  },
+  {
+    name: "Macenta",
+    country_code: "GN",
+    state_code: "MC",
+  },
+  {
+    name: "Mali",
+    country_code: "GN",
+    state_code: "ML",
+  },
+  {
+    name: "Mamou",
+    country_code: "GN",
+    state_code: "M",
+  },
+  {
+    name: "Mamou",
+    country_code: "GN",
+    state_code: "MM",
+  },
+  {
+    name: "Mandiana",
+    country_code: "GN",
+    state_code: "MD",
+  },
+  {
+    name: "Nzérékoré",
+    country_code: "GN",
+    state_code: "N",
+  },
+  {
+    name: "Nzérékoré",
+    country_code: "GN",
+    state_code: "NZ",
+  },
+  {
+    name: "Pita",
+    country_code: "GN",
+    state_code: "PI",
+  },
+  {
+    name: "Siguiri",
+    country_code: "GN",
+    state_code: "SI",
+  },
+  {
+    name: "Télimélé",
+    country_code: "GN",
+    state_code: "TE",
+  },
+  {
+    name: "Tougué",
+    country_code: "GN",
+    state_code: "TO",
+  },
+  {
+    name: "Yomou",
+    country_code: "GN",
+    state_code: "YO",
+  },
+  {
+    name: "Bafatá",
+    country_code: "GW",
+    state_code: "BA",
+  },
+  {
+    name: "Biombo",
+    country_code: "GW",
+    state_code: "BM",
+  },
+  {
+    name: "Bolama",
+    country_code: "GW",
+    state_code: "BL",
+  },
+  {
+    name: "Cacheu",
+    country_code: "GW",
+    state_code: "CA",
+  },
+  {
+    name: "Gabú",
+    country_code: "GW",
+    state_code: "GA",
+  },
+  {
+    name: "Leste",
+    country_code: "GW",
+    state_code: "L",
+  },
+  {
+    name: "Norte",
+    country_code: "GW",
+    state_code: "N",
+  },
+  {
+    name: "Oio",
+    country_code: "GW",
+    state_code: "OI",
+  },
+  {
+    name: "Quinara",
+    country_code: "GW",
+    state_code: "QU",
+  },
+  {
+    name: "Sul",
+    country_code: "GW",
+    state_code: "S",
+  },
+  {
+    name: "Tombali",
+    country_code: "GW",
+    state_code: "TO",
+  },
+  {
+    name: "Barima-Waini",
+    country_code: "GY",
+    state_code: "BA",
+  },
+  {
+    name: "Cuyuni-Mazaruni",
+    country_code: "GY",
+    state_code: "CU",
+  },
+  {
+    name: "Demerara-Mahaica",
+    country_code: "GY",
+    state_code: "DE",
+  },
+  {
+    name: "East Berbice-Corentyne",
+    country_code: "GY",
+    state_code: "EB",
+  },
+  {
+    name: "Essequibo Islands-West Demerara",
+    country_code: "GY",
+    state_code: "ES",
+  },
+  {
+    name: "Mahaica-Berbice",
+    country_code: "GY",
+    state_code: "MA",
+  },
+  {
+    name: "Pomeroon-Supenaam",
+    country_code: "GY",
+    state_code: "PM",
+  },
+  {
+    name: "Potaro-Siparuni",
+    country_code: "GY",
+    state_code: "PT",
+  },
+  {
+    name: "Upper Demerara-Berbice",
+    country_code: "GY",
+    state_code: "UD",
+  },
+  {
+    name: "Upper Takutu-Upper Essequibo",
+    country_code: "GY",
+    state_code: "UT",
+  },
+  {
+    name: "Artibonite",
+    country_code: "HT",
+    state_code: "AR",
+  },
+  {
+    name: "Centre",
+    country_code: "HT",
+    state_code: "CE",
+  },
+  {
+    name: "Grand'Anse",
+    country_code: "HT",
+    state_code: "GA",
+  },
+  {
+    name: "Nippes",
+    country_code: "HT",
+    state_code: "NI",
+  },
+  {
+    name: "Nord",
+    country_code: "HT",
+    state_code: "ND",
+  },
+  {
+    name: "Nord-Est",
+    country_code: "HT",
+    state_code: "NE",
+  },
+  {
+    name: "Nord-Ouest",
+    country_code: "HT",
+    state_code: "NO",
+  },
+  {
+    name: "Ouest",
+    country_code: "HT",
+    state_code: "OU",
+  },
+  {
+    name: "Sud",
+    country_code: "HT",
+    state_code: "SD",
+  },
+  {
+    name: "Sud-Est",
+    country_code: "HT",
+    state_code: "SE",
+  },
+  {
+    name: "Atlántida",
+    country_code: "HN",
+    state_code: "AT",
+  },
+  {
+    name: "Bay Islands",
+    country_code: "HN",
+    state_code: "IB",
+  },
+  {
+    name: "Choluteca",
+    country_code: "HN",
+    state_code: "CH",
+  },
+  {
+    name: "Colón",
+    country_code: "HN",
+    state_code: "CL",
+  },
+  {
+    name: "Comayagua",
+    country_code: "HN",
+    state_code: "CM",
+  },
+  {
+    name: "Copán",
+    country_code: "HN",
+    state_code: "CP",
+  },
+  {
+    name: "Cortés",
+    country_code: "HN",
+    state_code: "CR",
+  },
+  {
+    name: "El Paraíso",
+    country_code: "HN",
+    state_code: "EP",
+  },
+  {
+    name: "Francisco Morazán",
+    country_code: "HN",
+    state_code: "FM",
+  },
+  {
+    name: "Gracias a Dios",
+    country_code: "HN",
+    state_code: "GD",
+  },
+  {
+    name: "Intibucá",
+    country_code: "HN",
+    state_code: "IN",
+  },
+  {
+    name: "La Paz",
+    country_code: "HN",
+    state_code: "LP",
+  },
+  {
+    name: "Lempira",
+    country_code: "HN",
+    state_code: "LE",
+  },
+  {
+    name: "Ocotepeque",
+    country_code: "HN",
+    state_code: "OC",
+  },
+  {
+    name: "Olancho",
+    country_code: "HN",
+    state_code: "OL",
+  },
+  {
+    name: "Santa Bárbara",
+    country_code: "HN",
+    state_code: "SB",
+  },
+  {
+    name: "Valle",
+    country_code: "HN",
+    state_code: "VA",
+  },
+  {
+    name: "Yoro",
+    country_code: "HN",
+    state_code: "YO",
+  },
+  {
+    name: "Central and Western",
+    country_code: "HK",
+    state_code: "HCW",
+  },
+  {
+    name: "Eastern",
+    country_code: "HK",
+    state_code: "HEA",
+  },
+  {
+    name: "Islands",
+    country_code: "HK",
+    state_code: "NIS",
+  },
+  {
+    name: "Kowloon City",
+    country_code: "HK",
+    state_code: "KKC",
+  },
+  {
+    name: "Kwai Tsing",
+    country_code: "HK",
+    state_code: "NKT",
+  },
+  {
+    name: "Kwun Tong",
+    country_code: "HK",
+    state_code: "KKT",
+  },
+  {
+    name: "North",
+    country_code: "HK",
+    state_code: "NNO",
+  },
+  {
+    name: "Sai Kung",
+    country_code: "HK",
+    state_code: "NSK",
+  },
+  {
+    name: "Sha Tin",
+    country_code: "HK",
+    state_code: "NST",
+  },
+  {
+    name: "Sham Shui Po",
+    country_code: "HK",
+    state_code: "KSS",
+  },
+  {
+    name: "Southern",
+    country_code: "HK",
+    state_code: "HSO",
+  },
+  {
+    name: "Tai Po",
+    country_code: "HK",
+    state_code: "NTP",
+  },
+  {
+    name: "Tsuen Wan",
+    country_code: "HK",
+    state_code: "NTW",
+  },
+  {
+    name: "Tuen Mun",
+    country_code: "HK",
+    state_code: "NTM",
+  },
+  {
+    name: "Wan Chai",
+    country_code: "HK",
+    state_code: "HWC",
+  },
+  {
+    name: "Wong Tai Sin",
+    country_code: "HK",
+    state_code: "KWT",
+  },
+  {
+    name: "Yau Tsim Mong",
+    country_code: "HK",
+    state_code: "KYT",
+  },
+  {
+    name: "Yuen Long",
+    country_code: "HK",
+    state_code: "NYL",
+  },
+  {
+    name: "Bács-Kiskun",
+    country_code: "HU",
+    state_code: "BK",
+  },
+  {
+    name: "Baranya",
+    country_code: "HU",
+    state_code: "BA",
+  },
+  {
+    name: "Békés",
+    country_code: "HU",
+    state_code: "BE",
+  },
+  {
+    name: "Békéscsaba",
+    country_code: "HU",
+    state_code: "BC",
+  },
+  {
+    name: "Borsod-Abaúj-Zemplén",
+    country_code: "HU",
+    state_code: "BZ",
+  },
+  {
+    name: "Budapest",
+    country_code: "HU",
+    state_code: "BU",
+  },
+  {
+    name: "Csongrád County",
+    country_code: "HU",
+    state_code: "CS",
+  },
+  {
+    name: "Debrecen",
+    country_code: "HU",
+    state_code: "DE",
+  },
+  {
+    name: "Dunaújváros",
+    country_code: "HU",
+    state_code: "DU",
+  },
+  {
+    name: "Eger",
+    country_code: "HU",
+    state_code: "EG",
+  },
+  {
+    name: "Érd",
+    country_code: "HU",
+    state_code: "ER",
+  },
+  {
+    name: "Fejér County",
+    country_code: "HU",
+    state_code: "FE",
+  },
+  {
+    name: "Győr",
+    country_code: "HU",
+    state_code: "GY",
+  },
+  {
+    name: "Győr-Moson-Sopron County",
+    country_code: "HU",
+    state_code: "GS",
+  },
+  {
+    name: "Hajdú-Bihar County",
+    country_code: "HU",
+    state_code: "HB",
+  },
+  {
+    name: "Heves County",
+    country_code: "HU",
+    state_code: "HE",
+  },
+  {
+    name: "Hódmezővásárhely",
+    country_code: "HU",
+    state_code: "HV",
+  },
+  {
+    name: "Jász-Nagykun-Szolnok County",
+    country_code: "HU",
+    state_code: "JN",
+  },
+  {
+    name: "Kaposvár",
+    country_code: "HU",
+    state_code: "KV",
+  },
+  {
+    name: "Kecskemét",
+    country_code: "HU",
+    state_code: "KM",
+  },
+  {
+    name: "Komárom-Esztergom",
+    country_code: "HU",
+    state_code: "KE",
+  },
+  {
+    name: "Miskolc",
+    country_code: "HU",
+    state_code: "MI",
+  },
+  {
+    name: "Nagykanizsa",
+    country_code: "HU",
+    state_code: "NK",
+  },
+  {
+    name: "Nógrád County",
+    country_code: "HU",
+    state_code: "NO",
+  },
+  {
+    name: "Nyíregyháza",
+    country_code: "HU",
+    state_code: "NY",
+  },
+  {
+    name: "Pécs",
+    country_code: "HU",
+    state_code: "PS",
+  },
+  {
+    name: "Pest County",
+    country_code: "HU",
+    state_code: "PE",
+  },
+  {
+    name: "Salgótarján",
+    country_code: "HU",
+    state_code: "ST",
+  },
+  {
+    name: "Somogy County",
+    country_code: "HU",
+    state_code: "SO",
+  },
+  {
+    name: "Sopron",
+    country_code: "HU",
+    state_code: "SN",
+  },
+  {
+    name: "Szabolcs-Szatmár-Bereg County",
+    country_code: "HU",
+    state_code: "SZ",
+  },
+  {
+    name: "Szeged",
+    country_code: "HU",
+    state_code: "SD",
+  },
+  {
+    name: "Székesfehérvár",
+    country_code: "HU",
+    state_code: "SF",
+  },
+  {
+    name: "Szekszárd",
+    country_code: "HU",
+    state_code: "SS",
+  },
+  {
+    name: "Szolnok",
+    country_code: "HU",
+    state_code: "SK",
+  },
+  {
+    name: "Szombathely",
+    country_code: "HU",
+    state_code: "SH",
+  },
+  {
+    name: "Tatabánya",
+    country_code: "HU",
+    state_code: "TB",
+  },
+  {
+    name: "Tolna County",
+    country_code: "HU",
+    state_code: "TO",
+  },
+  {
+    name: "Vas County",
+    country_code: "HU",
+    state_code: "VA",
+  },
+  {
+    name: "Veszprém",
+    country_code: "HU",
+    state_code: "VM",
+  },
+  {
+    name: "Veszprém County",
+    country_code: "HU",
+    state_code: "VE",
+  },
+  {
+    name: "Zala County",
+    country_code: "HU",
+    state_code: "ZA",
+  },
+  {
+    name: "Zalaegerszeg",
+    country_code: "HU",
+    state_code: "ZE",
+  },
+  {
+    name: "Capital",
+    country_code: "IS",
+    state_code: "1",
+  },
+  {
+    name: "Eastern",
+    country_code: "IS",
+    state_code: "7",
+  },
+  {
+    name: "Northeastern",
+    country_code: "IS",
+    state_code: "6",
+  },
+  {
+    name: "Northwestern",
+    country_code: "IS",
+    state_code: "5",
+  },
+  {
+    name: "Southern",
+    country_code: "IS",
+    state_code: "8",
+  },
+  {
+    name: "Southern Peninsula",
+    country_code: "IS",
+    state_code: "2",
+  },
+  {
+    name: "Western",
+    country_code: "IS",
+    state_code: "3",
+  },
+  {
+    name: "Westfjords",
+    country_code: "IS",
+    state_code: "4",
+  },
+  {
+    name: "Andaman and Nicobar Islands",
+    country_code: "IN",
+    state_code: "AN",
+  },
+  {
+    name: "Andhra Pradesh",
+    country_code: "IN",
+    state_code: "AP",
+  },
+  {
+    name: "Arunachal Pradesh",
+    country_code: "IN",
+    state_code: "AR",
+  },
+  {
+    name: "Assam",
+    country_code: "IN",
+    state_code: "AS",
+  },
+  {
+    name: "Bihar",
+    country_code: "IN",
+    state_code: "BR",
+  },
+  {
+    name: "Chandigarh",
+    country_code: "IN",
+    state_code: "CH",
+  },
+  {
+    name: "Chhattisgarh",
+    country_code: "IN",
+    state_code: "CT",
+  },
+  {
+    name: "Dadra and Nagar Haveli and Daman and Diu",
+    country_code: "IN",
+    state_code: "DH",
+  },
+  {
+    name: "Delhi",
+    country_code: "IN",
+    state_code: "DL",
+  },
+  {
+    name: "Goa",
+    country_code: "IN",
+    state_code: "GA",
+  },
+  {
+    name: "Gujarat",
+    country_code: "IN",
+    state_code: "GJ",
+  },
+  {
+    name: "Haryana",
+    country_code: "IN",
+    state_code: "HR",
+  },
+  {
+    name: "Himachal Pradesh",
+    country_code: "IN",
+    state_code: "HP",
+  },
+  {
+    name: "Jammu and Kashmir",
+    country_code: "IN",
+    state_code: "JK",
+  },
+  {
+    name: "Jharkhand",
+    country_code: "IN",
+    state_code: "JH",
+  },
+  {
+    name: "Karnataka",
+    country_code: "IN",
+    state_code: "KA",
+  },
+  {
+    name: "Kerala",
+    country_code: "IN",
+    state_code: "KL",
+  },
+  {
+    name: "Ladakh",
+    country_code: "IN",
+    state_code: "LA",
+  },
+  {
+    name: "Lakshadweep",
+    country_code: "IN",
+    state_code: "LD",
+  },
+  {
+    name: "Madhya Pradesh",
+    country_code: "IN",
+    state_code: "MP",
+  },
+  {
+    name: "Maharashtra",
+    country_code: "IN",
+    state_code: "MH",
+  },
+  {
+    name: "Manipur",
+    country_code: "IN",
+    state_code: "MN",
+  },
+  {
+    name: "Meghalaya",
+    country_code: "IN",
+    state_code: "ML",
+  },
+  {
+    name: "Mizoram",
+    country_code: "IN",
+    state_code: "MZ",
+  },
+  {
+    name: "Nagaland",
+    country_code: "IN",
+    state_code: "NL",
+  },
+  {
+    name: "Odisha",
+    country_code: "IN",
+    state_code: "OR",
+  },
+  {
+    name: "Puducherry",
+    country_code: "IN",
+    state_code: "PY",
+  },
+  {
+    name: "Punjab",
+    country_code: "IN",
+    state_code: "PB",
+  },
+  {
+    name: "Rajasthan",
+    country_code: "IN",
+    state_code: "RJ",
+  },
+  {
+    name: "Sikkim",
+    country_code: "IN",
+    state_code: "SK",
+  },
+  {
+    name: "Tamil Nadu",
+    country_code: "IN",
+    state_code: "TN",
+  },
+  {
+    name: "Telangana",
+    country_code: "IN",
+    state_code: "TG",
+  },
+  {
+    name: "Tripura",
+    country_code: "IN",
+    state_code: "TR",
+  },
+  {
+    name: "Uttar Pradesh",
+    country_code: "IN",
+    state_code: "UP",
+  },
+  {
+    name: "Uttarakhand",
+    country_code: "IN",
+    state_code: "UK",
+  },
+  {
+    name: "West Bengal",
+    country_code: "IN",
+    state_code: "WB",
+  },
+  {
+    name: "Aceh",
+    country_code: "ID",
+    state_code: "AC",
+  },
+  {
+    name: "Bali",
+    country_code: "ID",
+    state_code: "BA",
+  },
+  {
+    name: "Banten",
+    country_code: "ID",
+    state_code: "BT",
+  },
+  {
+    name: "Bengkulu",
+    country_code: "ID",
+    state_code: "BE",
+  },
+  {
+    name: "DI Yogyakarta",
+    country_code: "ID",
+    state_code: "YO",
+  },
+  {
+    name: "DKI Jakarta",
+    country_code: "ID",
+    state_code: "JK",
+  },
+  {
+    name: "Gorontalo",
+    country_code: "ID",
+    state_code: "GO",
+  },
+  {
+    name: "Jambi",
+    country_code: "ID",
+    state_code: "JA",
+  },
+  {
+    name: "Jawa Barat",
+    country_code: "ID",
+    state_code: "JB",
+  },
+  {
+    name: "Jawa Tengah",
+    country_code: "ID",
+    state_code: "JT",
+  },
+  {
+    name: "Jawa Timur",
+    country_code: "ID",
+    state_code: "JI",
+  },
+  {
+    name: "Kalimantan Barat",
+    country_code: "ID",
+    state_code: "KB",
+  },
+  {
+    name: "Kalimantan Selatan",
+    country_code: "ID",
+    state_code: "KS",
+  },
+  {
+    name: "Kalimantan Tengah",
+    country_code: "ID",
+    state_code: "KT",
+  },
+  {
+    name: "Kalimantan Timur",
+    country_code: "ID",
+    state_code: "KI",
+  },
+  {
+    name: "Kalimantan Utara",
+    country_code: "ID",
+    state_code: "KU",
+  },
+  {
+    name: "Kepulauan Bangka Belitung",
+    country_code: "ID",
+    state_code: "BB",
+  },
+  {
+    name: "Kepulauan Riau",
+    country_code: "ID",
+    state_code: "KR",
+  },
+  {
+    name: "Lampung",
+    country_code: "ID",
+    state_code: "LA",
+  },
+  {
+    name: "Maluku",
+    country_code: "ID",
+    state_code: "MA",
+  },
+  {
+    name: "Maluku Utara",
+    country_code: "ID",
+    state_code: "MU",
+  },
+  {
+    name: "Nusa Tenggara Barat",
+    country_code: "ID",
+    state_code: "NB",
+  },
+  {
+    name: "Nusa Tenggara Timur",
+    country_code: "ID",
+    state_code: "NT",
+  },
+  {
+    name: "Papua",
+    country_code: "ID",
+    state_code: "PA",
+  },
+  {
+    name: "Papua Barat",
+    country_code: "ID",
+    state_code: "PB",
+  },
+  {
+    name: "Papua Barat Daya",
+    country_code: "ID",
+    state_code: "PD",
+  },
+  {
+    name: "Papua Pegunungan",
+    country_code: "ID",
+    state_code: "PE",
+  },
+  {
+    name: "Papua Selatan",
+    country_code: "ID",
+    state_code: "PS",
+  },
+  {
+    name: "Papua Tengah",
+    country_code: "ID",
+    state_code: "PT",
+  },
+  {
+    name: "Riau",
+    country_code: "ID",
+    state_code: "RI",
+  },
+  {
+    name: "Sulawesi Barat",
+    country_code: "ID",
+    state_code: "SR",
+  },
+  {
+    name: "Sulawesi Selatan",
+    country_code: "ID",
+    state_code: "SN",
+  },
+  {
+    name: "Sulawesi Tengah",
+    country_code: "ID",
+    state_code: "ST",
+  },
+  {
+    name: "Sulawesi Tenggara",
+    country_code: "ID",
+    state_code: "SG",
+  },
+  {
+    name: "Sulawesi Utara",
+    country_code: "ID",
+    state_code: "SA",
+  },
+  {
+    name: "Sumatera Barat",
+    country_code: "ID",
+    state_code: "SB",
+  },
+  {
+    name: "Sumatera Selatan",
+    country_code: "ID",
+    state_code: "SS",
+  },
+  {
+    name: "Sumatera Utara",
+    country_code: "ID",
+    state_code: "SU",
+  },
+  {
+    name: "Alborz",
+    country_code: "IR",
+    state_code: "30",
+  },
+  {
+    name: "Ardabil",
+    country_code: "IR",
+    state_code: "24",
+  },
+  {
+    name: "Bushehr",
+    country_code: "IR",
+    state_code: "18",
+  },
+  {
+    name: "Chaharmahal and Bakhtiari",
+    country_code: "IR",
+    state_code: "14",
+  },
+  {
+    name: "East Azerbaijan",
+    country_code: "IR",
+    state_code: "03",
+  },
+  {
+    name: "Fars",
+    country_code: "IR",
+    state_code: "07",
+  },
+  {
+    name: "Gilan",
+    country_code: "IR",
+    state_code: "01",
+  },
+  {
+    name: "Golestan",
+    country_code: "IR",
+    state_code: "27",
+  },
+  {
+    name: "Hamadan",
+    country_code: "IR",
+    state_code: "13",
+  },
+  {
+    name: "Hormozgan",
+    country_code: "IR",
+    state_code: "22",
+  },
+  {
+    name: "Ilam",
+    country_code: "IR",
+    state_code: "16",
+  },
+  {
+    name: "Isfahan",
+    country_code: "IR",
+    state_code: "10",
+  },
+  {
+    name: "Kerman",
+    country_code: "IR",
+    state_code: "08",
+  },
+  {
+    name: "Kermanshah",
+    country_code: "IR",
+    state_code: "05",
+  },
+  {
+    name: "Khuzestan",
+    country_code: "IR",
+    state_code: "06",
+  },
+  {
+    name: "Kohgiluyeh and Boyer-Ahmad",
+    country_code: "IR",
+    state_code: "17",
+  },
+  {
+    name: "Kurdistan",
+    country_code: "IR",
+    state_code: "12",
+  },
+  {
+    name: "Lorestan",
+    country_code: "IR",
+    state_code: "15",
+  },
+  {
+    name: "Markazi",
+    country_code: "IR",
+    state_code: "00",
+  },
+  {
+    name: "Mazandaran",
+    country_code: "IR",
+    state_code: "02",
+  },
+  {
+    name: "North Khorasan",
+    country_code: "IR",
+    state_code: "28",
+  },
+  {
+    name: "Qazvin",
+    country_code: "IR",
+    state_code: "26",
+  },
+  {
+    name: "Qom",
+    country_code: "IR",
+    state_code: "25",
+  },
+  {
+    name: "Razavi Khorasan",
+    country_code: "IR",
+    state_code: "09",
+  },
+  {
+    name: "Semnan",
+    country_code: "IR",
+    state_code: "20",
+  },
+  {
+    name: "Sistan and Baluchestan",
+    country_code: "IR",
+    state_code: "11",
+  },
+  {
+    name: "South Khorasan",
+    country_code: "IR",
+    state_code: "29",
+  },
+  {
+    name: "Tehran",
+    country_code: "IR",
+    state_code: "23",
+  },
+  {
+    name: "West Azarbaijan",
+    country_code: "IR",
+    state_code: "04",
+  },
+  {
+    name: "Yazd",
+    country_code: "IR",
+    state_code: "21",
+  },
+  {
+    name: "Zanjan",
+    country_code: "IR",
+    state_code: "19",
+  },
+  {
+    name: "Al Anbar",
+    country_code: "IQ",
+    state_code: "AN",
+  },
+  {
+    name: "Al Muthanna",
+    country_code: "IQ",
+    state_code: "MU",
+  },
+  {
+    name: "Al-Qādisiyyah",
+    country_code: "IQ",
+    state_code: "QA",
+  },
+  {
+    name: "Babylon",
+    country_code: "IQ",
+    state_code: "BB",
+  },
+  {
+    name: "Baghdad",
+    country_code: "IQ",
+    state_code: "BG",
+  },
+  {
+    name: "Basra",
+    country_code: "IQ",
+    state_code: "BA",
+  },
+  {
+    name: "Dhi Qar",
+    country_code: "IQ",
+    state_code: "DQ",
+  },
+  {
+    name: "Diyala",
+    country_code: "IQ",
+    state_code: "DI",
+  },
+  {
+    name: "Dohuk",
+    country_code: "IQ",
+    state_code: "DA",
+  },
+  {
+    name: "Erbil",
+    country_code: "IQ",
+    state_code: "AR",
+  },
+  {
+    name: "Karbala",
+    country_code: "IQ",
+    state_code: "KA",
+  },
+  {
+    name: "Kirkuk",
+    country_code: "IQ",
+    state_code: "KI",
+  },
+  {
+    name: "Maysan",
+    country_code: "IQ",
+    state_code: "MA",
+  },
+  {
+    name: "Najaf",
+    country_code: "IQ",
+    state_code: "NA",
+  },
+  {
+    name: "Nineveh",
+    country_code: "IQ",
+    state_code: "NI",
+  },
+  {
+    name: "Saladin",
+    country_code: "IQ",
+    state_code: "SD",
+  },
+  {
+    name: "Sulaymaniyah",
+    country_code: "IQ",
+    state_code: "SU",
+  },
+  {
+    name: "Wasit",
+    country_code: "IQ",
+    state_code: "WA",
+  },
+  {
+    name: "Carlow",
+    country_code: "IE",
+    state_code: "CW",
+  },
+  {
+    name: "Cavan",
+    country_code: "IE",
+    state_code: "CN",
+  },
+  {
+    name: "Clare",
+    country_code: "IE",
+    state_code: "CE",
+  },
+  {
+    name: "Connacht",
+    country_code: "IE",
+    state_code: "C",
+  },
+  {
+    name: "Cork",
+    country_code: "IE",
+    state_code: "CO",
+  },
+  {
+    name: "Donegal",
+    country_code: "IE",
+    state_code: "DL",
+  },
+  {
+    name: "Dublin",
+    country_code: "IE",
+    state_code: "D",
+  },
+  {
+    name: "Galway",
+    country_code: "IE",
+    state_code: "G",
+  },
+  {
+    name: "Kerry",
+    country_code: "IE",
+    state_code: "KY",
+  },
+  {
+    name: "Kildare",
+    country_code: "IE",
+    state_code: "KE",
+  },
+  {
+    name: "Kilkenny",
+    country_code: "IE",
+    state_code: "KK",
+  },
+  {
+    name: "Laois",
+    country_code: "IE",
+    state_code: "LS",
+  },
+  {
+    name: "Leinster",
+    country_code: "IE",
+    state_code: "L",
+  },
+  {
+    name: "Leitrim",
+    country_code: "IE",
+    state_code: "LM",
+  },
+  {
+    name: "Limerick",
+    country_code: "IE",
+    state_code: "LK",
+  },
+  {
+    name: "Longford",
+    country_code: "IE",
+    state_code: "LD",
+  },
+  {
+    name: "Louth",
+    country_code: "IE",
+    state_code: "LH",
+  },
+  {
+    name: "Mayo",
+    country_code: "IE",
+    state_code: "MO",
+  },
+  {
+    name: "Meath",
+    country_code: "IE",
+    state_code: "MH",
+  },
+  {
+    name: "Monaghan",
+    country_code: "IE",
+    state_code: "MN",
+  },
+  {
+    name: "Munster",
+    country_code: "IE",
+    state_code: "M",
+  },
+  {
+    name: "Offaly",
+    country_code: "IE",
+    state_code: "OY",
+  },
+  {
+    name: "Roscommon",
+    country_code: "IE",
+    state_code: "RN",
+  },
+  {
+    name: "Sligo",
+    country_code: "IE",
+    state_code: "SO",
+  },
+  {
+    name: "Tipperary",
+    country_code: "IE",
+    state_code: "TA",
+  },
+  {
+    name: "Ulster",
+    country_code: "IE",
+    state_code: "U",
+  },
+  {
+    name: "Waterford",
+    country_code: "IE",
+    state_code: "WD",
+  },
+  {
+    name: "Westmeath",
+    country_code: "IE",
+    state_code: "WH",
+  },
+  {
+    name: "Wexford",
+    country_code: "IE",
+    state_code: "WX",
+  },
+  {
+    name: "Wicklow",
+    country_code: "IE",
+    state_code: "WW",
+  },
+  {
+    name: "Central",
+    country_code: "IL",
+    state_code: "M",
+  },
+  {
+    name: "Haifa",
+    country_code: "IL",
+    state_code: "HA",
+  },
+  {
+    name: "Jerusalem",
+    country_code: "IL",
+    state_code: "JM",
+  },
+  {
+    name: "Northern",
+    country_code: "IL",
+    state_code: "Z",
+  },
+  {
+    name: "Southern",
+    country_code: "IL",
+    state_code: "D",
+  },
+  {
+    name: "Tel Aviv",
+    country_code: "IL",
+    state_code: "TA",
+  },
+  {
+    name: "Abruzzo",
+    country_code: "IT",
+    state_code: "65",
+  },
+  {
+    name: "Agrigento",
+    country_code: "IT",
+    state_code: "AG",
+  },
+  {
+    name: "Alessandria",
+    country_code: "IT",
+    state_code: "AL",
+  },
+  {
+    name: "Ancona",
+    country_code: "IT",
+    state_code: "AN",
+  },
+  {
+    name: "Aosta Valley",
+    country_code: "IT",
+    state_code: "23",
+  },
+  {
+    name: "Apulia",
+    country_code: "IT",
+    state_code: "75",
+  },
+  {
+    name: "Arezzo",
+    country_code: "IT",
+    state_code: "AR",
+  },
+  {
+    name: "Ascoli Piceno",
+    country_code: "IT",
+    state_code: "AP",
+  },
+  {
+    name: "Asti",
+    country_code: "IT",
+    state_code: "AT",
+  },
+  {
+    name: "Avellino",
+    country_code: "IT",
+    state_code: "AV",
+  },
+  {
+    name: "Barletta-Andria-Trani",
+    country_code: "IT",
+    state_code: "BT",
+  },
+  {
+    name: "Basilicata",
+    country_code: "IT",
+    state_code: "77",
+  },
+  {
+    name: "Belluno",
+    country_code: "IT",
+    state_code: "BL",
+  },
+  {
+    name: "Benevento",
+    country_code: "IT",
+    state_code: "BN",
+  },
+  {
+    name: "Bergamo",
+    country_code: "IT",
+    state_code: "BG",
+  },
+  {
+    name: "Biella",
+    country_code: "IT",
+    state_code: "BI",
+  },
+  {
+    name: "Brescia",
+    country_code: "IT",
+    state_code: "BS",
+  },
+  {
+    name: "Brindisi",
+    country_code: "IT",
+    state_code: "BR",
+  },
+  {
+    name: "Calabria",
+    country_code: "IT",
+    state_code: "78",
+  },
+  {
+    name: "Caltanissetta",
+    country_code: "IT",
+    state_code: "CL",
+  },
+  {
+    name: "Campania",
+    country_code: "IT",
+    state_code: "72",
+  },
+  {
+    name: "Campobasso",
+    country_code: "IT",
+    state_code: "CB",
+  },
+  {
+    name: "Caserta",
+    country_code: "IT",
+    state_code: "CE",
+  },
+  {
+    name: "Catanzaro",
+    country_code: "IT",
+    state_code: "CZ",
+  },
+  {
+    name: "Chieti",
+    country_code: "IT",
+    state_code: "CH",
+  },
+  {
+    name: "Como",
+    country_code: "IT",
+    state_code: "CO",
+  },
+  {
+    name: "Cosenza",
+    country_code: "IT",
+    state_code: "CS",
+  },
+  {
+    name: "Cremona",
+    country_code: "IT",
+    state_code: "CR",
+  },
+  {
+    name: "Crotone",
+    country_code: "IT",
+    state_code: "KR",
+  },
+  {
+    name: "Cuneo",
+    country_code: "IT",
+    state_code: "CN",
+  },
+  {
+    name: "Emilia-Romagna",
+    country_code: "IT",
+    state_code: "45",
+  },
+  {
+    name: "Enna",
+    country_code: "IT",
+    state_code: "EN",
+  },
+  {
+    name: "Fermo",
+    country_code: "IT",
+    state_code: "FM",
+  },
+  {
+    name: "Ferrara",
+    country_code: "IT",
+    state_code: "FE",
+  },
+  {
+    name: "Foggia",
+    country_code: "IT",
+    state_code: "FG",
+  },
+  {
+    name: "Forlì-Cesena",
+    country_code: "IT",
+    state_code: "FC",
+  },
+  {
+    name: "Friuli–Venezia Giulia",
+    country_code: "IT",
+    state_code: "36",
+  },
+  {
+    name: "Frosinone",
+    country_code: "IT",
+    state_code: "FR",
+  },
+  {
+    name: "Gorizia",
+    country_code: "IT",
+    state_code: "GO",
+  },
+  {
+    name: "Grosseto",
+    country_code: "IT",
+    state_code: "GR",
+  },
+  {
+    name: "Imperia",
+    country_code: "IT",
+    state_code: "IM",
+  },
+  {
+    name: "Isernia",
+    country_code: "IT",
+    state_code: "IS",
+  },
+  {
+    name: "L'Aquila",
+    country_code: "IT",
+    state_code: "AQ",
+  },
+  {
+    name: "La Spezia",
+    country_code: "IT",
+    state_code: "SP",
+  },
+  {
+    name: "Latina",
+    country_code: "IT",
+    state_code: "LT",
+  },
+  {
+    name: "Lazio",
+    country_code: "IT",
+    state_code: "62",
+  },
+  {
+    name: "Lecce",
+    country_code: "IT",
+    state_code: "LE",
+  },
+  {
+    name: "Lecco",
+    country_code: "IT",
+    state_code: "LC",
+  },
+  {
+    name: "Liguria",
+    country_code: "IT",
+    state_code: "42",
+  },
+  {
+    name: "Livorno",
+    country_code: "IT",
+    state_code: "LI",
+  },
+  {
+    name: "Lodi",
+    country_code: "IT",
+    state_code: "LO",
+  },
+  {
+    name: "Lombardy",
+    country_code: "IT",
+    state_code: "25",
+  },
+  {
+    name: "Lucca",
+    country_code: "IT",
+    state_code: "LU",
+  },
+  {
+    name: "Macerata",
+    country_code: "IT",
+    state_code: "MC",
+  },
+  {
+    name: "Mantua",
+    country_code: "IT",
+    state_code: "MN",
+  },
+  {
+    name: "Marche",
+    country_code: "IT",
+    state_code: "57",
+  },
+  {
+    name: "Massa and Carrara",
+    country_code: "IT",
+    state_code: "MS",
+  },
+  {
+    name: "Matera",
+    country_code: "IT",
+    state_code: "MT",
+  },
+  {
+    name: "Modena",
+    country_code: "IT",
+    state_code: "MO",
+  },
+  {
+    name: "Molise",
+    country_code: "IT",
+    state_code: "67",
+  },
+  {
+    name: "Monza and Brianza",
+    country_code: "IT",
+    state_code: "MB",
+  },
+  {
+    name: "Novara",
+    country_code: "IT",
+    state_code: "NO",
+  },
+  {
+    name: "Nuoro",
+    country_code: "IT",
+    state_code: "NU",
+  },
+  {
+    name: "Oristano",
+    country_code: "IT",
+    state_code: "OR",
+  },
+  {
+    name: "Padua",
+    country_code: "IT",
+    state_code: "PD",
+  },
+  {
+    name: "Palermo",
+    country_code: "IT",
+    state_code: "PA",
+  },
+  {
+    name: "Parma",
+    country_code: "IT",
+    state_code: "PR",
+  },
+  {
+    name: "Pavia",
+    country_code: "IT",
+    state_code: "PV",
+  },
+  {
+    name: "Perugia",
+    country_code: "IT",
+    state_code: "PG",
+  },
+  {
+    name: "Pesaro and Urbino",
+    country_code: "IT",
+    state_code: "PU",
+  },
+  {
+    name: "Pescara",
+    country_code: "IT",
+    state_code: "PE",
+  },
+  {
+    name: "Piacenza",
+    country_code: "IT",
+    state_code: "PC",
+  },
+  {
+    name: "Piedmont",
+    country_code: "IT",
+    state_code: "21",
+  },
+  {
+    name: "Pisa",
+    country_code: "IT",
+    state_code: "PI",
+  },
+  {
+    name: "Pistoia",
+    country_code: "IT",
+    state_code: "PT",
+  },
+  {
+    name: "Pordenone",
+    country_code: "IT",
+    state_code: "PN",
+  },
+  {
+    name: "Potenza",
+    country_code: "IT",
+    state_code: "PZ",
+  },
+  {
+    name: "Prato",
+    country_code: "IT",
+    state_code: "PO",
+  },
+  {
+    name: "Ragusa",
+    country_code: "IT",
+    state_code: "RG",
+  },
+  {
+    name: "Ravenna",
+    country_code: "IT",
+    state_code: "RA",
+  },
+  {
+    name: "Reggio Emilia",
+    country_code: "IT",
+    state_code: "RE",
+  },
+  {
+    name: "Rieti",
+    country_code: "IT",
+    state_code: "RI",
+  },
+  {
+    name: "Rimini",
+    country_code: "IT",
+    state_code: "RN",
+  },
+  {
+    name: "Rovigo",
+    country_code: "IT",
+    state_code: "RO",
+  },
+  {
+    name: "Salerno",
+    country_code: "IT",
+    state_code: "SA",
+  },
+  {
+    name: "Sardinia",
+    country_code: "IT",
+    state_code: "88",
+  },
+  {
+    name: "Sassari",
+    country_code: "IT",
+    state_code: "SS",
+  },
+  {
+    name: "Savona",
+    country_code: "IT",
+    state_code: "SV",
+  },
+  {
+    name: "Sicily",
+    country_code: "IT",
+    state_code: "82",
+  },
+  {
+    name: "Siena",
+    country_code: "IT",
+    state_code: "SI",
+  },
+  {
+    name: "Siracusa",
+    country_code: "IT",
+    state_code: "SR",
+  },
+  {
+    name: "Sondrio",
+    country_code: "IT",
+    state_code: "SO",
+  },
+  {
+    name: "South Sardinia",
+    country_code: "IT",
+    state_code: "SU",
+  },
+  {
+    name: "Taranto",
+    country_code: "IT",
+    state_code: "TA",
+  },
+  {
+    name: "Teramo",
+    country_code: "IT",
+    state_code: "TE",
+  },
+  {
+    name: "Terni",
+    country_code: "IT",
+    state_code: "TR",
+  },
+  {
+    name: "Trapani",
+    country_code: "IT",
+    state_code: "TP",
+  },
+  {
+    name: "Trentino-South Tyrol",
+    country_code: "IT",
+    state_code: "32",
+  },
+  {
+    name: "Treviso",
+    country_code: "IT",
+    state_code: "TV",
+  },
+  {
+    name: "Trieste",
+    country_code: "IT",
+    state_code: "TS",
+  },
+  {
+    name: "Tuscany",
+    country_code: "IT",
+    state_code: "52",
+  },
+  {
+    name: "Udine",
+    country_code: "IT",
+    state_code: "UD",
+  },
+  {
+    name: "Umbria",
+    country_code: "IT",
+    state_code: "55",
+  },
+  {
+    name: "Varese",
+    country_code: "IT",
+    state_code: "VA",
+  },
+  {
+    name: "Veneto",
+    country_code: "IT",
+    state_code: "34",
+  },
+  {
+    name: "Verbano-Cusio-Ossola",
+    country_code: "IT",
+    state_code: "VB",
+  },
+  {
+    name: "Vercelli",
+    country_code: "IT",
+    state_code: "VC",
+  },
+  {
+    name: "Verona",
+    country_code: "IT",
+    state_code: "VR",
+  },
+  {
+    name: "Vibo Valentia",
+    country_code: "IT",
+    state_code: "VV",
+  },
+  {
+    name: "Vicenza",
+    country_code: "IT",
+    state_code: "VI",
+  },
+  {
+    name: "Viterbo",
+    country_code: "IT",
+    state_code: "VT",
+  },
+  {
+    name: "Clarendon",
+    country_code: "JM",
+    state_code: "13",
+  },
+  {
+    name: "Hanover",
+    country_code: "JM",
+    state_code: "09",
+  },
+  {
+    name: "Kingston",
+    country_code: "JM",
+    state_code: "01",
+  },
+  {
+    name: "Manchester",
+    country_code: "JM",
+    state_code: "12",
+  },
+  {
+    name: "Portland",
+    country_code: "JM",
+    state_code: "04",
+  },
+  {
+    name: "Saint Andrew",
+    country_code: "JM",
+    state_code: "02",
+  },
+  {
+    name: "Saint Ann",
+    country_code: "JM",
+    state_code: "06",
+  },
+  {
+    name: "Saint Catherine",
+    country_code: "JM",
+    state_code: "14",
+  },
+  {
+    name: "Saint Elizabeth",
+    country_code: "JM",
+    state_code: "11",
+  },
+  {
+    name: "Saint James",
+    country_code: "JM",
+    state_code: "08",
+  },
+  {
+    name: "Saint Mary",
+    country_code: "JM",
+    state_code: "05",
+  },
+  {
+    name: "Saint Thomas",
+    country_code: "JM",
+    state_code: "03",
+  },
+  {
+    name: "Trelawny",
+    country_code: "JM",
+    state_code: "07",
+  },
+  {
+    name: "Westmoreland",
+    country_code: "JM",
+    state_code: "10",
+  },
+  {
+    name: "Aichi",
+    country_code: "JP",
+    state_code: "23",
+  },
+  {
+    name: "Akita",
+    country_code: "JP",
+    state_code: "05",
+  },
+  {
+    name: "Aomori",
+    country_code: "JP",
+    state_code: "02",
+  },
+  {
+    name: "Chiba",
+    country_code: "JP",
+    state_code: "12",
+  },
+  {
+    name: "Ehime",
+    country_code: "JP",
+    state_code: "38",
+  },
+  {
+    name: "Fukui",
+    country_code: "JP",
+    state_code: "18",
+  },
+  {
+    name: "Fukuoka",
+    country_code: "JP",
+    state_code: "40",
+  },
+  {
+    name: "Fukushima",
+    country_code: "JP",
+    state_code: "07",
+  },
+  {
+    name: "Gifu",
+    country_code: "JP",
+    state_code: "21",
+  },
+  {
+    name: "Gunma",
+    country_code: "JP",
+    state_code: "10",
+  },
+  {
+    name: "Hiroshima",
+    country_code: "JP",
+    state_code: "34",
+  },
+  {
+    name: "Hokkaidō",
+    country_code: "JP",
+    state_code: "01",
+  },
+  {
+    name: "Hyōgo",
+    country_code: "JP",
+    state_code: "28",
+  },
+  {
+    name: "Ibaraki",
+    country_code: "JP",
+    state_code: "08",
+  },
+  {
+    name: "Ishikawa",
+    country_code: "JP",
+    state_code: "17",
+  },
+  {
+    name: "Iwate",
+    country_code: "JP",
+    state_code: "03",
+  },
+  {
+    name: "Kagawa",
+    country_code: "JP",
+    state_code: "37",
+  },
+  {
+    name: "Kagoshima",
+    country_code: "JP",
+    state_code: "46",
+  },
+  {
+    name: "Kanagawa",
+    country_code: "JP",
+    state_code: "14",
+  },
+  {
+    name: "Kōchi",
+    country_code: "JP",
+    state_code: "39",
+  },
+  {
+    name: "Kumamoto",
+    country_code: "JP",
+    state_code: "43",
+  },
+  {
+    name: "Kyōto",
+    country_code: "JP",
+    state_code: "26",
+  },
+  {
+    name: "Mie",
+    country_code: "JP",
+    state_code: "24",
+  },
+  {
+    name: "Miyagi",
+    country_code: "JP",
+    state_code: "04",
+  },
+  {
+    name: "Miyazaki",
+    country_code: "JP",
+    state_code: "45",
+  },
+  {
+    name: "Nagano",
+    country_code: "JP",
+    state_code: "20",
+  },
+  {
+    name: "Nagasaki",
+    country_code: "JP",
+    state_code: "42",
+  },
+  {
+    name: "Nara",
+    country_code: "JP",
+    state_code: "29",
+  },
+  {
+    name: "Niigata",
+    country_code: "JP",
+    state_code: "15",
+  },
+  {
+    name: "Ōita",
+    country_code: "JP",
+    state_code: "44",
+  },
+  {
+    name: "Okayama",
+    country_code: "JP",
+    state_code: "33",
+  },
+  {
+    name: "Okinawa",
+    country_code: "JP",
+    state_code: "47",
+  },
+  {
+    name: "Ōsaka",
+    country_code: "JP",
+    state_code: "27",
+  },
+  {
+    name: "Saga",
+    country_code: "JP",
+    state_code: "41",
+  },
+  {
+    name: "Saitama",
+    country_code: "JP",
+    state_code: "11",
+  },
+  {
+    name: "Shiga",
+    country_code: "JP",
+    state_code: "25",
+  },
+  {
+    name: "Shimane",
+    country_code: "JP",
+    state_code: "32",
+  },
+  {
+    name: "Shizuoka",
+    country_code: "JP",
+    state_code: "22",
+  },
+  {
+    name: "Tochigi",
+    country_code: "JP",
+    state_code: "09",
+  },
+  {
+    name: "Tokushima",
+    country_code: "JP",
+    state_code: "36",
+  },
+  {
+    name: "Tokyo",
+    country_code: "JP",
+    state_code: "13",
+  },
+  {
+    name: "Tottori",
+    country_code: "JP",
+    state_code: "31",
+  },
+  {
+    name: "Toyama",
+    country_code: "JP",
+    state_code: "16",
+  },
+  {
+    name: "Wakayama",
+    country_code: "JP",
+    state_code: "30",
+  },
+  {
+    name: "Yamagata",
+    country_code: "JP",
+    state_code: "06",
+  },
+  {
+    name: "Yamaguchi",
+    country_code: "JP",
+    state_code: "35",
+  },
+  {
+    name: "Yamanashi",
+    country_code: "JP",
+    state_code: "19",
+  },
+  {
+    name: "Grouville",
+    country_code: "JE",
+    state_code: "01",
+  },
+  {
+    name: "St Brelade",
+    country_code: "JE",
+    state_code: "02",
+  },
+  {
+    name: "St Clement",
+    country_code: "JE",
+    state_code: "03",
+  },
+  {
+    name: "St Helier",
+    country_code: "JE",
+    state_code: "04",
+  },
+  {
+    name: "St John",
+    country_code: "JE",
+    state_code: "05",
+  },
+  {
+    name: "St Lawrence",
+    country_code: "JE",
+    state_code: "06",
+  },
+  {
+    name: "St Martin",
+    country_code: "JE",
+    state_code: "07",
+  },
+  {
+    name: "St Mary",
+    country_code: "JE",
+    state_code: "08",
+  },
+  {
+    name: "St Ouen",
+    country_code: "JE",
+    state_code: "09",
+  },
+  {
+    name: "St Peter",
+    country_code: "JE",
+    state_code: "10",
+  },
+  {
+    name: "St Saviour",
+    country_code: "JE",
+    state_code: "11",
+  },
+  {
+    name: "Trinity",
+    country_code: "JE",
+    state_code: "12",
+  },
+  {
+    name: "Ajloun",
+    country_code: "JO",
+    state_code: "AJ",
+  },
+  {
+    name: "Amman",
+    country_code: "JO",
+    state_code: "AM",
+  },
+  {
+    name: "Aqaba",
+    country_code: "JO",
+    state_code: "AQ",
+  },
+  {
+    name: "Balqa",
+    country_code: "JO",
+    state_code: "BA",
+  },
+  {
+    name: "Irbid",
+    country_code: "JO",
+    state_code: "IR",
+  },
+  {
+    name: "Jerash",
+    country_code: "JO",
+    state_code: "JA",
+  },
+  {
+    name: "Karak",
+    country_code: "JO",
+    state_code: "KA",
+  },
+  {
+    name: "Ma'an",
+    country_code: "JO",
+    state_code: "MN",
+  },
+  {
+    name: "Madaba",
+    country_code: "JO",
+    state_code: "MD",
+  },
+  {
+    name: "Mafraq",
+    country_code: "JO",
+    state_code: "MA",
+  },
+  {
+    name: "Tafilah",
+    country_code: "JO",
+    state_code: "AT",
+  },
+  {
+    name: "Zarqa",
+    country_code: "JO",
+    state_code: "AZ",
+  },
+  {
+    name: "Akmola",
+    country_code: "KZ",
+    state_code: "AKM",
+  },
+  {
+    name: "Aktobe",
+    country_code: "KZ",
+    state_code: "AKT",
+  },
+  {
+    name: "Almaty",
+    country_code: "KZ",
+    state_code: "ALM",
+  },
+  {
+    name: "Almaty",
+    country_code: "KZ",
+    state_code: "ALA",
+  },
+  {
+    name: "Astana",
+    country_code: "KZ",
+    state_code: "AST",
+  },
+  {
+    name: "Atyrau",
+    country_code: "KZ",
+    state_code: "ATY",
+  },
+  {
+    name: "Baikonur",
+    country_code: "KZ",
+    state_code: "BAY",
+  },
+  {
+    name: "East Kazakhstan",
+    country_code: "KZ",
+    state_code: "VOS",
+  },
+  {
+    name: "Jambyl",
+    country_code: "KZ",
+    state_code: "ZHA",
+  },
+  {
+    name: "Karaganda",
+    country_code: "KZ",
+    state_code: "KAR",
+  },
+  {
+    name: "Kostanay",
+    country_code: "KZ",
+    state_code: "KUS",
+  },
+  {
+    name: "Kyzylorda",
+    country_code: "KZ",
+    state_code: "KZY",
+  },
+  {
+    name: "Mangystau",
+    country_code: "KZ",
+    state_code: "MAN",
+  },
+  {
+    name: "North Kazakhstan",
+    country_code: "KZ",
+    state_code: "SEV",
+  },
+  {
+    name: "Pavlodar",
+    country_code: "KZ",
+    state_code: "PAV",
+  },
+  {
+    name: "Turkestan",
+    country_code: "KZ",
+    state_code: "YUZ",
+  },
+  {
+    name: "West Kazakhstan",
+    country_code: "KZ",
+    state_code: "ZAP",
+  },
+  {
+    name: "Baringo",
+    country_code: "KE",
+    state_code: "01",
+  },
+  {
+    name: "Bomet",
+    country_code: "KE",
+    state_code: "02",
+  },
+  {
+    name: "Bungoma",
+    country_code: "KE",
+    state_code: "03",
+  },
+  {
+    name: "Busia",
+    country_code: "KE",
+    state_code: "04",
+  },
+  {
+    name: "Elgeyo-Marakwet",
+    country_code: "KE",
+    state_code: "05",
+  },
+  {
+    name: "Embu",
+    country_code: "KE",
+    state_code: "06",
+  },
+  {
+    name: "Garissa",
+    country_code: "KE",
+    state_code: "07",
+  },
+  {
+    name: "Homa Bay",
+    country_code: "KE",
+    state_code: "08",
+  },
+  {
+    name: "Isiolo",
+    country_code: "KE",
+    state_code: "09",
+  },
+  {
+    name: "Kajiado",
+    country_code: "KE",
+    state_code: "10",
+  },
+  {
+    name: "Kakamega",
+    country_code: "KE",
+    state_code: "11",
+  },
+  {
+    name: "Kericho",
+    country_code: "KE",
+    state_code: "12",
+  },
+  {
+    name: "Kiambu",
+    country_code: "KE",
+    state_code: "13",
+  },
+  {
+    name: "Kilifi",
+    country_code: "KE",
+    state_code: "14",
+  },
+  {
+    name: "Kirinyaga",
+    country_code: "KE",
+    state_code: "15",
+  },
+  {
+    name: "Kisii",
+    country_code: "KE",
+    state_code: "16",
+  },
+  {
+    name: "Kisumu",
+    country_code: "KE",
+    state_code: "17",
+  },
+  {
+    name: "Kitui",
+    country_code: "KE",
+    state_code: "18",
+  },
+  {
+    name: "Kwale",
+    country_code: "KE",
+    state_code: "19",
+  },
+  {
+    name: "Laikipia",
+    country_code: "KE",
+    state_code: "20",
+  },
+  {
+    name: "Lamu",
+    country_code: "KE",
+    state_code: "21",
+  },
+  {
+    name: "Machakos",
+    country_code: "KE",
+    state_code: "22",
+  },
+  {
+    name: "Makueni",
+    country_code: "KE",
+    state_code: "23",
+  },
+  {
+    name: "Mandera",
+    country_code: "KE",
+    state_code: "24",
+  },
+  {
+    name: "Marsabit",
+    country_code: "KE",
+    state_code: "25",
+  },
+  {
+    name: "Meru",
+    country_code: "KE",
+    state_code: "26",
+  },
+  {
+    name: "Migori",
+    country_code: "KE",
+    state_code: "27",
+  },
+  {
+    name: "Mombasa",
+    country_code: "KE",
+    state_code: "28",
+  },
+  {
+    name: "Murang'a",
+    country_code: "KE",
+    state_code: "29",
+  },
+  {
+    name: "Nairobi City",
+    country_code: "KE",
+    state_code: "30",
+  },
+  {
+    name: "Nakuru",
+    country_code: "KE",
+    state_code: "31",
+  },
+  {
+    name: "Nandi",
+    country_code: "KE",
+    state_code: "32",
+  },
+  {
+    name: "Narok",
+    country_code: "KE",
+    state_code: "33",
+  },
+  {
+    name: "Nyamira",
+    country_code: "KE",
+    state_code: "34",
+  },
+  {
+    name: "Nyandarua",
+    country_code: "KE",
+    state_code: "35",
+  },
+  {
+    name: "Nyeri",
+    country_code: "KE",
+    state_code: "36",
+  },
+  {
+    name: "Samburu",
+    country_code: "KE",
+    state_code: "37",
+  },
+  {
+    name: "Siaya",
+    country_code: "KE",
+    state_code: "38",
+  },
+  {
+    name: "Taita–Taveta",
+    country_code: "KE",
+    state_code: "39",
+  },
+  {
+    name: "Tana River",
+    country_code: "KE",
+    state_code: "40",
+  },
+  {
+    name: "Tharaka-Nithi",
+    country_code: "KE",
+    state_code: "41",
+  },
+  {
+    name: "Trans Nzoia",
+    country_code: "KE",
+    state_code: "42",
+  },
+  {
+    name: "Turkana",
+    country_code: "KE",
+    state_code: "43",
+  },
+  {
+    name: "Uasin Gishu",
+    country_code: "KE",
+    state_code: "44",
+  },
+  {
+    name: "Vihiga",
+    country_code: "KE",
+    state_code: "45",
+  },
+  {
+    name: "Wajir",
+    country_code: "KE",
+    state_code: "46",
+  },
+  {
+    name: "West Pokot",
+    country_code: "KE",
+    state_code: "47",
+  },
+  {
+    name: "Gilbert",
+    country_code: "KI",
+    state_code: "G",
+  },
+  {
+    name: "Line",
+    country_code: "KI",
+    state_code: "L",
+  },
+  {
+    name: "Phoenix",
+    country_code: "KI",
+    state_code: "P",
+  },
+  {
+    name: "Ferizaj",
+    country_code: "XK",
+    state_code: "XUF",
+  },
+  {
+    name: "Gjakove",
+    country_code: "XK",
+    state_code: "XDG",
+  },
+  {
+    name: "Gjilan",
+    country_code: "XK",
+    state_code: "XGJ",
+  },
+  {
+    name: "Mitrovica",
+    country_code: "XK",
+    state_code: "XKM",
+  },
+  {
+    name: "Peja",
+    country_code: "XK",
+    state_code: "PEJ",
+  },
+  {
+    name: "Pristina",
+    country_code: "XK",
+    state_code: "XPI",
+  },
+  {
+    name: "Prizren",
+    country_code: "XK",
+    state_code: "PRI",
+  },
+  {
+    name: "Al Ahmadi",
+    country_code: "KW",
+    state_code: "AH",
+  },
+  {
+    name: "Al Asimah",
+    country_code: "KW",
+    state_code: "KU",
+  },
+  {
+    name: "Al Farwaniyah",
+    country_code: "KW",
+    state_code: "FA",
+  },
+  {
+    name: "Al Jahra",
+    country_code: "KW",
+    state_code: "JA",
+  },
+  {
+    name: "Hawalli",
+    country_code: "KW",
+    state_code: "HA",
+  },
+  {
+    name: "Mubarak Al-Kabeer",
+    country_code: "KW",
+    state_code: "MU",
+  },
+  {
+    name: "Batken",
+    country_code: "KG",
+    state_code: "B",
+  },
+  {
+    name: "Bishkek",
+    country_code: "KG",
+    state_code: "GB",
+  },
+  {
+    name: "Chuy",
+    country_code: "KG",
+    state_code: "C",
+  },
+  {
+    name: "Issyk-Kul",
+    country_code: "KG",
+    state_code: "Y",
+  },
+  {
+    name: "Jalal-Abad",
+    country_code: "KG",
+    state_code: "J",
+  },
+  {
+    name: "Naryn",
+    country_code: "KG",
+    state_code: "N",
+  },
+  {
+    name: "Osh",
+    country_code: "KG",
+    state_code: "GO",
+  },
+  {
+    name: "Osh",
+    country_code: "KG",
+    state_code: "O",
+  },
+  {
+    name: "Talas",
+    country_code: "KG",
+    state_code: "T",
+  },
+  {
+    name: "Attapeu",
+    country_code: "LA",
+    state_code: "AT",
+  },
+  {
+    name: "Bokeo",
+    country_code: "LA",
+    state_code: "BK",
+  },
+  {
+    name: "Bolikhamsai",
+    country_code: "LA",
+    state_code: "BL",
+  },
+  {
+    name: "Champasak",
+    country_code: "LA",
+    state_code: "CH",
+  },
+  {
+    name: "Houaphanh",
+    country_code: "LA",
+    state_code: "HO",
+  },
+  {
+    name: "Khammouane",
+    country_code: "LA",
+    state_code: "KH",
+  },
+  {
+    name: "Luang Namtha",
+    country_code: "LA",
+    state_code: "LM",
+  },
+  {
+    name: "Luang Prabang",
+    country_code: "LA",
+    state_code: "LP",
+  },
+  {
+    name: "Oudomxay",
+    country_code: "LA",
+    state_code: "OU",
+  },
+  {
+    name: "Phongsaly",
+    country_code: "LA",
+    state_code: "PH",
+  },
+  {
+    name: "Sainyabuli",
+    country_code: "LA",
+    state_code: "XA",
+  },
+  {
+    name: "Salavan",
+    country_code: "LA",
+    state_code: "SL",
+  },
+  {
+    name: "Savannakhet",
+    country_code: "LA",
+    state_code: "SV",
+  },
+  {
+    name: "Sekong",
+    country_code: "LA",
+    state_code: "XE",
+  },
+  {
+    name: "Vientiane",
+    country_code: "LA",
+    state_code: "VI",
+  },
+  {
+    name: "Vientiane",
+    country_code: "LA",
+    state_code: "VT",
+  },
+  {
+    name: "Xaisomboun",
+    country_code: "LA",
+    state_code: "XS",
+  },
+  {
+    name: "Xiangkhouang",
+    country_code: "LA",
+    state_code: "XI",
+  },
+  {
+    name: "Ādaži",
+    country_code: "LV",
+    state_code: "011",
+  },
+  {
+    name: "Aizkraukle",
+    country_code: "LV",
+    state_code: "002",
+  },
+  {
+    name: "Alūksne",
+    country_code: "LV",
+    state_code: "007",
+  },
+  {
+    name: "Augšdaugava",
+    country_code: "LV",
+    state_code: "111",
+  },
+  {
+    name: "Balvi",
+    country_code: "LV",
+    state_code: "015",
+  },
+  {
+    name: "Bauska",
+    country_code: "LV",
+    state_code: "016",
+  },
+  {
+    name: "Cēsis",
+    country_code: "LV",
+    state_code: "022",
+  },
+  {
+    name: "Daugavpils",
+    country_code: "LV",
+    state_code: "DGV",
+  },
+  {
+    name: "Dienvidkurzemes",
+    country_code: "LV",
+    state_code: "112",
+  },
+  {
+    name: "Dobele",
+    country_code: "LV",
+    state_code: "026",
+  },
+  {
+    name: "Gulbene",
+    country_code: "LV",
+    state_code: "033",
+  },
+  {
+    name: "Jēkabpils",
+    country_code: "LV",
+    state_code: "042",
+  },
+  {
+    name: "Jelgava",
+    country_code: "LV",
+    state_code: "041",
+  },
+  {
+    name: "Jelgava",
+    country_code: "LV",
+    state_code: "JEL",
+  },
+  {
+    name: "Jūrmala",
+    country_code: "LV",
+    state_code: "JUR",
+  },
+  {
+    name: "Ķekava",
+    country_code: "LV",
+    state_code: "052",
+  },
+  {
+    name: "Krāslava",
+    country_code: "LV",
+    state_code: "047",
+  },
+  {
+    name: "Kuldīga",
+    country_code: "LV",
+    state_code: "050",
+  },
+  {
+    name: "Liepāja",
+    country_code: "LV",
+    state_code: "LPX",
+  },
+  {
+    name: "Limbaži",
+    country_code: "LV",
+    state_code: "054",
+  },
+  {
+    name: "Līvāni",
+    country_code: "LV",
+    state_code: "056",
+  },
+  {
+    name: "Ludza",
+    country_code: "LV",
+    state_code: "058",
+  },
+  {
+    name: "Madona",
+    country_code: "LV",
+    state_code: "059",
+  },
+  {
+    name: "Mārupe",
+    country_code: "LV",
+    state_code: "062",
+  },
+  {
+    name: "Ogre",
+    country_code: "LV",
+    state_code: "067",
+  },
+  {
+    name: "Olaine",
+    country_code: "LV",
+    state_code: "068",
+  },
+  {
+    name: "Preiļi",
+    country_code: "LV",
+    state_code: "073",
+  },
+  {
+    name: "Rēzekne",
+    country_code: "LV",
+    state_code: "REZ",
+  },
+  {
+    name: "Rēzekne",
+    country_code: "LV",
+    state_code: "077",
+  },
+  {
+    name: "Riga",
+    country_code: "LV",
+    state_code: "RIX",
+  },
+  {
+    name: "Ropaži",
+    country_code: "LV",
+    state_code: "080",
+  },
+  {
+    name: "Salaspils",
+    country_code: "LV",
+    state_code: "087",
+  },
+  {
+    name: "Saldus",
+    country_code: "LV",
+    state_code: "088",
+  },
+  {
+    name: "Saulkrasti",
+    country_code: "LV",
+    state_code: "089",
+  },
+  {
+    name: "Sigulda",
+    country_code: "LV",
+    state_code: "091",
+  },
+  {
+    name: "Smiltene",
+    country_code: "LV",
+    state_code: "094",
+  },
+  {
+    name: "Talsi",
+    country_code: "LV",
+    state_code: "097",
+  },
+  {
+    name: "Tukums",
+    country_code: "LV",
+    state_code: "099",
+  },
+  {
+    name: "Valka",
+    country_code: "LV",
+    state_code: "101",
+  },
+  {
+    name: "Valmiera",
+    country_code: "LV",
+    state_code: "113",
+  },
+  {
+    name: "Varakļāni",
+    country_code: "LV",
+    state_code: "102",
+  },
+  {
+    name: "Ventspils",
+    country_code: "LV",
+    state_code: "VEN",
+  },
+  {
+    name: "Ventspils",
+    country_code: "LV",
+    state_code: "106",
+  },
+  {
+    name: "Akkar",
+    country_code: "LB",
+    state_code: "AK",
+  },
+  {
+    name: "Baalbek-Hermel",
+    country_code: "LB",
+    state_code: "BH",
+  },
+  {
+    name: "Beirut",
+    country_code: "LB",
+    state_code: "BA",
+  },
+  {
+    name: "Beqaa",
+    country_code: "LB",
+    state_code: "BI",
+  },
+  {
+    name: "Mount Lebanon",
+    country_code: "LB",
+    state_code: "JL",
+  },
+  {
+    name: "Nabatieh",
+    country_code: "LB",
+    state_code: "NA",
+  },
+  {
+    name: "North",
+    country_code: "LB",
+    state_code: "AS",
+  },
+  {
+    name: "South",
+    country_code: "LB",
+    state_code: "JA",
+  },
+  {
+    name: "Berea",
+    country_code: "LS",
+    state_code: "D",
+  },
+  {
+    name: "Butha-Buthe",
+    country_code: "LS",
+    state_code: "B",
+  },
+  {
+    name: "Leribe",
+    country_code: "LS",
+    state_code: "C",
+  },
+  {
+    name: "Mafeteng",
+    country_code: "LS",
+    state_code: "E",
+  },
+  {
+    name: "Maseru",
+    country_code: "LS",
+    state_code: "A",
+  },
+  {
+    name: "Mohale's Hoek",
+    country_code: "LS",
+    state_code: "F",
+  },
+  {
+    name: "Mokhotlong",
+    country_code: "LS",
+    state_code: "J",
+  },
+  {
+    name: "Qacha's Nek",
+    country_code: "LS",
+    state_code: "H",
+  },
+  {
+    name: "Quthing",
+    country_code: "LS",
+    state_code: "G",
+  },
+  {
+    name: "Thaba-Tseka",
+    country_code: "LS",
+    state_code: "K",
+  },
+  {
+    name: "Bomi",
+    country_code: "LR",
+    state_code: "BM",
+  },
+  {
+    name: "Bong",
+    country_code: "LR",
+    state_code: "BG",
+  },
+  {
+    name: "Gbarpolu",
+    country_code: "LR",
+    state_code: "GP",
+  },
+  {
+    name: "Grand Bassa",
+    country_code: "LR",
+    state_code: "GB",
+  },
+  {
+    name: "Grand Cape Mount",
+    country_code: "LR",
+    state_code: "CM",
+  },
+  {
+    name: "Grand Gedeh",
+    country_code: "LR",
+    state_code: "GG",
+  },
+  {
+    name: "Grand Kru",
+    country_code: "LR",
+    state_code: "GK",
+  },
+  {
+    name: "Lofa",
+    country_code: "LR",
+    state_code: "LO",
+  },
+  {
+    name: "Margibi",
+    country_code: "LR",
+    state_code: "MG",
+  },
+  {
+    name: "Maryland",
+    country_code: "LR",
+    state_code: "MY",
+  },
+  {
+    name: "Montserrado",
+    country_code: "LR",
+    state_code: "MO",
+  },
+  {
+    name: "Nimba",
+    country_code: "LR",
+    state_code: "NI",
+  },
+  {
+    name: "River Cess",
+    country_code: "LR",
+    state_code: "RI",
+  },
+  {
+    name: "River Gee",
+    country_code: "LR",
+    state_code: "RG",
+  },
+  {
+    name: "Sinoe",
+    country_code: "LR",
+    state_code: "SI",
+  },
+  {
+    name: "Al Wahat",
+    country_code: "LY",
+    state_code: "WA",
+  },
+  {
+    name: "Benghazi",
+    country_code: "LY",
+    state_code: "BA",
+  },
+  {
+    name: "Derna",
+    country_code: "LY",
+    state_code: "DR",
+  },
+  {
+    name: "Ghat",
+    country_code: "LY",
+    state_code: "GT",
+  },
+  {
+    name: "Jabal al Akhdar",
+    country_code: "LY",
+    state_code: "JA",
+  },
+  {
+    name: "Jabal al Gharbi",
+    country_code: "LY",
+    state_code: "JG",
+  },
+  {
+    name: "Jafara",
+    country_code: "LY",
+    state_code: "JI",
+  },
+  {
+    name: "Jufra",
+    country_code: "LY",
+    state_code: "JU",
+  },
+  {
+    name: "Kufra",
+    country_code: "LY",
+    state_code: "KF",
+  },
+  {
+    name: "Marj",
+    country_code: "LY",
+    state_code: "MJ",
+  },
+  {
+    name: "Misrata",
+    country_code: "LY",
+    state_code: "MI",
+  },
+  {
+    name: "Murqub",
+    country_code: "LY",
+    state_code: "MB",
+  },
+  {
+    name: "Murzuq",
+    country_code: "LY",
+    state_code: "MQ",
+  },
+  {
+    name: "Nalut",
+    country_code: "LY",
+    state_code: "NL",
+  },
+  {
+    name: "Nuqat al Khams",
+    country_code: "LY",
+    state_code: "NQ",
+  },
+  {
+    name: "Sabha",
+    country_code: "LY",
+    state_code: "SB",
+  },
+  {
+    name: "Sirte",
+    country_code: "LY",
+    state_code: "SR",
+  },
+  {
+    name: "Tripoli",
+    country_code: "LY",
+    state_code: "TB",
+  },
+  {
+    name: "Wadi al Hayaa",
+    country_code: "LY",
+    state_code: "WD",
+  },
+  {
+    name: "Wadi al Shatii",
+    country_code: "LY",
+    state_code: "WS",
+  },
+  {
+    name: "Zawiya",
+    country_code: "LY",
+    state_code: "ZA",
+  },
+  {
+    name: "Balzers",
+    country_code: "LI",
+    state_code: "01",
+  },
+  {
+    name: "Eschen",
+    country_code: "LI",
+    state_code: "02",
+  },
+  {
+    name: "Gamprin",
+    country_code: "LI",
+    state_code: "03",
+  },
+  {
+    name: "Mauren",
+    country_code: "LI",
+    state_code: "04",
+  },
+  {
+    name: "Planken",
+    country_code: "LI",
+    state_code: "05",
+  },
+  {
+    name: "Ruggell",
+    country_code: "LI",
+    state_code: "06",
+  },
+  {
+    name: "Schaan",
+    country_code: "LI",
+    state_code: "07",
+  },
+  {
+    name: "Schellenberg",
+    country_code: "LI",
+    state_code: "08",
+  },
+  {
+    name: "Triesen",
+    country_code: "LI",
+    state_code: "09",
+  },
+  {
+    name: "Triesenberg",
+    country_code: "LI",
+    state_code: "10",
+  },
+  {
+    name: "Vaduz",
+    country_code: "LI",
+    state_code: "11",
+  },
+  {
+    name: "Akmenė",
+    country_code: "LT",
+    state_code: "01",
+  },
+  {
+    name: "Alytus",
+    country_code: "LT",
+    state_code: "03",
+  },
+  {
+    name: "Alytus",
+    country_code: "LT",
+    state_code: "AL",
+  },
+  {
+    name: "Alytus",
+    country_code: "LT",
+    state_code: "02",
+  },
+  {
+    name: "Anykščiai",
+    country_code: "LT",
+    state_code: "04",
+  },
+  {
+    name: "Birštonas",
+    country_code: "LT",
+    state_code: "05",
+  },
+  {
+    name: "Biržai",
+    country_code: "LT",
+    state_code: "06",
+  },
+  {
+    name: "Druskininkai",
+    country_code: "LT",
+    state_code: "07",
+  },
+  {
+    name: "Elektrėnai",
+    country_code: "LT",
+    state_code: "08",
+  },
+  {
+    name: "Ignalina",
+    country_code: "LT",
+    state_code: "09",
+  },
+  {
+    name: "Jonava",
+    country_code: "LT",
+    state_code: "10",
+  },
+  {
+    name: "Joniškis",
+    country_code: "LT",
+    state_code: "11",
+  },
+  {
+    name: "Jurbarkas",
+    country_code: "LT",
+    state_code: "12",
+  },
+  {
+    name: "Kaišiadorys",
+    country_code: "LT",
+    state_code: "13",
+  },
+  {
+    name: "Kalvarija",
+    country_code: "LT",
+    state_code: "14",
+  },
+  {
+    name: "Kaunas",
+    country_code: "LT",
+    state_code: "16",
+  },
+  {
+    name: "Kaunas",
+    country_code: "LT",
+    state_code: "KU",
+  },
+  {
+    name: "Kaunas",
+    country_code: "LT",
+    state_code: "15",
+  },
+  {
+    name: "Kazlų Rūda",
+    country_code: "LT",
+    state_code: "17",
+  },
+  {
+    name: "Kėdainiai",
+    country_code: "LT",
+    state_code: "18",
+  },
+  {
+    name: "Kelmė",
+    country_code: "LT",
+    state_code: "19",
+  },
+  {
+    name: "Klaipeda",
+    country_code: "LT",
+    state_code: "20",
+  },
+  {
+    name: "Klaipėda",
+    country_code: "LT",
+    state_code: "KL",
+  },
+  {
+    name: "Klaipėda",
+    country_code: "LT",
+    state_code: "21",
+  },
+  {
+    name: "Kretinga",
+    country_code: "LT",
+    state_code: "22",
+  },
+  {
+    name: "Kupiškis",
+    country_code: "LT",
+    state_code: "23",
+  },
+  {
+    name: "Lazdijai",
+    country_code: "LT",
+    state_code: "24",
+  },
+  {
+    name: "Marijampolė",
+    country_code: "LT",
+    state_code: "25",
+  },
+  {
+    name: "Marijampolė",
+    country_code: "LT",
+    state_code: "MR",
+  },
+  {
+    name: "Mažeikiai",
+    country_code: "LT",
+    state_code: "26",
+  },
+  {
+    name: "Molėtai",
+    country_code: "LT",
+    state_code: "27",
+  },
+  {
+    name: "Neringa",
+    country_code: "LT",
+    state_code: "28",
+  },
+  {
+    name: "Pagėgiai",
+    country_code: "LT",
+    state_code: "29",
+  },
+  {
+    name: "Pakruojis",
+    country_code: "LT",
+    state_code: "30",
+  },
+  {
+    name: "Palanga",
+    country_code: "LT",
+    state_code: "31",
+  },
+  {
+    name: "Panevėžys",
+    country_code: "LT",
+    state_code: "32",
+  },
+  {
+    name: "Panevėžys",
+    country_code: "LT",
+    state_code: "PN",
+  },
+  {
+    name: "Panevėžys",
+    country_code: "LT",
+    state_code: "33",
+  },
+  {
+    name: "Pasvalys",
+    country_code: "LT",
+    state_code: "34",
+  },
+  {
+    name: "Plungė",
+    country_code: "LT",
+    state_code: "35",
+  },
+  {
+    name: "Prienai",
+    country_code: "LT",
+    state_code: "36",
+  },
+  {
+    name: "Radviliškis",
+    country_code: "LT",
+    state_code: "37",
+  },
+  {
+    name: "Raseiniai",
+    country_code: "LT",
+    state_code: "38",
+  },
+  {
+    name: "Rietavas",
+    country_code: "LT",
+    state_code: "39",
+  },
+  {
+    name: "Rokiškis",
+    country_code: "LT",
+    state_code: "40",
+  },
+  {
+    name: "Šakiai",
+    country_code: "LT",
+    state_code: "41",
+  },
+  {
+    name: "Šalčininkai",
+    country_code: "LT",
+    state_code: "42",
+  },
+  {
+    name: "Šiauliai",
+    country_code: "LT",
+    state_code: "44",
+  },
+  {
+    name: "Šiauliai",
+    country_code: "LT",
+    state_code: "43",
+  },
+  {
+    name: "Šiauliai",
+    country_code: "LT",
+    state_code: "SA",
+  },
+  {
+    name: "Šilalė ",
+    country_code: "LT",
+    state_code: "45",
+  },
+  {
+    name: "Šilutė",
+    country_code: "LT",
+    state_code: "46",
+  },
+  {
+    name: "Širvintos",
+    country_code: "LT",
+    state_code: "47",
+  },
+  {
+    name: "Skuodas",
+    country_code: "LT",
+    state_code: "48",
+  },
+  {
+    name: "Švenčionys",
+    country_code: "LT",
+    state_code: "49",
+  },
+  {
+    name: "Tauragė",
+    country_code: "LT",
+    state_code: "TA",
+  },
+  {
+    name: "Tauragė",
+    country_code: "LT",
+    state_code: "50",
+  },
+  {
+    name: "Telšiai",
+    country_code: "LT",
+    state_code: "51",
+  },
+  {
+    name: "Telšiai",
+    country_code: "LT",
+    state_code: "TE",
+  },
+  {
+    name: "Trakai",
+    country_code: "LT",
+    state_code: "52",
+  },
+  {
+    name: "Ukmergė",
+    country_code: "LT",
+    state_code: "53",
+  },
+  {
+    name: "Utena",
+    country_code: "LT",
+    state_code: "54",
+  },
+  {
+    name: "Utena",
+    country_code: "LT",
+    state_code: "UT",
+  },
+  {
+    name: "Varėna",
+    country_code: "LT",
+    state_code: "55",
+  },
+  {
+    name: "Vilkaviškis",
+    country_code: "LT",
+    state_code: "56",
+  },
+  {
+    name: "Vilnius",
+    country_code: "LT",
+    state_code: "VL",
+  },
+  {
+    name: "Vilnius",
+    country_code: "LT",
+    state_code: "57",
+  },
+  {
+    name: "Vilnius",
+    country_code: "LT",
+    state_code: "58",
+  },
+  {
+    name: "Visaginas",
+    country_code: "LT",
+    state_code: "59",
+  },
+  {
+    name: "Zarasai",
+    country_code: "LT",
+    state_code: "60",
+  },
+  {
+    name: "Capellen",
+    country_code: "LU",
+    state_code: "CA",
+  },
+  {
+    name: "Clervaux",
+    country_code: "LU",
+    state_code: "CL",
+  },
+  {
+    name: "Diekirch",
+    country_code: "LU",
+    state_code: "DI",
+  },
+  {
+    name: "Echternach",
+    country_code: "LU",
+    state_code: "EC",
+  },
+  {
+    name: "Esch-sur-Alzette",
+    country_code: "LU",
+    state_code: "ES",
+  },
+  {
+    name: "Grevenmacher",
+    country_code: "LU",
+    state_code: "G",
+  },
+  {
+    name: "Luxembourg ",
+    country_code: "LU",
+    state_code: "L",
+  },
+  {
+    name: "Mersch",
+    country_code: "LU",
+    state_code: "ME",
+  },
+  {
+    name: "Redange",
+    country_code: "LU",
+    state_code: "RD",
+  },
+  {
+    name: "Remich",
+    country_code: "LU",
+    state_code: "RM",
+  },
+  {
+    name: "Vianden",
+    country_code: "LU",
+    state_code: "VD",
+  },
+  {
+    name: "Wiltz",
+    country_code: "LU",
+    state_code: "WI",
+  },
+  {
+    name: "Antananarivo",
+    country_code: "MG",
+    state_code: "T",
+  },
+  {
+    name: "Antsiranana",
+    country_code: "MG",
+    state_code: "D",
+  },
+  {
+    name: "Fianarantsoa",
+    country_code: "MG",
+    state_code: "F",
+  },
+  {
+    name: "Mahajanga",
+    country_code: "MG",
+    state_code: "M",
+  },
+  {
+    name: "Toamasina",
+    country_code: "MG",
+    state_code: "A",
+  },
+  {
+    name: "Toliara",
+    country_code: "MG",
+    state_code: "U",
+  },
+  {
+    name: "Balaka",
+    country_code: "MW",
+    state_code: "BA",
+  },
+  {
+    name: "Blantyre",
+    country_code: "MW",
+    state_code: "BL",
+  },
+  {
+    name: "Central",
+    country_code: "MW",
+    state_code: "C",
+  },
+  {
+    name: "Chikwawa",
+    country_code: "MW",
+    state_code: "CK",
+  },
+  {
+    name: "Chiradzulu",
+    country_code: "MW",
+    state_code: "CR",
+  },
+  {
+    name: "Chitipa",
+    country_code: "MW",
+    state_code: "CT",
+  },
+  {
+    name: "Dedza",
+    country_code: "MW",
+    state_code: "DE",
+  },
+  {
+    name: "Dowa",
+    country_code: "MW",
+    state_code: "DO",
+  },
+  {
+    name: "Karonga",
+    country_code: "MW",
+    state_code: "KR",
+  },
+  {
+    name: "Kasungu",
+    country_code: "MW",
+    state_code: "KS",
+  },
+  {
+    name: "Likoma",
+    country_code: "MW",
+    state_code: "LK",
+  },
+  {
+    name: "Lilongwe",
+    country_code: "MW",
+    state_code: "LI",
+  },
+  {
+    name: "Machinga",
+    country_code: "MW",
+    state_code: "MH",
+  },
+  {
+    name: "Mangochi",
+    country_code: "MW",
+    state_code: "MG",
+  },
+  {
+    name: "Mchinji",
+    country_code: "MW",
+    state_code: "MC",
+  },
+  {
+    name: "Mulanje",
+    country_code: "MW",
+    state_code: "MU",
+  },
+  {
+    name: "Mwanza",
+    country_code: "MW",
+    state_code: "MW",
+  },
+  {
+    name: "Mzimba",
+    country_code: "MW",
+    state_code: "MZ",
+  },
+  {
+    name: "Neno",
+    country_code: "MW",
+    state_code: "NE",
+  },
+  {
+    name: "Nkhata Bay",
+    country_code: "MW",
+    state_code: "NB",
+  },
+  {
+    name: "Nkhotakota",
+    country_code: "MW",
+    state_code: "NK",
+  },
+  {
+    name: "Northern",
+    country_code: "MW",
+    state_code: "N",
+  },
+  {
+    name: "Nsanje",
+    country_code: "MW",
+    state_code: "NS",
+  },
+  {
+    name: "Ntcheu",
+    country_code: "MW",
+    state_code: "NU",
+  },
+  {
+    name: "Ntchisi",
+    country_code: "MW",
+    state_code: "NI",
+  },
+  {
+    name: "Phalombe",
+    country_code: "MW",
+    state_code: "PH",
+  },
+  {
+    name: "Rumphi",
+    country_code: "MW",
+    state_code: "RU",
+  },
+  {
+    name: "Salima",
+    country_code: "MW",
+    state_code: "SA",
+  },
+  {
+    name: "Southern",
+    country_code: "MW",
+    state_code: "S",
+  },
+  {
+    name: "Thyolo",
+    country_code: "MW",
+    state_code: "TH",
+  },
+  {
+    name: "Zomba",
+    country_code: "MW",
+    state_code: "ZO",
+  },
+  {
+    name: "Johor",
+    country_code: "MY",
+    state_code: "01",
+  },
+  {
+    name: "Kedah",
+    country_code: "MY",
+    state_code: "02",
+  },
+  {
+    name: "Kelantan",
+    country_code: "MY",
+    state_code: "03",
+  },
+  {
+    name: "Kuala Lumpur",
+    country_code: "MY",
+    state_code: "14",
+  },
+  {
+    name: "Labuan",
+    country_code: "MY",
+    state_code: "15",
+  },
+  {
+    name: "Malacca",
+    country_code: "MY",
+    state_code: "04",
+  },
+  {
+    name: "Negeri Sembilan",
+    country_code: "MY",
+    state_code: "05",
+  },
+  {
+    name: "Pahang",
+    country_code: "MY",
+    state_code: "06",
+  },
+  {
+    name: "Penang",
+    country_code: "MY",
+    state_code: "07",
+  },
+  {
+    name: "Perak",
+    country_code: "MY",
+    state_code: "08",
+  },
+  {
+    name: "Perlis",
+    country_code: "MY",
+    state_code: "09",
+  },
+  {
+    name: "Putrajaya",
+    country_code: "MY",
+    state_code: "16",
+  },
+  {
+    name: "Sabah",
+    country_code: "MY",
+    state_code: "12",
+  },
+  {
+    name: "Sarawak",
+    country_code: "MY",
+    state_code: "13",
+  },
+  {
+    name: "Selangor",
+    country_code: "MY",
+    state_code: "10",
+  },
+  {
+    name: "Terengganu",
+    country_code: "MY",
+    state_code: "11",
+  },
+  {
+    name: "Addu",
+    country_code: "MV",
+    state_code: "01",
+  },
+  {
+    name: "Alif Alif",
+    country_code: "MV",
+    state_code: "02",
+  },
+  {
+    name: "Alif Dhaal",
+    country_code: "MV",
+    state_code: "00",
+  },
+  {
+    name: "Central",
+    country_code: "MV",
+    state_code: "CE",
+  },
+  {
+    name: "Dhaalu",
+    country_code: "MV",
+    state_code: "17",
+  },
+  {
+    name: "Faafu",
+    country_code: "MV",
+    state_code: "14",
+  },
+  {
+    name: "Gaafu Alif",
+    country_code: "MV",
+    state_code: "27",
+  },
+  {
+    name: "Gaafu Dhaalu",
+    country_code: "MV",
+    state_code: "28",
+  },
+  {
+    name: "Gnaviyani",
+    country_code: "MV",
+    state_code: "29",
+  },
+  {
+    name: "Haa Alif",
+    country_code: "MV",
+    state_code: "07",
+  },
+  {
+    name: "Haa Dhaalu",
+    country_code: "MV",
+    state_code: "23",
+  },
+  {
+    name: "Kaafu",
+    country_code: "MV",
+    state_code: "26",
+  },
+  {
+    name: "Laamu",
+    country_code: "MV",
+    state_code: "05",
+  },
+  {
+    name: "Lhaviyani",
+    country_code: "MV",
+    state_code: "03",
+  },
+  {
+    name: "Malé",
+    country_code: "MV",
+    state_code: "MLE",
+  },
+  {
+    name: "Meemu",
+    country_code: "MV",
+    state_code: "12",
+  },
+  {
+    name: "Noonu",
+    country_code: "MV",
+    state_code: "25",
+  },
+  {
+    name: "North Central",
+    country_code: "MV",
+    state_code: "NC",
+  },
+  {
+    name: "Raa",
+    country_code: "MV",
+    state_code: "13",
+  },
+  {
+    name: "Shaviyani",
+    country_code: "MV",
+    state_code: "24",
+  },
+  {
+    name: "South",
+    country_code: "MV",
+    state_code: "SU",
+  },
+  {
+    name: "South Central",
+    country_code: "MV",
+    state_code: "SC",
+  },
+  {
+    name: "Thaa",
+    country_code: "MV",
+    state_code: "08",
+  },
+  {
+    name: "Upper South",
+    country_code: "MV",
+    state_code: "US",
+  },
+  {
+    name: "Vaavu",
+    country_code: "MV",
+    state_code: "04",
+  },
+  {
+    name: "Bamako",
+    country_code: "ML",
+    state_code: "BKO",
+  },
+  {
+    name: "Gao",
+    country_code: "ML",
+    state_code: "7",
+  },
+  {
+    name: "Kayes",
+    country_code: "ML",
+    state_code: "1",
+  },
+  {
+    name: "Kidal",
+    country_code: "ML",
+    state_code: "8",
+  },
+  {
+    name: "Koulikoro",
+    country_code: "ML",
+    state_code: "2",
+  },
+  {
+    name: "Ménaka",
+    country_code: "ML",
+    state_code: "9",
+  },
+  {
+    name: "Mopti",
+    country_code: "ML",
+    state_code: "5",
+  },
+  {
+    name: "Ségou",
+    country_code: "ML",
+    state_code: "4",
+  },
+  {
+    name: "Sikasso",
+    country_code: "ML",
+    state_code: "3",
+  },
+  {
+    name: "Taoudénit",
+    country_code: "ML",
+    state_code: "10",
+  },
+  {
+    name: "Tombouctou",
+    country_code: "ML",
+    state_code: "6",
+  },
+  {
+    name: "Attard",
+    country_code: "MT",
+    state_code: "01",
+  },
+  {
+    name: "Balzan",
+    country_code: "MT",
+    state_code: "02",
+  },
+  {
+    name: "Birgu",
+    country_code: "MT",
+    state_code: "03",
+  },
+  {
+    name: "Birkirkara",
+    country_code: "MT",
+    state_code: "04",
+  },
+  {
+    name: "Birżebbuġa",
+    country_code: "MT",
+    state_code: "05",
+  },
+  {
+    name: "Cospicua",
+    country_code: "MT",
+    state_code: "06",
+  },
+  {
+    name: "Dingli",
+    country_code: "MT",
+    state_code: "07",
+  },
+  {
+    name: "Fgura",
+    country_code: "MT",
+    state_code: "08",
+  },
+  {
+    name: "Floriana",
+    country_code: "MT",
+    state_code: "09",
+  },
+  {
+    name: "Fontana",
+    country_code: "MT",
+    state_code: "10",
+  },
+  {
+    name: "Għajnsielem",
+    country_code: "MT",
+    state_code: "13",
+  },
+  {
+    name: "Għarb",
+    country_code: "MT",
+    state_code: "14",
+  },
+  {
+    name: "Għargħur",
+    country_code: "MT",
+    state_code: "15",
+  },
+  {
+    name: "Għasri",
+    country_code: "MT",
+    state_code: "16",
+  },
+  {
+    name: "Għaxaq",
+    country_code: "MT",
+    state_code: "17",
+  },
+  {
+    name: "Gudja",
+    country_code: "MT",
+    state_code: "11",
+  },
+  {
+    name: "Gżira",
+    country_code: "MT",
+    state_code: "12",
+  },
+  {
+    name: "Ħamrun",
+    country_code: "MT",
+    state_code: "18",
+  },
+  {
+    name: "Iklin",
+    country_code: "MT",
+    state_code: "19",
+  },
+  {
+    name: "Kalkara",
+    country_code: "MT",
+    state_code: "21",
+  },
+  {
+    name: "Kerċem",
+    country_code: "MT",
+    state_code: "22",
+  },
+  {
+    name: "Kirkop",
+    country_code: "MT",
+    state_code: "23",
+  },
+  {
+    name: "Lija",
+    country_code: "MT",
+    state_code: "24",
+  },
+  {
+    name: "Luqa",
+    country_code: "MT",
+    state_code: "25",
+  },
+  {
+    name: "Marsa",
+    country_code: "MT",
+    state_code: "26",
+  },
+  {
+    name: "Marsaskala",
+    country_code: "MT",
+    state_code: "27",
+  },
+  {
+    name: "Marsaxlokk",
+    country_code: "MT",
+    state_code: "28",
+  },
+  {
+    name: "Mdina",
+    country_code: "MT",
+    state_code: "29",
+  },
+  {
+    name: "Mellieħa",
+    country_code: "MT",
+    state_code: "30",
+  },
+  {
+    name: "Mġarr",
+    country_code: "MT",
+    state_code: "31",
+  },
+  {
+    name: "Mosta",
+    country_code: "MT",
+    state_code: "32",
+  },
+  {
+    name: "Mqabba",
+    country_code: "MT",
+    state_code: "33",
+  },
+  {
+    name: "Msida",
+    country_code: "MT",
+    state_code: "34",
+  },
+  {
+    name: "Mtarfa",
+    country_code: "MT",
+    state_code: "35",
+  },
+  {
+    name: "Munxar",
+    country_code: "MT",
+    state_code: "36",
+  },
+  {
+    name: "Nadur",
+    country_code: "MT",
+    state_code: "37",
+  },
+  {
+    name: "Naxxar",
+    country_code: "MT",
+    state_code: "38",
+  },
+  {
+    name: "Paola",
+    country_code: "MT",
+    state_code: "39",
+  },
+  {
+    name: "Pembroke",
+    country_code: "MT",
+    state_code: "40",
+  },
+  {
+    name: "Pietà",
+    country_code: "MT",
+    state_code: "41",
+  },
+  {
+    name: "Qala",
+    country_code: "MT",
+    state_code: "42",
+  },
+  {
+    name: "Qormi",
+    country_code: "MT",
+    state_code: "43",
+  },
+  {
+    name: "Qrendi",
+    country_code: "MT",
+    state_code: "44",
+  },
+  {
+    name: "Rabat",
+    country_code: "MT",
+    state_code: "46",
+  },
+  {
+    name: "San Ġwann",
+    country_code: "MT",
+    state_code: "49",
+  },
+  {
+    name: "San Lawrenz",
+    country_code: "MT",
+    state_code: "50",
+  },
+  {
+    name: "Sannat",
+    country_code: "MT",
+    state_code: "52",
+  },
+  {
+    name: "Santa Luċija",
+    country_code: "MT",
+    state_code: "53",
+  },
+  {
+    name: "Santa Venera",
+    country_code: "MT",
+    state_code: "54",
+  },
+  {
+    name: "Senglea",
+    country_code: "MT",
+    state_code: "20",
+  },
+  {
+    name: "Siġġiewi",
+    country_code: "MT",
+    state_code: "55",
+  },
+  {
+    name: "Sliema",
+    country_code: "MT",
+    state_code: "56",
+  },
+  {
+    name: "St. Julian's",
+    country_code: "MT",
+    state_code: "48",
+  },
+  {
+    name: "St. Paul's Bay",
+    country_code: "MT",
+    state_code: "51",
+  },
+  {
+    name: "Swieqi",
+    country_code: "MT",
+    state_code: "57",
+  },
+  {
+    name: "Ta' Xbiex",
+    country_code: "MT",
+    state_code: "58",
+  },
+  {
+    name: "Tarxien",
+    country_code: "MT",
+    state_code: "59",
+  },
+  {
+    name: "Valletta",
+    country_code: "MT",
+    state_code: "60",
+  },
+  {
+    name: "Victoria",
+    country_code: "MT",
+    state_code: "45",
+  },
+  {
+    name: "Xagħra",
+    country_code: "MT",
+    state_code: "61",
+  },
+  {
+    name: "Xewkija",
+    country_code: "MT",
+    state_code: "62",
+  },
+  {
+    name: "Xgħajra",
+    country_code: "MT",
+    state_code: "63",
+  },
+  {
+    name: "Żabbar",
+    country_code: "MT",
+    state_code: "64",
+  },
+  {
+    name: "Żebbuġ Gozo",
+    country_code: "MT",
+    state_code: "65",
+  },
+  {
+    name: "Żebbuġ Malta",
+    country_code: "MT",
+    state_code: "66",
+  },
+  {
+    name: "Żejtun",
+    country_code: "MT",
+    state_code: "67",
+  },
+  {
+    name: "Żurrieq",
+    country_code: "MT",
+    state_code: "68",
+  },
+  {
+    name: "Ayre",
+    country_code: "IM",
+    state_code: "01",
+  },
+  {
+    name: "Garff",
+    country_code: "IM",
+    state_code: "02",
+  },
+  {
+    name: "Glenfaba",
+    country_code: "IM",
+    state_code: "03",
+  },
+  {
+    name: "Michael",
+    country_code: "IM",
+    state_code: "04",
+  },
+  {
+    name: "Middle",
+    country_code: "IM",
+    state_code: "05",
+  },
+  {
+    name: "Rushen",
+    country_code: "IM",
+    state_code: "06",
+  },
+  {
+    name: "Ralik",
+    country_code: "MH",
+    state_code: "L",
+  },
+  {
+    name: "Ratak",
+    country_code: "MH",
+    state_code: "T",
+  },
+  {
+    name: "Fort-de-France",
+    country_code: "MQ",
+    state_code: "01",
+  },
+  {
+    name: "La Trinité",
+    country_code: "MQ",
+    state_code: "02",
+  },
+  {
+    name: "Le Marin",
+    country_code: "MQ",
+    state_code: "03",
+  },
+  {
+    name: "Saint-Pierre",
+    country_code: "MQ",
+    state_code: "04",
+  },
+  {
+    name: "Adrar",
+    country_code: "MR",
+    state_code: "07",
+  },
+  {
+    name: "Assaba",
+    country_code: "MR",
+    state_code: "03",
+  },
+  {
+    name: "Brakna",
+    country_code: "MR",
+    state_code: "05",
+  },
+  {
+    name: "Dakhlet Nouadhibou",
+    country_code: "MR",
+    state_code: "08",
+  },
+  {
+    name: "Gorgol",
+    country_code: "MR",
+    state_code: "04",
+  },
+  {
+    name: "Guidimaka",
+    country_code: "MR",
+    state_code: "10",
+  },
+  {
+    name: "Hodh Ech Chargui",
+    country_code: "MR",
+    state_code: "01",
+  },
+  {
+    name: "Hodh El Gharbi",
+    country_code: "MR",
+    state_code: "02",
+  },
+  {
+    name: "Inchiri",
+    country_code: "MR",
+    state_code: "12",
+  },
+  {
+    name: "Nouakchott-Nord",
+    country_code: "MR",
+    state_code: "14",
+  },
+  {
+    name: "Nouakchott-Ouest",
+    country_code: "MR",
+    state_code: "13",
+  },
+  {
+    name: "Nouakchott-Sud",
+    country_code: "MR",
+    state_code: "15",
+  },
+  {
+    name: "Tagant",
+    country_code: "MR",
+    state_code: "09",
+  },
+  {
+    name: "Tiris Zemmour",
+    country_code: "MR",
+    state_code: "11",
+  },
+  {
+    name: "Trarza",
+    country_code: "MR",
+    state_code: "06",
+  },
+  {
+    name: "Agalega Islands",
+    country_code: "MU",
+    state_code: "AG",
+  },
+  {
+    name: "Black River",
+    country_code: "MU",
+    state_code: "BL",
+  },
+  {
+    name: "Flacq",
+    country_code: "MU",
+    state_code: "FL",
+  },
+  {
+    name: "Grand Port",
+    country_code: "MU",
+    state_code: "GP",
+  },
+  {
+    name: "Moka",
+    country_code: "MU",
+    state_code: "MO",
+  },
+  {
+    name: "Pamplemousses",
+    country_code: "MU",
+    state_code: "PA",
+  },
+  {
+    name: "Plaines Wilhems",
+    country_code: "MU",
+    state_code: "PW",
+  },
+  {
+    name: "Port Louis",
+    country_code: "MU",
+    state_code: "PL",
+  },
+  {
+    name: "Rivière du Rempart",
+    country_code: "MU",
+    state_code: "RR",
+  },
+  {
+    name: "Rodrigues Island",
+    country_code: "MU",
+    state_code: "RO",
+  },
+  {
+    name: "Saint Brandon Islands",
+    country_code: "MU",
+    state_code: "CC",
+  },
+  {
+    name: "Savanne",
+    country_code: "MU",
+    state_code: "SA",
+  },
+  {
+    name: "Acoua",
+    country_code: "YT",
+    state_code: "14",
+  },
+  {
+    name: "Bandraboua",
+    country_code: "YT",
+    state_code: "16",
+  },
+  {
+    name: "Bandrélé",
+    country_code: "YT",
+    state_code: "05",
+  },
+  {
+    name: "Boueni",
+    country_code: "YT",
+    state_code: "07",
+  },
+  {
+    name: "Chiconi",
+    country_code: "YT",
+    state_code: "11",
+  },
+  {
+    name: "Chirongui",
+    country_code: "YT",
+    state_code: "08",
+  },
+  {
+    name: "Dembeni",
+    country_code: "YT",
+    state_code: "04",
+  },
+  {
+    name: "Dzaoudzi",
+    country_code: "YT",
+    state_code: "01",
+  },
+  {
+    name: "Kani Keli",
+    country_code: "YT",
+    state_code: "06",
+  },
+  {
+    name: "Koungou",
+    country_code: "YT",
+    state_code: "17",
+  },
+  {
+    name: "M'Tsangamouji",
+    country_code: "YT",
+    state_code: "13",
+  },
+  {
+    name: "Mamoudzou",
+    country_code: "YT",
+    state_code: "03",
+  },
+  {
+    name: "Mtsamboro",
+    country_code: "YT",
+    state_code: "15",
+  },
+  {
+    name: "Ouangani",
+    country_code: "YT",
+    state_code: "10",
+  },
+  {
+    name: "Pamandzi",
+    country_code: "YT",
+    state_code: "02",
+  },
+  {
+    name: "Sada",
+    country_code: "YT",
+    state_code: "09",
+  },
+  {
+    name: "Tsingoni",
+    country_code: "YT",
+    state_code: "12",
+  },
+  {
+    name: "Aguascalientes",
+    country_code: "MX",
+    state_code: "AGU",
+  },
+  {
+    name: "Baja California",
+    country_code: "MX",
+    state_code: "BCN",
+  },
+  {
+    name: "Baja California Sur",
+    country_code: "MX",
+    state_code: "BCS",
+  },
+  {
+    name: "Campeche",
+    country_code: "MX",
+    state_code: "CAM",
+  },
+  {
+    name: "Chiapas",
+    country_code: "MX",
+    state_code: "CHP",
+  },
+  {
+    name: "Chihuahua",
+    country_code: "MX",
+    state_code: "CHH",
+  },
+  {
+    name: "Ciudad de México",
+    country_code: "MX",
+    state_code: "CMX",
+  },
+  {
+    name: "Coahuila de Zaragoza",
+    country_code: "MX",
+    state_code: "COA",
+  },
+  {
+    name: "Colima",
+    country_code: "MX",
+    state_code: "COL",
+  },
+  {
+    name: "Durango",
+    country_code: "MX",
+    state_code: "DUR",
+  },
+  {
+    name: "Estado de México",
+    country_code: "MX",
+    state_code: "MEX",
+  },
+  {
+    name: "Guanajuato",
+    country_code: "MX",
+    state_code: "GUA",
+  },
+  {
+    name: "Guerrero",
+    country_code: "MX",
+    state_code: "GRO",
+  },
+  {
+    name: "Hidalgo",
+    country_code: "MX",
+    state_code: "HID",
+  },
+  {
+    name: "Jalisco",
+    country_code: "MX",
+    state_code: "JAL",
+  },
+  {
+    name: "Michoacán de Ocampo",
+    country_code: "MX",
+    state_code: "MIC",
+  },
+  {
+    name: "Morelos",
+    country_code: "MX",
+    state_code: "MOR",
+  },
+  {
+    name: "Nayarit",
+    country_code: "MX",
+    state_code: "NAY",
+  },
+  {
+    name: "Nuevo León",
+    country_code: "MX",
+    state_code: "NLE",
+  },
+  {
+    name: "Oaxaca",
+    country_code: "MX",
+    state_code: "OAX",
+  },
+  {
+    name: "Puebla",
+    country_code: "MX",
+    state_code: "PUE",
+  },
+  {
+    name: "Querétaro",
+    country_code: "MX",
+    state_code: "QUE",
+  },
+  {
+    name: "Quintana Roo",
+    country_code: "MX",
+    state_code: "ROO",
+  },
+  {
+    name: "San Luis Potosí",
+    country_code: "MX",
+    state_code: "SLP",
+  },
+  {
+    name: "Sinaloa",
+    country_code: "MX",
+    state_code: "SIN",
+  },
+  {
+    name: "Sonora",
+    country_code: "MX",
+    state_code: "SON",
+  },
+  {
+    name: "Tabasco",
+    country_code: "MX",
+    state_code: "TAB",
+  },
+  {
+    name: "Tamaulipas",
+    country_code: "MX",
+    state_code: "TAM",
+  },
+  {
+    name: "Tlaxcala",
+    country_code: "MX",
+    state_code: "TLA",
+  },
+  {
+    name: "Veracruz de Ignacio de la Llave",
+    country_code: "MX",
+    state_code: "VER",
+  },
+  {
+    name: "Yucatán",
+    country_code: "MX",
+    state_code: "YUC",
+  },
+  {
+    name: "Zacatecas",
+    country_code: "MX",
+    state_code: "ZAC",
+  },
+  {
+    name: "Chuuk",
+    country_code: "FM",
+    state_code: "TRK",
+  },
+  {
+    name: "Kosrae",
+    country_code: "FM",
+    state_code: "KSA",
+  },
+  {
+    name: "Pohnpei",
+    country_code: "FM",
+    state_code: "PNI",
+  },
+  {
+    name: "Yap",
+    country_code: "FM",
+    state_code: "YAP",
+  },
+  {
+    name: "Anenii Noi",
+    country_code: "MD",
+    state_code: "AN",
+  },
+  {
+    name: "Bălți",
+    country_code: "MD",
+    state_code: "BA",
+  },
+  {
+    name: "Basarabeasca",
+    country_code: "MD",
+    state_code: "BS",
+  },
+  {
+    name: "Bender",
+    country_code: "MD",
+    state_code: "BD",
+  },
+  {
+    name: "Briceni",
+    country_code: "MD",
+    state_code: "BR",
+  },
+  {
+    name: "Cahul",
+    country_code: "MD",
+    state_code: "CA",
+  },
+  {
+    name: "Călărași",
+    country_code: "MD",
+    state_code: "CL",
+  },
+  {
+    name: "Cantemir",
+    country_code: "MD",
+    state_code: "CT",
+  },
+  {
+    name: "Căușeni",
+    country_code: "MD",
+    state_code: "CS",
+  },
+  {
+    name: "Chișinău",
+    country_code: "MD",
+    state_code: "CU",
+  },
+  {
+    name: "Cimișlia",
+    country_code: "MD",
+    state_code: "CM",
+  },
+  {
+    name: "Criuleni",
+    country_code: "MD",
+    state_code: "CR",
+  },
+  {
+    name: "Dondușeni",
+    country_code: "MD",
+    state_code: "DO",
+  },
+  {
+    name: "Drochia",
+    country_code: "MD",
+    state_code: "DR",
+  },
+  {
+    name: "Dubăsari",
+    country_code: "MD",
+    state_code: "DU",
+  },
+  {
+    name: "Edineț",
+    country_code: "MD",
+    state_code: "ED",
+  },
+  {
+    name: "Fălești",
+    country_code: "MD",
+    state_code: "FA",
+  },
+  {
+    name: "Florești",
+    country_code: "MD",
+    state_code: "FL",
+  },
+  {
+    name: "Gagauzia",
+    country_code: "MD",
+    state_code: "GA",
+  },
+  {
+    name: "Glodeni",
+    country_code: "MD",
+    state_code: "GL",
+  },
+  {
+    name: "Hîncești",
+    country_code: "MD",
+    state_code: "HI",
+  },
+  {
+    name: "Ialoveni",
+    country_code: "MD",
+    state_code: "IA",
+  },
+  {
+    name: "Nisporeni",
+    country_code: "MD",
+    state_code: "NI",
+  },
+  {
+    name: "Ocnița",
+    country_code: "MD",
+    state_code: "OC",
+  },
+  {
+    name: "Orhei",
+    country_code: "MD",
+    state_code: "OR",
+  },
+  {
+    name: "Rezina",
+    country_code: "MD",
+    state_code: "RE",
+  },
+  {
+    name: "Rîșcani",
+    country_code: "MD",
+    state_code: "RI",
+  },
+  {
+    name: "Sîngerei",
+    country_code: "MD",
+    state_code: "SI",
+  },
+  {
+    name: "Șoldănești",
+    country_code: "MD",
+    state_code: "SD",
+  },
+  {
+    name: "Soroca",
+    country_code: "MD",
+    state_code: "SO",
+  },
+  {
+    name: "Ștefan Vodă",
+    country_code: "MD",
+    state_code: "SV",
+  },
+  {
+    name: "Strășeni",
+    country_code: "MD",
+    state_code: "ST",
+  },
+  {
+    name: "Taraclia",
+    country_code: "MD",
+    state_code: "TA",
+  },
+  {
+    name: "Telenești",
+    country_code: "MD",
+    state_code: "TE",
+  },
+  {
+    name: "Transnistria",
+    country_code: "MD",
+    state_code: "SN",
+  },
+  {
+    name: "Ungheni",
+    country_code: "MD",
+    state_code: "UN",
+  },
+  {
+    name: "La Colle",
+    country_code: "MC",
+    state_code: "CL",
+  },
+  {
+    name: "La Condamine",
+    country_code: "MC",
+    state_code: "CO",
+  },
+  {
+    name: "Moneghetti",
+    country_code: "MC",
+    state_code: "MG",
+  },
+  {
+    name: "Arkhangai",
+    country_code: "MN",
+    state_code: "073",
+  },
+  {
+    name: "Bayan-Ölgii",
+    country_code: "MN",
+    state_code: "071",
+  },
+  {
+    name: "Bayankhongor",
+    country_code: "MN",
+    state_code: "069",
+  },
+  {
+    name: "Bulgan",
+    country_code: "MN",
+    state_code: "067",
+  },
+  {
+    name: "Darkhan-Uul",
+    country_code: "MN",
+    state_code: "037",
+  },
+  {
+    name: "Dornod",
+    country_code: "MN",
+    state_code: "061",
+  },
+  {
+    name: "Dornogovi",
+    country_code: "MN",
+    state_code: "063",
+  },
+  {
+    name: "Dundgovi",
+    country_code: "MN",
+    state_code: "059",
+  },
+  {
+    name: "Govi-Altai",
+    country_code: "MN",
+    state_code: "065",
+  },
+  {
+    name: "Govisümber",
+    country_code: "MN",
+    state_code: "064",
+  },
+  {
+    name: "Khentii",
+    country_code: "MN",
+    state_code: "039",
+  },
+  {
+    name: "Khovd",
+    country_code: "MN",
+    state_code: "043",
+  },
+  {
+    name: "Khövsgöl",
+    country_code: "MN",
+    state_code: "041",
+  },
+  {
+    name: "Ömnögovi",
+    country_code: "MN",
+    state_code: "053",
+  },
+  {
+    name: "Orkhon",
+    country_code: "MN",
+    state_code: "035",
+  },
+  {
+    name: "Övörkhangai",
+    country_code: "MN",
+    state_code: "055",
+  },
+  {
+    name: "Selenge",
+    country_code: "MN",
+    state_code: "049",
+  },
+  {
+    name: "Sükhbaatar",
+    country_code: "MN",
+    state_code: "051",
+  },
+  {
+    name: "Töv",
+    country_code: "MN",
+    state_code: "047",
+  },
+  {
+    name: "Uvs",
+    country_code: "MN",
+    state_code: "046",
+  },
+  {
+    name: "Zavkhan",
+    country_code: "MN",
+    state_code: "057",
+  },
+  {
+    name: "Andrijevica",
+    country_code: "ME",
+    state_code: "01",
+  },
+  {
+    name: "Bar",
+    country_code: "ME",
+    state_code: "02",
+  },
+  {
+    name: "Berane",
+    country_code: "ME",
+    state_code: "03",
+  },
+  {
+    name: "Bijelo Polje",
+    country_code: "ME",
+    state_code: "04",
+  },
+  {
+    name: "Budva",
+    country_code: "ME",
+    state_code: "05",
+  },
+  {
+    name: "Danilovgrad",
+    country_code: "ME",
+    state_code: "07",
+  },
+  {
+    name: "Gusinje",
+    country_code: "ME",
+    state_code: "22",
+  },
+  {
+    name: "Kolašin",
+    country_code: "ME",
+    state_code: "09",
+  },
+  {
+    name: "Kotor",
+    country_code: "ME",
+    state_code: "10",
+  },
+  {
+    name: "Mojkovac",
+    country_code: "ME",
+    state_code: "11",
+  },
+  {
+    name: "Nikšić",
+    country_code: "ME",
+    state_code: "12",
+  },
+  {
+    name: "Old Royal Capital Cetinje",
+    country_code: "ME",
+    state_code: "06",
+  },
+  {
+    name: "Petnjica",
+    country_code: "ME",
+    state_code: "23",
+  },
+  {
+    name: "Plav",
+    country_code: "ME",
+    state_code: "13",
+  },
+  {
+    name: "Pljevlja",
+    country_code: "ME",
+    state_code: "14",
+  },
+  {
+    name: "Plužine",
+    country_code: "ME",
+    state_code: "15",
+  },
+  {
+    name: "Podgorica",
+    country_code: "ME",
+    state_code: "16",
+  },
+  {
+    name: "Rožaje",
+    country_code: "ME",
+    state_code: "17",
+  },
+  {
+    name: "Šavnik",
+    country_code: "ME",
+    state_code: "18",
+  },
+  {
+    name: "Tivat",
+    country_code: "ME",
+    state_code: "19",
+  },
+  {
+    name: "Ulcinj",
+    country_code: "ME",
+    state_code: "20",
+  },
+  {
+    name: "Žabljak",
+    country_code: "ME",
+    state_code: "21",
+  },
+  {
+    name: "Saint Anthony",
+    country_code: "MS",
+    state_code: "03",
+  },
+  {
+    name: "Saint Georges",
+    country_code: "MS",
+    state_code: "02",
+  },
+  {
+    name: "Saint Peter",
+    country_code: "MS",
+    state_code: "01",
+  },
+  {
+    name: "Agadir-Ida-Ou-Tanane",
+    country_code: "MA",
+    state_code: "AGD",
+  },
+  {
+    name: "Al Haouz",
+    country_code: "MA",
+    state_code: "HAO",
+  },
+  {
+    name: "Al Hoceïma",
+    country_code: "MA",
+    state_code: "HOC",
+  },
+  {
+    name: "Aousserd (EH)",
+    country_code: "MA",
+    state_code: "AOU",
+  },
+  {
+    name: "Assa-Zag (EH-partial)",
+    country_code: "MA",
+    state_code: "ASZ",
+  },
+  {
+    name: "Azilal",
+    country_code: "MA",
+    state_code: "AZI",
+  },
+  {
+    name: "Béni Mellal",
+    country_code: "MA",
+    state_code: "BEM",
+  },
+  {
+    name: "Béni Mellal-Khénifra",
+    country_code: "MA",
+    state_code: "05",
+  },
+  {
+    name: "Benslimane",
+    country_code: "MA",
+    state_code: "BES",
+  },
+  {
+    name: "Berkane",
+    country_code: "MA",
+    state_code: "BER",
+  },
+  {
+    name: "Berrechid",
+    country_code: "MA",
+    state_code: "BRR",
+  },
+  {
+    name: "Boujdour (EH)",
+    country_code: "MA",
+    state_code: "BOD",
+  },
+  {
+    name: "Boulemane",
+    country_code: "MA",
+    state_code: "BOM",
+  },
+  {
+    name: "Casablanca",
+    country_code: "MA",
+    state_code: "CAS",
+  },
+  {
+    name: "Casablanca-Settat",
+    country_code: "MA",
+    state_code: "06",
+  },
+  {
+    name: "Chefchaouen",
+    country_code: "MA",
+    state_code: "CHE",
+  },
+  {
+    name: "Chichaoua",
+    country_code: "MA",
+    state_code: "CHI",
+  },
+  {
+    name: "Chtouka-Ait Baha",
+    country_code: "MA",
+    state_code: "CHT",
+  },
+  {
+    name: "Dakhla-Oued Ed-Dahab (EH)",
+    country_code: "MA",
+    state_code: "12",
+  },
+  {
+    name: "Drâa-Tafilalet",
+    country_code: "MA",
+    state_code: "08",
+  },
+  {
+    name: "Driouch",
+    country_code: "MA",
+    state_code: "DRI",
+  },
+  {
+    name: "El Hajeb",
+    country_code: "MA",
+    state_code: "HAJ",
+  },
+  {
+    name: "El Jadida",
+    country_code: "MA",
+    state_code: "JDI",
+  },
+  {
+    name: "El Kelâa des Sraghna",
+    country_code: "MA",
+    state_code: "KES",
+  },
+  {
+    name: "Errachidia",
+    country_code: "MA",
+    state_code: "ERR",
+  },
+  {
+    name: "Es-Semara (EH-partial)",
+    country_code: "MA",
+    state_code: "ESM",
+  },
+  {
+    name: "Essaouira",
+    country_code: "MA",
+    state_code: "ESI",
+  },
+  {
+    name: "Fahs-Anjra",
+    country_code: "MA",
+    state_code: "FAH",
+  },
+  {
+    name: "Fès",
+    country_code: "MA",
+    state_code: "FES",
+  },
+  {
+    name: "Fès-Meknès",
+    country_code: "MA",
+    state_code: "03",
+  },
+  {
+    name: "Figuig",
+    country_code: "MA",
+    state_code: "FIG",
+  },
+  {
+    name: "Fquih Ben Salah",
+    country_code: "MA",
+    state_code: "FQH",
+  },
+  {
+    name: "Guelmim",
+    country_code: "MA",
+    state_code: "GUE",
+  },
+  {
+    name: "Guelmim-Oued Noun (EH-partial)",
+    country_code: "MA",
+    state_code: "10",
+  },
+  {
+    name: "Guercif",
+    country_code: "MA",
+    state_code: "GUF",
+  },
+  {
+    name: "Ifrane",
+    country_code: "MA",
+    state_code: "IFR",
+  },
+  {
+    name: "Inezgane-Ait Melloul",
+    country_code: "MA",
+    state_code: "INE",
+  },
+  {
+    name: "Jerada",
+    country_code: "MA",
+    state_code: "JRA",
+  },
+  {
+    name: "Kénitra",
+    country_code: "MA",
+    state_code: "KEN",
+  },
+  {
+    name: "Khémisset",
+    country_code: "MA",
+    state_code: "KHE",
+  },
+  {
+    name: "Khénifra",
+    country_code: "MA",
+    state_code: "KHN",
+  },
+  {
+    name: "Khouribga",
+    country_code: "MA",
+    state_code: "KHO",
+  },
+  {
+    name: "L'Oriental",
+    country_code: "MA",
+    state_code: "02",
+  },
+  {
+    name: "Laâyoune (EH)",
+    country_code: "MA",
+    state_code: "LAA",
+  },
+  {
+    name: "Laâyoune-Sakia El Hamra (EH-partial)",
+    country_code: "MA",
+    state_code: "11",
+  },
+  {
+    name: "Larache",
+    country_code: "MA",
+    state_code: "LAR",
+  },
+  {
+    name: "M’diq-Fnideq",
+    country_code: "MA",
+    state_code: "MDF",
+  },
+  {
+    name: "Marrakech",
+    country_code: "MA",
+    state_code: "MAR",
+  },
+  {
+    name: "Marrakesh-Safi",
+    country_code: "MA",
+    state_code: "07",
+  },
+  {
+    name: "Médiouna",
+    country_code: "MA",
+    state_code: "MED",
+  },
+  {
+    name: "Meknès",
+    country_code: "MA",
+    state_code: "MEK",
+  },
+  {
+    name: "Midelt",
+    country_code: "MA",
+    state_code: "MID",
+  },
+  {
+    name: "Mohammadia",
+    country_code: "MA",
+    state_code: "MOH",
+  },
+  {
+    name: "Moulay Yacoub",
+    country_code: "MA",
+    state_code: "MOU",
+  },
+  {
+    name: "Nador",
+    country_code: "MA",
+    state_code: "NAD",
+  },
+  {
+    name: "Nouaceur",
+    country_code: "MA",
+    state_code: "NOU",
+  },
+  {
+    name: "Ouarzazate",
+    country_code: "MA",
+    state_code: "OUA",
+  },
+  {
+    name: "Oued Ed-Dahab (EH)",
+    country_code: "MA",
+    state_code: "OUD",
+  },
+  {
+    name: "Ouezzane",
+    country_code: "MA",
+    state_code: "OUZ",
+  },
+  {
+    name: "Oujda-Angad",
+    country_code: "MA",
+    state_code: "OUJ",
+  },
+  {
+    name: "Rabat",
+    country_code: "MA",
+    state_code: "RAB",
+  },
+  {
+    name: "Rabat-Salé-Kénitra",
+    country_code: "MA",
+    state_code: "04",
+  },
+  {
+    name: "Rehamna",
+    country_code: "MA",
+    state_code: "REH",
+  },
+  {
+    name: "Safi",
+    country_code: "MA",
+    state_code: "SAF",
+  },
+  {
+    name: "Salé",
+    country_code: "MA",
+    state_code: "SAL",
+  },
+  {
+    name: "Sefrou",
+    country_code: "MA",
+    state_code: "SEF",
+  },
+  {
+    name: "Settat",
+    country_code: "MA",
+    state_code: "SET",
+  },
+  {
+    name: "Sidi Bennour",
+    country_code: "MA",
+    state_code: "SIB",
+  },
+  {
+    name: "Sidi Ifni",
+    country_code: "MA",
+    state_code: "SIF",
+  },
+  {
+    name: "Sidi Kacem",
+    country_code: "MA",
+    state_code: "SIK",
+  },
+  {
+    name: "Sidi Slimane",
+    country_code: "MA",
+    state_code: "SIL",
+  },
+  {
+    name: "Skhirate-Témara",
+    country_code: "MA",
+    state_code: "SKH",
+  },
+  {
+    name: "Souss-Massa",
+    country_code: "MA",
+    state_code: "09",
+  },
+  {
+    name: "Tan-Tan (EH-partial)",
+    country_code: "MA",
+    state_code: "TNT",
+  },
+  {
+    name: "Tanger-Assilah",
+    country_code: "MA",
+    state_code: "TNG",
+  },
+  {
+    name: "Tanger-Tétouan-Al Hoceïma",
+    country_code: "MA",
+    state_code: "01",
+  },
+  {
+    name: "Taounate",
+    country_code: "MA",
+    state_code: "TAO",
+  },
+  {
+    name: "Taourirt",
+    country_code: "MA",
+    state_code: "TAI",
+  },
+  {
+    name: "Tarfaya (EH-partial)",
+    country_code: "MA",
+    state_code: "TAF",
+  },
+  {
+    name: "Taroudannt",
+    country_code: "MA",
+    state_code: "TAR",
+  },
+  {
+    name: "Tata",
+    country_code: "MA",
+    state_code: "TAT",
+  },
+  {
+    name: "Taza",
+    country_code: "MA",
+    state_code: "TAZ",
+  },
+  {
+    name: "Tétouan",
+    country_code: "MA",
+    state_code: "TET",
+  },
+  {
+    name: "Tinghir",
+    country_code: "MA",
+    state_code: "TIN",
+  },
+  {
+    name: "Tiznit",
+    country_code: "MA",
+    state_code: "TIZ",
+  },
+  {
+    name: "Youssoufia",
+    country_code: "MA",
+    state_code: "YUS",
+  },
+  {
+    name: "Zagora",
+    country_code: "MA",
+    state_code: "ZAG",
+  },
+  {
+    name: "Cabo Delgado",
+    country_code: "MZ",
+    state_code: "P",
+  },
+  {
+    name: "Gaza",
+    country_code: "MZ",
+    state_code: "G",
+  },
+  {
+    name: "Inhambane",
+    country_code: "MZ",
+    state_code: "I",
+  },
+  {
+    name: "Manica",
+    country_code: "MZ",
+    state_code: "B",
+  },
+  {
+    name: "Maputo",
+    country_code: "MZ",
+    state_code: "L",
+  },
+  {
+    name: "Maputo",
+    country_code: "MZ",
+    state_code: "MPM",
+  },
+  {
+    name: "Nampula",
+    country_code: "MZ",
+    state_code: "N",
+  },
+  {
+    name: "Niassa",
+    country_code: "MZ",
+    state_code: "A",
+  },
+  {
+    name: "Sofala",
+    country_code: "MZ",
+    state_code: "S",
+  },
+  {
+    name: "Tete",
+    country_code: "MZ",
+    state_code: "T",
+  },
+  {
+    name: "Zambezia",
+    country_code: "MZ",
+    state_code: "Q",
+  },
+  {
+    name: "Ayeyarwady",
+    country_code: "MM",
+    state_code: "07",
+  },
+  {
+    name: "Bago",
+    country_code: "MM",
+    state_code: "02",
+  },
+  {
+    name: "Chin",
+    country_code: "MM",
+    state_code: "14",
+  },
+  {
+    name: "Kachin",
+    country_code: "MM",
+    state_code: "11",
+  },
+  {
+    name: "Kayah",
+    country_code: "MM",
+    state_code: "12",
+  },
+  {
+    name: "Kayin",
+    country_code: "MM",
+    state_code: "13",
+  },
+  {
+    name: "Magway",
+    country_code: "MM",
+    state_code: "03",
+  },
+  {
+    name: "Mandalay",
+    country_code: "MM",
+    state_code: "04",
+  },
+  {
+    name: "Mon State",
+    country_code: "MM",
+    state_code: "15",
+  },
+  {
+    name: "Naypyidaw",
+    country_code: "MM",
+    state_code: "18",
+  },
+  {
+    name: "Rakhine",
+    country_code: "MM",
+    state_code: "16",
+  },
+  {
+    name: "Sagaing",
+    country_code: "MM",
+    state_code: "01",
+  },
+  {
+    name: "Shan",
+    country_code: "MM",
+    state_code: "17",
+  },
+  {
+    name: "Tanintharyi",
+    country_code: "MM",
+    state_code: "05",
+  },
+  {
+    name: "Yangon",
+    country_code: "MM",
+    state_code: "06",
+  },
+  {
+    name: "Erongo",
+    country_code: "NA",
+    state_code: "ER",
+  },
+  {
+    name: "Hardap",
+    country_code: "NA",
+    state_code: "HA",
+  },
+  {
+    name: "Karas",
+    country_code: "NA",
+    state_code: "KA",
+  },
+  {
+    name: "Kavango East",
+    country_code: "NA",
+    state_code: "KE",
+  },
+  {
+    name: "Kavango West",
+    country_code: "NA",
+    state_code: "KW",
+  },
+  {
+    name: "Khomas",
+    country_code: "NA",
+    state_code: "KH",
+  },
+  {
+    name: "Kunene",
+    country_code: "NA",
+    state_code: "KU",
+  },
+  {
+    name: "Ohangwena",
+    country_code: "NA",
+    state_code: "OW",
+  },
+  {
+    name: "Omaheke",
+    country_code: "NA",
+    state_code: "OH",
+  },
+  {
+    name: "Omusati",
+    country_code: "NA",
+    state_code: "OS",
+  },
+  {
+    name: "Oshana",
+    country_code: "NA",
+    state_code: "ON",
+  },
+  {
+    name: "Oshikoto",
+    country_code: "NA",
+    state_code: "OT",
+  },
+  {
+    name: "Otjozondjupa",
+    country_code: "NA",
+    state_code: "OD",
+  },
+  {
+    name: "Zambezi",
+    country_code: "NA",
+    state_code: "CA",
+  },
+  {
+    name: "Aiwo",
+    country_code: "NR",
+    state_code: "01",
+  },
+  {
+    name: "Anabar",
+    country_code: "NR",
+    state_code: "02",
+  },
+  {
+    name: "Anetan",
+    country_code: "NR",
+    state_code: "03",
+  },
+  {
+    name: "Anibare",
+    country_code: "NR",
+    state_code: "04",
+  },
+  {
+    name: "Baiti",
+    country_code: "NR",
+    state_code: "05",
+  },
+  {
+    name: "Boe",
+    country_code: "NR",
+    state_code: "06",
+  },
+  {
+    name: "Buada",
+    country_code: "NR",
+    state_code: "07",
+  },
+  {
+    name: "Denigomodu",
+    country_code: "NR",
+    state_code: "08",
+  },
+  {
+    name: "Ewa",
+    country_code: "NR",
+    state_code: "09",
+  },
+  {
+    name: "Ijuw",
+    country_code: "NR",
+    state_code: "10",
+  },
+  {
+    name: "Meneng",
+    country_code: "NR",
+    state_code: "11",
+  },
+  {
+    name: "Nibok",
+    country_code: "NR",
+    state_code: "12",
+  },
+  {
+    name: "Uaboe",
+    country_code: "NR",
+    state_code: "13",
+  },
+  {
+    name: "Yaren",
+    country_code: "NR",
+    state_code: "14",
+  },
+  {
+    name: "Bagmati",
+    country_code: "NP",
+    state_code: "P3",
+  },
+  {
+    name: "Gandaki",
+    country_code: "NP",
+    state_code: "P4",
+  },
+  {
+    name: "Karnali",
+    country_code: "NP",
+    state_code: "P6",
+  },
+  {
+    name: "Koshi",
+    country_code: "NP",
+    state_code: "P1",
+  },
+  {
+    name: "Lumbini",
+    country_code: "NP",
+    state_code: "P5",
+  },
+  {
+    name: "Madhesh",
+    country_code: "NP",
+    state_code: "P2",
+  },
+  {
+    name: "Sudurpashchim",
+    country_code: "NP",
+    state_code: "P7",
+  },
+  {
+    name: "Drenthe",
+    country_code: "NL",
+    state_code: "DR",
+  },
+  {
+    name: "Flevoland",
+    country_code: "NL",
+    state_code: "FL",
+  },
+  {
+    name: "Friesland",
+    country_code: "NL",
+    state_code: "FR",
+  },
+  {
+    name: "Gelderland",
+    country_code: "NL",
+    state_code: "GE",
+  },
+  {
+    name: "Groningen",
+    country_code: "NL",
+    state_code: "GR",
+  },
+  {
+    name: "Limburg",
+    country_code: "NL",
+    state_code: "LI",
+  },
+  {
+    name: "North Brabant",
+    country_code: "NL",
+    state_code: "NB",
+  },
+  {
+    name: "North Holland",
+    country_code: "NL",
+    state_code: "NH",
+  },
+  {
+    name: "Overijssel",
+    country_code: "NL",
+    state_code: "OV",
+  },
+  {
+    name: "South Holland",
+    country_code: "NL",
+    state_code: "ZH",
+  },
+  {
+    name: "Utrecht",
+    country_code: "NL",
+    state_code: "UT",
+  },
+  {
+    name: "Zeeland",
+    country_code: "NL",
+    state_code: "ZE",
+  },
+  {
+    name: "Loyalty Islands Province",
+    country_code: "NC",
+    state_code: "03",
+  },
+  {
+    name: "North Province",
+    country_code: "NC",
+    state_code: "02",
+  },
+  {
+    name: "South Province",
+    country_code: "NC",
+    state_code: "01",
+  },
+  {
+    name: "Auckland",
+    country_code: "NZ",
+    state_code: "AUK",
+  },
+  {
+    name: "Bay of Plenty",
+    country_code: "NZ",
+    state_code: "BOP",
+  },
+  {
+    name: "Canterbury",
+    country_code: "NZ",
+    state_code: "CAN",
+  },
+  {
+    name: "Chatham Islands",
+    country_code: "NZ",
+    state_code: "CIT",
+  },
+  {
+    name: "Gisborne",
+    country_code: "NZ",
+    state_code: "GIS",
+  },
+  {
+    name: "Hawke's Bay",
+    country_code: "NZ",
+    state_code: "HKB",
+  },
+  {
+    name: "Manawatu-Wanganui",
+    country_code: "NZ",
+    state_code: "MWT",
+  },
+  {
+    name: "Marlborough",
+    country_code: "NZ",
+    state_code: "MBH",
+  },
+  {
+    name: "Nelson",
+    country_code: "NZ",
+    state_code: "NSN",
+  },
+  {
+    name: "Northland",
+    country_code: "NZ",
+    state_code: "NTL",
+  },
+  {
+    name: "Otago",
+    country_code: "NZ",
+    state_code: "OTA",
+  },
+  {
+    name: "Southland",
+    country_code: "NZ",
+    state_code: "STL",
+  },
+  {
+    name: "Taranaki",
+    country_code: "NZ",
+    state_code: "TKI",
+  },
+  {
+    name: "Tasman",
+    country_code: "NZ",
+    state_code: "TAS",
+  },
+  {
+    name: "Waikato",
+    country_code: "NZ",
+    state_code: "WKO",
+  },
+  {
+    name: "Wellington",
+    country_code: "NZ",
+    state_code: "WGN",
+  },
+  {
+    name: "West Coast",
+    country_code: "NZ",
+    state_code: "WTC",
+  },
+  {
+    name: "Boaco",
+    country_code: "NI",
+    state_code: "BO",
+  },
+  {
+    name: "Carazo",
+    country_code: "NI",
+    state_code: "CA",
+  },
+  {
+    name: "Chinandega",
+    country_code: "NI",
+    state_code: "CI",
+  },
+  {
+    name: "Chontales",
+    country_code: "NI",
+    state_code: "CO",
+  },
+  {
+    name: "Estelí",
+    country_code: "NI",
+    state_code: "ES",
+  },
+  {
+    name: "Granada",
+    country_code: "NI",
+    state_code: "GR",
+  },
+  {
+    name: "Jinotega",
+    country_code: "NI",
+    state_code: "JI",
+  },
+  {
+    name: "León",
+    country_code: "NI",
+    state_code: "LE",
+  },
+  {
+    name: "Madriz",
+    country_code: "NI",
+    state_code: "MD",
+  },
+  {
+    name: "Managua",
+    country_code: "NI",
+    state_code: "MN",
+  },
+  {
+    name: "Masaya",
+    country_code: "NI",
+    state_code: "MS",
+  },
+  {
+    name: "Matagalpa",
+    country_code: "NI",
+    state_code: "MT",
+  },
+  {
+    name: "North Caribbean Coast",
+    country_code: "NI",
+    state_code: "AN",
+  },
+  {
+    name: "Nueva Segovia",
+    country_code: "NI",
+    state_code: "NS",
+  },
+  {
+    name: "Río San Juan",
+    country_code: "NI",
+    state_code: "SJ",
+  },
+  {
+    name: "Rivas",
+    country_code: "NI",
+    state_code: "RI",
+  },
+  {
+    name: "South Caribbean Coast",
+    country_code: "NI",
+    state_code: "AS",
+  },
+  {
+    name: "Agadez",
+    country_code: "NE",
+    state_code: "1",
+  },
+  {
+    name: "Diffa",
+    country_code: "NE",
+    state_code: "2",
+  },
+  {
+    name: "Dosso",
+    country_code: "NE",
+    state_code: "3",
+  },
+  {
+    name: "Maradi",
+    country_code: "NE",
+    state_code: "4",
+  },
+  {
+    name: "Tahoua",
+    country_code: "NE",
+    state_code: "5",
+  },
+  {
+    name: "Tillabéri",
+    country_code: "NE",
+    state_code: "6",
+  },
+  {
+    name: "Zinder",
+    country_code: "NE",
+    state_code: "7",
+  },
+  {
+    name: "Abia",
+    country_code: "NG",
+    state_code: "AB",
+  },
+  {
+    name: "Abuja Federal Capital Territory",
+    country_code: "NG",
+    state_code: "FC",
+  },
+  {
+    name: "Adamawa",
+    country_code: "NG",
+    state_code: "AD",
+  },
+  {
+    name: "Akwa Ibom",
+    country_code: "NG",
+    state_code: "AK",
+  },
+  {
+    name: "Anambra",
+    country_code: "NG",
+    state_code: "AN",
+  },
+  {
+    name: "Bauchi",
+    country_code: "NG",
+    state_code: "BA",
+  },
+  {
+    name: "Bayelsa",
+    country_code: "NG",
+    state_code: "BY",
+  },
+  {
+    name: "Benue",
+    country_code: "NG",
+    state_code: "BE",
+  },
+  {
+    name: "Borno",
+    country_code: "NG",
+    state_code: "BO",
+  },
+  {
+    name: "Cross River",
+    country_code: "NG",
+    state_code: "CR",
+  },
+  {
+    name: "Delta",
+    country_code: "NG",
+    state_code: "DE",
+  },
+  {
+    name: "Ebonyi",
+    country_code: "NG",
+    state_code: "EB",
+  },
+  {
+    name: "Edo",
+    country_code: "NG",
+    state_code: "ED",
+  },
+  {
+    name: "Ekiti",
+    country_code: "NG",
+    state_code: "EK",
+  },
+  {
+    name: "Enugu",
+    country_code: "NG",
+    state_code: "EN",
+  },
+  {
+    name: "Gombe",
+    country_code: "NG",
+    state_code: "GO",
+  },
+  {
+    name: "Imo",
+    country_code: "NG",
+    state_code: "IM",
+  },
+  {
+    name: "Jigawa",
+    country_code: "NG",
+    state_code: "JI",
+  },
+  {
+    name: "Kaduna",
+    country_code: "NG",
+    state_code: "KD",
+  },
+  {
+    name: "Kano",
+    country_code: "NG",
+    state_code: "KN",
+  },
+  {
+    name: "Katsina",
+    country_code: "NG",
+    state_code: "KT",
+  },
+  {
+    name: "Kebbi",
+    country_code: "NG",
+    state_code: "KE",
+  },
+  {
+    name: "Kogi",
+    country_code: "NG",
+    state_code: "KO",
+  },
+  {
+    name: "Kwara",
+    country_code: "NG",
+    state_code: "KW",
+  },
+  {
+    name: "Lagos",
+    country_code: "NG",
+    state_code: "LA",
+  },
+  {
+    name: "Nasarawa",
+    country_code: "NG",
+    state_code: "NA",
+  },
+  {
+    name: "Niger",
+    country_code: "NG",
+    state_code: "NI",
+  },
+  {
+    name: "Ogun",
+    country_code: "NG",
+    state_code: "OG",
+  },
+  {
+    name: "Ondo",
+    country_code: "NG",
+    state_code: "ON",
+  },
+  {
+    name: "Osun",
+    country_code: "NG",
+    state_code: "OS",
+  },
+  {
+    name: "Oyo",
+    country_code: "NG",
+    state_code: "OY",
+  },
+  {
+    name: "Plateau",
+    country_code: "NG",
+    state_code: "PL",
+  },
+  {
+    name: "Rivers",
+    country_code: "NG",
+    state_code: "RI",
+  },
+  {
+    name: "Sokoto",
+    country_code: "NG",
+    state_code: "SO",
+  },
+  {
+    name: "Taraba",
+    country_code: "NG",
+    state_code: "TA",
+  },
+  {
+    name: "Yobe",
+    country_code: "NG",
+    state_code: "YO",
+  },
+  {
+    name: "Zamfara",
+    country_code: "NG",
+    state_code: "ZA",
+  },
+  {
+    name: "Alofi North",
+    country_code: "NU",
+    state_code: "14",
+  },
+  {
+    name: "Alofi South",
+    country_code: "NU",
+    state_code: "13",
+  },
+  {
+    name: "Avatele",
+    country_code: "NU",
+    state_code: "11",
+  },
+  {
+    name: "Hakupu",
+    country_code: "NU",
+    state_code: "09",
+  },
+  {
+    name: "Hikutavake",
+    country_code: "NU",
+    state_code: "04",
+  },
+  {
+    name: "Lakepa",
+    country_code: "NU",
+    state_code: "07",
+  },
+  {
+    name: "Liku",
+    country_code: "NU",
+    state_code: "08",
+  },
+  {
+    name: "Makefu",
+    country_code: "NU",
+    state_code: "01",
+  },
+  {
+    name: "Mutalau",
+    country_code: "NU",
+    state_code: "06",
+  },
+  {
+    name: "Namukulu",
+    country_code: "NU",
+    state_code: "03",
+  },
+  {
+    name: "Tamakautoga",
+    country_code: "NU",
+    state_code: "12",
+  },
+  {
+    name: "Toi",
+    country_code: "NU",
+    state_code: "05",
+  },
+  {
+    name: "Tuapa",
+    country_code: "NU",
+    state_code: "02",
+  },
+  {
+    name: "Vaiea",
+    country_code: "NU",
+    state_code: "10",
+  },
+  {
+    name: "Chagang",
+    country_code: "KP",
+    state_code: "04",
+  },
+  {
+    name: "Kangwon",
+    country_code: "KP",
+    state_code: "07",
+  },
+  {
+    name: "North Hamgyong",
+    country_code: "KP",
+    state_code: "09",
+  },
+  {
+    name: "North Hwanghae",
+    country_code: "KP",
+    state_code: "06",
+  },
+  {
+    name: "North Pyongan",
+    country_code: "KP",
+    state_code: "03",
+  },
+  {
+    name: "Pyongyang",
+    country_code: "KP",
+    state_code: "01",
+  },
+  {
+    name: "Rason",
+    country_code: "KP",
+    state_code: "13",
+  },
+  {
+    name: "Ryanggang",
+    country_code: "KP",
+    state_code: "10",
+  },
+  {
+    name: "South Hamgyong",
+    country_code: "KP",
+    state_code: "08",
+  },
+  {
+    name: "South Hwanghae",
+    country_code: "KP",
+    state_code: "05",
+  },
+  {
+    name: "South Pyongan",
+    country_code: "KP",
+    state_code: "02",
+  },
+  {
+    name: "Aerodrom",
+    country_code: "MK",
+    state_code: "01",
+  },
+  {
+    name: "Aračinovo",
+    country_code: "MK",
+    state_code: "02",
+  },
+  {
+    name: "Berovo",
+    country_code: "MK",
+    state_code: "03",
+  },
+  {
+    name: "Bitola",
+    country_code: "MK",
+    state_code: "04",
+  },
+  {
+    name: "Bogdanci",
+    country_code: "MK",
+    state_code: "05",
+  },
+  {
+    name: "Bogovinje",
+    country_code: "MK",
+    state_code: "06",
+  },
+  {
+    name: "Bosilovo",
+    country_code: "MK",
+    state_code: "07",
+  },
+  {
+    name: "Brvenica",
+    country_code: "MK",
+    state_code: "08",
+  },
+  {
+    name: "Butel",
+    country_code: "MK",
+    state_code: "09",
+  },
+  {
+    name: "Čair",
+    country_code: "MK",
+    state_code: "79",
+  },
+  {
+    name: "Čaška",
+    country_code: "MK",
+    state_code: "80",
+  },
+  {
+    name: "Centar",
+    country_code: "MK",
+    state_code: "77",
+  },
+  {
+    name: "Centar Župa",
+    country_code: "MK",
+    state_code: "78",
+  },
+  {
+    name: "Češinovo-Obleševo",
+    country_code: "MK",
+    state_code: "81",
+  },
+  {
+    name: "Čučer-Sandevo",
+    country_code: "MK",
+    state_code: "82",
+  },
+  {
+    name: "Debarca",
+    country_code: "MK",
+    state_code: "22",
+  },
+  {
+    name: "Delčevo",
+    country_code: "MK",
+    state_code: "23",
+  },
+  {
+    name: "Demir Hisar",
+    country_code: "MK",
+    state_code: "25",
+  },
+  {
+    name: "Demir Kapija",
+    country_code: "MK",
+    state_code: "24",
+  },
+  {
+    name: "Dojran",
+    country_code: "MK",
+    state_code: "26",
+  },
+  {
+    name: "Dolneni",
+    country_code: "MK",
+    state_code: "27",
+  },
+  {
+    name: "Drugovo",
+    country_code: "MK",
+    state_code: "28",
+  },
+  {
+    name: "Gazi Baba",
+    country_code: "MK",
+    state_code: "17",
+  },
+  {
+    name: "Gevgelija",
+    country_code: "MK",
+    state_code: "18",
+  },
+  {
+    name: "Gjorče Petrov",
+    country_code: "MK",
+    state_code: "29",
+  },
+  {
+    name: "Gostivar",
+    country_code: "MK",
+    state_code: "19",
+  },
+  {
+    name: "Gradsko",
+    country_code: "MK",
+    state_code: "20",
+  },
+  {
+    name: "Greater Skopje",
+    country_code: "MK",
+    state_code: "85",
+  },
+  {
+    name: "Ilinden",
+    country_code: "MK",
+    state_code: "34",
+  },
+  {
+    name: "Jegunovce",
+    country_code: "MK",
+    state_code: "35",
+  },
+  {
+    name: "Karbinci",
+    country_code: "MK",
+    state_code: "37",
+  },
+  {
+    name: "Karpoš",
+    country_code: "MK",
+    state_code: "38",
+  },
+  {
+    name: "Kavadarci",
+    country_code: "MK",
+    state_code: "36",
+  },
+  {
+    name: "Kičevo",
+    country_code: "MK",
+    state_code: "40",
+  },
+  {
+    name: "Kisela Voda",
+    country_code: "MK",
+    state_code: "39",
+  },
+  {
+    name: "Kočani",
+    country_code: "MK",
+    state_code: "42",
+  },
+  {
+    name: "Konče",
+    country_code: "MK",
+    state_code: "41",
+  },
+  {
+    name: "Kratovo",
+    country_code: "MK",
+    state_code: "43",
+  },
+  {
+    name: "Kriva Palanka",
+    country_code: "MK",
+    state_code: "44",
+  },
+  {
+    name: "Krivogaštani",
+    country_code: "MK",
+    state_code: "45",
+  },
+  {
+    name: "Kruševo",
+    country_code: "MK",
+    state_code: "46",
+  },
+  {
+    name: "Kumanovo",
+    country_code: "MK",
+    state_code: "47",
+  },
+  {
+    name: "Lipkovo",
+    country_code: "MK",
+    state_code: "48",
+  },
+  {
+    name: "Lozovo",
+    country_code: "MK",
+    state_code: "49",
+  },
+  {
+    name: "Makedonska Kamenica",
+    country_code: "MK",
+    state_code: "51",
+  },
+  {
+    name: "Makedonski Brod",
+    country_code: "MK",
+    state_code: "52",
+  },
+  {
+    name: "Mavrovo and Rostuša",
+    country_code: "MK",
+    state_code: "50",
+  },
+  {
+    name: "Mogila",
+    country_code: "MK",
+    state_code: "53",
+  },
+  {
+    name: "Negotino",
+    country_code: "MK",
+    state_code: "54",
+  },
+  {
+    name: "Novaci",
+    country_code: "MK",
+    state_code: "55",
+  },
+  {
+    name: "Novo Selo",
+    country_code: "MK",
+    state_code: "56",
+  },
+  {
+    name: "Ohrid",
+    country_code: "MK",
+    state_code: "58",
+  },
+  {
+    name: "Oslomej ",
+    country_code: "MK",
+    state_code: "57",
+  },
+  {
+    name: "Pehčevo",
+    country_code: "MK",
+    state_code: "60",
+  },
+  {
+    name: "Petrovec",
+    country_code: "MK",
+    state_code: "59",
+  },
+  {
+    name: "Plasnica",
+    country_code: "MK",
+    state_code: "61",
+  },
+  {
+    name: "Prilep",
+    country_code: "MK",
+    state_code: "62",
+  },
+  {
+    name: "Probištip",
+    country_code: "MK",
+    state_code: "63",
+  },
+  {
+    name: "Radoviš",
+    country_code: "MK",
+    state_code: "64",
+  },
+  {
+    name: "Rankovce",
+    country_code: "MK",
+    state_code: "65",
+  },
+  {
+    name: "Resen",
+    country_code: "MK",
+    state_code: "66",
+  },
+  {
+    name: "Rosoman",
+    country_code: "MK",
+    state_code: "67",
+  },
+  {
+    name: "Saraj",
+    country_code: "MK",
+    state_code: "68",
+  },
+  {
+    name: "Sopište",
+    country_code: "MK",
+    state_code: "70",
+  },
+  {
+    name: "Staro Nagoričane",
+    country_code: "MK",
+    state_code: "71",
+  },
+  {
+    name: "Štip",
+    country_code: "MK",
+    state_code: "83",
+  },
+  {
+    name: "Struga",
+    country_code: "MK",
+    state_code: "72",
+  },
+  {
+    name: "Strumica",
+    country_code: "MK",
+    state_code: "73",
+  },
+  {
+    name: "Studeničani",
+    country_code: "MK",
+    state_code: "74",
+  },
+  {
+    name: "Šuto Orizari",
+    country_code: "MK",
+    state_code: "84",
+  },
+  {
+    name: "Sveti Nikole",
+    country_code: "MK",
+    state_code: "69",
+  },
+  {
+    name: "Tearce",
+    country_code: "MK",
+    state_code: "75",
+  },
+  {
+    name: "Tetovo",
+    country_code: "MK",
+    state_code: "76",
+  },
+  {
+    name: "Valandovo",
+    country_code: "MK",
+    state_code: "10",
+  },
+  {
+    name: "Vasilevo",
+    country_code: "MK",
+    state_code: "11",
+  },
+  {
+    name: "Veles",
+    country_code: "MK",
+    state_code: "13",
+  },
+  {
+    name: "Vevčani",
+    country_code: "MK",
+    state_code: "12",
+  },
+  {
+    name: "Vinica",
+    country_code: "MK",
+    state_code: "14",
+  },
+  {
+    name: "Vraneštica",
+    country_code: "MK",
+    state_code: "15",
+  },
+  {
+    name: "Vrapčište",
+    country_code: "MK",
+    state_code: "16",
+  },
+  {
+    name: "Zajas",
+    country_code: "MK",
+    state_code: "31",
+  },
+  {
+    name: "Zelenikovo",
+    country_code: "MK",
+    state_code: "32",
+  },
+  {
+    name: "Želino",
+    country_code: "MK",
+    state_code: "30",
+  },
+  {
+    name: "Zrnovci",
+    country_code: "MK",
+    state_code: "33",
+  },
+  {
+    name: "Agder",
+    country_code: "NO",
+    state_code: "42",
+  },
+  {
+    name: "Innlandet",
+    country_code: "NO",
+    state_code: "34",
+  },
+  {
+    name: "Jan Mayen",
+    country_code: "NO",
+    state_code: "22",
+  },
+  {
+    name: "Møre og Romsdal",
+    country_code: "NO",
+    state_code: "15",
+  },
+  {
+    name: "Nordland",
+    country_code: "NO",
+    state_code: "18",
+  },
+  {
+    name: "Oslo",
+    country_code: "NO",
+    state_code: "03",
+  },
+  {
+    name: "Rogaland",
+    country_code: "NO",
+    state_code: "11",
+  },
+  {
+    name: "Svalbard",
+    country_code: "NO",
+    state_code: "21",
+  },
+  {
+    name: "Troms og Finnmark",
+    country_code: "NO",
+    state_code: "54",
+  },
+  {
+    name: "Trøndelag",
+    country_code: "NO",
+    state_code: "50",
+  },
+  {
+    name: "Vestfold og Telemark",
+    country_code: "NO",
+    state_code: "38",
+  },
+  {
+    name: "Vestland",
+    country_code: "NO",
+    state_code: "46",
+  },
+  {
+    name: "Viken",
+    country_code: "NO",
+    state_code: "30",
+  },
+  {
+    name: "Ad Dakhiliyah",
+    country_code: "OM",
+    state_code: "DA",
+  },
+  {
+    name: "Ad Dhahirah",
+    country_code: "OM",
+    state_code: "ZA",
+  },
+  {
+    name: "Al Batinah North",
+    country_code: "OM",
+    state_code: "BS",
+  },
+  {
+    name: "Al Batinah Region",
+    country_code: "OM",
+    state_code: "BA",
+  },
+  {
+    name: "Al Batinah South",
+    country_code: "OM",
+    state_code: "BJ",
+  },
+  {
+    name: "Al Buraimi",
+    country_code: "OM",
+    state_code: "BU",
+  },
+  {
+    name: "Al Wusta",
+    country_code: "OM",
+    state_code: "WU",
+  },
+  {
+    name: "Ash Sharqiyah North",
+    country_code: "OM",
+    state_code: "SS",
+  },
+  {
+    name: "Ash Sharqiyah Region",
+    country_code: "OM",
+    state_code: "SH",
+  },
+  {
+    name: "Ash Sharqiyah South",
+    country_code: "OM",
+    state_code: "SJ",
+  },
+  {
+    name: "Dhofar",
+    country_code: "OM",
+    state_code: "ZU",
+  },
+  {
+    name: "Musandam",
+    country_code: "OM",
+    state_code: "MU",
+  },
+  {
+    name: "Muscat",
+    country_code: "OM",
+    state_code: "MA",
+  },
+  {
+    name: "Azad Kashmir",
+    country_code: "PK",
+    state_code: "JK",
+  },
+  {
+    name: "Balochistan",
+    country_code: "PK",
+    state_code: "BA",
+  },
+  {
+    name: "Federally Administered Tribal Areas",
+    country_code: "PK",
+    state_code: "TA",
+  },
+  {
+    name: "Gilgit-Baltistan",
+    country_code: "PK",
+    state_code: "GB",
+  },
+  {
+    name: "Islamabad",
+    country_code: "PK",
+    state_code: "IS",
+  },
+  {
+    name: "Khyber Pakhtunkhwa",
+    country_code: "PK",
+    state_code: "KP",
+  },
+  {
+    name: "Punjab",
+    country_code: "PK",
+    state_code: "PB",
+  },
+  {
+    name: "Sindh",
+    country_code: "PK",
+    state_code: "SD",
+  },
+  {
+    name: "Aimeliik",
+    country_code: "PW",
+    state_code: "002",
+  },
+  {
+    name: "Airai",
+    country_code: "PW",
+    state_code: "004",
+  },
+  {
+    name: "Angaur",
+    country_code: "PW",
+    state_code: "010",
+  },
+  {
+    name: "Hatohobei",
+    country_code: "PW",
+    state_code: "050",
+  },
+  {
+    name: "Kayangel",
+    country_code: "PW",
+    state_code: "100",
+  },
+  {
+    name: "Koror",
+    country_code: "PW",
+    state_code: "150",
+  },
+  {
+    name: "Melekeok",
+    country_code: "PW",
+    state_code: "212",
+  },
+  {
+    name: "Ngaraard",
+    country_code: "PW",
+    state_code: "214",
+  },
+  {
+    name: "Ngarchelong",
+    country_code: "PW",
+    state_code: "218",
+  },
+  {
+    name: "Ngardmau",
+    country_code: "PW",
+    state_code: "222",
+  },
+  {
+    name: "Ngatpang",
+    country_code: "PW",
+    state_code: "224",
+  },
+  {
+    name: "Ngchesar",
+    country_code: "PW",
+    state_code: "226",
+  },
+  {
+    name: "Ngeremlengui",
+    country_code: "PW",
+    state_code: "227",
+  },
+  {
+    name: "Ngiwal",
+    country_code: "PW",
+    state_code: "228",
+  },
+  {
+    name: "Peleliu",
+    country_code: "PW",
+    state_code: "350",
+  },
+  {
+    name: "Sonsorol",
+    country_code: "PW",
+    state_code: "370",
+  },
+  {
+    name: "Bethlehem",
+    country_code: "PS",
+    state_code: "BTH",
+  },
+  {
+    name: "Deir El Balah",
+    country_code: "PS",
+    state_code: "DEB",
+  },
+  {
+    name: "Gaza",
+    country_code: "PS",
+    state_code: "GZA",
+  },
+  {
+    name: "Hebron",
+    country_code: "PS",
+    state_code: "HBN",
+  },
+  {
+    name: "Jenin",
+    country_code: "PS",
+    state_code: "JEN",
+  },
+  {
+    name: "Jericho ",
+    country_code: "PS",
+    state_code: "JRH",
+  },
+  {
+    name: "Jerusalem (Quds)",
+    country_code: "PS",
+    state_code: "JEM",
+  },
+  {
+    name: "Khan Yunis",
+    country_code: "PS",
+    state_code: "KYS",
+  },
+  {
+    name: "Nablus",
+    country_code: "PS",
+    state_code: "NBS",
+  },
+  {
+    name: "North Gaza",
+    country_code: "PS",
+    state_code: "NGZ",
+  },
+  {
+    name: "Qalqilya",
+    country_code: "PS",
+    state_code: "QQA",
+  },
+  {
+    name: "Rafah",
+    country_code: "PS",
+    state_code: "RFH",
+  },
+  {
+    name: "Ramallah",
+    country_code: "PS",
+    state_code: "RBH",
+  },
+  {
+    name: "Salfit",
+    country_code: "PS",
+    state_code: "SLT",
+  },
+  {
+    name: "Tubas",
+    country_code: "PS",
+    state_code: "TBS",
+  },
+  {
+    name: "Tulkarm",
+    country_code: "PS",
+    state_code: "TKM",
+  },
+  {
+    name: "Bocas del Toro",
+    country_code: "PA",
+    state_code: "1",
+  },
+  {
+    name: "Chiriquí Province",
+    country_code: "PA",
+    state_code: "4",
+  },
+  {
+    name: "Coclé",
+    country_code: "PA",
+    state_code: "2",
+  },
+  {
+    name: "Colón",
+    country_code: "PA",
+    state_code: "3",
+  },
+  {
+    name: "Darién",
+    country_code: "PA",
+    state_code: "5",
+  },
+  {
+    name: "Emberá-Wounaan Comarca",
+    country_code: "PA",
+    state_code: "EM",
+  },
+  {
+    name: "Guna",
+    country_code: "PA",
+    state_code: "KY",
+  },
+  {
+    name: "Herrera",
+    country_code: "PA",
+    state_code: "6",
+  },
+  {
+    name: "Los Santos",
+    country_code: "PA",
+    state_code: "7",
+  },
+  {
+    name: "Ngöbe-Buglé Comarca",
+    country_code: "PA",
+    state_code: "NB",
+  },
+  {
+    name: "Panamá",
+    country_code: "PA",
+    state_code: "8",
+  },
+  {
+    name: "Panamá Oeste",
+    country_code: "PA",
+    state_code: "10",
+  },
+  {
+    name: "Veraguas",
+    country_code: "PA",
+    state_code: "9",
+  },
+  {
+    name: "Bougainville",
+    country_code: "PG",
+    state_code: "NSB",
+  },
+  {
+    name: "Central",
+    country_code: "PG",
+    state_code: "CPM",
+  },
+  {
+    name: "Chimbu",
+    country_code: "PG",
+    state_code: "CPK",
+  },
+  {
+    name: "East New Britain",
+    country_code: "PG",
+    state_code: "EBR",
+  },
+  {
+    name: "East Sepik",
+    country_code: "PG",
+    state_code: "ESW",
+  },
+  {
+    name: "Eastern Highlands",
+    country_code: "PG",
+    state_code: "EHG",
+  },
+  {
+    name: "Enga",
+    country_code: "PG",
+    state_code: "EPW",
+  },
+  {
+    name: "Gulf",
+    country_code: "PG",
+    state_code: "GPK",
+  },
+  {
+    name: "Hela",
+    country_code: "PG",
+    state_code: "HLA",
+  },
+  {
+    name: "Jiwaka",
+    country_code: "PG",
+    state_code: "JWK",
+  },
+  {
+    name: "Madang",
+    country_code: "PG",
+    state_code: "MPM",
+  },
+  {
+    name: "Manus",
+    country_code: "PG",
+    state_code: "MRL",
+  },
+  {
+    name: "Milne Bay",
+    country_code: "PG",
+    state_code: "MBA",
+  },
+  {
+    name: "Morobe",
+    country_code: "PG",
+    state_code: "MPL",
+  },
+  {
+    name: "New Ireland",
+    country_code: "PG",
+    state_code: "NIK",
+  },
+  {
+    name: "Oro",
+    country_code: "PG",
+    state_code: "NPP",
+  },
+  {
+    name: "Port Moresby",
+    country_code: "PG",
+    state_code: "NCD",
+  },
+  {
+    name: "Sandaun",
+    country_code: "PG",
+    state_code: "SAN",
+  },
+  {
+    name: "Southern Highlands",
+    country_code: "PG",
+    state_code: "SHM",
+  },
+  {
+    name: "West New Britain",
+    country_code: "PG",
+    state_code: "WBK",
+  },
+  {
+    name: "Western",
+    country_code: "PG",
+    state_code: "WPD",
+  },
+  {
+    name: "Western Highlands",
+    country_code: "PG",
+    state_code: "WHM",
+  },
+  {
+    name: "Alto Paraguay",
+    country_code: "PY",
+    state_code: "16",
+  },
+  {
+    name: "Alto Paraná",
+    country_code: "PY",
+    state_code: "10",
+  },
+  {
+    name: "Amambay",
+    country_code: "PY",
+    state_code: "13",
+  },
+  {
+    name: "Asuncion",
+    country_code: "PY",
+    state_code: "ASU",
+  },
+  {
+    name: "Boquerón",
+    country_code: "PY",
+    state_code: "19",
+  },
+  {
+    name: "Caaguazú",
+    country_code: "PY",
+    state_code: "5",
+  },
+  {
+    name: "Caazapá",
+    country_code: "PY",
+    state_code: "6",
+  },
+  {
+    name: "Canindeyú",
+    country_code: "PY",
+    state_code: "14",
+  },
+  {
+    name: "Central",
+    country_code: "PY",
+    state_code: "11",
+  },
+  {
+    name: "Concepción",
+    country_code: "PY",
+    state_code: "1",
+  },
+  {
+    name: "Cordillera",
+    country_code: "PY",
+    state_code: "3",
+  },
+  {
+    name: "Guairá",
+    country_code: "PY",
+    state_code: "4",
+  },
+  {
+    name: "Itapúa",
+    country_code: "PY",
+    state_code: "7",
+  },
+  {
+    name: "Misiones",
+    country_code: "PY",
+    state_code: "8",
+  },
+  {
+    name: "Ñeembucú",
+    country_code: "PY",
+    state_code: "12",
+  },
+  {
+    name: "Paraguarí",
+    country_code: "PY",
+    state_code: "9",
+  },
+  {
+    name: "Presidente Hayes",
+    country_code: "PY",
+    state_code: "15",
+  },
+  {
+    name: "San Pedro",
+    country_code: "PY",
+    state_code: "2",
+  },
+  {
+    name: "Amazonas",
+    country_code: "PE",
+    state_code: "AMA",
+  },
+  {
+    name: "Áncash",
+    country_code: "PE",
+    state_code: "ANC",
+  },
+  {
+    name: "Apurímac",
+    country_code: "PE",
+    state_code: "APU",
+  },
+  {
+    name: "Arequipa",
+    country_code: "PE",
+    state_code: "ARE",
+  },
+  {
+    name: "Ayacucho",
+    country_code: "PE",
+    state_code: "AYA",
+  },
+  {
+    name: "Cajamarca",
+    country_code: "PE",
+    state_code: "CAJ",
+  },
+  {
+    name: "Callao",
+    country_code: "PE",
+    state_code: "CAL",
+  },
+  {
+    name: "Cusco",
+    country_code: "PE",
+    state_code: "CUS",
+  },
+  {
+    name: "Huancavelica",
+    country_code: "PE",
+    state_code: "HUV",
+  },
+  {
+    name: "Huanuco",
+    country_code: "PE",
+    state_code: "HUC",
+  },
+  {
+    name: "Ica",
+    country_code: "PE",
+    state_code: "ICA",
+  },
+  {
+    name: "Junín",
+    country_code: "PE",
+    state_code: "JUN",
+  },
+  {
+    name: "La Libertad",
+    country_code: "PE",
+    state_code: "LAL",
+  },
+  {
+    name: "Lambayeque",
+    country_code: "PE",
+    state_code: "LAM",
+  },
+  {
+    name: "Lima",
+    country_code: "PE",
+    state_code: "LIM",
+  },
+  {
+    name: "Loreto",
+    country_code: "PE",
+    state_code: "LOR",
+  },
+  {
+    name: "Madre de Dios",
+    country_code: "PE",
+    state_code: "MDD",
+  },
+  {
+    name: "Moquegua",
+    country_code: "PE",
+    state_code: "MOQ",
+  },
+  {
+    name: "Pasco",
+    country_code: "PE",
+    state_code: "PAS",
+  },
+  {
+    name: "Piura",
+    country_code: "PE",
+    state_code: "PIU",
+  },
+  {
+    name: "Puno",
+    country_code: "PE",
+    state_code: "PUN",
+  },
+  {
+    name: "San Martín",
+    country_code: "PE",
+    state_code: "SAM",
+  },
+  {
+    name: "Tacna",
+    country_code: "PE",
+    state_code: "TAC",
+  },
+  {
+    name: "Tumbes",
+    country_code: "PE",
+    state_code: "TUM",
+  },
+  {
+    name: "Ucayali",
+    country_code: "PE",
+    state_code: "UCA",
+  },
+  {
+    name: "Abra",
+    country_code: "PH",
+    state_code: "ABR",
+  },
+  {
+    name: "Agusan del Norte",
+    country_code: "PH",
+    state_code: "AGN",
+  },
+  {
+    name: "Agusan del Sur",
+    country_code: "PH",
+    state_code: "AGS",
+  },
+  {
+    name: "Aklan",
+    country_code: "PH",
+    state_code: "AKL",
+  },
+  {
+    name: "Albay",
+    country_code: "PH",
+    state_code: "ALB",
+  },
+  {
+    name: "Antique",
+    country_code: "PH",
+    state_code: "ANT",
+  },
+  {
+    name: "Apayao",
+    country_code: "PH",
+    state_code: "APA",
+  },
+  {
+    name: "Aurora",
+    country_code: "PH",
+    state_code: "AUR",
+  },
+  {
+    name: "Autonomous Region in Muslim Mindanao",
+    country_code: "PH",
+    state_code: "14",
+  },
+  {
+    name: "Basilan",
+    country_code: "PH",
+    state_code: "BAS",
+  },
+  {
+    name: "Bataan",
+    country_code: "PH",
+    state_code: "BAN",
+  },
+  {
+    name: "Batanes",
+    country_code: "PH",
+    state_code: "BTN",
+  },
+  {
+    name: "Batangas",
+    country_code: "PH",
+    state_code: "BTG",
+  },
+  {
+    name: "Benguet",
+    country_code: "PH",
+    state_code: "BEN",
+  },
+  {
+    name: "Bicol",
+    country_code: "PH",
+    state_code: "05",
+  },
+  {
+    name: "Biliran",
+    country_code: "PH",
+    state_code: "BIL",
+  },
+  {
+    name: "Bohol",
+    country_code: "PH",
+    state_code: "BOH",
+  },
+  {
+    name: "Bukidnon",
+    country_code: "PH",
+    state_code: "BUK",
+  },
+  {
+    name: "Bulacan",
+    country_code: "PH",
+    state_code: "BUL",
+  },
+  {
+    name: "Cagayan",
+    country_code: "PH",
+    state_code: "CAG",
+  },
+  {
+    name: "Cagayan Valley",
+    country_code: "PH",
+    state_code: "02",
+  },
+  {
+    name: "Calabarzon",
+    country_code: "PH",
+    state_code: "40",
+  },
+  {
+    name: "Camarines Norte",
+    country_code: "PH",
+    state_code: "CAN",
+  },
+  {
+    name: "Camarines Sur",
+    country_code: "PH",
+    state_code: "CAS",
+  },
+  {
+    name: "Camiguin",
+    country_code: "PH",
+    state_code: "CAM",
+  },
+  {
+    name: "Capiz",
+    country_code: "PH",
+    state_code: "CAP",
+  },
+  {
+    name: "Caraga",
+    country_code: "PH",
+    state_code: "13",
+  },
+  {
+    name: "Catanduanes",
+    country_code: "PH",
+    state_code: "CAT",
+  },
+  {
+    name: "Cavite",
+    country_code: "PH",
+    state_code: "CAV",
+  },
+  {
+    name: "Cebu",
+    country_code: "PH",
+    state_code: "CEB",
+  },
+  {
+    name: "Central Luzon",
+    country_code: "PH",
+    state_code: "03",
+  },
+  {
+    name: "Central Visayas",
+    country_code: "PH",
+    state_code: "07",
+  },
+  {
+    name: "Cordillera Administrative",
+    country_code: "PH",
+    state_code: "15",
+  },
+  {
+    name: "Cotabato",
+    country_code: "PH",
+    state_code: "NCO",
+  },
+  {
+    name: "Davao",
+    country_code: "PH",
+    state_code: "11",
+  },
+  {
+    name: "Davao de Oro",
+    country_code: "PH",
+    state_code: "COM",
+  },
+  {
+    name: "Davao del Norte",
+    country_code: "PH",
+    state_code: "DAV",
+  },
+  {
+    name: "Davao del Sur",
+    country_code: "PH",
+    state_code: "DAS",
+  },
+  {
+    name: "Davao Occidental",
+    country_code: "PH",
+    state_code: "DVO",
+  },
+  {
+    name: "Davao Oriental",
+    country_code: "PH",
+    state_code: "DAO",
+  },
+  {
+    name: "Dinagat Islands",
+    country_code: "PH",
+    state_code: "DIN",
+  },
+  {
+    name: "Eastern Samar",
+    country_code: "PH",
+    state_code: "EAS",
+  },
+  {
+    name: "Eastern Visayas",
+    country_code: "PH",
+    state_code: "08",
+  },
+  {
+    name: "Guimaras",
+    country_code: "PH",
+    state_code: "GUI",
+  },
+  {
+    name: "Ifugao",
+    country_code: "PH",
+    state_code: "IFU",
+  },
+  {
+    name: "Ilocos",
+    country_code: "PH",
+    state_code: "01",
+  },
+  {
+    name: "Ilocos Norte",
+    country_code: "PH",
+    state_code: "ILN",
+  },
+  {
+    name: "Ilocos Sur",
+    country_code: "PH",
+    state_code: "ILS",
+  },
+  {
+    name: "Iloilo",
+    country_code: "PH",
+    state_code: "ILI",
+  },
+  {
+    name: "Isabela",
+    country_code: "PH",
+    state_code: "ISA",
+  },
+  {
+    name: "Kalinga",
+    country_code: "PH",
+    state_code: "KAL",
+  },
+  {
+    name: "La Union",
+    country_code: "PH",
+    state_code: "LUN",
+  },
+  {
+    name: "Laguna",
+    country_code: "PH",
+    state_code: "LAG",
+  },
+  {
+    name: "Lanao del Norte",
+    country_code: "PH",
+    state_code: "LAN",
+  },
+  {
+    name: "Lanao del Sur",
+    country_code: "PH",
+    state_code: "LAS",
+  },
+  {
+    name: "Leyte",
+    country_code: "PH",
+    state_code: "LEY",
+  },
+  {
+    name: "Maguindanao del Norte",
+    country_code: "PH",
+    state_code: "MGN",
+  },
+  {
+    name: "Maguindanao del Sur",
+    country_code: "PH",
+    state_code: "MGS",
+  },
+  {
+    name: "Marinduque",
+    country_code: "PH",
+    state_code: "MAD",
+  },
+  {
+    name: "Masbate",
+    country_code: "PH",
+    state_code: "MAS",
+  },
+  {
+    name: "Mimaropa",
+    country_code: "PH",
+    state_code: "41",
+  },
+  {
+    name: "Misamis Occidental",
+    country_code: "PH",
+    state_code: "MSC",
+  },
+  {
+    name: "Misamis Oriental",
+    country_code: "PH",
+    state_code: "MSR",
+  },
+  {
+    name: "Mountain Province",
+    country_code: "PH",
+    state_code: "MOU",
+  },
+  {
+    name: "National Capital Region (Metro Manila)",
+    country_code: "PH",
+    state_code: "00",
+  },
+  {
+    name: "Negros Occidental",
+    country_code: "PH",
+    state_code: "NEC",
+  },
+  {
+    name: "Negros Oriental",
+    country_code: "PH",
+    state_code: "NER",
+  },
+  {
+    name: "Northern Mindanao",
+    country_code: "PH",
+    state_code: "10",
+  },
+  {
+    name: "Northern Samar",
+    country_code: "PH",
+    state_code: "NSA",
+  },
+  {
+    name: "Nueva Ecija",
+    country_code: "PH",
+    state_code: "NUE",
+  },
+  {
+    name: "Nueva Vizcaya",
+    country_code: "PH",
+    state_code: "NUV",
+  },
+  {
+    name: "Occidental Mindoro",
+    country_code: "PH",
+    state_code: "MDC",
+  },
+  {
+    name: "Oriental Mindoro",
+    country_code: "PH",
+    state_code: "MDR",
+  },
+  {
+    name: "Palawan",
+    country_code: "PH",
+    state_code: "PLW",
+  },
+  {
+    name: "Pampanga",
+    country_code: "PH",
+    state_code: "PAM",
+  },
+  {
+    name: "Pangasinan",
+    country_code: "PH",
+    state_code: "PAN",
+  },
+  {
+    name: "Quezon",
+    country_code: "PH",
+    state_code: "QUE",
+  },
+  {
+    name: "Quirino",
+    country_code: "PH",
+    state_code: "QUI",
+  },
+  {
+    name: "Rizal",
+    country_code: "PH",
+    state_code: "RIZ",
+  },
+  {
+    name: "Romblon",
+    country_code: "PH",
+    state_code: "ROM",
+  },
+  {
+    name: "Sarangani",
+    country_code: "PH",
+    state_code: "SAR",
+  },
+  {
+    name: "Siquijor",
+    country_code: "PH",
+    state_code: "SIG",
+  },
+  {
+    name: "Soccsksargen",
+    country_code: "PH",
+    state_code: "12",
+  },
+  {
+    name: "Sorsogon",
+    country_code: "PH",
+    state_code: "SOR",
+  },
+  {
+    name: "South Cotabato",
+    country_code: "PH",
+    state_code: "SCO",
+  },
+  {
+    name: "Southern Leyte",
+    country_code: "PH",
+    state_code: "SLE",
+  },
+  {
+    name: "Sultan Kudarat",
+    country_code: "PH",
+    state_code: "SUK",
+  },
+  {
+    name: "Sulu",
+    country_code: "PH",
+    state_code: "SLU",
+  },
+  {
+    name: "Surigao del Norte",
+    country_code: "PH",
+    state_code: "SUN",
+  },
+  {
+    name: "Surigao del Sur",
+    country_code: "PH",
+    state_code: "SUR",
+  },
+  {
+    name: "Tarlac",
+    country_code: "PH",
+    state_code: "TAR",
+  },
+  {
+    name: "Tawi-Tawi",
+    country_code: "PH",
+    state_code: "TAW",
+  },
+  {
+    name: "Western Samar",
+    country_code: "PH",
+    state_code: "WSA",
+  },
+  {
+    name: "Western Visayas",
+    country_code: "PH",
+    state_code: "06",
+  },
+  {
+    name: "Zambales",
+    country_code: "PH",
+    state_code: "ZMB",
+  },
+  {
+    name: "Zamboanga del Norte",
+    country_code: "PH",
+    state_code: "ZAN",
+  },
+  {
+    name: "Zamboanga del Sur",
+    country_code: "PH",
+    state_code: "ZAS",
+  },
+  {
+    name: "Zamboanga Peninsula",
+    country_code: "PH",
+    state_code: "09",
+  },
+  {
+    name: "Zamboanga Sibugay",
+    country_code: "PH",
+    state_code: "ZSI",
+  },
+  {
+    name: "Greater Poland",
+    country_code: "PL",
+    state_code: "30",
+  },
+  {
+    name: "Holy Cross",
+    country_code: "PL",
+  },
+  {
+    name: "Kuyavia-Pomerania",
+    country_code: "PL",
+    state_code: "04",
+  },
+  {
+    name: "Lesser Poland",
+    country_code: "PL",
+    state_code: "12",
+  },
+  {
+    name: "Lower Silesia",
+    country_code: "PL",
+    state_code: "02",
+  },
+  {
+    name: "Lublin",
+    country_code: "PL",
+    state_code: "06",
+  },
+  {
+    name: "Lubusz",
+    country_code: "PL",
+    state_code: "08",
+  },
+  {
+    name: "Łódź",
+    country_code: "PL",
+    state_code: "10",
+  },
+  {
+    name: "Mazovia",
+    country_code: "PL",
+    state_code: "14",
+  },
+  {
+    name: "Podlaskie",
+    country_code: "PL",
+    state_code: "20",
+  },
+  {
+    name: "Pomerania",
+    country_code: "PL",
+    state_code: "22",
+  },
+  {
+    name: "Silesia",
+    country_code: "PL",
+    state_code: "24",
+  },
+  {
+    name: "Subcarpathia",
+    country_code: "PL",
+    state_code: "18",
+  },
+  {
+    name: "Upper Silesia",
+    country_code: "PL",
+    state_code: "16",
+  },
+  {
+    name: "Warmia-Masuria",
+    country_code: "PL",
+    state_code: "28",
+  },
+  {
+    name: "West Pomerania",
+    country_code: "PL",
+    state_code: "32",
+  },
+  {
+    name: "Açores",
+    country_code: "PT",
+    state_code: "20",
+  },
+  {
+    name: "Aveiro",
+    country_code: "PT",
+    state_code: "01",
+  },
+  {
+    name: "Beja",
+    country_code: "PT",
+    state_code: "02",
+  },
+  {
+    name: "Braga",
+    country_code: "PT",
+    state_code: "03",
+  },
+  {
+    name: "Bragança",
+    country_code: "PT",
+    state_code: "04",
+  },
+  {
+    name: "Castelo Branco",
+    country_code: "PT",
+    state_code: "05",
+  },
+  {
+    name: "Coimbra",
+    country_code: "PT",
+    state_code: "06",
+  },
+  {
+    name: "Évora",
+    country_code: "PT",
+    state_code: "07",
+  },
+  {
+    name: "Faro",
+    country_code: "PT",
+    state_code: "08",
+  },
+  {
+    name: "Guarda",
+    country_code: "PT",
+    state_code: "09",
+  },
+  {
+    name: "Leiria",
+    country_code: "PT",
+    state_code: "10",
+  },
+  {
+    name: "Lisbon",
+    country_code: "PT",
+    state_code: "11",
+  },
+  {
+    name: "Madeira",
+    country_code: "PT",
+    state_code: "30",
+  },
+  {
+    name: "Portalegre",
+    country_code: "PT",
+    state_code: "12",
+  },
+  {
+    name: "Porto",
+    country_code: "PT",
+    state_code: "13",
+  },
+  {
+    name: "Santarém",
+    country_code: "PT",
+    state_code: "14",
+  },
+  {
+    name: "Setúbal",
+    country_code: "PT",
+    state_code: "15",
+  },
+  {
+    name: "Viana do Castelo",
+    country_code: "PT",
+    state_code: "16",
+  },
+  {
+    name: "Vila Real",
+    country_code: "PT",
+    state_code: "17",
+  },
+  {
+    name: "Viseu",
+    country_code: "PT",
+    state_code: "18",
+  },
+  {
+    name: "Adjuntas",
+    country_code: "PR",
+    state_code: "001",
+  },
+  {
+    name: "Aguada",
+    country_code: "PR",
+    state_code: "003",
+  },
+  {
+    name: "Aguadilla",
+    country_code: "PR",
+    state_code: "005",
+  },
+  {
+    name: "Aguas Buenas",
+    country_code: "PR",
+    state_code: "007",
+  },
+  {
+    name: "Aibonito",
+    country_code: "PR",
+    state_code: "009",
+  },
+  {
+    name: "Añasco",
+    country_code: "PR",
+    state_code: "011",
+  },
+  {
+    name: "Arecibo",
+    country_code: "PR",
+    state_code: "013",
+  },
+  {
+    name: "Arecibo",
+    country_code: "PR",
+    state_code: "AR",
+  },
+  {
+    name: "Arroyo",
+    country_code: "PR",
+    state_code: "015",
+  },
+  {
+    name: "Barceloneta",
+    country_code: "PR",
+    state_code: "017",
+  },
+  {
+    name: "Barranquitas",
+    country_code: "PR",
+    state_code: "019",
+  },
+  {
+    name: "Bayamon",
+    country_code: "PR",
+    state_code: "BY",
+  },
+  {
+    name: "Bayamón",
+    country_code: "PR",
+    state_code: "021",
+  },
+  {
+    name: "Cabo Rojo",
+    country_code: "PR",
+    state_code: "023",
+  },
+  {
+    name: "Caguas",
+    country_code: "PR",
+    state_code: "CG",
+  },
+  {
+    name: "Caguas",
+    country_code: "PR",
+    state_code: "025",
+  },
+  {
+    name: "Camuy",
+    country_code: "PR",
+    state_code: "027",
+  },
+  {
+    name: "Canóvanas",
+    country_code: "PR",
+    state_code: "029",
+  },
+  {
+    name: "Carolina",
+    country_code: "PR",
+    state_code: "CL",
+  },
+  {
+    name: "Carolina",
+    country_code: "PR",
+    state_code: "031",
+  },
+  {
+    name: "Cataño",
+    country_code: "PR",
+    state_code: "033",
+  },
+  {
+    name: "Cayey",
+    country_code: "PR",
+    state_code: "035",
+  },
+  {
+    name: "Ceiba",
+    country_code: "PR",
+    state_code: "037",
+  },
+  {
+    name: "Ciales",
+    country_code: "PR",
+    state_code: "039",
+  },
+  {
+    name: "Cidra",
+    country_code: "PR",
+    state_code: "041",
+  },
+  {
+    name: "Coamo",
+    country_code: "PR",
+    state_code: "043",
+  },
+  {
+    name: "Comerío",
+    country_code: "PR",
+    state_code: "045",
+  },
+  {
+    name: "Corozal",
+    country_code: "PR",
+    state_code: "047",
+  },
+  {
+    name: "Culebra",
+    country_code: "PR",
+    state_code: "049",
+  },
+  {
+    name: "Dorado",
+    country_code: "PR",
+    state_code: "051",
+  },
+  {
+    name: "Fajardo",
+    country_code: "PR",
+    state_code: "053",
+  },
+  {
+    name: "Florida",
+    country_code: "PR",
+    state_code: "054",
+  },
+  {
+    name: "Guánica",
+    country_code: "PR",
+    state_code: "055",
+  },
+  {
+    name: "Guayama",
+    country_code: "PR",
+    state_code: "057",
+  },
+  {
+    name: "Guayanilla",
+    country_code: "PR",
+    state_code: "059",
+  },
+  {
+    name: "Guaynabo",
+    country_code: "PR",
+    state_code: "GN",
+  },
+  {
+    name: "Guaynabo",
+    country_code: "PR",
+    state_code: "061",
+  },
+  {
+    name: "Gurabo",
+    country_code: "PR",
+    state_code: "063",
+  },
+  {
+    name: "Hatillo",
+    country_code: "PR",
+    state_code: "065",
+  },
+  {
+    name: "Hormigueros",
+    country_code: "PR",
+    state_code: "067",
+  },
+  {
+    name: "Humacao",
+    country_code: "PR",
+    state_code: "069",
+  },
+  {
+    name: "Isabela",
+    country_code: "PR",
+    state_code: "071",
+  },
+  {
+    name: "Jayuya",
+    country_code: "PR",
+    state_code: "073",
+  },
+  {
+    name: "Juana Díaz",
+    country_code: "PR",
+    state_code: "075",
+  },
+  {
+    name: "Juncos",
+    country_code: "PR",
+    state_code: "077",
+  },
+  {
+    name: "Lajas",
+    country_code: "PR",
+    state_code: "079",
+  },
+  {
+    name: "Lares",
+    country_code: "PR",
+    state_code: "081",
+  },
+  {
+    name: "Las Marías",
+    country_code: "PR",
+    state_code: "083",
+  },
+  {
+    name: "Las Piedras",
+    country_code: "PR",
+    state_code: "085",
+  },
+  {
+    name: "Loíza",
+    country_code: "PR",
+    state_code: "087",
+  },
+  {
+    name: "Luquillo",
+    country_code: "PR",
+    state_code: "089",
+  },
+  {
+    name: "Manatí",
+    country_code: "PR",
+    state_code: "091",
+  },
+  {
+    name: "Maricao",
+    country_code: "PR",
+    state_code: "093",
+  },
+  {
+    name: "Maunabo",
+    country_code: "PR",
+    state_code: "095",
+  },
+  {
+    name: "Mayagüez",
+    country_code: "PR",
+    state_code: "MG",
+  },
+  {
+    name: "Mayagüez",
+    country_code: "PR",
+    state_code: "097",
+  },
+  {
+    name: "Moca",
+    country_code: "PR",
+    state_code: "099",
+  },
+  {
+    name: "Morovis",
+    country_code: "PR",
+    state_code: "101",
+  },
+  {
+    name: "Naguabo",
+    country_code: "PR",
+    state_code: "103",
+  },
+  {
+    name: "Naranjito",
+    country_code: "PR",
+    state_code: "105",
+  },
+  {
+    name: "Orocovis",
+    country_code: "PR",
+    state_code: "107",
+  },
+  {
+    name: "Patillas",
+    country_code: "PR",
+    state_code: "109",
+  },
+  {
+    name: "Peñuelas",
+    country_code: "PR",
+    state_code: "111",
+  },
+  {
+    name: "Ponce",
+    country_code: "PR",
+    state_code: "PO",
+  },
+  {
+    name: "Ponce",
+    country_code: "PR",
+    state_code: "113",
+  },
+  {
+    name: "Quebradillas",
+    country_code: "PR",
+    state_code: "115",
+  },
+  {
+    name: "Rincón",
+    country_code: "PR",
+    state_code: "117",
+  },
+  {
+    name: "Río Grande",
+    country_code: "PR",
+    state_code: "119",
+  },
+  {
+    name: "Sabana Grande",
+    country_code: "PR",
+    state_code: "121",
+  },
+  {
+    name: "Salinas",
+    country_code: "PR",
+    state_code: "123",
+  },
+  {
+    name: "San Germán",
+    country_code: "PR",
+    state_code: "125",
+  },
+  {
+    name: "San Juan",
+    country_code: "PR",
+    state_code: "127",
+  },
+  {
+    name: "San Juan",
+    country_code: "PR",
+    state_code: "SJ",
+  },
+  {
+    name: "San Lorenzo",
+    country_code: "PR",
+    state_code: "129",
+  },
+  {
+    name: "San Sebastián",
+    country_code: "PR",
+    state_code: "131",
+  },
+  {
+    name: "Santa Isabel",
+    country_code: "PR",
+    state_code: "133",
+  },
+  {
+    name: "Toa Alta",
+    country_code: "PR",
+    state_code: "135",
+  },
+  {
+    name: "Toa Baja",
+    country_code: "PR",
+    state_code: "TB",
+  },
+  {
+    name: "Toa Baja",
+    country_code: "PR",
+    state_code: "137",
+  },
+  {
+    name: "Trujillo Alto",
+    country_code: "PR",
+    state_code: "TA",
+  },
+  {
+    name: "Trujillo Alto",
+    country_code: "PR",
+    state_code: "139",
+  },
+  {
+    name: "Utuado",
+    country_code: "PR",
+    state_code: "141",
+  },
+  {
+    name: "Vega Alta",
+    country_code: "PR",
+    state_code: "143",
+  },
+  {
+    name: "Vega Baja",
+    country_code: "PR",
+    state_code: "145",
+  },
+  {
+    name: "Vieques",
+    country_code: "PR",
+    state_code: "147",
+  },
+  {
+    name: "Villalba",
+    country_code: "PR",
+    state_code: "149",
+  },
+  {
+    name: "Yabucoa",
+    country_code: "PR",
+    state_code: "151",
+  },
+  {
+    name: "Yauco",
+    country_code: "PR",
+    state_code: "153",
+  },
+  {
+    name: "Al Daayen",
+    country_code: "QA",
+    state_code: "ZA",
+  },
+  {
+    name: "Al Khor",
+    country_code: "QA",
+    state_code: "KH",
+  },
+  {
+    name: "Al Rayyan",
+    country_code: "QA",
+    state_code: "RA",
+  },
+  {
+    name: "Al Wakrah",
+    country_code: "QA",
+    state_code: "WA",
+  },
+  {
+    name: "Al-Shahaniya",
+    country_code: "QA",
+    state_code: "SH",
+  },
+  {
+    name: "Doha",
+    country_code: "QA",
+    state_code: "DA",
+  },
+  {
+    name: "Madinat ash Shamal",
+    country_code: "QA",
+    state_code: "MS",
+  },
+  {
+    name: "Umm Salal",
+    country_code: "QA",
+    state_code: "US",
+  },
+  {
+    name: "Saint-Benoît",
+    country_code: "RE",
+    state_code: "01",
+  },
+  {
+    name: "Saint-Denis",
+    country_code: "RE",
+    state_code: "02",
+  },
+  {
+    name: "Saint-Paul",
+    country_code: "RE",
+    state_code: "03",
+  },
+  {
+    name: "Saint-Pierre",
+    country_code: "RE",
+    state_code: "04",
+  },
+  {
+    name: "Alba",
+    country_code: "RO",
+    state_code: "AB",
+  },
+  {
+    name: "Arad",
+    country_code: "RO",
+    state_code: "AR",
+  },
+  {
+    name: "Arges",
+    country_code: "RO",
+    state_code: "AG",
+  },
+  {
+    name: "Bacău",
+    country_code: "RO",
+    state_code: "BC",
+  },
+  {
+    name: "Bihor",
+    country_code: "RO",
+    state_code: "BH",
+  },
+  {
+    name: "Bistrița-Năsăud",
+    country_code: "RO",
+    state_code: "BN",
+  },
+  {
+    name: "Botoșani",
+    country_code: "RO",
+    state_code: "BT",
+  },
+  {
+    name: "Braila",
+    country_code: "RO",
+    state_code: "BR",
+  },
+  {
+    name: "Brașov",
+    country_code: "RO",
+    state_code: "BV",
+  },
+  {
+    name: "Bucharest",
+    country_code: "RO",
+    state_code: "B",
+  },
+  {
+    name: "Buzău",
+    country_code: "RO",
+    state_code: "BZ",
+  },
+  {
+    name: "Călărași",
+    country_code: "RO",
+    state_code: "CL",
+  },
+  {
+    name: "Caraș-Severin",
+    country_code: "RO",
+    state_code: "CS",
+  },
+  {
+    name: "Cluj",
+    country_code: "RO",
+    state_code: "CJ",
+  },
+  {
+    name: "Constanța",
+    country_code: "RO",
+    state_code: "CT",
+  },
+  {
+    name: "Covasna",
+    country_code: "RO",
+    state_code: "CV",
+  },
+  {
+    name: "Dâmbovița",
+    country_code: "RO",
+    state_code: "DB",
+  },
+  {
+    name: "Dolj",
+    country_code: "RO",
+    state_code: "DJ",
+  },
+  {
+    name: "Galați",
+    country_code: "RO",
+    state_code: "GL",
+  },
+  {
+    name: "Giurgiu",
+    country_code: "RO",
+    state_code: "GR",
+  },
+  {
+    name: "Gorj",
+    country_code: "RO",
+    state_code: "GJ",
+  },
+  {
+    name: "Harghita",
+    country_code: "RO",
+    state_code: "HR",
+  },
+  {
+    name: "Hunedoara",
+    country_code: "RO",
+    state_code: "HD",
+  },
+  {
+    name: "Ialomița",
+    country_code: "RO",
+    state_code: "IL",
+  },
+  {
+    name: "Iași",
+    country_code: "RO",
+    state_code: "IS",
+  },
+  {
+    name: "Ilfov",
+    country_code: "RO",
+    state_code: "IF",
+  },
+  {
+    name: "Maramureș",
+    country_code: "RO",
+    state_code: "MM",
+  },
+  {
+    name: "Mehedinți",
+    country_code: "RO",
+    state_code: "MH",
+  },
+  {
+    name: "Mureș",
+    country_code: "RO",
+    state_code: "MS",
+  },
+  {
+    name: "Neamț",
+    country_code: "RO",
+    state_code: "NT",
+  },
+  {
+    name: "Olt",
+    country_code: "RO",
+    state_code: "OT",
+  },
+  {
+    name: "Prahova",
+    country_code: "RO",
+    state_code: "PH",
+  },
+  {
+    name: "Sălaj",
+    country_code: "RO",
+    state_code: "SJ",
+  },
+  {
+    name: "Satu Mare",
+    country_code: "RO",
+    state_code: "SM",
+  },
+  {
+    name: "Sibiu",
+    country_code: "RO",
+    state_code: "SB",
+  },
+  {
+    name: "Suceava",
+    country_code: "RO",
+    state_code: "SV",
+  },
+  {
+    name: "Teleorman",
+    country_code: "RO",
+    state_code: "TR",
+  },
+  {
+    name: "Timiș",
+    country_code: "RO",
+    state_code: "TM",
+  },
+  {
+    name: "Tulcea",
+    country_code: "RO",
+    state_code: "TL",
+  },
+  {
+    name: "Vâlcea",
+    country_code: "RO",
+    state_code: "VL",
+  },
+  {
+    name: "Vaslui",
+    country_code: "RO",
+    state_code: "VS",
+  },
+  {
+    name: "Vrancea",
+    country_code: "RO",
+    state_code: "VN",
+  },
+  {
+    name: "Adygea",
+    country_code: "RU",
+    state_code: "AD",
+  },
+  {
+    name: "Altai",
+    country_code: "RU",
+    state_code: "ALT",
+  },
+  {
+    name: "Altai",
+    country_code: "RU",
+    state_code: "AL",
+  },
+  {
+    name: "Amur",
+    country_code: "RU",
+    state_code: "AMU",
+  },
+  {
+    name: "Arkhangelsk",
+    country_code: "RU",
+    state_code: "ARK",
+  },
+  {
+    name: "Astrakhan",
+    country_code: "RU",
+    state_code: "AST",
+  },
+  {
+    name: "Bashkortostan",
+    country_code: "RU",
+    state_code: "BA",
+  },
+  {
+    name: "Belgorod",
+    country_code: "RU",
+    state_code: "BEL",
+  },
+  {
+    name: "Bryansk",
+    country_code: "RU",
+    state_code: "BRY",
+  },
+  {
+    name: "Buryatia",
+    country_code: "RU",
+    state_code: "BU",
+  },
+  {
+    name: "Chechen",
+    country_code: "RU",
+    state_code: "CE",
+  },
+  {
+    name: "Chelyabinsk",
+    country_code: "RU",
+    state_code: "CHE",
+  },
+  {
+    name: "Chukotka",
+    country_code: "RU",
+    state_code: "CHU",
+  },
+  {
+    name: "Chuvash",
+    country_code: "RU",
+    state_code: "CU",
+  },
+  {
+    name: "Dagestan",
+    country_code: "RU",
+    state_code: "DA",
+  },
+  {
+    name: "Ingushetia",
+    country_code: "RU",
+    state_code: "IN",
+  },
+  {
+    name: "Irkutsk",
+    country_code: "RU",
+    state_code: "IRK",
+  },
+  {
+    name: "Ivanovo",
+    country_code: "RU",
+    state_code: "IVA",
+  },
+  {
+    name: "Jewish",
+    country_code: "RU",
+    state_code: "YEV",
+  },
+  {
+    name: "Kabardino-Balkar",
+    country_code: "RU",
+    state_code: "KB",
+  },
+  {
+    name: "Kaliningrad",
+    country_code: "RU",
+    state_code: "KGD",
+  },
+  {
+    name: "Kalmykia",
+    country_code: "RU",
+    state_code: "KL",
+  },
+  {
+    name: "Kaluga",
+    country_code: "RU",
+    state_code: "KLU",
+  },
+  {
+    name: "Kamchatka",
+    country_code: "RU",
+    state_code: "KAM",
+  },
+  {
+    name: "Karachay-Cherkess",
+    country_code: "RU",
+    state_code: "KC",
+  },
+  {
+    name: "Karelia",
+    country_code: "RU",
+    state_code: "KR",
+  },
+  {
+    name: "Kemerovo",
+    country_code: "RU",
+    state_code: "KEM",
+  },
+  {
+    name: "Khabarovsk",
+    country_code: "RU",
+    state_code: "KHA",
+  },
+  {
+    name: "Khakassia",
+    country_code: "RU",
+    state_code: "KK",
+  },
+  {
+    name: "Khanty-Mansi",
+    country_code: "RU",
+    state_code: "KHM",
+  },
+  {
+    name: "Kirov",
+    country_code: "RU",
+    state_code: "KIR",
+  },
+  {
+    name: "Komi",
+    country_code: "RU",
+    state_code: "KO",
+  },
+  {
+    name: "Kostroma",
+    country_code: "RU",
+    state_code: "KOS",
+  },
+  {
+    name: "Krasnodar",
+    country_code: "RU",
+    state_code: "KDA",
+  },
+  {
+    name: "Krasnoyarsk",
+    country_code: "RU",
+    state_code: "KYA",
+  },
+  {
+    name: "Kurgan",
+    country_code: "RU",
+    state_code: "KGN",
+  },
+  {
+    name: "Kursk",
+    country_code: "RU",
+    state_code: "KRS",
+  },
+  {
+    name: "Leningrad",
+    country_code: "RU",
+    state_code: "LEN",
+  },
+  {
+    name: "Lipetsk",
+    country_code: "RU",
+    state_code: "LIP",
+  },
+  {
+    name: "Magadan",
+    country_code: "RU",
+    state_code: "MAG",
+  },
+  {
+    name: "Mari El",
+    country_code: "RU",
+    state_code: "ME",
+  },
+  {
+    name: "Mordovia",
+    country_code: "RU",
+    state_code: "MO",
+  },
+  {
+    name: "Moscow",
+    country_code: "RU",
+    state_code: "MOS",
+  },
+  {
+    name: "Moscow",
+    country_code: "RU",
+    state_code: "MOW",
+  },
+  {
+    name: "Murmansk",
+    country_code: "RU",
+    state_code: "MUR",
+  },
+  {
+    name: "Nenets",
+    country_code: "RU",
+    state_code: "NEN",
+  },
+  {
+    name: "Nizhny Novgorod",
+    country_code: "RU",
+    state_code: "NIZ",
+  },
+  {
+    name: "North Ossetia-Alania",
+    country_code: "RU",
+    state_code: "SE",
+  },
+  {
+    name: "Novgorod",
+    country_code: "RU",
+    state_code: "NGR",
+  },
+  {
+    name: "Novosibirsk",
+    country_code: "RU",
+    state_code: "NVS",
+  },
+  {
+    name: "Omsk",
+    country_code: "RU",
+    state_code: "OMS",
+  },
+  {
+    name: "Orenburg",
+    country_code: "RU",
+    state_code: "ORE",
+  },
+  {
+    name: "Oryol",
+    country_code: "RU",
+    state_code: "ORL",
+  },
+  {
+    name: "Penza",
+    country_code: "RU",
+    state_code: "PNZ",
+  },
+  {
+    name: "Perm",
+    country_code: "RU",
+    state_code: "PER",
+  },
+  {
+    name: "Primorsky",
+    country_code: "RU",
+    state_code: "PRI",
+  },
+  {
+    name: "Pskov",
+    country_code: "RU",
+    state_code: "PSK",
+  },
+  {
+    name: "Rostov",
+    country_code: "RU",
+    state_code: "ROS",
+  },
+  {
+    name: "Ryazan",
+    country_code: "RU",
+    state_code: "RYA",
+  },
+  {
+    name: "Saint Petersburg",
+    country_code: "RU",
+    state_code: "SPE",
+  },
+  {
+    name: "Sakha",
+    country_code: "RU",
+    state_code: "SA",
+  },
+  {
+    name: "Sakhalin",
+    country_code: "RU",
+    state_code: "SAK",
+  },
+  {
+    name: "Samara",
+    country_code: "RU",
+    state_code: "SAM",
+  },
+  {
+    name: "Saratov",
+    country_code: "RU",
+    state_code: "SAR",
+  },
+  {
+    name: "Smolensk",
+    country_code: "RU",
+    state_code: "SMO",
+  },
+  {
+    name: "Stavropol",
+    country_code: "RU",
+    state_code: "STA",
+  },
+  {
+    name: "Sverdlovsk",
+    country_code: "RU",
+    state_code: "SVE",
+  },
+  {
+    name: "Tambov",
+    country_code: "RU",
+    state_code: "TAM",
+  },
+  {
+    name: "Tatarstan",
+    country_code: "RU",
+    state_code: "TA",
+  },
+  {
+    name: "Tomsk",
+    country_code: "RU",
+    state_code: "TOM",
+  },
+  {
+    name: "Tula",
+    country_code: "RU",
+    state_code: "TUL",
+  },
+  {
+    name: "Tuva",
+    country_code: "RU",
+    state_code: "TY",
+  },
+  {
+    name: "Tver",
+    country_code: "RU",
+    state_code: "TVE",
+  },
+  {
+    name: "Tyumen",
+    country_code: "RU",
+    state_code: "TYU",
+  },
+  {
+    name: "Udmurt",
+    country_code: "RU",
+    state_code: "UD",
+  },
+  {
+    name: "Ulyanovsk",
+    country_code: "RU",
+    state_code: "ULY",
+  },
+  {
+    name: "Vladimir",
+    country_code: "RU",
+    state_code: "VLA",
+  },
+  {
+    name: "Volgograd Oblast",
+    country_code: "RU",
+    state_code: "VGG",
+  },
+  {
+    name: "Vologda",
+    country_code: "RU",
+    state_code: "VLG",
+  },
+  {
+    name: "Voronezh",
+    country_code: "RU",
+    state_code: "VOR",
+  },
+  {
+    name: "Yamalo-Nenets",
+    country_code: "RU",
+    state_code: "YAN",
+  },
+  {
+    name: "Yaroslavl",
+    country_code: "RU",
+    state_code: "YAR",
+  },
+  {
+    name: "Zabaykalsky",
+    country_code: "RU",
+    state_code: "ZAB",
+  },
+  {
+    name: "Eastern",
+    country_code: "RW",
+    state_code: "02",
+  },
+  {
+    name: "Kigali",
+    country_code: "RW",
+    state_code: "01",
+  },
+  {
+    name: "Northern",
+    country_code: "RW",
+    state_code: "03",
+  },
+  {
+    name: "Southern",
+    country_code: "RW",
+    state_code: "05",
+  },
+  {
+    name: "Western",
+    country_code: "RW",
+    state_code: "04",
+  },
+  {
+    name: "Alarm Forest",
+    country_code: "SH",
+    state_code: "01",
+  },
+  {
+    name: "Blue Hill",
+    country_code: "SH",
+    state_code: "02",
+  },
+  {
+    name: "Half Tree Hollow",
+    country_code: "SH",
+    state_code: "03",
+  },
+  {
+    name: "Jamestown",
+    country_code: "SH",
+    state_code: "04",
+  },
+  {
+    name: "Levelwood",
+    country_code: "SH",
+    state_code: "05",
+  },
+  {
+    name: "Longwood",
+    country_code: "SH",
+    state_code: "06",
+  },
+  {
+    name: "Saint Paul's",
+    country_code: "SH",
+    state_code: "08",
+  },
+  {
+    name: "Sandy Bay",
+    country_code: "SH",
+    state_code: "07",
+  },
+  {
+    name: "Christ Church Nichola Town",
+    country_code: "KN",
+    state_code: "01",
+  },
+  {
+    name: "Nevis",
+    country_code: "KN",
+    state_code: "N",
+  },
+  {
+    name: "Saint Anne Sandy Point",
+    country_code: "KN",
+    state_code: "02",
+  },
+  {
+    name: "Saint George Basseterre",
+    country_code: "KN",
+    state_code: "03",
+  },
+  {
+    name: "Saint George Gingerland",
+    country_code: "KN",
+    state_code: "04",
+  },
+  {
+    name: "Saint James Windward",
+    country_code: "KN",
+    state_code: "05",
+  },
+  {
+    name: "Saint John Capisterre",
+    country_code: "KN",
+    state_code: "06",
+  },
+  {
+    name: "Saint John Figtree",
+    country_code: "KN",
+    state_code: "07",
+  },
+  {
+    name: "Saint Kitts",
+    country_code: "KN",
+    state_code: "K",
+  },
+  {
+    name: "Saint Mary Cayon",
+    country_code: "KN",
+    state_code: "08",
+  },
+  {
+    name: "Saint Paul Capisterre",
+    country_code: "KN",
+    state_code: "09",
+  },
+  {
+    name: "Saint Paul Charlestown",
+    country_code: "KN",
+    state_code: "10",
+  },
+  {
+    name: "Saint Peter Basseterre",
+    country_code: "KN",
+    state_code: "11",
+  },
+  {
+    name: "Saint Thomas Lowland",
+    country_code: "KN",
+    state_code: "12",
+  },
+  {
+    name: "Saint Thomas Middle Island",
+    country_code: "KN",
+    state_code: "13",
+  },
+  {
+    name: "Trinity Palmetto Point",
+    country_code: "KN",
+    state_code: "15",
+  },
+  {
+    name: "Anse la Raye",
+    country_code: "LC",
+    state_code: "01",
+  },
+  {
+    name: "Canaries",
+    country_code: "LC",
+    state_code: "12",
+  },
+  {
+    name: "Castries",
+    country_code: "LC",
+    state_code: "02",
+  },
+  {
+    name: "Choiseul",
+    country_code: "LC",
+    state_code: "03",
+  },
+  {
+    name: "Dauphin",
+    country_code: "LC",
+    state_code: "04",
+  },
+  {
+    name: "Dennery",
+    country_code: "LC",
+    state_code: "05",
+  },
+  {
+    name: "Gros Islet",
+    country_code: "LC",
+    state_code: "06",
+  },
+  {
+    name: "Laborie",
+    country_code: "LC",
+    state_code: "07",
+  },
+  {
+    name: "Micoud",
+    country_code: "LC",
+    state_code: "08",
+  },
+  {
+    name: "Praslin",
+    country_code: "LC",
+    state_code: "09",
+  },
+  {
+    name: "Soufrière",
+    country_code: "LC",
+    state_code: "10",
+  },
+  {
+    name: "Vieux Fort",
+    country_code: "LC",
+    state_code: "11",
+  },
+  {
+    name: "Charlotte",
+    country_code: "VC",
+    state_code: "01",
+  },
+  {
+    name: "Grenadines",
+    country_code: "VC",
+    state_code: "06",
+  },
+  {
+    name: "Saint Andrew",
+    country_code: "VC",
+    state_code: "02",
+  },
+  {
+    name: "Saint David",
+    country_code: "VC",
+    state_code: "03",
+  },
+  {
+    name: "Saint George",
+    country_code: "VC",
+    state_code: "04",
+  },
+  {
+    name: "Saint Patrick",
+    country_code: "VC",
+    state_code: "05",
+  },
+  {
+    name: "A'ana",
+    country_code: "WS",
+    state_code: "AA",
+  },
+  {
+    name: "Aiga-i-le-Tai",
+    country_code: "WS",
+    state_code: "AL",
+  },
+  {
+    name: "Atua",
+    country_code: "WS",
+    state_code: "AT",
+  },
+  {
+    name: "Fa'asaleleaga",
+    country_code: "WS",
+    state_code: "FA",
+  },
+  {
+    name: "Gaga'emauga",
+    country_code: "WS",
+    state_code: "GE",
+  },
+  {
+    name: "Gaga'ifomauga",
+    country_code: "WS",
+    state_code: "GI",
+  },
+  {
+    name: "Palauli",
+    country_code: "WS",
+    state_code: "PA",
+  },
+  {
+    name: "Satupa'itea",
+    country_code: "WS",
+    state_code: "SA",
+  },
+  {
+    name: "Tuamasaga",
+    country_code: "WS",
+    state_code: "TU",
+  },
+  {
+    name: "Va'a-o-Fonoti",
+    country_code: "WS",
+    state_code: "VF",
+  },
+  {
+    name: "Vaisigano",
+    country_code: "WS",
+    state_code: "VS",
+  },
+  {
+    name: "Acquaviva",
+    country_code: "SM",
+    state_code: "01",
+  },
+  {
+    name: "Borgo Maggiore",
+    country_code: "SM",
+    state_code: "06",
+  },
+  {
+    name: "Chiesanuova",
+    country_code: "SM",
+    state_code: "02",
+  },
+  {
+    name: "Domagnano",
+    country_code: "SM",
+    state_code: "03",
+  },
+  {
+    name: "Faetano",
+    country_code: "SM",
+    state_code: "04",
+  },
+  {
+    name: "Fiorentino",
+    country_code: "SM",
+    state_code: "05",
+  },
+  {
+    name: "Montegiardino",
+    country_code: "SM",
+    state_code: "08",
+  },
+  {
+    name: "San Marino",
+    country_code: "SM",
+    state_code: "07",
+  },
+  {
+    name: "Serravalle",
+    country_code: "SM",
+    state_code: "09",
+  },
+  {
+    name: "Príncipe",
+    country_code: "ST",
+    state_code: "P",
+  },
+  {
+    name: "São Tomé",
+    country_code: "ST",
+    state_code: "S",
+  },
+  {
+    name: "'Asir",
+    country_code: "SA",
+    state_code: "14",
+  },
+  {
+    name: "Al Bahah",
+    country_code: "SA",
+    state_code: "11",
+  },
+  {
+    name: "Al Jawf",
+    country_code: "SA",
+    state_code: "12",
+  },
+  {
+    name: "Al Madinah",
+    country_code: "SA",
+    state_code: "03",
+  },
+  {
+    name: "Al-Qassim",
+    country_code: "SA",
+    state_code: "05",
+  },
+  {
+    name: "Eastern Province",
+    country_code: "SA",
+    state_code: "04",
+  },
+  {
+    name: "Ha'il",
+    country_code: "SA",
+    state_code: "06",
+  },
+  {
+    name: "Jizan",
+    country_code: "SA",
+    state_code: "09",
+  },
+  {
+    name: "Makkah",
+    country_code: "SA",
+    state_code: "02",
+  },
+  {
+    name: "Najran",
+    country_code: "SA",
+    state_code: "10",
+  },
+  {
+    name: "Northern Borders",
+    country_code: "SA",
+    state_code: "08",
+  },
+  {
+    name: "Riyadh",
+    country_code: "SA",
+    state_code: "01",
+  },
+  {
+    name: "Tabuk",
+    country_code: "SA",
+    state_code: "07",
+  },
+  {
+    name: "Dakar",
+    country_code: "SN",
+    state_code: "DK",
+  },
+  {
+    name: "Diourbel Region",
+    country_code: "SN",
+    state_code: "DB",
+  },
+  {
+    name: "Fatick",
+    country_code: "SN",
+    state_code: "FK",
+  },
+  {
+    name: "Kaffrine",
+    country_code: "SN",
+    state_code: "KA",
+  },
+  {
+    name: "Kaolack",
+    country_code: "SN",
+    state_code: "KL",
+  },
+  {
+    name: "Kédougou",
+    country_code: "SN",
+    state_code: "KE",
+  },
+  {
+    name: "Kolda",
+    country_code: "SN",
+    state_code: "KD",
+  },
+  {
+    name: "Louga",
+    country_code: "SN",
+    state_code: "LG",
+  },
+  {
+    name: "Matam",
+    country_code: "SN",
+    state_code: "MT",
+  },
+  {
+    name: "Saint-Louis",
+    country_code: "SN",
+    state_code: "SL",
+  },
+  {
+    name: "Sédhiou",
+    country_code: "SN",
+    state_code: "SE",
+  },
+  {
+    name: "Tambacounda Region",
+    country_code: "SN",
+    state_code: "TC",
+  },
+  {
+    name: "Thiès Region",
+    country_code: "SN",
+    state_code: "TH",
+  },
+  {
+    name: "Ziguinchor",
+    country_code: "SN",
+    state_code: "ZG",
+  },
+  {
+    name: "Belgrade",
+    country_code: "RS",
+    state_code: "00",
+  },
+  {
+    name: "Bor",
+    country_code: "RS",
+    state_code: "14",
+  },
+  {
+    name: "Braničevo",
+    country_code: "RS",
+    state_code: "11",
+  },
+  {
+    name: "Central Banat",
+    country_code: "RS",
+    state_code: "02",
+  },
+  {
+    name: "Jablanica",
+    country_code: "RS",
+    state_code: "23",
+  },
+  {
+    name: "Kolubara",
+    country_code: "RS",
+    state_code: "09",
+  },
+  {
+    name: "Mačva",
+    country_code: "RS",
+    state_code: "08",
+  },
+  {
+    name: "Moravica",
+    country_code: "RS",
+    state_code: "17",
+  },
+  {
+    name: "Nišava",
+    country_code: "RS",
+    state_code: "20",
+  },
+  {
+    name: "North Bačka",
+    country_code: "RS",
+    state_code: "01",
+  },
+  {
+    name: "North Banat",
+    country_code: "RS",
+    state_code: "03",
+  },
+  {
+    name: "Pčinja",
+    country_code: "RS",
+    state_code: "24",
+  },
+  {
+    name: "Pirot",
+    country_code: "RS",
+    state_code: "22",
+  },
+  {
+    name: "Podunavlje",
+    country_code: "RS",
+    state_code: "10",
+  },
+  {
+    name: "Pomoravlje",
+    country_code: "RS",
+    state_code: "13",
+  },
+  {
+    name: "Rasina",
+    country_code: "RS",
+    state_code: "19",
+  },
+  {
+    name: "Raška",
+    country_code: "RS",
+    state_code: "18",
+  },
+  {
+    name: "South Bačka",
+    country_code: "RS",
+    state_code: "06",
+  },
+  {
+    name: "South Banat",
+    country_code: "RS",
+    state_code: "04",
+  },
+  {
+    name: "Srem",
+    country_code: "RS",
+    state_code: "07",
+  },
+  {
+    name: "Šumadija",
+    country_code: "RS",
+    state_code: "12",
+  },
+  {
+    name: "Toplica",
+    country_code: "RS",
+    state_code: "21",
+  },
+  {
+    name: "Vojvodina",
+    country_code: "RS",
+    state_code: "VO",
+  },
+  {
+    name: "West Bačka",
+    country_code: "RS",
+    state_code: "05",
+  },
+  {
+    name: "Zaječar",
+    country_code: "RS",
+    state_code: "15",
+  },
+  {
+    name: "Zlatibor",
+    country_code: "RS",
+    state_code: "16",
+  },
+  {
+    name: "Anse Boileau",
+    country_code: "SC",
+    state_code: "02",
+  },
+  {
+    name: "Anse Royale",
+    country_code: "SC",
+    state_code: "05",
+  },
+  {
+    name: "Anse-aux-Pins",
+    country_code: "SC",
+    state_code: "01",
+  },
+  {
+    name: "Au Cap",
+    country_code: "SC",
+    state_code: "04",
+  },
+  {
+    name: "Baie Lazare",
+    country_code: "SC",
+    state_code: "06",
+  },
+  {
+    name: "Baie Sainte Anne",
+    country_code: "SC",
+    state_code: "07",
+  },
+  {
+    name: "Beau Vallon",
+    country_code: "SC",
+    state_code: "08",
+  },
+  {
+    name: "Bel Air",
+    country_code: "SC",
+    state_code: "09",
+  },
+  {
+    name: "Bel Ombre",
+    country_code: "SC",
+    state_code: "10",
+  },
+  {
+    name: "Cascade",
+    country_code: "SC",
+    state_code: "11",
+  },
+  {
+    name: "Glacis",
+    country_code: "SC",
+    state_code: "12",
+  },
+  {
+    name: "Grand'Anse Mahé",
+    country_code: "SC",
+    state_code: "13",
+  },
+  {
+    name: "Grand'Anse Praslin",
+    country_code: "SC",
+    state_code: "14",
+  },
+  {
+    name: "La Digue",
+    country_code: "SC",
+    state_code: "15",
+  },
+  {
+    name: "La Rivière Anglaise",
+    country_code: "SC",
+    state_code: "16",
+  },
+  {
+    name: "Les Mamelles",
+    country_code: "SC",
+    state_code: "24",
+  },
+  {
+    name: "Mont Buxton",
+    country_code: "SC",
+    state_code: "17",
+  },
+  {
+    name: "Mont Fleuri",
+    country_code: "SC",
+    state_code: "18",
+  },
+  {
+    name: "Plaisance",
+    country_code: "SC",
+    state_code: "19",
+  },
+  {
+    name: "Pointe La Rue",
+    country_code: "SC",
+    state_code: "20",
+  },
+  {
+    name: "Port Glaud",
+    country_code: "SC",
+    state_code: "21",
+  },
+  {
+    name: "Roche Caiman",
+    country_code: "SC",
+    state_code: "25",
+  },
+  {
+    name: "Saint Louis",
+    country_code: "SC",
+    state_code: "22",
+  },
+  {
+    name: "Takamaka",
+    country_code: "SC",
+    state_code: "23",
+  },
+  {
+    name: "Eastern",
+    country_code: "SL",
+    state_code: "E",
+  },
+  {
+    name: "Northern",
+    country_code: "SL",
+    state_code: "N",
+  },
+  {
+    name: "Southern",
+    country_code: "SL",
+    state_code: "S",
+  },
+  {
+    name: "Western",
+    country_code: "SL",
+    state_code: "W",
+  },
+  {
+    name: "Central Singapore",
+    country_code: "SG",
+    state_code: "01",
+  },
+  {
+    name: "North East",
+    country_code: "SG",
+    state_code: "02",
+  },
+  {
+    name: "North West",
+    country_code: "SG",
+    state_code: "03",
+  },
+  {
+    name: "South East",
+    country_code: "SG",
+    state_code: "04",
+  },
+  {
+    name: "South West",
+    country_code: "SG",
+    state_code: "05",
+  },
+  {
+    name: "Banská Bystrica",
+    country_code: "SK",
+    state_code: "BC",
+  },
+  {
+    name: "Bratislava",
+    country_code: "SK",
+    state_code: "BL",
+  },
+  {
+    name: "Košice",
+    country_code: "SK",
+    state_code: "KI",
+  },
+  {
+    name: "Nitra",
+    country_code: "SK",
+    state_code: "NI",
+  },
+  {
+    name: "Prešov",
+    country_code: "SK",
+    state_code: "PV",
+  },
+  {
+    name: "Trenčín",
+    country_code: "SK",
+    state_code: "TC",
+  },
+  {
+    name: "Trnava",
+    country_code: "SK",
+    state_code: "TA",
+  },
+  {
+    name: "Žilina",
+    country_code: "SK",
+    state_code: "ZI",
+  },
+  {
+    name: "Ajdovščina",
+    country_code: "SI",
+    state_code: "001",
+  },
+  {
+    name: "Ankaran",
+    country_code: "SI",
+    state_code: "213",
+  },
+  {
+    name: "Apače",
+    country_code: "SI",
+    state_code: "195",
+  },
+  {
+    name: "Beltinci",
+    country_code: "SI",
+    state_code: "002",
+  },
+  {
+    name: "Benedikt",
+    country_code: "SI",
+    state_code: "148",
+  },
+  {
+    name: "Bistrica ob Sotli",
+    country_code: "SI",
+    state_code: "149",
+  },
+  {
+    name: "Bled",
+    country_code: "SI",
+    state_code: "003",
+  },
+  {
+    name: "Bloke",
+    country_code: "SI",
+    state_code: "150",
+  },
+  {
+    name: "Bohinj",
+    country_code: "SI",
+    state_code: "004",
+  },
+  {
+    name: "Borovnica",
+    country_code: "SI",
+    state_code: "005",
+  },
+  {
+    name: "Bovec",
+    country_code: "SI",
+    state_code: "006",
+  },
+  {
+    name: "Braslovče",
+    country_code: "SI",
+    state_code: "151",
+  },
+  {
+    name: "Brda",
+    country_code: "SI",
+    state_code: "007",
+  },
+  {
+    name: "Brežice",
+    country_code: "SI",
+    state_code: "009",
+  },
+  {
+    name: "Brezovica",
+    country_code: "SI",
+    state_code: "008",
+  },
+  {
+    name: "Cankova",
+    country_code: "SI",
+    state_code: "152",
+  },
+  {
+    name: "Celje",
+    country_code: "SI",
+    state_code: "011",
+  },
+  {
+    name: "Cerklje na Gorenjskem",
+    country_code: "SI",
+    state_code: "012",
+  },
+  {
+    name: "Cerknica",
+    country_code: "SI",
+    state_code: "013",
+  },
+  {
+    name: "Cerkno",
+    country_code: "SI",
+    state_code: "014",
+  },
+  {
+    name: "Cerkvenjak",
+    country_code: "SI",
+    state_code: "153",
+  },
+  {
+    name: "Cirkulane",
+    country_code: "SI",
+    state_code: "196",
+  },
+  {
+    name: "Črenšovci",
+    country_code: "SI",
+    state_code: "015",
+  },
+  {
+    name: "Črna na Koroškem",
+    country_code: "SI",
+    state_code: "016",
+  },
+  {
+    name: "Črnomelj",
+    country_code: "SI",
+    state_code: "017",
+  },
+  {
+    name: "Destrnik",
+    country_code: "SI",
+    state_code: "018",
+  },
+  {
+    name: "Divača",
+    country_code: "SI",
+    state_code: "019",
+  },
+  {
+    name: "Dobje",
+    country_code: "SI",
+    state_code: "154",
+  },
+  {
+    name: "Dobrepolje",
+    country_code: "SI",
+    state_code: "020",
+  },
+  {
+    name: "Dobrna",
+    country_code: "SI",
+    state_code: "155",
+  },
+  {
+    name: "Dobrova–Polhov Gradec",
+    country_code: "SI",
+    state_code: "021",
+  },
+  {
+    name: "Dobrovnik",
+    country_code: "SI",
+    state_code: "156",
+  },
+  {
+    name: "Dol pri Ljubljani",
+    country_code: "SI",
+    state_code: "022",
+  },
+  {
+    name: "Dolenjske Toplice",
+    country_code: "SI",
+    state_code: "157",
+  },
+  {
+    name: "Domžale",
+    country_code: "SI",
+    state_code: "023",
+  },
+  {
+    name: "Dornava",
+    country_code: "SI",
+    state_code: "024",
+  },
+  {
+    name: "Dravograd",
+    country_code: "SI",
+    state_code: "025",
+  },
+  {
+    name: "Duplek",
+    country_code: "SI",
+    state_code: "026",
+  },
+  {
+    name: "Gorenja Vas–Poljane",
+    country_code: "SI",
+    state_code: "027",
+  },
+  {
+    name: "Gorišnica",
+    country_code: "SI",
+    state_code: "028",
+  },
+  {
+    name: "Gorje",
+    country_code: "SI",
+    state_code: "207",
+  },
+  {
+    name: "Gornja Radgona",
+    country_code: "SI",
+    state_code: "029",
+  },
+  {
+    name: "Gornji Grad",
+    country_code: "SI",
+    state_code: "030",
+  },
+  {
+    name: "Gornji Petrovci",
+    country_code: "SI",
+    state_code: "031",
+  },
+  {
+    name: "Grad",
+    country_code: "SI",
+    state_code: "158",
+  },
+  {
+    name: "Grosuplje",
+    country_code: "SI",
+    state_code: "032",
+  },
+  {
+    name: "Hajdina",
+    country_code: "SI",
+    state_code: "159",
+  },
+  {
+    name: "Hoče–Slivnica",
+    country_code: "SI",
+    state_code: "160",
+  },
+  {
+    name: "Hodoš",
+    country_code: "SI",
+    state_code: "161",
+  },
+  {
+    name: "Horjul",
+    country_code: "SI",
+    state_code: "162",
+  },
+  {
+    name: "Hrastnik",
+    country_code: "SI",
+    state_code: "034",
+  },
+  {
+    name: "Hrpelje–Kozina",
+    country_code: "SI",
+    state_code: "035",
+  },
+  {
+    name: "Idrija",
+    country_code: "SI",
+    state_code: "036",
+  },
+  {
+    name: "Ig",
+    country_code: "SI",
+    state_code: "037",
+  },
+  {
+    name: "Ilirska Bistrica",
+    country_code: "SI",
+    state_code: "038",
+  },
+  {
+    name: "Ivančna Gorica",
+    country_code: "SI",
+    state_code: "039",
+  },
+  {
+    name: "Izola",
+    country_code: "SI",
+    state_code: "040",
+  },
+  {
+    name: "Jesenice",
+    country_code: "SI",
+    state_code: "041",
+  },
+  {
+    name: "Jezersko",
+    country_code: "SI",
+    state_code: "163",
+  },
+  {
+    name: "Juršinci",
+    country_code: "SI",
+    state_code: "042",
+  },
+  {
+    name: "Kamnik",
+    country_code: "SI",
+    state_code: "043",
+  },
+  {
+    name: "Kanal ob Soči",
+    country_code: "SI",
+    state_code: "044",
+  },
+  {
+    name: "Kidričevo",
+    country_code: "SI",
+    state_code: "045",
+  },
+  {
+    name: "Kobarid",
+    country_code: "SI",
+    state_code: "046",
+  },
+  {
+    name: "Kobilje",
+    country_code: "SI",
+    state_code: "047",
+  },
+  {
+    name: "Kočevje",
+    country_code: "SI",
+    state_code: "048",
+  },
+  {
+    name: "Komen",
+    country_code: "SI",
+    state_code: "049",
+  },
+  {
+    name: "Komenda",
+    country_code: "SI",
+    state_code: "164",
+  },
+  {
+    name: "Koper",
+    country_code: "SI",
+    state_code: "050",
+  },
+  {
+    name: "Kostanjevica na Krki",
+    country_code: "SI",
+    state_code: "197",
+  },
+  {
+    name: "Kostel",
+    country_code: "SI",
+    state_code: "165",
+  },
+  {
+    name: "Kozje",
+    country_code: "SI",
+    state_code: "051",
+  },
+  {
+    name: "Kranj",
+    country_code: "SI",
+    state_code: "052",
+  },
+  {
+    name: "Kranjska Gora",
+    country_code: "SI",
+    state_code: "053",
+  },
+  {
+    name: "Križevci",
+    country_code: "SI",
+    state_code: "166",
+  },
+  {
+    name: "Krško",
+    country_code: "SI",
+    state_code: "054",
+  },
+  {
+    name: "Kungota",
+    country_code: "SI",
+    state_code: "055",
+  },
+  {
+    name: "Kuzma",
+    country_code: "SI",
+    state_code: "056",
+  },
+  {
+    name: "Laško",
+    country_code: "SI",
+    state_code: "057",
+  },
+  {
+    name: "Lenart",
+    country_code: "SI",
+    state_code: "058",
+  },
+  {
+    name: "Lendava",
+    country_code: "SI",
+    state_code: "059",
+  },
+  {
+    name: "Litija",
+    country_code: "SI",
+    state_code: "060",
+  },
+  {
+    name: "Ljubljana",
+    country_code: "SI",
+    state_code: "061",
+  },
+  {
+    name: "Ljubno",
+    country_code: "SI",
+    state_code: "062",
+  },
+  {
+    name: "Ljutomer",
+    country_code: "SI",
+    state_code: "063",
+  },
+  {
+    name: "Log–Dragomer",
+    country_code: "SI",
+    state_code: "208",
+  },
+  {
+    name: "Logatec",
+    country_code: "SI",
+    state_code: "064",
+  },
+  {
+    name: "Loška Dolina",
+    country_code: "SI",
+    state_code: "065",
+  },
+  {
+    name: "Loški Potok",
+    country_code: "SI",
+    state_code: "066",
+  },
+  {
+    name: "Lovrenc na Pohorju",
+    country_code: "SI",
+    state_code: "167",
+  },
+  {
+    name: "Luče",
+    country_code: "SI",
+    state_code: "067",
+  },
+  {
+    name: "Lukovica",
+    country_code: "SI",
+    state_code: "068",
+  },
+  {
+    name: "Majšperk",
+    country_code: "SI",
+    state_code: "069",
+  },
+  {
+    name: "Makole",
+    country_code: "SI",
+    state_code: "198",
+  },
+  {
+    name: "Maribor",
+    country_code: "SI",
+    state_code: "070",
+  },
+  {
+    name: "Markovci",
+    country_code: "SI",
+    state_code: "168",
+  },
+  {
+    name: "Medvode",
+    country_code: "SI",
+    state_code: "071",
+  },
+  {
+    name: "Mengeš",
+    country_code: "SI",
+    state_code: "072",
+  },
+  {
+    name: "Metlika",
+    country_code: "SI",
+    state_code: "073",
+  },
+  {
+    name: "Mežica",
+    country_code: "SI",
+    state_code: "074",
+  },
+  {
+    name: "Miklavž na Dravskem Polju",
+    country_code: "SI",
+    state_code: "169",
+  },
+  {
+    name: "Miren–Kostanjevica",
+    country_code: "SI",
+    state_code: "075",
+  },
+  {
+    name: "Mirna",
+    country_code: "SI",
+    state_code: "212",
+  },
+  {
+    name: "Mirna Peč",
+    country_code: "SI",
+    state_code: "170",
+  },
+  {
+    name: "Mislinja",
+    country_code: "SI",
+    state_code: "076",
+  },
+  {
+    name: "Mokronog–Trebelno",
+    country_code: "SI",
+    state_code: "199",
+  },
+  {
+    name: "Moravče",
+    country_code: "SI",
+    state_code: "077",
+  },
+  {
+    name: "Moravske Toplice",
+    country_code: "SI",
+    state_code: "078",
+  },
+  {
+    name: "Mozirje",
+    country_code: "SI",
+    state_code: "079",
+  },
+  {
+    name: "Murska Sobota",
+    country_code: "SI",
+    state_code: "080",
+  },
+  {
+    name: "Muta",
+    country_code: "SI",
+    state_code: "081",
+  },
+  {
+    name: "Naklo",
+    country_code: "SI",
+    state_code: "082",
+  },
+  {
+    name: "Nazarje",
+    country_code: "SI",
+    state_code: "083",
+  },
+  {
+    name: "Nova Gorica",
+    country_code: "SI",
+    state_code: "084",
+  },
+  {
+    name: "Novo Mesto",
+    country_code: "SI",
+    state_code: "085",
+  },
+  {
+    name: "Odranci",
+    country_code: "SI",
+    state_code: "086",
+  },
+  {
+    name: "Oplotnica",
+    country_code: "SI",
+    state_code: "171",
+  },
+  {
+    name: "Ormož",
+    country_code: "SI",
+    state_code: "087",
+  },
+  {
+    name: "Osilnica",
+    country_code: "SI",
+    state_code: "088",
+  },
+  {
+    name: "Pesnica",
+    country_code: "SI",
+    state_code: "089",
+  },
+  {
+    name: "Piran",
+    country_code: "SI",
+    state_code: "090",
+  },
+  {
+    name: "Pivka",
+    country_code: "SI",
+    state_code: "091",
+  },
+  {
+    name: "Podčetrtek",
+    country_code: "SI",
+    state_code: "092",
+  },
+  {
+    name: "Podlehnik",
+    country_code: "SI",
+    state_code: "172",
+  },
+  {
+    name: "Podvelka",
+    country_code: "SI",
+    state_code: "093",
+  },
+  {
+    name: "Poljčane",
+    country_code: "SI",
+    state_code: "200",
+  },
+  {
+    name: "Polzela",
+    country_code: "SI",
+    state_code: "173",
+  },
+  {
+    name: "Postojna",
+    country_code: "SI",
+    state_code: "094",
+  },
+  {
+    name: "Prebold",
+    country_code: "SI",
+    state_code: "174",
+  },
+  {
+    name: "Preddvor",
+    country_code: "SI",
+    state_code: "095",
+  },
+  {
+    name: "Prevalje",
+    country_code: "SI",
+    state_code: "175",
+  },
+  {
+    name: "Ptuj",
+    country_code: "SI",
+    state_code: "096",
+  },
+  {
+    name: "Puconci",
+    country_code: "SI",
+    state_code: "097",
+  },
+  {
+    name: "Rače–Fram",
+    country_code: "SI",
+    state_code: "098",
+  },
+  {
+    name: "Radeče",
+    country_code: "SI",
+    state_code: "099",
+  },
+  {
+    name: "Radenci",
+    country_code: "SI",
+    state_code: "100",
+  },
+  {
+    name: "Radlje ob Dravi",
+    country_code: "SI",
+    state_code: "101",
+  },
+  {
+    name: "Radovljica",
+    country_code: "SI",
+    state_code: "102",
+  },
+  {
+    name: "Ravne na Koroškem",
+    country_code: "SI",
+    state_code: "103",
+  },
+  {
+    name: "Razkrižje",
+    country_code: "SI",
+    state_code: "176",
+  },
+  {
+    name: "Rečica ob Savinji",
+    country_code: "SI",
+    state_code: "209",
+  },
+  {
+    name: "Renče–Vogrsko",
+    country_code: "SI",
+    state_code: "201",
+  },
+  {
+    name: "Ribnica",
+    country_code: "SI",
+    state_code: "104",
+  },
+  {
+    name: "Ribnica na Pohorju",
+    country_code: "SI",
+    state_code: "177",
+  },
+  {
+    name: "Rogaška Slatina",
+    country_code: "SI",
+    state_code: "106",
+  },
+  {
+    name: "Rogašovci",
+    country_code: "SI",
+    state_code: "105",
+  },
+  {
+    name: "Rogatec",
+    country_code: "SI",
+    state_code: "107",
+  },
+  {
+    name: "Ruše",
+    country_code: "SI",
+    state_code: "108",
+  },
+  {
+    name: "Šalovci",
+    country_code: "SI",
+    state_code: "033",
+  },
+  {
+    name: "Selnica ob Dravi",
+    country_code: "SI",
+    state_code: "178",
+  },
+  {
+    name: "Semič",
+    country_code: "SI",
+    state_code: "109",
+  },
+  {
+    name: "Šempeter–Vrtojba",
+    country_code: "SI",
+    state_code: "183",
+  },
+  {
+    name: "Šenčur",
+    country_code: "SI",
+    state_code: "117",
+  },
+  {
+    name: "Šentilj",
+    country_code: "SI",
+    state_code: "118",
+  },
+  {
+    name: "Šentjernej",
+    country_code: "SI",
+    state_code: "119",
+  },
+  {
+    name: "Šentjur",
+    country_code: "SI",
+    state_code: "120",
+  },
+  {
+    name: "Šentrupert",
+    country_code: "SI",
+    state_code: "211",
+  },
+  {
+    name: "Sevnica",
+    country_code: "SI",
+    state_code: "110",
+  },
+  {
+    name: "Sežana",
+    country_code: "SI",
+    state_code: "111",
+  },
+  {
+    name: "Škocjan",
+    country_code: "SI",
+    state_code: "121",
+  },
+  {
+    name: "Škofja Loka",
+    country_code: "SI",
+    state_code: "122",
+  },
+  {
+    name: "Škofljica",
+    country_code: "SI",
+    state_code: "123",
+  },
+  {
+    name: "Slovenj Gradec",
+    country_code: "SI",
+    state_code: "112",
+  },
+  {
+    name: "Slovenska Bistrica",
+    country_code: "SI",
+    state_code: "113",
+  },
+  {
+    name: "Slovenske Konjice",
+    country_code: "SI",
+    state_code: "114",
+  },
+  {
+    name: "Šmarje pri Jelšah",
+    country_code: "SI",
+    state_code: "124",
+  },
+  {
+    name: "Šmarješke Toplice",
+    country_code: "SI",
+    state_code: "206",
+  },
+  {
+    name: "Šmartno ob Paki",
+    country_code: "SI",
+    state_code: "125",
+  },
+  {
+    name: "Šmartno pri Litiji",
+    country_code: "SI",
+    state_code: "194",
+  },
+  {
+    name: "Sodražica",
+    country_code: "SI",
+    state_code: "179",
+  },
+  {
+    name: "Solčava",
+    country_code: "SI",
+    state_code: "180",
+  },
+  {
+    name: "Šoštanj",
+    country_code: "SI",
+    state_code: "126",
+  },
+  {
+    name: "Središče ob Dravi",
+    country_code: "SI",
+    state_code: "202",
+  },
+  {
+    name: "Starše",
+    country_code: "SI",
+    state_code: "115",
+  },
+  {
+    name: "Štore",
+    country_code: "SI",
+    state_code: "127",
+  },
+  {
+    name: "Straža",
+    country_code: "SI",
+    state_code: "203",
+  },
+  {
+    name: "Sveta Ana",
+    country_code: "SI",
+    state_code: "181",
+  },
+  {
+    name: "Sveta Trojica v Slovenskih Goricah",
+    country_code: "SI",
+    state_code: "204",
+  },
+  {
+    name: "Sveti Andraž v Slovenskih Goricah",
+    country_code: "SI",
+    state_code: "182",
+  },
+  {
+    name: "Sveti Jurij ob Ščavnici",
+    country_code: "SI",
+    state_code: "116",
+  },
+  {
+    name: "Sveti Jurij v Slovenskih Goricah",
+    country_code: "SI",
+    state_code: "210",
+  },
+  {
+    name: "Sveti Tomaž",
+    country_code: "SI",
+    state_code: "205",
+  },
+  {
+    name: "Tabor",
+    country_code: "SI",
+    state_code: "184",
+  },
+  {
+    name: "Tišina",
+    country_code: "SI",
+    state_code: "010",
+  },
+  {
+    name: "Tolmin",
+    country_code: "SI",
+    state_code: "128",
+  },
+  {
+    name: "Trbovlje",
+    country_code: "SI",
+    state_code: "129",
+  },
+  {
+    name: "Trebnje",
+    country_code: "SI",
+    state_code: "130",
+  },
+  {
+    name: "Trnovska Vas",
+    country_code: "SI",
+    state_code: "185",
+  },
+  {
+    name: "Tržič",
+    country_code: "SI",
+    state_code: "131",
+  },
+  {
+    name: "Trzin",
+    country_code: "SI",
+    state_code: "186",
+  },
+  {
+    name: "Turnišče",
+    country_code: "SI",
+    state_code: "132",
+  },
+  {
+    name: "Velika Polana",
+    country_code: "SI",
+    state_code: "187",
+  },
+  {
+    name: "Velike Lašče",
+    country_code: "SI",
+    state_code: "134",
+  },
+  {
+    name: "Veržej",
+    country_code: "SI",
+    state_code: "188",
+  },
+  {
+    name: "Videm",
+    country_code: "SI",
+    state_code: "135",
+  },
+  {
+    name: "Vipava",
+    country_code: "SI",
+    state_code: "136",
+  },
+  {
+    name: "Vitanje",
+    country_code: "SI",
+    state_code: "137",
+  },
+  {
+    name: "Vodice",
+    country_code: "SI",
+    state_code: "138",
+  },
+  {
+    name: "Vojnik",
+    country_code: "SI",
+    state_code: "139",
+  },
+  {
+    name: "Vransko",
+    country_code: "SI",
+    state_code: "189",
+  },
+  {
+    name: "Vrhnika",
+    country_code: "SI",
+    state_code: "140",
+  },
+  {
+    name: "Vuzenica",
+    country_code: "SI",
+    state_code: "141",
+  },
+  {
+    name: "Zagorje ob Savi",
+    country_code: "SI",
+    state_code: "142",
+  },
+  {
+    name: "Žalec",
+    country_code: "SI",
+    state_code: "190",
+  },
+  {
+    name: "Zavrč",
+    country_code: "SI",
+    state_code: "143",
+  },
+  {
+    name: "Železniki",
+    country_code: "SI",
+    state_code: "146",
+  },
+  {
+    name: "Žetale",
+    country_code: "SI",
+    state_code: "191",
+  },
+  {
+    name: "Žiri",
+    country_code: "SI",
+    state_code: "147",
+  },
+  {
+    name: "Žirovnica",
+    country_code: "SI",
+    state_code: "192",
+  },
+  {
+    name: "Zreče",
+    country_code: "SI",
+    state_code: "144",
+  },
+  {
+    name: "Žužemberk",
+    country_code: "SI",
+    state_code: "193",
+  },
+  {
+    name: "Central",
+    country_code: "SB",
+    state_code: "CE",
+  },
+  {
+    name: "Choiseul",
+    country_code: "SB",
+    state_code: "CH",
+  },
+  {
+    name: "Guadalcanal",
+    country_code: "SB",
+    state_code: "GU",
+  },
+  {
+    name: "Honiara",
+    country_code: "SB",
+    state_code: "CT",
+  },
+  {
+    name: "Isabel",
+    country_code: "SB",
+    state_code: "IS",
+  },
+  {
+    name: "Makira-Ulawa",
+    country_code: "SB",
+    state_code: "MK",
+  },
+  {
+    name: "Malaita",
+    country_code: "SB",
+    state_code: "ML",
+  },
+  {
+    name: "Rennell and Bellona",
+    country_code: "SB",
+    state_code: "RB",
+  },
+  {
+    name: "Temotu",
+    country_code: "SB",
+    state_code: "TE",
+  },
+  {
+    name: "Western",
+    country_code: "SB",
+    state_code: "WE",
+  },
+  {
+    name: "Awdal",
+    country_code: "SO",
+    state_code: "AW",
+  },
+  {
+    name: "Bakool",
+    country_code: "SO",
+    state_code: "BK",
+  },
+  {
+    name: "Banaadir",
+    country_code: "SO",
+    state_code: "BN",
+  },
+  {
+    name: "Bari",
+    country_code: "SO",
+    state_code: "BR",
+  },
+  {
+    name: "Bay",
+    country_code: "SO",
+    state_code: "BY",
+  },
+  {
+    name: "Galguduud",
+    country_code: "SO",
+    state_code: "GA",
+  },
+  {
+    name: "Gedo",
+    country_code: "SO",
+    state_code: "GE",
+  },
+  {
+    name: "Hiran",
+    country_code: "SO",
+    state_code: "HI",
+  },
+  {
+    name: "Lower Juba",
+    country_code: "SO",
+    state_code: "JH",
+  },
+  {
+    name: "Lower Shebelle",
+    country_code: "SO",
+    state_code: "SH",
+  },
+  {
+    name: "Middle Juba",
+    country_code: "SO",
+    state_code: "JD",
+  },
+  {
+    name: "Middle Shebelle",
+    country_code: "SO",
+    state_code: "SD",
+  },
+  {
+    name: "Mudug",
+    country_code: "SO",
+    state_code: "MU",
+  },
+  {
+    name: "Nugal",
+    country_code: "SO",
+    state_code: "NU",
+  },
+  {
+    name: "Sanaag",
+    country_code: "SO",
+    state_code: "SA",
+  },
+  {
+    name: "Togdheer",
+    country_code: "SO",
+    state_code: "TO",
+  },
+  {
+    name: "Eastern Cape",
+    country_code: "ZA",
+    state_code: "EC",
+  },
+  {
+    name: "Free State",
+    country_code: "ZA",
+    state_code: "FS",
+  },
+  {
+    name: "Gauteng",
+    country_code: "ZA",
+    state_code: "GP",
+  },
+  {
+    name: "KwaZulu-Natal",
+    country_code: "ZA",
+    state_code: "KZN",
+  },
+  {
+    name: "Limpopo",
+    country_code: "ZA",
+    state_code: "LP",
+  },
+  {
+    name: "Mpumalanga",
+    country_code: "ZA",
+    state_code: "MP",
+  },
+  {
+    name: "North West",
+    country_code: "ZA",
+    state_code: "NW",
+  },
+  {
+    name: "Northern Cape",
+    country_code: "ZA",
+    state_code: "NC",
+  },
+  {
+    name: "Western Cape",
+    country_code: "ZA",
+    state_code: "WC",
+  },
+  {
+    name: "Busan",
+    country_code: "KR",
+    state_code: "26",
+  },
+  {
+    name: "Daegu",
+    country_code: "KR",
+    state_code: "27",
+  },
+  {
+    name: "Daejeon",
+    country_code: "KR",
+    state_code: "30",
+  },
+  {
+    name: "Gangwon",
+    country_code: "KR",
+    state_code: "42",
+  },
+  {
+    name: "Gwangju",
+    country_code: "KR",
+    state_code: "29",
+  },
+  {
+    name: "Gyeonggi",
+    country_code: "KR",
+    state_code: "41",
+  },
+  {
+    name: "Incheon",
+    country_code: "KR",
+    state_code: "28",
+  },
+  {
+    name: "Jeju",
+    country_code: "KR",
+    state_code: "49",
+  },
+  {
+    name: "North Chungcheong",
+    country_code: "KR",
+    state_code: "43",
+  },
+  {
+    name: "North Gyeongsang",
+    country_code: "KR",
+    state_code: "47",
+  },
+  {
+    name: "North Jeolla",
+    country_code: "KR",
+    state_code: "45",
+  },
+  {
+    name: "Sejong City",
+    country_code: "KR",
+    state_code: "50",
+  },
+  {
+    name: "Seoul",
+    country_code: "KR",
+    state_code: "11",
+  },
+  {
+    name: "South Chungcheong",
+    country_code: "KR",
+    state_code: "44",
+  },
+  {
+    name: "South Gyeongsang",
+    country_code: "KR",
+    state_code: "48",
+  },
+  {
+    name: "South Jeolla",
+    country_code: "KR",
+    state_code: "46",
+  },
+  {
+    name: "Ulsan",
+    country_code: "KR",
+    state_code: "31",
+  },
+  {
+    name: "Central Equatoria",
+    country_code: "SS",
+    state_code: "EC",
+  },
+  {
+    name: "Eastern Equatoria",
+    country_code: "SS",
+    state_code: "EE",
+  },
+  {
+    name: "Jonglei State",
+    country_code: "SS",
+    state_code: "JG",
+  },
+  {
+    name: "Lakes",
+    country_code: "SS",
+    state_code: "LK",
+  },
+  {
+    name: "Northern Bahr el Ghazal",
+    country_code: "SS",
+    state_code: "BN",
+  },
+  {
+    name: "Unity",
+    country_code: "SS",
+    state_code: "UY",
+  },
+  {
+    name: "Upper Nile",
+    country_code: "SS",
+    state_code: "NU",
+  },
+  {
+    name: "Warrap",
+    country_code: "SS",
+    state_code: "WR",
+  },
+  {
+    name: "Western Bahr el Ghazal",
+    country_code: "SS",
+    state_code: "BW",
+  },
+  {
+    name: "Western Equatoria",
+    country_code: "SS",
+    state_code: "EW",
+  },
+  {
+    name: "A Coruña",
+    country_code: "ES",
+    state_code: "C",
+  },
+  {
+    name: "Albacete",
+    country_code: "ES",
+    state_code: "AB",
+  },
+  {
+    name: "Alicante",
+    country_code: "ES",
+    state_code: "A",
+  },
+  {
+    name: "Almeria",
+    country_code: "ES",
+    state_code: "AL",
+  },
+  {
+    name: "Andalusia",
+    country_code: "ES",
+    state_code: "AN",
+  },
+  {
+    name: "Araba",
+    country_code: "ES",
+    state_code: "VI",
+  },
+  {
+    name: "Aragon",
+    country_code: "ES",
+    state_code: "AR",
+  },
+  {
+    name: "Asturias",
+    country_code: "ES",
+    state_code: "AS",
+  },
+  {
+    name: "Asturias",
+    country_code: "ES",
+    state_code: "O",
+  },
+  {
+    name: "Ávila",
+    country_code: "ES",
+    state_code: "AV",
+  },
+  {
+    name: "Badajoz",
+    country_code: "ES",
+    state_code: "BA",
+  },
+  {
+    name: "Balearic Islands",
+    country_code: "ES",
+    state_code: "IB",
+  },
+  {
+    name: "Barcelona",
+    country_code: "ES",
+    state_code: "B",
+  },
+  {
+    name: "Basque Country",
+    country_code: "ES",
+    state_code: "PV",
+  },
+  {
+    name: "Bizkaia",
+    country_code: "ES",
+    state_code: "BI",
+  },
+  {
+    name: "Burgos",
+    country_code: "ES",
+    state_code: "BU",
+  },
+  {
+    name: "Caceres",
+    country_code: "ES",
+    state_code: "CC",
+  },
+  {
+    name: "Cádiz",
+    country_code: "ES",
+    state_code: "CA",
+  },
+  {
+    name: "Canary Islands",
+    country_code: "ES",
+    state_code: "CN",
+  },
+  {
+    name: "Cantabria",
+    country_code: "ES",
+    state_code: "CB",
+  },
+  {
+    name: "Cantabria",
+    country_code: "ES",
+    state_code: "S",
+  },
+  {
+    name: "Castellón",
+    country_code: "ES",
+    state_code: "CS",
+  },
+  {
+    name: "Castile and Leon",
+    country_code: "ES",
+    state_code: "CL",
+  },
+  {
+    name: "Castilla-La Mancha",
+    country_code: "ES",
+    state_code: "CM",
+  },
+  {
+    name: "Catalonia",
+    country_code: "ES",
+    state_code: "CT",
+  },
+  {
+    name: "Ceuta",
+    country_code: "ES",
+    state_code: "CE",
+  },
+  {
+    name: "Ciudad Real",
+    country_code: "ES",
+    state_code: "CR",
+  },
+  {
+    name: "Community of Madrid",
+    country_code: "ES",
+    state_code: "MD",
+  },
+  {
+    name: "Córdoba",
+    country_code: "ES",
+    state_code: "CO",
+  },
+  {
+    name: "Cuenca",
+    country_code: "ES",
+    state_code: "CU",
+  },
+  {
+    name: "Estremadura",
+    country_code: "ES",
+    state_code: "EX",
+  },
+  {
+    name: "Galicia",
+    country_code: "ES",
+    state_code: "GA",
+  },
+  {
+    name: "Gipuzkoa",
+    country_code: "ES",
+    state_code: "SS",
+  },
+  {
+    name: "Girona",
+    country_code: "ES",
+    state_code: "GI",
+  },
+  {
+    name: "Granada",
+    country_code: "ES",
+    state_code: "GR",
+  },
+  {
+    name: "Guadalajara",
+    country_code: "ES",
+    state_code: "GU",
+  },
+  {
+    name: "Huelva",
+    country_code: "ES",
+    state_code: "H",
+  },
+  {
+    name: "Huesca",
+    country_code: "ES",
+    state_code: "HU",
+  },
+  {
+    name: "Islas Baleares",
+    country_code: "ES",
+    state_code: "PM",
+  },
+  {
+    name: "Jaén",
+    country_code: "ES",
+    state_code: "J",
+  },
+  {
+    name: "La Rioja",
+    country_code: "ES",
+    state_code: "RI",
+  },
+  {
+    name: "La Rioja",
+    country_code: "ES",
+    state_code: "LO",
+  },
+  {
+    name: "Las Palmas",
+    country_code: "ES",
+    state_code: "GC",
+  },
+  {
+    name: "León",
+    country_code: "ES",
+    state_code: "LE",
+  },
+  {
+    name: "Lleida",
+    country_code: "ES",
+    state_code: "L",
+  },
+  {
+    name: "Lugo",
+    country_code: "ES",
+    state_code: "LU",
+  },
+  {
+    name: "Madrid",
+    country_code: "ES",
+    state_code: "M",
+  },
+  {
+    name: "Málaga",
+    country_code: "ES",
+    state_code: "MA",
+  },
+  {
+    name: "Melilla",
+    country_code: "ES",
+    state_code: "ML",
+  },
+  {
+    name: "Murcia",
+    country_code: "ES",
+    state_code: "MU",
+  },
+  {
+    name: "Navarra",
+    country_code: "ES",
+    state_code: "NA",
+  },
+  {
+    name: "Navarre",
+    country_code: "ES",
+    state_code: "NC",
+  },
+  {
+    name: "Ourense",
+    country_code: "ES",
+    state_code: "OR",
+  },
+  {
+    name: "Palencia",
+    country_code: "ES",
+    state_code: "P",
+  },
+  {
+    name: "Pontevedra",
+    country_code: "ES",
+    state_code: "PO",
+  },
+  {
+    name: "Region of Murcia",
+    country_code: "ES",
+    state_code: "MC",
+  },
+  {
+    name: "Salamanca",
+    country_code: "ES",
+    state_code: "SA",
+  },
+  {
+    name: "Santa Cruz de Tenerife",
+    country_code: "ES",
+    state_code: "TF",
+  },
+  {
+    name: "Segovia",
+    country_code: "ES",
+    state_code: "SG",
+  },
+  {
+    name: "Sevilla",
+    country_code: "ES",
+    state_code: "SE",
+  },
+  {
+    name: "Soria",
+    country_code: "ES",
+    state_code: "SO",
+  },
+  {
+    name: "Tarragona",
+    country_code: "ES",
+    state_code: "T",
+  },
+  {
+    name: "Teruel",
+    country_code: "ES",
+    state_code: "TE",
+  },
+  {
+    name: "Toledo",
+    country_code: "ES",
+    state_code: "TO",
+  },
+  {
+    name: "Valencia",
+    country_code: "ES",
+    state_code: "V",
+  },
+  {
+    name: "Valencian Community",
+    country_code: "ES",
+    state_code: "VC",
+  },
+  {
+    name: "Valladolid",
+    country_code: "ES",
+    state_code: "VA",
+  },
+  {
+    name: "Zamora",
+    country_code: "ES",
+    state_code: "ZA",
+  },
+  {
+    name: "Zaragoza",
+    country_code: "ES",
+    state_code: "Z",
+  },
+  {
+    name: "Ampara",
+    country_code: "LK",
+    state_code: "52",
+  },
+  {
+    name: "Anuradhapura",
+    country_code: "LK",
+    state_code: "71",
+  },
+  {
+    name: "Badulla",
+    country_code: "LK",
+    state_code: "81",
+  },
+  {
+    name: "Batticaloa",
+    country_code: "LK",
+    state_code: "51",
+  },
+  {
+    name: "Central",
+    country_code: "LK",
+    state_code: "2",
+  },
+  {
+    name: "Colombo",
+    country_code: "LK",
+    state_code: "11",
+  },
+  {
+    name: "Eastern",
+    country_code: "LK",
+    state_code: "5",
+  },
+  {
+    name: "Galle",
+    country_code: "LK",
+    state_code: "31",
+  },
+  {
+    name: "Gampaha",
+    country_code: "LK",
+    state_code: "12",
+  },
+  {
+    name: "Hambantota",
+    country_code: "LK",
+    state_code: "33",
+  },
+  {
+    name: "Jaffna",
+    country_code: "LK",
+    state_code: "41",
+  },
+  {
+    name: "Kalutara",
+    country_code: "LK",
+    state_code: "13",
+  },
+  {
+    name: "Kandy",
+    country_code: "LK",
+    state_code: "21",
+  },
+  {
+    name: "Kegalle",
+    country_code: "LK",
+    state_code: "92",
+  },
+  {
+    name: "Kilinochchi",
+    country_code: "LK",
+    state_code: "42",
+  },
+  {
+    name: "Kurunegala",
+    country_code: "LK",
+    state_code: "61",
+  },
+  {
+    name: "Mannar",
+    country_code: "LK",
+    state_code: "43",
+  },
+  {
+    name: "Matale",
+    country_code: "LK",
+    state_code: "22",
+  },
+  {
+    name: "Matara",
+    country_code: "LK",
+    state_code: "32",
+  },
+  {
+    name: "Monaragala",
+    country_code: "LK",
+    state_code: "82",
+  },
+  {
+    name: "Mullaitivu",
+    country_code: "LK",
+    state_code: "45",
+  },
+  {
+    name: "North Central",
+    country_code: "LK",
+    state_code: "7",
+  },
+  {
+    name: "North Western",
+    country_code: "LK",
+    state_code: "6",
+  },
+  {
+    name: "Northern",
+    country_code: "LK",
+    state_code: "4",
+  },
+  {
+    name: "Nuwara Eliya",
+    country_code: "LK",
+    state_code: "23",
+  },
+  {
+    name: "Polonnaruwa",
+    country_code: "LK",
+    state_code: "72",
+  },
+  {
+    name: "Puttalam",
+    country_code: "LK",
+    state_code: "62",
+  },
+  {
+    name: "Ratnapura",
+    country_code: "LK",
+    state_code: "91",
+  },
+  {
+    name: "Sabaragamuwa",
+    country_code: "LK",
+    state_code: "9",
+  },
+  {
+    name: "Southern",
+    country_code: "LK",
+    state_code: "3",
+  },
+  {
+    name: "Trincomalee",
+    country_code: "LK",
+    state_code: "53",
+  },
+  {
+    name: "Uva",
+    country_code: "LK",
+    state_code: "8",
+  },
+  {
+    name: "Vavuniya",
+    country_code: "LK",
+    state_code: "44",
+  },
+  {
+    name: "Western",
+    country_code: "LK",
+    state_code: "1",
+  },
+  {
+    name: "Al Jazirah",
+    country_code: "SD",
+    state_code: "GZ",
+  },
+  {
+    name: "Al Qadarif",
+    country_code: "SD",
+    state_code: "GD",
+  },
+  {
+    name: "Blue Nile",
+    country_code: "SD",
+    state_code: "NB",
+  },
+  {
+    name: "Central Darfur",
+    country_code: "SD",
+    state_code: "DC",
+  },
+  {
+    name: "East Darfur",
+    country_code: "SD",
+    state_code: "DE",
+  },
+  {
+    name: "Kassala",
+    country_code: "SD",
+    state_code: "KA",
+  },
+  {
+    name: "Khartoum",
+    country_code: "SD",
+    state_code: "KH",
+  },
+  {
+    name: "North Darfur",
+    country_code: "SD",
+    state_code: "DN",
+  },
+  {
+    name: "North Kordofan",
+    country_code: "SD",
+    state_code: "KN",
+  },
+  {
+    name: "Northern",
+    country_code: "SD",
+    state_code: "NO",
+  },
+  {
+    name: "Red Sea",
+    country_code: "SD",
+    state_code: "RS",
+  },
+  {
+    name: "River Nile",
+    country_code: "SD",
+    state_code: "NR",
+  },
+  {
+    name: "Sennar",
+    country_code: "SD",
+    state_code: "SI",
+  },
+  {
+    name: "South Darfur",
+    country_code: "SD",
+    state_code: "DS",
+  },
+  {
+    name: "South Kordofan",
+    country_code: "SD",
+    state_code: "KS",
+  },
+  {
+    name: "West Darfur",
+    country_code: "SD",
+    state_code: "DW",
+  },
+  {
+    name: "West Kordofan",
+    country_code: "SD",
+    state_code: "GK",
+  },
+  {
+    name: "White Nile",
+    country_code: "SD",
+    state_code: "NW",
+  },
+  {
+    name: "Brokopondo",
+    country_code: "SR",
+    state_code: "BR",
+  },
+  {
+    name: "Commewijne",
+    country_code: "SR",
+    state_code: "CM",
+  },
+  {
+    name: "Coronie",
+    country_code: "SR",
+    state_code: "CR",
+  },
+  {
+    name: "Marowijne",
+    country_code: "SR",
+    state_code: "MA",
+  },
+  {
+    name: "Nickerie",
+    country_code: "SR",
+    state_code: "NI",
+  },
+  {
+    name: "Para",
+    country_code: "SR",
+    state_code: "PR",
+  },
+  {
+    name: "Paramaribo",
+    country_code: "SR",
+    state_code: "PM",
+  },
+  {
+    name: "Saramacca",
+    country_code: "SR",
+    state_code: "SA",
+  },
+  {
+    name: "Sipaliwini",
+    country_code: "SR",
+    state_code: "SI",
+  },
+  {
+    name: "Wanica",
+    country_code: "SR",
+    state_code: "WA",
+  },
+  {
+    name: "Blekinge",
+    country_code: "SE",
+    state_code: "K",
+  },
+  {
+    name: "Dalarna",
+    country_code: "SE",
+    state_code: "W",
+  },
+  {
+    name: "Gävleborg",
+    country_code: "SE",
+    state_code: "X",
+  },
+  {
+    name: "Gotland",
+    country_code: "SE",
+    state_code: "I",
+  },
+  {
+    name: "Halland",
+    country_code: "SE",
+    state_code: "N",
+  },
+  {
+    name: "Jämtland",
+    country_code: "SE",
+    state_code: "Z",
+  },
+  {
+    name: "Jönköping",
+    country_code: "SE",
+    state_code: "F",
+  },
+  {
+    name: "Kalmar",
+    country_code: "SE",
+    state_code: "H",
+  },
+  {
+    name: "Kronoberg",
+    country_code: "SE",
+    state_code: "G",
+  },
+  {
+    name: "Norrbotten",
+    country_code: "SE",
+    state_code: "BD",
+  },
+  {
+    name: "Örebro",
+    country_code: "SE",
+    state_code: "T",
+  },
+  {
+    name: "Östergötland",
+    country_code: "SE",
+    state_code: "E",
+  },
+  {
+    name: "Skåne",
+    country_code: "SE",
+    state_code: "M",
+  },
+  {
+    name: "Södermanland",
+    country_code: "SE",
+    state_code: "D",
+  },
+  {
+    name: "Stockholm",
+    country_code: "SE",
+    state_code: "AB",
+  },
+  {
+    name: "Uppsala",
+    country_code: "SE",
+    state_code: "C",
+  },
+  {
+    name: "Värmland",
+    country_code: "SE",
+    state_code: "S",
+  },
+  {
+    name: "Västerbotten",
+    country_code: "SE",
+    state_code: "AC",
+  },
+  {
+    name: "Västernorrland",
+    country_code: "SE",
+    state_code: "Y",
+  },
+  {
+    name: "Västmanland",
+    country_code: "SE",
+    state_code: "U",
+  },
+  {
+    name: "Västra Götaland",
+    country_code: "SE",
+    state_code: "O",
+  },
+  {
+    name: "Aargau",
+    country_code: "CH",
+    state_code: "AG",
+  },
+  {
+    name: "Appenzell Ausserrhoden",
+    country_code: "CH",
+    state_code: "AR",
+  },
+  {
+    name: "Appenzell Innerrhoden",
+    country_code: "CH",
+    state_code: "AI",
+  },
+  {
+    name: "Basel-Land",
+    country_code: "CH",
+    state_code: "BL",
+  },
+  {
+    name: "Basel-Stadt",
+    country_code: "CH",
+    state_code: "BS",
+  },
+  {
+    name: "Bern",
+    country_code: "CH",
+    state_code: "BE",
+  },
+  {
+    name: "Fribourg",
+    country_code: "CH",
+    state_code: "FR",
+  },
+  {
+    name: "Geneva",
+    country_code: "CH",
+    state_code: "GE",
+  },
+  {
+    name: "Glarus",
+    country_code: "CH",
+    state_code: "GL",
+  },
+  {
+    name: "Graubünden",
+    country_code: "CH",
+    state_code: "GR",
+  },
+  {
+    name: "Jura",
+    country_code: "CH",
+    state_code: "JU",
+  },
+  {
+    name: "Lucerne",
+    country_code: "CH",
+    state_code: "LU",
+  },
+  {
+    name: "Neuchâtel",
+    country_code: "CH",
+    state_code: "NE",
+  },
+  {
+    name: "Nidwalden",
+    country_code: "CH",
+    state_code: "NW",
+  },
+  {
+    name: "Obwalden",
+    country_code: "CH",
+    state_code: "OW",
+  },
+  {
+    name: "Schaffhausen",
+    country_code: "CH",
+    state_code: "SH",
+  },
+  {
+    name: "Schwyz",
+    country_code: "CH",
+    state_code: "SZ",
+  },
+  {
+    name: "Solothurn",
+    country_code: "CH",
+    state_code: "SO",
+  },
+  {
+    name: "St. Gallen",
+    country_code: "CH",
+    state_code: "SG",
+  },
+  {
+    name: "Thurgau",
+    country_code: "CH",
+    state_code: "TG",
+  },
+  {
+    name: "Ticino",
+    country_code: "CH",
+    state_code: "TI",
+  },
+  {
+    name: "Uri",
+    country_code: "CH",
+    state_code: "UR",
+  },
+  {
+    name: "Valais",
+    country_code: "CH",
+    state_code: "VS",
+  },
+  {
+    name: "Vaud",
+    country_code: "CH",
+    state_code: "VD",
+  },
+  {
+    name: "Zug",
+    country_code: "CH",
+    state_code: "ZG",
+  },
+  {
+    name: "Zürich",
+    country_code: "CH",
+    state_code: "ZH",
+  },
+  {
+    name: "Al-Hasakah",
+    country_code: "SY",
+    state_code: "HA",
+  },
+  {
+    name: "Al-Raqqah",
+    country_code: "SY",
+    state_code: "RA",
+  },
+  {
+    name: "Aleppo",
+    country_code: "SY",
+    state_code: "HL",
+  },
+  {
+    name: "As-Suwayda",
+    country_code: "SY",
+    state_code: "SU",
+  },
+  {
+    name: "Damascus",
+    country_code: "SY",
+    state_code: "DI",
+  },
+  {
+    name: "Daraa",
+    country_code: "SY",
+    state_code: "DR",
+  },
+  {
+    name: "Deir ez-Zor",
+    country_code: "SY",
+    state_code: "DY",
+  },
+  {
+    name: "Hama",
+    country_code: "SY",
+    state_code: "HM",
+  },
+  {
+    name: "Homs",
+    country_code: "SY",
+    state_code: "HI",
+  },
+  {
+    name: "Idlib",
+    country_code: "SY",
+    state_code: "ID",
+  },
+  {
+    name: "Latakia",
+    country_code: "SY",
+    state_code: "LA",
+  },
+  {
+    name: "Quneitra",
+    country_code: "SY",
+    state_code: "QU",
+  },
+  {
+    name: "Rif Dimashq",
+    country_code: "SY",
+    state_code: "RD",
+  },
+  {
+    name: "Tartus",
+    country_code: "SY",
+    state_code: "TA",
+  },
+  {
+    name: "Changhua",
+    country_code: "TW",
+    state_code: "CHA",
+  },
+  {
+    name: "Chiayi",
+    country_code: "TW",
+    state_code: "CYI",
+  },
+  {
+    name: "Chiayi",
+    country_code: "TW",
+    state_code: "CYQ",
+  },
+  {
+    name: "Hsinchu",
+    country_code: "TW",
+    state_code: "HSQ",
+  },
+  {
+    name: "Hsinchu",
+    country_code: "TW",
+    state_code: "HSZ",
+  },
+  {
+    name: "Hualien",
+    country_code: "TW",
+    state_code: "HUA",
+  },
+  {
+    name: "Kaohsiung",
+    country_code: "TW",
+    state_code: "KHH",
+  },
+  {
+    name: "Keelung",
+    country_code: "TW",
+    state_code: "KEE",
+  },
+  {
+    name: "Kinmen",
+    country_code: "TW",
+    state_code: "KIN",
+  },
+  {
+    name: "Lienchiang",
+    country_code: "TW",
+    state_code: "LIE",
+  },
+  {
+    name: "Miaoli",
+    country_code: "TW",
+    state_code: "MIA",
+  },
+  {
+    name: "Nantou",
+    country_code: "TW",
+    state_code: "NAN",
+  },
+  {
+    name: "New Taipei",
+    country_code: "TW",
+    state_code: "NWT",
+  },
+  {
+    name: "Penghu",
+    country_code: "TW",
+    state_code: "PEN",
+  },
+  {
+    name: "Pingtung",
+    country_code: "TW",
+    state_code: "PIF",
+  },
+  {
+    name: "Taichung",
+    country_code: "TW",
+    state_code: "TXG",
+  },
+  {
+    name: "Tainan",
+    country_code: "TW",
+    state_code: "TNN",
+  },
+  {
+    name: "Taipei",
+    country_code: "TW",
+    state_code: "TPE",
+  },
+  {
+    name: "Taitung",
+    country_code: "TW",
+    state_code: "TTT",
+  },
+  {
+    name: "Taoyuan",
+    country_code: "TW",
+    state_code: "TAO",
+  },
+  {
+    name: "Yilan",
+    country_code: "TW",
+    state_code: "ILA",
+  },
+  {
+    name: "Yunlin",
+    country_code: "TW",
+    state_code: "YUN",
+  },
+  {
+    name: "Gorno-Badakhshan",
+    country_code: "TJ",
+    state_code: "GB",
+  },
+  {
+    name: "Khatlon",
+    country_code: "TJ",
+    state_code: "KT",
+  },
+  {
+    name: "Nohiyahoi Tobei Jumhurí ",
+    country_code: "TJ",
+    state_code: "RA",
+  },
+  {
+    name: "Sughd ",
+    country_code: "TJ",
+    state_code: "SU",
+  },
+  {
+    name: "Arusha",
+    country_code: "TZ",
+    state_code: "01",
+  },
+  {
+    name: "Dar es Salaam",
+    country_code: "TZ",
+    state_code: "02",
+  },
+  {
+    name: "Dodoma",
+    country_code: "TZ",
+    state_code: "03",
+  },
+  {
+    name: "Geita",
+    country_code: "TZ",
+    state_code: "27",
+  },
+  {
+    name: "Iringa",
+    country_code: "TZ",
+    state_code: "04",
+  },
+  {
+    name: "Kagera",
+    country_code: "TZ",
+    state_code: "05",
+  },
+  {
+    name: "Katavi",
+    country_code: "TZ",
+    state_code: "28",
+  },
+  {
+    name: "Kigoma",
+    country_code: "TZ",
+    state_code: "08",
+  },
+  {
+    name: "Kilimanjaro",
+    country_code: "TZ",
+    state_code: "09",
+  },
+  {
+    name: "Lindi",
+    country_code: "TZ",
+    state_code: "12",
+  },
+  {
+    name: "Manyara",
+    country_code: "TZ",
+    state_code: "26",
+  },
+  {
+    name: "Mara",
+    country_code: "TZ",
+    state_code: "13",
+  },
+  {
+    name: "Mbeya",
+    country_code: "TZ",
+    state_code: "14",
+  },
+  {
+    name: "Morogoro",
+    country_code: "TZ",
+    state_code: "16",
+  },
+  {
+    name: "Mtwara",
+    country_code: "TZ",
+    state_code: "17",
+  },
+  {
+    name: "Mwanza",
+    country_code: "TZ",
+    state_code: "18",
+  },
+  {
+    name: "Njombe",
+    country_code: "TZ",
+    state_code: "29",
+  },
+  {
+    name: "Pemba North",
+    country_code: "TZ",
+    state_code: "06",
+  },
+  {
+    name: "Pemba South",
+    country_code: "TZ",
+    state_code: "10",
+  },
+  {
+    name: "Pwani",
+    country_code: "TZ",
+    state_code: "19",
+  },
+  {
+    name: "Rukwa",
+    country_code: "TZ",
+    state_code: "20",
+  },
+  {
+    name: "Ruvuma",
+    country_code: "TZ",
+    state_code: "21",
+  },
+  {
+    name: "Shinyanga",
+    country_code: "TZ",
+    state_code: "22",
+  },
+  {
+    name: "Simiyu",
+    country_code: "TZ",
+    state_code: "30",
+  },
+  {
+    name: "Singida",
+    country_code: "TZ",
+    state_code: "23",
+  },
+  {
+    name: "Songwe",
+    country_code: "TZ",
+    state_code: "31",
+  },
+  {
+    name: "Tabora",
+    country_code: "TZ",
+    state_code: "24",
+  },
+  {
+    name: "Tanga",
+    country_code: "TZ",
+    state_code: "25",
+  },
+  {
+    name: "Zanzibar North",
+    country_code: "TZ",
+    state_code: "07",
+  },
+  {
+    name: "Zanzibar South",
+    country_code: "TZ",
+    state_code: "11",
+  },
+  {
+    name: "Zanzibar West",
+    country_code: "TZ",
+    state_code: "15",
+  },
+  {
+    name: "Amnat Charoen",
+    country_code: "TH",
+    state_code: "37",
+  },
+  {
+    name: "Ang Thong",
+    country_code: "TH",
+    state_code: "15",
+  },
+  {
+    name: "Bangkok",
+    country_code: "TH",
+    state_code: "10",
+  },
+  {
+    name: "Bueng Kan",
+    country_code: "TH",
+    state_code: "38",
+  },
+  {
+    name: "Buri Ram",
+    country_code: "TH",
+    state_code: "31",
+  },
+  {
+    name: "Chachoengsao",
+    country_code: "TH",
+    state_code: "24",
+  },
+  {
+    name: "Chai Nat",
+    country_code: "TH",
+    state_code: "18",
+  },
+  {
+    name: "Chaiyaphum",
+    country_code: "TH",
+    state_code: "36",
+  },
+  {
+    name: "Chanthaburi",
+    country_code: "TH",
+    state_code: "22",
+  },
+  {
+    name: "Chiang Mai",
+    country_code: "TH",
+    state_code: "50",
+  },
+  {
+    name: "Chiang Rai",
+    country_code: "TH",
+    state_code: "57",
+  },
+  {
+    name: "Chon Buri",
+    country_code: "TH",
+    state_code: "20",
+  },
+  {
+    name: "Chumphon",
+    country_code: "TH",
+    state_code: "86",
+  },
+  {
+    name: "Kalasin",
+    country_code: "TH",
+    state_code: "46",
+  },
+  {
+    name: "Kamphaeng Phet",
+    country_code: "TH",
+    state_code: "62",
+  },
+  {
+    name: "Kanchanaburi",
+    country_code: "TH",
+    state_code: "71",
+  },
+  {
+    name: "Khon Kaen",
+    country_code: "TH",
+    state_code: "40",
+  },
+  {
+    name: "Krabi",
+    country_code: "TH",
+    state_code: "81",
+  },
+  {
+    name: "Lampang",
+    country_code: "TH",
+    state_code: "52",
+  },
+  {
+    name: "Lamphun",
+    country_code: "TH",
+    state_code: "51",
+  },
+  {
+    name: "Loei",
+    country_code: "TH",
+    state_code: "42",
+  },
+  {
+    name: "Lop Buri",
+    country_code: "TH",
+    state_code: "16",
+  },
+  {
+    name: "Mae Hong Son",
+    country_code: "TH",
+    state_code: "58",
+  },
+  {
+    name: "Maha Sarakham",
+    country_code: "TH",
+    state_code: "44",
+  },
+  {
+    name: "Mukdahan",
+    country_code: "TH",
+    state_code: "49",
+  },
+  {
+    name: "Nakhon Nayok",
+    country_code: "TH",
+    state_code: "26",
+  },
+  {
+    name: "Nakhon Pathom",
+    country_code: "TH",
+    state_code: "73",
+  },
+  {
+    name: "Nakhon Phanom",
+    country_code: "TH",
+    state_code: "48",
+  },
+  {
+    name: "Nakhon Ratchasima",
+    country_code: "TH",
+    state_code: "30",
+  },
+  {
+    name: "Nakhon Sawan",
+    country_code: "TH",
+    state_code: "60",
+  },
+  {
+    name: "Nakhon Si Thammarat",
+    country_code: "TH",
+    state_code: "80",
+  },
+  {
+    name: "Nan",
+    country_code: "TH",
+    state_code: "55",
+  },
+  {
+    name: "Narathiwat",
+    country_code: "TH",
+    state_code: "96",
+  },
+  {
+    name: "Nong Bua Lam Phu",
+    country_code: "TH",
+    state_code: "39",
+  },
+  {
+    name: "Nong Khai",
+    country_code: "TH",
+    state_code: "43",
+  },
+  {
+    name: "Nonthaburi",
+    country_code: "TH",
+    state_code: "12",
+  },
+  {
+    name: "Pathum Thani",
+    country_code: "TH",
+    state_code: "13",
+  },
+  {
+    name: "Pattani",
+    country_code: "TH",
+    state_code: "94",
+  },
+  {
+    name: "Pattaya",
+    country_code: "TH",
+    state_code: "S",
+  },
+  {
+    name: "Phangnga",
+    country_code: "TH",
+    state_code: "82",
+  },
+  {
+    name: "Phatthalung",
+    country_code: "TH",
+    state_code: "93",
+  },
+  {
+    name: "Phayao",
+    country_code: "TH",
+    state_code: "56",
+  },
+  {
+    name: "Phetchabun",
+    country_code: "TH",
+    state_code: "67",
+  },
+  {
+    name: "Phetchaburi",
+    country_code: "TH",
+    state_code: "76",
+  },
+  {
+    name: "Phichit",
+    country_code: "TH",
+    state_code: "66",
+  },
+  {
+    name: "Phitsanulok",
+    country_code: "TH",
+    state_code: "65",
+  },
+  {
+    name: "Phra Nakhon Si Ayutthaya",
+    country_code: "TH",
+    state_code: "14",
+  },
+  {
+    name: "Phrae",
+    country_code: "TH",
+    state_code: "54",
+  },
+  {
+    name: "Phuket",
+    country_code: "TH",
+    state_code: "83",
+  },
+  {
+    name: "Prachin Buri",
+    country_code: "TH",
+    state_code: "25",
+  },
+  {
+    name: "Prachuap Khiri Khan",
+    country_code: "TH",
+    state_code: "77",
+  },
+  {
+    name: "Ranong",
+    country_code: "TH",
+    state_code: "85",
+  },
+  {
+    name: "Ratchaburi",
+    country_code: "TH",
+    state_code: "70",
+  },
+  {
+    name: "Rayong",
+    country_code: "TH",
+    state_code: "21",
+  },
+  {
+    name: "Roi Et",
+    country_code: "TH",
+    state_code: "45",
+  },
+  {
+    name: "Sa Kaeo",
+    country_code: "TH",
+    state_code: "27",
+  },
+  {
+    name: "Sakon Nakhon",
+    country_code: "TH",
+    state_code: "47",
+  },
+  {
+    name: "Samut Prakan",
+    country_code: "TH",
+    state_code: "11",
+  },
+  {
+    name: "Samut Sakhon",
+    country_code: "TH",
+    state_code: "74",
+  },
+  {
+    name: "Samut Songkhram",
+    country_code: "TH",
+    state_code: "75",
+  },
+  {
+    name: "Saraburi",
+    country_code: "TH",
+    state_code: "19",
+  },
+  {
+    name: "Satun",
+    country_code: "TH",
+    state_code: "91",
+  },
+  {
+    name: "Si Sa Ket",
+    country_code: "TH",
+    state_code: "33",
+  },
+  {
+    name: "Sing Buri",
+    country_code: "TH",
+    state_code: "17",
+  },
+  {
+    name: "Songkhla",
+    country_code: "TH",
+    state_code: "90",
+  },
+  {
+    name: "Sukhothai",
+    country_code: "TH",
+    state_code: "64",
+  },
+  {
+    name: "Suphan Buri",
+    country_code: "TH",
+    state_code: "72",
+  },
+  {
+    name: "Surat Thani",
+    country_code: "TH",
+    state_code: "84",
+  },
+  {
+    name: "Surin",
+    country_code: "TH",
+    state_code: "32",
+  },
+  {
+    name: "Tak",
+    country_code: "TH",
+    state_code: "63",
+  },
+  {
+    name: "Trang",
+    country_code: "TH",
+    state_code: "92",
+  },
+  {
+    name: "Trat",
+    country_code: "TH",
+    state_code: "23",
+  },
+  {
+    name: "Ubon Ratchathani",
+    country_code: "TH",
+    state_code: "34",
+  },
+  {
+    name: "Udon Thani",
+    country_code: "TH",
+    state_code: "41",
+  },
+  {
+    name: "Uthai Thani",
+    country_code: "TH",
+    state_code: "61",
+  },
+  {
+    name: "Uttaradit",
+    country_code: "TH",
+    state_code: "53",
+  },
+  {
+    name: "Yala",
+    country_code: "TH",
+    state_code: "95",
+  },
+  {
+    name: "Yasothon",
+    country_code: "TH",
+    state_code: "35",
+  },
+  {
+    name: "Acklins",
+    country_code: "BS",
+    state_code: "AK",
+  },
+  {
+    name: "Acklins and Crooked Islands",
+    country_code: "BS",
+    state_code: "AC",
+  },
+  {
+    name: "Berry Islands",
+    country_code: "BS",
+    state_code: "BY",
+  },
+  {
+    name: "Bimini",
+    country_code: "BS",
+    state_code: "BI",
+  },
+  {
+    name: "Black Point",
+    country_code: "BS",
+    state_code: "BP",
+  },
+  {
+    name: "Cat Island",
+    country_code: "BS",
+    state_code: "CI",
+  },
+  {
+    name: "Central Abaco",
+    country_code: "BS",
+    state_code: "CO",
+  },
+  {
+    name: "Central Andros",
+    country_code: "BS",
+    state_code: "CS",
+  },
+  {
+    name: "Central Eleuthera",
+    country_code: "BS",
+    state_code: "CE",
+  },
+  {
+    name: "Crooked Island",
+    country_code: "BS",
+    state_code: "CK",
+  },
+  {
+    name: "East Grand Bahama",
+    country_code: "BS",
+    state_code: "EG",
+  },
+  {
+    name: "Exuma",
+    country_code: "BS",
+    state_code: "EX",
+  },
+  {
+    name: "Freeport",
+    country_code: "BS",
+    state_code: "FP",
+  },
+  {
+    name: "Fresh Creek",
+    country_code: "BS",
+    state_code: "FC",
+  },
+  {
+    name: "Governor's Harbour",
+    country_code: "BS",
+    state_code: "GH",
+  },
+  {
+    name: "Grand Cay",
+    country_code: "BS",
+    state_code: "GC",
+  },
+  {
+    name: "Green Turtle Cay",
+    country_code: "BS",
+    state_code: "GT",
+  },
+  {
+    name: "Harbour Island",
+    country_code: "BS",
+    state_code: "HI",
+  },
+  {
+    name: "High Rock",
+    country_code: "BS",
+    state_code: "HR",
+  },
+  {
+    name: "Hope Town",
+    country_code: "BS",
+    state_code: "HT",
+  },
+  {
+    name: "Inagua",
+    country_code: "BS",
+    state_code: "IN",
+  },
+  {
+    name: "Kemps Bay",
+    country_code: "BS",
+    state_code: "KB",
+  },
+  {
+    name: "Long Island",
+    country_code: "BS",
+    state_code: "LI",
+  },
+  {
+    name: "Mangrove Cay",
+    country_code: "BS",
+    state_code: "MC",
+  },
+  {
+    name: "Marsh Harbour",
+    country_code: "BS",
+    state_code: "MH",
+  },
+  {
+    name: "Mayaguana",
+    country_code: "BS",
+    state_code: "MG",
+  },
+  {
+    name: "New Providence",
+    country_code: "BS",
+    state_code: "NP",
+  },
+  {
+    name: "Nichollstown and Berry Islands",
+    country_code: "BS",
+    state_code: "NB",
+  },
+  {
+    name: "North Abaco",
+    country_code: "BS",
+    state_code: "NO",
+  },
+  {
+    name: "North Andros",
+    country_code: "BS",
+    state_code: "NS",
+  },
+  {
+    name: "North Eleuthera",
+    country_code: "BS",
+    state_code: "NE",
+  },
+  {
+    name: "Ragged Island",
+    country_code: "BS",
+    state_code: "RI",
+  },
+  {
+    name: "Rock Sound",
+    country_code: "BS",
+    state_code: "RS",
+  },
+  {
+    name: "Rum Cay",
+    country_code: "BS",
+    state_code: "RC",
+  },
+  {
+    name: "San Salvador and Rum Cay",
+    country_code: "BS",
+    state_code: "SR",
+  },
+  {
+    name: "San Salvador Island",
+    country_code: "BS",
+    state_code: "SS",
+  },
+  {
+    name: "Sandy Point",
+    country_code: "BS",
+    state_code: "SP",
+  },
+  {
+    name: "South Abaco",
+    country_code: "BS",
+    state_code: "SO",
+  },
+  {
+    name: "South Andros",
+    country_code: "BS",
+    state_code: "SA",
+  },
+  {
+    name: "South Eleuthera",
+    country_code: "BS",
+    state_code: "SE",
+  },
+  {
+    name: "Spanish Wells",
+    country_code: "BS",
+    state_code: "SW",
+  },
+  {
+    name: "West Grand Bahama",
+    country_code: "BS",
+    state_code: "WG",
+  },
+  {
+    name: "Banjul",
+    country_code: "GM",
+    state_code: "B",
+  },
+  {
+    name: "Central River",
+    country_code: "GM",
+    state_code: "M",
+  },
+  {
+    name: "Lower River",
+    country_code: "GM",
+    state_code: "L",
+  },
+  {
+    name: "North Bank",
+    country_code: "GM",
+    state_code: "N",
+  },
+  {
+    name: "Upper River",
+    country_code: "GM",
+    state_code: "U",
+  },
+  {
+    name: "West Coast",
+    country_code: "GM",
+    state_code: "W",
+  },
+  {
+    name: "Aileu",
+    country_code: "TL",
+    state_code: "AL",
+  },
+  {
+    name: "Ainaro",
+    country_code: "TL",
+    state_code: "AN",
+  },
+  {
+    name: "Baucau",
+    country_code: "TL",
+    state_code: "BA",
+  },
+  {
+    name: "Bobonaro",
+    country_code: "TL",
+    state_code: "BO",
+  },
+  {
+    name: "Cova Lima",
+    country_code: "TL",
+    state_code: "CO",
+  },
+  {
+    name: "Dili",
+    country_code: "TL",
+    state_code: "DI",
+  },
+  {
+    name: "Ermera",
+    country_code: "TL",
+    state_code: "ER",
+  },
+  {
+    name: "Lautém",
+    country_code: "TL",
+    state_code: "LA",
+  },
+  {
+    name: "Liquiçá",
+    country_code: "TL",
+    state_code: "LI",
+  },
+  {
+    name: "Manatuto",
+    country_code: "TL",
+    state_code: "MT",
+  },
+  {
+    name: "Manufahi",
+    country_code: "TL",
+    state_code: "MF",
+  },
+  {
+    name: "Viqueque",
+    country_code: "TL",
+    state_code: "VI",
+  },
+  {
+    name: "Centrale",
+    country_code: "TG",
+    state_code: "C",
+  },
+  {
+    name: "Kara",
+    country_code: "TG",
+    state_code: "K",
+  },
+  {
+    name: "Maritime",
+    country_code: "TG",
+    state_code: "M",
+  },
+  {
+    name: "Plateaux",
+    country_code: "TG",
+    state_code: "P",
+  },
+  {
+    name: "Savanes",
+    country_code: "TG",
+    state_code: "S",
+  },
+  {
+    name: "Haʻapai",
+    country_code: "TO",
+    state_code: "02",
+  },
+  {
+    name: "ʻEua",
+    country_code: "TO",
+    state_code: "01",
+  },
+  {
+    name: "Niuas",
+    country_code: "TO",
+    state_code: "03",
+  },
+  {
+    name: "Tongatapu",
+    country_code: "TO",
+    state_code: "04",
+  },
+  {
+    name: "Vavaʻu",
+    country_code: "TO",
+    state_code: "05",
+  },
+  {
+    name: "Arima",
+    country_code: "TT",
+    state_code: "ARI",
+  },
+  {
+    name: "Chaguanas",
+    country_code: "TT",
+    state_code: "CHA",
+  },
+  {
+    name: "Couva-Tabaquite-Talparo",
+    country_code: "TT",
+    state_code: "CTT",
+  },
+  {
+    name: "Diego Martin",
+    country_code: "TT",
+    state_code: "DMN",
+  },
+  {
+    name: "Eastern Tobago",
+    country_code: "TT",
+    state_code: "ETO",
+  },
+  {
+    name: "Penal-Debe",
+    country_code: "TT",
+    state_code: "PED",
+  },
+  {
+    name: "Point Fortin",
+    country_code: "TT",
+    state_code: "PTF",
+  },
+  {
+    name: "Port of Spain",
+    country_code: "TT",
+    state_code: "POS",
+  },
+  {
+    name: "Princes Town",
+    country_code: "TT",
+    state_code: "PRT",
+  },
+  {
+    name: "Rio Claro-Mayaro",
+    country_code: "TT",
+    state_code: "MRC",
+  },
+  {
+    name: "San Fernando",
+    country_code: "TT",
+    state_code: "SFO",
+  },
+  {
+    name: "San Juan-Laventille",
+    country_code: "TT",
+    state_code: "SJL",
+  },
+  {
+    name: "Sangre Grande",
+    country_code: "TT",
+    state_code: "SGE",
+  },
+  {
+    name: "Siparia",
+    country_code: "TT",
+    state_code: "SIP",
+  },
+  {
+    name: "Tunapuna-Piarco",
+    country_code: "TT",
+    state_code: "TUP",
+  },
+  {
+    name: "Western Tobago",
+    country_code: "TT",
+    state_code: "WTO",
+  },
+  {
+    name: "Ariana",
+    country_code: "TN",
+    state_code: "12",
+  },
+  {
+    name: "Béja",
+    country_code: "TN",
+    state_code: "31",
+  },
+  {
+    name: "Ben Arous",
+    country_code: "TN",
+    state_code: "13",
+  },
+  {
+    name: "Bizerte",
+    country_code: "TN",
+    state_code: "23",
+  },
+  {
+    name: "Gabès",
+    country_code: "TN",
+    state_code: "81",
+  },
+  {
+    name: "Gafsa",
+    country_code: "TN",
+    state_code: "71",
+  },
+  {
+    name: "Jendouba",
+    country_code: "TN",
+    state_code: "32",
+  },
+  {
+    name: "Kairouan",
+    country_code: "TN",
+    state_code: "41",
+  },
+  {
+    name: "Kasserine",
+    country_code: "TN",
+    state_code: "42",
+  },
+  {
+    name: "Kebili",
+    country_code: "TN",
+    state_code: "73",
+  },
+  {
+    name: "Kef",
+    country_code: "TN",
+    state_code: "33",
+  },
+  {
+    name: "Mahdia",
+    country_code: "TN",
+    state_code: "53",
+  },
+  {
+    name: "Manouba",
+    country_code: "TN",
+    state_code: "14",
+  },
+  {
+    name: "Medenine",
+    country_code: "TN",
+    state_code: "82",
+  },
+  {
+    name: "Monastir",
+    country_code: "TN",
+    state_code: "52",
+  },
+  {
+    name: "Nabeul",
+    country_code: "TN",
+    state_code: "21",
+  },
+  {
+    name: "Sfax",
+    country_code: "TN",
+    state_code: "61",
+  },
+  {
+    name: "Sidi Bouzid",
+    country_code: "TN",
+    state_code: "43",
+  },
+  {
+    name: "Siliana",
+    country_code: "TN",
+    state_code: "34",
+  },
+  {
+    name: "Sousse",
+    country_code: "TN",
+    state_code: "51",
+  },
+  {
+    name: "Tataouine",
+    country_code: "TN",
+    state_code: "83",
+  },
+  {
+    name: "Tozeur",
+    country_code: "TN",
+    state_code: "72",
+  },
+  {
+    name: "Tunis",
+    country_code: "TN",
+    state_code: "11",
+  },
+  {
+    name: "Zaghouan",
+    country_code: "TN",
+    state_code: "22",
+  },
+  {
+    name: "Adana",
+    country_code: "TR",
+    state_code: "01",
+  },
+  {
+    name: "Adıyaman",
+    country_code: "TR",
+    state_code: "02",
+  },
+  {
+    name: "Afyonkarahisar",
+    country_code: "TR",
+    state_code: "03",
+  },
+  {
+    name: "Ağrı",
+    country_code: "TR",
+    state_code: "04",
+  },
+  {
+    name: "Aksaray",
+    country_code: "TR",
+    state_code: "68",
+  },
+  {
+    name: "Amasya",
+    country_code: "TR",
+    state_code: "05",
+  },
+  {
+    name: "Ankara",
+    country_code: "TR",
+    state_code: "06",
+  },
+  {
+    name: "Antalya",
+    country_code: "TR",
+    state_code: "07",
+  },
+  {
+    name: "Ardahan",
+    country_code: "TR",
+    state_code: "75",
+  },
+  {
+    name: "Artvin",
+    country_code: "TR",
+    state_code: "08",
+  },
+  {
+    name: "Aydın",
+    country_code: "TR",
+    state_code: "09",
+  },
+  {
+    name: "Balıkesir",
+    country_code: "TR",
+    state_code: "10",
+  },
+  {
+    name: "Bartın",
+    country_code: "TR",
+    state_code: "74",
+  },
+  {
+    name: "Batman",
+    country_code: "TR",
+    state_code: "72",
+  },
+  {
+    name: "Bayburt",
+    country_code: "TR",
+    state_code: "69",
+  },
+  {
+    name: "Bilecik",
+    country_code: "TR",
+    state_code: "11",
+  },
+  {
+    name: "Bingöl",
+    country_code: "TR",
+    state_code: "12",
+  },
+  {
+    name: "Bitlis",
+    country_code: "TR",
+    state_code: "13",
+  },
+  {
+    name: "Bolu",
+    country_code: "TR",
+    state_code: "14",
+  },
+  {
+    name: "Burdur",
+    country_code: "TR",
+    state_code: "15",
+  },
+  {
+    name: "Bursa",
+    country_code: "TR",
+    state_code: "16",
+  },
+  {
+    name: "Çanakkale",
+    country_code: "TR",
+    state_code: "17",
+  },
+  {
+    name: "Çankırı",
+    country_code: "TR",
+    state_code: "18",
+  },
+  {
+    name: "Çorum",
+    country_code: "TR",
+    state_code: "19",
+  },
+  {
+    name: "Denizli",
+    country_code: "TR",
+    state_code: "20",
+  },
+  {
+    name: "Diyarbakır",
+    country_code: "TR",
+    state_code: "21",
+  },
+  {
+    name: "Düzce",
+    country_code: "TR",
+    state_code: "81",
+  },
+  {
+    name: "Edirne",
+    country_code: "TR",
+    state_code: "22",
+  },
+  {
+    name: "Elazığ",
+    country_code: "TR",
+    state_code: "23",
+  },
+  {
+    name: "Erzincan",
+    country_code: "TR",
+    state_code: "24",
+  },
+  {
+    name: "Erzurum",
+    country_code: "TR",
+    state_code: "25",
+  },
+  {
+    name: "Eskişehir",
+    country_code: "TR",
+    state_code: "26",
+  },
+  {
+    name: "Gaziantep",
+    country_code: "TR",
+    state_code: "27",
+  },
+  {
+    name: "Giresun",
+    country_code: "TR",
+    state_code: "28",
+  },
+  {
+    name: "Gümüşhane",
+    country_code: "TR",
+    state_code: "29",
+  },
+  {
+    name: "Hakkâri",
+    country_code: "TR",
+    state_code: "30",
+  },
+  {
+    name: "Hatay",
+    country_code: "TR",
+    state_code: "31",
+  },
+  {
+    name: "Iğdır",
+    country_code: "TR",
+    state_code: "76",
+  },
+  {
+    name: "Isparta",
+    country_code: "TR",
+    state_code: "32",
+  },
+  {
+    name: "İstanbul",
+    country_code: "TR",
+    state_code: "34",
+  },
+  {
+    name: "İzmir",
+    country_code: "TR",
+    state_code: "35",
+  },
+  {
+    name: "Kahramanmaraş",
+    country_code: "TR",
+    state_code: "46",
+  },
+  {
+    name: "Karabük",
+    country_code: "TR",
+    state_code: "78",
+  },
+  {
+    name: "Karaman",
+    country_code: "TR",
+    state_code: "70",
+  },
+  {
+    name: "Kars",
+    country_code: "TR",
+    state_code: "36",
+  },
+  {
+    name: "Kastamonu",
+    country_code: "TR",
+    state_code: "37",
+  },
+  {
+    name: "Kayseri",
+    country_code: "TR",
+    state_code: "38",
+  },
+  {
+    name: "Kilis",
+    country_code: "TR",
+    state_code: "79",
+  },
+  {
+    name: "Kırıkkale",
+    country_code: "TR",
+    state_code: "71",
+  },
+  {
+    name: "Kırklareli",
+    country_code: "TR",
+    state_code: "39",
+  },
+  {
+    name: "Kırşehir",
+    country_code: "TR",
+    state_code: "40",
+  },
+  {
+    name: "Kocaeli",
+    country_code: "TR",
+    state_code: "41",
+  },
+  {
+    name: "Konya",
+    country_code: "TR",
+    state_code: "42",
+  },
+  {
+    name: "Kütahya",
+    country_code: "TR",
+    state_code: "43",
+  },
+  {
+    name: "Malatya",
+    country_code: "TR",
+    state_code: "44",
+  },
+  {
+    name: "Manisa",
+    country_code: "TR",
+    state_code: "45",
+  },
+  {
+    name: "Mardin",
+    country_code: "TR",
+    state_code: "47",
+  },
+  {
+    name: "Mersin",
+    country_code: "TR",
+    state_code: "33",
+  },
+  {
+    name: "Muğla",
+    country_code: "TR",
+    state_code: "48",
+  },
+  {
+    name: "Muş",
+    country_code: "TR",
+    state_code: "49",
+  },
+  {
+    name: "Nevşehir",
+    country_code: "TR",
+    state_code: "50",
+  },
+  {
+    name: "Niğde",
+    country_code: "TR",
+    state_code: "51",
+  },
+  {
+    name: "Ordu",
+    country_code: "TR",
+    state_code: "52",
+  },
+  {
+    name: "Osmaniye",
+    country_code: "TR",
+    state_code: "80",
+  },
+  {
+    name: "Rize",
+    country_code: "TR",
+    state_code: "53",
+  },
+  {
+    name: "Sakarya",
+    country_code: "TR",
+    state_code: "54",
+  },
+  {
+    name: "Samsun",
+    country_code: "TR",
+    state_code: "55",
+  },
+  {
+    name: "Şanlıurfa",
+    country_code: "TR",
+    state_code: "63",
+  },
+  {
+    name: "Siirt",
+    country_code: "TR",
+    state_code: "56",
+  },
+  {
+    name: "Sinop",
+    country_code: "TR",
+    state_code: "57",
+  },
+  {
+    name: "Sivas",
+    country_code: "TR",
+    state_code: "58",
+  },
+  {
+    name: "Şırnak",
+    country_code: "TR",
+    state_code: "73",
+  },
+  {
+    name: "Tekirdağ",
+    country_code: "TR",
+    state_code: "59",
+  },
+  {
+    name: "Tokat",
+    country_code: "TR",
+    state_code: "60",
+  },
+  {
+    name: "Trabzon",
+    country_code: "TR",
+    state_code: "61",
+  },
+  {
+    name: "Tunceli",
+    country_code: "TR",
+    state_code: "62",
+  },
+  {
+    name: "Uşak",
+    country_code: "TR",
+    state_code: "64",
+  },
+  {
+    name: "Van",
+    country_code: "TR",
+    state_code: "65",
+  },
+  {
+    name: "Yalova",
+    country_code: "TR",
+    state_code: "77",
+  },
+  {
+    name: "Yozgat",
+    country_code: "TR",
+    state_code: "66",
+  },
+  {
+    name: "Zonguldak",
+    country_code: "TR",
+    state_code: "67",
+  },
+  {
+    name: "Ahal",
+    country_code: "TM",
+    state_code: "A",
+  },
+  {
+    name: "Ashgabat",
+    country_code: "TM",
+    state_code: "S",
+  },
+  {
+    name: "Balkan",
+    country_code: "TM",
+    state_code: "B",
+  },
+  {
+    name: "Daşoguz",
+    country_code: "TM",
+    state_code: "D",
+  },
+  {
+    name: "Lebap",
+    country_code: "TM",
+    state_code: "L",
+  },
+  {
+    name: "Mary",
+    country_code: "TM",
+    state_code: "M",
+  },
+  {
+    name: "Grand Turk",
+    country_code: "TC",
+    state_code: "05",
+  },
+  {
+    name: "Middle Caicos",
+    country_code: "TC",
+    state_code: "03",
+  },
+  {
+    name: "North Caicos",
+    country_code: "TC",
+    state_code: "02",
+  },
+  {
+    name: "Providenciales",
+    country_code: "TC",
+    state_code: "01",
+  },
+  {
+    name: "Salt Cay",
+    country_code: "TC",
+    state_code: "06",
+  },
+  {
+    name: "South Caicos",
+    country_code: "TC",
+    state_code: "04",
+  },
+  {
+    name: "Funafuti",
+    country_code: "TV",
+    state_code: "FUN",
+  },
+  {
+    name: "Nanumanga",
+    country_code: "TV",
+    state_code: "NMG",
+  },
+  {
+    name: "Nanumea",
+    country_code: "TV",
+    state_code: "NMA",
+  },
+  {
+    name: "Niutao Island Council",
+    country_code: "TV",
+    state_code: "NIT",
+  },
+  {
+    name: "Nui",
+    country_code: "TV",
+    state_code: "NUI",
+  },
+  {
+    name: "Nukufetau",
+    country_code: "TV",
+    state_code: "NKF",
+  },
+  {
+    name: "Nukulaelae",
+    country_code: "TV",
+    state_code: "NKL",
+  },
+  {
+    name: "Vaitupu",
+    country_code: "TV",
+    state_code: "VAI",
+  },
+  {
+    name: "Abim",
+    country_code: "UG",
+    state_code: "314",
+  },
+  {
+    name: "Adjumani",
+    country_code: "UG",
+    state_code: "301",
+  },
+  {
+    name: "Agago",
+    country_code: "UG",
+    state_code: "322",
+  },
+  {
+    name: "Alebtong",
+    country_code: "UG",
+    state_code: "323",
+  },
+  {
+    name: "Amolatar",
+    country_code: "UG",
+    state_code: "315",
+  },
+  {
+    name: "Amudat",
+    country_code: "UG",
+    state_code: "324",
+  },
+  {
+    name: "Amuria",
+    country_code: "UG",
+    state_code: "216",
+  },
+  {
+    name: "Amuru",
+    country_code: "UG",
+    state_code: "316",
+  },
+  {
+    name: "Apac",
+    country_code: "UG",
+    state_code: "302",
+  },
+  {
+    name: "Arua",
+    country_code: "UG",
+    state_code: "303",
+  },
+  {
+    name: "Budaka",
+    country_code: "UG",
+    state_code: "217",
+  },
+  {
+    name: "Bududa",
+    country_code: "UG",
+    state_code: "218",
+  },
+  {
+    name: "Bugiri",
+    country_code: "UG",
+    state_code: "201",
+  },
+  {
+    name: "Bugweri",
+    country_code: "UG",
+    state_code: "235",
+  },
+  {
+    name: "Buhweju",
+    country_code: "UG",
+    state_code: "420",
+  },
+  {
+    name: "Buikwe",
+    country_code: "UG",
+    state_code: "117",
+  },
+  {
+    name: "Bukedea",
+    country_code: "UG",
+    state_code: "219",
+  },
+  {
+    name: "Bukomansimbi",
+    country_code: "UG",
+    state_code: "118",
+  },
+  {
+    name: "Bukwo",
+    country_code: "UG",
+    state_code: "220",
+  },
+  {
+    name: "Bulambuli",
+    country_code: "UG",
+    state_code: "225",
+  },
+  {
+    name: "Buliisa",
+    country_code: "UG",
+    state_code: "416",
+  },
+  {
+    name: "Bundibugyo",
+    country_code: "UG",
+    state_code: "401",
+  },
+  {
+    name: "Bunyangabu",
+    country_code: "UG",
+    state_code: "430",
+  },
+  {
+    name: "Bushenyi",
+    country_code: "UG",
+    state_code: "402",
+  },
+  {
+    name: "Busia",
+    country_code: "UG",
+    state_code: "202",
+  },
+  {
+    name: "Butaleja",
+    country_code: "UG",
+    state_code: "221",
+  },
+  {
+    name: "Butambala",
+    country_code: "UG",
+    state_code: "119",
+  },
+  {
+    name: "Butebo",
+    country_code: "UG",
+    state_code: "233",
+  },
+  {
+    name: "Buvuma",
+    country_code: "UG",
+    state_code: "120",
+  },
+  {
+    name: "Buyende",
+    country_code: "UG",
+    state_code: "226",
+  },
+  {
+    name: "Central",
+    country_code: "UG",
+    state_code: "C",
+  },
+  {
+    name: "Dokolo",
+    country_code: "UG",
+    state_code: "317",
+  },
+  {
+    name: "Eastern",
+    country_code: "UG",
+    state_code: "E",
+  },
+  {
+    name: "Gomba",
+    country_code: "UG",
+    state_code: "121",
+  },
+  {
+    name: "Gulu",
+    country_code: "UG",
+    state_code: "304",
+  },
+  {
+    name: "Hoima",
+    country_code: "UG",
+    state_code: "403",
+  },
+  {
+    name: "Ibanda",
+    country_code: "UG",
+    state_code: "417",
+  },
+  {
+    name: "Iganga",
+    country_code: "UG",
+    state_code: "203",
+  },
+  {
+    name: "Isingiro",
+    country_code: "UG",
+    state_code: "418",
+  },
+  {
+    name: "Jinja",
+    country_code: "UG",
+    state_code: "204",
+  },
+  {
+    name: "Kaabong",
+    country_code: "UG",
+    state_code: "318",
+  },
+  {
+    name: "Kabale",
+    country_code: "UG",
+    state_code: "404",
+  },
+  {
+    name: "Kabarole",
+    country_code: "UG",
+    state_code: "405",
+  },
+  {
+    name: "Kaberamaido",
+    country_code: "UG",
+    state_code: "213",
+  },
+  {
+    name: "Kagadi",
+    country_code: "UG",
+    state_code: "427",
+  },
+  {
+    name: "Kakumiro",
+    country_code: "UG",
+    state_code: "428",
+  },
+  {
+    name: "Kalaki",
+    country_code: "UG",
+    state_code: "237",
+  },
+  {
+    name: "Kalangala",
+    country_code: "UG",
+    state_code: "101",
+  },
+  {
+    name: "Kaliro",
+    country_code: "UG",
+    state_code: "222",
+  },
+  {
+    name: "Kalungu",
+    country_code: "UG",
+    state_code: "122",
+  },
+  {
+    name: "Kampala",
+    country_code: "UG",
+    state_code: "102",
+  },
+  {
+    name: "Kamuli",
+    country_code: "UG",
+    state_code: "205",
+  },
+  {
+    name: "Kamwenge",
+    country_code: "UG",
+    state_code: "413",
+  },
+  {
+    name: "Kanungu",
+    country_code: "UG",
+    state_code: "414",
+  },
+  {
+    name: "Kapchorwa",
+    country_code: "UG",
+    state_code: "206",
+  },
+  {
+    name: "Kapelebyong",
+    country_code: "UG",
+    state_code: "236",
+  },
+  {
+    name: "Karenga",
+    country_code: "UG",
+    state_code: "335",
+  },
+  {
+    name: "Kasanda",
+    country_code: "UG",
+    state_code: "126",
+  },
+  {
+    name: "Kasese",
+    country_code: "UG",
+    state_code: "406",
+  },
+  {
+    name: "Katakwi",
+    country_code: "UG",
+    state_code: "207",
+  },
+  {
+    name: "Kayunga",
+    country_code: "UG",
+    state_code: "112",
+  },
+  {
+    name: "Kazo",
+    country_code: "UG",
+    state_code: "433",
+  },
+  {
+    name: "Kibaale",
+    country_code: "UG",
+    state_code: "407",
+  },
+  {
+    name: "Kiboga",
+    country_code: "UG",
+    state_code: "103",
+  },
+  {
+    name: "Kibuku",
+    country_code: "UG",
+    state_code: "227",
+  },
+  {
+    name: "Kikuube",
+    country_code: "UG",
+    state_code: "432",
+  },
+  {
+    name: "Kiruhura",
+    country_code: "UG",
+    state_code: "419",
+  },
+  {
+    name: "Kiryandongo",
+    country_code: "UG",
+    state_code: "421",
+  },
+  {
+    name: "Kisoro",
+    country_code: "UG",
+    state_code: "408",
+  },
+  {
+    name: "Kitagwenda",
+    country_code: "UG",
+    state_code: "434",
+  },
+  {
+    name: "Kitgum",
+    country_code: "UG",
+    state_code: "305",
+  },
+  {
+    name: "Koboko",
+    country_code: "UG",
+    state_code: "319",
+  },
+  {
+    name: "Kole",
+    country_code: "UG",
+    state_code: "325",
+  },
+  {
+    name: "Kotido",
+    country_code: "UG",
+    state_code: "306",
+  },
+  {
+    name: "Kumi",
+    country_code: "UG",
+    state_code: "208",
+  },
+  {
+    name: "Kwania",
+    country_code: "UG",
+    state_code: "333",
+  },
+  {
+    name: "Kween",
+    country_code: "UG",
+    state_code: "228",
+  },
+  {
+    name: "Kyankwanzi",
+    country_code: "UG",
+    state_code: "123",
+  },
+  {
+    name: "Kyegegwa",
+    country_code: "UG",
+    state_code: "422",
+  },
+  {
+    name: "Kyenjojo",
+    country_code: "UG",
+    state_code: "415",
+  },
+  {
+    name: "Kyotera",
+    country_code: "UG",
+    state_code: "125",
+  },
+  {
+    name: "Lamwo",
+    country_code: "UG",
+    state_code: "326",
+  },
+  {
+    name: "Lira",
+    country_code: "UG",
+    state_code: "307",
+  },
+  {
+    name: "Luuka",
+    country_code: "UG",
+    state_code: "229",
+  },
+  {
+    name: "Luwero",
+    country_code: "UG",
+    state_code: "104",
+  },
+  {
+    name: "Lwengo",
+    country_code: "UG",
+    state_code: "124",
+  },
+  {
+    name: "Lyantonde",
+    country_code: "UG",
+    state_code: "114",
+  },
+  {
+    name: "Madi-Okollo",
+    country_code: "UG",
+    state_code: "336",
+  },
+  {
+    name: "Manafwa",
+    country_code: "UG",
+    state_code: "223",
+  },
+  {
+    name: "Maracha",
+    country_code: "UG",
+    state_code: "320",
+  },
+  {
+    name: "Masaka",
+    country_code: "UG",
+    state_code: "105",
+  },
+  {
+    name: "Masindi",
+    country_code: "UG",
+    state_code: "409",
+  },
+  {
+    name: "Mayuge",
+    country_code: "UG",
+    state_code: "214",
+  },
+  {
+    name: "Mbale",
+    country_code: "UG",
+    state_code: "209",
+  },
+  {
+    name: "Mbarara",
+    country_code: "UG",
+    state_code: "410",
+  },
+  {
+    name: "Mitooma",
+    country_code: "UG",
+    state_code: "423",
+  },
+  {
+    name: "Mityana",
+    country_code: "UG",
+    state_code: "115",
+  },
+  {
+    name: "Moroto",
+    country_code: "UG",
+    state_code: "308",
+  },
+  {
+    name: "Moyo",
+    country_code: "UG",
+    state_code: "309",
+  },
+  {
+    name: "Mpigi",
+    country_code: "UG",
+    state_code: "106",
+  },
+  {
+    name: "Mubende",
+    country_code: "UG",
+    state_code: "107",
+  },
+  {
+    name: "Mukono",
+    country_code: "UG",
+    state_code: "108",
+  },
+  {
+    name: "Nabilatuk",
+    country_code: "UG",
+    state_code: "334",
+  },
+  {
+    name: "Nakapiripirit",
+    country_code: "UG",
+    state_code: "311",
+  },
+  {
+    name: "Nakaseke",
+    country_code: "UG",
+    state_code: "116",
+  },
+  {
+    name: "Nakasongola",
+    country_code: "UG",
+    state_code: "109",
+  },
+  {
+    name: "Namayingo",
+    country_code: "UG",
+    state_code: "230",
+  },
+  {
+    name: "Namisindwa",
+    country_code: "UG",
+    state_code: "234",
+  },
+  {
+    name: "Namutumba",
+    country_code: "UG",
+    state_code: "224",
+  },
+  {
+    name: "Napak",
+    country_code: "UG",
+    state_code: "327",
+  },
+  {
+    name: "Nebbi",
+    country_code: "UG",
+    state_code: "310",
+  },
+  {
+    name: "Ngora",
+    country_code: "UG",
+    state_code: "231",
+  },
+  {
+    name: "Northern",
+    country_code: "UG",
+    state_code: "N",
+  },
+  {
+    name: "Ntoroko",
+    country_code: "UG",
+    state_code: "424",
+  },
+  {
+    name: "Ntungamo",
+    country_code: "UG",
+    state_code: "411",
+  },
+  {
+    name: "Nwoya",
+    country_code: "UG",
+    state_code: "328",
+  },
+  {
+    name: "Obongi",
+    country_code: "UG",
+    state_code: "337",
+  },
+  {
+    name: "Omoro",
+    country_code: "UG",
+    state_code: "331",
+  },
+  {
+    name: "Otuke",
+    country_code: "UG",
+    state_code: "329",
+  },
+  {
+    name: "Oyam",
+    country_code: "UG",
+    state_code: "321",
+  },
+  {
+    name: "Pader",
+    country_code: "UG",
+    state_code: "312",
+  },
+  {
+    name: "Pakwach",
+    country_code: "UG",
+    state_code: "332",
+  },
+  {
+    name: "Pallisa",
+    country_code: "UG",
+    state_code: "210",
+  },
+  {
+    name: "Rakai",
+    country_code: "UG",
+    state_code: "110",
+  },
+  {
+    name: "Rubanda",
+    country_code: "UG",
+    state_code: "429",
+  },
+  {
+    name: "Rubirizi",
+    country_code: "UG",
+    state_code: "425",
+  },
+  {
+    name: "Rukiga",
+    country_code: "UG",
+    state_code: "431",
+  },
+  {
+    name: "Rukungiri",
+    country_code: "UG",
+    state_code: "412",
+  },
+  {
+    name: "Rwampara",
+    country_code: "UG",
+    state_code: "435",
+  },
+  {
+    name: "Sembabule",
+    country_code: "UG",
+    state_code: "111",
+  },
+  {
+    name: "Serere",
+    country_code: "UG",
+    state_code: "232",
+  },
+  {
+    name: "Sheema",
+    country_code: "UG",
+    state_code: "426",
+  },
+  {
+    name: "Sironko",
+    country_code: "UG",
+    state_code: "215",
+  },
+  {
+    name: "Soroti",
+    country_code: "UG",
+    state_code: "211",
+  },
+  {
+    name: "Tororo",
+    country_code: "UG",
+    state_code: "212",
+  },
+  {
+    name: "Wakiso",
+    country_code: "UG",
+    state_code: "113",
+  },
+  {
+    name: "Western",
+    country_code: "UG",
+    state_code: "W",
+  },
+  {
+    name: "Yumbe",
+    country_code: "UG",
+    state_code: "313",
+  },
+  {
+    name: "Zombo",
+    country_code: "UG",
+    state_code: "330",
+  },
+  {
+    name: "Autonomous Republic of Crimea",
+    country_code: "UA",
+    state_code: "43",
+  },
+  {
+    name: "Cherkaska",
+    country_code: "UA",
+    state_code: "71",
+  },
+  {
+    name: "Chernihivska",
+    country_code: "UA",
+    state_code: "74",
+  },
+  {
+    name: "Chernivetska",
+    country_code: "UA",
+    state_code: "77",
+  },
+  {
+    name: "Dnipropetrovska",
+    country_code: "UA",
+    state_code: "12",
+  },
+  {
+    name: "Donetska",
+    country_code: "UA",
+    state_code: "14",
+  },
+  {
+    name: "Ivano-Frankivska",
+    country_code: "UA",
+    state_code: "26",
+  },
+  {
+    name: "Kharkivska",
+    country_code: "UA",
+    state_code: "63",
+  },
+  {
+    name: "Khersonska",
+    country_code: "UA",
+    state_code: "65",
+  },
+  {
+    name: "Khmelnytska",
+    country_code: "UA",
+    state_code: "68",
+  },
+  {
+    name: "Kirovohradska",
+    country_code: "UA",
+    state_code: "35",
+  },
+  {
+    name: "Kyiv",
+    country_code: "UA",
+    state_code: "30",
+  },
+  {
+    name: "Kyivska",
+    country_code: "UA",
+    state_code: "32",
+  },
+  {
+    name: "Luhanska",
+    country_code: "UA",
+    state_code: "09",
+  },
+  {
+    name: "Lvivska",
+    country_code: "UA",
+    state_code: "46",
+  },
+  {
+    name: "Mykolaivska",
+    country_code: "UA",
+    state_code: "48",
+  },
+  {
+    name: "Odeska",
+    country_code: "UA",
+    state_code: "51",
+  },
+  {
+    name: "Poltavska",
+    country_code: "UA",
+    state_code: "53",
+  },
+  {
+    name: "Rivnenska",
+    country_code: "UA",
+    state_code: "56",
+  },
+  {
+    name: "Sevastopol",
+    country_code: "UA",
+    state_code: "40",
+  },
+  {
+    name: "Sumska",
+    country_code: "UA",
+    state_code: "59",
+  },
+  {
+    name: "Ternopilska",
+    country_code: "UA",
+    state_code: "61",
+  },
+  {
+    name: "Vinnytska",
+    country_code: "UA",
+    state_code: "05",
+  },
+  {
+    name: "Volynska",
+    country_code: "UA",
+    state_code: "07",
+  },
+  {
+    name: "Zakarpatska",
+    country_code: "UA",
+    state_code: "21",
+  },
+  {
+    name: "Zaporizka",
+    country_code: "UA",
+    state_code: "23",
+  },
+  {
+    name: "Zhytomyrska",
+    country_code: "UA",
+    state_code: "18",
+  },
+  {
+    name: "Abu Dhabi",
+    country_code: "AE",
+    state_code: "AZ",
+  },
+  {
+    name: "Ajman",
+    country_code: "AE",
+    state_code: "AJ",
+  },
+  {
+    name: "Dubai",
+    country_code: "AE",
+    state_code: "DU",
+  },
+  {
+    name: "Fujairah",
+    country_code: "AE",
+    state_code: "FU",
+  },
+  {
+    name: "Ras Al Khaimah",
+    country_code: "AE",
+    state_code: "RK",
+  },
+  {
+    name: "Sharjah",
+    country_code: "AE",
+    state_code: "SH",
+  },
+  {
+    name: "Umm Al Quwain",
+    country_code: "AE",
+    state_code: "UQ",
+  },
+  {
+    name: "Aberdeen",
+    country_code: "GB",
+    state_code: "ABE",
+  },
+  {
+    name: "Aberdeenshire",
+    country_code: "GB",
+    state_code: "ABD",
+  },
+  {
+    name: "Angus",
+    country_code: "GB",
+    state_code: "ANS",
+  },
+  {
+    name: "Antrim",
+    country_code: "GB",
+    state_code: "ANT",
+  },
+  {
+    name: "Antrim and Newtownabbey",
+    country_code: "GB",
+    state_code: "ANN",
+  },
+  {
+    name: "Ards",
+    country_code: "GB",
+    state_code: "ARD",
+  },
+  {
+    name: "Ards and North Down",
+    country_code: "GB",
+    state_code: "AND",
+  },
+  {
+    name: "Argyll and Bute",
+    country_code: "GB",
+    state_code: "AGB",
+  },
+  {
+    name: "Armagh",
+    country_code: "GB",
+    state_code: "ARM",
+  },
+  {
+    name: "Armagh, Banbridge and Craigavon",
+    country_code: "GB",
+    state_code: "ABC",
+  },
+  {
+    name: "Ascension Island",
+    country_code: "GB",
+    state_code: "SH-AC",
+  },
+  {
+    name: "Ballymena",
+    country_code: "GB",
+    state_code: "BLA",
+  },
+  {
+    name: "Ballymoney",
+    country_code: "GB",
+    state_code: "BLY",
+  },
+  {
+    name: "Banbridge",
+    country_code: "GB",
+    state_code: "BNB",
+  },
+  {
+    name: "Barking and Dagenham",
+    country_code: "GB",
+    state_code: "BDG",
+  },
+  {
+    name: "Barnet",
+    country_code: "GB",
+    state_code: "BNE",
+  },
+  {
+    name: "Barnsley",
+    country_code: "GB",
+    state_code: "BNS",
+  },
+  {
+    name: "Bath and North East Somerset",
+    country_code: "GB",
+    state_code: "BAS",
+  },
+  {
+    name: "Bedford",
+    country_code: "GB",
+    state_code: "BDF",
+  },
+  {
+    name: "Belfast",
+    country_code: "GB",
+    state_code: "BFS",
+  },
+  {
+    name: "Bexley",
+    country_code: "GB",
+    state_code: "BEX",
+  },
+  {
+    name: "Birmingham",
+    country_code: "GB",
+    state_code: "BIR",
+  },
+  {
+    name: "Blackburn with Darwen",
+    country_code: "GB",
+    state_code: "BBD",
+  },
+  {
+    name: "Blackpool",
+    country_code: "GB",
+    state_code: "BPL",
+  },
+  {
+    name: "Blaenau Gwent",
+    country_code: "GB",
+    state_code: "BGW",
+  },
+  {
+    name: "Bolton",
+    country_code: "GB",
+    state_code: "BOL",
+  },
+  {
+    name: "Bournemouth",
+    country_code: "GB",
+    state_code: "BMH",
+  },
+  {
+    name: "Bracknell Forest",
+    country_code: "GB",
+    state_code: "BRC",
+  },
+  {
+    name: "Bradford",
+    country_code: "GB",
+    state_code: "BRD",
+  },
+  {
+    name: "Brent",
+    country_code: "GB",
+    state_code: "BEN",
+  },
+  {
+    name: "Bridgend",
+    country_code: "GB",
+    state_code: "BGE",
+  },
+  {
+    name: "Brighton and Hove",
+    country_code: "GB",
+    state_code: "BNH",
+  },
+  {
+    name: "Bristol",
+    country_code: "GB",
+    state_code: "BST",
+  },
+  {
+    name: "Bromley",
+    country_code: "GB",
+    state_code: "BRY",
+  },
+  {
+    name: "Buckinghamshire",
+    country_code: "GB",
+    state_code: "BKM",
+  },
+  {
+    name: "Bury",
+    country_code: "GB",
+    state_code: "BUR",
+  },
+  {
+    name: "Caerphilly",
+    country_code: "GB",
+    state_code: "CAY",
+  },
+  {
+    name: "Calderdale",
+    country_code: "GB",
+    state_code: "CLD",
+  },
+  {
+    name: "Cambridgeshire",
+    country_code: "GB",
+    state_code: "CAM",
+  },
+  {
+    name: "Camden",
+    country_code: "GB",
+    state_code: "CMD",
+  },
+  {
+    name: "Cardiff",
+    country_code: "GB",
+    state_code: "CRF",
+  },
+  {
+    name: "Carmarthenshire",
+    country_code: "GB",
+    state_code: "CMN",
+  },
+  {
+    name: "Carrickfergus",
+    country_code: "GB",
+    state_code: "CKF",
+  },
+  {
+    name: "Castlereagh",
+    country_code: "GB",
+    state_code: "CSR",
+  },
+  {
+    name: "Causeway Coast and Glens",
+    country_code: "GB",
+    state_code: "CCG",
+  },
+  {
+    name: "Central Bedfordshire",
+    country_code: "GB",
+    state_code: "CBF",
+  },
+  {
+    name: "Ceredigion",
+    country_code: "GB",
+    state_code: "CGN",
+  },
+  {
+    name: "Cheshire East",
+    country_code: "GB",
+    state_code: "CHE",
+  },
+  {
+    name: "Cheshire West and Chester",
+    country_code: "GB",
+    state_code: "CHW",
+  },
+  {
+    name: "City of Kingston upon Hull",
+    country_code: "GB",
+    state_code: "KHL",
+  },
+  {
+    name: "City of Southampton",
+    country_code: "GB",
+    state_code: "STH",
+  },
+  {
+    name: "Clackmannanshire",
+    country_code: "GB",
+    state_code: "CLK",
+  },
+  {
+    name: "Coleraine",
+    country_code: "GB",
+    state_code: "CLR",
+  },
+  {
+    name: "Conwy",
+    country_code: "GB",
+    state_code: "CWY",
+  },
+  {
+    name: "Cookstown",
+    country_code: "GB",
+    state_code: "CKT",
+  },
+  {
+    name: "Cornwall",
+    country_code: "GB",
+    state_code: "CON",
+  },
+  {
+    name: "Coventry",
+    country_code: "GB",
+    state_code: "COV",
+  },
+  {
+    name: "Craigavon",
+    country_code: "GB",
+    state_code: "CGV",
+  },
+  {
+    name: "Croydon",
+    country_code: "GB",
+    state_code: "CRY",
+  },
+  {
+    name: "Cumbria",
+    country_code: "GB",
+    state_code: "CMA",
+  },
+  {
+    name: "Darlington",
+    country_code: "GB",
+    state_code: "DAL",
+  },
+  {
+    name: "Denbighshire",
+    country_code: "GB",
+    state_code: "DEN",
+  },
+  {
+    name: "Derby",
+    country_code: "GB",
+    state_code: "DER",
+  },
+  {
+    name: "Derbyshire",
+    country_code: "GB",
+    state_code: "DBY",
+  },
+  {
+    name: "Derry",
+    country_code: "GB",
+    state_code: "DRY",
+  },
+  {
+    name: "Derry City and Strabane",
+    country_code: "GB",
+    state_code: "DRS",
+  },
+  {
+    name: "Devon",
+    country_code: "GB",
+    state_code: "DEV",
+  },
+  {
+    name: "Doncaster",
+    country_code: "GB",
+    state_code: "DNC",
+  },
+  {
+    name: "Dorset",
+    country_code: "GB",
+    state_code: "DOR",
+  },
+  {
+    name: "Down District Council",
+    country_code: "GB",
+    state_code: "DOW",
+  },
+  {
+    name: "Dudley",
+    country_code: "GB",
+    state_code: "DUD",
+  },
+  {
+    name: "Dumfries and Galloway",
+    country_code: "GB",
+    state_code: "DGY",
+  },
+  {
+    name: "Dundee",
+    country_code: "GB",
+    state_code: "DND",
+  },
+  {
+    name: "Dungannon and South Tyrone",
+    country_code: "GB",
+    state_code: "DGN",
+  },
+  {
+    name: "Durham",
+    country_code: "GB",
+    state_code: "DUR",
+  },
+  {
+    name: "Ealing",
+    country_code: "GB",
+    state_code: "EAL",
+  },
+  {
+    name: "East Ayrshire",
+    country_code: "GB",
+    state_code: "EAY",
+  },
+  {
+    name: "East Dunbartonshire",
+    country_code: "GB",
+    state_code: "EDU",
+  },
+  {
+    name: "East Lothian",
+    country_code: "GB",
+    state_code: "ELN",
+  },
+  {
+    name: "East Renfrewshire",
+    country_code: "GB",
+    state_code: "ERW",
+  },
+  {
+    name: "East Riding of Yorkshire",
+    country_code: "GB",
+    state_code: "ERY",
+  },
+  {
+    name: "East Sussex",
+    country_code: "GB",
+    state_code: "ESX",
+  },
+  {
+    name: "Edinburgh",
+    country_code: "GB",
+    state_code: "EDH",
+  },
+  {
+    name: "Enfield",
+    country_code: "GB",
+    state_code: "ENF",
+  },
+  {
+    name: "England",
+    country_code: "GB",
+    state_code: "ENG",
+  },
+  {
+    name: "Essex",
+    country_code: "GB",
+    state_code: "ESS",
+  },
+  {
+    name: "Falkirk",
+    country_code: "GB",
+    state_code: "FAL",
+  },
+  {
+    name: "Fermanagh",
+    country_code: "GB",
+    state_code: "FER",
+  },
+  {
+    name: "Fermanagh and Omagh",
+    country_code: "GB",
+    state_code: "FMO",
+  },
+  {
+    name: "Fife",
+    country_code: "GB",
+    state_code: "FIF",
+  },
+  {
+    name: "Flintshire",
+    country_code: "GB",
+    state_code: "FLN",
+  },
+  {
+    name: "Gateshead",
+    country_code: "GB",
+    state_code: "GAT",
+  },
+  {
+    name: "Glasgow",
+    country_code: "GB",
+    state_code: "GLG",
+  },
+  {
+    name: "Gloucestershire",
+    country_code: "GB",
+    state_code: "GLS",
+  },
+  {
+    name: "Greenwich",
+    country_code: "GB",
+    state_code: "GRE",
+  },
+  {
+    name: "Gwynedd",
+    country_code: "GB",
+    state_code: "GWN",
+  },
+  {
+    name: "Hackney",
+    country_code: "GB",
+    state_code: "HCK",
+  },
+  {
+    name: "Halton",
+    country_code: "GB",
+    state_code: "HAL",
+  },
+  {
+    name: "Hammersmith and Fulham",
+    country_code: "GB",
+    state_code: "HMF",
+  },
+  {
+    name: "Hampshire",
+    country_code: "GB",
+    state_code: "HAM",
+  },
+  {
+    name: "Haringey",
+    country_code: "GB",
+    state_code: "HRY",
+  },
+  {
+    name: "Harrow",
+    country_code: "GB",
+    state_code: "HRW",
+  },
+  {
+    name: "Hartlepool",
+    country_code: "GB",
+    state_code: "HPL",
+  },
+  {
+    name: "Havering",
+    country_code: "GB",
+    state_code: "HAV",
+  },
+  {
+    name: "Herefordshire",
+    country_code: "GB",
+    state_code: "HEF",
+  },
+  {
+    name: "Hertfordshire",
+    country_code: "GB",
+    state_code: "HRT",
+  },
+  {
+    name: "Highland",
+    country_code: "GB",
+    state_code: "HLD",
+  },
+  {
+    name: "Hillingdon",
+    country_code: "GB",
+    state_code: "HIL",
+  },
+  {
+    name: "Hounslow",
+    country_code: "GB",
+    state_code: "HNS",
+  },
+  {
+    name: "Inverclyde",
+    country_code: "GB",
+    state_code: "IVC",
+  },
+  {
+    name: "Isle of Wight",
+    country_code: "GB",
+    state_code: "IOW",
+  },
+  {
+    name: "Isles of Scilly",
+    country_code: "GB",
+    state_code: "IOS",
+  },
+  {
+    name: "Islington",
+    country_code: "GB",
+    state_code: "ISL",
+  },
+  {
+    name: "Kensington and Chelsea",
+    country_code: "GB",
+    state_code: "KEC",
+  },
+  {
+    name: "Kent",
+    country_code: "GB",
+    state_code: "KEN",
+  },
+  {
+    name: "Kingston upon Thames",
+    country_code: "GB",
+    state_code: "KTT",
+  },
+  {
+    name: "Kirklees",
+    country_code: "GB",
+    state_code: "KIR",
+  },
+  {
+    name: "Knowsley",
+    country_code: "GB",
+    state_code: "KWL",
+  },
+  {
+    name: "Lambeth",
+    country_code: "GB",
+    state_code: "LBH",
+  },
+  {
+    name: "Lancashire",
+    country_code: "GB",
+    state_code: "LAN",
+  },
+  {
+    name: "Larne",
+    country_code: "GB",
+    state_code: "LRN",
+  },
+  {
+    name: "Leeds",
+    country_code: "GB",
+    state_code: "LDS",
+  },
+  {
+    name: "Leicester",
+    country_code: "GB",
+    state_code: "LCE",
+  },
+  {
+    name: "Leicestershire",
+    country_code: "GB",
+    state_code: "LEC",
+  },
+  {
+    name: "Lewisham",
+    country_code: "GB",
+    state_code: "LEW",
+  },
+  {
+    name: "Limavady",
+    country_code: "GB",
+    state_code: "LMV",
+  },
+  {
+    name: "Lincolnshire",
+    country_code: "GB",
+    state_code: "LIN",
+  },
+  {
+    name: "Lisburn",
+    country_code: "GB",
+    state_code: "LSB",
+  },
+  {
+    name: "Lisburn and Castlereagh",
+    country_code: "GB",
+    state_code: "LBC",
+  },
+  {
+    name: "Liverpool",
+    country_code: "GB",
+    state_code: "LIV",
+  },
+  {
+    name: "London",
+    country_code: "GB",
+    state_code: "LND",
+  },
+  {
+    name: "Magherafelt",
+    country_code: "GB",
+    state_code: "MFT",
+  },
+  {
+    name: "Manchester",
+    country_code: "GB",
+    state_code: "MAN",
+  },
+  {
+    name: "Medway",
+    country_code: "GB",
+    state_code: "MDW",
+  },
+  {
+    name: "Merthyr Tydfil",
+    country_code: "GB",
+    state_code: "MTY",
+  },
+  {
+    name: "Merton",
+    country_code: "GB",
+    state_code: "MRT",
+  },
+  {
+    name: "Mid and East Antrim",
+    country_code: "GB",
+    state_code: "MEA",
+  },
+  {
+    name: "Mid Ulster",
+    country_code: "GB",
+    state_code: "MUL",
+  },
+  {
+    name: "Middlesbrough",
+    country_code: "GB",
+    state_code: "MDB",
+  },
+  {
+    name: "Midlothian",
+    country_code: "GB",
+    state_code: "MLN",
+  },
+  {
+    name: "Milton Keynes",
+    country_code: "GB",
+    state_code: "MIK",
+  },
+  {
+    name: "Monmouthshire",
+    country_code: "GB",
+    state_code: "MON",
+  },
+  {
+    name: "Moray",
+    country_code: "GB",
+    state_code: "MRY",
+  },
+  {
+    name: "Moyle",
+    country_code: "GB",
+    state_code: "MYL",
+  },
+  {
+    name: "Neath Port Talbot",
+    country_code: "GB",
+    state_code: "NTL",
+  },
+  {
+    name: "Newcastle upon Tyne",
+    country_code: "GB",
+    state_code: "NET",
+  },
+  {
+    name: "Newham",
+    country_code: "GB",
+    state_code: "NWM",
+  },
+  {
+    name: "Newport",
+    country_code: "GB",
+    state_code: "NWP",
+  },
+  {
+    name: "Newry and Mourne",
+    country_code: "GB",
+    state_code: "NYM",
+  },
+  {
+    name: "Newry, Mourne and Down",
+    country_code: "GB",
+    state_code: "NMD",
+  },
+  {
+    name: "Newtownabbey",
+    country_code: "GB",
+    state_code: "NTA",
+  },
+  {
+    name: "Norfolk",
+    country_code: "GB",
+    state_code: "NFK",
+  },
+  {
+    name: "North Ayrshire",
+    country_code: "GB",
+    state_code: "NAY",
+  },
+  {
+    name: "North Down",
+    country_code: "GB",
+    state_code: "NDN",
+  },
+  {
+    name: "North East Lincolnshire",
+    country_code: "GB",
+    state_code: "NEL",
+  },
+  {
+    name: "North Lanarkshire",
+    country_code: "GB",
+    state_code: "NLK",
+  },
+  {
+    name: "North Lincolnshire",
+    country_code: "GB",
+    state_code: "NLN",
+  },
+  {
+    name: "North Somerset",
+    country_code: "GB",
+    state_code: "NSM",
+  },
+  {
+    name: "North Tyneside",
+    country_code: "GB",
+    state_code: "NTY",
+  },
+  {
+    name: "North Yorkshire",
+    country_code: "GB",
+    state_code: "NYK",
+  },
+  {
+    name: "Northamptonshire",
+    country_code: "GB",
+    state_code: "NTH",
+  },
+  {
+    name: "Northern Ireland",
+    country_code: "GB",
+    state_code: "NIR",
+  },
+  {
+    name: "Northumberland",
+    country_code: "GB",
+    state_code: "NBL",
+  },
+  {
+    name: "Nottingham",
+    country_code: "GB",
+    state_code: "NGM",
+  },
+  {
+    name: "Nottinghamshire",
+    country_code: "GB",
+    state_code: "NTT",
+  },
+  {
+    name: "Oldham",
+    country_code: "GB",
+    state_code: "OLD",
+  },
+  {
+    name: "Omagh",
+    country_code: "GB",
+    state_code: "OMH",
+  },
+  {
+    name: "Orkney Islands",
+    country_code: "GB",
+    state_code: "ORK",
+  },
+  {
+    name: "Outer Hebrides",
+    country_code: "GB",
+    state_code: "ELS",
+  },
+  {
+    name: "Oxfordshire",
+    country_code: "GB",
+    state_code: "OXF",
+  },
+  {
+    name: "Pembrokeshire",
+    country_code: "GB",
+    state_code: "PEM",
+  },
+  {
+    name: "Perth and Kinross",
+    country_code: "GB",
+    state_code: "PKN",
+  },
+  {
+    name: "Peterborough",
+    country_code: "GB",
+    state_code: "PTE",
+  },
+  {
+    name: "Plymouth",
+    country_code: "GB",
+    state_code: "PLY",
+  },
+  {
+    name: "Poole",
+    country_code: "GB",
+    state_code: "POL",
+  },
+  {
+    name: "Portsmouth",
+    country_code: "GB",
+    state_code: "POR",
+  },
+  {
+    name: "Powys",
+    country_code: "GB",
+    state_code: "POW",
+  },
+  {
+    name: "Reading",
+    country_code: "GB",
+    state_code: "RDG",
+  },
+  {
+    name: "Redbridge",
+    country_code: "GB",
+    state_code: "RDB",
+  },
+  {
+    name: "Redcar and Cleveland",
+    country_code: "GB",
+    state_code: "RCC",
+  },
+  {
+    name: "Renfrewshire",
+    country_code: "GB",
+    state_code: "RFW",
+  },
+  {
+    name: "Rhondda Cynon Taf",
+    country_code: "GB",
+    state_code: "RCT",
+  },
+  {
+    name: "Richmond upon Thames",
+    country_code: "GB",
+    state_code: "RIC",
+  },
+  {
+    name: "Rochdale",
+    country_code: "GB",
+    state_code: "RCH",
+  },
+  {
+    name: "Rotherham",
+    country_code: "GB",
+    state_code: "ROT",
+  },
+  {
+    name: "Rutland",
+    country_code: "GB",
+    state_code: "RUT",
+  },
+  {
+    name: "Saint Helena",
+    country_code: "GB",
+    state_code: "SH-HL",
+  },
+  {
+    name: "Salford",
+    country_code: "GB",
+    state_code: "SLF",
+  },
+  {
+    name: "Sandwell",
+    country_code: "GB",
+    state_code: "SAW",
+  },
+  {
+    name: "Scotland",
+    country_code: "GB",
+    state_code: "SCT",
+  },
+  {
+    name: "Scottish Borders",
+    country_code: "GB",
+    state_code: "SCB",
+  },
+  {
+    name: "Sefton",
+    country_code: "GB",
+    state_code: "SFT",
+  },
+  {
+    name: "Sheffield",
+    country_code: "GB",
+    state_code: "SHF",
+  },
+  {
+    name: "Shetland Islands",
+    country_code: "GB",
+    state_code: "ZET",
+  },
+  {
+    name: "Shropshire",
+    country_code: "GB",
+    state_code: "SHR",
+  },
+  {
+    name: "Slough",
+    country_code: "GB",
+    state_code: "SLG",
+  },
+  {
+    name: "Solihull",
+    country_code: "GB",
+    state_code: "SOL",
+  },
+  {
+    name: "Somerset",
+    country_code: "GB",
+    state_code: "SOM",
+  },
+  {
+    name: "South Ayrshire",
+    country_code: "GB",
+    state_code: "SAY",
+  },
+  {
+    name: "South Gloucestershire",
+    country_code: "GB",
+    state_code: "SGC",
+  },
+  {
+    name: "South Lanarkshire",
+    country_code: "GB",
+    state_code: "SLK",
+  },
+  {
+    name: "South Tyneside",
+    country_code: "GB",
+    state_code: "STY",
+  },
+  {
+    name: "Southend-on-Sea",
+    country_code: "GB",
+    state_code: "SOS",
+  },
+  {
+    name: "Southwark",
+    country_code: "GB",
+    state_code: "SWK",
+  },
+  {
+    name: "St Helens",
+    country_code: "GB",
+    state_code: "SHN",
+  },
+  {
+    name: "Staffordshire",
+    country_code: "GB",
+    state_code: "STS",
+  },
+  {
+    name: "Stirling",
+    country_code: "GB",
+    state_code: "STG",
+  },
+  {
+    name: "Stockport",
+    country_code: "GB",
+    state_code: "SKP",
+  },
+  {
+    name: "Stockton-on-Tees",
+    country_code: "GB",
+    state_code: "STT",
+  },
+  {
+    name: "Stoke-on-Trent",
+    country_code: "GB",
+    state_code: "STE",
+  },
+  {
+    name: "Strabane",
+    country_code: "GB",
+    state_code: "STB",
+  },
+  {
+    name: "Suffolk",
+    country_code: "GB",
+    state_code: "SFK",
+  },
+  {
+    name: "Sunderland",
+    country_code: "GB",
+    state_code: "SND",
+  },
+  {
+    name: "Surrey",
+    country_code: "GB",
+    state_code: "SRY",
+  },
+  {
+    name: "Sutton",
+    country_code: "GB",
+    state_code: "STN",
+  },
+  {
+    name: "Swansea",
+    country_code: "GB",
+    state_code: "SWA",
+  },
+  {
+    name: "Swindon",
+    country_code: "GB",
+    state_code: "SWD",
+  },
+  {
+    name: "Tameside",
+    country_code: "GB",
+    state_code: "TAM",
+  },
+  {
+    name: "Telford and Wrekin",
+    country_code: "GB",
+    state_code: "TFW",
+  },
+  {
+    name: "Thurrock",
+    country_code: "GB",
+    state_code: "THR",
+  },
+  {
+    name: "Torbay",
+    country_code: "GB",
+    state_code: "TOB",
+  },
+  {
+    name: "Torfaen",
+    country_code: "GB",
+    state_code: "TOF",
+  },
+  {
+    name: "Tower Hamlets",
+    country_code: "GB",
+    state_code: "TWH",
+  },
+  {
+    name: "Trafford",
+    country_code: "GB",
+    state_code: "TRF",
+  },
+  {
+    name: "United Kingdom",
+    country_code: "GB",
+    state_code: "UKM",
+  },
+  {
+    name: "Vale of Glamorgan",
+    country_code: "GB",
+    state_code: "VGL",
+  },
+  {
+    name: "Wakefield",
+    country_code: "GB",
+    state_code: "WKF",
+  },
+  {
+    name: "Wales",
+    country_code: "GB",
+    state_code: "WLS",
+  },
+  {
+    name: "Walsall",
+    country_code: "GB",
+    state_code: "WLL",
+  },
+  {
+    name: "Waltham Forest",
+    country_code: "GB",
+    state_code: "WFT",
+  },
+  {
+    name: "Wandsworth",
+    country_code: "GB",
+    state_code: "WND",
+  },
+  {
+    name: "Warrington",
+    country_code: "GB",
+    state_code: "WRT",
+  },
+  {
+    name: "Warwickshire",
+    country_code: "GB",
+    state_code: "WAR",
+  },
+  {
+    name: "West Berkshire",
+    country_code: "GB",
+    state_code: "WBK",
+  },
+  {
+    name: "West Dunbartonshire",
+    country_code: "GB",
+    state_code: "WDU",
+  },
+  {
+    name: "West Lothian",
+    country_code: "GB",
+    state_code: "WLN",
+  },
+  {
+    name: "West Sussex",
+    country_code: "GB",
+    state_code: "WSX",
+  },
+  {
+    name: "Westminster",
+    country_code: "GB",
+    state_code: "WSM",
+  },
+  {
+    name: "Wigan",
+    country_code: "GB",
+    state_code: "WGN",
+  },
+  {
+    name: "Wiltshire",
+    country_code: "GB",
+    state_code: "WIL",
+  },
+  {
+    name: "Windsor and Maidenhead",
+    country_code: "GB",
+    state_code: "WNM",
+  },
+  {
+    name: "Wirral",
+    country_code: "GB",
+    state_code: "WRL",
+  },
+  {
+    name: "Wokingham",
+    country_code: "GB",
+    state_code: "WOK",
+  },
+  {
+    name: "Wolverhampton",
+    country_code: "GB",
+    state_code: "WLV",
+  },
+  {
+    name: "Worcestershire",
+    country_code: "GB",
+    state_code: "WOR",
+  },
+  {
+    name: "Wrexham",
+    country_code: "GB",
+    state_code: "WRX",
+  },
+  {
+    name: "York",
+    country_code: "GB",
+    state_code: "YOR",
+  },
+  {
+    name: "Alabama",
+    country_code: "US",
+    state_code: "AL",
+  },
+  {
+    name: "Alaska",
+    country_code: "US",
+    state_code: "AK",
+  },
+  {
+    name: "American Samoa",
+    country_code: "US",
+    state_code: "AS",
+  },
+  {
+    name: "Arizona",
+    country_code: "US",
+    state_code: "AZ",
+  },
+  {
+    name: "Arkansas",
+    country_code: "US",
+    state_code: "AR",
+  },
+  {
+    name: "Baker Island",
+    country_code: "US",
+    state_code: "UM-81",
+  },
+  {
+    name: "California",
+    country_code: "US",
+    state_code: "CA",
+  },
+  {
+    name: "Colorado",
+    country_code: "US",
+    state_code: "CO",
+  },
+  {
+    name: "Connecticut",
+    country_code: "US",
+    state_code: "CT",
+  },
+  {
+    name: "Delaware",
+    country_code: "US",
+    state_code: "DE",
+  },
+  {
+    name: "District of Columbia",
+    country_code: "US",
+    state_code: "DC",
+  },
+  {
+    name: "Florida",
+    country_code: "US",
+    state_code: "FL",
+  },
+  {
+    name: "Georgia",
+    country_code: "US",
+    state_code: "GA",
+  },
+  {
+    name: "Guam",
+    country_code: "US",
+    state_code: "GU",
+  },
+  {
+    name: "Hawaii",
+    country_code: "US",
+    state_code: "HI",
+  },
+  {
+    name: "Howland Island",
+    country_code: "US",
+    state_code: "UM-84",
+  },
+  {
+    name: "Idaho",
+    country_code: "US",
+    state_code: "ID",
+  },
+  {
+    name: "Illinois",
+    country_code: "US",
+    state_code: "IL",
+  },
+  {
+    name: "Indiana",
+    country_code: "US",
+    state_code: "IN",
+  },
+  {
+    name: "Iowa",
+    country_code: "US",
+    state_code: "IA",
+  },
+  {
+    name: "Jarvis Island",
+    country_code: "US",
+    state_code: "UM-86",
+  },
+  {
+    name: "Johnston Atoll",
+    country_code: "US",
+    state_code: "UM-67",
+  },
+  {
+    name: "Kansas",
+    country_code: "US",
+    state_code: "KS",
+  },
+  {
+    name: "Kentucky",
+    country_code: "US",
+    state_code: "KY",
+  },
+  {
+    name: "Kingman Reef",
+    country_code: "US",
+    state_code: "UM-89",
+  },
+  {
+    name: "Louisiana",
+    country_code: "US",
+    state_code: "LA",
+  },
+  {
+    name: "Maine",
+    country_code: "US",
+    state_code: "ME",
+  },
+  {
+    name: "Maryland",
+    country_code: "US",
+    state_code: "MD",
+  },
+  {
+    name: "Massachusetts",
+    country_code: "US",
+    state_code: "MA",
+  },
+  {
+    name: "Michigan",
+    country_code: "US",
+    state_code: "MI",
+  },
+  {
+    name: "Midway Atoll",
+    country_code: "US",
+    state_code: "UM-71",
+  },
+  {
+    name: "Minnesota",
+    country_code: "US",
+    state_code: "MN",
+  },
+  {
+    name: "Mississippi",
+    country_code: "US",
+    state_code: "MS",
+  },
+  {
+    name: "Missouri",
+    country_code: "US",
+    state_code: "MO",
+  },
+  {
+    name: "Montana",
+    country_code: "US",
+    state_code: "MT",
+  },
+  {
+    name: "Navassa Island",
+    country_code: "US",
+    state_code: "UM-76",
+  },
+  {
+    name: "Nebraska",
+    country_code: "US",
+    state_code: "NE",
+  },
+  {
+    name: "Nevada",
+    country_code: "US",
+    state_code: "NV",
+  },
+  {
+    name: "New Hampshire",
+    country_code: "US",
+    state_code: "NH",
+  },
+  {
+    name: "New Jersey",
+    country_code: "US",
+    state_code: "NJ",
+  },
+  {
+    name: "New Mexico",
+    country_code: "US",
+    state_code: "NM",
+  },
+  {
+    name: "New York",
+    country_code: "US",
+    state_code: "NY",
+  },
+  {
+    name: "North Carolina",
+    country_code: "US",
+    state_code: "NC",
+  },
+  {
+    name: "North Dakota",
+    country_code: "US",
+    state_code: "ND",
+  },
+  {
+    name: "Northern Mariana Islands",
+    country_code: "US",
+    state_code: "MP",
+  },
+  {
+    name: "Ohio",
+    country_code: "US",
+    state_code: "OH",
+  },
+  {
+    name: "Oklahoma",
+    country_code: "US",
+    state_code: "OK",
+  },
+  {
+    name: "Oregon",
+    country_code: "US",
+    state_code: "OR",
+  },
+  {
+    name: "Palmyra Atoll",
+    country_code: "US",
+    state_code: "UM-95",
+  },
+  {
+    name: "Pennsylvania",
+    country_code: "US",
+    state_code: "PA",
+  },
+  {
+    name: "Puerto Rico",
+    country_code: "US",
+    state_code: "PR",
+  },
+  {
+    name: "Rhode Island",
+    country_code: "US",
+    state_code: "RI",
+  },
+  {
+    name: "South Carolina",
+    country_code: "US",
+    state_code: "SC",
+  },
+  {
+    name: "South Dakota",
+    country_code: "US",
+    state_code: "SD",
+  },
+  {
+    name: "Tennessee",
+    country_code: "US",
+    state_code: "TN",
+  },
+  {
+    name: "Texas",
+    country_code: "US",
+    state_code: "TX",
+  },
+  {
+    name: "United States Minor Outlying Islands",
+    country_code: "US",
+    state_code: "UM",
+  },
+  {
+    name: "United States Virgin Islands",
+    country_code: "US",
+    state_code: "VI",
+  },
+  {
+    name: "Utah",
+    country_code: "US",
+    state_code: "UT",
+  },
+  {
+    name: "Vermont",
+    country_code: "US",
+    state_code: "VT",
+  },
+  {
+    name: "Virginia",
+    country_code: "US",
+    state_code: "VA",
+  },
+  {
+    name: "Wake Island",
+    country_code: "US",
+    state_code: "UM-79",
+  },
+  {
+    name: "Washington",
+    country_code: "US",
+    state_code: "WA",
+  },
+  {
+    name: "West Virginia",
+    country_code: "US",
+    state_code: "WV",
+  },
+  {
+    name: "Wisconsin",
+    country_code: "US",
+    state_code: "WI",
+  },
+  {
+    name: "Wyoming",
+    country_code: "US",
+    state_code: "WY",
+  },
+  {
+    name: "Baker Island",
+    country_code: "UM",
+    state_code: "81",
+  },
+  {
+    name: "Howland Island",
+    country_code: "UM",
+    state_code: "84",
+  },
+  {
+    name: "Jarvis Island",
+    country_code: "UM",
+    state_code: "86",
+  },
+  {
+    name: "Johnston Atoll",
+    country_code: "UM",
+    state_code: "67",
+  },
+  {
+    name: "Kingman Reef",
+    country_code: "UM",
+    state_code: "89",
+  },
+  {
+    name: "Midway Islands",
+    country_code: "UM",
+    state_code: "71",
+  },
+  {
+    name: "Navassa Island",
+    country_code: "UM",
+    state_code: "76",
+  },
+  {
+    name: "Palmyra Atoll",
+    country_code: "UM",
+    state_code: "95",
+  },
+  {
+    name: "Wake Island",
+    country_code: "UM",
+    state_code: "79",
+  },
+  {
+    name: "Artigas",
+    country_code: "UY",
+    state_code: "AR",
+  },
+  {
+    name: "Canelones",
+    country_code: "UY",
+    state_code: "CA",
+  },
+  {
+    name: "Cerro Largo",
+    country_code: "UY",
+    state_code: "CL",
+  },
+  {
+    name: "Colonia",
+    country_code: "UY",
+    state_code: "CO",
+  },
+  {
+    name: "Durazno",
+    country_code: "UY",
+    state_code: "DU",
+  },
+  {
+    name: "Flores",
+    country_code: "UY",
+    state_code: "FS",
+  },
+  {
+    name: "Florida",
+    country_code: "UY",
+    state_code: "FD",
+  },
+  {
+    name: "Lavalleja",
+    country_code: "UY",
+    state_code: "LA",
+  },
+  {
+    name: "Maldonado",
+    country_code: "UY",
+    state_code: "MA",
+  },
+  {
+    name: "Montevideo",
+    country_code: "UY",
+    state_code: "MO",
+  },
+  {
+    name: "Paysandú",
+    country_code: "UY",
+    state_code: "PA",
+  },
+  {
+    name: "Río Negro",
+    country_code: "UY",
+    state_code: "RN",
+  },
+  {
+    name: "Rivera",
+    country_code: "UY",
+    state_code: "RV",
+  },
+  {
+    name: "Rocha",
+    country_code: "UY",
+    state_code: "RO",
+  },
+  {
+    name: "Salto",
+    country_code: "UY",
+    state_code: "SA",
+  },
+  {
+    name: "San José",
+    country_code: "UY",
+    state_code: "SJ",
+  },
+  {
+    name: "Soriano",
+    country_code: "UY",
+    state_code: "SO",
+  },
+  {
+    name: "Tacuarembó",
+    country_code: "UY",
+    state_code: "TA",
+  },
+  {
+    name: "Treinta y Tres",
+    country_code: "UY",
+    state_code: "TT",
+  },
+  {
+    name: "Andijan",
+    country_code: "UZ",
+    state_code: "AN",
+  },
+  {
+    name: "Bukhara",
+    country_code: "UZ",
+    state_code: "BU",
+  },
+  {
+    name: "Fergana",
+    country_code: "UZ",
+    state_code: "FA",
+  },
+  {
+    name: "Jizzakh",
+    country_code: "UZ",
+    state_code: "JI",
+  },
+  {
+    name: "Karakalpakstan",
+    country_code: "UZ",
+    state_code: "QR",
+  },
+  {
+    name: "Namangan",
+    country_code: "UZ",
+    state_code: "NG",
+  },
+  {
+    name: "Navoiy",
+    country_code: "UZ",
+    state_code: "NW",
+  },
+  {
+    name: "Qashqadaryo",
+    country_code: "UZ",
+    state_code: "QA",
+  },
+  {
+    name: "Samarqand",
+    country_code: "UZ",
+    state_code: "SA",
+  },
+  {
+    name: "Sirdaryo",
+    country_code: "UZ",
+    state_code: "SI",
+  },
+  {
+    name: "Surxondaryo",
+    country_code: "UZ",
+    state_code: "SU",
+  },
+  {
+    name: "Tashkent",
+    country_code: "UZ",
+    state_code: "TK",
+  },
+  {
+    name: "Tashkent",
+    country_code: "UZ",
+    state_code: "TO",
+  },
+  {
+    name: "Xorazm",
+    country_code: "UZ",
+    state_code: "XO",
+  },
+  {
+    name: "Malampa",
+    country_code: "VU",
+    state_code: "MAP",
+  },
+  {
+    name: "Penama",
+    country_code: "VU",
+    state_code: "PAM",
+  },
+  {
+    name: "Sanma",
+    country_code: "VU",
+    state_code: "SAM",
+  },
+  {
+    name: "Shefa",
+    country_code: "VU",
+    state_code: "SEE",
+  },
+  {
+    name: "Tafea",
+    country_code: "VU",
+    state_code: "TAE",
+  },
+  {
+    name: "Torba",
+    country_code: "VU",
+    state_code: "TOB",
+  },
+  {
+    name: "Amazonas",
+    country_code: "VE",
+    state_code: "Z",
+  },
+  {
+    name: "Anzoátegui",
+    country_code: "VE",
+    state_code: "B",
+  },
+  {
+    name: "Apure",
+    country_code: "VE",
+    state_code: "C",
+  },
+  {
+    name: "Aragua",
+    country_code: "VE",
+    state_code: "D",
+  },
+  {
+    name: "Barinas",
+    country_code: "VE",
+    state_code: "E",
+  },
+  {
+    name: "Bolívar",
+    country_code: "VE",
+    state_code: "F",
+  },
+  {
+    name: "Carabobo",
+    country_code: "VE",
+    state_code: "G",
+  },
+  {
+    name: "Cojedes",
+    country_code: "VE",
+    state_code: "H",
+  },
+  {
+    name: "Delta Amacuro",
+    country_code: "VE",
+    state_code: "Y",
+  },
+  {
+    name: "Distrito Capital",
+    country_code: "VE",
+    state_code: "A",
+  },
+  {
+    name: "Falcón",
+    country_code: "VE",
+    state_code: "I",
+  },
+  {
+    name: "Guárico",
+    country_code: "VE",
+    state_code: "J",
+  },
+  {
+    name: "La Guaira",
+    country_code: "VE",
+    state_code: "X",
+  },
+  {
+    name: "Lara",
+    country_code: "VE",
+    state_code: "K",
+  },
+  {
+    name: "Mérida",
+    country_code: "VE",
+    state_code: "L",
+  },
+  {
+    name: "Miranda",
+    country_code: "VE",
+    state_code: "M",
+  },
+  {
+    name: "Monagas",
+    country_code: "VE",
+    state_code: "N",
+  },
+  {
+    name: "Nueva Esparta",
+    country_code: "VE",
+    state_code: "O",
+  },
+  {
+    name: "Portuguesa",
+    country_code: "VE",
+    state_code: "P",
+  },
+  {
+    name: "Sucre",
+    country_code: "VE",
+    state_code: "R",
+  },
+  {
+    name: "Táchira",
+    country_code: "VE",
+    state_code: "S",
+  },
+  {
+    name: "Trujillo",
+    country_code: "VE",
+    state_code: "T",
+  },
+  {
+    name: "Venezuela",
+    country_code: "VE",
+    state_code: "W",
+  },
+  {
+    name: "Yaracuy",
+    country_code: "VE",
+    state_code: "U",
+  },
+  {
+    name: "Zulia",
+    country_code: "VE",
+    state_code: "V",
+  },
+  {
+    name: "An Giang",
+    country_code: "VN",
+    state_code: "44",
+  },
+  {
+    name: "Bà Rịa-Vũng Tàu",
+    country_code: "VN",
+    state_code: "43",
+  },
+  {
+    name: "Bắc Giang",
+    country_code: "VN",
+    state_code: "54",
+  },
+  {
+    name: "Bắc Kạn",
+    country_code: "VN",
+    state_code: "53",
+  },
+  {
+    name: "Bạc Liêu",
+    country_code: "VN",
+    state_code: "55",
+  },
+  {
+    name: "Bắc Ninh",
+    country_code: "VN",
+    state_code: "56",
+  },
+  {
+    name: "Bến Tre",
+    country_code: "VN",
+    state_code: "50",
+  },
+  {
+    name: "Bình Dương",
+    country_code: "VN",
+    state_code: "57",
+  },
+  {
+    name: "Bình Định",
+    country_code: "VN",
+    state_code: "31",
+  },
+  {
+    name: "Bình Phước",
+    country_code: "VN",
+    state_code: "58",
+  },
+  {
+    name: "Bình Thuận",
+    country_code: "VN",
+    state_code: "40",
+  },
+  {
+    name: "Cà Mau",
+    country_code: "VN",
+    state_code: "59",
+  },
+  {
+    name: "Cần Thơ",
+    country_code: "VN",
+    state_code: "CT",
+  },
+  {
+    name: "Cao Bằng",
+    country_code: "VN",
+    state_code: "04",
+  },
+  {
+    name: "Đà Nẵng",
+    country_code: "VN",
+    state_code: "DN",
+  },
+  {
+    name: "Đắk Lắk",
+    country_code: "VN",
+    state_code: "33",
+  },
+  {
+    name: "Đắk Nông",
+    country_code: "VN",
+    state_code: "72",
+  },
+  {
+    name: "Điện Biên",
+    country_code: "VN",
+    state_code: "71",
+  },
+  {
+    name: "Đồng Nai",
+    country_code: "VN",
+    state_code: "39",
+  },
+  {
+    name: "Đồng Tháp",
+    country_code: "VN",
+    state_code: "45",
+  },
+  {
+    name: "Gia Lai",
+    country_code: "VN",
+    state_code: "30",
+  },
+  {
+    name: "Hà Giang",
+    country_code: "VN",
+    state_code: "03",
+  },
+  {
+    name: "Hà Nam",
+    country_code: "VN",
+    state_code: "63",
+  },
+  {
+    name: "Hà Nội",
+    country_code: "VN",
+    state_code: "HN",
+  },
+  {
+    name: "Hà Tĩnh",
+    country_code: "VN",
+    state_code: "23",
+  },
+  {
+    name: "Hải Dương",
+    country_code: "VN",
+    state_code: "61",
+  },
+  {
+    name: "Hải Phòng",
+    country_code: "VN",
+    state_code: "HP",
+  },
+  {
+    name: "Hậu Giang",
+    country_code: "VN",
+    state_code: "73",
+  },
+  {
+    name: "Hồ Chí Minh",
+    country_code: "VN",
+    state_code: "SG",
+  },
+  {
+    name: "Hòa Bình",
+    country_code: "VN",
+    state_code: "14",
+  },
+  {
+    name: "Hưng Yên",
+    country_code: "VN",
+    state_code: "66",
+  },
+  {
+    name: "Khánh Hòa",
+    country_code: "VN",
+    state_code: "34",
+  },
+  {
+    name: "Kiên Giang",
+    country_code: "VN",
+    state_code: "47",
+  },
+  {
+    name: "Kon Tum",
+    country_code: "VN",
+    state_code: "28",
+  },
+  {
+    name: "Lai Châu",
+    country_code: "VN",
+    state_code: "01",
+  },
+  {
+    name: "Lâm Đồng",
+    country_code: "VN",
+    state_code: "35",
+  },
+  {
+    name: "Lạng Sơn",
+    country_code: "VN",
+    state_code: "09",
+  },
+  {
+    name: "Lào Cai",
+    country_code: "VN",
+    state_code: "02",
+  },
+  {
+    name: "Long An",
+    country_code: "VN",
+    state_code: "41",
+  },
+  {
+    name: "Nam Định",
+    country_code: "VN",
+    state_code: "67",
+  },
+  {
+    name: "Nghệ An",
+    country_code: "VN",
+    state_code: "22",
+  },
+  {
+    name: "Ninh Bình",
+    country_code: "VN",
+    state_code: "18",
+  },
+  {
+    name: "Ninh Thuận",
+    country_code: "VN",
+    state_code: "36",
+  },
+  {
+    name: "Phú Thọ",
+    country_code: "VN",
+    state_code: "68",
+  },
+  {
+    name: "Phú Yên",
+    country_code: "VN",
+    state_code: "32",
+  },
+  {
+    name: "Quảng Bình",
+    country_code: "VN",
+    state_code: "24",
+  },
+  {
+    name: "Quảng Nam",
+    country_code: "VN",
+    state_code: "27",
+  },
+  {
+    name: "Quảng Ngãi",
+    country_code: "VN",
+    state_code: "29",
+  },
+  {
+    name: "Quảng Ninh",
+    country_code: "VN",
+    state_code: "13",
+  },
+  {
+    name: "Quảng Trị",
+    country_code: "VN",
+    state_code: "25",
+  },
+  {
+    name: "Sóc Trăng",
+    country_code: "VN",
+    state_code: "52",
+  },
+  {
+    name: "Sơn La",
+    country_code: "VN",
+    state_code: "05",
+  },
+  {
+    name: "Tây Ninh",
+    country_code: "VN",
+    state_code: "37",
+  },
+  {
+    name: "Thái Bình",
+    country_code: "VN",
+    state_code: "20",
+  },
+  {
+    name: "Thái Nguyên",
+    country_code: "VN",
+    state_code: "69",
+  },
+  {
+    name: "Thanh Hóa",
+    country_code: "VN",
+    state_code: "21",
+  },
+  {
+    name: "Thừa Thiên-Huế",
+    country_code: "VN",
+    state_code: "26",
+  },
+  {
+    name: "Tiền Giang",
+    country_code: "VN",
+    state_code: "46",
+  },
+  {
+    name: "Trà Vinh",
+    country_code: "VN",
+    state_code: "51",
+  },
+  {
+    name: "Tuyên Quang",
+    country_code: "VN",
+    state_code: "07",
+  },
+  {
+    name: "Vĩnh Long",
+    country_code: "VN",
+    state_code: "49",
+  },
+  {
+    name: "Vĩnh Phúc",
+    country_code: "VN",
+    state_code: "70",
+  },
+  {
+    name: "Yên Bái",
+    country_code: "VN",
+    state_code: "06",
+  },
+  {
+    name: "Saint Croix",
+    country_code: "VI",
+    state_code: "SC",
+  },
+  {
+    name: "Saint John",
+    country_code: "VI",
+    state_code: "SJ",
+  },
+  {
+    name: "Saint Thomas",
+    country_code: "VI",
+    state_code: "ST",
+  },
+  {
+    name: "'Adan",
+    country_code: "YE",
+    state_code: "AD",
+  },
+  {
+    name: "'Amran",
+    country_code: "YE",
+    state_code: "AM",
+  },
+  {
+    name: "Abyan",
+    country_code: "YE",
+    state_code: "AB",
+  },
+  {
+    name: "Al Bayda'",
+    country_code: "YE",
+    state_code: "BA",
+  },
+  {
+    name: "Al Hudaydah",
+    country_code: "YE",
+    state_code: "HU",
+  },
+  {
+    name: "Al Jawf",
+    country_code: "YE",
+    state_code: "JA",
+  },
+  {
+    name: "Al Mahrah",
+    country_code: "YE",
+    state_code: "MR",
+  },
+  {
+    name: "Al Mahwit",
+    country_code: "YE",
+    state_code: "MW",
+  },
+  {
+    name: "Amanat Al Asimah",
+    country_code: "YE",
+    state_code: "SA",
+  },
+  {
+    name: "Dhamar",
+    country_code: "YE",
+    state_code: "DH",
+  },
+  {
+    name: "Hadhramaut",
+    country_code: "YE",
+    state_code: "HD",
+  },
+  {
+    name: "Hajjah",
+    country_code: "YE",
+    state_code: "HJ",
+  },
+  {
+    name: "Ibb",
+    country_code: "YE",
+    state_code: "IB",
+  },
+  {
+    name: "Lahij",
+    country_code: "YE",
+    state_code: "LA",
+  },
+  {
+    name: "Ma'rib",
+    country_code: "YE",
+    state_code: "MA",
+  },
+  {
+    name: "Raymah",
+    country_code: "YE",
+    state_code: "RA",
+  },
+  {
+    name: "Saada",
+    country_code: "YE",
+    state_code: "SD",
+  },
+  {
+    name: "Sana'a",
+    country_code: "YE",
+    state_code: "SN",
+  },
+  {
+    name: "Shabwah",
+    country_code: "YE",
+    state_code: "SH",
+  },
+  {
+    name: "Socotra",
+    country_code: "YE",
+    state_code: "SU",
+  },
+  {
+    name: "Ta'izz",
+    country_code: "YE",
+    state_code: "TA",
+  },
+  {
+    name: "Central",
+    country_code: "ZM",
+    state_code: "02",
+  },
+  {
+    name: "Copperbelt",
+    country_code: "ZM",
+    state_code: "08",
+  },
+  {
+    name: "Eastern",
+    country_code: "ZM",
+    state_code: "03",
+  },
+  {
+    name: "Luapula",
+    country_code: "ZM",
+    state_code: "04",
+  },
+  {
+    name: "Lusaka",
+    country_code: "ZM",
+    state_code: "09",
+  },
+  {
+    name: "Muchinga",
+    country_code: "ZM",
+    state_code: "10",
+  },
+  {
+    name: "Northern",
+    country_code: "ZM",
+    state_code: "05",
+  },
+  {
+    name: "Northwestern",
+    country_code: "ZM",
+    state_code: "06",
+  },
+  {
+    name: "Southern",
+    country_code: "ZM",
+    state_code: "07",
+  },
+  {
+    name: "Western",
+    country_code: "ZM",
+    state_code: "01",
+  },
+  {
+    name: "Bulawayo",
+    country_code: "ZW",
+    state_code: "BU",
+  },
+  {
+    name: "Harare",
+    country_code: "ZW",
+    state_code: "HA",
+  },
+  {
+    name: "Manicaland",
+    country_code: "ZW",
+    state_code: "MA",
+  },
+  {
+    name: "Mashonaland Central",
+    country_code: "ZW",
+    state_code: "MC",
+  },
+  {
+    name: "Mashonaland East",
+    country_code: "ZW",
+    state_code: "ME",
+  },
+  {
+    name: "Mashonaland West",
+    country_code: "ZW",
+    state_code: "MW",
+  },
+  {
+    name: "Masvingo",
+    country_code: "ZW",
+    state_code: "MV",
+  },
+  {
+    name: "Matabeleland North",
+    country_code: "ZW",
+    state_code: "MN",
+  },
+  {
+    name: "Matabeleland South",
+    country_code: "ZW",
+    state_code: "MS",
+  },
+  {
+    name: "Midlands",
+    country_code: "ZW",
+    state_code: "MI",
+  },
+];
