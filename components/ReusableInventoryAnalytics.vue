@@ -40,7 +40,7 @@
                     </div>
                 </div>
                 <div class="second-card p-3 shadow-sm rounded">
-                    <h5 class="mb-3 fw-semibold">Top {{ topProducts.length }} In Stock</h5>
+                    <h5 class="mb-3 fw-semibold">Top {{ topProducts.length }} {{ title }}</h5>
 
                     <!-- Donut Chart -->
                     <apexchart type="donut" height="300" :options="donutChartOptions" :series="donutSeries" />
