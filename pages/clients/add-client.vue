@@ -9,7 +9,14 @@
               <div class="form-group mb-3">
                 <label class="fw-medium opacity-50 mb-1" for="">Full Name</label>
                 <input v-model="body.fullName" type="text" class="form-control shadow-none"
-                  placeholder="Enter full name" />
+                  placeholder="Enter last name" />
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-group mb-3">
+                <label class="fw-medium opacity-50 mb-1" for="">Last Name</label>
+                <input v-model="body.lastName" type="text" class="form-control shadow-none"
+                  placeholder="Enter last name" />
               </div>
             </div>
             <div class="col-md-6">
@@ -21,7 +28,7 @@
                 </div>
               </div>
             </div>
-            <div class="col-md-12">
+            <div class="col-md-6">
               <div class="form-group mb-3">
                 <label class="fw-medium opacity-50 mb-1" for="">Home Address</label>
                 <auto-complete-google id="address" placeholder="Enter your Home address" @update="
@@ -301,6 +308,7 @@ export default {
     return {
       body: {
         fullName: "",
+        lastName: "",
         phone: "",
         address: "",
         city: "",

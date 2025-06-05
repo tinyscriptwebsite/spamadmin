@@ -68,12 +68,15 @@
           <div class="col-md-6">
             <div class="form-group">
               <label class="fw-semibold" for="">Postal Code</label>
-              <auto-complete-google id="postalCode" :defaultValue="client.postalCode" placeholder="Enter Postal Code"
+              <input type="text" v-model="client.postalCode" class="form-control shadow-none"
+                placeholder="Enter Postal Code" />
+
+              <!-- <auto-complete-google id="postalCode" :defaultValue="client.postalCode" placeholder="Enter Postal Code"
                 @update="
                   (e) => {
                     client.postalCode = e;
                   }
-                " />
+                " /> -->
             </div>
           </div>
           <div class="col-md-6">
