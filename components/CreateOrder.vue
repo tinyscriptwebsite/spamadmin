@@ -70,13 +70,6 @@
               <label class="fw-semibold" for="">Postal Code</label>
               <input type="text" v-model="client.postalCode" class="form-control shadow-none"
                 placeholder="Enter Postal Code" />
-
-              <!-- <auto-complete-google id="postalCode" :defaultValue="client.postalCode" placeholder="Enter Postal Code"
-                @update="
-                  (e) => {
-                    client.postalCode = e;
-                  }
-                " /> -->
             </div>
           </div>
           <div class="col-md-6">
@@ -92,11 +85,9 @@
                 <option value="AD">Andorra</option>
                 <option value="AO">Angola</option>
                 <option value="AI">Anguilla</option>
-                <option value="AQ">Antarctica</option>
                 <option value="AG">Antigua and Barbuda</option>
                 <option value="AR">Argentina</option>
                 <option value="AM">Armenia</option>
-                <option value="AW">Aruba</option>
                 <option value="AU">Australia</option>
                 <option value="AT">Austria</option>
                 <option value="AZ">Azerbaijan</option>
@@ -288,20 +279,9 @@
               <label class="fw-semibold" for="">Province</label>
               <select v-model="client.province" class="form-control select-control-1 shadow-none" name="province"
                 id="province1">
-                <option value="">Select Province</option>
-                <option value="AB">Alberta</option>
-                <option value="BC">British Columbia</option>
-                <option value="MB">Manitoba</option>
-                <option value="NB">New Brunswick</option>
-                <option value="NL">Newfoundland and Labrador</option>
-                <option value="NS">Nova Scotia</option>
-                <option value="NT">Northwest Territories</option>
-                <option value="NU">Nunavut</option>
-                <option value="ON">Ontario</option>
-                <option value="PE">Prince Edward Island</option>
-                <option value="QC">Quebec</option>
-                <option value="SK">Saskatchewan</option>
-                <option value="YT">Yukon</option>
+                <option v-for="province in proviances" :key="province.state_code" :value="province.state_code">
+                  {{ province.name }}
+                </option>
               </select>
             </div>
           </div>
@@ -321,12 +301,15 @@
 </template>
 
 <script>
+import { orderProvinces } from '../utils/tyeps';
+
 export default {
   data() {
     return {
       dialog: false,
       loading: false,
       driverSuggestKey: 1,
+      proviances: [],
       client: {
         fullName: undefined,
         address: "",
@@ -339,6 +322,11 @@ export default {
       driver: undefined,
       clientId: undefined,
     };
+  },
+  watch: {
+    "client.country"(newVal) {
+      this.proviances = orderProvinces.filter((province) => province.country_code === newVal);
+    }
   },
   methods: {
     afterSelectPackage(e) {
