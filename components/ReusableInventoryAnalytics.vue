@@ -50,9 +50,6 @@
                         <table class="table table-borderless">
                             <thead>
                                 <tr>
-                                    <!-- <th class='text-start'>Product Name</th>
-                                    <th class='text-start'>Date & Time</th>
-                                    <th class='text-start'>Quantity</th> -->
                                     <th v-for="(header, index) in headers" :key="index" class="text-start">
                                         {{ header }}
                                     </th>
@@ -60,11 +57,22 @@
                             </thead>
                             <tbody>
                                 <tr v-for="(item, index) in topProducts" :key="index">
-                                    <td class='text-start'>{{ item.name }}</td>
-                                    <td class='text-start'>{{ item.timestamp }}</td>
-                                    <td class='text-start'>{{ item.totalStock / 1000 }}kg</td>
+                                    <td class="text-start">{{ item.firstValue }}</td>
+                                    <td class="text-start">{{ item.secondValue }} {{ item.secondUnit }}</td>
+                                    <td class="text-start">
+                                        {{ item.isThirdKeyDate ? item.thirdValue : item.thirdUnit + ' ' +
+                                            item.thirdValue }}
+                                    </td>
+
                                 </tr>
                             </tbody>
+                            <!-- <tbody>
+                                <tr v-for="(item, index) in topProducts" :key="index">
+                                    <td class='text-start'>{{ item.firstValue }}</td>
+                                    <td class='text-start'>{{ item.secondValue }}</td>
+                                    <td class='text-start'>{{ item.thirdValue / 1000 }}kg</td>
+                                </tr>
+                            </tbody> -->
                         </table>
                     </div>
                 </div>
@@ -280,7 +288,6 @@ export default {
                 thisMonth: 'This Month',
                 lastMonth: 'Last Month'
             };
-
             const currentLabel = labelMap[this.activeTab] || 'Current Period';
             const comparisonLabel = this.getComparisonLabel();
 
@@ -314,42 +321,60 @@ export default {
         },
         updateTopProducts(data) {
             const productMap = {};
-            const { idKey, nameKey, quantityKey, dateKey } = this.keys;
-            data.forEach(item => {
-                console.log(item, "item");
+            const { idKey, firstKey, secondKey, thirdKey } = this.keys;
+
+            const secondKeyLower = secondKey.toLowerCase();
+            const thirdKeyLower = thirdKey.toLowerCase();
+
+            const getUnit = (key) => {
+                if (key.includes('amount') || key.includes('price')) return '$';
+                if (key.includes('quantity')) return 'kg';
+                return '';
+            };
+            const secondUnit = getUnit(secondKeyLower);
+            const thirdUnit = getUnit(thirdKeyLower);
+
+
+            data.forEach((item) => {
                 const productId = item[idKey];
+                const firstValue = item?.[firstKey];
+                const secondValue = item?.[secondKey] || 0;
+                const thirdValue = item?.[thirdKey];
+
+                const isDate = moment(secondValue, moment.ISO_8601, true).isValid();
+
                 if (!productMap[productId]) {
                     productMap[productId] = {
-                        name: item?.[nameKey],
-                        totalStock: item?.[quantityKey] || 0,
-                        latestTimestamp: moment(item[dateKey])  // Keep as moment
+                        firstValue,
+                        secondValue: isDate
+                            ? moment(secondValue).format("DD MMM YYYY [at] h:mma")
+                            : secondValue,
+                        thirdValue,
+                        secondUnit,
+                        thirdUnit,
+                        isSecondKeyDate: isDate
                     };
                 }
-                // if (!productMap[productId]) {
-                //     productMap[productId] = {
-                //         name: item.orderId,
-                //         totalStock: item.orderQuantity || 0,
-                //         latestTimestamp: moment(item.updatedAt)  // Keep as moment
-                //     };
-                // }
-
-                // productMap[productId].orderQuantity = item.orderQuantity || 0;
-
-                const itemDate = moment(item.updatedAt);
-                if (itemDate.isAfter(productMap[productId].latestTimestamp)) {
-                    productMap[productId].latestTimestamp = itemDate;  // Keep as moment
+                if (
+                    isDate &&
+                    (!productMap[productId].latestTimestamp ||
+                        moment(secondValue).isAfter(productMap[productId].latestTimestamp))
+                ) {
+                    productMap[productId].latestTimestamp = moment(secondValue);
+                    productMap[productId].secondValue = moment(secondValue).format("DD MMM YYYY [at] h:mma");
                 }
             });
+
             this.topProducts = Object.values(productMap)
-                .sort((a, b) => b.totalStock - a.totalStock)
+                .sort((a, b) => b.secondValue - a.secondValue)
                 .slice(0, 5);
-            // Format only for display
-            this.topProducts.forEach(product => {
-                product.timestamp = product.latestTimestamp.format("DD MMM YYYY [at] h:mma");
-            });
-            // Update donut chart data (assuming orderQuantity is stored)
-            this.donutSeries = this.topProducts.map(p => p.totalStock / 1000); // probably meant totalStock
-            this.donutChartOptions.labels = this.topProducts.map(p => p.name);
+            this.donutSeries = this.topProducts.map((p) =>
+                p.isSecondKeyDate
+                    ? Number(p.thirdValue)
+                    : Number(p.secondValue)
+            );
+            this.donutChartOptions.labels = this.topProducts.map((p) => p.firstValue);
+            console.log("tesy", this.topProducts)
         }
 
     }
