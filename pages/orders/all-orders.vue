@@ -606,6 +606,8 @@ export default {
 
             // --- Helper methods ---
             const dateWiseOrders = groupArrayByDate(this.list)
+            const deliveredRecieveAmount = filterByStatuse(deliveredStatuses, this.list)
+            const dateWiseRecieveAmount = groupArrayByDate(deliveredRecieveAmount)
 
             let rollOverDateWiseOrders = groupArrayByDate(this.list)
               .map(({ date, orders }) => {
@@ -692,7 +694,7 @@ export default {
               },
               receivedAmount: {
                 value: sumByKey("receivedAmount"),
-                timeline: dateWiseOrders.map((dateWiseOrder) => {
+                timeline: dateWiseRecieveAmount.map((dateWiseOrder) => {
                   return {
                     first: dateWiseOrder.date, second: `$${dateWiseOrder.orders.reduce((total, order) => total + order.receivedAmount, 0)}`,
                     details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.client.fullName} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName}`, second: `$${order.receivedAmount}` } })
