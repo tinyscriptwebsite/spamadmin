@@ -548,84 +548,23 @@
 
             <div class="tab-pane fade py-3" id="disd-tab-item-5" role="tabpanel" aria-labelledby="disd-tab-5"
               tabindex="0">
-              <div class="row">
-                <div class="col-md-10">
-                  <p class="text-1 fw-medium">
-                    {{ driver.totalHours || 0 }} hrs Payment - Paid by {{ driver?.creator?.fullName || 'Unknown' }} -
-                    {{ moment(driver.createdAt).format("DD-MMM-YYYY") }} at
-                    {{ moment(driver.createdAt).format("hh:mma") }}
-                  </p>
+              <div v-for="(payment, index) in paymentAllList" :key="index">
+                <div class="row">
+                  <div class="col-md-10">
+                    <p class="text-1 fw-medium">
+                      {{ payment.customer?.totalHours }} hrs Payment - Paid by {{ payment?.creator?.fullName ||
+                        'Unknown'
+                      }} -
+                      {{ moment(payment?.createdAt).format("DD-MMM-YYYY") }} at
+                      {{ moment(payment?.createdAt).format("hh:mma") }}
+                    </p>
+                  </div>
+                  <div class="col-md-2 text-end">
+                    <p class="text-1 fw-bold">${{ payment.amount }}</p>
+                  </div>
                 </div>
-                <div class="col-md-2 text-end">
-                  <p class="text-1 fw-bold">{{ driver.salary }}</p>
-                </div>
+                <hr />
               </div>
-              <hr />
-              <!-- <div class="row">
-                <div class="col-md-10">
-                  <p class="text-1 fw-medium">
-                    55 hrs Payment - Paid by Master - 12 November 2023 at 9:30 pm
-                  </p>
-                </div>
-                <div class="col-md-2 text-end">
-                  <p class="text-1 fw-bold">$440</p>
-                </div>
-              </div>
-              <hr />
-              <div class="row">
-                <div class="col-md-10">
-                  <p class="text-1 fw-medium">
-                    45 hrs Payment - Paid by Master - 01 November 2023 at 9:30 pm
-                  </p>
-                </div>
-                <div class="col-md-2 text-end">
-                  <p class="text-1 fw-bold">$240</p>
-                </div>
-              </div>
-              <hr />
-              <div class="row">
-                <div class="col-md-10">
-                  <p class="text-1 fw-medium">
-                    52 hrs Payment - Paid by Master - 15 October 2023 at 9:30 pm
-                  </p>
-                </div>
-                <div class="col-md-2 text-end">
-                  <p class="text-1 fw-bold">$360</p>
-                </div>
-              </div>
-              <hr />
-              <div class="row">
-                <div class="col-md-10">
-                  <p class="text-1 fw-medium">
-                    65 hrs Payment - Paid by Master - 11 October 2023 at 9:30 pm
-                  </p>
-                </div>
-                <div class="col-md-2 text-end">
-                  <p class="text-1 fw-bold">$440</p>
-                </div>
-              </div>
-              <hr />
-              <div class="row">
-                <div class="col-md-10">
-                  <p class="text-1 fw-medium">
-                    23 hrs Payment - Paid by Master - 12 September 2023 at 9:30 pm
-                  </p>
-                </div>
-                <div class="col-md-2 text-end">
-                  <p class="text-1 fw-bold">$140</p>
-                </div>
-              </div>
-              <hr />
-              <div class="row">
-                <div class="col-md-10">
-                  <p class="text-1 fw-medium">
-                    47 hrs Payment - Paid by Master - 12 August 2023 at 9:30 pm
-                  </p>
-                </div>
-                <div class="col-md-2 text-end">
-                  <p class="text-1 fw-bold">$320</p>
-                </div>
-              </div> -->
               <hr />
             </div>
             <div class="tab-pane fade py-3" id="disd-tab-item-6" role="tabpanel" aria-labelledby="disd-tab-6"
@@ -1704,8 +1643,8 @@ export default {
           if (response.data.status) {
             this.driver = response.data.data.doc;
             this.orderAllList = response?.data?.data.orderDocs || [];
-            this.customerAllList = response?.data?.data || [];
-            console.log("test", response.data.data)
+            this.paymentAllList = response?.data?.data?.PaymentDoc || [];
+            console.log("test", this.paymentAllList)
           } else if (response.data.message)
             this.$root.Notification.error(response.data.message);
         })
