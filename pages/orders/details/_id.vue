@@ -88,7 +88,7 @@
             <p class="card-header-text-1 text-dark mb-1">Total Quantity</p>
             <div class="row align-items-end">
               <div class="col-lg-8">
-                <p class="title-1">{{ state.totalQuantity.value / 1000 }}kg</p>
+                <p class="title-1">{{ (state.totalQuantity.value / 1000).toFixed(4) }}kg</p>
               </div>
               <div class="col-lg-4 text-end">
                 <p :class="`card-header-text-2 ${getGrowthColor(state.totalQuantity.growth)}`">

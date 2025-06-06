@@ -84,8 +84,9 @@ export function getDateRange(tab) {
   return { startDate, endDate, compareStartDate, compareEndDate };
 }
 
-export const filterByStatuse = (statuses, list) =>
-  list.filter((order) => statuses.includes(order.status));
+export const filterByStatuse = (statuses, list) => {
+  return list.filter((order) => statuses.includes(order.status));
+};
 
 export const deliveredStatuses = [
   EOrderStatus.DELIVERED_DELAYED,

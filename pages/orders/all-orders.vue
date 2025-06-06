@@ -13,70 +13,35 @@
     <div class="row gx-3">
       <div class="col-3 mb-3">
         <div class="card rounded-4 p-3">
-          <div class="card-header-1 row">
-            <p class="card-header-text-1 text-green-1 mb-2">Delivered</p>
-            <div class="card-header-img-holder col-3">
-              <img src="/images/delivered-icon-1.webp" width="40" height="40" alt="Delivered"
-                class="d-block mw-100 h-auto" />
-            </div>
-            <div class="card-header-cntnt-holder col-9 text-end">
-              <p class="title-1">{{ state.delivered.value }}</p>
-              <p :class="`card-header-text-2 ${getGrowthColor(state?.delivered?.growth)}`">
-                {{ state.delivered.growth }}%</p>
-            </div>
-          </div>
-          <div class="card-body-1 row">
-            <div class="col-6">
-              <router-link to="/orders/delivered-orders" class="text-link-1 opacity-75">
-                View Products
-              </router-link>
-            </div>
-            <div class="col-6 text-end">
-              <OrderAnalytics id="ao-pending" title="Delivered" :data="delivered" statusType="Delivered At" />
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="col-3 mb-3">
-        <div class="card rounded-4 p-3">
-          <div class="card-header-1 row">
-            <p class="card-header-text-1 text-blue-1 mb-2">Pending Delivery</p>
-            <div class="card-header-img-holder col-3">
-              <img src="/images/pending-deliveries-icon-1.webp" width="40" height="40" alt="Pending Delivery"
-                class="d-block mw-100 h-auto" />
-            </div>
-            <div class="card-header-cntnt-holder col-9 text-end">
-              <p class="title-1">{{ state.pending.value }}</p>
-              <p :class="`card-header-text-2 ${getGrowthColor(state?.pending?.growth)}`">
-                {{ state.pending.growth }}%</p>
-            </div>
-          </div>
-          <div class="card-body-1 row">
-            <div class="col-6">
-              <router-link to="/orders/pending-orders" class="text-link-1 opacity-75">
-                View Products
-              </router-link>
-            </div>
-            <div class="col-6 text-end">
-              <OrderAnalytics id="ao-pending" title="Pending" :data="this.pending" statusType="Pending At" />
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="col-3 mb-3">
-        <div class="card rounded-4 p-3">
-          <div class="card-header-1 row">
+          <div class="d-flex justify-content-between align-items-center">
             <p class="card-header-text-1 text-orange-1 mb-2">In-progress Delivery</p>
-            <div class="card-header-img-holder col-3">
-              <img src="/images/in-progress-deliveries-icon-1.webp" width="40" height="40" alt="In-progress Delivery "
-                class="d-block mw-100 h-auto" />
-            </div>
-            <div class="card-header-cntnt-holder col-9 text-end">
-              <p class="title-1">{{ state.inProgress.value }}</p>
-              <p :class="`card-header-text-2 ${getGrowthColor(state?.inProgress?.growth)}`">
-                {{ state.inProgress.growth }}%</p>
-            </div>
+            <p :class="`card-header-text-2 ${getGrowthColor(state?.inProgress?.growth)}`">
+              {{ state.inProgress.growth }}%</p>
           </div>
+          <p class="mt-2 d-flex justify-content-between my-1">
+            <span class="card-header-text-1 text-black">
+              In-Progress
+            </span>
+            <span>{{ state.inProgress.value || 0 }}</span>
+          </p>
+          <p class="mt-0 d-flex justify-content-between my-1">
+            <span class="card-header-text-1 text-black">
+              Delay
+            </span>
+            <span>{{ state.inProgress.delay || 0 }}</span>
+          </p>
+          <p class="mt-0 d-flex justify-content-between my-1">
+            <span class="card-header-text-1 text-black">
+              Collection
+            </span>
+            <span>{{ state.inProgress.collection || 0 }}</span>
+          </p>
+          <p class="mt-0 d-flex justify-content-between my-1">
+            <span class="card-header-text-1 text-black">
+              Roll-Over
+            </span>
+            <span>{{ state.inProgress.rollOver || 0 }}</span>
+          </p>
           <div class="card-body-1 row">
             <div class="col-6">
               <router-link to="/orders/in-progress-orders" class="text-link-1 opacity-75">
@@ -92,18 +57,109 @@
       </div>
       <div class="col-3 mb-3">
         <div class="card rounded-4 p-3">
-          <div class="card-header-1 row">
-            <p class="card-header-text-1 text-red-1 mb-2">Cancelled Delivery</p>
-            <div class="card-header-img-holder col-3">
-              <img src="/images/cancelled-icon-1.webp" width="41" height="40" alt="Cancelled Delivery"
-                class="d-block mw-100 h-auto" />
+          <div class="d-flex justify-content-between align-items-center">
+            <p class="card-header-text-1 text-blue-1 mb-2">Pending Delivery</p>
+            <p :class="`card-header-text-2 ${getGrowthColor(state?.pending?.growth)}`">
+              {{ state.pending.growth }}%</p>
+          </div>
+          <p class="mt-2 d-flex justify-content-between my-1">
+            <span class="card-header-text-1 text-black">
+              Pending
+            </span>
+            <span>{{ state.pending.value || 0 }}</span>
+          </p>
+          <p class="mt-0 d-flex justify-content-between my-1">
+            <span class="card-header-text-1 text-black">
+              Delay
+            </span>
+            <span>{{ state.pending.delay || 0 }}</span>
+          </p>
+          <p class="mt-0 d-flex justify-content-between my-1">
+            <span class="card-header-text-1 text-black">
+              Collection
+            </span>
+            <span>{{ state.pending.collection || 0 }}</span>
+          </p>
+          <p class="mt-0 d-flex justify-content-between my-1">
+            <span class="card-header-text-1 text-black">
+              Roll-Over
+            </span>
+            <span>{{ state.pending.rollOver || 0 }}</span>
+          </p>
+          <div class="card-body-1 row">
+            <div class="col-6">
+              <router-link to="/orders/pending-orders" class="text-link-1 opacity-75">
+                View Products
+              </router-link>
             </div>
-            <div class="card-header-cntnt-holder col-9 text-end">
-              <p class="title-1">{{ state.cancle.value }}</p>
-              <p :class="`card-header-text-2 ${getGrowthColor(state?.cancle?.growth)}`">
-                {{ state.cancle.growth }}%</p>
+            <div class="col-6 text-end">
+              <OrderAnalytics id="ao-pending" title="Pending" :data="this.pending" statusType="Pending At" />
             </div>
           </div>
+        </div>
+      </div>
+      <div class="col-3 mb-3">
+        <div class="card rounded-4 p-3">
+          <div class="d-flex justify-content-between align-items-center">
+            <p class="card-header-text-1 text-green-1 mb-2">Delivered</p>
+            <p :class="`card-header-text-2 ${getGrowthColor(state?.delivered?.growth)}`">
+              {{ state.delivered.growth }}%</p>
+          </div>
+          <p class="mt-2 d-flex justify-content-between my-1">
+            <span class="card-header-text-1 text-black">
+              On Time
+            </span>
+            <span>{{ state.delivered.onTime || 0 }}</span>
+          </p>
+          <p class="mt-0 d-flex justify-content-between my-1">
+            <span class="card-header-text-1 text-black">
+              Delay
+            </span>
+            <span>{{ state.delivered.delay || 0 }}</span>
+          </p>
+          <p class="mt-0 d-flex justify-content-between my-1">
+            <span class="card-header-text-1 text-black">
+              Roll-Over
+            </span>
+            <span>{{ state.delivered.rollOver || 0 }}</span>
+          </p>
+          <div class="card-body-1 row">
+            <div class="col-6">
+              <router-link to="/orders/delivered-orders" class="text-link-1 opacity-75">
+                View Products
+              </router-link>
+            </div>
+            <div class="col-6 text-end">
+              <OrderAnalytics id="ao-pending" title="Delivered" :data="delivered" statusType="Delivered At" />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-3 mb-3">
+        <div class="card rounded-4 p-3">
+          <div class="d-flex justify-content-between align-items-center">
+            <p class="card-header-text-1 text-red-1 mb-2">Cancelled Delivery</p>
+            <p :class="`card-header-text-2 ${getGrowthColor(state?.cancle?.growth)}`">
+              {{ state.cancle.growth }}%</p>
+          </div>
+          <p class="mt-2 d-flex justify-content-between my-1">
+            <span class="card-header-text-1 text-black">
+              By Client
+            </span>
+            <span>{{ state.cancle.client || 0 }}</span>
+          </p>
+          <p class="mt-0 d-flex justify-content-between my-1">
+            <span class="card-header-text-1 text-black">
+              By Driver
+            </span>
+            <span>{{ state.cancle.driver || 0 }}</span>
+          </p>
+          <p class="mt-0 d-flex justify-content-between my-1">
+            <span class="card-header-text-1 text-black">
+              By Dispatcher
+            </span>
+            <span>{{ state.cancle.dispatcher || 0 }}</span>
+          </p>
           <div class="card-body-1 row">
             <div class="col-6">
               <router-link to="/orders/cancelled-orders" class="text-link-1 opacity-75">
@@ -322,6 +378,7 @@
 <script>
 import moment from 'moment';
 import { calculateGrowth, cancelledStatuses, deliveredStatuses, filterByStatuse, groupArrayByDate, growthColor, inProgressStatuses, pendingStatuses } from '~/utils/utils';
+import { EOrderStatus } from "~/utils/tyeps";
 
 export default {
   layout: "dashboard",
@@ -341,19 +398,30 @@ export default {
       search: "",
       state: {
         delivered: {
-          value: 0,
+          onTime: 0,
+          delay: 0,
+          rollOver: 0,
           growth: "",
         },
         pending: {
           value: 0,
+          delay: 0,
+          collection: 0,
+          rollOver: 0,
           growth: "",
         },
         inProgress: {
           value: 0,
+          delay: 0,
+          collection: 0,
+          rollOver: 0,
           growth: ""
         },
         cancle: {
-          value: 0,
+          client: 0,
+          driver: 0,
+          dispatcher: 0,
+          system: 0,
           growth: "",
         },
         orderAmount: {
@@ -628,22 +696,21 @@ export default {
                 return null;
               })
               .filter(Boolean);
-
             // --- Stats ---  
-            const delivered = filterByStatuse(deliveredStatuses, this.list).length;
-            const pending = filterByStatuse(pendingStatuses, this.list).length;
-            const inProgress = filterByStatuse(inProgressStatuses, this.list).length;
-            const cancle = filterByStatuse(cancelledStatuses, this.list).length;
+            const delivered = filterByStatuse(deliveredStatuses, this.list)
+            const pending = filterByStatuse(pendingStatuses, this.list);
+            const inProgress = filterByStatuse(inProgressStatuses, this.list);
+            const cancle = filterByStatuse(cancelledStatuses, this.list);
 
             const deliveredPrevious = filterByStatuse(deliveredStatuses, previousPeriodOrders).length;
             const pendingPrevious = filterByStatuse(pendingStatuses, previousPeriodOrders).length;
             const inProgressPrevious = filterByStatuse(inProgressStatuses, previousPeriodOrders).length;
             const cancelledPrevious = filterByStatuse(cancelledStatuses, previousPeriodOrders).length;
 
-            const deliveredGrowth = calculateGrowth(delivered, deliveredPrevious);
-            const pendingGrowth = calculateGrowth(pending, pendingPrevious);
-            const inProgressGrowth = calculateGrowth(inProgress, inProgressPrevious);
-            const cancelledGrowth = calculateGrowth(cancle, cancelledPrevious);
+            const deliveredGrowth = calculateGrowth(delivered.length, deliveredPrevious);
+            const pendingGrowth = calculateGrowth(pending.length, pendingPrevious);
+            const inProgressGrowth = calculateGrowth(inProgress.length, inProgressPrevious);
+            const cancelledGrowth = calculateGrowth(cancle.length, cancelledPrevious);
 
             const rollOverOrders = this.list.filter(
               (order) => order.rollOver
@@ -658,19 +725,30 @@ export default {
             ).length
             this.state = {
               delivered: {
-                value: delivered,
+                onTime: filterByStatuse([EOrderStatus.DELIVERED_ON_TIME], delivered).length,
+                delay: filterByStatuse([EOrderStatus.DELIVERED_DELAYED], delivered).length,
+                rollOver: filterByStatuse([EOrderStatus.DELIVERED_ROLL_OVER], delivered).length,
                 growth: deliveredGrowth
               },
               pending: {
-                value: pending,
+                value: filterByStatuse([EOrderStatus.PENDING_ORDER], pending).length,
+                delay: filterByStatuse([EOrderStatus.PENDING_DELAY], pending).length,
+                rollOver: filterByStatuse([EOrderStatus.PENDING_ROLL_OVER], pending).length,
+                collection: filterByStatuse([EOrderStatus.PENDING_COLLECTION], pending).length,
                 growth: pendingGrowth
               },
               inProgress: {
-                value: inProgress,
+                value: filterByStatuse([EOrderStatus.ORDER_IN_PROGRESS], inProgress).length,
+                delay: filterByStatuse([EOrderStatus.IN_PROGRESS_DELAY], inProgress).length,
+                collection: filterByStatuse([EOrderStatus.IN_PROGRESS_COLLECTION], inProgress).length,
+                rollOver: filterByStatuse([EOrderStatus.IN_PROGRESS_ROLL_OVER], inProgress).length,
                 growth: inProgressGrowth
               },
               cancle: {
-                value: cancle,
+                client: filterByStatuse([EOrderStatus.CANCELLED_BY_CLIENT], cancle).length,
+                driver: filterByStatuse([EOrderStatus.CANCELLED_BY_DRIVER], cancle).length,
+                dispatcher: filterByStatuse([EOrderStatus.CANCELLED_BY_DISPATCHER], cancle).length,
+                admin: filterByStatuse([EOrderStatus.CANCELLED_BY_SYSTEM], cancle).length,
                 growth: cancelledGrowth
               },
               orderQuantity: {
