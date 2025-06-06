@@ -6,29 +6,35 @@
     </div>
     <ProductSummery :date="date" />
     <div class="row gx-3">
-      <div class="col-3 mb-3" v-for="item in productsList" :key="item._id">
+      <div class="mb-3" :style="{ width: '28%' }" v-for="item in productsList" :key="item._id">
         <div class="card rounded-4 p-3 pt-1">
           <div class="card-header-1 row align-items-center">
-            <div class="col-6 d-inline-flex align-items-center">
-              <p class="card-header-text-1 mb-2" :style="{ color: getStatusColor(item.status).color }">
-                {{ item.name }}
-              </p>
+            <div class="row gx-3 align-items-center mb-2">
+              <div class="col-6 d-flex align-items-center">
+                <p class="card-header-text-1 mb-0 text-black">
+                  Product Name: {{ item.name }}
+                </p>
+              </div>
+              <div class="col-6 d-flex justify-content-end align-items-center p-0">
+                <router-link :to="`/inventories/view-inventory/${item._id}`"
+                  class="text-link-1 opacity-75 border-0 mb-0 d-flex align-items-center">
+                  <i class="fas fa-triangle-exclamation me-1"></i>
+                  Low Stock Alert:
+                  {{
+                    (item.lowStockAlert / 1000) < 1 ? Math.floor(item.lowStockAlert) + 'g' : Math.floor(item.lowStockAlert
+                      / 1000) + 'kg' }} </router-link>
+              </div>
             </div>
-            <div class="card-header-cntnt-holder col-6 text-end">
-              <router-link :to="`/inventories/view-inventory/${item._id}`"
-                class="d-table ms-auto me-0 text-link-1 opacity-75 border-0 mb-1">
-                <i class="fas fa-triangle-exclamation me-1"></i>
-                Low Stock Alert: {{ (item.lowStockAlert / 1000).toFixed(5) }}kg
-              </router-link>
-            </div>
+
           </div>
           <div class="card-header-1 row align-items-center mb-1 px-3">
             <div class="card-header-img-holder col-12 d-inline-flex align-items-center p-0">
               <img :src="`/images/inventory-icon-${getStatusColor(item.status).image}.webp`" width="40" height="40"
                 alt="Product F" class="d-block mw-100 h-auto" />
               <p class="title-1 ms-3" :style="{ color: getStatusColor(item.status).color }">
-                {{ (item.totalStock / 1000).toFixed(5) }} kg
-              </p>
+                {{
+                  (item.totalStock / 1000) < 1 ? Math.floor(item.totalStock) + 'g' : Math.floor(item.totalStock / 1000)
+                    + 'kg' }} </p>
             </div>
           </div>
           <div class="card-body-1 row mt-0">
