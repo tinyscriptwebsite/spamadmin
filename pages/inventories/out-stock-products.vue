@@ -7,12 +7,12 @@
       </div>
       <ProductSummery :date="date" />
       <div class="row gx-3">
-        <div class="mb-3" :style="{ width: '28%' }" v-for="item in productsList" :key="item._id">
+        <div class="mb-3 col-4" v-for="item in productsList" :key="item._id">
           <div class="card rounded-4 p-3 pt-1">
             <div class="card-header-1 row align-items-center">
               <div class="row gx-3 align-items-center mb-2">
                 <div class="col-6 d-flex align-items-center">
-                  <p class="card-header-text-1 mb-0 text-black">
+                  <p class="card-header-text-1 mb-0 fs-6 text-black">
                     Product Name: {{ item.name }}
                   </p>
                 </div>
