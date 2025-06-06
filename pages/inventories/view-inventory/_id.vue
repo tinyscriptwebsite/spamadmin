@@ -170,8 +170,8 @@
                 <div class="col-md-12" v-for="ppackage in inventory.packages">
                   <label class="ado-package-item" for="checkmark1">
                     <input type="checkbox" name="" id="checkmark1" class="ado-package-check" :disabled="!isEditing" />
-                    <div class="ado-package-item-left"></div>
-                    <div class="ado-package-item-center">
+                    <!-- <div class="ado-package-item-left"></div> -->
+                    <div class="ado-package-item-center pl-2">
                       <p class="ado-package-price" v-if="ppackage.name !== 'Left Over'">{{ ppackage.name }} ({{
                         Math.floor(totalStockAfterChange * 1000 /
                           ppackage.value) }}
@@ -182,14 +182,15 @@
                     <div class="ado-package-item-right" v-if="ppackage.name !== 'Left Over'">
                       <!-- <a href="javascript:" class="ado-package-btn-1 ado-package-btn-1-decrease"><i
                           class="fas fa-minus"></i></a> -->
-                      <div class="input-group ado-package-item-input-group">
-                        <input type="text" class="form-control shadow-none px-3 ado-package-item-input"
-                          aria-label="Quantity" :value="ppackage.value" :disabled="!isEditing" />
-                        <select class="form-select shadow-none py-1 pe-2 ado-package-item-dropdown" aria-label="Measure"
+                      <div class="input-group ado-package-item-input-group w-0">
+                        <input type="text" class="form-control shadow-none " aria-label="Quantity"
+                          :value="`${ppackage.value} gm`" :disabled="!isEditing" :style="{ width: inputWidth + 'px' }"
+                          ref="input" />
+                        <!-- <select class="form-select shadow-none py-1 pe-2 ado-package-item-dropdown" aria-label="Measure"
                           :disabled="!isEditing">
                           <option value="gm" selected="">gm</option>
                           <option value="kg">kg</option>
-                        </select>
+                        </select> -->
                       </div>
                       <!-- <a href="javascript:" class="ado-package-btn-1 ado-package-btn-1-increase"><i
                           class="fas fa-plus"></i></a> -->
@@ -334,6 +335,7 @@ export default {
             this.lowStockAlertUnit = "kg";
             this.addStockUnit = "kg";
             this.getData();
+            this.$router.go(-1);
           } else if (response.data.message) {
             this.$root.Notification.error(response.data.message);
           }
@@ -368,6 +370,7 @@ export default {
             this.inventory.addStock = 0
             this.inventory.lowStockAlert = this.inventory.lowStockAlert / 1000
             this.inventory.inventTotalStock = this.inventory?.totalStock / 1000
+            this.inventory.sellingPrice = this.inventory.soldAmount
           } else if (response.data.message) {
             this.$root.Notification.error(response.data.message);
           }

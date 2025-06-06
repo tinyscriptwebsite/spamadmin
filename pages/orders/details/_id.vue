@@ -14,11 +14,14 @@
               <img v-else src="/images/user-placeholder.webp" alt="Driver Name" width="54" height="54"
                 class="object-fit-cover w-100 h-100" />
             </div>
+
             <div class="od-driver-card-cntnt-holder">
               <p class="od-driver-card-status-1 line-height-1">Customer</p>
-              <p class="od-driver-card-name">
-                {{ data?.client?.fullName }} (#{{ data?.orderId }})
-              </p>
+              <router-link :to="`/clients/details/${data?.client?._id}`">
+                <p class="od-driver-card-name">
+                  {{ data?.client?.fullName }} (#{{ data?.orderId }})
+                </p>
+              </router-link>
               <p class="od-driver-card-status-1 line-height-1">
                 Added by {{ data?.creator?.fullName || "-" }} on
                 {{
@@ -28,9 +31,10 @@
                 }}
               </p>
             </div>
+
           </div>
         </div>
-        <div class="col-7 mb-2 text-end d-inline-flex justify-content-end">
+        <!-- <div class="col-7 mb-2 text-end d-inline-flex justify-content-end">
           <complaint v-if="data?.client" :defaultQuery="`?people=${data?.client?._id}`" showingStyle="showWithText" />
           <a class="btn-blue-1 me-1 d-inline-block white--text" @click="showAverage = !showAverage">
             <img src="/images/orders-icon-1.webp" alt="order" width="16" height="18" class="mw-100 h-auto me-1" />
@@ -38,10 +42,10 @@
           <div class="mt-1">
             <datepicker-component @update="afterUpdateDate" />
           </div>
-        </div>
+        </div> -->
       </div>
       <div class="row gx-3">
-        <div class="col-2 mb-3">
+        <!-- <div class="col-2 mb-3">
           <div class="card rounded-4 p-3 cursor-pointer od-analytics-opener" data-id="#od-orders">
             <p class="card-header-text-1 text-dark mb-1">Total Orders</p>
             <div class="row align-items-end">
@@ -160,8 +164,8 @@
               <ReusableAnalytics title="Cancelled Orders" :data="list" calcKey="cancelledCount" />
             </div>
           </div>
-        </div>
-        <div class="col-12 mb-3">
+        </div> -->
+        <!-- <div class="col-12 mb-3">
           <div class="card rounded-4 p-3">
             <nuxt-link v-if="data?.client" :to="`/clients/edit/${data?.client?._id}`" class="text-blue-1"
               title="Edit Client"><i class="fas fa-pencil"></i></nuxt-link>
@@ -180,12 +184,13 @@
               </div>
             </div>
           </div>
-        </div>
+        </div> -->
         <v-scale-transition hide-on-leave>
           <average-orders v-if="showAverage" :defaultQuery="`&client=${data?.client._id}`" />
         </v-scale-transition>
         <div class="col-12">
-          <div class="card rounded-4 p-3 mb-3">
+          <!-- <div class="card rounded-4 p-3 mb-3"> -->
+          <div class="card rounded-4 p-4 mb-4 shadow-sm">
             <div class="row">
               <div class="col-md-5">
                 <p class="cc-header-title-1">
@@ -227,6 +232,23 @@
                   package: data?.package,
                   driver: data?.driver?._id,
                 }" @update="afterReorder" />
+              </div>
+            </div>
+
+            <div class="row">
+              <nuxt-link v-if="data?.client" :to="`/clients/edit/${data?.client?._id}`" class="text-blue-1"
+                title="Edit Client"><i class="fas fa-pencil"></i></nuxt-link>
+              <div class="col-md-3">
+                <p class="text-1 opacity-50 mb-1">Full Name</p>
+                <p class="text-2">{{ data?.client?.fullName || "-" }}</p>
+              </div>
+              <div class="col-md-3">
+                <p class="text-1 opacity-50 mb-1">Phone Number</p>
+                <p class="text-2">{{ data?.client?.phone || "-" }}</p>
+              </div>
+              <div class="col-md-6">
+                <p class="text-1 opacity-50 mb-1">Address</p>
+                <p class="text-2">{{ data?.client?.address || "-" }}</p>
               </div>
             </div>
             <span v-if="data?.status.includes('CANCELLED')"
@@ -409,10 +431,10 @@
           </div>
         </div>
 
-        <orders-list @order-lists="getOrdersList" v-if="data && data?.client && this.start && this.end"
+        <!-- <orders-list @order-lists="getOrdersList" v-if="data && data?.client && this.start && this.end"
           :defaultQuery="`&client=${data?.client?._id}&createdAt[gte]=${start}&createdAt[lte]=${end}`" :start="start"
-          :end="end" :originalStart="originalStart" :originalEnd="originalEnd" />
-        <v-divider />
+          :end="end" :originalStart="originalStart" :originalEnd="originalEnd" /> -->
+        <!-- <v-divider /> -->
         <div class="col-12">
           <p class="text-center mt-3 line-height-1">
             <small>Copyright @ 2025 SpamFolder</small>

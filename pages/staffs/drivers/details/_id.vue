@@ -1266,7 +1266,7 @@ import moment from "moment";
 import { ref } from "vue";
 import ReusableAnalytics from "~/components/ReusableAnalytics.vue";
 import Timeline2 from "~/components/Timeline2.vue";
-import { calculateGrowth, cancelledStatuses, deliveredStatuses, filterByStatuse, groupArrayByDate, growthColor, inProgressStatuses, pendingStatuses, sumByKey } from "~/utils/utils";
+import { calculateGrowth, cancelledStatuses, deliveredStatuses, filterByStatuse, fixed5Quantity, groupArrayByDate, growthColor, inProgressStatuses, pendingStatuses, sumByKey } from "~/utils/utils";
 
 export default {
   components: { Timeline2 },
@@ -1538,12 +1538,12 @@ export default {
           )
         },
         averageDeliveriesDay: {
-          value: avgDeliveriesPerDay,
+          value: fixed5Quantity(avgDeliveriesPerDay),
           growth: "",
           timeline: []
         },
         productSold: {
-          value: productSold * 1000,
+          value: fixed5Quantity(productSold),
           growth: ProductSoldGrowth,
           timeline: dateWiseProductSold.map((dateWiseOrder) => {
             return {
