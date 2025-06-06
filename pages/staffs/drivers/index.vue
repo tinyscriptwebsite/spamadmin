@@ -549,7 +549,8 @@ export default {
 
           const dateWisedriver = groupArrayByDate(customers);
           const dateWiseToalOrdersDeliverd = groupArrayByDate(this.orderlist);
-          const dateWiseOrdersTotalRecieveAmount = groupArrayByDate(this.orderlist);
+          const filterRecieveAmount = filterByStatuse(deliveredStatuses, this.orderlist);
+          const dateWiseOrdersTotalRecieveAmount = groupArrayByDate(filterRecieveAmount);
           const dateWiseOrdersProductQuantity = groupArrayByDate(this.orderlist);
           const dateWiseUnpaidCollection = groupArrayByDate(this.orderlist);
           const dateWiseRecieveCollection = groupArrayByDate(this.orderlist);

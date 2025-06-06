@@ -1705,7 +1705,7 @@ export default {
             this.driver = response.data.data.doc;
             this.orderAllList = response?.data?.data.orderDocs || [];
             this.customerAllList = response?.data?.data || [];
-            console.log("test", this.customerAllList)
+            console.log("test", response.data.data)
           } else if (response.data.message)
             this.$root.Notification.error(response.data.message);
         })
