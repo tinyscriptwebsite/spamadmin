@@ -55,7 +55,6 @@
               <ReusableInventoryAnalytics title="Orders" :data="list" calcKey="order"
                 :headers="['Order Id', 'Quantity', '	Amount']" :keys="{
                   idKey: '_id',
-                  firstKey: 'orderId',
                   secondKey: 'orderQuantity',
                   thirdKey: 'orderAmount'
                 }" />
