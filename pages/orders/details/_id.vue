@@ -92,7 +92,7 @@
             <p class="card-header-text-1 text-dark mb-1">Total Quantity</p>
             <div class="row align-items-end">
               <div class="col-lg-8">
-                <p class="title-1">{{ (state.totalQuantity.value / 1000).toFixed(4) }}kg</p>
+                <p class="title-1">{{ state.totalQuantity.value / 1000 }}kg</p>
               </div>
               <div class="col-lg-4 text-end">
                 <p :class="`card-header-text-2 ${getGrowthColor(state.totalQuantity.growth)}`">
@@ -386,11 +386,28 @@
                       height="40" alt="icon" class="mw-100 h-auto mb-1" />
                     <img v-else-if="data?.status.includes('PENDING')" src="/images/delivery-icon-1-blue.svg" width="40"
                       height="40" alt="icon" class="mw-100 h-auto mb-1" />
+                    <img v-else-if="data?.status.includes('CANCELLED')" src="/images/delivery-icon-1-red.svg" width="40"
+                      height="40" alt="icon" class="mw-100 h-auto mb-1" />
+
                     <img v-else src="/images/delivery-icon-1.svg" width="40" height="40" alt="icon"
                       class="mw-100 h-auto mb-1" />
-                    <p class="timeline-text-1">{{ data?.status.includes("PENDING") ? "Pending"
-                      : data?.status.includes("PROGRESS") ? "Delivery in Progress" : "Delivered" }}</p>
-                    <p class="timeline-text-2">{{ data?.deliveryStarted || "-" }}</p>
+
+
+
+                    <p class="timeline-text-1">
+                      {{
+                        data?.status.includes("PENDING") ? "Pending"
+                          : data?.status.includes("PROGRESS") ? "Delivery Started"
+                            : data?.status.includes("DELIVERED") ? "Delivery Started"
+                              : data?.status.includes("CANCELLED") ? "Delivery Started"
+                                : "Unknown Status"
+                      }}
+                    </p>
+
+                    <p class="timeline-text-2">
+                      {{ data?.deliveryStarted ? moment(new Date(data.deliveryStarted)).format("MM/DD/YYYY, hh:mm A") :
+                        '-' }}
+                    </p>
                   </div>
                   <div class="de-h-timeline-item" v-for="line in data?.timeline" :key="line._id">
                     <div class="de-h-timeline-item-1-thumb d-table mx-auto">
@@ -410,12 +427,26 @@
                       height="40" alt="icon" class="mw-100 h-auto mb-1" />
                     <img v-else-if="data?.status.includes('PROGRESS')" src="/images/delivery-icon-orange.svg" width="40"
                       height="40" alt="icon" class="mw-100 h-auto mb-1" />
+                    <img v-else-if="data?.status.includes('CANCELLED')" src="/images/cancelled-icon-2.svg" width="40"
+                      height="40" alt="icon" class="mw-100 h-auto mb-1" />
                     <img v-else src="/images/delivery-icon-gray.svg" width="40" height="40" alt="icon"
                       class="mw-100 h-auto mb-1" />
-                    <p class="timeline-text-1">Approximate Arrival</p>
-                    <p class="timeline-text-2">{{ data.ETA }}</p>
+
+                    <p class="timeline-text-1">
+                      {{ data?.status.includes("CANCELLED")
+                        ? data?.status?.replaceAll("_", " ")
+                        : data?.status.includes("DELIVERED")
+                          ? "Delivered"
+                          : "Approximate Arrival" }}
+                    </p>
+                    <p class="timeline-text-2">
+                      {{ data?.status.includes("DELIVERED") || data?.status.includes("CANCELLED")
+                        ? moment(new Date(data.updatedAt)).format("MM/DD/YYYY, hh:mm A")
+                        : data?.ETA || '-' }}
+                    </p>
                   </div>
                 </div>
+
 
                 <show-marker-in-map v-if="data.destinationLocation.coordinates.length" :locations="[
                   {
@@ -444,6 +475,10 @@
 </template>
 
 <script>
+
+import moment from 'moment';
+import ReusableAnalytics from '~/components/ReusableAnalytics.vue';
+import ReusableInventoryAnalytics from '~/components/ReusableInventoryAnalytics.vue';
 import { calculateGrowth, growthColor, sumByKey } from '~/utils/utils';
 
 export default {
@@ -453,6 +488,7 @@ export default {
   },
   data() {
     return {
+      moment,
       loading: false,
       data: null,
       list: [],
