@@ -1,0 +1,109 @@
+<template>
+    <v-dialog v-model="dialog" max-width="750">
+        <template v-slot:activator="{ on, attrs }">
+            <a v-bind="attrs" v-on="on" class="btn-blue-1 d-inline-block me-1 white--text">Assign Collection</a>
+        </template>
+        <v-card class="pa-4">
+            <div class="modal-content">
+                <div class="modal-header d-flex justify-content-between">
+                    <h5 class="modal-title fw-semibold" id="modalTitleId">Confirm Collection Assignment</h5>
+                    <button type="button" @click="dialog = false" class="btn-close" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body  mt-4">
+                    <p class="fw-medium mb-3">
+                        <span class="fw-semibold">Are you sure you want to assign this collection to the driver?</span>
+                    </p>
+                    <p class="fw-medium mb-3">
+                        <span class="opacity-75 fw-medium">Order ID:</span> #{{ orderId }}
+                    </p>
+                    <p class="fw-medium mb-3">
+                        <span class="opacity-75 fw-medium">Client Name:</span> {{ order?.client.fullName }}
+                    </p>
+                    <p class="fw-medium mb-3">
+                        <span class="opacity-75 fw-medium">Driver Name:</span> {{ order?.driver?.fullName }}
+                    </p>
+                    <p class="fw-medium mb-3">
+                        <span class="opacity-75 fw-medium">Unpaid Collection:</span> ${{ order.unpaidCollection }}
+                    </p>
+                    <div class="mb-3">
+                        <div class="input-group">
+                            <span class="input-group-text opacity-75 fw-medium p-0 bg-transparent border-0 pe-2">Paying
+                                Collection:</span>
+                            <input type="text" class="form-control rounded fw-medium" v-model="body.payingCollection" />
+                        </div>
+                    </div>
+                    <div class="row mt-3 gx-2">
+                        <div class="col-6">
+                            <button @click="submit" type="button" class="btn-green-1 m-0 w-100 text-center"
+                                data-bs-dismiss="modal">
+                                <i class="fas fa-check me-1"></i> Yes, Assign
+                            </button>
+                        </div>
+                        <div class="col-6">
+                            <button @click="dialog = false" type="button" class="btn-red-1 m-0 w-100 text-center"
+                                data-bs-dismiss="modal">
+                                <i class="fas fa-times me-1"></i> Cancel
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </v-card>
+    </v-dialog>
+</template>
+
+<script>
+export default {
+    props: {
+        orderId: {
+            type: Number,
+            default: 0,
+        },
+        order: {
+            type: Object,
+            default: () => ({}),
+        },
+    },
+    data() {
+        return {
+            dialog: false,
+            loading: false,
+            body: {
+                payingCollection: 0,
+            },
+        };
+    },
+    mounted() {
+        console.log(this.order);
+    },
+    watch: {
+        order(newValue) {
+
+        },
+    },
+    methods: {
+        submit() {
+            this.loading = true;
+            this.body.order = this.order;
+            this.$axios({
+                url: `/api/v1/complaint`,
+                method: "post",
+                data: this.body,
+            })
+                .then((response) => {
+                    this.loading = false;
+                    if (response.data.status) {
+                        this.dialog = false;
+                    } else if (response.data.message)
+                        this.$root.Notification.error(response.data.message);
+                })
+                .catch((e) => {
+                    this.loading = false;
+                    if (e?.response?.data?.message)
+                        this.$root.Notification.error(e.response.data.message);
+                });
+        },
+    },
+};
+</script>

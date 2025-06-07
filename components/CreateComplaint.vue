@@ -1,9 +1,7 @@
 <template>
   <v-dialog v-model="dialog" max-width="450">
     <template v-slot:activator="{ on, attrs }">
-      <a v-bind="attrs" v-on="on" class="btn-orange-1 d-inline-block me-1 white--text"
-        >Complaint</a
-      >
+      <a v-bind="attrs" v-on="on" class="btn-orange-1 d-inline-block me-1 white--text">Complaint</a>
     </template>
     <v-card class="pa-4">
       <div class="modal-content">
@@ -27,33 +25,17 @@
             <v-radio label="Driver" v-if="driver" :value="driver"></v-radio>
           </v-radio-group>
 
-          <textarea
-            name=""
-            class="form-control shadow-none mt-2"
-            id=""
-            v-model="body.description"
-            placeholder="Complaint"
-            rows="4"
-          ></textarea>
+          <textarea name="" class="form-control shadow-none mt-2" id="" v-model="body.description"
+            placeholder="Complaint" rows="4"></textarea>
           <div class="row mt-3 gx-2">
             <div class="col-6">
-              <v-btn
-                :loading="loading"
-                large
-                depressed
-                class="green white--text rounded-lg m-0 w-100 text-center"
-                @click="submit"
-              >
+              <v-btn :loading="loading" large depressed class="green white--text rounded-lg m-0 w-100 text-center"
+                @click="submit">
                 <i class="fas fa-check me-1"></i> Submit
               </v-btn>
             </div>
             <div class="col-6">
-              <v-btn
-                large
-                depressed
-                class="w-100 text-center red white--text rounded-lg"
-                @click="dialog = false"
-              >
+              <v-btn large depressed class="w-100 text-center red white--text rounded-lg" @click="dialog = false">
                 <i class="fas fa-times me-1"></i> Cancel
               </v-btn>
             </div>

@@ -209,9 +209,7 @@
                 <chat-with-person v-if="data?.driver" :orderId="data?._id" :name="data?.driver.fullName" />
 
                 <complaint :defaultQuery="`?order=${data?._id}`" />
-                <v-btn depressed large class="blue white--text rounded-lg font-weight-bold mr-1" disabled>Assign for
-                  Collection</v-btn>
-
+                <assign-for-collection :orderId="data?.orderId" :order="data" />
                 <create-complaint :driver="data?.driver?._id" :creator="data?.creator?._id" :client="data?.client?._id"
                   :currentDriverName="data?.driver?.fullName" :orderId="data?.orderId" :order="data?._id" />
 
@@ -446,8 +444,6 @@
 </template>
 
 <script>
-import ReusableAnalytics from '~/components/ReusableAnalytics.vue';
-import ReusableInventoryAnalytics from '~/components/ReusableInventoryAnalytics.vue';
 import { calculateGrowth, growthColor, sumByKey } from '~/utils/utils';
 
 export default {
@@ -466,6 +462,10 @@ export default {
       end: null,
       originalStart: null,
       originalEnd: null,
+      assignForCollection: false,
+      body: {
+        payingCollection: 0
+      },
       state: {
         totalOrders: {
           value: 0,

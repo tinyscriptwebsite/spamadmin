@@ -38,7 +38,7 @@
             <chat-with-person v-if="item.driver" :orderId="item._id" :name="item.driver.fullName" />
 
             <complaint :defaultQuery="`?order=${item._id}`" />
-            <v-btn depressed large class="blue white--text rounded-lg font-weight-bold mr-1" disabled>Assign for
+            <v-btn depressed large class="blue white--text rounded-lg font-weight-bold mr-1">Assign for
               Collection</v-btn>
 
             <create-complaint :driver="item.driver?._id" :creator="item.creator?._id" :client="item.client?._id"
