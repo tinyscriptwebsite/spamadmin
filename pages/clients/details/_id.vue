@@ -21,9 +21,9 @@
               <p class="od-driver-card-status-1 line-height-1">
                 Added by {{ data?.creator?.fullName || "-" }} on
                 {{
-                data.createdAt
-                ? new Date(data.createdAt).toISOString().split("T")[0]
-                : "-"
+                  data.createdAt
+                    ? new Date(data.createdAt).toISOString().split("T")[0]
+                    : "-"
                 }}
               </p>
             </div>
@@ -52,6 +52,13 @@
                 <p :class="`card-header-text-2 ${getGrowthColor(state.totalOrders.growth)}`">
                   {{ state.totalOrders.growth }}%</p>
               </div>
+              <ReusableInventoryAnalytics title="Orders" :data="list" calcKey="order"
+                :headers="['Order Id', 'Quantity', '	Amount']" :keys="{
+                  idKey: '_id',
+                  firstKey: 'orderId',
+                  secondKey: 'orderQuantity',
+                  thirdKey: 'orderAmount'
+                }" />
             </div>
           </div>
         </div>
@@ -66,6 +73,13 @@
                 <p :class="`card-header-text-2 ${getGrowthColor(state.totalSpending.growth)}`">
                   {{ state.totalSpending.growth }}%</p>
               </div>
+              <ReusableInventoryAnalytics title="Spending" :data="list" calcKey="orderAmount"
+                :headers="['Product Name', 'Date & Time', '	Amount']" :keys="{
+                  idKey: '_id',
+                  firstKey: 'name',
+                  secondKey: 'createdAt',
+                  thirdKey: 'orderAmount'
+                }" />
             </div>
           </div>
         </div>
@@ -80,6 +94,13 @@
                 <p :class="`card-header-text-2 ${getGrowthColor(state.totalQuantity.growth)}`">
                   {{ state.totalQuantity.growth }}%</p>
               </div>
+              <ReusableInventoryAnalytics title="Quantity" :data="list" calcKey="orderQuantity"
+                :headers="['Product Name', 'Date & Time', '	Quantity']" :keys="{
+                  idKey: '_id',
+                  firstKey: 'name',
+                  secondKey: 'createdAt',
+                  thirdKey: 'orderQuantity'
+                }" />
             </div>
           </div>
         </div>
@@ -94,6 +115,13 @@
                 <p :class="`card-header-text-2 ${getGrowthColor(state.unpaidCollection.growth)}`">
                   {{ state.unpaidCollection.growth }}%</p>
               </div>
+              <ReusableInventoryAnalytics title="Unpaid Collections" :data="list" calcKey="unpaidCollection"
+                :headers="['Product Name', 'Date & Time', '	Amount']" :keys="{
+                  idKey: '_id',
+                  firstKey: 'name',
+                  secondKey: 'createdAt',
+                  thirdKey: 'orderAmount'
+                }" />
             </div>
           </div>
         </div>
@@ -108,6 +136,13 @@
                 <p :class="`card-header-text-2 ${getGrowthColor(state.paidCollection.growth)}`">
                   {{ state.paidCollection.growth }}%</p>
               </div>
+              <ReusableInventoryAnalytics title="Paid Collections" :data="list" calcKey="paidCollection"
+                :headers="['Product Name', 'Date & Time', '	Amount']" :keys="{
+                  idKey: '_id',
+                  firstKey: 'name',
+                  secondKey: 'createdAt',
+                  thirdKey: 'orderAmount'
+                }" />
             </div>
           </div>
         </div>
@@ -122,6 +157,7 @@
                 <p :class="`card-header-text-2 ${getGrowthColor(state.cancelOrders.growth)}`">
                   {{ state.cancelOrders.growth }}%</p>
               </div>
+              <ReusableAnalytics title="Cancelled Orders" :data="list" calcKey="cancelledCount" />
             </div>
           </div>
         </div>
@@ -164,6 +200,7 @@
 </template>
 
 <script>
+import ReusableInventoryAnalytics from '~/components/ReusableInventoryAnalytics.vue';
 import { calculateGrowth, growthColor, sumByKey } from '~/utils/utils';
 
 export default {
@@ -176,6 +213,7 @@ export default {
       loading: false,
       data: null,
       search: "",
+      list: [],
       showAverage: false,
       start: null,
       end: null,
@@ -241,7 +279,14 @@ export default {
       this.loadData();
     },
     getOrdersList({ current, all, prev }) {
-
+      this.list = all.map((item) => {
+        const isCancelled = item?.status?.includes("CANCELLED");
+        return {
+          ...item,
+          name: item?.product.name,
+          cancelledCount: isCancelled ? 1 : 0
+        }
+      })
       const totalOrders = current.length
       const totalSpending = sumByKey("orderAmount", current)
       const totalQuantity = sumByKey("orderQuantity", current)

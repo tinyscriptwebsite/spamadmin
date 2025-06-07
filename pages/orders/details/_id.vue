@@ -382,6 +382,45 @@
                     </div>
                   </div>
                 </div>
+                <!-- <div class="de-h-timeline mt-2">
+                  <div class="de-h-timeline-item">
+                    <img v-if="data?.status.includes('DELIVERED')" src="/images/delivery-icon-1-green.svg" width="40"
+                      height="40" alt="icon" class="mw-100 h-auto mb-1" />
+                    <img v-else-if="data?.status.includes('PENDING')" src="/images/delivery-icon-1-blue.svg" width="40"
+                      height="40" alt="icon" class="mw-100 h-auto mb-1" />
+                    <img v-else src="/images/delivery-icon-1.svg" width="40" height="40" alt="icon"
+                      class="mw-100 h-auto mb-1" />
+                    <p class="timeline-text-1">{{ data?.status.includes("PENDING") ? "Pending"
+                      : data?.status.includes("PROGRESS") ? "Delivery Started" : "Delivered" }}</p>
+                    <p class="timeline-text-2">
+                      {{ data?.deliveryStarted ? moment(new Date(data.deliveryStarted)).format("MM/DD/YYYY, hh:mm A") :
+                        '-' }}
+                    </p>
+                  </div>
+                  <div class="de-h-timeline-item" v-for="line in data?.timeline" :key="line._id">
+                    <div class="de-h-timeline-item-1-thumb d-table mx-auto">
+                      <span :class="{
+                        'timeline-item-1-ETA-dot': true,
+                        green: data?.status.includes('DELIVERED'),
+                        grey: data?.status.includes('PENDING'),
+                      }"></span>
+                    </div>
+                    <p class="timeline-text-1">{{ line.title }}</p>
+                  </div>
+
+                  <div class="de-h-timeline-item text-end">
+                    <img v-if="data?.status.includes('DELIVERED')" src="/images/delivery-icon-green.svg" width="40"
+                      height="40" alt="icon" class="mw-100 h-auto mb-1" />
+                    <img v-else-if="data?.status.includes('PENDING')" src="/images/delivery-icon-gray.svg" width="40"
+                      height="40" alt="icon" class="mw-100 h-auto mb-1" />
+                    <img v-else-if="data?.status.includes('PROGRESS')" src="/images/delivery-icon-orange.svg" width="40"
+                      height="40" alt="icon" class="mw-100 h-auto mb-1" />
+                    <img v-else src="/images/delivery-icon-gray.svg" width="40" height="40" alt="icon"
+                      class="mw-100 h-auto mb-1" />
+                    <p class="timeline-text-1">Approximate Arrival</p>
+                    <p class="timeline-text-2">{{ data.ETA }}</p>
+                  </div>
+                </div> -->
                 <div class="de-h-timeline mt-2">
                   <div class="de-h-timeline-item">
                     <img v-if="data?.status.includes('DELIVERED')" src="/images/delivery-icon-1-green.svg" width="40"
@@ -448,8 +487,6 @@
                     </p>
                   </div>
                 </div>
-
-
                 <show-marker-in-map v-if="data.destinationLocation.coordinates.length" :locations="[
                   {
                     lat: data.destinationLocation.coordinates[1],

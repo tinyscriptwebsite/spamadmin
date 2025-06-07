@@ -263,8 +263,8 @@ export default {
                 return createdAt >= startDate && createdAt <= endDate;
             });
         },
-        calculateTotalQuantity(data) {
-            return data.reduce((total, item) => 1 + total, 0);
+        calculateTotalQuantity(data, key) {
+            return data.reduce((total, item) => total + (item[key] || 0), 0);
         },
         updateChartData() {
             if (!this.data || this.data.length === 0 || !this.calcKey) return;
