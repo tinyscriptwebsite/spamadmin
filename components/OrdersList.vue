@@ -198,11 +198,26 @@
                   height="40" alt="icon" class="mw-100 h-auto mb-1" />
                 <img v-else-if="item?.status.includes('PENDING')" src="/images/delivery-icon-1-blue.svg" width="40"
                   height="40" alt="icon" class="mw-100 h-auto mb-1" />
+                <img v-else-if="item?.status.includes('CANCELLED')" src="/images/delivery-icon-1-red.svg" width="40"
+                  height="40" alt="icon" class="mw-100 h-auto mb-1" />
                 <img v-else src="/images/delivery-icon-1.svg" width="40" height="40" alt="icon"
                   class="mw-100 h-auto mb-1" />
-                <p class="timeline-text-1">{{ item?.status.includes("PENDING") ? "Pending"
-                      : item?.status.includes("PROGRESS") ? "Delivery in Progress" : "Delivered" }}</p>
-                <p class="timeline-text-2">{{ item.deliveryStarted || "-" }}</p>
+
+                <p class="timeline-text-1">
+                  {{
+                    item?.status.includes("PENDING") ? "Pending"
+                      : item?.status.includes("PROGRESS") ? "Delivery Started"
+                        : item?.status.includes("DELIVERED") ? "Delivery Started"
+                          : item?.status.includes("CANCELLED") ? "Delivery Started"
+                            : "Unknown Status"
+                  }}
+                </p>
+
+
+                <p class="timeline-text-2">
+                  {{ item?.deliveryStarted ? moment(new Date(item.deliveryStarted)).format("MM/DD/YYYY, hh:mm A") :
+                    '-' }}
+                </p>
               </div>
               <div v-for="line in item.timeline" :key="line._id" class="de-h-timeline-item">
                 <div class="de-h-timeline-item-1-thumb d-table mx-auto">
@@ -221,10 +236,22 @@
                   height="40" alt="icon" class="mw-100 h-auto mb-1" />
                 <img v-else-if="item?.status.includes('PROGRESS')" src="/images/delivery-icon-orange.svg" width="40"
                   height="40" alt="icon" class="mw-100 h-auto mb-1" />
+                <img v-else-if="item?.status.includes('CANCELLED')" src="/images/cancelled-icon-2.svg" width="40"
+                  height="40" alt="icon" class="mw-100 h-auto mb-1" />
                 <img v-else src="/images/delivery-icon-gray.svg" width="40" height="40" alt="icon"
                   class="mw-100 h-auto mb-1" />
-                <p class="timeline-text-1">Approximate Arrival</p>
-                <p class="timeline-text-2">{{ item.ETA }}</p>
+                <p class="timeline-text-1">
+                  {{ item?.status.includes("CANCELLED")
+                    ? item?.status?.replaceAll("_", " ")
+                    : item?.status.includes("DELIVERED")
+                      ? "Delivered"
+                      : "Approximate Arrival" }}
+                </p>
+                <p class="timeline-text-2">
+                  {{ item?.status.includes("DELIVERED") || item?.status.includes("CANCELLED")
+                    ? moment(new Date(item.updatedAt)).format("MM/DD/YYYY, hh:mm A")
+                    : item?.ETA || '-' }}
+                </p>
               </div>
             </div>
             <!-- "destinationLocation": {
@@ -271,6 +298,7 @@ export default {
   },
   data() {
     return {
+      moment,
       loading: false,
       orderStatusQuery: "",
       list: [],
