@@ -289,6 +289,9 @@ export default {
     originalStart: {
       type: Date,
     },
+    driverId: {
+      type: String
+    },
     start: {
       type: Date,
     },
@@ -309,11 +312,11 @@ export default {
       search: "",
     };
   },
-  watch: {
-    defaultQuery(newVal) {
-      this.getData();
-    },
-  },
+  // watch: {
+  //   defaultQuery(newVal) {
+  //     this.getData();
+  //   },
+  // },
   computed: {
     filteredList() {
       return this.list.filter(
@@ -387,40 +390,30 @@ export default {
         });
     },
     getOrderHistory() {
-      const payload = {
-        start: moment(new Date(this.start)).format("YYYY-MM-DD"),
-        end: moment(new Date(this.end)).format("YYYY-MM-DD"),
-      };
+      if (this.driverId) {
 
-      this.$axios
-        .post(`/api/v1/order/history`, payload)
-        .then((response) => {
-          if (response.data.status) {
-            this.$emit("order-history", response.data.data);
-          } else {
-            this.$root.Notification.error(response.data.message);
-          }
-        })
-        .catch((error) => {
-          this.$root.Notification.error(
-            error?.response?.data?.message || "Error fetching history."
-          );
-        });
+
+        const payload = {
+          start: moment(new Date(this.start)).format("YYYY-MM-DD"),
+          end: moment(new Date(this.end)).format("YYYY-MM-DD"),
+        };
+
+        this.$axios
+          .post(`/api/v1/order/get-driver-history?driver=${this.driverId}`, payload)
+          .then((response) => {
+            if (response.data.status) {
+              this.$emit("order-history", response.data.data);
+            } else {
+              this.$root.Notification.error(response.data.message);
+            }
+          })
+          .catch((error) => {
+            this.$root.Notification.error(
+              error?.response?.data?.message || "Error fetching history."
+            );
+          });
+      }
     }
-
-    // getOrderHistory() {
-    //   this.$axios.get(`/api/v1/order/history?deleted=false${this.orderStatusQuery}${this.defaultQuery}`)
-    //     .then(response => {
-    //       if (response.data.status) {
-    //         this.$emit('order-history', response.data.data);
-    //       } else {
-    //         this.$root.Notification.error(response.data.message);
-    //       }
-    //     })
-    //     .catch(error => {
-    //       this.$root.Notification.error(error?.response?.data?.message || "Error fetching history.");
-    //     });
-    // }
   },
 };
 </script>
