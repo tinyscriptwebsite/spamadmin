@@ -107,11 +107,6 @@ export default {
             type: Object,
             required: true,
             default: () => ({}),
-            // default: () => ({
-            //     nameKey: "name",
-            //     quantityKey: "orderQuantity",
-            //     dateKey: "updatedAt",
-            // }),
         },
     },
     data() {
@@ -374,7 +369,6 @@ export default {
                     : Number(p.secondValue)
             );
             this.donutChartOptions.labels = this.topProducts.map((p) => p.firstValue);
-            console.log("tesy", this.topProducts)
         }
 
     }

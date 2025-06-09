@@ -58,12 +58,8 @@
               item.client &&
               item.product &&
               item.package
-            " :payload="{
-              client: item.client?._id,
-              product: item.product?._id,
-              package: item.package,
-              driver: item.driver?._id,
-            }" @update="afterReorder" />
+            " :payload="{ clientDocument: { fullName: client?.fullName, lastName: client?.lastName, phone: client?.phone, address: client?.address, city: client?.city, postalCode: client?.postalCode, country: client?.country, province: client?.province }, product: item.product._id, package: item.package.map(value => value.name), driver: item.driver._id }"
+              @update="afterReorder" />
           </div>
         </div>
         <span v-if="item.status.includes('CANCELLED')"
@@ -277,8 +273,6 @@
 </template>
 
 <script>
-import EditOrder from './EditOrder.vue';
-
 export default {
   props: {
     showFilter: {
@@ -300,7 +294,10 @@ export default {
     },
     end: {
       type: Date,
-    }
+    },
+    client: {
+      type: Object,
+    },
   },
   data() {
     return {
@@ -322,7 +319,7 @@ export default {
       return this.list.filter(
         (item) =>
           item.address.toLowerCase().includes(this.search.toLowerCase()) ||
-          item.driver?.fullName?.toLowerCase()?.includes(this.search.toLowerCase())
+          item?.driver?.fullName?.toLowerCase()?.includes(this.search.toLowerCase())
       );
     },
   },

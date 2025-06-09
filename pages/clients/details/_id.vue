@@ -52,9 +52,10 @@
                 <p :class="`card-header-text-2 ${getGrowthColor(state.totalOrders.growth)}`">
                   {{ state.totalOrders.growth }}%</p>
               </div>
-              <ReusableInventoryAnalytics title="Orders" :data="list" calcKey="order"
+              <!-- <OrderAnalytics :data="list" title="Orders" /> -->
+              <ReusableInventoryAnalytics title="Orders" :data="list" calcKey="orderCount"
                 :headers="['Order Id', 'Quantity', '	Amount']" :keys="{
-                  idKey: '_id',
+                  idKey: 'orderId',
                   secondKey: 'orderQuantity',
                   thirdKey: 'orderAmount'
                 }" />
@@ -181,10 +182,10 @@
           </div>
         </div>
         <v-scale-transition hide-on-leave>
-          <average-orders v-if="showAverage" :defaultQuery="`&client=${data?.client._id}`" />
+          <average-orders v-if="showAverage" :defaultQuery="`&client=${data?._id}`" />
         </v-scale-transition>
 
-        <orders-list @order-lists="getOrdersList" v-if="data && this.start && this.end"
+        <orders-list :client="data" @order-lists="getOrdersList" v-if="data && this.start && this.end"
           :defaultQuery="`&client=${data?._id}&createdAt[gte]=${start}&createdAt[lte]=${end}`" :start="start" :end="end"
           :originalStart="originalStart" :originalEnd="originalEnd" />
         <v-divider />
@@ -199,7 +200,7 @@
 </template>
 
 <script>
-import ReusableInventoryAnalytics from '~/components/ReusableInventoryAnalytics.vue';
+import OrderAnalytics from '~/components/OrderAnalytics.vue';
 import { calculateGrowth, growthColor, sumByKey } from '~/utils/utils';
 
 export default {
@@ -283,7 +284,8 @@ export default {
         return {
           ...item,
           name: item?.product.name,
-          cancelledCount: isCancelled ? 1 : 0
+          cancelledCount: isCancelled ? 1 : 0,
+          orderCount: 1
         }
       })
       const totalOrders = current.length

@@ -1,12 +1,6 @@
 <template>
-  <v-btn
-    :loading="loading"
-    class="blue white--text rounded-lg font-weight-bold"
-    depressed
-    large
-    @click="submit"
-    ><i class="fas fa-rotate-right me-1"></i> Reorder</v-btn
-  >
+  <v-btn :loading="loading" class="blue white--text rounded-lg font-weight-bold" depressed large @click="submit"><i
+      class="fas fa-rotate-right me-1"></i> Reorder</v-btn>
 </template>
 
 <script>
