@@ -14,11 +14,30 @@
                     </div>
                     <div class="accordion cust-acc-1">
                         <div v-for="(item, index) in items" :key="item.first" class="accordion-item">
-                            <button class="accordion-button shadow-none collapsed" type="button"
+                            <!-- <button class="accordion-button shadow-none collapsed" type="button"
                                 data-bs-toggle="collapse" :data-bs-target="`#pq-acc-${index}`" aria-expanded="false"
                                 :aria-controls="`pq-acc-${index}`">
                                 <div class="pq-header-row"
                                     style="display: grid; grid-template-columns: 1fr auto; align-items: start; width: 100%;">
+                                    <div class="pq-title-1">
+                                        {{ item.first }}
+                                    </div>
+                                    <div class="pq-text-2 text-end ps-3" style="word-break: break-word;">
+                                        {{ item.second }}
+                                    </div>
+                                </div>
+                            </button> -->
+                            <button class="accordion-button shadow-none collapsed" type="button"
+                                data-bs-toggle="collapse" :data-bs-target="`#pq-acc-${index}`" aria-expanded="false"
+                                :aria-controls="`pq-acc-${index}`">
+                                <!-- <div class="col-6 px-0">
+                                    <p class="pq-title-1">{{ item.first }}</p>
+                                </div>
+                                <div class="col-6 text-end">
+                                    <p class="pq-text-2 pe-4">{{ item.second }}</p>
+                                </div> -->
+                                <div class="pq-header-row"
+                                    style="display: flex; justify-content: space-between;     align-items: start; width: 92%;">
                                     <div class="pq-title-1">
                                         {{ item.first }}
                                     </div>
