@@ -267,7 +267,8 @@
               <p class="card-header-text-1 text-dark mb-2">Subscription Cost</p>
             </div>
             <div class="col-3 text-end">
-              <a href="javascript:" class="text-link-1 ao-analytics-opener opacity-75" data-id="#sc-timeline">View</a>
+              <a href="javascript:" class="text-link-1 ao-analytics-opener opacity-75"
+                @click="openTimeline('Subscription Cost', state.totalSubscriptionCost.value, state.totalSubscriptionCost.timeline)">View</a>
             </div>
           </div>
           <div class="card-body-1 row align-items-center">

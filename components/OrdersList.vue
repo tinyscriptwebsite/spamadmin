@@ -295,6 +295,12 @@ export default {
     originalStart: {
       type: Date,
     },
+    start: {
+      type: Date,
+    },
+    end: {
+      type: Date,
+    }
   },
   data() {
     return {
@@ -373,6 +379,7 @@ export default {
               return createdAt >= previousStart && createdAt <= previousEnd;
             });
             this.$emit('order-lists', { current: this.list, prev: previousPeriodOrders, all: this.allList, });
+            this.getOrderHistory();
           } else if (response.data.message)
             this.$root.Notification.error(response.data.message);
         })
@@ -382,6 +389,41 @@ export default {
             this.$root.Notification.error(e.response.data.message);
         });
     },
+    getOrderHistory() {
+      const payload = {
+        start: moment(new Date(this.start)).format("YYYY-MM-DD"),
+        end: moment(new Date(this.end)).format("YYYY-MM-DD"),
+      };
+
+      this.$axios
+        .post(`/api/v1/order/history`, payload)
+        .then((response) => {
+          if (response.data.status) {
+            this.$emit("order-history", response.data.data);
+          } else {
+            this.$root.Notification.error(response.data.message);
+          }
+        })
+        .catch((error) => {
+          this.$root.Notification.error(
+            error?.response?.data?.message || "Error fetching history."
+          );
+        });
+    }
+
+    // getOrderHistory() {
+    //   this.$axios.get(`/api/v1/order/history?deleted=false${this.orderStatusQuery}${this.defaultQuery}`)
+    //     .then(response => {
+    //       if (response.data.status) {
+    //         this.$emit('order-history', response.data.data);
+    //       } else {
+    //         this.$root.Notification.error(response.data.message);
+    //       }
+    //     })
+    //     .catch(error => {
+    //       this.$root.Notification.error(error?.response?.data?.message || "Error fetching history.");
+    //     });
+    // }
   },
 };
 </script>
