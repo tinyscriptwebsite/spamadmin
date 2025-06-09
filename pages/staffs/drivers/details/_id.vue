@@ -66,7 +66,7 @@
                   @click="openTimeline('Total Deliveries', state.totalDeliveries?.value, state.totalDeliveries?.timeline)">View</a>
               </div>
               <div class="col-6 text-end">
-                <ReusableAnalytics title="Total Deliveries" :data="orderlist" calcKey="order" />
+                <ReusableAnalytics title="Total Deliveries" :data="orderlist" calcKey="totalDeliveries" />
               </div>
             </div>
           </div>
@@ -375,14 +375,16 @@
               <orders-list @order-lists="getOrdersList" @order-history="handleOrderHistory" :showFilter="false"
                 v-if="driver && this.start && this.end"
                 :defaultQuery="`&driver=${$route.params.id}&createdAt[gte]=${start}&createdAt[lte]=${end}`"
-                :start="start" :end="end" :originalStart="originalStart" :originalEnd="originalEnd" />
+                :start="start" :end="end" :originalStart="originalStart" :originalEnd="originalEnd"
+                :driverId=$route.params.id />
             </div>
             <div class="tab-pane fade py-3" id="disd-tab-item-3" role="tabpanel" aria-labelledby="disd-tab-3"
               tabindex="0">
               <orders-list @order-lists="getOrdersList" @order-history="handleOrderHistory"
                 v-if="driver && this.start && this.end"
                 :defaultQuery="`&driver=${$route.params.id}&createdAt[gte]=${start}&createdAt[lte]=${end}`"
-                :start="start" :end="end" :originalStart="originalStart" :originalEnd="originalEnd" />
+                :start="start" :end="end" :originalStart="originalStart" :originalEnd="originalEnd"
+                :driverId=$route.params.id />
 
             </div>
             <div class="tab-pane fade py-3" id="disd-tab-item-4" role="tabpanel" aria-labelledby="disd-tab-4"
@@ -391,17 +393,53 @@
                 <div class="col-md-6">
                   <div class="badge badge-green-1 d-block rounded-2 p-3">
                     <p class="text-1 fw-semibold text-green-1 mb-2">Online Time</p>
-                    <p class="text-2 fw-bold text-green-1">112.5 hrs</p>
+                    <p class="text-2 fw-bold text-green-1">{{ logActivitylist?.online }}</p>
                   </div>
                 </div>
                 <div class="col-md-6">
                   <div class="badge badge-orange-1 d-block rounded-2 p-3">
                     <p class="text-1 fw-semibold text-orange-1 mb-2">Offline Time</p>
-                    <p class="text-2 fw-bold text-orange-1">30 hrs</p>
+                    <p class="text-2 fw-bold text-orange-1">{{ logActivitylist?.offline }}</p>
                   </div>
                 </div>
               </div>
-              <div class="accordion cust-acc-1">
+              <div class="accordion cust-acc-1" id="activityAccordion">
+                <div class="accordion-item" v-for="(item, index) in logActivitylist?.history" :key="index">
+                  <button class="accordion-button shadow-none" :class="{ collapsed: index !== 0 }" type="button"
+                    data-bs-toggle="collapse" :data-bs-target="'#pq-acc-' + index"
+                    :aria-expanded="index === 0 ? 'true' : 'false'" :aria-controls="'pq-acc-' + index">
+                    <div class="col-6">
+                      <p class="pq-title-1">{{ moment(item.date).format("DD MMM YYYY") }}</p>
+                    </div>
+                    <div class="col-6 text-end">
+                      <p class="pq-text-1 pe-4">{{ item.offline }}</p>
+                    </div>
+                  </button>
+
+                  <div :id="'pq-acc-' + index" class="accordion-collapse collapse" :class="{ show: index === 0 }">
+                    <div class="accordion-body">
+                      <div class="row mb-1">
+                        <div class="col-9">
+                          <p class="pq-title-2">Online</p>
+                        </div>
+                        <div class="col-3 text-end">
+                          <p class="pq-text-2 pe-3">{{ item.online }}</p>
+                        </div>
+                      </div>
+                      <div class="row mb-1">
+                        <div class="col-9">
+                          <p class="pq-title-2">Offline</p>
+                        </div>
+                        <div class="col-3 text-end">
+                          <p class="pq-text-2 pe-3">{{ item.offline }}</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- <div class="accordion cust-acc-1">
                 <div class="accordion-item">
                   <button class="accordion-button shadow-none" type="button" data-bs-toggle="collapse"
                     data-bs-target="#pq-acc-1" aria-expanded="true" aria-controls="pq-acc-1">
@@ -526,7 +564,7 @@
                     </div>
                   </div>
                 </div>
-              </div>
+              </div> -->
             </div>
             <!-- <div class="tab-pane fade py-3" id="disd-tab-item-5" role="tabpanel" aria-labelledby="disd-tab-5"
               tabindex="0" v-if="driver && driver.length">
@@ -1316,6 +1354,7 @@ export default {
       end: null,
       originalStart: null,
       originalEnd: null,
+      logActivitylist: null,
       ddperformance1: null,
       financechart1options: {
         series: [
@@ -1461,6 +1500,9 @@ export default {
           value: 0,
           timeline: [],
         },
+        historyTiming: {
+          timeline: []
+        }
       }
     };
   },
@@ -1502,7 +1544,7 @@ export default {
       const ReceivableStatus = filterByStatuse(deliveredStatuses, current);
       const orderDeliverd = filterByStatuse(deliveredStatuses, current);
       const Receivable = sumByKey("receivedAmount", ReceivableStatus)
-      const Deliveries = sumByKey("order", orderDeliverd)
+      const Deliveries = orderDeliverd.filter((order) => order.status.includes("DELIVERED")).length
       const unpaidCollection = sumByKey("unpaidCollection", current)
       const paidCollection = sumByKey("paidCollection", current)
       const recieveCollection = unpaidCollection + paidCollection
@@ -1538,7 +1580,7 @@ export default {
       const preReceivableStatus = filterByStatuse(deliveredStatuses, prev);
       const preOrderDeliverd = filterByStatuse(deliveredStatuses, prev);
       const preReceivable = sumByKey("receivedAmount", preReceivableStatus)
-      const preDeliveries = sumByKey("order", preOrderDeliverd)
+      const preDeliveries = preOrderDeliverd.filter((order) => order.status.includes("DELIVERED")).length
       const preUnpaidCollection = sumByKey("unpaidCollection", prev)
       const prePaidCollection = sumByKey("paidCollection", prev)
       const preRecieveCollection = preUnpaidCollection + prePaidCollection
@@ -1553,10 +1595,15 @@ export default {
       const paidCollectionGrowth = calculateGrowth(recieveCollection, preRecieveCollection);
       const ProductSoldGrowth = calculateGrowth(productSold, preProductSold);
 
-      this.orderlist = all.map(item => ({
-        ...item,
-        RecieveCollection: (item.paidCollection || 0) + (item.unpaidCollection || 0),
-      }));
+      this.orderlist = all.map(item => {
+        const isDelivered = item?.status?.includes("DELIVERED");
+        return {
+          ...item,
+          RecieveCollection: (item.paidCollection || 0) + (item.unpaidCollection || 0),
+          totalDeliveries: isDelivered ? 1 : 0
+        };
+      });
+
 
       const orders = filterByStatuse(deliveredStatuses, current);
       const dateWiseToalOrdersDeliverd = groupArrayByDate(orders);
@@ -1709,9 +1756,8 @@ export default {
         }
       }
     },
-    handleOrderHistory({ data }) {
-      console.log("data123", data)
-
+    handleOrderHistory(data) {
+      this.logActivitylist = data?.timing
     },
     // getData: async function () {
     //   if (process.client) {
