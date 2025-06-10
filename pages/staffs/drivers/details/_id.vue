@@ -1188,114 +1188,7 @@
           </div>
         </div>
       </div>
-      <!-- <?php /* chat slider */?> -->
-      <!-- <div class="chat-slider">
-        <div class="chat-slider-header">
-          <div class="chat-p-holder">
-            <div class="chat-p-dp-holder">
-              <img src="/images/dp-1.webp" alt="Driver Name" width="40" height="40" />
-            </div>
-            <div class="chat-p-cntnt-holder">
-              <p class="chat-p-text-1">Driver Name</p>
-              <p class="chat-p-text-2">Online</p>
-            </div>
-          </div>
-          <a href="javascript:" class="chat-closer" title="Close"
-            ><i class="fas fa-long-arrow-right"></i
-          ></a>
-        </div>
-        <div class="chat-slider-body">
-          <div class="chat-order-infos pb-3 mb-3 border-bottom">
-            <div class="order-status-bar d-flex justify-content-between">
-              <p class="order-status-text-1">ETA: 20 Jan 2025 at 11:00pm</p>
-              <p class="order-status-text-2 text-orange-1">In-progress</p>
-            </div>
-            <div
-              class="progress rounded-4 mt-1"
-              role="progressbar"
-              aria-label="Driver Name 1"
-              aria-valuenow="25"
-              aria-valuemin="0"
-              aria-valuemax="100"
-              style="height: 8px"
-            >
-              <div class="progress-bar rounded-4 bg-orange-1" style="width: 70%"></div>
-            </div>
-            <p class="order-status-text-1 opacity-50 mt-1">
-              123 Main Street, Toronto, ON M5J 2N8
-            </p>
-            <div class="di-quick-stats row g-2 mt-1">
-              <div class="col-6">
-                <div class="di-quick-stat-col bg-white">
-                  <p class="di-qs-title-1">Order Quantity</p>
-                  <p class="di-qs-text-1">2.36gm</p>
-                </div>
-              </div>
-              <div class="col-6">
-                <div class="di-quick-stat-col bg-white">
-                  <p class="di-qs-title-1">Order Amount</p>
-                  <p class="di-qs-text-1">$1325.26</p>
-                </div>
-              </div>
-              <div class="col-6">
-                <div class="di-quick-stat-col bg-white">
-                  <p class="di-qs-title-1">Received Amount</p>
-                  <p class="di-qs-text-1">Pending</p>
-                </div>
-              </div>
-              <div class="col-6">
-                <div class="di-quick-stat-col bg-white">
-                  <p class="di-qs-title-1">Collection Amount</p>
-                  <p class="di-qs-text-1">Pending</p>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="chat-conv-item chat-conv-item-sent">
-            <p>Hi, can you confirm if my order is in progress?</p>
-            <p class="chat-conv-datetime">10:21 PM</p>
-          </div>
-          <div class="chat-conv-item">
-            <p>
-              Hello! Your package is on its way and will reach you soon. Estimated
-              delivery time: 30 minutes.
-            </p>
-            <p class="chat-conv-datetime">10:22 PM</p>
-          </div>
-          <div class="chat-conv-item chat-conv-item-sent">
-            <p>Thank you for the update. Looking forward to receiving my package.</p>
-            <p class="chat-conv-datetime">09:46 AM</p>
-          </div>
-        </div>
-        <div class="chat-slider-footer">
-          <div class="chat-slider-footer-inner">
-            <a href="javascript:" class="chat-emoji-opener"
-              ><i class="fas fa-face-laugh"></i
-            ></a>
-            <textarea name="" id="" class="chat-input textareaautoresize"></textarea>
-            <a href="javascript:" class="chat-attachment-opener"
-              ><i class="fas fa-paperclip"></i
-            ></a>
-          </div>
-          <a href="javascript:" class="chat-send-btn">
-            <svg
-              width="21"
-              height="18"
-              viewBox="0 0 21 18"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M20 9L1 17L4.563 9L1 1L20 9ZM20 9H4.5"
-                stroke="#FFFFFF"
-                stroke-width="1.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
-          </a>
-        </div>
-      </div> -->
+
 
       <Timeline2 ref="timelineRef" :title="timelineTitle" :state="timelineState" :items="timelineItems" />
     </div>
@@ -1566,6 +1459,7 @@ export default {
       const ReceivableStatus = filterByStatuse(deliveredStatuses, current);
       const orderDeliverd = filterByStatuse(deliveredStatuses, current);
       const Receivable = sumByKey("receivedAmount", ReceivableStatus)
+      
       const Deliveries = orderDeliverd.filter((order) => order.status.includes("DELIVERED")).length
       const unpaidCollection = sumByKey("unpaidCollection", current)
       const paidCollection = sumByKey("paidCollection", current)

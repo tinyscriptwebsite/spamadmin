@@ -322,7 +322,7 @@ export default {
             const thirdKeyLower = thirdKey.toLowerCase();
 
             const getUnit = (key) => {
-                if (key.includes('amount') || key.includes('price')) return '$';
+                if (key.includes('amount') || key.includes('price') || key.includes('totalspending')) return '$';
                 if (key.includes('quantity')) return 'kg';
                 return '';
             };

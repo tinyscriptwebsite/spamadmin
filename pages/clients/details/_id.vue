@@ -73,12 +73,12 @@
                 <p :class="`card-header-text-2 ${getGrowthColor(state.totalSpending.growth)}`">
                   {{ state.totalSpending.growth }}%</p>
               </div>
-              <ReusableInventoryAnalytics title="Spending" :data="list" calcKey="orderAmount"
+              <ReusableInventoryAnalytics title="Spending" :data="list" calcKey="totalSpending"
                 :headers="['Product Name', 'Date & Time', '	Amount']" :keys="{
                   idKey: '_id',
                   firstKey: 'name',
                   secondKey: 'createdAt',
-                  thirdKey: 'orderAmount'
+                  thirdKey: 'totalSpending'
                 }" />
             </div>
           </div>
@@ -201,7 +201,7 @@
 
 <script>
 import OrderAnalytics from '~/components/OrderAnalytics.vue';
-import { calculateGrowth, growthColor, sumByKey } from '~/utils/utils';
+import { calculateGrowth, deliveredStatuses, filterByStatuse, growthColor, sumByKey } from '~/utils/utils';
 
 export default {
   layout: "dashboard",
@@ -285,14 +285,16 @@ export default {
           ...item,
           name: item?.product.name,
           cancelledCount: isCancelled ? 1 : 0,
-          orderCount: 1
+          orderCount: 1,
+          totalSpending: (item.unpaidCollection || 0) + (item.paidCollection || 0),
         }
       })
-      const totalOrders = current.length
-      const totalSpending = sumByKey("orderAmount", current)
+      const Receivable = filterByStatuse(deliveredStatuses, current);
+      const totalOrders = Receivable.length
       const totalQuantity = sumByKey("orderQuantity", current)
       const unpaidCollection = sumByKey("unpaidCollection", current)
       const paidCollection = sumByKey("paidCollection", current)
+      const totalSpending = unpaidCollection + paidCollection
       const cancelOrders = current.filter((order) => order.status.includes("CANCELLED")).length
 
       const preTotalOrders = prev.length
