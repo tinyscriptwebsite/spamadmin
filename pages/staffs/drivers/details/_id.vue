@@ -158,7 +158,7 @@
                   @click="openTimeline('Average Deliveries/Day', state.averageDeliveriesDay?.value, state.averageDeliveriesDay?.timeline)">View</a>
               </div>
               <div class="col-6 text-end">
-                <ReusableAnalytics title="Average Deliveries/Day" :data="orderlist" calcKey="order" />
+                <ReusableAnalytics title="Average Deliveries/Day" :data="orderlist" calcKey="AvgDeliveries" />
               </div>
             </div>
           </div>
@@ -1307,7 +1307,7 @@ import moment from "moment";
 import { ref } from "vue";
 import ReusableAnalytics from "~/components/ReusableAnalytics.vue";
 import Timeline2 from "~/components/Timeline2.vue";
-import { calculateGrowth, cancelledStatuses, deliveredStatuses, filterByStatuse, fixed5Quantity, groupArrayByDate, growthColor, inProgressStatuses, pendingStatuses, sumByKey } from "~/utils/utils";
+import { calculateGrowth, cancelledStatuses, deliveredStatuses, filterByStatuse, fixed4Quantity, fixed5Quantity, groupArrayByDate, growthColor, inProgressStatuses, pendingStatuses, sumByKey } from "~/utils/utils";
 
 export default {
   components: { Timeline2 },
@@ -1355,94 +1355,116 @@ export default {
       originalStart: null,
       originalEnd: null,
       logActivitylist: null,
-      ddperformance1: null,
-      financechart1options: {
+      ddperformance1: [],
+      customValue0: " (-) ",
+      customValue1: " ($-) ",
+      customValue2: " ($-) ",
+      customValue3: " ($-) ",
+      customValue4: " (-) ",
+      customValue5: " (- Kg)  ",
+      ddperformance1options: {
         series: [
           {
-            name: 'Total Receivable',
+            name: 'Deliveries',
             data: [
               28, 19, 33, 36, 32, 45, 29, 34, 30, 40, 25, 31, 38, 24, 26, 37,
               29, 35, 39, 32, 36, 27, 41, 28, 33, 29, 42, 30, 34, 32,
             ],
           },
           {
-            name: 'Total Expenses',
+            name: 'Total Receivable',
             data: [
               12, 15, 17, 13, 19, 11, 18, 16, 14, 10, 21, 13, 17, 14, 19, 12,
               11, 15, 13, 16, 20, 18, 12, 14, 11, 15, 14, 18, 12, 16,
             ],
           },
           {
-            name: 'Gross Profit',
+            name: 'Unpaid Collection',
             data: [
               20, 21, 24, 25, 22, 23, 27, 28, 24, 26, 30, 22, 29, 23, 25, 28,
               20, 24, 27, 29, 22, 30, 23, 21, 26, 29, 28, 22, 24, 27,
             ],
           },
           {
-            name: 'Net Profit',
+            name: 'Received Collection',
             data: [
               10, 12, 14, 13, 15, 18, 11, 13, 17, 16, 15, 14, 18, 12, 16, 17,
               11, 19, 12, 14, 15, 13, 17, 16, 14, 15, 19, 12, 14, 16,
             ],
           },
           {
-            name: 'Purchased Inventory Cost',
+            name: 'Average Deliveries/Day',
             data: [
               20, 18, 22, 23, 21, 24, 25, 27, 26, 28, 30, 29, 25, 27, 24, 28,
               26, 25, 30, 24, 28, 29, 27, 21, 26, 25, 23, 27, 22, 24,
             ],
           },
           {
-            name: 'Driver Cost',
+            name: 'Product Sold',
             data: [
               15, 12, 16, 18, 14, 17, 13, 19, 11, 16, 12, 15, 14, 18, 12, 13,
               19, 11, 17, 16, 12, 18, 15, 14, 17, 13, 19, 15, 11, 16,
             ],
           },
-          {
-            name: 'Dispatcher Cost',
-            data: [
-              22, 23, 25, 24, 27, 30, 26, 28, 27, 23, 22, 26, 29, 24, 27, 28,
-              26, 30, 25, 27, 29, 24, 23, 30, 22, 28, 29, 25, 27, 30,
-            ],
+        ], // empty initially
+        chart: {
+          type: "bar",
+          height: 450,
+          stacked: true,
+          animations: { enabled: false },
+          toolbar: { show: false },
+        },
+        plotOptions: {
+          bar: {
+            horizontal: false,
+            dataLabels: { position: "none" },
           },
-          {
-            name: 'Subscription Cost',
-            data: [
-              10, 12, 15, 13, 17, 11, 18, 14, 19, 10, 16, 11, 13, 19, 15, 12,
-              14, 13, 10, 11, 14, 15, 18, 13, 16, 10, 17, 19, 12, 11,
-            ],
-          },
-          {
-            name: 'Total Collection',
-            data: [
-              30, 28, 31, 33, 29, 35, 27, 32, 30, 33, 29, 36, 28, 30, 27, 33,
-              34, 28, 32, 29, 36, 27, 35, 30, 34, 29, 33, 28, 32, 31,
-            ],
-          },
-          {
-            name: 'Inventory Sold Amount',
-            data: [
-              22, 24, 28, 29, 26, 25, 23, 30, 27, 28, 24, 26, 27, 25, 29, 22,
-              30, 28, 24, 25, 29, 30, 28, 27, 25, 22, 30, 29, 24, 27,
-            ],
-          },
-          {
-            name: 'Purchased Inventory Quantity',
-            data: [
-              15, 16, 12, 18, 19, 13, 14, 17, 16, 18, 12, 15, 13, 19, 17, 16,
-              14, 15, 12, 19, 16, 17, 18, 15, 14, 16, 13, 17, 19, 18,
-            ],
-          },
-          {
-            name: 'Inventory Sold Quantity',
-            data: [
-              10, 11, 14, 12, 15, 17, 13, 18, 14, 16, 19, 11, 15, 14, 18, 12,
-              13, 19, 15, 17, 12, 10, 11, 14, 16, 15, 18, 13, 19, 60,
-            ],
-          },
+        },
+        colors: [
+          "#00B159", // Total Receivable
+          "#0066FF", // Deliveries
+          "#FF9800", // Receivable
+          "#00FFB7", // Unpaid Collection
+          "#00D0FF", // Received Collection
+          "#F44336", // Average Deliveries/Day
+          "#9C27B0"  // Product Sold (extra color, purple)
         ],
+        dataLabels: { enabled: false },
+        stroke: { curve: 'straight', width: 3, lineCap: 'round' },
+        markers: { size: 5 },
+        xaxis: {
+          categories: [
+            1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19,
+            20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30,
+          ],
+        },
+        yaxis: {
+          labels: {
+            formatter: function (val) {
+              return val.toFixed(2);
+            }
+          }
+        },
+        legend: {
+          position: "top",
+          horizontalAlign: "center",
+          markers: {
+            shape: "circle",
+          },
+          fontFamily: "Montserrat, serif",
+          fontSize: "13px",
+          fontWeight: 500,
+          labels: {
+            colors: "#3F4753",
+          },
+          formatter: (seriesName, opts) => {
+            let customValues = [this.customValue0, this.customValue1, this.customValue2, this.customValue3, this.customValue4, this.customValue5]; // Define your custom values
+            return `${seriesName} ${customValues[opts.seriesIndex]}`;
+          },
+        },
+        fill: {
+          opacity: 1,
+        },
       },
       orderlist: [],
       orderAlllist: [],
@@ -1548,11 +1570,28 @@ export default {
       const unpaidCollection = sumByKey("unpaidCollection", current)
       const paidCollection = sumByKey("paidCollection", current)
       const recieveCollection = unpaidCollection + paidCollection
+      const startDate = new Date(this.originalStart);
+      const endDate = new Date(this.originalEnd);
+      startDate.setHours(0, 0, 0, 0);
+      endDate.setHours(23, 59, 59, 999);
+
+      const dayDifference = Math.floor((endDate - startDate) / (1000 * 60 * 60 * 24)) + 1;
+      const avgDeliveriesPerDay = Deliveries / dayDifference;
+
+      const updatedOrders = current.map(item => {
+        const isDelivered = item?.status?.includes("DELIVERED");
+        return {
+          ...item,
+          receivedCollection: (item.unpaidCollection || 0) + (item.paidCollection || 0),
+          productSold: item?.product?.soldQuantity || 0,
+          totalDeliveries: isDelivered ? 1 : 0,
+          AvgDeliveries: isDelivered / dayDifference
+        };
+      });
       const productSold = current.reduce(
         (total, order) => total + order.product?.soldQuantity,
         0
       )
-
 
       const delivered = filterByStatuse(deliveredStatuses, current).length;
       const pending = filterByStatuse(pendingStatuses, current).length;
@@ -1568,13 +1607,7 @@ export default {
       )
 
 
-      const startDate = new Date(this.originalStart);
-      const endDate = new Date(this.originalEnd);
-      startDate.setHours(0, 0, 0, 0);
-      endDate.setHours(23, 59, 59, 999);
 
-      const dayDifference = Math.floor((endDate - startDate) / (1000 * 60 * 60 * 24)) + 1;
-      const avgDeliveriesPerDay = Deliveries / dayDifference;
 
 
       const preReceivableStatus = filterByStatuse(deliveredStatuses, prev);
@@ -1588,19 +1621,22 @@ export default {
         (total, order) => total + order.product?.soldQuantity,
         0
       )
+      const preAvgDeliveriesPerDay = preDeliveries / dayDifference;
 
       const totalRecievGrowth = calculateGrowth(Receivable, preReceivable);
       const deliveriesGrowth = calculateGrowth(Deliveries, preDeliveries);
       const unpaidCollectionGrowth = calculateGrowth(unpaidCollection, preUnpaidCollection);
       const paidCollectionGrowth = calculateGrowth(recieveCollection, preRecieveCollection);
       const ProductSoldGrowth = calculateGrowth(productSold, preProductSold);
+      const avgDeliveriesPerDayGrowth = calculateGrowth(avgDeliveriesPerDay, preAvgDeliveriesPerDay)
 
       this.orderlist = all.map(item => {
         const isDelivered = item?.status?.includes("DELIVERED");
         return {
           ...item,
           RecieveCollection: (item.paidCollection || 0) + (item.unpaidCollection || 0),
-          totalDeliveries: isDelivered ? 1 : 0
+          totalDeliveries: isDelivered ? 1 : 0,
+          AvgDeliveries: isDelivered / dayDifference
         };
       });
 
@@ -1608,7 +1644,10 @@ export default {
       const orders = filterByStatuse(deliveredStatuses, current);
       const dateWiseToalOrdersDeliverd = groupArrayByDate(orders);
       const dateWiseDeliverd = groupArrayByDate(orders);
-      const dateWiseProductSold = groupArrayByDate(current);
+      const dateWiseRecievbleAmount = groupArrayByDate(orders);
+      const dateWiseUnpaidCollection = groupArrayByDate(orders);
+      const dateWiseProductSold = groupArrayByDate(updatedOrders);
+      const dateWisRecieveCollection = groupArrayByDate(updatedOrders);
       const dateWisePending = filterByStatuse(pendingStatuses, current);
       const dateWisePendingOrders = groupArrayByDate(dateWisePending);
       const dateWiseInProgress = filterByStatuse(inProgressStatuses, current);
@@ -1616,6 +1655,7 @@ export default {
       const dateWiseCancle = filterByStatuse(cancelledStatuses, current);
       const dateWiseCancleOrders = groupArrayByDate(dateWiseCancle);
       const dateWiseRollOver = groupArrayByDate(current);
+
 
       this.state = {
         totalDeliveries: {
@@ -1678,19 +1718,26 @@ export default {
         },
         averageDeliveriesDay: {
           value: fixed5Quantity(avgDeliveriesPerDay),
-          growth: "",
-          timeline: []
+          growth: avgDeliveriesPerDayGrowth,
+          timeline: dateWisRecieveCollection?.map(day => ({
+            first: day.date,
+            second: `${fixed5Quantity(day.orders.reduce((sum, order) => sum + (order.totalDeliveries || 0), 0) / dayDifference)}`,
+            details: day.orders.map(order => ({
+              first: `${order.orderId}. Deliverd by ${order.driver.fullName}, at ${moment(order.createdAt).format("hh:mma")}`,
+              second: `${fixed5Quantity(order.totalDeliveries / dayDifference) || 0}`
+            }))
+          }))
         },
         productSold: {
-          value: fixed5Quantity(productSold),
+          value: fixed4Quantity(productSold),
           growth: ProductSoldGrowth,
           timeline: dateWiseProductSold.map((dateWiseOrder) => {
             return {
-              first: dateWiseOrder.date, second: `${dateWiseOrder.orders.reduce((total, order) => total + order.product.soldQuantity, 0)}kg`,
+              first: dateWiseOrder.date, second: `${fixed4Quantity(dateWiseOrder.orders.reduce((total, order) => total + order.product.soldQuantity, 0))}kg`,
               details: dateWiseOrder.orders.map((order) => {
                 return {
-                  first: `#${order.orderId} - ${order.product.name} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName}`, second: `${order.product.
-                    soldQuantity}kg`
+                  first: `#${order.orderId} - ${order.product.name} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName}`, second: `${fixed4Quantity(order.product.
+                    soldQuantity)}kg`
                 }
               })
             }
@@ -1755,7 +1802,87 @@ export default {
           )
         }
       }
+      function getDatesBetween(startDate, endDate) {
+        const dates = [];
+        let current = moment(startDate).startOf('day');
+        const end = moment(endDate).endOf('day');
+
+        while (current <= end) {
+          dates.push(current.date());
+          current.add(1, 'days');
+        }
+
+        return dates;
+      }
+      function getChartSeriesData(dates, dataList, key) {
+        const dataMap = {};
+
+        dataList.forEach(entry => {
+          const dateKey = moment(entry.date, 'DD MMM YYYY').date(); // numeric day
+          let totalAmount = 0;
+
+          entry.orders.forEach(order => {
+            totalAmount += order[key] || 0;
+          });
+
+          dataMap[dateKey] = (dataMap[dateKey] || 0) + totalAmount;
+        });
+        const chartData = dates.map(day => dataMap[day] || 0);
+
+        return chartData;
+      }
+      const categories = getDatesBetween(this.originalStart, this.originalEnd)
+
+      const dateWiseReceivableChart = getChartSeriesData(categories, dateWiseRecievbleAmount, "receivedAmount")
+      const dateWiseUnpaidCollectionChart = getChartSeriesData(categories, dateWiseUnpaidCollection, "unpaidCollection")
+      const dateWiseRecieveCollectionChart = getChartSeriesData(categories, dateWiseProductSold, "receivedCollection")
+      const dateWiseProductChart = getChartSeriesData(categories, dateWisRecieveCollection, "productSold")
+      const dateWiseDelieveriesChart = getChartSeriesData(categories, dateWisRecieveCollection, "totalDeliveries")
+
+      const dateWiseAvgDeliverDay = getChartSeriesData(categories, dateWisRecieveCollection, "AvgDeliveries")
+      this.ddperformance1options.series = [
+        {
+          name: 'Deliveries',
+          data: dateWiseDelieveriesChart,
+        },
+        {
+          name: 'Total Receivable',
+          data: dateWiseReceivableChart,
+        },
+        {
+          name: 'Unpaid Collection',
+          data: dateWiseUnpaidCollectionChart,
+        },
+        {
+          name: 'Received Collection',
+          data: dateWiseRecieveCollectionChart,
+        },
+        {
+          name: 'Average Deliveries/Day',
+          data: dateWiseAvgDeliverDay
+        },
+        {
+          name: 'Product Sold',
+          data: dateWiseProductChart,
+        },
+      ]
+
+      this.customValue0 = ` (${Deliveries}) `;
+      this.customValue1 = ` ($${Receivable}) `;
+      this.customValue2 = ` ($${unpaidCollection}) `;
+      this.customValue3 = ` ($${recieveCollection}) `;
+      this.customValue4 = ` (${fixed5Quantity(avgDeliveriesPerDay)}) `;
+      this.customValue5 = ` (${productSold})Kg`,
+
+        this.ddperformance1options.xaxis.categories = categories
+      this.ddperformance1 = new ApexCharts(
+        document.querySelector('#ddperformance1'),
+        this.ddperformance1options
+      );
+      this.ddperformance1.render();
     },
+
+
     handleOrderHistory(data) {
       this.logActivitylist = data?.timing
     },
