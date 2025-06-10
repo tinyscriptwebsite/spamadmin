@@ -48,12 +48,14 @@
             <div class="col-md-6">
               <div class="form-group mb-3">
                 <label class="fw-medium opacity-50 mb-1" for="">Postal Code</label>
-                <auto-complete-google id="postalCode" :defaultValue="body.postalCode" placeholder="Enter your zip code"
+                <input type="text" v-model="body.postalCode" class="form-control shadow-none"
+                  placeholder="Enter Postal Code" />
+                <!-- <auto-complete-google id="postalCode" :defaultValue="body.postalCode" placeholder="Enter your zip code"
                   @update="
                     (e) => {
                       body.postalCode = e;
                     }
-                  " />
+                  " /> -->
               </div>
             </div>
             <div class="col-md-6">
@@ -262,7 +264,13 @@
             <div class="col-md-6">
               <div class="form-group mb-3">
                 <label class="fw-medium opacity-50 mb-1" for="">Province</label>
-                <select v-model="body.province" class="form-select shadow-none head-dr-dropdown" id="disprovince">
+                <select v-model="body.province" class="form-control select-control-1 shadow-none" name="province"
+                  id="province1">
+                  <option v-for="province in proviances" :key="province.state_code" :value="province.state_code">
+                    {{ province.name }}
+                  </option>
+                </select>
+                <!-- <select v-model="body.province" class="form-select shadow-none head-dr-dropdown" id="disprovince">
                   <option value="">Select Province</option>
                   <option value="AB">Alberta</option>
                   <option value="BC">British Columbia</option>
@@ -277,7 +285,7 @@
                   <option value="QC">Quebec</option>
                   <option value="SK">Saskatchewan</option>
                   <option value="YT">Yukon</option>
-                </select>
+                </select> -->
               </div>
             </div>
           </div>
@@ -299,6 +307,8 @@
 </template>
 
 <script>
+import { orderProvinces } from '~/utils/tyeps';
+
 export default {
   layout: "dashboard",
   beforeCreate() {
@@ -306,6 +316,7 @@ export default {
   },
   data() {
     return {
+      proviances: [],
       body: {
         fullName: "",
         lastName: "",
@@ -319,11 +330,16 @@ export default {
       loading: false,
     };
   },
+  watch: {
+    "body.country"(newVal) {
+      this.proviances = orderProvinces.filter((province) => province.country_code === newVal);
+    }
+  },
   methods: {
     afterUpdateT(e) {
       // // console.log(e);
       this.body.city = e.city;
-      this.body.postalCode = e.name;
+      // this.body.postalCode = e.name;
     },
     submit() {
       this.loading = true;

@@ -312,11 +312,11 @@ export default {
       search: "",
     };
   },
-  // watch: {
-  //   defaultQuery(newVal) {
-  //     this.getData();
-  //   },
-  // },
+  watch: {
+    defaultQuery(newVal) {
+      this.getData();
+    },
+  },
   computed: {
     filteredList() {
       return this.list.filter(

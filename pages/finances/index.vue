@@ -901,6 +901,7 @@ export default {
           const dateWisePurchasedQuantityChart = getChartSeriesData(categories, dateWisePurchased, "addStock")
           const dateWiseSoldCostChart = getChartSeriesData(categories, dateWiseSold, "receivedAmount")
           const dateWisesoldQuantityChart = getChartSeriesData(categories, dateWiseSold, "orderQuantity")
+          
           const dateWiseExpensesChart = getChartSeriesData(categories, dateWiseTotalExpenses, "stockCost")
 
 
