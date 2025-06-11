@@ -329,7 +329,8 @@
                         {{ new Date(data?.createdAt).toDateString("ca") }} <br />
                         {{ $timeAgo.format(new Date(data?.createdAt)) }}
                       </td>
-                      <td>Approximate Arrival<br />{{ data?.ETA }}</td>
+                      <td>Approximate Arrival<br />{{ formatTime(data.expectedDeliveryTime ||
+                        item.updatedAt) }}</td>
                       <td class="">
                         <span :class="{
                           'badge badge-red-1 fw-semibold': data?.status?.includes(
@@ -444,7 +445,7 @@
                     </p>
 
                     <p class="timeline-text-2">
-                      {{ data?.deliveryStarted ? moment(new Date(data.deliveryStarted)).format("MM/DD/YYYY, hh:mm A") :
+                      {{ data?.deliveryStarted ? formatTime(new Date(data.deliveryStarted)) :
                         '-' }}
                     </p>
                   </div>
@@ -480,8 +481,8 @@
                     </p>
                     <p class="timeline-text-2">
                       {{ data?.status.includes("DELIVERED") || data?.status.includes("CANCELLED")
-                        ? moment(new Date(data.updatedAt)).format("MM/DD/YYYY, hh:mm A")
-                        : data?.ETA || '-' }}
+                        ? formatTime(new Date(data.updatedAt))
+                        : formatTime(item.expectedDeliveryTime || item.updatedAt) || '-' }}
                     </p>
                   </div>
                 </div>
@@ -512,7 +513,6 @@
 </template>
 
 <script>
-
 import moment from 'moment';
 import ReusableAnalytics from '~/components/ReusableAnalytics.vue';
 import ReusableInventoryAnalytics from '~/components/ReusableInventoryAnalytics.vue';
@@ -525,11 +525,11 @@ export default {
   },
   data() {
     return {
-      moment,
       loading: false,
       data: null,
       list: [],
       search: "",
+
       showAverage: false,
       start: null,
       end: null,
@@ -571,6 +571,9 @@ export default {
     this.loadData();
   },
   methods: {
+    formatTime(time) {
+      return moment(time).format("hh:mm:ss A");
+    },
     getGrowthColor(value) {
       return growthColor(value);
     },

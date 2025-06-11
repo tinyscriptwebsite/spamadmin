@@ -187,7 +187,7 @@
             <template #[`item.ETA`]="{ item }">
               <div>
                 <p>Approximate Arrival</p>
-                {{ item.ETA }}
+                {{ this.formatTime(item.expectedDeliveryTime || item.updatedAt) }}
               </div>
             </template>
 
@@ -224,6 +224,7 @@
 </template>
 
 <script>
+import moment from 'moment';
 import { EOrderStatus } from '~/utils/tyeps';
 import { calculateGrowth, filterByStatuse, groupArrayByDate, growthColor } from '~/utils/utils';
 
@@ -245,6 +246,7 @@ export default {
       page: 1,
       limit: 500,
       pageCount: 0,
+
       date: undefined,
       orderStatusQuery: "",
       search: "",
@@ -420,6 +422,11 @@ export default {
     },
   },
   methods: {
+    methods: {
+      formatTime(time) {
+        return moment(time).format("hh:mm:ss A");
+      }
+    },
     afterUpdateDate(selectedDate) {
       const end = new Date(selectedDate.end);
       const originalStart = new Date(selectedDate.start);
@@ -508,7 +515,7 @@ export default {
                 timeline: dateWiseClient.map((pendingOrder) => {
                   return {
                     first: pendingOrder.date, second: `${pendingOrder.orders.reduce((total, order) => total + order.orderQuantity, 0) / 1000}kg`,
-                    details: pendingOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.product.name} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${order.orderQuantity / 1000}kg` } })
+                    details: pendingOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.product.name} - at ${this.moment(order.createdAt).format("hh:mma")}`, second: `${order.orderQuantity / 1000}kg` } })
                   }
                 }
                 )
@@ -519,7 +526,7 @@ export default {
                 timeline: dateWiseDriver.map((pendingOrder) => {
                   return {
                     first: pendingOrder.date, second: `${pendingOrder.orders.reduce((total, order) => total + order.orderQuantity, 0) / 1000}kg`,
-                    details: pendingOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.product.name} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${order.orderQuantity / 1000}kg` } })
+                    details: pendingOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.product.name} - at ${this.moment(order.createdAt).format("hh:mma")}`, second: `${order.orderQuantity / 1000}kg` } })
                   }
                 }
                 )
@@ -530,7 +537,7 @@ export default {
                 timeline: dateWiseDispatcher.map((pendingOrder) => {
                   return {
                     first: pendingOrder.date, second: `${pendingOrder.orders.reduce((total, order) => total + order.orderQuantity, 0) / 1000}kg`,
-                    details: pendingOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.product.name} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${order.orderQuantity / 1000}kg` } })
+                    details: pendingOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.product.name} - at ${this.moment(order.createdAt).format("hh:mma")}`, second: `${order.orderQuantity / 1000}kg` } })
                   }
                 }
                 )
@@ -541,7 +548,7 @@ export default {
                 timeline: dateWiseSystem.map((pendingOrder) => {
                   return {
                     first: pendingOrder.date, second: `${pendingOrder.orders.reduce((total, order) => total + order.orderQuantity, 0) / 1000}kg`,
-                    details: pendingOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.product.name} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${order.orderQuantity / 1000}kg` } })
+                    details: pendingOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.product.name} - at ${this.moment(order.createdAt).format("hh:mma")}`, second: `${order.orderQuantity / 1000}kg` } })
                   }
                 }
                 )
