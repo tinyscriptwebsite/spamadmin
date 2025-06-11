@@ -1,36 +1,20 @@
 <template>
-  <v-autocomplete
-    :label="label"
-    :placeholder="`Please select your ${label}`"
-    outlined
-    class="rounded-lg"
-    v-model="selected"
-    :loading="loading"
-    item-value="_id"
-    clearable
-    background-color="white"
-    item-text="fullName"
-    dense
-    hide-details
-    :items="list"
-    :menu-props="{
+  <v-autocomplete :label="label" :placeholder="`Please select your ${label}`" outlined class="rounded-lg"
+    v-model="selected" :loading="loading" item-value="_id" clearable background-color="white" item-text="fullName" dense
+    hide-details :items="list" :menu-props="{
       nudgeBottom: 10 + 'px',
       zIndex: 999,
       rounded: 'lg',
-    }"
-  >
+    }">
     <template v-slot:item="data">
       <template>
         <v-list-item-content>
           <v-list-item-title>{{ data.item.fullName }}</v-list-item-title>
-          <v-list-item-subtitle
-            >{{ data.item.isOnline ? "Online" : "Offline" }}-
-            {{ data.item.isLive ? "Connect" : "Disconnect" }}</v-list-item-subtitle
-          >
+          <v-list-item-subtitle>{{ data.item.isOnline ? "Online" : "Offline" }}-
+            {{ data.item.isLive ? "Connect" : "Disconnect" }}</v-list-item-subtitle>
         </v-list-item-content>
       </template>
-    </template></v-autocomplete
-  >
+    </template></v-autocomplete>
 </template>
 <script>
 export default {
@@ -53,6 +37,7 @@ export default {
   },
   watch: {
     selected(newVal) {
+      console.log("newVal", newVal)
       this.$emit("update", newVal);
     },
   },
