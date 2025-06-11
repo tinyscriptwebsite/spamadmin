@@ -329,7 +329,7 @@
             <template #[`item.ETA`]="{ item }">
               <div>
                 <p>Approximate Arrival</p>
-                {{ item.ETA }}
+                {{ formatTime(item.expectedDeliveryTime || item.updatedAt) }}
               </div>
             </template>
 
@@ -376,9 +376,9 @@
 </template>
 
 <script>
-import moment from 'moment';
 import { calculateGrowth, cancelledStatuses, deliveredStatuses, filterByStatuse, fixed5Quantity, groupArrayByDate, growthColor, inProgressStatuses, pendingStatuses } from '~/utils/utils';
 import { EOrderStatus } from "~/utils/tyeps";
+import moment from 'moment';
 
 export default {
   layout: "dashboard",
@@ -600,6 +600,9 @@ export default {
     },
   },
   methods: {
+    formatTime(time) {
+      return moment(time).format("hh:mm:ss A");
+    },
     afterCreateNewOrder() {
       this.getData();
     },

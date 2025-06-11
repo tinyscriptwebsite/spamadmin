@@ -188,7 +188,7 @@
             <template #[`item.ETA`]="{ item }">
               <div>
                 <p>Approximate Arrival</p>
-                {{ item.ETA }}
+                {{ formatTime(item.expectedDeliveryTime || item.updatedAt) }}
               </div>
             </template>
 
@@ -225,6 +225,7 @@
 </template>
 
 <script>
+import moment from 'moment';
 import { EOrderStatus } from '~/utils/tyeps';
 import { calculateGrowth, filterByStatuse, groupArrayByDate, growthColor } from '~/utils/utils';
 
@@ -245,6 +246,7 @@ export default {
       allList: [],
       page: 1,
       limit: 500,
+
       pageCount: 0,
       date: undefined,
       orderStatusQuery: "",
@@ -425,6 +427,9 @@ export default {
     },
   },
   methods: {
+    formatTime(time) {
+      return moment(time).format("hh:mm:ss A");
+    },
     getGrowthColor(value) {
       return growthColor(value);
     },
@@ -565,7 +570,7 @@ export default {
           this.loading = false
         });
     },
-  },
+  }
 };
 </script>
 

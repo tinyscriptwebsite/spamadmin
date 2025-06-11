@@ -6,7 +6,7 @@
           <LazyHydrate when-idle>
             <DatePickerMap :defaultItem="0" @update="afterUpdateDate" />
           </LazyHydrate>
-          
+
         </div>
       </div>
       <div class="col-3 mb-4">
@@ -32,17 +32,9 @@
       </div>
 
       <!-- MAP -->
-      <all-deliveries-map-v1
-        v-if="date"
-        :driver="driver"
-        :postalCode="postalCodes"
-        :city="city"
-        :dateFilter="`?createdAt[gte]=${date.start}&createdAt[lte]=${date.end}`"
-        :updateMapContent="updateMapContent"
-        @openChat="openChat"
-        @openOrder="openOrder"
-        :showDriver="date.showDriver"
-      />
+      <all-deliveries-map-v1 v-if="date" :driver="driver" :postalCode="postalCodes" :city="city"
+        :dateFilter="`?createdAt[gte]=${date.start}&createdAt[lte]=${date.end}`" :updateMapContent="updateMapContent"
+        @openChat="openChat" @openOrder="openOrder" :showDriver="date.showDriver" />
       <div class="col-12">
         <div class="card rounded-4 p-3 h-100">
           <div class="cc-header-1 row align-items-center">
@@ -50,60 +42,31 @@
               <p class="cc-header-title-1">Recent Orders</p>
             </div>
             <div class="cc-header-1-col col-2">
-              <v-text-field
-                type="text"
-                prefix="🔍"
-                placeholder="Search..."
-                id="to-search"
-                outlined
-                hide-details
-                dense
-                class="rounded-lg"
-                v-model="search"
-              />
+              <v-text-field type="text" prefix="🔍" placeholder="Search..." id="to-search" outlined hide-details dense
+                class="rounded-lg" v-model="search" />
             </div>
             <div class="cc-header-1-col col-2">
               <all-order-status-selector @update="afterSelectOrderStatus" />
             </div>
             <div class="cc-header-1-col col-5">
               <v-card outlined rounded="lg" class="pa-1">
-                <v-tabs
-                  v-model="querySwitch"
-                  hide-slider
-                  fixed-tabs
-                  height="35"
-                  :show-arrows="false"
-                  active-class="blue white--text rounded-lg"
-                  class="primary--text"
-                >
+                <v-tabs v-model="querySwitch" hide-slider fixed-tabs height="35" :show-arrows="false"
+                  active-class="blue white--text rounded-lg" class="primary--text">
                   <v-tab v-for="item in tabs" :key="item">{{ item }}</v-tab>
                 </v-tabs>
               </v-card>
             </div>
           </div>
-          <v-data-table
-            :headers="headers"
-            multi-sort
-            :page.sync="page"
-            hide-default-footer
-            :items="list"
-            :items-per-page="10"
-            :mobile-breakpoint="0"
-            class="elevation-0"
-            :search="search"
-            :loading="loading"
-            item-key="_id"
-            @page-count="pageCount = $event"
-          >
+          <v-data-table :headers="headers" multi-sort :page.sync="page" hide-default-footer :items="list"
+            :items-per-page="10" :mobile-breakpoint="0" class="elevation-0" :search="search" :loading="loading"
+            item-key="_id" @page-count="pageCount = $event">
             <template #[`item.status`]="{ item }">
-              <span
-                :class="{
-                  'badge badge-red-1': item.status.includes('CANCELLED'),
-                  'badge badge-yellow-1': item.status.includes('PROGRESS'),
-                  'badge badge-green-1': item.status.includes('DELIVERED'),
-                  'badge badge-blue-1': item.status.includes('PENDING'),
-                }"
-              >
+              <span :class="{
+                'badge badge-red-1': item.status.includes('CANCELLED'),
+                'badge badge-yellow-1': item.status.includes('PROGRESS'),
+                'badge badge-green-1': item.status.includes('DELIVERED'),
+                'badge badge-blue-1': item.status.includes('PENDING'),
+              }">
                 {{ item.status.replaceAll("_", " ") }}
               </span>
             </template>
@@ -128,7 +91,7 @@
             <template #[`item.ETA`]="{ item }">
               <div>
                 <p>Approximate Arrival</p>
-                {{ item.ETA }}
+                {{ formatTime(item.expectedDeliveryTime || item.updatedAt) }}
               </div>
             </template>
             <!-- <template #[`item.driverName`]="{ item }">
@@ -136,36 +99,22 @@
             </template> -->
             <template #[`item.actions`]="{ item }">
               <div class="list-actions">
-                <nuxt-link
-                  :to="'/orders/details/' + item._id"
-                  class="di-opener list-action-1"
-                  title="View"
-                  ><i class="fas fa-eye"></i
-                ></nuxt-link>
+                <nuxt-link :to="'/orders/details/' + item._id" class="di-opener list-action-1" title="View"><i
+                    class="fas fa-eye"></i></nuxt-link>
                 <delete-order :id="item._id" @update="getData" :reloadRequired="false" />
               </div>
             </template>
             <template #[`item.orderInformation`]="{ item }">
               <div>
-                <nuxt-link
-                  :to="`/orders/details/${item._id}`"
-                  class="text-black fw-semibold text-decoration-underline"
-                  >#{{ item.orderId }}</nuxt-link
-                >
+                <nuxt-link :to="`/orders/details/${item._id}`"
+                  class="text-black fw-semibold text-decoration-underline">#{{ item.orderId }}</nuxt-link>
                 <br />
-                <nuxt-link
-                  :to="`/clients/details/${item?.client?._id}`"
-                  class="text-black fw-medium text-decoration-underline mb-1 d-table opacity-75"
-                  >{{ item?.client?.fullName }}</nuxt-link
-                >
+                <nuxt-link :to="`/clients/details/${item?.client?._id}`"
+                  class="text-black fw-medium text-decoration-underline mb-1 d-table opacity-75">{{
+                    item?.client?.fullName }}</nuxt-link>
                 <v-tooltip top>
                   <template v-slot:activator="{ on, attrs }">
-                    <span
-                      class="d-inline-block text-truncate"
-                      style="max-width: 100px"
-                      v-bind="attrs"
-                      v-on="on"
-                    >
+                    <span class="d-inline-block text-truncate" style="max-width: 100px" v-bind="attrs" v-on="on">
                       {{ item?.client?.address }}
                     </span>
                   </template>
@@ -178,51 +127,34 @@
             </template>
           </v-data-table>
           <div class="d-flex align-center justify-end">
-            <v-pagination
-              v-model="page"
-              class="elevation-0"
-              color="primary"
-              circle
-              total-visible="5"
-              prev-icon="mdi-menu-left"
-              next-icon="mdi-menu-right"
-              :length="pageCount"
-            ></v-pagination>
+            <v-pagination v-model="page" class="elevation-0" color="primary" circle total-visible="5"
+              prev-icon="mdi-menu-left" next-icon="mdi-menu-right" :length="pageCount"></v-pagination>
           </div>
         </div>
       </div>
     </div>
     <LazyHydrate when-idle>
-      <OrderInformation
-        v-if="orderId && orderNumber"
-        :useSingleDrawer="true"
-        :orderId="orderId"
-        :text="orderNumber"
-        @update="updateMapIsRequired"
-        @clearOrderId="
+      <OrderInformation v-if="orderId && orderNumber" :useSingleDrawer="true" :orderId="orderId" :text="orderNumber"
+        @update="updateMapIsRequired" @clearOrderId="
           (e) => {
             orderId = undefined;
             orderNumber = undefined;
           }
-        "
-      />
+        " />
     </LazyHydrate>
     <LazyHydrate when-idle>
-      <ChatWithPerson
-        :useSingleDrawer="true"
-        v-if="orderId && !orderNumber"
-        :orderId="orderId"
-        @clearOrderId="
-          (e) => {
-            orderId = undefined;
-          }
-        "
-      />
+      <ChatWithPerson :useSingleDrawer="true" v-if="orderId && !orderNumber" :orderId="orderId" @clearOrderId="
+        (e) => {
+          orderId = undefined;
+        }
+      " />
     </LazyHydrate>
   </div>
 </template>
 <script>
 import LazyHydrate from "vue-lazy-hydration";
+import moment from 'moment';
+
 export default {
   layout: "dashboard",
   components: {
@@ -421,6 +353,9 @@ export default {
     },
   },
   methods: {
+    formatTime(time) {
+      return moment(time).format("hh:mm:ss A");
+    },
     updateMapIsRequired() {
       this.updateMapContent += 1;
     },

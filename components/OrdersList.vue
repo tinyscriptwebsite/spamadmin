@@ -134,10 +134,10 @@
                   <td class="dt-type-numeric">${{ item.orderAmount }}</td>
                   <td>{{ item.orderQuantity }}gm</td>
                   <td>
-                    {{ new Date(item.createdAt).toDateString("ca") }} <br />
+                    {{ new Date(item.createdAt).toDateString() }} <br />
                     {{ $timeAgo.format(new Date(item.createdAt)) }}
                   </td>
-                  <td>Approximate Arrival<br />{{ item.ETA }}</td>
+                  <td>Approximate Arrival<br />{{ new Date(item.expectedDeliveryTime).toDateString() }}</td>
                   <td class="">
                     <span :class="{
                       'badge badge-red-1 fw-semibold': item.status?.includes(
@@ -211,7 +211,7 @@
 
 
                 <p class="timeline-text-2">
-                  {{ item?.deliveryStarted ? moment(new Date(item.deliveryStarted)).format("MM/DD/YYYY, hh:mm A") :
+                  {{ item?.deliveryStarted ? formatTime(new Date(item.deliveryStarted)).format("MM/DD/YYYY, hh:mm A") :
                     '-' }}
                 </p>
               </div>
@@ -245,8 +245,8 @@
                 </p>
                 <p class="timeline-text-2">
                   {{ item?.status.includes("DELIVERED") || item?.status.includes("CANCELLED")
-                    ? moment(new Date(item.updatedAt)).format("MM/DD/YYYY, hh:mm A")
-                    : item?.ETA || '-' }}
+                    ? formatTime(item.updatedAt).format("MM/DD/YYYY, hh:mm A")
+                    : formatTime(item.expectedDeliveryTime).format("hh:mm:ss A") || '-' }}
                 </p>
               </div>
             </div>
@@ -273,6 +273,8 @@
 </template>
 
 <script>
+import moment from 'moment';
+
 export default {
   props: {
     showFilter: {
@@ -304,7 +306,6 @@ export default {
   },
   data() {
     return {
-      moment,
       loading: false,
       orderStatusQuery: "",
       list: [],
@@ -332,6 +333,9 @@ export default {
     this.getData();
   },
   methods: {
+    formatTime(time) {
+      return moment(time).format("hh:mm:ss A");
+    },
     afterReorder() {
       this.getData();
     },
