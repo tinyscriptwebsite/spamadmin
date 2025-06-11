@@ -418,7 +418,31 @@
                     </button>
 
                     <div :id="'pq-acc-' + index" class="accordion-collapse collapse" :class="{ show: index === 0 }">
-                      <div class="accordion-body">
+                      <div v-for="(session, sIndex) in item.sessions" :key="sIndex" class="border-bottom pb-2 mb-2">
+                        <div class="accordion-body">
+                          <div class="row mb-1">
+                            <div class="col-9">
+                              <p class="pq-title-2">Online {{ moment(session.startTime).format("hh:mm A") }}</p>
+                            </div>
+                            <div class="col-3 text-end">
+                              <p class="pq-text-2 pe-3">{{ session.onlineTime }}</p>
+                            </div>
+                          </div>
+                          <div class="row mb-1">
+                            <div class="col-9">
+                              <p class="pq-title-2">Offline
+                                {{ session.endTime && moment(session.endTime).format("hh:mm A") }}
+                              </p>
+                            </div>
+                            <div class="col-3 text-end">
+                              <p class="pq-text-2 pe-3">{{ session.offlineTime }}</p>
+                            </div>
+                          </div>
+                        </div>
+
+
+                      </div>
+                      <!-- <div class="accordion-body">
                         <div class="row mb-1">
                           <div class="col-9">
                             <p class="pq-title-2">Online {{ item.onlineTime }}</p>
@@ -435,7 +459,7 @@
                             <p class="pq-text-2 pe-3">{{ item.offline }}</p>
                           </div>
                         </div>
-                      </div>
+                      </div> -->
                     </div>
                   </div>
                 </div>
