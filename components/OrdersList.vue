@@ -309,6 +309,8 @@ export default {
       orderStatusQuery: "",
       list: [],
       allList: [],
+      historyList: [],
+      historyAllList: [],
       search: "",
     };
   },
@@ -379,7 +381,7 @@ export default {
               return createdAt >= previousStart && createdAt <= previousEnd;
             });
             this.$emit('order-lists', { current: this.list, prev: previousPeriodOrders, all: this.allList, });
-            this.getOrderHistory();
+            this.getOrderHistory()
           } else if (response.data.message)
             this.$root.Notification.error(response.data.message);
         })
@@ -391,8 +393,6 @@ export default {
     },
     getOrderHistory() {
       if (this.driverId) {
-
-
         const payload = {
           start: moment(new Date(this.start)).format("YYYY-MM-DD"),
           end: moment(new Date(this.end)).format("YYYY-MM-DD"),
@@ -402,7 +402,32 @@ export default {
           .post(`/api/v1/order/get-driver-history?driver=${this.driverId}`, payload)
           .then((response) => {
             if (response.data.status) {
-              this.$emit("order-history", response.data.data);
+              this.historyAllList = response.data.data;
+              const originalStart = new Date(this.originalStart);
+              const originalEnd = new Date(this.originalEnd);
+              originalStart.setHours(0, 0, 0, 0);
+              originalEnd.setHours(23, 59, 59, 999);
+              this.historyList = this.historyAllList?.history.filter(order => {
+                const createdAt = new Date(order.createdAt);
+                return createdAt >= originalStart && createdAt <= originalEnd;
+              });
+              // Filter data for the previous same-sized range
+              const previousStart = new Date(originalStart);
+              previousStart.setDate(originalStart.getDate() - (originalEnd - originalStart) / (1000 * 60 * 60 * 24));
+
+              const previousEnd = new Date(originalStart);
+              previousEnd.setDate(originalStart.getDate() - 1);
+
+              previousStart.setHours(0, 0, 0, 0);
+              previousEnd.setHours(23, 59, 59, 999);
+              const previousPeriodOrders = this.historyAllList?.history.filter(order => {
+                const createdAt = new Date(order.createdAt);
+                return createdAt >= previousStart && createdAt <= previousEnd;
+              });
+
+              this.$emit('order-history', { current: this.historyList, prev: previousPeriodOrders, all: this.historyAllList, })
+
+              // this.$emit("order-history", response.data.data);
             } else {
               this.$root.Notification.error(response.data.message);
             }

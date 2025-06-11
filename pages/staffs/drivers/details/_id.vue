@@ -231,7 +231,7 @@
           </Timeline>
         </div>
         <div class="col mb-3">
-          <Timeline title="Delivered" :items="state.delivered.timeline">
+          <Timeline title="Delivered" :items="state.delivered?.timeline">
             <template #trigger="{ openDrawer }">
               <div @click="openDrawer" class="card rounded-4 p-4 cursor-pointer ao-analytics-opener"
                 data-id="#oq-timeline">
@@ -250,7 +250,7 @@
           </Timeline>
         </div>
         <div class="col mb-3">
-          <Timeline title="Delivery Cancelled" :items="state.deliverCancle.timeline">
+          <Timeline title="Delivery Cancelled" :items="state.deliverCancle?.timeline">
             <template #trigger="{ openDrawer }">
               <div @click="openDrawer" class="card rounded-4 p-4 cursor-pointer ao-analytics-opener"
                 data-id="#oq-timeline">
@@ -393,45 +393,47 @@
                 <div class="col-md-6">
                   <div class="badge badge-green-1 d-block rounded-2 p-3">
                     <p class="text-1 fw-semibold text-green-1 mb-2">Online Time</p>
-                    <p class="text-2 fw-bold text-green-1">{{ logActivitylist?.online }}</p>
+                    <p class="text-2 fw-bold text-green-1">{{ state?.totoalOnline?.value }}</p>
                   </div>
                 </div>
                 <div class="col-md-6">
                   <div class="badge badge-orange-1 d-block rounded-2 p-3">
                     <p class="text-1 fw-semibold text-orange-1 mb-2">Offline Time</p>
-                    <p class="text-2 fw-bold text-orange-1">{{ logActivitylist?.offline }}</p>
+                    <p class="text-2 fw-bold text-orange-1">{{ state?.totoalOffline?.value }}</p>
                   </div>
                 </div>
               </div>
               <div class="accordion cust-acc-1" id="activityAccordion">
-                <div class="accordion-item" v-for="(item, index) in logActivitylist?.history" :key="index">
-                  <button class="accordion-button shadow-none" :class="{ collapsed: index !== 0 }" type="button"
-                    data-bs-toggle="collapse" :data-bs-target="'#pq-acc-' + index"
-                    :aria-expanded="index === 0 ? 'true' : 'false'" :aria-controls="'pq-acc-' + index">
-                    <div class="col-6">
-                      <p class="pq-title-1">{{ moment(item.date).format("DD MMM YYYY") }}</p>
-                    </div>
-                    <div class="col-6 text-end">
-                      <p class="pq-text-1 pe-4">{{ item.offline }}</p>
-                    </div>
-                  </button>
-
-                  <div :id="'pq-acc-' + index" class="accordion-collapse collapse" :class="{ show: index === 0 }">
-                    <div class="accordion-body">
-                      <div class="row mb-1">
-                        <div class="col-9">
-                          <p class="pq-title-2">Online</p>
-                        </div>
-                        <div class="col-3 text-end">
-                          <p class="pq-text-2 pe-3">{{ item.online }}</p>
-                        </div>
+                <div class="accordion-item" v-for="(item, index) in logActivitylist" :key="index">
+                  <div v-if="item.hasActive">
+                    <button class="accordion-button shadow-none" :class="{ collapsed: index !== 0 }" type=" button"
+                      data-bs-toggle="collapse" :data-bs-target="'#pq-acc-' + index"
+                      :aria-expanded="index === 0 ? 'true' : 'false'" :aria-controls="'pq-acc-' + index">
+                      <div class="col-6">
+                        <p class="pq-title-1">{{ moment(item.date).format("DD MMM YYYY") }}</p>
                       </div>
-                      <div class="row mb-1">
-                        <div class="col-9">
-                          <p class="pq-title-2">Offline</p>
+                      <div class="col-6 text-end">
+                        <p class="pq-text-1 pe-4">{{ item.onlineOfflineTime }}</p>
+                      </div>
+                    </button>
+
+                    <div :id="'pq-acc-' + index" class="accordion-collapse collapse" :class="{ show: index === 0 }">
+                      <div class="accordion-body">
+                        <div class="row mb-1">
+                          <div class="col-9">
+                            <p class="pq-title-2">Online {{ item.onlineTime }}</p>
+                          </div>
+                          <div class="col-3 text-end">
+                            <p class="pq-text-2 pe-3">{{ item.online }}</p>
+                          </div>
                         </div>
-                        <div class="col-3 text-end">
-                          <p class="pq-text-2 pe-3">{{ item.offline }}</p>
+                        <div class="row mb-1">
+                          <div class="col-9">
+                            <p class="pq-title-2">Offline {{ item.offlineTime }}</p>
+                          </div>
+                          <div class="col-3 text-end">
+                            <p class="pq-text-2 pe-3">{{ item.offline }}</p>
+                          </div>
                         </div>
                       </div>
                     </div>
@@ -1415,8 +1417,11 @@ export default {
           value: 0,
           timeline: [],
         },
-        historyTiming: {
-          timeline: []
+        totoalOnline: {
+          value: 0
+        },
+        totoalOffline: {
+          value: 0
         }
       }
     };
@@ -1459,7 +1464,7 @@ export default {
       const ReceivableStatus = filterByStatuse(deliveredStatuses, current);
       const orderDeliverd = filterByStatuse(deliveredStatuses, current);
       const Receivable = sumByKey("receivedAmount", ReceivableStatus)
-      
+
       const Deliveries = orderDeliverd.filter((order) => order.status.includes("DELIVERED")).length
       const unpaidCollection = sumByKey("unpaidCollection", current)
       const paidCollection = sumByKey("paidCollection", current)
@@ -1777,24 +1782,58 @@ export default {
     },
 
 
-    handleOrderHistory(data) {
-      this.logActivitylist = data?.timing
+    handleOrderHistory({ current, all, prev }) {
+      function parseFormattedTime(timeStr) {
+        const regex = /(\d+)([dhm])/g;
+        let match;
+        let totalMinutes = 0;
+
+        while ((match = regex.exec(timeStr)) !== null) {
+          const value = parseInt(match[1]);
+          const unit = match[2];
+
+          if (unit === 'd') totalMinutes += value * 24 * 60;
+          if (unit === 'h') totalMinutes += value * 60;
+          if (unit === 'm') totalMinutes += value;
+        }
+
+        return totalMinutes;
+      }
+
+      function sumByKey(key, list) {
+        return list.reduce((total, item) => {
+          return total + parseFormattedTime(item[key] || "0m");
+        }, 0);
+      }
+      const formatTime = (totalMinutes) => {
+        const days = Math.floor(totalMinutes / (24 * 60));
+        const hours = Math.floor((totalMinutes % (24 * 60)) / 60);
+        const minutes = totalMinutes % 60;
+
+        const parts = [];
+        if (days > 0) parts.push(`${days}d`);
+        if (hours > 0) parts.push(`${hours}h`);
+        if (minutes > 0) parts.push(`${minutes}m`);
+
+        return parts.join(' ') || '0m';
+      };
+      this.logActivitylist = current
+      const totalOnlineMinutes = sumByKey("online", current);
+      const totalOfflineMinutes = sumByKey("offline", current);
+      const totalCombinedMinutes = totalOnlineMinutes + totalOfflineMinutes;
+
+      const totalOnlineFormatted = formatTime(totalOnlineMinutes);
+      const totalOfflineFormatted = formatTime(totalOfflineMinutes);
+      const totalFormatted = formatTime(totalCombinedMinutes);
+      this.state = {
+        totoalOnline: {
+          value: totalOnlineFormatted
+        },
+        totoalOffline: {
+          value: totalOfflineFormatted
+        }
+      }
     },
-    // getData: async function () {
-    //   if (process.client) {
-    //     try {
-    //       const { data } = await this.$axios.get(
-    //         `/api/v1/customer/driver/${this.$route.params.id}`
-    //       );
-    //       this.orderAllList = data?.data.orderDocs || [];
-    //       this.customerAllList = data?.data.doc || [];
-    //       this.driver = data.data?.doc;
-    //       console.log("test", this.driver)
-    //     } catch (error) {
-    //       console.error("Error fetching data:", error);
-    //     }
-    //   }
-    // }
     getData() {
       this.loading = true;
       this.$axios({
@@ -1807,7 +1846,6 @@ export default {
             this.driver = response.data.data.doc;
             this.orderAllList = response?.data?.data.orderDocs || [];
             this.paymentAllList = response?.data?.data?.PaymentDoc || [];
-            console.log("test", this.paymentAllList)
           } else if (response.data.message)
             this.$root.Notification.error(response.data.message);
         })
