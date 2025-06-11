@@ -37,8 +37,10 @@ export default {
   },
   watch: {
     selected(newVal) {
-      console.log("newVal", newVal)
       this.$emit("update", newVal);
+      if (newVal) {
+        this.$router.push(`/staffs/drivers/details/${newVal}`);
+      }
     },
   },
   fetch() {

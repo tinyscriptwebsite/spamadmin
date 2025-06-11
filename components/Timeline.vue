@@ -54,10 +54,11 @@
                                             <div class="pq-title-2 pe-2">
                                                 {{ detail.first }}
                                             </div>
-                                            <div class="pq-title-2 fw-semibold text-end ps-3"
+                                            <div class="pq-title-2 fw-semibold text-end ps-3 relative mr-7 right-10"
                                                 style="word-break: break-word;">
                                                 {{ detail.second || "" }}
                                             </div>
+
                                         </div>
                                     </div>
                                 </div>
