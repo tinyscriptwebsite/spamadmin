@@ -86,6 +86,12 @@
             </span>
             <span>{{ state.pending.rollOver || 0 }}</span>
           </p>
+          <p class="mt-0 d-flex justify-content-between my-1">
+            <span class="card-header-text-1 text-black">
+              Reschedule
+            </span>
+            <span>{{ state.pending.reschedule || 0 }}</span>
+          </p>
           <div class="card-body-1 row">
             <div class="col-6">
               <router-link to="/orders/pending-orders" class="text-link-1 opacity-75">
@@ -293,7 +299,7 @@
                 'badge badge-red-1': item.status.includes('CANCELLED'),
                 'badge badge-yellow-1': item.status.includes('PROGRESS'),
                 'badge badge-green-1': item.status.includes('DELIVERED'),
-                'badge badge-blue-1': item.status.includes('PENDING'),
+                'badge badge-blue-1': item.status.includes('PENDING') || item.status.includes('RESCHEDULE'),
               }">
                 {{ item.status.replaceAll("_", " ") }}
               </span>
@@ -408,6 +414,7 @@ export default {
           delay: 0,
           collection: 0,
           rollOver: 0,
+          reschedule: 0,
           growth: "",
         },
         inProgress: {
@@ -738,6 +745,7 @@ export default {
                 delay: filterByStatuse([EOrderStatus.PENDING_DELAY], pending).length,
                 rollOver: filterByStatuse([EOrderStatus.PENDING_ROLL_OVER], pending).length,
                 collection: filterByStatuse([EOrderStatus.PENDING_COLLECTION], pending).length,
+                reschedule: filterByStatuse([EOrderStatus.RESCHEDULE], pending).length,
                 growth: pendingGrowth
               },
               inProgress: {

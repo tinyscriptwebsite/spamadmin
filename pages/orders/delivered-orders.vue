@@ -118,7 +118,7 @@
                 'badge badge-red-1': item.status.includes('CANCELLED'),
                 'badge badge-yellow-1': item.status.includes('PROGRESS'),
                 'badge badge-green-1': item.status.includes('DELIVERED'),
-                'badge badge-blue-1': item.status.includes('PENDING'),
+                'badge badge-blue-1': item.status.includes('PENDING') || item.status.includes('RESCHEDULE'),
               }">
                 {{ item.status.replaceAll("_", " ") }}
               </span>

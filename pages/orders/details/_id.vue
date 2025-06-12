@@ -209,6 +209,7 @@
                 <chat-with-person v-if="data?.driver" :orderId="data?._id" :name="data?.driver.fullName" />
 
                 <complaint :defaultQuery="`?order=${data?._id}`" />
+                <RescheduleOrder :id="data?._id" />
                 <assign-for-collection :orderId="data?.orderId" :order="data" />
                 <create-complaint :driver="data?.driver?._id" :creator="data?.creator?._id" :client="data?.client?._id"
                   :currentDriverName="data?.driver?.fullName" :orderId="data?.orderId" :order="data?._id" />
@@ -344,7 +345,7 @@
                           ),
                           'badge badge-blue-1 fw-semibold': data?.status?.includes(
                             'PENDING'
-                          ),
+                          ) || data?.status?.includes('RESCHEDULE'),
                         }">{{ data?.status?.replaceAll("_", " ") }}</span>
                       </td>
                     </tr>
@@ -436,7 +437,7 @@
 
                     <p class="timeline-text-1">
                       {{
-                        data?.status.includes("PENDING") ? "Pending"
+                        data?.status.includes("PENDING") || data?.status.includes("RESCHEDULE") ? "Pending"
                           : data?.status.includes("PROGRESS") ? "Delivery Started"
                             : data?.status.includes("DELIVERED") ? "Delivery Started"
                               : data?.status.includes("CANCELLED") ? "Delivery Started"
@@ -514,8 +515,8 @@
 
 <script>
 import moment from 'moment';
-import ReusableAnalytics from '~/components/ReusableAnalytics.vue';
-import ReusableInventoryAnalytics from '~/components/ReusableInventoryAnalytics.vue';
+import Reschedule from '~/components/Reschedule.vue';
+import RescheduleOrder from '~/components/RescheduleOrder.vue';
 import { calculateGrowth, growthColor, sumByKey } from '~/utils/utils';
 
 export default {

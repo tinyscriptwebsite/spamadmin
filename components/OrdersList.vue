@@ -202,7 +202,7 @@
 
                 <p class="timeline-text-1">
                   {{
-                    item?.status.includes("PENDING") ? "Pending"
+                    item?.status.includes("PENDING") || item?.status.includes("RESCHEDULE") ? "Pending"
                       : item?.status.includes("PROGRESS") ? "Delivery Started"
                         : item?.status.includes("DELIVERED") ? "Delivery Started"
                           : item?.status.includes("CANCELLED") ? "Delivery Started"
