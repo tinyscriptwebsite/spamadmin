@@ -137,7 +137,8 @@
                     {{ new Date(item.createdAt).toDateString() }} <br />
                     {{ $timeAgo.format(new Date(item.createdAt)) }}
                   </td>
-                  <td>Approximate Arrival<br />{{ new Date(item.expectedDeliveryTime).toDateString() }}</td>
+                  <td>Approximate Arrival<br />{{ item.expectedDeliveryTime ? formatTime(item.expectedDeliveryTime) :
+                    "To be calculate" }}</td>
                   <td class="">
                     <span :class="{
                       'badge badge-red-1 fw-semibold': item.status?.includes(
@@ -245,8 +246,8 @@
                 </p>
                 <p class="timeline-text-2">
                   {{ item?.status.includes("DELIVERED") || item?.status.includes("CANCELLED")
-                    ? formatTime(item.updatedAt, 'MM/DD/YYYY, hh:mm A')
-                    : formatTime(item.expectedDeliveryTime) || '-' }}
+                    ? formatTime(item.expectedDeliveryTime, 'MM/DD/YYYY, hh:mm A')
+                    : formatTime(item.updatedAt, 'MM/DD/YYYY, hh:mm A') || '-' }}
                 </p>
               </div>
             </div>

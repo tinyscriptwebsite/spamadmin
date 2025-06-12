@@ -306,7 +306,7 @@
               </div>
             </template>
             <template #[`item.createdAt`]="{ item }">
-              {{ new Date(item.createdAt).toDateString("ca") }} <br />
+              {{ new Date(item.createdAt).toDateString() }} <br />
               <!-- {{ $timeAgo.format(new Date(item.updatedAt)) }} -->
             </template>
             <template #[`item.orderQuantity`]="{ item }">
@@ -329,7 +329,7 @@
             <template #[`item.ETA`]="{ item }">
               <div>
                 <p>Approximate Arrival</p>
-                {{ formatTime(item.expectedDeliveryTime || item.updatedAt) }}
+                {{ item.expectedDeliveryTime ? formatTime(item.expectedDeliveryTime) : "To be calculate" }}
               </div>
             </template>
 

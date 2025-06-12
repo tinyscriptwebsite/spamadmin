@@ -184,7 +184,7 @@
             <template #[`item.ETA`]="{ item }">
               <div>
                 <p>Approximate Arrival</p>
-                {{ formatTime(item.expectedDeliveryTime || item.updatedAt) }}
+                {{ item.expectedDeliveryTime ? formatTime(item.expectedDeliveryTime) : "To be calculate" }}
               </div>
             </template>
 
