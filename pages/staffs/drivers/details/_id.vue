@@ -393,13 +393,13 @@
                 <div class="col-md-6">
                   <div class="badge badge-green-1 d-block rounded-2 p-3">
                     <p class="text-1 fw-semibold text-green-1 mb-2">Online Time</p>
-                    <!-- <p class="text-2 fw-bold text-green-1">{{ state?.totoalOnline?.value }}</p> -->
+                    <p class="text-2 fw-bold text-green-1">{{ state?.totoalOnline?.value }}</p>
                   </div>
                 </div>
                 <div class="col-md-6">
                   <div class="badge badge-orange-1 d-block rounded-2 p-3">
                     <p class="text-1 fw-semibold text-orange-1 mb-2">Offline Time</p>
-                    <!-- <p class="text-2 fw-bold text-orange-1">{{ state?.totoalOffline?.value }}</p> -->
+                    <p class="text-2 fw-bold text-orange-1">{{ state?.totoalOffline?.value }}</p>
                   </div>
                 </div>
               </div>
@@ -410,10 +410,10 @@
                       data-bs-toggle="collapse" :data-bs-target="'#pq-acc-' + index"
                       :aria-expanded="index === 0 ? 'true' : 'false'" :aria-controls="'pq-acc-' + index">
                       <div class="col-6">
-                        <!-- <p class="pq-title-1">{{ moment(item.date).format("DD MMM YYYY") }}</p> -->
+                        <p class="pq-title-1">{{ moment(item.date).format("DD MMM YYYY") }}</p>
                       </div>
                       <div class="col-6 text-end">
-                        <!-- <p class="pq-text-1 pe-4">{{ item.onlineOfflineTime }}</p> -->
+                        <p class="pq-text-1 pe-4">{{ item.onlineOfflineTime }}</p>
                       </div>
                     </button>
 
@@ -422,7 +422,7 @@
                         <div class="accordion-body">
                           <div class="row mb-1">
                             <div class="col-9">
-                              <!-- <p class="pq-title-2">Online {{ moment(session.startTime).format("hh:mm A") }}</p> -->
+                              <p class="pq-title-2">Online {{ moment(session.startTime).format("hh:mm A") }}</p>
                             </div>
                             <div class="col-3 text-end">
                               <p class="pq-text-2 pe-3">{{ session.onlineTime }}</p>
@@ -430,9 +430,9 @@
                           </div>
                           <div class="row mb-1">
                             <div class="col-9">
-                              <!-- <p class="pq-title-2">Offline
+                              <p class="pq-title-2">Offline
                                 {{ session.endTime && moment(session.endTime).format("hh:mm A") }}
-                              </p> -->
+                              </p>
                             </div>
                             <div class="col-3 text-end">
                               <p class="pq-text-2 pe-3">{{ session.offlineTime }}</p>
