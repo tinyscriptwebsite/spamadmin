@@ -211,7 +211,7 @@
 
 
                 <p class="timeline-text-2">
-                  {{ item?.deliveryStarted ? formatTime(new Date(item.deliveryStarted)) :
+                  {{ item?.deliveryStarted ? formatTime(new Date(item.deliveryStarted)).format("MM/DD/YYYY, hh:mm A") :
                     '-' }}
                 </p>
               </div>
@@ -245,8 +245,8 @@
                 </p>
                 <p class="timeline-text-2">
                   {{ item?.status.includes("DELIVERED") || item?.status.includes("CANCELLED")
-                    ? formatTime(item.updatedAt)
-                    : formatTime(item.expectedDeliveryTime) || '-' }}
+                    ? formatTime(item.updatedAt).format("MM/DD/YYYY, hh:mm A")
+                    : formatTime(item.expectedDeliveryTime).format("hh:mm:ss A") || '-' }}
                 </p>
               </div>
             </div>
