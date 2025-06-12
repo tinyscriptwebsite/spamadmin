@@ -51,7 +51,7 @@
               </div>
             </div>
           </div>
-          <div class="col-md-6">
+          <!-- <div class="col-md-6">
             <div class="form-group">
               <label class="fw-semibold" for="">Home Address</label>
               <auto-complete-google id="address" :defaultValue="client.address" placeholder="Enter Home address"
@@ -61,7 +61,27 @@
                   }
                 " />
             </div>
+          </div> -->
+          <div class="col-md-6">
+            <div class="form-group">
+              <label class="fw-semibold">Home Address</label>
+
+              <!-- Dynamically switch input type -->
+              <component :is="isCollection ? 'input' : 'auto-complete-google'" v-bind="isCollection ? {
+                type: 'text',
+                class: 'form-control shadow-none',
+                placeholder: 'Enter Home address',
+                value: client.address,
+                onInput: e => client.address = e.target.value
+              } : {
+                id: 'address',
+                defaultValue: client.address,
+                placeholder: 'Enter Home address',
+                onUpdate: e => client.address = e
+              }" />
+            </div>
           </div>
+
           <div class="col-md-6">
             <div class="form-group">
               <label class="fw-semibold" for="">City</label>
@@ -76,6 +96,44 @@
             </div>
           </div>
           <div class="col-md-6">
+            <div class="form-group">
+              <label class="fw-semibold" for="">Country</label>
+
+              <!-- If isCollection is true, show input -->
+              <input v-if="isCollection" v-model="client.country" type="text"
+                class="form-control select-control-1 shadow-none" placeholder="Enter Country" />
+
+              <!-- Else show dropdown -->
+              <select v-else v-model="client.country" class="form-control select-control-1 shadow-none" name="country"
+                id="countries">
+                <option value="">Select Country</option>
+                <option v-for="country in countries" :key="country.code" :value="country.code">
+                  {{ country.name }}
+                </option>
+              </select>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="form-group">
+              <label class="fw-semibold" for="">Province</label>
+
+              <!-- If isCollection is true, show input -->
+              <input v-if="isCollection" v-model="client.province" type="text"
+                class="form-control select-control-1 shadow-none" placeholder="Enter Province" />
+
+              <!-- Else show dropdown -->
+              <select v-else v-model="client.province" class="form-control select-control-1 shadow-none" name="province"
+                id="province1">
+                <option value="">Select Province</option>
+                <option v-for="province in proviances" :key="province.state_code" :value="province.state_code">
+                  {{ province.name }}
+                </option>
+              </select>
+            </div>
+          </div>
+
+          <!-- <div class="col-md-6">
             <div class="form-group">
               <label class="fw-semibold" for="">Country</label>
               <select v-model="client.country" class="form-control select-control-1 shadow-none" name="country"
@@ -97,16 +155,21 @@
                 </option>
               </select>
             </div>
-          </div>
+          </div> -->
         </form>
         <v-row>
           <v-col cols="12" sm="6">
             <add-order-product-info @update="afterSelectPackage" />
           </v-col>
           <v-col cols="12" sm="6">
-            <driver-suggest :key="driverSuggestKey" v-if="clientId || client.postalCode" :postalCode="client.postalCode"
-              @update="afterSelectDriver" />
+            <ClinetAndOrderSuggest v-if="isCollection" :key="detailSuggestKey" :fullName="client.fullName"
+              :lastName="client.lastName" :phone="client.phone" @client-selected="onClientSelected"
+              @order-selected="onOrderSelected" />
+
+            <driver-suggest v-else :key="driverSuggestKey" v-if="clientId || client.postalCode"
+              :postalCode="client.postalCode" @update="afterSelectDriver" />
           </v-col>
+
         </v-row>
       </div>
     </v-card>
@@ -115,6 +178,7 @@
 
 <script>
 import { orderProvinces, countriesList } from '../utils/tyeps';
+import ClinetAndOrderSuggest from './ClinetAndOrderSuggest.vue';
 
 export default {
   data() {
@@ -122,6 +186,7 @@ export default {
       dialog: false,
       loading: false,
       driverSuggestKey: 1,
+      detailSuggestKey: 1,
       proviances: [],
       countries: [],
       isCollection: false,
@@ -151,6 +216,11 @@ export default {
       this.selectedPackage = e.package;
       this.selectedProduct = e.product;
     },
+    onClientInput(event) {
+      this.client.fullName = event?.customer?.fullName;
+      this.client.phone = event?.customer?.phone;
+      this.client.lastName = event?.customer?.lastName;
+    },
     afterSelectDriver(event) {
       this.driver = event;
     },
@@ -158,6 +228,7 @@ export default {
       if (event.customer) {
         this.clientId = event?.customer?._id;
         this.driverSuggestKey += 1;
+        this.detailSuggestKey += 1;
         this.client.fullName = event?.customer?.fullName;
         this.client.address = event?.customer?.address;
         this.client.city = event?.customer?.city;
@@ -167,6 +238,40 @@ export default {
         this.client.phone = event?.customer?.phone;
       }
     },
+    onOrderSelected({ order }) {
+      console.log("Order selected:", order);
+      // this.selectedOrder = order;
+    },
+    onClientSelected({ client }) {
+      if (client) {
+        this.clientId = client._id;
+        this.client.fullName = client.fullName;
+        this.client.lastName = client.lastName;
+        this.client.phone = client.phone;
+        this.client.address = client.address;
+        this.client.city = client.city;
+        this.client.province = client.province;
+        this.client.country = client.country;
+        this.client.postalCode = client.postalCode;
+
+        // Optionally reset child components if needed
+        this.driverSuggestKey += 1;
+        this.detailSuggestKey += 1;
+      } else {
+        // clear if no client selected
+        this.client = {
+          fullName: undefined,
+          address: "",
+          city: undefined,
+          province: undefined,
+          country: undefined,
+          postalCode: "",
+          phone: undefined,
+        };
+        this.clientId = undefined;
+      }
+    },
+
     submit() {
       this.loading = true;
       const body = {
