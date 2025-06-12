@@ -445,7 +445,7 @@
                     </p>
 
                     <p class="timeline-text-2">
-                      {{ data?.deliveryStarted ? formatTime(new Date(data.deliveryStarted)) :
+                      {{ data?.deliveryStarted ? formatTime(new Date(data.deliveryStarted), 'MM/DD/YYYY, hh:mm A') :
                         '-' }}
                     </p>
                   </div>
@@ -481,8 +481,8 @@
                     </p>
                     <p class="timeline-text-2">
                       {{ data?.status.includes("DELIVERED") || data?.status.includes("CANCELLED")
-                        ? formatTime(new Date(data.updatedAt))
-                        : formatTime(item.expectedDeliveryTime || item.updatedAt) || '-' }}
+                        ? formatTime(new Date(data.updatedAt), 'MM/DD/YYYY, hh:mm A')
+                        : formatTime(item.expectedDeliveryTime || item.updatedAt, 'MM/DD/YYYY, hh:mm A') || '-' }}
                     </p>
                   </div>
                 </div>
@@ -571,7 +571,10 @@ export default {
     this.loadData();
   },
   methods: {
-    formatTime(time) {
+    formatTime(time, format) {
+      if (format) {
+        return moment(time).format(format);
+      }
       return moment(time).format("hh:mm:ss A");
     },
     getGrowthColor(value) {
