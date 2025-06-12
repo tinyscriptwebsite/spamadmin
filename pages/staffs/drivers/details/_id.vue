@@ -422,7 +422,7 @@
                         <div class="accordion-body">
                           <div class="row mb-1">
                             <div class="col-9">
-                              <p class="pq-title-2">Online {{ moment(session.startTime).format("hh:mm A") }}</p>
+                              <p class="pq-title-2">Online {{ moment(session.onlineStart).format("hh:mm A") }}</p>
                             </div>
                             <div class="col-3 text-end">
                               <p class="pq-text-2 pe-3">{{ session.onlineTime }}</p>
@@ -431,7 +431,7 @@
                           <div class="row mb-1">
                             <div class="col-9">
                               <p class="pq-title-2">Offline
-                                {{ session.endTime && moment(session.endTime).format("hh:mm A") }}
+                                {{ session.offlineStart && moment(session.offlineStart).format("hh:mm A") }}
                               </p>
                             </div>
                             <div class="col-3 text-end">
