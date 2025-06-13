@@ -159,12 +159,11 @@
         </form>
         <v-row>
           <v-col cols="12" sm="6">
-            <add-order-product-info @update="afterSelectPackage" />
+            <add-order-product-info @update="afterSelectPackage" :isCollection='isCollection' />
           </v-col>
           <v-col cols="12" sm="6">
-            <ClinetAndOrderSuggest v-if="isCollection" :key="detailSuggestKey" :fullName="client.fullName"
-              :lastName="client.lastName" :phone="client.phone" @client-selected="onClientSelected"
-              @order-selected="onOrderSelected" />
+            <ClinetAndOrderSuggest v-if="isCollection" :fullName="client.fullName" :lastName="client.lastName"
+              :phone="client.phone" @client-selected="onClientSelected" @order-selected="onOrderSelected" />
 
             <driver-suggest v-else :key="driverSuggestKey" v-if="clientId || client.postalCode"
               :postalCode="client.postalCode" @update="afterSelectDriver" />
@@ -186,7 +185,6 @@ export default {
       dialog: false,
       loading: false,
       driverSuggestKey: 1,
-      detailSuggestKey: 1,
       proviances: [],
       countries: [],
       isCollection: false,
@@ -212,6 +210,17 @@ export default {
     }
   },
   methods: {
+    onOrderSelected({ order }) {
+      if (!order) return;
+      console.log("order,", order.product)
+      this.selectedProduct = order.product._id
+      this.selectedPackage = order.package;
+
+      this.afterSelectPackage({
+        product: this.selectedProduct,
+        package: this.selectedPackage,
+      });
+    },
     afterSelectPackage(e) {
       this.selectedPackage = e.package;
       this.selectedProduct = e.product;
@@ -228,7 +237,6 @@ export default {
       if (event.customer) {
         this.clientId = event?.customer?._id;
         this.driverSuggestKey += 1;
-        this.detailSuggestKey += 1;
         this.client.fullName = event?.customer?.fullName;
         this.client.address = event?.customer?.address;
         this.client.city = event?.customer?.city;
@@ -238,10 +246,7 @@ export default {
         this.client.phone = event?.customer?.phone;
       }
     },
-    onOrderSelected({ order }) {
-      console.log("Order selected:", order);
-      // this.selectedOrder = order;
-    },
+
     onClientSelected({ client }) {
       if (client) {
         this.clientId = client._id;
@@ -254,9 +259,6 @@ export default {
         this.client.country = client.country;
         this.client.postalCode = client.postalCode;
 
-        // Optionally reset child components if needed
-        this.driverSuggestKey += 1;
-        this.detailSuggestKey += 1;
       } else {
         // clear if no client selected
         this.client = {
@@ -271,7 +273,16 @@ export default {
         this.clientId = undefined;
       }
     },
-
+    // onOrderSelected({ order }) {
+    //   this.afterSelectPackage({
+    //     product: order.product,
+    //     package: order.packages, // assuming 'packages' is an array of full objects
+    //   });
+    //   // this.selectedPackage = e.package;
+    //   this.selectedProduct = order.product.name;
+    //   console.log("Order selected:", order);
+    //   // this.selectedOrder = order;
+    // },
     submit() {
       this.loading = true;
       const body = {

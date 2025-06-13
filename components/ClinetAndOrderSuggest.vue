@@ -7,18 +7,16 @@
             <v-row>
                 <p class="co-title-2">Client and Order detail</p>
                 <v-col cols="12" sm="6">
-                    <v-select v-model="selectedClient" :items="clients" label="Clients" item-text="name"
-                        item-value="_id" outlined @change="onClientChange"></v-select>
-                    <!-- <v-select v-model="selectedClient" label="Clients" :items="clients" outlined class="rounded-lg mt-3"
+                    <v-select v-model="selectedClient" label="Clients" :items="clients" outlined class="rounded-lg mt-3"
                         item-text="name" item-value="_id" hide-details :loading="loading" :menu-props="{
                             nudgeBottom: 60 + 'px',
                             zIndex: 999,
                             rounded: 'lg',
-                        }"></v-select> -->
+                        }"></v-select>
                 </v-col>
                 <v-col cols="12" sm="6">
-                    <v-select label="Orders" :items="orders" outlined class="rounded-lg mt-3" item-value="_id"
-                        item-text="name" hide-details :loading="loading" :menu-props="{
+                    <v-select v-model="selectedOrder" label="Orders" :items="orders" outlined class="rounded-lg mt-3"
+                        item-value="_id" item-text="name" hide-details :loading="loading" :menu-props="{
                             nudgeBottom: 60 + 'px',
                             zIndex: 999,
                             rounded: 'lg',
@@ -51,6 +49,7 @@ export default {
             clients: [],
             orders: [],
             list: [],
+            orderList: [],
             selectedClient: null,
             selectedOrder: null,
             isCollection: true // or false depending on your logic
@@ -78,6 +77,7 @@ export default {
             if (fullClient) {
                 this.orders = fullClient.orders.map(order => {
                     return {
+                        ...order,
                         _id: order._id,
                         name: `Unpaid Collection - ₹ ${order.unpaidCollection}`
                     };
@@ -120,13 +120,6 @@ export default {
                     if (response.data.status) {
                         this.list = response.data.data
                         this.clients = response.data.data
-                        // this.clients = response.data.data.map((client) => {
-                        //     return {
-                        //         _id: client._id,
-                        //         name: `${client.fullName}${client.phone ? ' - ' + client.phone : ''}`,
-                        //         orders: client.orders // Keep orders for order dropdown
-                        //     };
-                        // });
 
                     } else if (response.data.message) {
                         this.$root.Notification.error(response.data.message);
