@@ -4,10 +4,13 @@
 
         <v-dialog v-model="dialog" max-width="500">
             <v-card>
-                <v-card-title class="headline">Reschedule Order</v-card-title>
+                <v-card-title>
+                    <h5 class="modal-title fw-semibold" id="modalTitleId">Reschedule Order</h5>
+                </v-card-title>
                 <v-card-text>
-                    <!-- You can replace this with your actual form -->
                     <v-text-field v-model="date" label="Select Date" type="date"></v-text-field>
+                    <!-- <v-text-field v-model="from" label="Select from time" type="time"></v-text-field>
+                    <v-text-field v-model="to" label="Select to time" type="time"></v-text-field> -->
                 </v-card-text>
                 <v-card-actions>
                     <v-spacer></v-spacer>
@@ -31,6 +34,8 @@ export default {
         return {
             dialog: false,
             date: null,
+            from: null,
+            to: null,
         };
     },
     methods: {
