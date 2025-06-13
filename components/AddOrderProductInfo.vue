@@ -28,23 +28,57 @@
 import { calculatePackageDistribution } from '~/utils/utils';
 
 export default {
+  props: {
+    initialProduct: {
+      type: String, // expecting product._id
+      default: null
+    },
+    initialPackage: {
+      type: [Array, Object],
+      default: () => []
+    },
+    isCollection: {
+      type: Boolean,
+      default: false,
+    },
+  },
   data() {
     return {
       loading: false,
       products: [],
       packages: [],
-      selectedProducts: undefined,
-      selectedPackages: undefined,
+      selectedProducts: this.initialProduct || null,
+      selectedPackages: this.initialPackage || null,
+
     };
   },
   created() {
-    this.loadProducts();
+    if (!this.isCollection) {
+      this.loadProducts();
+    } else {
+      console.log("isCollection", this.isCollection)
+      // Set directly if isCollection is true
+      this.selectedProducts = this.initialProduct?._id || this.initialProduct;
+      this.selectedPackages = this.initialPackage;
+    }
   },
+
+  // created() {
+  //   this.loadProducts();
+  // },
   watch: {
+    initialProduct(newVal) {
+      console.log("newVal", newVal)
+      this.selectedProducts = newVal;
+    },
+    initialPackage(newVal) {
+      this.selectedPackages = newVal;
+    },
     selectedProducts(newVal) {
       this.loadPackages();
     },
     selectedPackages(newVal) {
+      console.log("newVal12", newVal)
       if (newVal) {
         this.$emit("update", {
           package: this.selectedPackages,
@@ -53,6 +87,27 @@ export default {
       }
     },
   },
+
+  // watch: {
+  //   initialProduct(newVal) {
+  //     console.log("newVal", newVal)
+  //     this.selectedProducts = newVal;
+  //   },
+  //   initialPackage(newVal) {
+  //     this.selectedPackages = newVal;
+  //   },
+  //   selectedProducts(newVal) {
+  //     this.loadPackages();
+  //   },
+  //   selectedPackages(newVal) {
+  //     if (newVal) {
+  //       this.$emit("update", {
+  //         package: this.selectedPackages,
+  //         product: this.selectedProducts,
+  //       });
+  //     }
+  //   },
+  // },
   methods: {
     afterCreateNewPackage() {
       this.loadPackages();
