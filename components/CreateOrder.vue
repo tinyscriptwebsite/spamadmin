@@ -159,7 +159,7 @@
         </form>
         <v-row>
           <v-col cols="12" sm="6">
-            <add-order-product-info @update="afterSelectPackage" :isCollection='isCollection' />
+            <add-order-product-info @update="afterSelectPackage" :isCollection='isCollection' :order="order" />
           </v-col>
           <v-col cols="12" sm="6">
             <ClinetAndOrderSuggest v-if="isCollection" :fullName="client.fullName" :lastName="client.lastName"
@@ -188,6 +188,7 @@ export default {
       proviances: [],
       countries: [],
       isCollection: false,
+      order: null,
       client: {
         fullName: undefined,
         address: "",
@@ -213,6 +214,7 @@ export default {
     onOrderSelected({ order }) {
       if (!order) return;
       console.log("order,", order.product)
+      this.order = order
       this.selectedProduct = order.product._id
       this.selectedPackage = order.package;
 
@@ -289,6 +291,8 @@ export default {
         product: this.selectedProduct,
         package: this.selectedPackage,
         clientDocument: this.client,
+        isCollection: this.isCollection,
+        _id: this.order?._id
       };
       if (this.driver) body.driver = this.driver;
       if (this.clientId) body.client = this.clientId;

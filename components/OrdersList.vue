@@ -247,7 +247,7 @@
                 <p class="timeline-text-2">
                   {{ item?.status.includes("DELIVERED") || item?.status.includes("CANCELLED")
                     ? formatTime(item.expectedDeliveryTime, 'MM/DD/YYYY, hh:mm A')
-                    : formatTime(item.updatedAt, 'MM/DD/YYYY, hh:mm A') || '-' }}
+                    : '-' }}
                 </p>
               </div>
             </div>
