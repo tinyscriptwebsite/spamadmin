@@ -60,6 +60,7 @@ export default {
 
       const autocompleteAddress = new google.maps.places.Autocomplete(inputField, {
         language: "en",
+        componentRestrictions: { country: "ca" },
       });
       // console.log(autocompleteAddress);
       autocompleteAddress.setFields(this.fields);
