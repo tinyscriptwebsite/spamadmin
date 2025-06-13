@@ -797,7 +797,7 @@ export default {
                 timeline: rollOverDateWiseOrders.map((dateWiseOrder) => {
                   dateWiseOrder.orders = dateWiseOrder.orders.filter((order) => order.rollOver)
                   return {
-                    first: dateWiseOrder.date, second: `${dateWiseOrder.orders.reduce((total, order) => total + order.orderQuantity, 0)}kg`, details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.product.name} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${order.orderQuantity}kg` } })
+                    first: dateWiseOrder.date, second: `${fixed5Quantity(dateWiseOrder.orders.reduce((total, order) => total + order.orderQuantity, 0))}kg`, details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.product.name} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${order.orderQuantity}kg` } })
                   }
                 }
                 )

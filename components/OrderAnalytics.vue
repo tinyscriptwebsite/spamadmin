@@ -291,9 +291,8 @@ export default {
         },
         updateTopProducts(data) {
             const productMap = {};
-
             data.forEach(item => {
-                const productId = item.product?._id;
+                const productId = item._id;
                 if (!productMap[productId]) {
                     productMap[productId] = {
                         orderId: item.orderId,

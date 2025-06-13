@@ -373,18 +373,20 @@
               aria-labelledby="disd-tab-2" tabindex="0">
               <!-- driver live status -->
               <orders-list @order-lists="getOrdersList" @order-history="handleOrderHistory" :showFilter="false"
-                v-if="driver && this.start && this.end"
+                v-if="driver && start && end"
                 :defaultQuery="`&driver=${$route.params.id}&createdAt[gte]=${start}&createdAt[lte]=${end}`"
                 :start="start" :end="end" :originalStart="originalStart" :originalEnd="originalEnd"
-                :driverId=$route.params.id />
+                :driverId="$route.params.id" />
+
             </div>
             <div class="tab-pane fade py-3" id="disd-tab-item-3" role="tabpanel" aria-labelledby="disd-tab-3"
               tabindex="0">
-              <orders-list @order-lists="getOrdersList" @order-history="handleOrderHistory"
-                v-if="driver && this.start && this.end"
+              <orders-list @order-lists="getOrdersList" @order-history="handleOrderHistory" :showFilter="false"
+                v-if="driver && start && end"
                 :defaultQuery="`&driver=${$route.params.id}&createdAt[gte]=${start}&createdAt[lte]=${end}`"
                 :start="start" :end="end" :originalStart="originalStart" :originalEnd="originalEnd"
-                :driverId=$route.params.id />
+                :driverId="$route.params.id" />
+
 
             </div>
             <div class="tab-pane fade py-3" id="disd-tab-item-4" role="tabpanel" aria-labelledby="disd-tab-4"
@@ -404,7 +406,7 @@
                 </div>
               </div>
               <div class="accordion cust-acc-1" id="activityAccordion">
-                <div class="accordion-item" v-for="(item, index) in logActivitylist" :key="index">
+                <!-- <div class="accordion-item" v-for="(item, index) in logActivitylist" :key="index">
                   <div v-if="item.hasActive">
                     <button class="accordion-button shadow-none" :class="{ collapsed: index !== 0 }" type=" button"
                       data-bs-toggle="collapse" :data-bs-target="'#pq-acc-' + index"
@@ -442,27 +444,10 @@
 
 
                       </div>
-                      <!-- <div class="accordion-body">
-                        <div class="row mb-1">
-                          <div class="col-9">
-                            <p class="pq-title-2">Online {{ item.onlineTime }}</p>
-                          </div>
-                          <div class="col-3 text-end">
-                            <p class="pq-text-2 pe-3">{{ item.online }}</p>
-                          </div>
-                        </div>
-                        <div class="row mb-1">
-                          <div class="col-9">
-                            <p class="pq-title-2">Offline {{ item.offlineTime }}</p>
-                          </div>
-                          <div class="col-3 text-end">
-                            <p class="pq-text-2 pe-3">{{ item.offline }}</p>
-                          </div>
-                        </div>
-                      </div> -->
+
                     </div>
                   </div>
-                </div>
+                </div> -->
               </div>
 
               <!-- <div class="accordion cust-acc-1">
@@ -1483,15 +1468,20 @@ export default {
     afterReorder() {
       this.getData();
     },
-    getOrdersList({ current, all, prev }) {
-      this.orderlist = current
-      const ReceivableStatus = filterByStatuse(deliveredStatuses, current);
-      const orderDeliverd = filterByStatuse(deliveredStatuses, current);
+    // getOrdersList({ current, all, prev }) {
+    getOrdersList({ order, history }) {
+      const { current: currentOrders, all: allOrders, prev: previousOrders } = order;
+      const { current: currentHistory, all: allHistory, prev: previousHistory } = history
+
+      console.log("test", currentOrders, allOrders, previousOrders)
+      this.orderlist = currentOrders
+      const ReceivableStatus = filterByStatuse(deliveredStatuses, currentOrders);
+      const orderDeliverd = filterByStatuse(deliveredStatuses, currentOrders);
       const Receivable = sumByKey("receivedAmount", ReceivableStatus)
 
       const Deliveries = orderDeliverd.filter((order) => order.status.includes("DELIVERED")).length
-      const unpaidCollection = sumByKey("unpaidCollection", current)
-      const paidCollection = sumByKey("paidCollection", current)
+      const unpaidCollection = sumByKey("unpaidCollection", currentOrders)
+      const paidCollection = sumByKey("paidCollection", currentOrders)
       const recieveCollection = unpaidCollection + paidCollection
       const startDate = new Date(this.originalStart);
       const endDate = new Date(this.originalEnd);
@@ -1501,7 +1491,7 @@ export default {
       const dayDifference = Math.floor((endDate - startDate) / (1000 * 60 * 60 * 24)) + 1;
       const avgDeliveriesPerDay = Deliveries / dayDifference;
 
-      const updatedOrders = current.map(item => {
+      const updatedOrders = currentOrders.map(item => {
         const isDelivered = item?.status?.includes("DELIVERED");
         return {
           ...item,
@@ -1511,16 +1501,16 @@ export default {
           AvgDeliveries: isDelivered / dayDifference
         };
       });
-      const productSold = current.reduce(
+      const productSold = currentOrders.reduce(
         (total, order) => total + order.product?.soldQuantity,
         0
       )
 
-      const delivered = filterByStatuse(deliveredStatuses, current).length;
-      const pending = filterByStatuse(pendingStatuses, current).length;
-      const inProgress = filterByStatuse(inProgressStatuses, current).length;
-      const cancle = filterByStatuse(cancelledStatuses, current).length;
-      const rollOverOrders = current.filter(
+      const delivered = filterByStatuse(deliveredStatuses, currentOrders).length;
+      const pending = filterByStatuse(pendingStatuses, currentOrders).length;
+      const inProgress = filterByStatuse(inProgressStatuses, currentOrders).length;
+      const cancle = filterByStatuse(cancelledStatuses, currentOrders).length;
+      const rollOverOrders = currentOrders.filter(
         (order) => order.rollOver
 
       )
@@ -1529,18 +1519,14 @@ export default {
         0
       )
 
-
-
-
-
-      const preReceivableStatus = filterByStatuse(deliveredStatuses, prev);
-      const preOrderDeliverd = filterByStatuse(deliveredStatuses, prev);
+      const preReceivableStatus = filterByStatuse(deliveredStatuses, previousOrders);
+      const preOrderDeliverd = filterByStatuse(deliveredStatuses, previousOrders);
       const preReceivable = sumByKey("receivedAmount", preReceivableStatus)
       const preDeliveries = preOrderDeliverd.filter((order) => order.status.includes("DELIVERED")).length
-      const preUnpaidCollection = sumByKey("unpaidCollection", prev)
-      const prePaidCollection = sumByKey("paidCollection", prev)
+      const preUnpaidCollection = sumByKey("unpaidCollection", previousOrders)
+      const prePaidCollection = sumByKey("paidCollection", previousOrders)
       const preRecieveCollection = preUnpaidCollection + prePaidCollection
-      const preProductSold = prev.reduce(
+      const preProductSold = previousOrders.reduce(
         (total, order) => total + order.product?.soldQuantity,
         0
       )
@@ -1553,7 +1539,7 @@ export default {
       const ProductSoldGrowth = calculateGrowth(productSold, preProductSold);
       const avgDeliveriesPerDayGrowth = calculateGrowth(avgDeliveriesPerDay, preAvgDeliveriesPerDay)
 
-      this.orderlist = all.map(item => {
+      this.orderlist = allOrders.map(item => {
         const isDelivered = item?.status?.includes("DELIVERED");
         return {
           ...item,
@@ -1564,23 +1550,71 @@ export default {
       });
 
 
-      const orders = filterByStatuse(deliveredStatuses, current);
+      const orders = filterByStatuse(deliveredStatuses, currentOrders);
       const dateWiseToalOrdersDeliverd = groupArrayByDate(orders);
       const dateWiseDeliverd = groupArrayByDate(orders);
       const dateWiseRecievbleAmount = groupArrayByDate(orders);
       const dateWiseUnpaidCollection = groupArrayByDate(orders);
       const dateWiseProductSold = groupArrayByDate(updatedOrders);
       const dateWisRecieveCollection = groupArrayByDate(updatedOrders);
-      const dateWisePending = filterByStatuse(pendingStatuses, current);
+      const dateWisePending = filterByStatuse(pendingStatuses, currentOrders);
       const dateWisePendingOrders = groupArrayByDate(dateWisePending);
-      const dateWiseInProgress = filterByStatuse(inProgressStatuses, current);
+      const dateWiseInProgress = filterByStatuse(inProgressStatuses, currentOrders);
       const dateWiseInProgressOrders = groupArrayByDate(dateWiseInProgress);
-      const dateWiseCancle = filterByStatuse(cancelledStatuses, current);
+      const dateWiseCancle = filterByStatuse(cancelledStatuses, currentOrders);
       const dateWiseCancleOrders = groupArrayByDate(dateWiseCancle);
-      const dateWiseRollOver = groupArrayByDate(current);
+      const dateWiseRollOver = groupArrayByDate(currentOrders);
 
+      function parseFormattedTime(timeStr) {
+        const regex = /(\d+)([dhm])/g;
+        let match;
+        let totalMinutes = 0;
+
+        while ((match = regex.exec(timeStr)) !== null) {
+          const value = parseInt(match[1]);
+          const unit = match[2];
+
+          if (unit === 'd') totalMinutes += value * 24 * 60;
+          if (unit === 'h') totalMinutes += value * 60;
+          if (unit === 'm') totalMinutes += value;
+        }
+
+        return totalMinutes;
+      }
+
+      function sumByKey(key, list) {
+        return list.reduce((total, item) => {
+          return total + parseFormattedTime(item[key] || "0m");
+        }, 0);
+      }
+      const formatTime = (totalMinutes) => {
+        const days = Math.floor(totalMinutes / (24 * 60));
+        const hours = Math.floor((totalMinutes % (24 * 60)) / 60);
+        const minutes = totalMinutes % 60;
+
+        const parts = [];
+        if (days > 0) parts.push(`${days}d`);
+        if (hours > 0) parts.push(`${hours}h`);
+        if (minutes > 0) parts.push(`${minutes}m`);
+
+        return parts.join(' ') || '0m';
+      };
+      this.logActivitylist = currentHistory
+      const totalOnlineMinutes = sumByKey("online", currentHistory);
+      const totalOfflineMinutes = sumByKey("offline", currentHistory);
+      const totalCombinedMinutes = totalOnlineMinutes + totalOfflineMinutes;
+
+      const totalOnlineFormatted = formatTime(totalOnlineMinutes);
+      const totalOfflineFormatted = formatTime(totalOfflineMinutes);
+      const totalFormatted = formatTime(totalCombinedMinutes);
 
       this.state = {
+        totoalOnline: {
+          value: totalOnlineFormatted
+        },
+        totoalOffline: {
+          value: totalOfflineFormatted
+        },
         totalDeliveries: {
           value: Deliveries,
           growth: deliveriesGrowth,
@@ -1803,60 +1837,6 @@ export default {
         this.ddperformance1options
       );
       this.ddperformance1.render();
-    },
-
-
-    handleOrderHistory({ current, all, prev }) {
-      function parseFormattedTime(timeStr) {
-        const regex = /(\d+)([dhm])/g;
-        let match;
-        let totalMinutes = 0;
-
-        while ((match = regex.exec(timeStr)) !== null) {
-          const value = parseInt(match[1]);
-          const unit = match[2];
-
-          if (unit === 'd') totalMinutes += value * 24 * 60;
-          if (unit === 'h') totalMinutes += value * 60;
-          if (unit === 'm') totalMinutes += value;
-        }
-
-        return totalMinutes;
-      }
-
-      function sumByKey(key, list) {
-        return list.reduce((total, item) => {
-          return total + parseFormattedTime(item[key] || "0m");
-        }, 0);
-      }
-      const formatTime = (totalMinutes) => {
-        const days = Math.floor(totalMinutes / (24 * 60));
-        const hours = Math.floor((totalMinutes % (24 * 60)) / 60);
-        const minutes = totalMinutes % 60;
-
-        const parts = [];
-        if (days > 0) parts.push(`${days}d`);
-        if (hours > 0) parts.push(`${hours}h`);
-        if (minutes > 0) parts.push(`${minutes}m`);
-
-        return parts.join(' ') || '0m';
-      };
-      this.logActivitylist = current
-      const totalOnlineMinutes = sumByKey("online", current);
-      const totalOfflineMinutes = sumByKey("offline", current);
-      const totalCombinedMinutes = totalOnlineMinutes + totalOfflineMinutes;
-
-      const totalOnlineFormatted = formatTime(totalOnlineMinutes);
-      const totalOfflineFormatted = formatTime(totalOfflineMinutes);
-      const totalFormatted = formatTime(totalCombinedMinutes);
-      this.state = {
-        totoalOnline: {
-          value: totalOnlineFormatted
-        },
-        totoalOffline: {
-          value: totalOfflineFormatted
-        }
-      }
     },
     getData() {
       this.loading = true;

@@ -172,5 +172,5 @@ export const calculatePackageDistribution = (totalWeightInGrams = 0, from) => {
 };
 
 export const fixedQuantity = (num) => Number(num / 1000).toFixed(2);
-export const fixed5Quantity = (num) => Number(num / 1000).toFixed(5);
+export const fixed5Quantity = (num) => Number(num / 1000).toFixed(4);
 export const fixed4Quantity = (num) => Number(num / 1000).toFixed(4);

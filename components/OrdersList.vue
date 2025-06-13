@@ -355,98 +355,76 @@ export default {
       } else this.orderStatusQuery = `&status=${newVal}`;
       this.getData();
     },
-    getData() {
+    async getData() {
       this.loading = true;
-      this.$axios({
-        url: `/api/v1/order?deleted=false${this.orderStatusQuery}${this.defaultQuery}`,
-        method: "get",
-      })
-        .then((response) => {
-          this.loading = false;
-          if (response.data.status) {
-            this.allList = response.data.data;
-            // Filter to show only orders within original selected range
-            const originalStart = new Date(this.originalStart);
-            const originalEnd = new Date(this.originalEnd);
-            originalStart.setHours(0, 0, 0, 0);
-            originalEnd.setHours(23, 59, 59, 999);
+      try {
+        const requests = [
+          this.$axios.get(`/api/v1/order?deleted=false${this.orderStatusQuery}${this.defaultQuery}`)
+        ];
 
-            this.list = this.allList.filter(order => {
-              const createdAt = new Date(order.createdAt);
-              return createdAt >= originalStart && createdAt <= originalEnd;
-            });
-            // Filter data for the previous same-sized range
-            const previousStart = new Date(originalStart);
-            previousStart.setDate(originalStart.getDate() - (originalEnd - originalStart) / (1000 * 60 * 60 * 24));
+        if (this.driverId) {
+          requests.push(
+            this.$axios.post(`/api/v1/order/get-driver-history?driver=${this.driverId}`, {
+              start: moment(this.start).format("YYYY-MM-DD"),
+              end: moment(this.end).format("YYYY-MM-DD"),
+            })
+          );
+        }
 
-            const previousEnd = new Date(originalStart);
-            previousEnd.setDate(originalStart.getDate() - 1);
+        // Run both API calls in parallel
+        const [orderRes, historyRes] = await Promise.all(requests);
 
-            previousStart.setHours(0, 0, 0, 0);
-            previousEnd.setHours(23, 59, 59, 999);
-            const previousPeriodOrders = this.allList.filter(order => {
-              const createdAt = new Date(order.createdAt);
-              return createdAt >= previousStart && createdAt <= previousEnd;
-            });
-            this.$emit('order-lists', { current: this.list, prev: previousPeriodOrders, all: this.allList, });
-            this.getOrderHistory()
-          } else if (response.data.message)
-            this.$root.Notification.error(response.data.message);
-        })
-        .catch((e) => {
-          this.loading = false;
-          if (e?.response?.data?.message)
-            this.$root.Notification.error(e.response.data.message);
-        });
-    },
-    getOrderHistory() {
-      if (this.driverId) {
-        const payload = {
-          start: moment(new Date(this.start)).format("YYYY-MM-DD"),
-          end: moment(new Date(this.end)).format("YYYY-MM-DD"),
+        // Process order list
+        this.allList = orderRes?.data?.status ? orderRes.data.data : [];
+
+        // Process driver history (if present)
+        this.historyAllList = historyRes?.data?.status
+          ? historyRes.data.data?.history || []
+          : [];
+
+        const filterByRange = (list, start, end) => {
+          return list.filter((item) => {
+            const createdAt = new Date(item.createdAt);
+            return createdAt >= start && createdAt <= end;
+          });
         };
 
-        this.$axios
-          .post(`/api/v1/order/get-driver-history?driver=${this.driverId}`, payload)
-          .then((response) => {
-            if (response.data.status) {
-              this.historyAllList = response.data.data;
-              const originalStart = new Date(this.originalStart);
-              const originalEnd = new Date(this.originalEnd);
-              originalStart.setHours(0, 0, 0, 0);
-              originalEnd.setHours(23, 59, 59, 999);
-              this.historyList = this.historyAllList?.history.filter(order => {
-                const createdAt = new Date(order.createdAt);
-                return createdAt >= originalStart && createdAt <= originalEnd;
-              });
-              // Filter data for the previous same-sized range
-              const previousStart = new Date(originalStart);
-              previousStart.setDate(originalStart.getDate() - (originalEnd - originalStart) / (1000 * 60 * 60 * 24));
+        const originalStart = new Date(this.originalStart);
+        const originalEnd = new Date(this.originalEnd);
+        originalStart.setHours(0, 0, 0, 0);
+        originalEnd.setHours(23, 59, 59, 999);
 
-              const previousEnd = new Date(originalStart);
-              previousEnd.setDate(originalStart.getDate() - 1);
+        const daysDiff = (originalEnd - originalStart) / (1000 * 60 * 60 * 24);
+        const prevStart = new Date(originalStart);
+        const prevEnd = new Date(originalStart);
+        prevStart.setDate(prevStart.getDate() - daysDiff);
+        prevStart.setHours(0, 0, 0, 0);
+        prevEnd.setDate(prevEnd.getDate() - 1);
+        prevEnd.setHours(23, 59, 59, 999);
 
-              previousStart.setHours(0, 0, 0, 0);
-              previousEnd.setHours(23, 59, 59, 999);
-              const previousPeriodOrders = this.historyAllList?.history.filter(order => {
-                const createdAt = new Date(order.createdAt);
-                return createdAt >= previousStart && createdAt <= previousEnd;
-              });
+        // Filter lists
+        this.list = filterByRange(this.allList, originalStart, originalEnd);
+        const previousOrders = filterByRange(this.allList, prevStart, prevEnd);
 
-              this.$emit('order-history', { current: this.historyList, prev: previousPeriodOrders, all: this.historyAllList, })
+        this.historyList = filterByRange(this.historyAllList, originalStart, originalEnd);
+        const previousHistory = filterByRange(this.historyAllList, prevStart, prevEnd);
 
-              // this.$emit("order-history", response.data.data);
-            } else {
-              this.$root.Notification.error(response.data.message);
-            }
-          })
-          .catch((error) => {
-            this.$root.Notification.error(
-              error?.response?.data?.message || "Error fetching history."
-            );
-          });
+        this.$emit('order-lists', {
+          order: {
+            current: this.list,
+            all: this.allList,
+            prev: previousOrders,
+          },
+          history: { current: this.historyList, all: this.historyAllList, prev: previousHistory, }
+        });
+
+      } catch (e) {
+        this.$root.Notification.error(e?.response?.data?.message || "Something went wrong.");
+      } finally {
+        this.loading = false;
       }
     }
+
   },
 };
 </script>
