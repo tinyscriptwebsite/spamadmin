@@ -745,7 +745,7 @@ export default {
                 delay: filterByStatuse([EOrderStatus.PENDING_DELAY], pending).length,
                 rollOver: filterByStatuse([EOrderStatus.PENDING_ROLL_OVER], pending).length,
                 collection: filterByStatuse([EOrderStatus.PENDING_COLLECTION], pending).length,
-                reschedule: filterByStatuse([EOrderStatus.RESCHEDULE], pending).length,
+                reschedule: filterByStatuse([EOrderStatus.RESCHEDULE], this.list).length,
                 growth: pendingGrowth
               },
               inProgress: {
