@@ -1,6 +1,7 @@
 <template>
     <div>
-        <a @click="open" class="btn-blue-1 d-inline-block me-1 white--text">Reschedule</a>
+        <a @click="open" v-if="orderData?.status?.includes('PENDING')"
+            class="btn-blue-1 d-inline-block me-1 white--text">Reschedule</a>
 
         <v-dialog v-model="dialog" max-width="500">
             <v-card>
@@ -29,6 +30,9 @@ export default {
             type: String,
             default: '',
         },
+        orderData: {
+            type: Object,
+        },
     },
     data() {
         return {
@@ -39,6 +43,7 @@ export default {
         };
     },
     methods: {
+
         open() {
             this.dialog = true;
         },
@@ -53,6 +58,9 @@ export default {
             })
                 .then((response) => {
                     if (response.data.status) {
+                        this.$root.Notification.success("Rescheduled successfully!");
+                        this.$emit("rescheduleDate", response.data.deliveryDate);
+                        this.dialog = false;
                     } else if (response.data.message)
                         this.$root.Notification.error(response.data.message);
                 })

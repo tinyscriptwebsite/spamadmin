@@ -22,9 +22,16 @@
       <div class="row">
         <div class="col-md-6">
           <div class="form-group mb-3">
-            <label class="fw-medium opacity-50 mb-1" for="">Dispatcher Name</label>
+            <label class="fw-medium opacity-50 mb-1" for="">Dispatcher First Name</label>
             <input required v-model="body.fullName" type="text" class="form-control shadow-none"
               placeholder="Enter full name" />
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="form-group mb-3">
+            <label class="fw-medium opacity-50 mb-1" for="">Dispatcher Last Name</label>
+            <input required v-model="body.lastName" type="text" class="form-control shadow-none"
+              placeholder="Enter last name" />
           </div>
         </div>
         <div class="col-md-6">
@@ -41,15 +48,7 @@
               placeholder="Enter your number" inputmode="numeric" />
           </div>
         </div>
-        <div class="col-md-6">
-          <div class="form-group mb-3">
-            <label class="fw-medium opacity-50 mb-1" for="">Email Address</label>
-            <input type="email" required v-model="body.email" class="form-control shadow-none"
-              placeholder="Enter your email address" inputmode="email" />
-          </div>
-        </div>
-
-        <div class="col-md-6">
+        <div class="col-md-12">
           <div class="form-group mb-3">
             <label class="fw-medium opacity-50 mb-1" for="">Home Address</label>
 
@@ -58,6 +57,13 @@
                 body.address = e;
               }
             " />
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="form-group mb-3">
+            <label class="fw-medium opacity-50 mb-1" for="">Email Address</label>
+            <input type="email" required v-model="body.email" class="form-control shadow-none"
+              placeholder="Enter your email address" inputmode="email" />
           </div>
         </div>
         <div class="col-md-6">
@@ -710,6 +716,7 @@ export default {
       },
       body: {
         fullName: "",
+        lastName: "",
         address: "",
         city: "",
         province: "",

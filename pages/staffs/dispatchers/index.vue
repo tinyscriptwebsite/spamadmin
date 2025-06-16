@@ -1,7 +1,7 @@
 <template>
   <div class="row">
     <div class="d-flex align-center justify-space-between mb-3">
-      <datepicker-component />
+      <datepicker-component @update="afterUpdateDate" />
       <add-dispatcher @update="afterAddNewOne" />
     </div>
     <!-- <div class="row gx-3 row-cols-lg-5">
@@ -166,52 +166,24 @@
         <div class="cc-header-1 row align-items-center">
           <div class="cc-header-1-col col-6">
             <div class="form-group position-relative search-input-group h-100">
-              <input
-                type="text"
-                class="form-control shadow-none search-input h-100"
-                placeholder="Search..."
-                id="to-search"
-                v-model="search"
-              />
-              <img
-                src="/images/Icon-search.svg"
-                width="15"
-                height="16"
-                alt="🔍"
-                class="search-input-icon"
-              />
+              <input type="text" class="form-control shadow-none search-input h-100" placeholder="Search..."
+                id="to-search" v-model="search" />
+              <img src="/images/Icon-search.svg" width="15" height="16" alt="🔍" class="search-input-icon" />
             </div>
           </div>
           <div class="cc-header-1-col col-6">
             <v-card outlined rounded="lg" class="pa-1">
-              <v-tabs
-                v-model="querySwitch"
-                hide-slider
-                fixed-tabs
-                :show-arrows="false"
-                height="38"
-                active-class="blue white--text rounded-lg"
-                class="primary--text"
-              >
+              <v-tabs v-model="querySwitch" hide-slider fixed-tabs :show-arrows="false" height="38"
+                active-class="blue white--text rounded-lg" class="primary--text">
                 <v-tab v-for="item in tabs" :key="item">{{ item }}</v-tab>
               </v-tabs>
             </v-card>
           </div>
         </div>
 
-        <v-data-table
-          :headers="headers"
-          hide-default-footer
-          :items="list"
-          :items-per-page="20"
-          :mobile-breakpoint="0"
-          class="elevation-0"
-          :search="search"
-          :page.sync="page"
-          :loading="loading"
-          item-key="_id"
-          @page-count="pageCount = $event"
-        >
+        <v-data-table :headers="headers" hide-default-footer :items="list" :items-per-page="20" :mobile-breakpoint="0"
+          class="elevation-0" :search="search" :page.sync="page" :loading="loading" item-key="_id"
+          @page-count="pageCount = $event">
           <template #[`item.workingArea`]="{ item }">
             <div>
               <span class="font-weight-bold grey--text">{{
@@ -222,30 +194,21 @@
           </template>
           <template #[`item.fullName`]="{ item }">
             <div>
-              <span class="font-weight-bold black--text">{{ item.fullName }}</span
-              ><br />
+              <span class="font-weight-bold black--text">{{ item.fullName }}</span><br />
               {{ item.phone }}
             </div>
           </template>
           <template #[`item.status`]="{ item }">
             <div>
-              <span
-                v-if="!item.hasAccess"
-                :class="{
-                  badge: true,
-                  'badge-red-1': !item.hasAccess,
-                }"
-                >Suspended</span
-              >
-              <span
-                v-else
-                :class="{
-                  badge: true,
-                  'badge-green-1': item.isLive,
-                  'badge-red-1': !item.isLive,
-                }"
-                >{{ item.isLive ? "Available" : "Unavailable" }}</span
-              >
+              <span v-if="!item.hasAccess" :class="{
+                badge: true,
+                'badge-red-1': !item.hasAccess,
+              }">Suspended</span>
+              <span v-else :class="{
+                badge: true,
+                'badge-green-1': item.isLive,
+                'badge-red-1': !item.isLive,
+              }">{{ item.isLive ? "Available" : "Unavailable" }}</span>
             </div>
           </template>
           <template #[`item.createdAt`]="{ item }">
@@ -265,27 +228,15 @@
           </template>
           <template #[`item.actions`]="{ item }">
             <div class="list-actions">
-              <nuxt-link
-                :to="`/staffs/drivers/details/${item._id}`"
-                class="list-action-1"
-                title="View"
-                ><i class="fas fa-eye"></i
-              ></nuxt-link>
+              <nuxt-link :to="`/staffs/drivers/details/${item._id}`" class="list-action-1" title="View"><i
+                  class="fas fa-eye"></i></nuxt-link>
               <delete-dispatcher :id="item._id" @update="getData" />
             </div>
           </template>
         </v-data-table>
         <div class="d-flex align-center justify-end">
-          <v-pagination
-            v-model="page"
-            class="elevation-0"
-            color="primary"
-            circle
-            total-visible="5"
-            prev-icon="mdi-menu-left"
-            next-icon="mdi-menu-right"
-            :length="pageCount"
-          ></v-pagination>
+          <v-pagination v-model="page" class="elevation-0" color="primary" circle total-visible="5"
+            prev-icon="mdi-menu-left" next-icon="mdi-menu-right" :length="pageCount"></v-pagination>
         </div>
       </v-card>
     </div>
@@ -295,6 +246,7 @@
 <script>
 import DeleteClient from "~/components/DeleteClient.vue";
 import DeleteDispatcher from "~/components/DeleteDispatcher.vue";
+import { growthColor } from "~/utils/utils";
 export default {
   components: { DeleteClient, DeleteDispatcher },
   layout: "dashboard",
@@ -314,6 +266,36 @@ export default {
       query: "",
       search: "",
       loading: false,
+      state: {
+        totalSalary: {
+          value: 0,
+          growth: "",
+          timeline: []
+        },
+        totalOrders: {
+          value: 0,
+          growth: "",
+          timeline: []
+        },
+        totalSoldAmount: {
+          value: 0,
+          growth: "",
+          timeline: []
+        },
+        productSoldQty: {
+          value: 0,
+          growth: "",
+          timeline: []
+        },
+        TotalUnpaidCollection: {
+          value: 0,
+          timeline: []
+        },
+        AddedProduct: {
+          value: 0,
+          timeline: []
+        },
+      },
       list: [],
       renderTable: 1,
       page: 1,
@@ -416,9 +398,9 @@ export default {
       ],
     };
   },
-  created() {
-    this.getData();
-  },
+  // created() {
+  //   this.getData();
+  // },
   watch: {
     querySwitch(newVal) {
       switch (newVal) {
@@ -442,6 +424,32 @@ export default {
     },
   },
   methods: {
+    getGrowthColor(value) {
+      return growthColor(value);
+    },
+    afterUpdateDate(selectedDate) {
+      const end = new Date(selectedDate.end);
+      const originalStart = new Date(selectedDate.start);
+
+      // Save original range for later filtering
+      this.originalStart = new Date(originalStart);
+      this.originalEnd = new Date(end);
+      // Calculate duration (in days)
+      const durationInMs = end - originalStart;
+      const durationInDays = Math.ceil(durationInMs / (1000 * 60 * 60 * 24));
+
+      // Set 3x range
+      const newStart = new Date(end);
+      newStart.setDate(end.getDate() - durationInDays * 3);
+
+      newStart.setHours(0, 0, 0, 0);
+      end.setHours(23, 59, 59, 999);
+
+      this.start = newStart;
+      this.end = end;
+      this.getData();
+    },
+
     afterAddNewOne() {
       this.getData();
     },
@@ -450,7 +458,7 @@ export default {
       this.renderTable += 1;
       this.loading = true;
       this.$axios({
-        url: `/api/v1/customer/dispatcher?page=${this.page}&limit=${this.limit}&deleted=false${this.query}`,
+        url: `/api/v1/customer/dispatcher?page=${this.page}&limit=${this.limit}&deleted=false${this.query}&createdAt[gte]=${this.start}&createdAt[lte]=${this.end}`,
         method: "get",
       })
         .then((response) => {

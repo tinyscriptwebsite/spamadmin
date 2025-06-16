@@ -209,7 +209,7 @@
                 <chat-with-person v-if="data?.driver" :orderId="data?._id" :name="data?.driver.fullName" />
 
                 <complaint :defaultQuery="`?order=${data?._id}`" />
-                <RescheduleOrder :id="data?._id" />
+                <RescheduleOrder :id="data?._id" :orderData="data" @rescheduleDate="onRescheduleDate" />
                 <assign-for-collection :orderId="data?.orderId" :order="data" />
                 <create-complaint :driver="data?.driver?._id" :creator="data?.creator?._id" :client="data?.client?._id"
                   :currentDriverName="data?.driver?.fullName" :orderId="data?.orderId" :order="data?._id" />
@@ -299,6 +299,13 @@
                         <span class="dt-column-title" role="button">Order Created</span><span
                           class="dt-column-order"></span>
                       </th>
+                      <th v-if="data?.deliveryDate" data-dt-column="5" rowspan="1" colspan="1"
+                        class="dt-orderable-asc dt-orderable-desc" aria-label="Reschedule Order: Activate to sort"
+                        tabindex="0">
+                        <span class="dt-column-title" role="button">Reschedule Order</span><span
+                          class="dt-column-order"></span>
+                      </th>
+
                       <th data-dt-column="6" rowspan="1" colspan="1" class="dt-orderable-asc dt-orderable-desc"
                         aria-label="ETA: Activate to sort" tabindex="0">
                         <span class="dt-column-title" role="button">ETA</span><span class="dt-column-order"></span>
@@ -329,6 +336,9 @@
                       <td>
                         {{ new Date(data?.createdAt).toDateString("ca") }} <br />
                         {{ $timeAgo.format(new Date(data?.createdAt)) }}
+                      </td>
+                      <td v-if="data?.deliveryDate">
+                        {{ new Date(data?.deliveryDate).toDateString("ca") }} <br />
                       </td>
                       <td>Approximate Arrival<br />{{ data.expectedDeliveryTime ? formatTime(data.expectedDeliveryTime)
                         : "To be calculate" }}</td>
@@ -572,6 +582,9 @@ export default {
     this.loadData();
   },
   methods: {
+    onRescheduleDate(newDate) {
+      this.data.deliveryDate = newDate; 
+    },
     formatTime(time, format) {
       if (format) {
         return moment(time).format(format);
