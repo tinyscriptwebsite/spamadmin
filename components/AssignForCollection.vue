@@ -2,6 +2,8 @@
     <v-dialog v-model="dialog" max-width="750">
         <template v-slot:activator="{ on, attrs }">
             <a v-bind="attrs" v-on="on" class="btn-blue-1 d-inline-block me-1 white--text">Assign Collection</a>
+            <!-- <a v-bind="attrs" v-on="on" v-if="order?.status?.includes('COLLECTION')"
+                class="btn-blue-1 d-inline-block me-1 white--text">Assign Collection</a> -->
         </template>
         <v-card class="pa-4">
             <div class="modal-content">
@@ -30,6 +32,8 @@
                         <div class="input-group">
                             <span class="input-group-text opacity-75 fw-medium p-0 bg-transparent border-0 pe-2">Paying
                                 Collection:</span>
+
+                            <span class="input-group-text rounded fw-medium">$</span>
                             <input type="text" class="form-control rounded fw-medium" v-model="body.payingCollection" />
                         </div>
                     </div>
@@ -70,12 +74,12 @@ export default {
             dialog: false,
             loading: false,
             body: {
-                payingCollection: 0,
+                payingCollection: 0
             },
         };
     },
     mounted() {
-        console.log(this.order);
+        console.log("order", this.order);
     },
     watch: {
         order(newValue) {
@@ -85,9 +89,27 @@ export default {
     methods: {
         submit() {
             this.loading = true;
-            this.body.order = this.order;
+            this.body.client = this.order?.client?._id;
+            this.body.driver = this.order?.driver?._id;
+            this.body._id = this.order?._id;
+            this.body.product = this.order?.product?._id;
+            this.body.package = this.order?.package?.map(pkg => pkg.name);
+            this.body.isCollection = true,
+                this.body.clientDocument = {
+                    fullName: this.order?.client?.fullName,
+                    address: this.order?.client?.address,
+                    city: this.order?.client?.city,
+                    province: this.order?.client?.province,
+                    country: this.order?.client?.country,
+                    postalCode: this.order?.client?.postalCode,
+                    phone: this.order?.client?.phone,
+                    lastName: this.order?.client?.fullName
+                };
+
+
             this.$axios({
-                url: `/api/v1/complaint`,
+                // url: `/api/v1/complaint`,
+                url: `/api/v1/order`,
                 method: "post",
                 data: this.body,
             })
