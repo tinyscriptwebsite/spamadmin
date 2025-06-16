@@ -308,15 +308,14 @@
               <div>
                 {{ item.product?.name }}
                 <br />
-                {{ item.orderQuantity.toFixed(5) }} gm
+                {{ item.orderQuantity.toFixed(4) }} gm
               </div>
             </template>
             <template #[`item.createdAt`]="{ item }">
               {{ new Date(item.createdAt).toDateString() }} <br />
-              <!-- {{ $timeAgo.format(new Date(item.updatedAt)) }} -->
             </template>
             <template #[`item.orderQuantity`]="{ item }">
-              {{ item.orderQuantity.toFixed(5) }} gm
+              {{ item.orderQuantity.toFixed(4) }} gm
             </template>
             <template #[`item.orderId`]="{ item }">
               <div class="dt-type-numeric dtr-control">
@@ -774,7 +773,7 @@ export default {
                 )
               },
               orderAmount: {
-                value: sumByKey("orderAmount"),
+                value: sumByKey("orderAmount", this.list),
                 timeline: dateWiseOrders.map((dateWiseOrder) => {
                   return {
                     first: dateWiseOrder.date, second: `$${dateWiseOrder.orders.reduce((total, order) => total + order.orderAmount, 0)}`, details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.client.fullName} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName}`, second: `$${order.orderAmount}` } })
@@ -783,7 +782,7 @@ export default {
                 )
               },
               receivedAmount: {
-                value: sumByKey("receivedAmount"),
+                value: sumByKey("receivedAmount", this.list.filter((order) => order.status.includes("DELIVERED"))),
                 timeline: dateWiseRecieveAmount.map((dateWiseOrder) => {
                   return {
                     first: dateWiseOrder.date, second: `$${dateWiseOrder.orders.reduce((total, order) => total + order.receivedAmount, 0)}`,
@@ -793,7 +792,7 @@ export default {
                 )
               },
               collectionAmount: {
-                value: sumByKey("unpaidCollection"),
+                value: sumByKey("unpaidCollection", this.list),
                 timeline: dateWiseOrders.map((dateWiseOrder) => {
                   return {
                     first: dateWiseOrder.date, second: `$${dateWiseOrder.orders.reduce((total, order) => total + order.unpaidCollection, 0)}`, details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.client.fullName} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName}`, second: `$${order.unpaidCollection}` } })

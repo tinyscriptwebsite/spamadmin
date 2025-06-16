@@ -39,7 +39,7 @@
             <div class="form-group">
               <label class="fw-semibold" for="">Last Name</label>
               <input v-model="client.lastName" type="text" class="form-control shadow-none"
-                placeholder="Enter Full Name" />
+                placeholder="Enter Last Name" />
             </div>
           </div>
           <div class="col-md-6">
@@ -59,24 +59,19 @@
                   (e) => {
                     client.address = e;
                   }
-                " />
+                " @updateT="afterUpdateT" />
             </div>
           </div>
           <div class="col-md-6" v-else>
             <div class="form-group">
               <label class="fw-semibold">Home Address</label>
               <!-- Dynamically switch input type -->
-              <component :is="isCollection ? 'input' : 'auto-complete-google'" v-bind="isCollection ? {
+              <component :is="isCollection && 'input'" v-bind="isCollection && {
                 type: 'text',
                 class: 'form-control shadow-none',
                 placeholder: 'Enter Home address',
                 value: client.address,
                 onInput: e => client.address = e
-              } : {
-                id: 'address',
-                defaultValue: client.address,
-                placeholder: 'Enter Home address',
-                onUpdate: e => client.address = e
               }" />
             </div>
           </div>
@@ -131,30 +126,6 @@
               </select>
             </div>
           </div>
-
-          <!-- <div class="col-md-6">
-            <div class="form-group">
-              <label class="fw-semibold" for="">Country</label>
-              <select v-model="client.country" class="form-control select-control-1 shadow-none" name="country"
-                id="countries">
-                <option value="">Select Country</option>
-                <option v-for="country in countries" :key="country.code" :value="country.code">
-                  {{ country.name }}
-                </option>
-              </select>
-            </div>
-          </div>
-          <div class="col-md-6">
-            <div class="form-group">
-              <label class="fw-semibold" for="">Province</label>
-              <select v-model="client.province" class="form-control select-control-1 shadow-none" name="province"
-                id="province1">
-                <option v-for="province in proviances" :key="province.state_code" :value="province.state_code">
-                  {{ province.name }}
-                </option>
-              </select>
-            </div>
-          </div> -->
         </form>
         <v-row>
           <v-col cols="12" sm="6">
@@ -176,8 +147,7 @@
 
 <script>
 import { orderProvinces, countriesList } from '../utils/tyeps';
-import ClinetAndOrderSuggest from './ClinetAndOrderSuggest.vue';
-
+import _ from 'lodash';
 export default {
   data() {
     return {
@@ -186,10 +156,20 @@ export default {
       driverSuggestKey: 1,
       proviances: [],
       countries: [],
+      products: [],
       isCollection: false,
+      isFetchingPostalData: false,
+      postalCodeDebounce: null, // Add this line
+      fields: {
+        type: Array,
+        default() {
+          return [];
+        },
+      },
       order: null,
       client: {
         fullName: undefined,
+        lastName: undefined, // Add this if missing
         address: "",
         city: undefined,
         province: undefined,
@@ -197,19 +177,149 @@ export default {
         postalCode: "",
         phone: undefined,
       },
+      selectedProduct: [], // Add these if missing
+      selectedPackage: null,
       driver: undefined,
       clientId: undefined,
     };
   },
-  mounted() {
+  created() {
     this.countries = countriesList;
   },
   watch: {
     "client.country"(newVal) {
       this.proviances = orderProvinces.filter((province) => province.country_code === newVal);
-    }
+    },
+    "client.postalCode": {
+      handler(newVal, oldVal) {
+        if (newVal === oldVal) return;
+        // Only trigger if:
+        // 1. Not a collection order
+        // 2. Postal code has changed
+        // 3. Postal code meets minimum length for the country
+        if (!this.isCollection && newVal && this.shouldFetchPostalCode(newVal)) {
+          this.debouncedFetchPostalData(newVal);
+        }
+      },
+      immediate: false
+    },
   },
   methods: {
+    // Determine if we should fetch based on postal code length rules
+    shouldFetchPostalCode(postalCode) {
+      // Basic length checks for different countries
+      if (!postalCode) return false;
+
+      // Canada postal codes are 6 characters (A1A 1A1 format)
+      if (/^[A-Za-z]\d[A-Za-z][ -]?\d[A-Za-z]\d$/.test(postalCode)) return true;
+
+      // US ZIP codes are 5 or 5+4 digits
+      if (/^\d{5}(-\d{4})?$/.test(postalCode)) return true;
+
+      // UK postcodes have variable formats
+      if (/^[A-Z]{1,2}\d[A-Z\d]? \d[A-Z]{2}$/i.test(postalCode)) return true;
+
+      // For other countries, at least 3 characters
+      return postalCode.length >= 3;
+    },
+
+    // Debounced version of the fetch function
+    debouncedFetchPostalData: _.debounce(function (postalCode) {
+      this.fetchPostalCodeData(postalCode);
+    }, 500),
+
+    async fetchPostalCodeData(postalCode) {
+      if (this.isCollection || !postalCode) return;
+
+      this.isFetchingPostalData = true;
+
+      try {
+        const geocoder = new google.maps.Geocoder();
+        const response = await new Promise((resolve, reject) => {
+          geocoder.geocode({ address: postalCode }, (results, status) => {
+            if (status === 'OK') resolve(results);
+            else reject(status);
+          });
+        });
+
+        if (response && response.length > 0) {
+          this.processGeocodeResponse(response[0]);
+        }
+      } catch (error) {
+        console.error('Geocoding error:', error);
+      } finally {
+        this.isFetchingPostalData = false;
+      }
+    },
+
+    processGeocodeResponse(result) {
+      const addressComponents = result.address_components;
+
+      // Helper function to find address component
+      const getComponent = (types) => {
+        const component = addressComponents.find(comp =>
+          types.some(type => comp.types.includes(type))
+        );
+        return component ? component.long_name : '';
+      };
+
+      // Set city
+      this.client.city = getComponent(['locality', 'sublocality', 'administrative_area_level_2', 'postal_town']);
+
+      // Set postal code (in case the API corrected it)
+      this.client.postalCode = getComponent(['postal_code']);
+
+      // Set country
+      const countryName = getComponent(['country']);
+      if (countryName) {
+        const country = this.countries.find(c =>
+          c.name.toLowerCase() === countryName.toLowerCase()
+        );
+        if (country) {
+          this.client.country = country.code;
+
+          // Update provinces list for the selected country
+          this.proviances = orderProvinces.filter(
+            province => province.country_code === country.code
+          );
+        }
+      }
+
+      // Set province/state based on country
+      if (this.client.country) {
+        const provinceName = getComponent([
+          'administrative_area_level_1',
+          'administrative_area_level_2'
+        ]);
+
+        if (this.client.country === 'CA') {
+          // For Canada, find by state code (e.g., "ON")
+          const province = this.proviances.find(p =>
+            p.state_code === provinceName ||
+            p.name === provinceName
+          );
+          if (province) this.client.province = province.state_code;
+        } else {
+          // For other countries, use the name
+          const province = this.proviances.find(p =>
+            p.name === provinceName ||
+            p.state_code === provinceName
+          );
+          if (province) this.client.province = province.state_code || province.name;
+        }
+      }
+
+      // Set address
+      if (result.formatted_address) {
+        this.client.address = result.formatted_address;
+      }
+    },
+    afterUpdateT(e) {
+      this.client.city = e.city;
+      this.client.postalCode = e.postalCode;
+      this.client.country = this.countries.find((country) => country.name === e.country)?.code;
+      this.client.province = this.proviances.find((province) => province.name === e.province)?.state_code;
+    },
     onOrderSelected({ order }) {
       if (!order) return;
       this.order = order
@@ -246,7 +356,6 @@ export default {
         this.client.phone = event?.customer?.phone;
       }
     },
-
     onClientSelected({ client }) {
       if (client) {
         this.clientId = client._id;

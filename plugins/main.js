@@ -1,9 +1,11 @@
 import Vue from "vue";
-// import Notifications from "vue-notification";
-import VueApexCharts from 'vue-apexcharts';
-// Vue.use(Notifications);
-Vue.use(VueApexCharts)
-Vue.component('apexchart', VueApexCharts);
+import VueApexCharts from "vue-apexcharts";
+
+// Register ApexCharts component globally
+Vue.use(VueApexCharts);
+Vue.component("apexchart", VueApexCharts);
+
+// Optional mixin placeholder (currently empty)
 Vue.mixin({
   methods: {},
 });

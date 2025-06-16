@@ -59,7 +59,7 @@
                                 <tr v-for="(item, index) in topProducts" :key="index">
                                     <td class='text-start'>{{ item.name }}</td>
                                     <td class='text-start'>{{ item.timestamp }}</td>
-                                    <td class='text-start'>{{ (item.totalStock / 1000).toFixed(5) }}kg</td>
+                                    <td class='text-start'>{{ (item.totalStock / 1000).toFixed(4) }}kg</td>
                                 </tr>
                             </tbody>
                         </table>

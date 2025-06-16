@@ -60,20 +60,31 @@ export default {
 
       const autocompleteAddress = new google.maps.places.Autocomplete(inputField, {
         language: "en",
-        componentRestrictions: { country: "ca" },
+        componentRestrictions: { country: ["ca", "in"] },
       });
       // console.log(autocompleteAddress);
       autocompleteAddress.setFields(this.fields);
 
       autocompleteAddress.addListener("place_changed", () => {
         const place = autocompleteAddress.getPlace();
-        // // console.log(place);
+        const addressComponents = place.address_components;
+
+        const getComponent = (type) =>
+          addressComponents.find((comp) => comp.types.includes(type))?.long_name || "";
+
+        const city = getComponent("locality") || getComponent("sublocality");
+        const province = getComponent("administrative_area_level_1");
+        const country = getComponent("country");
+        const postalCode = getComponent("postal_code");
+
         if (place && place.formatted_address) this.text = place.formatted_address;
-        // console.log(place);
         this.$emit("updateT", {
           name: place.name,
           address: place.formatted_address,
-          city: place.vicinity,
+          postalCode,
+          city,
+          province,
+          country,
           location: {
             type: "Point",
             coordinates: [place.geometry.location.lng(), place.geometry.location.lat()],
