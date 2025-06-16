@@ -6,7 +6,6 @@ const _WEBSITE_ADDRESS = "http://localhost:4555";
 // const _WEBSITE_ADDRESS = "https://spamadmin.cloud";
 const _APP_NAME = "SPAM FOLDER";
 const googleAPIKey = "AIzaSyBoobvW3DjKS-BszqdrBsNi3YQ2B-UMcCQ";
-// const googleAPIKey = "AIzaSyCcDsDO0X78kTx_r3_oPP05p8Z8I6KK_lw";
 
 export default {
   ssr: false,
