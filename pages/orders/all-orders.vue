@@ -188,7 +188,7 @@
                   <p class="card-header-text-1 fw-medium text-dark text-decoration-underline">Order Quantity</p>
                 </div>
                 <div class="col-5 ps-2 text-end">
-                  <p class="card-header-text-2 fw-bold">{{ (state.orderQuantity.value / 1000).toFixed(5) }}kg</p>
+                  <p class="card-header-text-2 fw-bold">{{ (state.orderQuantity.value) }}</p>
                 </div>
               </div>
             </div>
@@ -382,7 +382,7 @@
 </template>
 
 <script>
-import { calculateGrowth, cancelledStatuses, deliveredStatuses, filterByStatuse, fixed5Quantity, groupArrayByDate, growthColor, inProgressStatuses, pendingStatuses } from '~/utils/utils';
+import { calculateGrowth, cancelledStatuses, deliveredStatuses, filterByStatuse, fixed5Quantity, formatWeight, groupArrayByDate, growthColor, inProgressStatuses, pendingStatuses } from '~/utils/utils';
 import { EOrderStatus } from "~/utils/tyeps";
 import moment from 'moment';
 
@@ -681,7 +681,8 @@ export default {
             });
             const sumByKey = (key) =>
               this.list.reduce((total, order) => total + (order[key] || 0), 0);
-
+            const orderqty = sumByKey("orderQuantity")
+            console.log("test12", orderqty, formatWeight(orderqty))
             // --- Helper methods ---
             const dateWiseOrders = groupArrayByDate(this.list)
             const deliveredRecieveAmount = filterByStatuse(deliveredStatuses, this.list)
@@ -763,11 +764,11 @@ export default {
                 growth: cancelledGrowth
               },
               orderQuantity: {
-                value: sumByKey("orderQuantity"),
+                value: formatWeight(orderqty),
                 timeline: dateWiseOrders.map((dateWiseOrder) => {
                   return {
-                    first: dateWiseOrder.date, second: `${fixed5Quantity(dateWiseOrder.orders.reduce((total, order) => total + order.orderQuantity, 0))}kg`,
-                    details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.product.name} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${fixed5Quantity(order.orderQuantity)}kg` } })
+                    first: dateWiseOrder.date, second: `${formatWeight(dateWiseOrder.orders.reduce((total, order) => total + order.orderQuantity, 0).toFixed(2))}`,
+                    details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.product.name} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${formatWeight(order.orderQuantity)}` } })
                   }
                 }
                 )
@@ -805,7 +806,7 @@ export default {
                 timeline: rollOverDateWiseOrders.map((dateWiseOrder) => {
                   dateWiseOrder.orders = dateWiseOrder.orders.filter((order) => order.rollOver)
                   return {
-                    first: dateWiseOrder.date, second: `${fixed5Quantity(dateWiseOrder.orders.reduce((total, order) => total + order.orderQuantity, 0))}kg`, details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.product.name} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${order.orderQuantity}kg` } })
+                    first: dateWiseOrder.date, second: `${formatWeight(dateWiseOrder.orders.reduce((total, order) => total + order.orderQuantity, 0).toFixed(2))}`, details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.product.name} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${formatWeight(order.orderQuantity)}` } })
                   }
                 }
                 )
@@ -814,7 +815,7 @@ export default {
                 value: complaints,
                 timeline: complaintDateWiseOrders.map((dateWiseOrder) => {
                   return {
-                    first: dateWiseOrder.date, second: `${dateWiseOrder.orders.reduce((total, order) => total + order.orderQuantity, 0)}kg`, details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.product.name} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${order.orderQuantity}kg` } })
+                    first: dateWiseOrder.date, second: `${formatWeight(dateWiseOrder.orders.reduce((total, order) => total + order.orderQuantity, 0).toFixed(2))}`, details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.product.name} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${formatWeight(order.orderQuantity)}` } })
                   }
                 }
                 )

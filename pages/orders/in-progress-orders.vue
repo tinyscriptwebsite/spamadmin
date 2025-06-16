@@ -227,7 +227,7 @@
 <script>
 import moment from 'moment';
 import { EOrderStatus } from '~/utils/tyeps';
-import { calculateGrowth, filterByStatuse, groupArrayByDate, growthColor } from '~/utils/utils';
+import { calculateGrowth, filterByStatuse, formatWeight, groupArrayByDate, growthColor } from '~/utils/utils';
 
 export default {
   layout: "dashboard",
@@ -518,8 +518,8 @@ export default {
                 growth: inProgressGrowth,
                 timeline: dateWiseInProgress.map((pendingOrder) => {
                   return {
-                    first: pendingOrder.date, second: `${pendingOrder.orders.reduce((total, order) => total + order.orderQuantity, 0) / 1000}kg`,
-                    details: pendingOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.product.name} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${order.orderQuantity / 1000}kg` } })
+                    first: pendingOrder.date, second: `${formatWeight(pendingOrder.orders.reduce((total, order) => total + order.orderQuantity, 0).toFixed(2))}`,
+                    details: pendingOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.product.name} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${formatWeight(order.orderQuantity)}` } })
                   }
                 }
                 )
@@ -529,8 +529,8 @@ export default {
                 growth: deleyGrowth,
                 timeline: dateWiseDelay.map((pendingOrder) => {
                   return {
-                    first: pendingOrder.date, second: `${pendingOrder.orders.reduce((total, order) => total + order.orderQuantity, 0) / 1000}kg`,
-                    details: pendingOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.product.name} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${order.orderQuantity / 1000}kg` } })
+                    first: pendingOrder.date, second: `${formatWeight(pendingOrder.orders.reduce((total, order) => total + order.orderQuantity, 0).toFixed(2))}`,
+                    details: pendingOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.product.name} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${formatWeight(order.orderQuantity)}` } })
                   }
                 }
                 )
@@ -540,8 +540,8 @@ export default {
                 growth: collectionGrowth,
                 timeline: dateWiseCollection.map((pendingOrder) => {
                   return {
-                    first: pendingOrder.date, second: `${pendingOrder.orders.reduce((total, order) => total + order.orderQuantity, 0) / 1000}kg`,
-                    details: pendingOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.product.name} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${order.orderQuantity / 1000}kg` } })
+                    first: pendingOrder.date, second: `${formatWeight(pendingOrder.orders.reduce((total, order) => total + order.orderQuantity, 0).toFixed(2))}`,
+                    details: pendingOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.product.name} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${formatWeight(order.orderQuantity)}` } })
                   }
                 }
                 )
@@ -552,8 +552,8 @@ export default {
                 timeline: dateWiseRollOver.map((pendingOrder) => {
                   console.log(pendingOrder)
                   return {
-                    first: pendingOrder.date, second: `${pendingOrder.orders.reduce((total, order) => total + order.orderQuantity, 0) / 1000}kg`,
-                    details: pendingOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.product.name} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${order.orderQuantity / 1000}kg` } })
+                    first: pendingOrder.date, second: `${formatWeight(pendingOrder.orders.reduce((total, order) => total + order.orderQuantity, 0).toFixed(2))}`,
+                    details: pendingOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.product.name} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${formatWeight(order.orderQuantity)}` } })
                   }
                 }
                 )

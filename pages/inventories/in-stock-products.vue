@@ -20,9 +20,8 @@
                   class="text-link-1 opacity-75 border-0 mb-0 d-flex align-items-center">
                   <i class="fas fa-triangle-exclamation me-1"></i>
                   Low Stock Alert:
-                  {{
-                    (item.lowStockAlert / 1000) < 1 ? Math.floor(item.lowStockAlert) + 'g' : Math.floor(item.lowStockAlert
-                      / 1000) + 'kg' }} </router-link>
+                  {{ formatWeight(item.lowStockAlert) }}
+                </router-link>
               </div>
             </div>
 
@@ -32,9 +31,7 @@
               <img :src="`/images/inventory-icon-${getStatusColor(item.status).image}.webp`" width="40" height="40"
                 alt="Product F" class="d-block mw-100 h-auto" />
               <p class="title-1 ms-3" :style="{ color: getStatusColor(item.status).color }">
-                {{
-                  (item.totalStock / 1000) < 1 ? Math.floor(item.totalStock) + 'g' : Math.floor(item.totalStock / 1000)
-                    + 'kg' }} </p>
+                {{ formatWeight(item.totalStock) }} </p>
             </div>
           </div>
           <div class="card-body-1 row mt-0">
@@ -117,6 +114,8 @@
 </template>
 
 <script>
+import { formatWeight } from '~/utils/utils';
+
 
 export default {
   layout: 'dashboard',
@@ -242,6 +241,7 @@ export default {
     };
   },
   methods: {
+    formatWeight,
     afterUpdateDate(selectedDate) {
       this.date = selectedDate;
       const end = new Date(selectedDate.end);

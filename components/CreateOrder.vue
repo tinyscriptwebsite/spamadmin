@@ -212,7 +212,6 @@ export default {
   methods: {
     onOrderSelected({ order }) {
       if (!order) return;
-      console.log("order,", order.product)
       this.order = order
       this.selectedProduct = order.product._id
       this.selectedPackage = order.package;
@@ -274,16 +273,6 @@ export default {
         this.clientId = undefined;
       }
     },
-    // onOrderSelected({ order }) {
-    //   this.afterSelectPackage({
-    //     product: order.product,
-    //     package: order.packages, // assuming 'packages' is an array of full objects
-    //   });
-    //   // this.selectedPackage = e.package;
-    //   this.selectedProduct = order.product.name;
-    //   console.log("Order selected:", order);
-    //   // this.selectedOrder = order;
-    // },
     submit() {
       this.loading = true;
       const body = {
