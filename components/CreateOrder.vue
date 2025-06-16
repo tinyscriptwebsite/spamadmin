@@ -51,7 +51,7 @@
               </div>
             </div>
           </div>
-          <!-- <div class="col-md-6">
+          <div class="col-md-6" v-if="!isCollection">
             <div class="form-group">
               <label class="fw-semibold" for="">Home Address</label>
               <auto-complete-google id="address" :defaultValue="client.address" placeholder="Enter Home address"
@@ -61,18 +61,17 @@
                   }
                 " />
             </div>
-          </div> -->
-          <div class="col-md-6">
+          </div>
+          <div class="col-md-6" v-else>
             <div class="form-group">
               <label class="fw-semibold">Home Address</label>
-
               <!-- Dynamically switch input type -->
               <component :is="isCollection ? 'input' : 'auto-complete-google'" v-bind="isCollection ? {
                 type: 'text',
                 class: 'form-control shadow-none',
                 placeholder: 'Enter Home address',
                 value: client.address,
-                onInput: e => client.address = e.target.value
+                onInput: e => client.address = e
               } : {
                 id: 'address',
                 defaultValue: client.address,
