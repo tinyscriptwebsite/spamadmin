@@ -129,7 +129,15 @@
         </form>
         <v-row>
           <v-col cols="12" sm="6">
-            <add-order-product-info @update="afterSelectPackage" :isCollection='isCollection' :order="order" />
+            <p class="co-title-2">Products</p>
+            <!-- <add-order-product-info @update="afterSelectPackage" :isCollection='isCollection' :order="order" /> -->
+            <div v-for="(entry, index) in productEntries" :key="index" class="mb-4">
+              <add-order-product-info :ref="`productEntry_${index}`" @update="(data) => updateProductEntry(index, data)"
+                @remove="() => removeProductEntry(index)" :isCollection="isCollection" :order="order"
+                :showRemove="productEntries.length > 1" />
+            </div>
+            <v-btn class="btn-blue-1 blue white--text" @click="addProductEntry" :loading="loading" large depressed><i
+                class="fas fa-save me-1"></i>Add Product</v-btn>
           </v-col>
           <v-col cols="12" sm="6">
             <ClinetAndOrderSuggest v-if="isCollection" :fullName="client.fullName" :lastName="client.lastName"
@@ -178,7 +186,7 @@ export default {
         phone: undefined,
       },
       selectedProduct: [], // Add these if missing
-      selectedPackage: null,
+      productEntries: [],
       driver: undefined,
       clientId: undefined,
     };
@@ -205,6 +213,35 @@ export default {
     },
   },
   methods: {
+    addProductEntry() {
+      this.productEntries.push({
+        order: null,
+        product: null,
+        package: null
+      });
+    },
+    removeProductEntry(index) {
+      this.productEntries.splice(index, 1);
+      this.updateSelectedProducts();
+    },
+    updateProductEntry(index, data) {
+      this.productEntries[index] = {
+        ...this.productEntries[index],
+        ...data
+      };
+      console.log(this.productEntries)
+      this.updateSelectedProducts();
+    },
+
+    updateSelectedProducts() {
+      this.selectedProduct = this.productEntries
+        .filter(entry => entry.product && entry.package)
+        .map(entry => ({
+          product: entry.product,
+          package: entry.package
+        }));
+    },
+
     // Determine if we should fetch based on postal code length rules
     shouldFetchPostalCode(postalCode) {
       // Basic length checks for different countries

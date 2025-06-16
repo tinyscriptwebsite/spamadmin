@@ -1,6 +1,5 @@
 <template>
   <div>
-    <p class="co-title-2">Products</p>
     <v-row>
       <v-col cols="12" sm="6">
         <v-select v-model="selectedProducts" label="Products" :items="products" outlined class="rounded-lg mt-3"
@@ -19,6 +18,15 @@
           }"></v-select>
       </v-col>
     </v-row>
+ <v-btn 
+      v-if="showRemove"
+      @click="$emit('remove')"
+      color="error"
+      small
+      class="mt-2"
+    >
+      <i class="fas fa-trash me-1"></i> Remove
+    </v-btn>
 
     <!-- <add-new-package v-if="selectedProducts" :id="selectedProducts" @update="afterCreateNewPackage" /> -->
   </div>
@@ -37,6 +45,10 @@ export default {
       type: Boolean,
       default: false,
     },
+     showRemove: {
+      type: Boolean,
+      default: false
+    }
   },
   data() {
     return {

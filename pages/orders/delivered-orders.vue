@@ -125,9 +125,9 @@
             </template>
             <template #[`item.product`]="{ item }">
               <div>
-                {{ item.product?.name }}
+                {{ item.product?.map((p) => p.name).join(", ") }}
                 <br />
-                {{ item.orderQuantity.toFixed(4) }} gm
+                {{ item.orderQuantity }} gm
               </div>
             </template>
             <template #[`item.createdAt`]="{ item }">
@@ -135,7 +135,7 @@
               <!-- {{ $timeAgo.format(new Date(item.updatedAt)) }} -->
             </template>
             <template #[`item.orderQuantity`]="{ item }">
-              {{ item.orderQuantity.toFixed(4) }} gm
+              {{ item.orderQuantity }} gm
             </template>
             <template #[`item.orderId`]="{ item }">
               <div class="dt-type-numeric dtr-control">
