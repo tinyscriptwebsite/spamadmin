@@ -126,7 +126,7 @@
             {{ Number(item.lowStockAlert / 1000).toFixed(3) }} kg
           </template>
           <template #[`item.totalStock`]="{ item }">
-            {{ Number(item.totalStock / 1000).toFixed(5) }} kg
+            {{ Number(item.totalStock / 1000).toFixed(4) }} kg
           </template>
           <template #[`item.status`]="{ item }">
             <span v-if="item?.status === 'IN_STOCK'" class="badge badge-green-1">In Stock</span>

@@ -253,7 +253,7 @@ import { ref } from 'vue';
 import ReusableAnalytics from '~/components/ReusableAnalytics.vue';
 import Timeline from '~/components/Timeline.vue';
 import Timeline2 from '~/components/Timeline2.vue';
-import { calculateGrowth, deliveredStatuses, filterByStatuse, fixed5Quantity, groupArrayByDate, growthColor } from '~/utils/utils';
+import { calculateGrowth, deliveredStatuses, filterByStatuse, fixed4Quantity, groupArrayByDate, growthColor } from '~/utils/utils';
 
 export default {
   components: { Timeline2 },
@@ -579,7 +579,7 @@ export default {
               )
             },
             totalProductQuantity: {
-              value: fixed5Quantity(ProductQuantity),
+              value: fixed4Quantity(ProductQuantity),
               growth: ProductQuantityGrowth,
               timeline: dateWiseOrdersProductQuantity.map((dateWiseOrder) => {
                 //  console.log("dateWiseOrders", dateWiseOrder)

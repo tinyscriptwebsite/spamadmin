@@ -113,9 +113,10 @@ export default {
 
   // Plugins to run before rendering page: https://go.nuxtjs.dev/config-plugins
   plugins: [
-    "@/plugins/time-ago",
-    "@/plugins/main",
-    "@/plugins/google-maps.js",
+    "~/plugins/time-ago",
+    "~/plugins/main",
+    "~/plugins/google-maps.js",
+    "~/plugins/lodash.js",
     // { src: "@/plugins/jquery-daterangepicker.js", mode: "client" },
   ],
   css: [

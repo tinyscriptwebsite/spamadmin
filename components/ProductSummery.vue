@@ -129,7 +129,7 @@
 
 <script>
 import InventoryReport from "~/components/InventoryReport.vue";
-import { calculateGrowth, fixed5Quantity, fixedQuantity, groupArrayByDate, growthColor } from "~/utils/utils";
+import { calculateGrowth, fixed4Quantity, fixedQuantity, groupArrayByDate, growthColor } from "~/utils/utils";
 import moment from "moment";
 
 export default {
@@ -287,7 +287,7 @@ export default {
                                 )
                             },
                             purchasedQuantity: {
-                                value: fixed5Quantity(purchasedQuantityValue),
+                                value: fixed4Quantity(purchasedQuantityValue),
                                 growth: purchasedQuantityGrowth,
                                 timeline: dateWiseInventorys.map((dateWiseinevory) => {
                                     return {
@@ -302,19 +302,19 @@ export default {
                                 growth: soldCostGrowth,
                                 timeline: dateWiseOrders.map((dateWiseOrder) => {
                                     return {
-                                        first: dateWiseOrder.date, second: `$${dateWiseOrder.orders.reduce((total, order) => total + order.receivedAmount, 0)} (qty: ${fixed5Quantity(dateWiseOrder.orders.reduce((total, order) => total + order.orderQuantity, 0))}kg)`,
-                                        details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.client.fullName} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName}`, second: `$${order.receivedAmount} (qty: ${fixed5Quantity(order.orderQuantity)}kg)` } })
+                                        first: dateWiseOrder.date, second: `$${dateWiseOrder.orders.reduce((total, order) => total + order.receivedAmount, 0)} (qty: ${fixed4Quantity(dateWiseOrder.orders.reduce((total, order) => total + order.orderQuantity, 0))}kg)`,
+                                        details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.client.fullName} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName}`, second: `$${order.receivedAmount} (qty: ${fixed4Quantity(order.orderQuantity)}kg)` } })
                                     }
                                 }
                                 )
                             },
                             SoldQuantity: {
-                                value: fixed5Quantity(soldQuantityValue),
+                                value: fixed4Quantity(soldQuantityValue),
                                 growth: soldQuantityGrowth,
                                 timeline: dateWiseOrders.map((dateWiseOrder) => {
                                     return {
-                                        first: dateWiseOrder.date, second: `${fixed5Quantity(dateWiseOrder.orders.reduce((total, order) => total + order.orderQuantity, 0))} kg (cost: $${dateWiseOrder.orders.reduce((total, order) => total + order.receivedAmount, 0)})`,
-                                        details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.client.fullName} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName}`, second: `${fixed5Quantity(order.orderQuantity)} kg (cost: $${order.receivedAmount})` } })
+                                        first: dateWiseOrder.date, second: `${fixed4Quantity(dateWiseOrder.orders.reduce((total, order) => total + order.orderQuantity, 0))} kg (cost: $${dateWiseOrder.orders.reduce((total, order) => total + order.receivedAmount, 0)})`,
+                                        details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.client.fullName} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName}`, second: `${fixed4Quantity(order.orderQuantity)} kg (cost: $${order.receivedAmount})` } })
                                     }
                                 }
                                 )

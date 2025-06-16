@@ -37,7 +37,7 @@
           <div class="col-md-4 mb-3">
             <div class="card rounded-4 p-3">
               <p class="card-header-text-1 mb-1">Total Stock</p>
-              <p class="title-1">{{ (inventory?.totalStock / 1000).toFixed(5) }} kg</p>
+              <p class="title-1">{{ (inventory?.totalStock / 1000).toFixed(4) }} kg</p>
             </div>
           </div>
           <div class="col-md-4 mb-3">

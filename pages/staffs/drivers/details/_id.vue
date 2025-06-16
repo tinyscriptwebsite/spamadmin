@@ -1211,7 +1211,7 @@ import moment from "moment";
 import { ref } from "vue";
 import ReusableAnalytics from "~/components/ReusableAnalytics.vue";
 import Timeline2 from "~/components/Timeline2.vue";
-import { calculateGrowth, cancelledStatuses, deliveredStatuses, filterByStatuse, fixed4Quantity, fixed5Quantity, groupArrayByDate, growthColor, inProgressStatuses, pendingStatuses, sumByKey } from "~/utils/utils";
+import { calculateGrowth, cancelledStatuses, deliveredStatuses, filterByStatuse, fixed4Quantity, groupArrayByDate, growthColor, inProgressStatuses, pendingStatuses, sumByKey } from "~/utils/utils";
 
 export default {
   components: { Timeline2 },
@@ -1674,14 +1674,14 @@ export default {
           )
         },
         averageDeliveriesDay: {
-          value: fixed5Quantity(avgDeliveriesPerDay),
+          value: fixed4Quantity(avgDeliveriesPerDay),
           growth: avgDeliveriesPerDayGrowth,
           timeline: dateWisRecieveCollection?.map(day => ({
             first: day.date,
-            second: `${fixed5Quantity(day.orders.reduce((sum, order) => sum + (order.totalDeliveries || 0), 0) / dayDifference)}`,
+            second: `${fixed4Quantity(day.orders.reduce((sum, order) => sum + (order.totalDeliveries || 0), 0) / dayDifference)}`,
             details: day.orders.map(order => ({
               first: `${order.orderId}. Deliverd by ${order.driver.fullName}, at ${moment(order.createdAt).format("hh:mma")}`,
-              second: `${fixed5Quantity(order.totalDeliveries / dayDifference) || 0}`
+              second: `${fixed4Quantity(order.totalDeliveries / dayDifference) || 0}`
             }))
           }))
         },
@@ -1828,7 +1828,7 @@ export default {
       this.customValue1 = ` ($${Receivable}) `;
       this.customValue2 = ` ($${unpaidCollection}) `;
       this.customValue3 = ` ($${recieveCollection}) `;
-      this.customValue4 = ` (${fixed5Quantity(avgDeliveriesPerDay)}) `;
+      this.customValue4 = ` (${fixed4Quantity(avgDeliveriesPerDay)}) `;
       this.customValue5 = ` (${productSold})Kg`,
 
         this.ddperformance1options.xaxis.categories = categories

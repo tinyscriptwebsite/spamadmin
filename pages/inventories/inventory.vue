@@ -255,7 +255,7 @@
               {{ Number(item?.lowStockAlert).toFixed(3)/ 1000 }} kg
             </template>
             <template #[`item.added`]="{ item }">
-              {{ Number(item?.addStock).toFixed(5)/ 1000 }} kg
+              {{ Number(item?.addStock).toFixed(4)/ 1000 }} kg
             </template>
             <!-- <template #[`item.product`]="{ item }">
               <v-btn
