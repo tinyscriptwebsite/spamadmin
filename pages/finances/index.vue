@@ -296,7 +296,7 @@
 <script>
 import { ref } from 'vue';
 import Timeline2 from '~/components/Timeline2.vue';
-import { calculateGrowth, deliveredStatuses, filterByStatuse, groupArrayByDate, growthColor } from '~/utils/utils';
+import { calculateGrowth, deliveredStatuses, filterByStatuse, groupArrayByDate, growthColor, productName } from '~/utils/utils';
 
 export default {
   components: { Timeline2 },
@@ -722,7 +722,7 @@ export default {
                   second: `$${dateWiseOrder.orders.reduce((sum, order) => sum + (order.stockCost || 0), 0)} (qty: ${dateWiseOrder.orders.reduce((sum, order) => sum + (order.addStock || 0), 0)} kg)`,
                   details: dateWiseOrder.orders.map((order) => {
                     return {
-                      first: ` ${order.product.name} - at ${moment(order.createdAt).format("hh:mma")} by ${order.creator.fullName} `, second: `$${order.stockCost || 0
+                      first: ` ${productName(order.product)} - at ${moment(order.createdAt).format("hh:mma")} by ${order.creator.fullName} `, second: `$${order.stockCost || 0
                         } (qty: $${order.addStock || 0} kg)`
                     }
                   })
@@ -742,7 +742,7 @@ export default {
                   }, 0)}`,
                   details: dateWiseOrder.orders.map((order) => {
                     return {
-                      first: ` ${order.product.name} - at ${moment(order.createdAt).format("hh:mma")} by ${order.creator.fullName} `, second: `$${order.receivedAmount || 0
+                      first: ` ${productName(order.product)} - at ${moment(order.createdAt).format("hh:mma")} by ${order.creator.fullName} `, second: `$${order.receivedAmount || 0
                         }`
                     }
                   })
@@ -781,7 +781,7 @@ export default {
                   second: `${dateWiseOrder.orders.reduce((sum, order) => sum + (order.addStock || 0), 0)} kg(cost: $${dateWiseOrder.orders.reduce((sum, order) => sum + (order.stockCost || 0), 0).toLocaleString()})`,
                   details: dateWiseOrder.orders.map((order) => {
                     return {
-                      first: ` ${order.product.name} - at ${moment(order.createdAt).format("hh:mma")} by ${order.creator.fullName} `, second: `${order.addStock || 0
+                      first: ` ${productName(order.product)} - at ${moment(order.createdAt).format("hh:mma")} by ${order.creator.fullName} `, second: `${order.addStock || 0
                         } kg(cost: $${order.stockCost || 0})`
                     }
                   })
@@ -901,7 +901,7 @@ export default {
           const dateWisePurchasedQuantityChart = getChartSeriesData(categories, dateWisePurchased, "addStock")
           const dateWiseSoldCostChart = getChartSeriesData(categories, dateWiseSold, "receivedAmount")
           const dateWisesoldQuantityChart = getChartSeriesData(categories, dateWiseSold, "orderQuantity")
-          
+
           const dateWiseExpensesChart = getChartSeriesData(categories, dateWiseTotalExpenses, "stockCost")
 
 

@@ -183,5 +183,5 @@ export const formatWeight = (weight) => {
 };
 
 export const productName = (products) => {
-  return products?.map((p) => p.name).join(", ") || "N/A";
+  return products?.map((p) => p.name).join(", ") || "Collection";
 };

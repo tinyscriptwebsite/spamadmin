@@ -583,7 +583,7 @@ export default {
   },
   methods: {
     onRescheduleDate(newDate) {
-      this.data.deliveryDate = newDate; 
+      this.data.deliveryDate = newDate;
     },
     formatTime(time, format) {
       if (format) {
@@ -623,7 +623,7 @@ export default {
         const isCancelled = item?.status?.includes("CANCELLED");
         return {
           ...item,
-          name: item?.product.name,
+          name: item?.product.name.map(value => value.name).join(", "),
           cancelledCount: isCancelled ? 1 : 0
         }
       })

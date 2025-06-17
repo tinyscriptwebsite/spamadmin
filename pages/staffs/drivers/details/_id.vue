@@ -1208,7 +1208,7 @@ import moment from "moment";
 import { ref } from "vue";
 import ReusableAnalytics from "~/components/ReusableAnalytics.vue";
 import Timeline2 from "~/components/Timeline2.vue";
-import { calculateGrowth, cancelledStatuses, deliveredStatuses, filterByStatuse, fixed4Quantity, groupArrayByDate, growthColor, inProgressStatuses, pendingStatuses, sumByKey } from "~/utils/utils";
+import { calculateGrowth, cancelledStatuses, deliveredStatuses, filterByStatuse, fixed4Quantity, groupArrayByDate, growthColor, inProgressStatuses, pendingStatuses, sumByKey, productName } from "~/utils/utils";
 
 export default {
   components: { Timeline2 },
@@ -1690,7 +1690,7 @@ export default {
               first: dateWiseOrder.date, second: `${fixed4Quantity(dateWiseOrder.orders.reduce((total, order) => total + order.product.soldQuantity, 0))}kg`,
               details: dateWiseOrder.orders.map((order) => {
                 return {
-                  first: `#${order.orderId} - ${order.product.name} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName}`, second: `${fixed4Quantity(order.product.
+                  first: `#${order.orderId} - ${productName(order.product)} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName}`, second: `${fixed4Quantity(order.product.
                     soldQuantity)}kg`
                 }
               })
@@ -1716,7 +1716,7 @@ export default {
               first: day.date,
               second: `${day.orders.reduce((total, order) => total + order.orderQuantity, 0)}kg`,
               details: day.orders.map((order) => ({
-                first: `#${order.orderId} - ${order.product.name} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName}`,
+                first: `#${order.orderId} - ${productName(order.product)} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName}`,
                 second: `${order.orderQuantity}kg`
               }))
             };
@@ -1750,7 +1750,7 @@ export default {
           timeline: dateWiseRollOver.map((dateWiseOrder) => {
             dateWiseOrder.orders = dateWiseOrder.orders.filter((order) => order.rollOver)
             return {
-              first: dateWiseOrder.date, second: `$${dateWiseOrder.orders.reduce((total, order) => total + order.orderAmount, 0)}`, details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.product.name} - at ${moment(order.createdAt).format("hh:mma")}`, second: `$${order.orderAmount}` } })
+              first: dateWiseOrder.date, second: `$${dateWiseOrder.orders.reduce((total, order) => total + order.orderAmount, 0)}`, details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${productName(order.product)} - at ${moment(order.createdAt).format("hh:mma")}`, second: `$${order.orderAmount}` } })
             }
           }
           )

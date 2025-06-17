@@ -22,7 +22,7 @@
             <span class="card-header-text-1 text-black">
               In-Progress
             </span>
-            <span>{{ state.inProgress.value || 0 }}</span>
+            <span>{{ state.inProgress?.value || 0 }}</span>
           </p>
           <p class="mt-0 d-flex justify-content-between my-1">
             <span class="card-header-text-1 text-black">
@@ -66,7 +66,7 @@
             <span class="card-header-text-1 text-black">
               Pending
             </span>
-            <span>{{ state.pending.value || 0 }}</span>
+            <span>{{ state.pending?.value || 0 }}</span>
           </p>
           <p class="mt-0 d-flex justify-content-between my-1">
             <span class="card-header-text-1 text-black">
@@ -166,6 +166,12 @@
             </span>
             <span>{{ state.cancle.dispatcher || 0 }}</span>
           </p>
+          <p class="mt-0 d-flex justify-content-between my-1">
+            <span class="card-header-text-1 text-black">
+              By System
+            </span>
+            <span>{{ state.cancle.system || 0 }}</span>
+          </p>
           <div class="card-body-1 row">
             <div class="col-6">
               <router-link to="/orders/cancelled-orders" class="text-link-1 opacity-75">
@@ -179,7 +185,7 @@
         </div>
       </div>
       <div class="col-2 mb-3">
-        <Timeline title="Order Quantity" :items="state.orderQuantity.timeline">
+        <Timeline title="Order Quantity" :items="state.orderQuantity?.timeline || []">
           <template #trigger="{ openDrawer }">
             <div @click="openDrawer" class="card rounded-4 p-3 cursor-pointer ao-analytics-opener"
               data-id="#oq-timeline">
@@ -188,7 +194,7 @@
                   <p class="card-header-text-1 fw-medium text-dark text-decoration-underline">Order Quantity</p>
                 </div>
                 <div class="col-5 ps-2 text-end">
-                  <p class="card-header-text-2 fw-bold">{{ (state.orderQuantity.value) }}</p>
+                  <p class="card-header-text-2 fw-bold">{{ (state.orderQuantity?.value) }}</p>
                 </div>
               </div>
             </div>
@@ -196,7 +202,7 @@
         </Timeline>
       </div>
       <div class="col-2 mb-3">
-        <Timeline title="Order Amount" :items="state.orderAmount.timeline">
+        <Timeline title="Order Amount" :items="state.orderAmount?.timeline || []">
           <template #trigger="{ openDrawer }">
             <div @click="openDrawer" class="card rounded-4 p-3 cursor-pointer ao-analytics-opener"
               data-id="#oq-timeline">
@@ -205,7 +211,7 @@
                   <p class="card-header-text-1 fw-medium text-dark text-decoration-underline">Order Amount</p>
                 </div>
                 <div class="col-5 ps-2 text-end">
-                  <p class="card-header-text-2 fw-bold">${{ state.orderAmount.value }}</p>
+                  <p class="card-header-text-2 fw-bold">${{ state.orderAmount?.value }}</p>
                 </div>
               </div>
             </div>
@@ -213,7 +219,7 @@
         </Timeline>
       </div>
       <div class="col-2 mb-3">
-        <Timeline title="Received Amount" :items="state.receivedAmount.timeline">
+        <Timeline title="Received Amount" :items="state.receivedAmount?.timeline || []">
           <template #trigger="{ openDrawer }">
             <div @click="openDrawer" class="card rounded-4 p-3 cursor-pointer ao-analytics-opener"
               data-id="#oq-timeline">
@@ -222,7 +228,7 @@
                   <p class="card-header-text-1 fw-medium text-dark text-decoration-underline">Received Amount</p>
                 </div>
                 <div class="col-5 ps-2 text-end">
-                  <p class="card-header-text-2 fw-bold">${{ state.receivedAmount.value }}</p>
+                  <p class="card-header-text-2 fw-bold">${{ state.receivedAmount?.value }}</p>
                 </div>
               </div>
             </div>
@@ -230,7 +236,7 @@
         </Timeline>
       </div>
       <div class="col-2 mb-3">
-        <Timeline title="Collection Amount" :items="state.collectionAmount.timeline">
+        <Timeline title="Collection Amount" :items="state.collectionAmount?.timeline || []">
           <template #trigger="{ openDrawer }">
             <div @click="openDrawer" class="card rounded-4 p-3 cursor-pointer ao-analytics-opener"
               data-id="#oq-timeline">
@@ -239,7 +245,7 @@
                   <p class="card-header-text-1 fw-medium text-dark text-decoration-underline">Collection Amount</p>
                 </div>
                 <div class="col-5 ps-2 text-end">
-                  <p class="card-header-text-2 fw-bold">${{ state.collectionAmount.value }}</p>
+                  <p class="card-header-text-2 fw-bold">${{ state.collectionAmount?.value }}</p>
                 </div>
               </div>
             </div>
@@ -247,7 +253,7 @@
         </Timeline>
       </div>
       <div class="col-2 mb-3">
-        <Timeline title="Roll-Over" :items="state.rollOverAmount.timeline">
+        <Timeline title="Roll-Over" :items="state.rollOverAmount?.timeline || []">
           <template #trigger="{ openDrawer }">
             <div @click="openDrawer" class="card rounded-4 p-3 cursor-pointer ao-analytics-opener"
               data-id="#oq-timeline">
@@ -256,7 +262,7 @@
                   <p class="card-header-text-1 fw-medium text-dark text-decoration-underline">Roll-Over Amount</p>
                 </div>
                 <div class="col-5 ps-2 text-end">
-                  <p class="card-header-text-2 fw-bold">${{ state.rollOverAmount.value }}</p>
+                  <p class="card-header-text-2 fw-bold">${{ state.rollOverAmount?.value }}</p>
                 </div>
               </div>
             </div>
@@ -264,7 +270,7 @@
         </Timeline>
       </div>
       <div class="col-2 mb-3">
-        <Timeline title="Complaints" :items="state.complaints.timeline">
+        <Timeline title="Complaints" :items="state.complaints?.timeline || []">
           <template #trigger="{ openDrawer }">
             <div @click="openDrawer" class="card rounded-4 p-3 cursor-pointer ao-analytics-opener"
               data-id="#oq-timeline">
@@ -273,7 +279,7 @@
                   <p class="card-header-text-1 fw-medium text-dark text-decoration-underline">Complaints</p>
                 </div>
                 <div class="col-5 ps-2 text-end">
-                  <p class="card-header-text-2 fw-bold">{{ state.complaints.value }}</p>
+                  <p class="card-header-text-2 fw-bold">{{ state.complaints?.value }}</p>
                 </div>
               </div>
             </div>
@@ -404,6 +410,7 @@ export default {
       state: {
         delivered: {
           onTime: 0,
+          value: 0,
           delay: 0,
           rollOver: 0,
           growth: "",
@@ -685,7 +692,7 @@ export default {
             const dateWiseOrders = groupArrayByDate(this.list)
             const deliveredRecieveAmount = filterByStatuse(deliveredStatuses, this.list)
             const dateWiseRecieveAmount = groupArrayByDate(deliveredRecieveAmount)
-
+            const deliveredAmountForReceive = dateWiseRecieveAmount.reduce((total, order) => total + order.receivedAmount, 0)
             let rollOverDateWiseOrders = groupArrayByDate(this.list)
               .map(({ date, orders }) => {
                 const rollOverOrders = orders.filter(order => order.rollOver);
@@ -710,7 +717,6 @@ export default {
             const pending = filterByStatuse(pendingStatuses, this.list);
             const inProgress = filterByStatuse(inProgressStatuses, this.list);
             const cancle = filterByStatuse(cancelledStatuses, this.list);
-
             const deliveredPrevious = filterByStatuse(deliveredStatuses, previousPeriodOrders).length;
             const pendingPrevious = filterByStatuse(pendingStatuses, previousPeriodOrders).length;
             const inProgressPrevious = filterByStatuse(inProgressStatuses, previousPeriodOrders).length;
@@ -732,6 +738,9 @@ export default {
             const complaints = this.list.filter(
               (order) => order.hasComplaint
             ).length
+
+
+
             this.state = {
               delivered: {
                 onTime: filterByStatuse([EOrderStatus.DELIVERED_ON_TIME], delivered).length,
@@ -758,14 +767,14 @@ export default {
                 client: filterByStatuse([EOrderStatus.CANCELLED_BY_CLIENT], cancle).length,
                 driver: filterByStatuse([EOrderStatus.CANCELLED_BY_DRIVER], cancle).length,
                 dispatcher: filterByStatuse([EOrderStatus.CANCELLED_BY_DISPATCHER], cancle).length,
-                admin: filterByStatuse([EOrderStatus.CANCELLED_BY_SYSTEM], cancle).length,
+                system: filterByStatuse([EOrderStatus.CANCELLED_BY_SYSTEM], cancle).length,
                 growth: cancelledGrowth
               },
               orderQuantity: {
                 value: formatWeight(orderqty),
                 timeline: dateWiseOrders.map((dateWiseOrder) => {
                   return {
-                    first: dateWiseOrder.date, second: `${formatWeight(dateWiseOrder.orders.reduce((total, order) => total + order.orderQuantity, 0).toFixed(2))}`,
+                    first: dateWiseOrder.date, second: `${formatWeight(dateWiseOrder.orders.reduce((total, order) => total + order.orderQuantity, 0))}`,
                     details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${productName(order.product)} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${formatWeight(order.orderQuantity)}` } })
                   }
                 }
@@ -781,7 +790,7 @@ export default {
                 )
               },
               receivedAmount: {
-                value: sumByKey("receivedAmount", this.list.filter((order) => order.status.includes("DELIVERED"))),
+                value: sumByKey("receivedAmount", delivered),
                 timeline: dateWiseRecieveAmount.map((dateWiseOrder) => {
                   return {
                     first: dateWiseOrder.date, second: `$${dateWiseOrder.orders.reduce((total, order) => total + order.receivedAmount, 0)}`,
@@ -804,7 +813,7 @@ export default {
                 timeline: rollOverDateWiseOrders.map((dateWiseOrder) => {
                   dateWiseOrder.orders = dateWiseOrder.orders.filter((order) => order.rollOver)
                   return {
-                    first: dateWiseOrder.date, second: `${formatWeight(dateWiseOrder.orders.reduce((total, order) => total + order.orderQuantity, 0).toFixed(2))}`, details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${productName(order.product)} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${formatWeight(order.orderQuantity)}` } })
+                    first: dateWiseOrder.date, second: `${formatWeight(dateWiseOrder.orders.reduce((total, order) => total + order.orderQuantity, 0))}`, details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${productName(order.product)} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${formatWeight(order.orderQuantity)}` } })
                   }
                 }
                 )
@@ -813,7 +822,7 @@ export default {
                 value: complaints,
                 timeline: complaintDateWiseOrders.map((dateWiseOrder) => {
                   return {
-                    first: dateWiseOrder.date, second: `${formatWeight(dateWiseOrder.orders.reduce((total, order) => total + order.orderQuantity, 0).toFixed(2))}`, details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${productName(order.product)} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${formatWeight(order.orderQuantity)}` } })
+                    first: dateWiseOrder.date, second: `${formatWeight(dateWiseOrder.orders.reduce((total, order) => total + order.orderQuantity, 0))}`, details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${productName(order.product)} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${formatWeight(order.orderQuantity)}` } })
                   }
                 }
                 )

@@ -283,7 +283,7 @@ export default {
         const isCancelled = item?.status?.includes("CANCELLED");
         return {
           ...item,
-          name: item?.product.name,
+          name: item?.product.name.map(value => value.name).join(", "),
           cancelledCount: isCancelled ? 1 : 0,
           orderCount: 1,
           totalSpending: (item.unpaidCollection || 0) + (item.paidCollection || 0),

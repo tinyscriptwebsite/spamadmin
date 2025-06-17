@@ -291,7 +291,7 @@ export default {
             this.productslistAll = response.data.products
             this.inventoryAnalytics = response.data.products.map(product => ({
               productId: product._id,
-              productName: product.name,
+              productName: product.name.map(item => item.name).join(", "),
               inventories: product.inventories || []
             }));
 

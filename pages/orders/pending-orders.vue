@@ -155,7 +155,7 @@
             </template>
             <template #[`item.product`]="{ item }">
               <div>
-                {{ item.product?.map((p) => p.name).join(", ") }}
+                {{item.product?.map((p) => p.name).join(", ")}}
                 <br />
                 {{ item.orderQuantity }} gm
               </div>
@@ -223,7 +223,7 @@
 <script>
 import moment from 'moment';
 import { EOrderStatus } from '~/utils/tyeps';
-import { calculateGrowth, filterByStatuse, formatWeight, groupArrayByDate, growthColor } from '~/utils/utils';
+import { calculateGrowth, filterByStatuse, formatWeight, groupArrayByDate, growthColor, productName } from '~/utils/utils';
 
 export default {
   layout: "dashboard",
@@ -509,8 +509,8 @@ export default {
                 growth: pendingGrowth,
                 timeline: dateWisePending.map((pendingOrder) => {
                   return {
-                    first: pendingOrder.date, second: `${formatWeight(pendingOrder.orders.reduce((total, order) => total + order.orderQuantity, 0).toFixed(2))}`,
-                    details: pendingOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.product.name} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${formatWeight(order.orderQuantity)}` } })
+                    first: pendingOrder.date, second: `${formatWeight(pendingOrder.orders.reduce((total, order) => total + order.orderQuantity, 0))}`,
+                    details: pendingOrder.orders.map((order) => { return { first: `#${order.orderId} - ${productName(order.product)} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${formatWeight(order.orderQuantity)}` } })
                   }
                 }
                 )
@@ -520,8 +520,8 @@ export default {
                 growth: deleyGrowth,
                 timeline: dateWiseDelay.map((pendingOrder) => {
                   return {
-                    first: pendingOrder.date, second: `${formatWeight(pendingOrder.orders.reduce((total, order) => total + order.orderQuantity, 0).toFixed(2))}`,
-                    details: pendingOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.product.name} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${formatWeight(order.orderQuantity)}` } })
+                    first: pendingOrder.date, second: `${formatWeight(pendingOrder.orders.reduce((total, order) => total + order.orderQuantity, 0))}`,
+                    details: pendingOrder.orders.map((order) => { return { first: `#${order.orderId} - ${productName(order.product)} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${formatWeight(order.orderQuantity)}` } })
                   }
                 }
                 )
@@ -532,8 +532,8 @@ export default {
                 growth: collectionGrowth,
                 timeline: dateWiseCollection.map((pendingOrder) => {
                   return {
-                    first: pendingOrder.date, second: `${formatWeight(pendingOrder.orders.reduce((total, order) => total + order.orderQuantity, 0).toFixed(2))}`,
-                    details: pendingOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.product.name} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${formatWeight(order.orderQuantity)}` } })
+                    first: pendingOrder.date, second: `${formatWeight(pendingOrder.orders.reduce((total, order) => total + order.orderQuantity, 0))}`,
+                    details: pendingOrder.orders.map((order) => { return { first: `#${order.orderId} - ${productName(order.product)} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${formatWeight(order.orderQuantity)}` } })
                   }
                 }
                 )
@@ -544,8 +544,8 @@ export default {
                 growth: rollOverGrowth,
                 timeline: dateWiseRollOver.map((pendingOrder) => {
                   return {
-                    first: pendingOrder.date, second: `${formatWeight(pendingOrder.orders.reduce((total, order) => total + order.orderQuantity, 0).toFixed(2))}`,
-                    details: pendingOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.product.name} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${formatWeight(order.orderQuantity)}` } })
+                    first: pendingOrder.date, second: `${formatWeight(pendingOrder.orders.reduce((total, order) => total + order.orderQuantity, 0))}`,
+                    details: pendingOrder.orders.map((order) => { return { first: `#${order.orderId} - ${productName(order.product)} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${formatWeight(order.orderQuantity)}` } })
                   }
                 }
                 )
