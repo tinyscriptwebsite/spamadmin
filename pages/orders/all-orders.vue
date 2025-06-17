@@ -681,7 +681,6 @@ export default {
             const sumByKey = (key) =>
               this.list.reduce((total, order) => total + (order[key] || 0), 0);
             const orderqty = sumByKey("orderQuantity")
-            console.log("test12", orderqty, formatWeight(orderqty))
             // --- Helper methods ---
             const dateWiseOrders = groupArrayByDate(this.list)
             const deliveredRecieveAmount = filterByStatuse(deliveredStatuses, this.list)
