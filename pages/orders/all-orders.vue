@@ -292,8 +292,8 @@
             </div>
           </div>
           <v-data-table :headers="headers" multi-sort :page.sync="page" hide-default-footer :items="list"
-            :items-per-page="10" :mobile-breakpoint="0" class="elevation-0" :search="search" :loading="loading"
-            item-key="_id" @page-count="pageCount = $event">
+            :sort-by="['updatedAt']" :sort-desc="[true]" :items-per-page="10" :mobile-breakpoint="0" class="elevation-0"
+            :search="search" :loading="loading" item-key="_id" @page-count="pageCount = $event">
             <template #[`item.status`]="{ item }">
               <span :class="{
                 'badge badge-red-1': item.status.includes('CANCELLED'),
