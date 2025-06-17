@@ -406,7 +406,7 @@
                 </div>
               </div>
               <div class="accordion cust-acc-1" id="activityAccordion">
-                <!-- <div class="accordion-item" v-for="(item, index) in logActivitylist" :key="index">
+                <div class="accordion-item" v-for="(item, index) in logActivitylist" :key="index">
                   <div v-if="item.hasActive">
                     <button class="accordion-button shadow-none" :class="{ collapsed: index !== 0 }" type=" button"
                       data-bs-toggle="collapse" :data-bs-target="'#pq-acc-' + index"
@@ -424,7 +424,7 @@
                         <div class="accordion-body">
                           <div class="row mb-1">
                             <div class="col-9">
-                              <p class="pq-title-2">Online {{ moment(session.onlineStart).format("hh:mm A") }}</p>
+                              <p class="pq-title-2">Online {{ moment(session.startTime).format("hh:mm A") }}</p>
                             </div>
                             <div class="col-3 text-end">
                               <p class="pq-text-2 pe-3">{{ session.onlineTime }}</p>
@@ -433,7 +433,7 @@
                           <div class="row mb-1">
                             <div class="col-9">
                               <p class="pq-title-2">Offline
-                                {{ session.offlineStart && moment(session.offlineStart).format("hh:mm A") }}
+                                {{ session.endTime && moment(session.endTime).format("hh:mm A") }}
                               </p>
                             </div>
                             <div class="col-3 text-end">
@@ -441,13 +441,10 @@
                             </div>
                           </div>
                         </div>
-
-
                       </div>
-
                     </div>
                   </div>
-                </div> -->
+                </div>
               </div>
 
               <!-- <div class="accordion cust-acc-1">
