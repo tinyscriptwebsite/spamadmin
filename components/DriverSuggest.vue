@@ -70,7 +70,7 @@ export default {
       this.$emit("update", newVal);
     },
     postalCode(newVal) {
-      if (newVal !== "") this.findBestDriver();
+      if (newVal.length >= 3) this.findBestDriver();
     },
   },
   methods: {
@@ -87,12 +87,12 @@ export default {
           this.loading = false;
           if (response.data.status) {
             this.list = response.data.data;
-            setTimeout(() => {
-              if (this.list.length) {
-                this.selected = this.list[0]?._id || undefined;
-                this.$emit("update", this.list[0]?._id);
-              }
-            }, 200);
+            // setTimeout(() => {
+            if (this.list.length) {
+              this.selected = this.list[0]?._id || undefined;
+              this.$emit("update", this.list[0]?._id);
+            }
+            // );
           } else if (response.data.message) {
             this.$root.Notification.error(response.data.message);
           }
