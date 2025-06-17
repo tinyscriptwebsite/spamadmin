@@ -93,22 +93,19 @@ export default {
             this.body.driver = this.order?.driver?._id;
             this.body._id = this.order?._id;
             this.body.product = this.order?.product?._id;
-            this.body.package = this.order?.package?.map(pkg => pkg.name);
-            this.body.isCollection = true,
-                this.body.clientDocument = {
-                    fullName: this.order?.client?.fullName,
-                    address: this.order?.client?.address,
-                    city: this.order?.client?.city,
-                    province: this.order?.client?.province,
-                    country: this.order?.client?.country,
-                    postalCode: this.order?.client?.postalCode,
-                    phone: this.order?.client?.phone,
-                    lastName: this.order?.client?.fullName
-                };
+            this.body.clientDocument = {
+                fullName: this.order?.client?.fullName,
+                address: this.order?.client?.address,
+                city: this.order?.client?.city,
+                province: this.order?.client?.province,
+                country: this.order?.client?.country,
+                postalCode: this.order?.client?.postalCode,
+                phone: this.order?.client?.phone,
+                lastName: this.order?.client?.fullName
+            };
 
 
             this.$axios({
-                // url: `/api/v1/complaint`,
                 url: `/api/v1/order`,
                 method: "post",
                 data: this.body,
