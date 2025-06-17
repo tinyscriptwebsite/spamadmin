@@ -18,13 +18,7 @@
           }"></v-select>
       </v-col>
     </v-row>
- <v-btn 
-      v-if="showRemove"
-      @click="$emit('remove')"
-      color="error"
-      small
-      class="mt-2"
-    >
+    <v-btn v-if="showRemove" @click="$emit('remove')" color="error" small class="mt-2">
       <i class="fas fa-trash me-1"></i> Remove
     </v-btn>
 
@@ -37,15 +31,7 @@ import { calculatePackageDistribution } from '~/utils/utils';
 
 export default {
   props: {
-    order: {
-      type: Object,
-      default: () => ({})
-    },
-    isCollection: {
-      type: Boolean,
-      default: false,
-    },
-     showRemove: {
+    showRemove: {
       type: Boolean,
       default: false
     }
@@ -66,10 +52,6 @@ export default {
     }
   },
   watch: {
-    order(newVal) {
-      this.selectedProducts = newVal.product._id;
-      this.selectedPackages = newVal.packages.map((p) => p.name);
-    },
     selectedProducts(newVal) {
       this.loadPackages();
     },

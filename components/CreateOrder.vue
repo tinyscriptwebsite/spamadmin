@@ -21,10 +21,6 @@
         </div>
         <div class="d-flex align-center justify-space-between">
           <p class="co-title-2 mb-3">Client Details</p>
-          <div class="d-flex align-center">
-            <input type="checkbox" v-model="isCollection" class="me-2" />
-            <p class="fw-medium">Order Collection</p>
-          </div>
         </div>
 
         <form action="" class="row g-3">
@@ -51,7 +47,7 @@
               </div>
             </div>
           </div>
-          <div class="col-md-6" v-if="!isCollection">
+          <div class="col-md-6">
             <div class="form-group">
               <label class="fw-semibold" for="">Home Address</label>
               <auto-complete-google id="address" :defaultValue="client.address" placeholder="Enter Home address"
@@ -62,10 +58,9 @@
                 " @updateT="afterUpdateT" />
             </div>
           </div>
-          <div class="col-md-6" v-else>
+          <!--- <div class="col-md-6">
             <div class="form-group">
               <label class="fw-semibold">Home Address</label>
-              <!-- Dynamically switch input type -->
               <component :is="isCollection && 'input'" v-bind="isCollection && {
                 type: 'text',
                 class: 'form-control shadow-none',
@@ -74,7 +69,7 @@
                 onInput: e => client.address = e
               }" />
             </div>
-          </div>
+      </div> -->
 
           <div class="col-md-6">
             <div class="form-group">
@@ -92,13 +87,7 @@
           <div class="col-md-6">
             <div class="form-group">
               <label class="fw-semibold" for="">Country</label>
-
-              <!-- If isCollection is true, show input -->
-              <input v-if="isCollection" v-model="client.country" type="text"
-                class="form-control select-control-1 shadow-none" placeholder="Enter Country" />
-
-              <!-- Else show dropdown -->
-              <select v-else v-model="client.country" class="form-control select-control-1 shadow-none" name="country"
+              <select v-model="client.country" class="form-control select-control-1 shadow-none" name="country"
                 id="countries">
                 <option value="">Select Country</option>
                 <option v-for="country in countries" :key="country.code" :value="country.code">
@@ -113,17 +102,54 @@
               <label class="fw-semibold" for="">Province</label>
 
               <!-- If isCollection is true, show input -->
-              <input v-if="isCollection" v-model="client.province" type="text"
-                class="form-control select-control-1 shadow-none" placeholder="Enter Province" />
+              <!-- <input v-if="isCollection" v-model="client.province" type="text"
+                class="form-control select-control-1 shadow-none" placeholder="Enter Province" /> -->
 
               <!-- Else show dropdown -->
-              <select v-else v-model="client.province" class="form-control select-control-1 shadow-none" name="province"
+              <select v-model="client.province" class="form-control select-control-1 shadow-none" name="province"
                 id="province1">
                 <option value="">Select Province</option>
                 <option v-for="province in proviances" :key="province.state_code" :value="province.state_code">
                   {{ province.name }}
                 </option>
               </select>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="border rounded px-3 py-4 h-100">
+              <div class="row">
+                <div class="col-6">
+                  <p class="ado-package-price">Unpaid Collection</p>
+                </div>
+                <div class="col-6 text-end">
+                  <p class="ado-package-price">${{ unpaidCollection }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="border rounded px-3 py-2 h-100">
+              <div class="row align-items-center">
+                <div class="col-6">
+                  <p class="ado-package-price">Assign Collection</p>
+                </div>
+                <div class="col-6 text-end">
+                  <div class="d-flex align-items-center">
+                    <a href="javascript:" @click="payingCollection -= 10"
+                      class="ado-package-btn-1 ado-package-btn-1-decrease me-2"><i class="fas fa-minus"></i></a>
+                    <div class="input-group ado-package-item-input-group">
+                      <div class="input-group-text border-dark-subtle border-end-0">
+                        <p class="fw-semibold">$</p>
+                      </div>
+                      <input type="text" v-model="payingCollection"
+                        class="form-control shadow-none px-3 ado-package-item-input border-dark-subtle"
+                        placeholder="Enter Amount">
+                    </div>
+                    <a href="javascript:" @click="payingCollection += 10"
+                      class="ado-package-btn-1 ado-package-btn-1-increase ms-2"><i class="fas fa-plus"></i></a>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </form>
@@ -133,18 +159,13 @@
             <!-- <add-order-product-info @update="afterSelectPackage" :isCollection='isCollection' :order="order" /> -->
             <div v-for="(entry, index) in productEntries" :key="index" class="mb-4">
               <add-order-product-info :ref="`productEntry_${index}`" @update="(data) => updateProductEntry(index, data)"
-                @remove="() => removeProductEntry(index)" :isCollection="isCollection" :order="order"
-                :showRemove="productEntries.length > 1" />
+                @remove="() => removeProductEntry(index)" :showRemove="productEntries.length > 1" />
             </div>
             <v-btn class="btn-blue-1 blue white--text" @click="addProductEntry" :loading="loading" large depressed><i
                 class="fas fa-save me-1"></i>Add Product</v-btn>
           </v-col>
           <v-col cols="12" sm="6">
-            <ClinetAndOrderSuggest v-if="isCollection" :fullName="client.fullName" :lastName="client.lastName"
-              :phone="client.phone" @client-selected="onClientSelected" @order-selected="onOrderSelected" />
-
-            <driver-suggest v-else :key="driverSuggestKey" v-if="clientId || client.postalCode"
-              :postalCode="client.postalCode" @update="afterSelectDriver" />
+            <driver-suggest :key="driverSuggestKey" :postalCode="client.postalCode" @update="afterSelectDriver" />
           </v-col>
 
         </v-row>
@@ -165,16 +186,10 @@ export default {
       proviances: [],
       countries: [],
       products: [],
-      isCollection: false,
       isFetchingPostalData: false,
       postalCodeDebounce: null, // Add this line
-      fields: {
-        type: Array,
-        default() {
-          return [];
-        },
-      },
-      order: null,
+      payingCollection: 0,
+      unpaidCollection: 0,
       client: {
         fullName: undefined,
         lastName: undefined, // Add this if missing
@@ -186,9 +201,11 @@ export default {
         phone: undefined,
       },
       selectedProduct: [], // Add these if missing
-      productEntries: [],
+      productEntries: [{
+        product: null,
+        package: null
+      }],
       driver: undefined,
-      clientId: undefined,
     };
   },
   created() {
@@ -205,17 +222,25 @@ export default {
         // 1. Not a collection order
         // 2. Postal code has changed
         // 3. Postal code meets minimum length for the country
-        if (!this.isCollection && newVal && this.shouldFetchPostalCode(newVal)) {
+        if (newVal && this.shouldFetchPostalCode(newVal)) {
           this.debouncedFetchPostalData(newVal);
         }
       },
       immediate: false
     },
+    "client.fullName"(newVal) {
+      if (newVal) this.findUnpaidCollection();
+    },
+    "client.lastName"(newVal) {
+      if (newVal) this.findUnpaidCollection();
+    },
+    "client.phone"(newVal) {
+      if (newVal) this.findUnpaidCollection();
+    },
   },
   methods: {
     addProductEntry() {
       this.productEntries.push({
-        order: null,
         product: null,
         package: null
       });
@@ -266,7 +291,7 @@ export default {
     }, 500),
 
     async fetchPostalCodeData(postalCode) {
-      if (this.isCollection || !postalCode) return;
+      if (!postalCode) return;
 
       this.isFetchingPostalData = true;
 
@@ -357,67 +382,12 @@ export default {
       this.client.country = this.countries.find((country) => country.name === e.country)?.code;
       this.client.province = this.proviances.find((province) => province.name === e.province)?.state_code;
     },
-    onOrderSelected({ order }) {
-      if (!order) return;
-      this.order = order
-      this.selectedProduct = order.product._id
-      this.selectedPackage = order.package;
-
-      this.afterSelectPackage({
-        product: this.selectedProduct,
-        package: this.selectedPackage,
-      });
-    },
     afterSelectPackage(e) {
       this.selectedPackage = e.package;
       this.selectedProduct = e.product;
     },
-    onClientInput(event) {
-      this.client.fullName = event?.customer?.fullName;
-      this.client.phone = event?.customer?.phone;
-      this.client.lastName = event?.customer?.lastName;
-    },
     afterSelectDriver(event) {
       this.driver = event;
-    },
-    afterFindClient(event) {
-      if (event.customer) {
-        this.clientId = event?.customer?._id;
-        this.driverSuggestKey += 1;
-        this.client.fullName = event?.customer?.fullName;
-        this.client.address = event?.customer?.address;
-        this.client.city = event?.customer?.city;
-        this.client.province = event?.customer?.province;
-        this.client.country = event?.customer?.country;
-        this.client.postalCode = event?.customer?.postalCode;
-        this.client.phone = event?.customer?.phone;
-      }
-    },
-    onClientSelected({ client }) {
-      if (client) {
-        this.clientId = client._id;
-        this.client.fullName = client.fullName;
-        this.client.lastName = client.lastName;
-        this.client.phone = client.phone;
-        this.client.address = client.address;
-        this.client.city = client.city;
-        this.client.province = client.province;
-        this.client.country = client.country;
-        this.client.postalCode = client.postalCode;
-
-      } else {
-        // clear if no client selected
-        this.client = {
-          fullName: undefined,
-          address: "",
-          city: undefined,
-          province: undefined,
-          country: undefined,
-          postalCode: "",
-          phone: undefined,
-        };
-        this.clientId = undefined;
-      }
     },
     submit() {
       this.loading = true;
@@ -425,8 +395,7 @@ export default {
         product: this.selectedProduct,
         package: this.selectedPackage,
         clientDocument: this.client,
-        isCollection: this.isCollection,
-        _id: this.order?._id
+        payingCollection: this.payingCollection
       };
       if (this.driver) body.driver = this.driver;
       if (this.clientId) body.client = this.clientId;
@@ -451,6 +420,32 @@ export default {
           else {
             this.dialog = false;
           }
+        });
+    },
+    findUnpaidCollection() {
+      this.loading = true;
+      this.$axios({
+        url: `/api/v1/order/client-search`,
+        method: "post",
+        data: {
+          fullName: this.client.fullName,
+          lastName: this.client.lastName,
+          phone: this.client.phone,
+        },
+      })
+        .then((response) => {
+          console.log("test", this.clients)
+          this.loading = false;
+          if (response.data.status) {
+            this.unpaidCollection = response.data.data.totalUnpaidCollection
+          } else if (response.data.message) {
+            this.$root.Notification.error(response.data.message);
+          }
+        })
+        .catch((e) => {
+          this.loading = false;
+          if (e?.response?.data?.message)
+            this.$root.Notification.error(e.response.data.message);
         });
     },
   },
