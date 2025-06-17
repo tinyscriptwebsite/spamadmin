@@ -3,27 +3,6 @@
         <div v-if="loading">
             <v-progress-linear indeterminate height="10" class="rounded-xl"></v-progress-linear>
         </div>
-        <div v-else>
-            <v-row>
-                <p class="co-title-2">Client and Order detail</p>
-                <v-col cols="12" sm="6">
-                    <v-select v-model="selectedClient" label="Clients" :items="clients" outlined class="rounded-lg mt-3"
-                        item-text="name" item-value="_id" hide-details :loading="loading" :menu-props="{
-                            nudgeBottom: 60 + 'px',
-                            zIndex: 999,
-                            rounded: 'lg',
-                        }"></v-select>
-                </v-col>
-                <v-col cols="12" sm="6">
-                    <v-select v-model="selectedOrder" label="Orders" :items="orders" outlined class="rounded-lg mt-3"
-                        item-value="_id" item-text="name" hide-details :loading="loading" :menu-props="{
-                            nudgeBottom: 60 + 'px',
-                            zIndex: 999,
-                            rounded: 'lg',
-                        }"></v-select>
-                </v-col>
-            </v-row>
-        </div>
     </div>
 </template>
 
@@ -46,13 +25,7 @@ export default {
     data() {
         return {
             loading: false,
-            clients: [],
-            orders: [],
-            list: [],
-            orderList: [],
-            selectedClient: null,
-            selectedOrder: null,
-            isCollection: true // or false depending on your logic
+            unpaidCollection: 0,
         };
     },
 
@@ -61,15 +34,7 @@ export default {
     },
 
     watch: {
-        fullName(newVal) {
-            if (newVal) this.findBestDriver();
-        },
-        lastName(newVal) {
-            if (newVal) this.findBestDriver();
-        },
-        phone(newVal) {
-            if (newVal) this.findBestDriver();
-        },
+
         selectedClient(val) {
             console.log("val", val)
             const Client = this.list.find(c => c._id === val);

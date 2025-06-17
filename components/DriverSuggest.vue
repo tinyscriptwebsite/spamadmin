@@ -65,15 +65,12 @@ export default {
       list: [],
     };
   },
-  mounted() {
-    this.findBestDriver();
-  },
   watch: {
     selected(newVal) {
       this.$emit("update", newVal);
     },
     postalCode(newVal) {
-      if (newVal) this.findBestDriver();
+      if (newVal !== "") this.findBestDriver();
     },
   },
   methods: {
