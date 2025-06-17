@@ -306,16 +306,16 @@
             </template>
             <template #[`item.product`]="{ item }">
               <div>
-                {{ item.product?.name }}
+                {{item.product?.map((p) => p.name).join(", ")}}
                 <br />
-                {{ item.orderQuantity.toFixed(4) }} gm
+                {{ item.orderQuantity }} gm
               </div>
             </template>
             <template #[`item.createdAt`]="{ item }">
               {{ new Date(item.createdAt).toDateString() }} <br />
             </template>
             <template #[`item.orderQuantity`]="{ item }">
-              {{ item.orderQuantity.toFixed(4) }} gm
+              {{ item.orderQuantity }} gm
             </template>
             <template #[`item.orderId`]="{ item }">
               <div class="dt-type-numeric dtr-control">
@@ -381,7 +381,7 @@
 </template>
 
 <script>
-import { calculateGrowth, cancelledStatuses, deliveredStatuses, filterByStatuse, fixed5Quantity, formatWeight, groupArrayByDate, growthColor, inProgressStatuses, pendingStatuses } from '~/utils/utils';
+import { calculateGrowth, cancelledStatuses, deliveredStatuses, filterByStatuse, formatWeight, productName, groupArrayByDate, growthColor, inProgressStatuses, pendingStatuses } from '~/utils/utils';
 import { EOrderStatus } from "~/utils/tyeps";
 import moment from 'moment';
 
@@ -767,7 +767,7 @@ export default {
                 timeline: dateWiseOrders.map((dateWiseOrder) => {
                   return {
                     first: dateWiseOrder.date, second: `${formatWeight(dateWiseOrder.orders.reduce((total, order) => total + order.orderQuantity, 0).toFixed(2))}`,
-                    details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.product.name} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${formatWeight(order.orderQuantity)}` } })
+                    details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${productName(order.product)} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${formatWeight(order.orderQuantity)}` } })
                   }
                 }
                 )
@@ -805,7 +805,7 @@ export default {
                 timeline: rollOverDateWiseOrders.map((dateWiseOrder) => {
                   dateWiseOrder.orders = dateWiseOrder.orders.filter((order) => order.rollOver)
                   return {
-                    first: dateWiseOrder.date, second: `${formatWeight(dateWiseOrder.orders.reduce((total, order) => total + order.orderQuantity, 0).toFixed(2))}`, details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.product.name} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${formatWeight(order.orderQuantity)}` } })
+                    first: dateWiseOrder.date, second: `${formatWeight(dateWiseOrder.orders.reduce((total, order) => total + order.orderQuantity, 0).toFixed(2))}`, details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${productName(order.product)} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${formatWeight(order.orderQuantity)}` } })
                   }
                 }
                 )
@@ -814,7 +814,7 @@ export default {
                 value: complaints,
                 timeline: complaintDateWiseOrders.map((dateWiseOrder) => {
                   return {
-                    first: dateWiseOrder.date, second: `${formatWeight(dateWiseOrder.orders.reduce((total, order) => total + order.orderQuantity, 0).toFixed(2))}`, details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.product.name} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${formatWeight(order.orderQuantity)}` } })
+                    first: dateWiseOrder.date, second: `${formatWeight(dateWiseOrder.orders.reduce((total, order) => total + order.orderQuantity, 0).toFixed(2))}`, details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${productName(order.product)} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${formatWeight(order.orderQuantity)}` } })
                   }
                 }
                 )
