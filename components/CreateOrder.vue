@@ -25,10 +25,26 @@
 
         <form action="" class="row g-3">
           <div class="col-md-6">
-            <div class="form-group">
+            <div class="form-group" style="position: relative;">
               <label class="fw-semibold" for="">First Name</label>
               <input v-model="client.fullName" type="text" class="form-control shadow-none"
-                placeholder="Enter Full Name" />
+                placeholder="Enter Full Name" @focus="showClientSuggestions = clientSuggestions.length > 0"
+                @blur="hideSuggestionsWithDelay()" />
+
+              <div v-if="showClientSuggestions" class="client-suggestions-dropdown">
+                <div v-if="isFetchingClients" class="suggestion-item">
+                  Loading...
+                </div>
+                <div v-else>
+                  <div v-for="client in clientSuggestions" :key="client._id" class="suggestion-item"
+                    @mousedown.prevent="selectClient(client)">
+                    {{ client.fullName }} {{ client.lastName }} - {{ client.phone }}
+                  </div>
+                  <div v-if="clientSuggestions.length === 0" class="suggestion-item">
+                    No clients found
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
           <div class="col-md-6">
@@ -58,18 +74,6 @@
                 " @updateT="afterUpdateT" />
             </div>
           </div>
-          <!--- <div class="col-md-6">
-            <div class="form-group">
-              <label class="fw-semibold">Home Address</label>
-              <component :is="isCollection && 'input'" v-bind="isCollection && {
-                type: 'text',
-                class: 'form-control shadow-none',
-                placeholder: 'Enter Home address',
-                value: client.address,
-                onInput: e => client.address = e
-              }" />
-            </div>
-      </div> -->
 
           <div class="col-md-6">
             <div class="form-group">
@@ -100,12 +104,6 @@
           <div class="col-md-6">
             <div class="form-group">
               <label class="fw-semibold" for="">Province</label>
-
-              <!-- If isCollection is true, show input -->
-              <!-- <input v-if="isCollection" v-model="client.province" type="text"
-                class="form-control select-control-1 shadow-none" placeholder="Enter Province" /> -->
-
-              <!-- Else show dropdown -->
               <select v-model="client.province" class="form-control select-control-1 shadow-none" name="province"
                 id="province1">
                 <option value="">Select Province</option>
@@ -135,7 +133,7 @@
                 </div>
                 <div class="col-6 text-end">
                   <div class="d-flex align-items-center">
-                    <a href="javascript:" @click="payingCollection -= 10"
+                    <a href="javascript:" @click="() => { if (payingCollection > 0) payingCollection -= 10 }"
                       class="ado-package-btn-1 ado-package-btn-1-decrease me-2"><i class="fas fa-minus"></i></a>
                     <div class="input-group ado-package-item-input-group">
                       <div class="input-group-text border-dark-subtle border-end-0">
@@ -145,8 +143,9 @@
                         class="form-control shadow-none px-3 ado-package-item-input border-dark-subtle"
                         placeholder="Enter Amount">
                     </div>
-                    <a href="javascript:" @click="payingCollection += 10"
-                      class="ado-package-btn-1 ado-package-btn-1-increase ms-2"><i class="fas fa-plus"></i></a>
+                    <a href="javascript:"
+                      @click="() => { if (payingCollection < unpaidCollection) payingCollection += 10 }"
+                      class=" ado-package-btn-1 ado-package-btn-1-increase ms-2"><i class="fas fa-plus"></i></a>
                   </div>
                 </div>
               </div>
@@ -156,7 +155,6 @@
         <v-row>
           <v-col cols="12" sm="6">
             <p class="co-title-2">Products</p>
-            <!-- <add-order-product-info @update="afterSelectPackage" :isCollection='isCollection' :order="order" /> -->
             <div v-for="(entry, index) in productEntries" :key="index" class="mb-4">
               <add-order-product-info :ref="`productEntry_${index}`" @update="(data) => updateProductEntry(index, data)"
                 @remove="() => removeProductEntry(index)" :showRemove="productEntries.length > 1" />
@@ -190,6 +188,10 @@ export default {
       postalCodeDebounce: null, // Add this line
       payingCollection: 0,
       unpaidCollection: 0,
+      clientSuggestions: [],
+      showClientSuggestions: false,
+      isFetchingClients: false,
+      clientSearchDebounce: null,
       client: {
         fullName: undefined,
         lastName: undefined, // Add this if missing
@@ -228,14 +230,22 @@ export default {
       },
       immediate: false
     },
+    // "client.fullName"(newVal) {
+    //   if (newVal) this.findUnpaidCollection();
+    // },
+    // "client.lastName"(newVal) {
+    //   if (newVal) this.findUnpaidCollection();
+    // },
+    // "client.phone"(newVal) {
+    //   if (newVal) this.findUnpaidCollection();
+    // },
     "client.fullName"(newVal) {
-      if (newVal) this.findUnpaidCollection();
-    },
-    "client.lastName"(newVal) {
-      if (newVal) this.findUnpaidCollection();
-    },
-    "client.phone"(newVal) {
-      if (newVal) this.findUnpaidCollection();
+      if (newVal && newVal.length > 2) { // Only search when at least 3 characters are entered
+        this.debouncedSearchClients(newVal);
+      } else {
+        this.clientSuggestions = [];
+        this.showClientSuggestions = false;
+      }
     },
   },
   methods: {
@@ -266,7 +276,6 @@ export default {
           package: entry.package
         }));
     },
-
     // Determine if we should fetch based on postal code length rules
     shouldFetchPostalCode(postalCode) {
       // Basic length checks for different countries
@@ -423,6 +432,65 @@ export default {
           }
         });
     },
+    debouncedSearchClients: _.debounce(function (searchTerm) {
+      this.searchClients(searchTerm);
+    }, 300),
+
+    async searchClients(searchTerm) {
+      if (!searchTerm) return;
+
+      this.isFetchingClients = true;
+      try {
+        const response = await this.$axios({
+          url: `/api/v1/order/client-search`,
+          method: "post",
+          data: {
+            fullName: searchTerm
+          },
+        });
+
+        if (response.data.status) {
+          this.clientSuggestions = response.data.data || [];
+          this.showClientSuggestions = this.clientSuggestions.length > 0;
+        }
+      } catch (e) {
+        console.error("Error fetching client suggestions:", e);
+        this.clientSuggestions = [];
+      } finally {
+        this.isFetchingClients = false;
+      }
+    },
+
+    selectClient(client) {
+      // Prevent blur from hiding dropdown before click is processed
+      this.showClientSuggestions = true;
+      console.log(client)
+      // Update all client fields
+      this.unpaidCollection = client.totalUnpaidCollection || 0;
+      this.client = {
+        ...this.client,
+        fullName: client.fullName || this.client.fullName,
+        lastName: client.lastName || this.client.lastName,
+        phone: client.phone || this.client.phone,
+        address: client.address || this.client.address,
+        city: client.city || this.client.city,
+        province: client.province || this.client.province,
+        country: client.country || this.client.country,
+        postalCode: client.postalCode || this.client.postalCode
+      };
+
+      // Hide dropdown after small delay
+      setTimeout(() => {
+        this.clientSuggestions = [];
+        this.showClientSuggestions = false;
+      }, 200);
+
+    },
+    hideSuggestionsWithDelay() {
+      setTimeout(() => {
+        this.showClientSuggestions = false;
+      }, 200);
+    },
     findUnpaidCollection() {
       this.loading = true;
       this.$axios({
@@ -454,3 +522,31 @@ export default {
   },
 };
 </script>
+
+<style scoped>
+.client-suggestions-dropdown {
+  position: absolute;
+  width: 100%;
+  max-height: 200px;
+  overflow-y: auto;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+}
+
+.suggestion-item {
+  padding: 8px 12px;
+  cursor: pointer;
+  border-bottom: 1px solid #eee;
+}
+
+.suggestion-item:hover {
+  background-color: #f5f5f5;
+}
+
+.form-group {
+  position: relative;
+}
+</style>
