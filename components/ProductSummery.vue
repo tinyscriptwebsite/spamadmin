@@ -12,8 +12,8 @@
                         <v-fade-transition v-if="loading" hide-on-leave>
                             <v-skeleton-loader type="card-heading" loading />
                         </v-fade-transition>
-                        <Timeline v-else-if="state.purchasedCost && state.purchasedCost.timeline.length > 0"
-                            :items="state.purchasedCost.timeline" title="Added Product (Purchased Inventory Cost)" />
+                        <Timeline v-else-if="state.purchasedCost && state?.purchasedCost?.timeline.length > 0"
+                            :items="state.purchasedCost?.timeline" title="Added Product (Purchased Inventory Cost)" />
                         <p v-else class="text-muted small">No data available</p>
                     </div>
                 </div>
@@ -43,15 +43,15 @@
                         <v-fade-transition v-if="loading" hide-on-leave>
                             <v-skeleton-loader type="card-heading" loading />
                         </v-fade-transition>
-                        <Timeline v-else-if="state.purchasedQuantity && state.purchasedQuantity.timeline.length > 0"
-                            title="Purchased Quantity" :items="state.purchasedQuantity.timeline" />
+                        <Timeline v-else-if="state.purchasedQuantity && state?.purchasedQuantity?.timeline.length > 0"
+                            title="Purchased Quantity" :items="state.purchasedQuantity?.timeline" />
                         <p v-else class="text-muted small">No data available</p>
                     </div>
                 </div>
                 <div class="card-body-1 row align-items-center">
                     <div class="col-9">
                         <p class="title-1">
-                            {{ state.purchasedQuantity.value }}kg
+                            {{ state.purchasedQuantity.value }}
                         </p>
                     </div>
                     <div :class="`col-3 text-center p-0 ${getGrowthColor(state?.purchasedQuantity?.growth)}`">
@@ -74,8 +74,8 @@
                         <v-fade-transition v-if="loading" hide-on-leave>
                             <v-skeleton-loader type="card-heading" loading />
                         </v-fade-transition>
-                        <Timeline v-else-if="state.SoldCost && state.SoldCost.timeline.length > 0" title="Sold Cost"
-                            :items="state.SoldCost.timeline" />
+                        <Timeline v-else-if="state.SoldCost && state.SoldCost?.timeline?.length > 0" title="Sold Cost"
+                            :items="state.SoldCost?.timeline" />
                         <p v-else class="text-muted small">No data available</p>
                     </div>
                 </div>
@@ -105,7 +105,7 @@
                         <v-fade-transition v-if="loading" hide-on-leave>
                             <v-skeleton-loader type="card-heading" loading />
                         </v-fade-transition>
-                        <Timeline v-else-if="state.SoldQuantity && state.SoldQuantity.timeline.length > 0"
+                        <Timeline v-else-if="state.SoldQuantity && state.SoldQuantity?.timeline?.length > 0"
                             title="Sold Quantity" :items="state.SoldQuantity.timeline" />
                         <p v-else class="text-muted small">No data available</p>
                     </div>
@@ -113,7 +113,7 @@
                 <div class="card-body-1 row align-items-center">
                     <div class="col-9">
                         <p class="title-1">
-                            {{ state.SoldQuantity.value }} kg
+                            {{ state.SoldQuantity.value }}
                         </p>
                     </div>
                     <div :class="`col-3 text-center p-0 ${getGrowthColor(state?.SoldQuantity?.growth)}`">
@@ -129,7 +129,7 @@
 
 <script>
 import InventoryReport from "~/components/InventoryReport.vue";
-import { calculateGrowth, fixed4Quantity, fixedQuantity, groupArrayByDate, growthColor } from "~/utils/utils";
+import { calculateGrowth, fixed4Quantity, fixedQuantity, formatWeight, groupArrayByDate, growthColor } from "~/utils/utils";
 import moment from "moment";
 
 export default {
@@ -274,25 +274,26 @@ export default {
                         const soldQuantityGrowth = calculateGrowth(soldQuantityValue, soldQuantityValuePre)
                         const dateWiseOrders = groupArrayByDate(this.orderList)
                         const dateWiseInventorys = groupArrayByDate(this.inventoryList)
+
                         this.state = {
                             purchasedCost: {
                                 value: purchasedCostValue,
                                 growth: purchasedCostGrowth,
                                 timeline: dateWiseInventorys.map((dateWiseinevory) => {
                                     return {
-                                        first: dateWiseinevory.date, second: `$${dateWiseinevory.orders.reduce((total, order) => total + order.stockCost, 0)} (qty: ${dateWiseinevory.orders.reduce((total, order) => total + order.addStock, 0) / 1000} kg)`,
-                                        details: dateWiseinevory.orders.map((order) => { return { first: `${order.product.name} - at ${moment(order.createdAt).format("hh:mma")} By ${order.creator.fullName}`, second: `$${order.stockCost} (qty: ${order.addStock / 1000}kg)` } })
+                                        first: dateWiseinevory.date, second: `$${dateWiseinevory.orders.reduce((total, order) => total + order.stockCost, 0)} (qty: ${formatWeight(dateWiseinevory.orders.reduce((total, order) => total + order.addStock, 0))})`,
+                                        details: dateWiseinevory.orders.map((order) => { return { first: `${order.product.name} - at ${moment(order.createdAt).format("hh:mma")} By ${order.creator.fullName}`, second: `$${order.stockCost} (qty: ${formatWeight(order.addStock)})` } })
                                     }
                                 }
                                 )
                             },
                             purchasedQuantity: {
-                                value: fixed4Quantity(purchasedQuantityValue),
+                                value: formatWeight(purchasedQuantityValue),
                                 growth: purchasedQuantityGrowth,
                                 timeline: dateWiseInventorys.map((dateWiseinevory) => {
                                     return {
-                                        first: dateWiseinevory.date, second: `${fixedQuantity(dateWiseinevory.orders.reduce((total, order) => total + order.addStock, 0))} kg (cost: $${dateWiseinevory.orders.reduce((total, order) => total + order.stockCost, 0)})`,
-                                        details: dateWiseinevory.orders.map((order) => { return { first: `${order.product.name} - at ${moment(order.createdAt).format("hh:mma")} By ${order.creator.fullName}`, second: `${fixedQuantity(order.addStock)}kg (cost: $${order.stockCost})` } })
+                                        first: dateWiseinevory.date, second: `${formatWeight(dateWiseinevory.orders.reduce((total, order) => total + order.addStock, 0))} (cost: $${dateWiseinevory.orders.reduce((total, order) => total + order.stockCost, 0)})`,
+                                        details: dateWiseinevory.orders.map((order) => { return { first: `${order.product.name} - at ${moment(order.createdAt).format("hh:mma")} By ${order.creator.fullName}`, second: `${formatWeight(order.addStock)} (cost: $${order.stockCost})` } })
                                     }
                                 }
                                 )
@@ -302,25 +303,24 @@ export default {
                                 growth: soldCostGrowth,
                                 timeline: dateWiseOrders.map((dateWiseOrder) => {
                                     return {
-                                        first: dateWiseOrder.date, second: `$${dateWiseOrder.orders.reduce((total, order) => total + order.receivedAmount, 0)} (qty: ${fixed4Quantity(dateWiseOrder.orders.reduce((total, order) => total + order.orderQuantity, 0))}kg)`,
-                                        details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.client.fullName} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName}`, second: `$${order.receivedAmount} (qty: ${fixed4Quantity(order.orderQuantity)}kg)` } })
+                                        first: dateWiseOrder.date, second: `$${dateWiseOrder.orders.reduce((total, order) => total + order.receivedAmount, 0)} (qty: ${formatWeight(dateWiseOrder.orders.reduce((total, order) => total + order.orderQuantity, 0))})`,
+                                        details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.client.fullName} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName}`, second: `$${order.receivedAmount} (qty: ${formatWeight(order.orderQuantity)})` } })
                                     }
                                 }
                                 )
                             },
                             SoldQuantity: {
-                                value: fixed4Quantity(soldQuantityValue),
+                                value: formatWeight(soldQuantityValue),
                                 growth: soldQuantityGrowth,
                                 timeline: dateWiseOrders.map((dateWiseOrder) => {
                                     return {
-                                        first: dateWiseOrder.date, second: `${fixed4Quantity(dateWiseOrder.orders.reduce((total, order) => total + order.orderQuantity, 0))} kg (cost: $${dateWiseOrder.orders.reduce((total, order) => total + order.receivedAmount, 0)})`,
-                                        details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.client.fullName} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName}`, second: `${fixed4Quantity(order.orderQuantity)} kg (cost: $${order.receivedAmount})` } })
+                                        first: dateWiseOrder.date, second: `${formatWeight(dateWiseOrder.orders.reduce((total, order) => total + order.orderQuantity, 0))} (cost: $${dateWiseOrder.orders.reduce((total, order) => total + order.receivedAmount, 0)})`,
+                                        details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.client.fullName} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName}`, second: `${formatWeight(order.orderQuantity)} (cost: $${order.receivedAmount})` } })
                                     }
                                 }
                                 )
                             }
                         }
-
                     } else if (response.data.message) {
                         this.$root.Notification.error(response.data.message);
                     }

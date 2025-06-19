@@ -379,7 +379,7 @@ export default {
 
     afterUpdateT(e) {
       this.client.city = e.city;
-      // this.client.postalCode = e.postalCode;
+      this.client.postalCode = e.postalCode;
       this.client.country = this.countries.find((country) => country.name === e.country)?.code;
       this.client.province = this.proviances.find((province) => province.name === e.province)?.state_code;
     },
@@ -435,10 +435,12 @@ export default {
         },
       })
         .then((response) => {
-          console.log("test", this.clients)
           this.loading = false;
           if (response.data.status) {
             this.unpaidCollection = response.data.data.totalUnpaidCollection
+            this.client.fullName = response.data.data.fullName;
+            this.client.lastName = response.data.data.lastName;
+            this.client.phone = response.data.data.phone;
           } else if (response.data.message) {
             this.$root.Notification.error(response.data.message);
           }

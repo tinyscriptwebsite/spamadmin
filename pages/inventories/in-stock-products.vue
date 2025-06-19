@@ -69,13 +69,13 @@
               ${{ item?.soldAmount }}
             </template>
             <template #[`item.soldQuantity`]="{ item }">
-              {{ Number(item?.soldQuantity).toFixed(3) / 1000 }} kg
+              {{ formatWeight(item?.soldQuantity) }}
             </template>
             <template #[`item.newStockAlert`]="{ item }">
-              {{ Number(item.lowStockAlert).toFixed(3) / 1000 }} kg
+              {{ formatWeight(item.lowStockAlert) }}
             </template>
             <template #[`item.totalStock`]="{ item }">
-              {{ Number(item.totalStock).toFixed(4) / 1000 }} kg
+              {{ formatWeight(item.totalStock) }}
             </template>
             <!-- <template #[`item.name`]="{ item }">
               <v-btn
@@ -241,7 +241,13 @@ export default {
     };
   },
   methods: {
-    formatWeight,
+    formatWeight(weight) {
+      if (weight < 1000) {
+        return weight.toFixed(2) + "g";
+      } else {
+        return (weight / 1000).toFixed(4) + "kg";
+      }
+    },
     afterUpdateDate(selectedDate) {
       this.date = selectedDate;
       const end = new Date(selectedDate.end);
@@ -288,12 +294,17 @@ export default {
         .then((response) => {
           this.loading = false;
           if (response.data.status) {
+            console.log(response.data.products)
             this.productslistAll = response.data.products
-            this.inventoryAnalytics = response.data.products.map(product => ({
-              productId: product._id,
-              productName: product.name.map(item => item.name).join(", "),
-              inventories: product.inventories || []
-            }));
+            console.log("item.inventories", this.productslistAll)
+            this.inventoryAnalytics = response.data.products.map(product => {
+              console.log(product)
+              return {
+                productId: product._id,
+                productName: product.name,
+                inventories: product.inventories || []
+              }
+            });
 
             // Filter to show only orders within original selected range
             const originalStart = new Date(this.originalStart);
@@ -304,8 +315,7 @@ export default {
               const createdAt = new Date(product.createdAt);
               return createdAt >= originalStart && createdAt <= originalEnd;
             });
-            console.log("item.inventories", this.productslistAll)
-            // console.log(this.productsList);
+            console.log(this.productsList);
             // Filter data for the previous same-sized range
             const previousStart = new Date(originalStart);
             previousStart.setDate(originalStart.getDate() - (originalEnd - originalStart) / (1000 * 60 * 60 * 24));

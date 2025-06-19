@@ -265,11 +265,11 @@
                 </div>
                 <div class="de-h-timeline-item" v-for="line in data?.timeline" :key="line._id">
                   <div class="de-h-timeline-item-1-thumb d-table mx-auto">
-                    <span :class="{
-                      'timeline-item-1-ETA-dot': true,
-                      green: data?.status.includes('DELIVERED'),
-                      grey: data?.status.includes('PENDING'),
-                    }"></span>
+                    <span :class="[
+                      'timeline-item-1-ETA-dot',
+                      data && data.status.includes('DELIVERED') ? 'green' : '',
+                      data && data.status.includes('PENDING') ? 'grey' : ''
+                    ]"></span>
                   </div>
                   <p class="timeline-text-1">{{ line.title }}</p>
                 </div>

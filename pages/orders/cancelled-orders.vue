@@ -226,7 +226,7 @@
 <script>
 import moment from 'moment';
 import { EOrderStatus } from '~/utils/tyeps';
-import { calculateGrowth, filterByStatuse, groupArrayByDate, growthColor, productName } from '~/utils/utils';
+import { calculateGrowth, filterByStatuse, formatWeight, groupArrayByDate, growthColor, productName } from '~/utils/utils';
 
 export default {
   layout: "dashboard",
@@ -422,10 +422,8 @@ export default {
     },
   },
   methods: {
-    methods: {
-      formatTime(time) {
-        return moment(time).format("hh:mm:ss A");
-      }
+    formatTime(time) {
+      return moment(time).format("hh:mm:ss A");
     },
     afterUpdateDate(selectedDate) {
       const end = new Date(selectedDate.end);
@@ -492,7 +490,7 @@ export default {
             const driver = filterByStatuse([EOrderStatus.CANCELLED_BY_DRIVER], this.list);
             const dispatcher = filterByStatuse([EOrderStatus.CANCELLED_BY_DISPATCHER], this.list);
             const system = filterByStatuse([EOrderStatus.CANCELLED_BY_SYSTEM], this.list);
-
+            console.log(client)
             const dateWiseClient = groupArrayByDate(client)
             const dateWiseDriver = groupArrayByDate(driver)
             const dateWiseDispatcher = groupArrayByDate(dispatcher)
@@ -507,15 +505,15 @@ export default {
             const driverGrowth = calculateGrowth(driver.length, preDriver);
             const dispatcherGrowth = calculateGrowth(dispatcher.length, preDispatcher);
             const systemGrowth = calculateGrowth(system.length, preSystem);
-
             this.state = {
               client: {
                 value: client.length,
                 growth: clientGrowth,
                 timeline: dateWiseClient.map((pendingOrder) => {
+                  // console.log(pendingOrder.date, pendingOrder.orders.reduce((total, order) => total + order?.orderQuantity, 0))
                   return {
-                    first: pendingOrder.date, second: `${formatWeight(pendingOrder.orders.reduce((total, order) => total + order.orderQuantity, 0))}`,
-                    details: pendingOrder.orders.map((order) => { return { first: `#${order.orderId} - ${productName(order.product)} - at ${this.moment(order.createdAt).format("hh:mma")}`, second: `${formatWeight(order.orderQuantity)}` } })
+                    first: pendingOrder?.date, second: `${formatWeight(pendingOrder.orders.reduce((total, order) => total + order?.orderQuantity, 0))}`,
+                    details: pendingOrder?.orders.map((order) => { return { first: `#${order?.orderId} - ${productName(order?.product)} - at ${moment(order?.createdAt).format("hh:mma")}`, second: `${formatWeight(order.orderQuantity)}` } })
                   }
                 }
                 )
@@ -526,7 +524,7 @@ export default {
                 timeline: dateWiseDriver.map((pendingOrder) => {
                   return {
                     first: pendingOrder.date, second: `${formatWeight(pendingOrder.orders.reduce((total, order) => total + order.orderQuantity, 0))}`,
-                    details: pendingOrder.orders.map((order) => { return { first: `#${order.orderId} - ${productName(order.product)} - at ${this.moment(order.createdAt).format("hh:mma")}`, second: `${formatWeight(order.orderQuantity)}` } })
+                    details: pendingOrder.orders.map((order) => { return { first: `#${order.orderId} - ${productName(order.product)} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${formatWeight(order.orderQuantity)}` } })
                   }
                 }
                 )
@@ -537,7 +535,7 @@ export default {
                 timeline: dateWiseDispatcher.map((pendingOrder) => {
                   return {
                     first: pendingOrder.date, second: `${formatWeight(pendingOrder.orders.reduce((total, order) => total + order.orderQuantity, 0))}`,
-                    details: pendingOrder.orders.map((order) => { return { first: `#${order.orderId} - ${productName(order.product)} - at ${this.moment(order.createdAt).format("hh:mma")}`, second: `${formatWeight(order.orderQuantity)}` } })
+                    details: pendingOrder.orders.map((order) => { return { first: `#${order.orderId} - ${productName(order.product)} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${formatWeight(order.orderQuantity)}` } })
                   }
                 }
                 )
@@ -548,13 +546,13 @@ export default {
                 timeline: dateWiseSystem.map((pendingOrder) => {
                   return {
                     first: pendingOrder.date, second: `${formatWeight(pendingOrder.orders.reduce((total, order) => total + order.orderQuantity, 0))}`,
-                    details: pendingOrder.orders.map((order) => { return { first: `#${order.orderId} - ${productName(order.product)} - at ${this.moment(order.createdAt).format("hh:mma")}`, second: `${formatWeight(order.orderQuantity)}` } })
+                    details: pendingOrder.orders.map((order) => { return { first: `#${order.orderId} - ${productName(order.product)} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${formatWeight(order.orderQuantity)}` } })
                   }
                 }
                 )
               }
             }
-
+            console.log(this.state)
           } else if (response.data.message)
             this.$root.Notification.error(response.data.message);
         })

@@ -117,16 +117,16 @@
           @page-count="pageCount = $event">
           <template #[`item.soldAmount`]="{ item }"> ${{ item?.soldAmount }} </template>
           <template #[`item.soldQuantity`]="{ item }">
-            {{ Number(item?.soldQuantity / 1000).toFixed(3) }} kg
+            {{ formatWeight(item?.soldQuantity) }}
           </template>
           <template #[`item.addedBy`]="{ item }">
             {{ item?.creator?.fullName }}
           </template>
           <template #[`item.newStockAlert`]="{ item }">
-            {{ Number(item.lowStockAlert / 1000).toFixed(3) }} kg
+            {{ formatWeight(item.lowStockAlert) }}
           </template>
           <template #[`item.totalStock`]="{ item }">
-            {{ Number(item.totalStock / 1000).toFixed(4) }} kg
+            {{ formatWeight(item.totalStock) }}
           </template>
           <template #[`item.status`]="{ item }">
             <span v-if="item?.status === 'IN_STOCK'" class="badge badge-green-1">In Stock</span>
@@ -347,6 +347,13 @@ export default {
     },
   },
   methods: {
+    formatWeight(weight) {
+      if (weight < 1000) {
+        return weight.toFixed(2) + "g";
+      } else {
+        return (weight / 1000).toFixed(4) + "kg";
+      }
+    },
     afterUpdateDate(selectedDate) {
       this.date = selectedDate;
       const end = new Date(selectedDate.end);

@@ -92,6 +92,7 @@ export const deliveredStatuses = [
   EOrderStatus.DELIVERED_DELAYED,
   EOrderStatus.DELIVERED_ON_TIME,
   EOrderStatus.DELIVERED_ROLL_OVER,
+  EOrderStatus.DELIVERED_COLLECTION,
 ];
 export const pendingStatuses = [
   EOrderStatus.PENDING_COLLECTION,
