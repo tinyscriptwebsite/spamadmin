@@ -18,13 +18,37 @@ export default {
       loading: false,
     };
   },
+  watch: {
+    payload() {
+      console.log(payload)
+    },
+  },
   methods: {
     submit() {
       this.loading = true;
+      console.log(this.payload)
+      delete this.payload.client._id
+      delete this.payload.client.createdAt
+      const product = this.payload.product.map(p => {
+        return {
+          product: p._id,
+          package: this.payload.package.map((ppackage) => {
+            const isPackage = p._id === ppackage.product
+            if (isPackage)
+              return ppackage.name
+          })
+        }
+      });
+
       this.$axios({
         url: `/api/v1/order`,
         method: "post",
-        data: this.payload,
+        data: {
+          product,
+          clientDocument: this.payload.client,
+          driver: this.payload.driver._id,
+          payingCollection: 0
+        },
       })
         .then((response) => {
           this.loading = false;

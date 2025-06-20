@@ -773,7 +773,7 @@ export default {
               0
             )
             const complaints = this.list.filter(
-              (order) => order.hasComplaint
+              (order) => order.hasComplaint == true
             ).length
 
             console.log(deliveredList)

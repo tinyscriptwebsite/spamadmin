@@ -21,104 +21,8 @@
     <v-btn v-if="showRemove" @click="$emit('remove')" color="error" small class="mt-2">
       <i class="fas fa-trash me-1"></i> Remove
     </v-btn>
-
-    <!-- <add-new-package v-if="selectedProducts" :id="selectedProducts" @update="afterCreateNewPackage" /> -->
   </div>
 </template>
-
-<!-- <script>
-import { calculatePackageDistribution } from '~/utils/utils';
-
-export default {
-  props: {
-    showRemove: {
-      type: Boolean,
-      default: false
-    },
-    productData: {
-      type: Object,
-      default: () => ({}), // Not Array!
-    },
-  },
-  data() {
-    return {
-      loading: false,
-      products: [],
-      packages: [],
-      selectedProducts: null,
-      selectedPackages: null,
-
-    };
-  },
-  created() {
-    if (!this.isCollection) {
-      this.loadProducts();
-    }
-  },
-  watch: {
-    productData: {
-      immediate: true,
-      handler(newVal) {
-        if (newVal && newVal.product && newVal.package) {
-          this.selectedProducts = newVal.product._id;
-          this.selectedPackages = [newVal.package._id];
-          // this.selectedPackages = [newVal.package.name];
-          this.loadPackages();
-        }
-        console.log("newVal12", this.selectedProducts, this.selectedPackages)
-      }
-    },
-    selectedProducts(newVal) {
-      this.loadPackages();
-    },
-    selectedPackages(newVal) {
-      if (newVal) {
-        this.$emit("update", {
-          package: this.selectedPackages,
-          product: this.selectedProducts,
-        });
-      }
-    },
-  },
-  methods: {
-    afterCreateNewPackage() {
-      this.loadPackages();
-    },
-    loadProducts() {
-      this.loading = true;
-      this.$axios({
-        url: `/api/v1/product?page=1&limit=100&deleted=false`,
-        method: "get",
-      })
-        .then((response) => {
-          this.loading = false;
-          if (response.data.status) {
-            this.products = response.data.products.filter((product) => product?.totalStock > 0.4);
-            // console.log()
-          } else if (response.data.message)
-            this.$root.Notification.error(response.data.message);
-        })
-        .catch((e) => {
-          this.loading = false;
-          if (e?.response?.data?.message)
-            this.$root.Notification.error(e.response.data.message);
-        });
-      this.loading = false;
-    },
-    loadPackages() {
-      this.loading = true;
-
-      const selectedProduct = this.products.find(
-        (product) => product._id === this.selectedProducts
-      );
-      console.log("test123", this.products, this.selectedProducts, selectedProduct)
-      this.packages = calculatePackageDistribution(selectedProduct?.totalStock, "create").result.filter((item) => item.name !== "Left Over")
-      this.loading = false;
-    },
-  },
-};
-</script> -->
-
 
 <script>
 import { calculatePackageDistribution } from '~/utils/utils';
@@ -173,11 +77,11 @@ export default {
   methods: {
     emitUpdate() {
       const product = this.products.find(p => p._id === this.selectedProducts);
-      const pkg = this.packages.find(p => p._id === this.selectedPackages?.[0]);
-
+      const pkg = this.selectedPackages
+      console.log(product._id, pkg);
       if (product && pkg) {
         this.$emit("update", {
-          product,
+          product: product._id,
           package: pkg,
         });
       }

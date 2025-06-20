@@ -55,12 +55,13 @@
             </div>
             <div class="col-md-7 text-end d-flex align-center justify-end">
               <chat-with-person v-if="data?.driver" :orderId="data?._id" :name="data?.driver.fullName" />
-
-              <complaint :defaultQuery="`?order=${data?._id}`" />
-              <RescheduleOrder :id="data?._id" :orderData="data" @rescheduleDate="onRescheduleDate" />
-              <assign-for-collection :orderId="data?.orderId" :order="data" />
-              <create-complaint :driver="data?.driver?._id" :creator="data?.creator?._id" :client="data?.client?._id"
-                :currentDriverName="data?.driver?.fullName" :orderId="data?.orderId" :order="data?._id" />
+              <complaint @update="afterEditOrder" :defaultQuery="`?order=${data?._id}`" />
+              <RescheduleOrder @update="afterEditOrder" :id="data?._id" :orderData="data"
+                @rescheduleDate="onRescheduleDate" />
+              <assign-for-collection @update="afterEditOrder" :orderId="data?.orderId" :order="data" />
+              <create-complaint @update="afterEditOrder" :driver="data?.driver?._id" :creator="data?.creator?._id"
+                :client="data?.client?._id" :currentDriverName="data?.driver?.fullName" :orderId="data?.orderId"
+                :order="data?._id" />
 
               <cancel-order v-if="
                 !data?.status.includes('CANCELLED') &&
@@ -70,19 +71,13 @@
               <!-- <v-btn outlined large depressed v-if="data?.status.includes('PENDING_ORDER')"
                 class="btn-blue-bordered-1 d-inline-block co-slider-opener mx-1">Edit Order</v-btn> -->
               <div v-if="data?.status.includes('PENDING_ORDER')">
-                <EditOrder :orderData="data" />
+                <EditOrder :orderData="data" @update="afterEditOrder" />
               </div>
-              <reorder v-if="
-                data?.status.includes('DELIVERED') &&
-                data?.client &&
-                data?.product &&
-                data?.package
-              " :payload="{
-                client: data?.client?._id,
-                product: data?.product?._id,
-                package: data?.package,
-                driver: data?.driver?._id,
-              }" @update="afterReorder" />
+              <reorder
+                v-if="(data?.status.includes('DELIVERED') && data.status !== 'DELIVERED_COLLECTION') && data?.client && data?.product && data?.package"
+                :payload="data
+                  " @update="afterReorder" />
+
             </div>
           </div>
 
@@ -99,8 +94,8 @@
               <p class="text-1 opacity-50 mb-1">Address</p>
               <p class="text-2">{{ data?.client?.address || "-" }}</p>
             </div>
-            <nuxt-link v-if="data?.client" :to="`/clients/edit/${data?.client?._id}`" class=" col-md-3 text-blue-1"
-              title="Edit Client"><i class="fas fa-pencil"></i></nuxt-link>
+            <!-- <nuxt-link v-if="data?.client" :to="`/clients/edit/${data?.client?._id}`" class=" col-md-3 text-blue-1"
+              title="Edit Client"><i class="fas fa-pencil"></i></nuxt-link> -->
           </div>
           <span v-if="data?.status.includes('CANCELLED')"
             class="badge badge-red-1 w-100 py-2 my-2 rounded-2 text-start fw-medium">This order has been cancelled, {{
@@ -176,7 +171,7 @@
                       <nuxt-link v-if="data?.driver" :to="'/staffs/drivers/details/' + data?.driver?._id"
                         class="text-decoration-none order-id-text-1 d-block">{{ data?.driver?.fullName }}</nuxt-link>
                     </td>
-                    <td>{{ data?.product?.name }}</td>
+                    <td>{{data?.product?.map((item) => item.name).join(", ")}}</td>
                     <td class="dt-type-numeric">${{ data?.orderAmount }}</td>
                     <td>{{ formatWeight(data?.orderQuantity) }}</td>
                     <td>
@@ -326,9 +321,6 @@
 
 <script>
 import moment from 'moment';
-import EditOrder from '~/components/EditOrder.vue';
-import Reschedule from '~/components/Reschedule.vue';
-import RescheduleOrder from '~/components/RescheduleOrder.vue';
 import { calculateGrowth, growthColor, sumByKey } from '~/utils/utils';
 
 export default {
@@ -402,6 +394,9 @@ export default {
     },
     getGrowthColor(value) {
       return growthColor(value);
+    },
+    afterEditOrder() {
+      this.loadData();
     },
     afterUpdateDate(selectedDate) {
       const end = new Date(selectedDate.end);
