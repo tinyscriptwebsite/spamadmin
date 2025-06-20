@@ -1,62 +1,24 @@
 <template>
   <div>
-    <a
-      v-if="showingStyle === 'showWithText'"
-      @click="drawer = true"
-      class="btn-orange-1 me-1 d-inline-flex align-items-center justify-content-center p-2 white--text"
-      ><img
-        src="/images/complaint-icon-3.svg"
-        alt="complaint"
-        width="24"
-        height="24"
-        class="mw-100 h-auto me-1"
-      />
-      All Complaints</a
-    >
-    <a
-      v-if="showingStyle === 'normal'"
-      class="btn-orange-1 me-1 d-inline-block p-2"
-      title="Complaints"
-      @click="drawer = true"
-      ><img
-        src="/images/complaint-icon-3.svg"
-        alt="complaint"
-        width="24"
-        height="24"
-        class="mw-100 h-auto"
-    /></a>
-    <a
-      v-if="showingStyle === 'icon'"
-      class="order-id-text-1 text-decoration-none d-inline-flex mt-1"
-      title="View Complaints"
-      @click="drawer = true"
-    >
+    <a v-if="showingStyle === 'showWithText'" @click="drawer = true"
+      class="btn-orange-1 me-1 d-inline-flex align-items-center justify-content-center p-2 white--text"><img
+        src="/images/complaint-icon-3.svg" alt="complaint" width="24" height="24" class="mw-100 h-auto me-1" />
+      All Complaints</a>
+    <a v-if="showingStyle === 'normal'" class="btn-orange-1 me-1 d-inline-block p-2" title="Complaints"
+      @click="drawer = true"><img src="/images/complaint-icon-3.svg" alt="complaint" width="24" height="24"
+        class="mw-100 h-auto" /></a>
+    <a v-if="showingStyle === 'icon'" class="order-id-text-1 text-decoration-none d-inline-flex mt-1"
+      title="View Complaints" @click="drawer = true">
       <img src="/images/complaint-icon-2.svg" width="20" height="20" alt="complaint" />
     </a>
-    <v-navigation-drawer
-      overlay-color="blue"
-      :hide-overlay="false"
-      v-model="drawer"
-      fixed
-      right
-      width="450"
-      app
-    >
+    <v-navigation-drawer :hide-overlay="false" v-model="drawer" fixed right width="450" app>
       <div class="slider-1 active">
         <div class="charts-header mb-3">
           <p class="charts-title-1 d-flex align-items-center">
-            <img
-              src="/images/complaint-icon-2.svg"
-              width="20"
-              height="20"
-              alt="Blocked"
-              class="me-2"
-            />
+            <img src="/images/complaint-icon-2.svg" width="20" height="20" alt="Blocked" class="me-2" />
             Complaints <span class="px-1">({{ items.length }})</span>
           </p>
-          <a class="slider-1-closer" title="Close" @click="drawer = false"
-            ><i class="fas fa-times"></i
-          ></a>
+          <a class="slider-1-closer" title="Close" @click="drawer = false"><i class="fas fa-times"></i></a>
         </div>
         <loading-card v-if="loading" />
         <div v-else>
@@ -64,8 +26,7 @@
             <div class="complaint-item mb-3 text-decoration-none text-black d-block">
               <div class="d-flex align-center justify-space-between flex-row">
                 <p class="fw-semibold">{{ item.complaintByText || "-" }}</p>
-                <small
-                  >{{ new Date(item.createdAt).toDateString() }} <br />
+                <small>{{ new Date(item.createdAt).toDateString() }} <br />
                   {{
                     new Date(item.createdAt).toLocaleTimeString("ca", {
                       hourCycle: "h12",
