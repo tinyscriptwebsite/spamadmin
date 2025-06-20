@@ -152,7 +152,7 @@ export default {
       await this.loadPackages();
 
       if (this.productData?.package?._id) {
-        this.selectedPackages = [this.productData.package._id];
+        this.selectedPackages = [this.productData.package.name];
       }
 
       this.emitUpdate();
