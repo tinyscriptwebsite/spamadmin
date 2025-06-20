@@ -113,6 +113,7 @@ export default {
                 .then((response) => {
                     this.loading = false;
                     if (response.data.status) {
+                        this.$emit("update");
                         this.dialog = false;
                     } else if (response.data.message)
                         this.$root.Notification.error(response.data.message);

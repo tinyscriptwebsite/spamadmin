@@ -58,17 +58,18 @@ export default {
             })
                 .then((response) => {
                     if (response.data.status) {
+                        this.$emit("update");
                         this.$root.Notification.success("Rescheduled successfully!");
                         this.$emit("rescheduleDate", response.data.deliveryDate);
                         this.dialog = false;
                     } else if (response.data.message)
-                        this.$root.Notification.error(response.data.message);
+                        this.dialog = false;
+                    this.$root.Notification.error(response.data.message);
                 })
                 .catch((e) => {
                     if (e?.response?.data?.message)
                         this.$root.Notification.error(e.response.data.message);
                 });
-            this.dialog = false;
         },
     },
 };
