@@ -464,8 +464,7 @@ export default {
                         <div v-for="(entry, index) in productEntries" :key="index" class="mb-4">
                             <add-order-product-info :ref="`productEntry_${index}`"
                                 @update="(data) => updateProductEntry(index, data)"
-                                @remove="() => removeProductEntry(index)" 
-                                :productData="entry"
+                                @remove="() => removeProductEntry(index)" :productData="entry"
                                 :showRemove="productEntries.length > 1" />
                         </div>
                         <v-btn class="btn-blue-1 blue white--text" @click="addProductEntry" :loading="loading" large
@@ -597,8 +596,6 @@ export default {
                 };
             })
             // .filter(entry => entry.product && entry.package); // only keep valid pairs
-
-            this.driverSuggestKey = Date.now(); // reset driver component if needed
             console.log("test", this.productEntries)
         },
         addProductEntry() {

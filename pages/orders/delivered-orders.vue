@@ -128,7 +128,7 @@
               <div>
                 {{item.product?.map((p) => p.name).join(", ")}}
                 <br />
-                {{ item.orderQuantity }} gm
+                {{ formatWeight(item.orderQuantity) }}
               </div>
             </template>
             <template #[`item.createdAt`]="{ item }">
@@ -136,7 +136,7 @@
               <!-- {{ $timeAgo.format(new Date(item.updatedAt)) }} -->
             </template>
             <template #[`item.orderQuantity`]="{ item }">
-              {{ item.orderQuantity }} gm
+              {{ formatWeight(item.orderQuantity) }}
             </template>
             <template #[`item.orderId`]="{ item }">
               <div class="dt-type-numeric dtr-control">
@@ -244,6 +244,7 @@ export default {
   },
   data() {
     return {
+      formatWeight,
       loading: false,
       list: [],
       allList: [],

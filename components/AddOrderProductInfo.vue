@@ -26,7 +26,7 @@
   </div>
 </template>
 
-<script>
+<!-- <script>
 import { calculatePackageDistribution } from '~/utils/utils';
 
 export default {
@@ -61,7 +61,9 @@ export default {
       handler(newVal) {
         if (newVal && newVal.product && newVal.package) {
           this.selectedProducts = newVal.product._id;
-          this.selectedPackages = [newVal.package.name];
+          this.selectedPackages = [newVal.package._id];
+          // this.selectedPackages = [newVal.package.name];
+          this.loadPackages();
         }
         console.log("newVal12", this.selectedProducts, this.selectedPackages)
       }
@@ -112,6 +114,104 @@ export default {
       console.log("test123", this.products, this.selectedProducts, selectedProduct)
       this.packages = calculatePackageDistribution(selectedProduct?.totalStock, "create").result.filter((item) => item.name !== "Left Over")
       this.loading = false;
+    },
+  },
+};
+</script> -->
+
+
+<script>
+import { calculatePackageDistribution } from '~/utils/utils';
+
+export default {
+  props: {
+    showRemove: {
+      type: Boolean,
+      default: false
+    },
+    productData: {
+      type: Object,
+      default: () => ({}),
+    },
+  },
+  data() {
+    return {
+      loading: false,
+      products: [],
+      packages: [],
+      selectedProducts: null,
+      selectedPackages: null,
+    };
+  },
+  async mounted() {
+    await this.loadProducts();
+
+    // Set default product and package AFTER products are loaded
+    if (this.productData?.product?._id) {
+      this.selectedProducts = this.productData.product._id;
+      await this.loadPackages();
+
+      if (this.productData?.package?._id) {
+        this.selectedPackages = [this.productData.package._id];
+      }
+
+      this.emitUpdate();
+    }
+  },
+  watch: {
+    selectedProducts(newVal) {
+      if (newVal) {
+        this.loadPackages();
+      }
+    },
+    selectedPackages(newVal) {
+      if (newVal) {
+        this.emitUpdate();
+      }
+    },
+  },
+  methods: {
+    emitUpdate() {
+      const product = this.products.find(p => p._id === this.selectedProducts);
+      const pkg = this.packages.find(p => p._id === this.selectedPackages?.[0]);
+
+      if (product && pkg) {
+        this.$emit("update", {
+          product,
+          package: pkg,
+        });
+      }
+    },
+    async loadProducts() {
+      this.loading = true;
+      try {
+        const res = await this.$axios.get(`/api/v1/product?page=1&limit=100&deleted=false`);
+        if (res.data.status) {
+          this.products = res.data.products.filter(p => p?.totalStock > 0.4);
+        } else {
+          this.$root.Notification.error(res.data.message);
+        }
+      } catch (e) {
+        this.$root.Notification.error(e?.response?.data?.message || 'Failed to load products');
+      } finally {
+        this.loading = false;
+      }
+    },
+    async loadPackages() {
+      const selectedProduct = this.products.find(p => p._id === this.selectedProducts);
+      if (!selectedProduct || selectedProduct.totalStock == null) {
+        this.packages = [];
+        return;
+      }
+
+      const result = calculatePackageDistribution(selectedProduct.totalStock, "create");
+
+      this.packages = (result?.result || []).filter(pkg => pkg.name !== "Left Over");
+
+      // Reset selectedPackages if current one isn't valid
+      if (!this.packages.find(p => p._id === this.selectedPackages?.[0])) {
+        this.selectedPackages = null;
+      }
     },
   },
 };

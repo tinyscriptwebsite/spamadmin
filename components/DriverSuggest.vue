@@ -73,6 +73,11 @@ export default {
       if (newVal.length >= 3) this.findBestDriver();
     },
   },
+  mounted() {
+    if (this.postalCode && this.postalCode.length >= 3) {
+      this.findBestDriver();
+    }
+  },
   methods: {
     findBestDriver() {
       this.loading = true;
