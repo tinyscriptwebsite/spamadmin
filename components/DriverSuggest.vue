@@ -28,7 +28,7 @@
                 <v-list-item-title>
                   <p class="ado-driver-name1 mb-1">
                     {{ data.item.fullName }}
-                    <span v-if="data.item.status === 'Available'" class="badge badge-green-1 ms-2">Available</span>
+                    <span v-if="data.item.status === 'Online'" class="badge badge-green-1 ms-2">Online</span>
                     <span v-else-if="data.item.status === 'NoCapacity'"
                       class="badge badge-orange-1 ms-2">NoCapacity</span>
                     <span v-else-if="data.item.status === 'Unavailable'"
