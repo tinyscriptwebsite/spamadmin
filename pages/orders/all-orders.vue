@@ -276,21 +276,21 @@
         </Timeline>
       </div>
       <div class="col-2 mb-3">
-        <Timeline title="Complaints" :items="state.complaints?.timeline || []">
-          <template #trigger="{ openDrawer }">
-            <div @click="openDrawer" class="card rounded-4 p-3 cursor-pointer ao-analytics-opener"
-              data-id="#oq-timeline">
-              <div class="card-body-1 row align-items-center">
-                <div class="col-7 pe-0">
-                  <p class="card-header-text-1 fw-medium text-dark text-decoration-underline">Complaints</p>
-                </div>
-                <div class="col-5 ps-2 text-end">
-                  <p class="card-header-text-2 fw-bold">{{ state.complaints?.value }}</p>
-                </div>
-              </div>
+        <!-- <Timeline title="Complaints" :items="state.complaints?.timeline || []">
+          <template #trigger="{ openDrawer }"> -->
+        <div class="card rounded-4 p-3 cursor-pointer ao-analytics-opener" data-id="#oq-timeline">
+          <div class="card-body-1 row align-items-center">
+            <div class="col-7 pe-0">
+              <p class="card-header-text-1 fw-medium text-dark text-decoration-underline">Complaints</p>
             </div>
-          </template>
-        </Timeline>
+            <AllComplaints v-if="hasActiveComplaint" showingStyle="icon" :data="list" />
+            <div class="col-5 ps-2 text-end">
+              <p class="card-header-text-2 fw-bold">{{ state.complaints?.value }}</p>
+            </div>
+          </div>
+        </div>
+        <!-- </template>
+        </Timeline> -->
       </div>
       <div class="col-12">
         <div class="card rounded-4 p-3 h-100">
@@ -425,6 +425,7 @@
 import { calculateGrowth, cancelledStatuses, deliveredStatuses, filterByStatuse, formatWeight, productName, groupArrayByDate, growthColor, inProgressStatuses, pendingStatuses, sumByKey } from '~/utils/utils';
 import { EOrderStatus } from "~/utils/tyeps";
 import moment from 'moment';
+import AllComplaints from '~/components/AllComplaints.vue';
 
 export default {
   layout: "dashboard",
@@ -648,6 +649,9 @@ export default {
     cancelled() {
       return this.allList.filter(order => cancelledStatuses.includes(order.status));
     },
+    hasActiveComplaint() {
+      return this.list?.some(order => order.hasComplaint);
+    }
   },
   methods: {
     formatTime(time) {
@@ -773,7 +777,7 @@ export default {
               0
             )
             const complaints = this.list.filter(
-              (order) => order.hasComplaint == true
+              (order) => order.hasComplaint
             ).length
 
             console.log(deliveredList)
