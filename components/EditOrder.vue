@@ -546,15 +546,6 @@ export default {
             },
             immediate: false
         },
-        // "client.fullName"(newVal) {
-        //   if (newVal) this.findUnpaidCollection();
-        // },
-        // "client.lastName"(newVal) {
-        //   if (newVal) this.findUnpaidCollection();
-        // },
-        // "client.phone"(newVal) {
-        //   if (newVal) this.findUnpaidCollection();
-        // },
         "client.fullName"(newVal) {
             if (newVal && newVal.length > 2) { // Only search when at least 3 characters are entered
                 this.debouncedSearchClients(newVal);
@@ -751,6 +742,7 @@ export default {
         submit() {
             this.loading = true;
             const body = {
+                _id: this.orderData._id,
                 product: this.selectedProduct,
                 package: this.selectedPackage,
                 clientDocument: this.client,
@@ -759,8 +751,8 @@ export default {
             if (this.driver) body.driver = this.driver;
             if (this.clientId) body.client = this.clientId;
             this.$axios({
-                url: `/api/v1/order`,
-                method: "post",
+                url: `/api/v1/order/${this.orderData._id}`,
+                method: "put",
                 data: body,
             })
                 .then((response) => {
