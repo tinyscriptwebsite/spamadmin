@@ -283,7 +283,6 @@ export default {
                 ...this.productEntries[index],
                 ...data
             };
-            console.log(this.productEntries)
             this.updateSelectedProducts();
         },
 

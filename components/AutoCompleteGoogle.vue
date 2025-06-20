@@ -35,7 +35,6 @@ export default {
   },
   watch: {
     text(newVal) {
-      // console.log(newVal);
       if (newVal) this.$emit("update", newVal);
     },
     defaultValue(newVal) {
@@ -62,7 +61,6 @@ export default {
         language: "en",
         componentRestrictions: { country: ["ca", "in"] },
       });
-      // console.log(autocompleteAddress);
       autocompleteAddress.setFields(this.fields);
 
       autocompleteAddress.addListener("place_changed", () => {

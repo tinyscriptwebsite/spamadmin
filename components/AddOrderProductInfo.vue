@@ -78,7 +78,6 @@ export default {
     emitUpdate() {
       const product = this.products.find(p => p._id === this.selectedProducts);
       const pkg = this.selectedPackages
-      console.log(product._id, pkg);
       if (product && pkg) {
         this.$emit("update", {
           product: product._id,

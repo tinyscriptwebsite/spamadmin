@@ -79,7 +79,6 @@ export default {
     this.body.enabled = this.packageData.enabled || false;
     this.body.value = this.packageData.value || 0;
     this.body.name = this.packageData.name || 0;
-    console.log(this.body)
   },
   methods: {
     afterDeletePackage() {
@@ -126,7 +125,6 @@ export default {
     calculatePacks(weightPerPack) {
       let wpp = weightPerPack;
       if (this.unit === "kg") wpp = weightPerPack * 1000;
-      // // console.log(this.totalWeight, wpp, this.unit);
       switch (this.unit) {
         case "gm":
           return Math.floor(this.totalWeight / wpp);

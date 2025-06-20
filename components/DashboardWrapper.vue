@@ -100,7 +100,7 @@ export default {
                 this.$root.Notification.success("websocket connection created successfully");
             } catch (error) {
                 this.$store.commit("socket/setSocket", false);
-                // console.log(error);
+                
             }
         },
         onScroll(e) {

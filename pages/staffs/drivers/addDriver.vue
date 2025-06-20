@@ -729,7 +729,6 @@ export default {
     },
     methods: {
         afterUpdateT(e) {
-            // console.log(e);
             this.body.city = e.city;
             this.body.postalCode = e.name;
         },
@@ -811,7 +810,6 @@ export default {
                 });
         },
         update(e) {
-            // // console.log(e);
             this.body.city = e.city;
             this.body.postalCode = e.name;
         },

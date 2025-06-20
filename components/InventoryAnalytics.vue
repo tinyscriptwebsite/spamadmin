@@ -248,9 +248,7 @@ export default {
 
             // Filter data for current period and comparison period
             const currentData = this.filterDataByDateRange(this.data, startDate, endDate);
-            // console.log("currentData", currentData);
             const compareData = this.filterDataByDateRange(this.data, compareStartDate, compareEndDate);
-            // console.log("compareData", compareData);
             // Calculate totals
             const currentTotal = this.calculateTotalQuantity(currentData);
             const compareTotal = this.calculateTotalQuantity(compareData);

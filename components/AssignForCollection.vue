@@ -79,7 +79,6 @@ export default {
         };
     },
     mounted() {
-        console.log("order", this.order);
     },
     watch: {
         order(newValue) {

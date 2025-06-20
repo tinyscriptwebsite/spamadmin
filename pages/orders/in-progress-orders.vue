@@ -145,9 +145,8 @@
             </div> -->
           </div>
           <v-data-table ref="dataTable" :headers="headers" multi-sort :page.sync="page" hide-default-footer
-            :items="list" :items-per-page="10" show-expand single-expand @click:row="toggleExpand"
-            :mobile-breakpoint="0" class="elevation-0" :search="search" :loading="loading" item-key="_id"
-            @page-count="pageCount = $event">
+            :items="list" :items-per-page="10" show-expand single-expand :mobile-breakpoint="0" class="elevation-0"
+            :search="search" :loading="loading" item-key="_id" @page-count="pageCount = $event">
             <template #[`item.status`]="{ item }">
               <span :class="{
                 'badge badge-red-1': item.status.includes('CANCELLED'),
@@ -588,7 +587,6 @@ export default {
                 value: rollOver.length,
                 growth: rollOverGrowth,
                 timeline: dateWiseRollOver.map((pendingOrder) => {
-                  console.log(pendingOrder)
                   return {
                     first: pendingOrder.date, second: `${formatWeight(pendingOrder.orders.reduce((total, order) => total + order.orderQuantity, 0))}`,
                     details: pendingOrder.orders.map((order) => { return { first: `#${order.orderId} - ${productName(order.product)} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${formatWeight(order.orderQuantity)}` } })

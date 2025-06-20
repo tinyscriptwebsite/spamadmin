@@ -498,7 +498,6 @@ export default {
               this.map.fitBounds(this.postalCodePolygon.getBounds());
               this.map.setZoom(17);
             } catch (error) {
-              // console.log(error);
             }
           }
         }
@@ -533,7 +532,7 @@ export default {
               this.map.fitBounds(this.cityPolygon.getBounds());
               this.map.setZoom(17);
             } catch (error) {
-              // console.log(error);
+              
             }
           }
         }
@@ -746,13 +745,12 @@ export default {
           order?.activeDriverOrder?.status
         );
       } catch (error) {
-        // console.log(error);
+        
       }
     },
 
     updatePointStatus(id, status) {
       let point = this.markers.get(id);
-      // // console.log("updatePointStatus", point, status);
       if (point) point.status = status;
       this.markers.set(id, { ...point });
     },
@@ -991,14 +989,11 @@ export default {
           //   // anchor: new google.maps.Point(19, 19),
           // });
           // let icon = markerInfo.marker.getIcon();
-          // // console.log(icon);
           // icon.rotation = item.driver.bearing;
           // markerInfo.marker.setIcon(icon);
-          // // console.log("update", item.driver.bearing);
           markerInfo.infoWindow.setContent(newContent);
           markerInfo.isOnline = item.driver.isOnline;
         } else {
-          // // console.log("init bearing", item.driver.bearing);
           this.markers.set(item.driver._id, {
             marker: new google.maps.Marker({
               position: newPosition,
@@ -1061,7 +1056,6 @@ export default {
           //   this.markers.delete(item.order._id);
           // }
         } else if (mapHaveDirection) {
-          // // console.log("update direction icon ", item.order.status, item.order.orderId);
           this.updateMarkerColor(item.order.status, mapHaveDirection.marker);
           this.updateDirectionColor(
             item.order.status,
@@ -1221,7 +1215,6 @@ export default {
     // });
     // },
     updateMarkerColor(status, marker) {
-      // // console.log(status, "update marker color");
       switch (status) {
         case "QUEUE":
         case "PENDING_ORDER":

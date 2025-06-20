@@ -132,7 +132,6 @@ export const calculatePackageDistribution = (totalWeightInGrams = 0, from) => {
   const result = [];
 
   for (const pkg of packages) {
-    console.log(from);
     if (from === "create") {
       if (totalWeightInGrams >= pkg.weight) {
         const count = Math.floor(remainingWeight / pkg.weight);

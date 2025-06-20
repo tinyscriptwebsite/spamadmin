@@ -229,7 +229,6 @@ export default {
           this.loadingLargeOptions = false;
         } else if (data.message) this.$root.Notification.error(response.data.message);
       } catch (e) {
-        // console.log(e);
         this.loadingLargeOptions = false;
         if (e?.response?.data?.message)
           this.$root.Notification.error(e.response.data.message);

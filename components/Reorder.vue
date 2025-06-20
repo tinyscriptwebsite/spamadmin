@@ -18,15 +18,9 @@ export default {
       loading: false,
     };
   },
-  watch: {
-    payload() {
-      console.log(payload)
-    },
-  },
   methods: {
     submit() {
       this.loading = true;
-      console.log(this.payload)
       delete this.payload.client._id
       delete this.payload.client.createdAt
       const product = this.payload.product.map(p => {
