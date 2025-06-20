@@ -66,8 +66,12 @@
                 !data?.status.includes('CANCELLED') &&
                 !data?.status.includes('DELIVERED')
               " :id="data?._id" @update="afterCancelOrder" />
-              <v-btn outlined large depressed v-if="data?.status.includes('PENDING_ORDER')"
-                class="btn-blue-bordered-1 d-inline-block co-slider-opener mx-1">Edit Order</v-btn>
+
+              <!-- <v-btn outlined large depressed v-if="data?.status.includes('PENDING_ORDER')"
+                class="btn-blue-bordered-1 d-inline-block co-slider-opener mx-1">Edit Order</v-btn> -->
+              <div v-if="data?.status.includes('PENDING_ORDER')">
+                <EditOrder :orderData="data" />
+              </div>
               <reorder v-if="
                 data?.status.includes('DELIVERED') &&
                 data?.client &&
@@ -322,6 +326,7 @@
 
 <script>
 import moment from 'moment';
+import EditOrder from '~/components/EditOrder.vue';
 import Reschedule from '~/components/Reschedule.vue';
 import RescheduleOrder from '~/components/RescheduleOrder.vue';
 import { calculateGrowth, growthColor, sumByKey } from '~/utils/utils';

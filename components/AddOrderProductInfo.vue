@@ -34,7 +34,11 @@ export default {
     showRemove: {
       type: Boolean,
       default: false
-    }
+    },
+    productData: {
+      type: Object,
+      default: () => ({}), // Not Array!
+    },
   },
   data() {
     return {
@@ -52,6 +56,16 @@ export default {
     }
   },
   watch: {
+    productData: {
+      immediate: true,
+      handler(newVal) {
+        if (newVal && newVal.product && newVal.package) {
+          this.selectedProducts = newVal.product._id;
+          this.selectedPackages = [newVal.package.name];
+        }
+        console.log("newVal12", this.selectedProducts, this.selectedPackages)
+      }
+    },
     selectedProducts(newVal) {
       this.loadPackages();
     },
@@ -77,7 +91,7 @@ export default {
         .then((response) => {
           this.loading = false;
           if (response.data.status) {
-            this.products = response.data.products.filter((product) => product.totalStock > 0.4);
+            this.products = response.data.products.filter((product) => product?.totalStock > 0.4);
             // console.log()
           } else if (response.data.message)
             this.$root.Notification.error(response.data.message);
@@ -95,7 +109,8 @@ export default {
       const selectedProduct = this.products.find(
         (product) => product._id === this.selectedProducts
       );
-      this.packages = calculatePackageDistribution(selectedProduct.totalStock, "create").result.filter((item) => item.name !== "Left Over")
+      console.log("test123", this.products, this.selectedProducts, selectedProduct)
+      this.packages = calculatePackageDistribution(selectedProduct?.totalStock, "create").result.filter((item) => item.name !== "Left Over")
       this.loading = false;
     },
   },
