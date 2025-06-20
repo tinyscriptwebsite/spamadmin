@@ -140,9 +140,9 @@
               <all-order-status-selector @update="afterSelectOrderStatus" />
             </div> -->
           </div>
-          <v-data-table :headers="headers" multi-sort :page.sync="page" hide-default-footer :items="list"
-            :items-per-page="10" :mobile-breakpoint="0" class="elevation-0" :search="search" :loading="loading"
-            item-key="_id" @page-count="pageCount = $event">
+          <v-data-table ref="dataTable" :headers="headers" show-expand single-expand @click:row="toggleExpand"
+            multi-sort :page.sync="page" hide-default-footer :items="list" :items-per-page="10" :mobile-breakpoint="0"
+            class="elevation-0" :search="search" :loading="loading" item-key="_id" @page-count="pageCount = $event">
             <template #[`item.status`]="{ item }">
               <span :class="{
                 'badge badge-red-1': item.status.includes('CANCELLED'),
@@ -181,18 +181,27 @@
             <template #[`item.orderAmount`]="{ item }">
               ${{ item.orderAmount }}
             </template>
-            <template #[`item.ETA`]="{ item }">
+            <!-- <template #[`item.ETA`]="{ item }">
               <div>
                 <p>Approximate Arrival</p>
                 {{ item.expectedDeliveryTime ? formatTime(item.expectedDeliveryTime) : "To be calculate" }}
               </div>
-            </template>
+            </template> -->
 
             <template #[`item.customer`]="{ item }">
               <div>
-                <a href="javascript:" class="text-black fw-medium text-decoration-underline mb-1 d-table opacity-75">{{
-                  item?.client?.fullName }}</a>
-                {{ item?.client?.address }}
+                <nuxt-link :to="`/clients/details/${item?.client?._id}`"
+                  class="text-black fw-medium text-decoration-underline mb-1 d-table opacity-75">{{
+                    item?.client?.fullName }}</nuxt-link>
+                <v-tooltip top>
+                  <template v-slot:activator="{ on, attrs }">
+                    <span class="d-inline-block text-truncate" style="max-width: 100px" v-bind="attrs" v-on="on">
+                      {{ item?.client?.address }}
+                    </span>
+                  </template>
+                  <span> Address :{{ item?.client?.address }} </span>
+                </v-tooltip>
+                <!-- {{ item?.client?.address }} -->
               </div>
             </template>
             <template #[`item.creator`]="{ item }">
@@ -201,13 +210,40 @@
                 {{ item?.creator?.fullName }}
               </div>
             </template>
-            <template #[`item.actions`]="{ item }">
+            <!-- <template #[`item.actions`]="{ item }">
               <div class="d-flex align-center justify-space-between">
                 <chat-with-person v-if="item.driver" :orderId="item._id" :name="item.driver.fullName" />
                 <nuxt-link :to="'/orders/details/' + item._id" class="list-action-1 mx-1" title="View"><i
                     class="fas fa-eye"></i></nuxt-link>
                 <delete-order :id="item._id" :reloadRequired="false" @update="getData" />
               </div>
+            </template> -->
+            <template #expanded-item="{ headers, item }">
+              <td :colspan="headers.length">
+                <div class="px-10 py-2 expanded-content">
+                  <!-- ETA Column Content -->
+                  <div class="mb-2">
+                    <div>
+                      ETA:
+                      <p>Approximate Arrival</p>
+                      {{ item.expectedDeliveryTime ? formatTime(item.expectedDeliveryTime) : "To be calculated" }}
+                    </div>
+                  </div>
+
+                  <!-- Actions Column Content -->
+                  <div>
+                    Actions:
+                    <div class="d-flex align-center">
+                      <chat-with-person v-if="item.driver" :orderId="item._id" :name="item.driver.fullName"
+                        class="mr-2" />
+                      <nuxt-link :to="'/orders/details/' + item._id" class="list-action-1 mx-1" title="View">
+                        <i class="fas fa-eye"></i>
+                      </nuxt-link>
+                      <delete-order :id="item._id" :reloadRequired="false" @update="getData" class="ml-2" />
+                    </div>
+                  </div>
+                </div>
+              </td>
             </template>
           </v-data-table>
           <div class="d-flex align-center justify-end">
@@ -276,10 +312,10 @@ export default {
           sortable: true,
           align: "start",
           sortable: true,
-          class: "text-no-wrap subtitle-1",
+          class: "text-no-wrap subtitle-1 px-0",
           groupable: true,
           filterable: true,
-          cellClass: ["text-no-wrap"],
+          cellClass: ["text-no-wrap px-1"],
         },
         {
           text: "Product",
@@ -287,10 +323,10 @@ export default {
           sortable: true,
           align: "start",
           sortable: true,
-          class: "text-no-wrap subtitle-1",
+          class: "text-no-wrap subtitle-1 px-0",
           groupable: true,
           filterable: true,
-          cellClass: ["text-no-wrap"],
+          cellClass: ["text-no-wrap px-1"],
         },
         {
           text: "Order Date",
@@ -298,10 +334,10 @@ export default {
           sortable: true,
           align: "start",
           sortable: true,
-          class: "text-no-wrap subtitle-1",
+          class: "text-no-wrap subtitle-1 px-0",
           groupable: true,
           filterable: true,
-          cellClass: ["text-no-wrap"],
+          cellClass: ["text-no-wrap px-1"],
         },
         {
           text: "Created By",
@@ -309,10 +345,10 @@ export default {
           sortable: true,
           align: "start",
           sortable: true,
-          class: "text-no-wrap subtitle-1",
+          class: "text-no-wrap subtitle-1 px-0",
           groupable: true,
           filterable: true,
-          cellClass: ["text-no-wrap"],
+          cellClass: ["text-no-wrap px-1"],
         },
         {
           text: "Customer",
@@ -320,10 +356,10 @@ export default {
           sortable: true,
           align: "start",
           sortable: true,
-          class: "text-no-wrap subtitle-1",
+          class: "text-no-wrap subtitle-1 px-0",
           groupable: true,
           filterable: true,
-          cellClass: ["text-no-wrap"],
+          cellClass: ["text-no-wrap px-1"],
         },
         {
           text: "Driver",
@@ -331,10 +367,10 @@ export default {
           sortable: true,
           align: "start",
           sortable: true,
-          class: "text-no-wrap subtitle-1",
+          class: "text-no-wrap subtitle-1 px-0",
           groupable: true,
           filterable: true,
-          cellClass: ["text-no-wrap"],
+          cellClass: ["text-no-wrap px-1"],
         },
         {
           text: "Price",
@@ -342,10 +378,10 @@ export default {
           sortable: true,
           align: "start",
           sortable: true,
-          class: "text-no-wrap subtitle-1",
+          class: "text-no-wrap subtitle-1 px-0",
           groupable: true,
           filterable: true,
-          cellClass: ["text-no-wrap"],
+          cellClass: ["text-no-wrap px-1"],
         },
         {
           text: "Received",
@@ -353,10 +389,10 @@ export default {
           sortable: true,
           align: "start",
           sortable: true,
-          class: "text-no-wrap subtitle-1",
+          class: "text-no-wrap subtitle-1 px-0",
           groupable: true,
           filterable: true,
-          cellClass: ["text-no-wrap"],
+          cellClass: ["text-no-wrap px-1"],
         },
         {
           text: "Collection",
@@ -364,10 +400,10 @@ export default {
           sortable: true,
           align: "start",
           sortable: true,
-          class: "text-no-wrap subtitle-1",
+          class: "text-no-wrap subtitle-1 px-0",
           groupable: true,
           filterable: true,
-          cellClass: ["text-no-wrap"],
+          cellClass: ["text-no-wrap px-1"],
         },
         {
           text: "Status",
@@ -375,32 +411,32 @@ export default {
           sortable: true,
           align: "start",
           sortable: true,
-          class: "text-no-wrap subtitle-1",
+          class: "text-no-wrap subtitle-1 mx-0 px-0",
           groupable: true,
           filterable: true,
-          cellClass: ["text-no-wrap"],
+          cellClass: ["text-no-wrap px-0"],
         },
-        {
-          text: "ETA",
-          value: "ETA",
-          sortable: true,
-          align: "start",
-          sortable: true,
-          class: "text-no-wrap subtitle-1",
-          groupable: true,
-          filterable: true,
-          cellClass: ["text-no-wrap"],
-        },
-        {
-          text: "Actions",
-          value: "actions",
-          sortable: false,
-          sortable: false,
-          class: "text-no-wrap subtitle-1",
-          groupable: false,
-          filterable: false,
-          cellClass: ["text-no-wrap"],
-        },
+        // {
+        //   text: "ETA",
+        //   value: "ETA",
+        //   sortable: true,
+        //   align: "start",
+        //   sortable: true,
+        //   class: "text-no-wrap subtitle-1 px-0",
+        //   groupable: true,
+        //   filterable: true,
+        //   cellClass: ["text-no-wrap px-1"],
+        // },
+        // {
+        //   text: "Actions",
+        //   value: "actions",
+        //   sortable: false,
+        //   sortable: false,
+        //   class: "text-no-wrap subtitle-1 px-0",
+        //   groupable: false,
+        //   filterable: false,
+        //   cellClass: ["text-no-wrap px-1"],
+        // },
       ],
     };
   },
@@ -567,4 +603,10 @@ export default {
 };
 </script>
 
-<style></style>
+
+<style scoped>
+/* Optional: Add pointer cursor to rows */
+.v-data-table tbody tr {
+  cursor: pointer;
+}
+</style>
