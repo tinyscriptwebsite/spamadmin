@@ -3,104 +3,51 @@
     <div class="card rounded-4 overflow-hidden">
       <div id="map-holder-1" class="map-holder-1 position-relative">
         <div id="map" class="dmap-1 w-100"></div>
-        <orders-point
-          v-if="receivePoints"
-          :defaultQuery="dateFilter"
-          :driver="driver"
-          :postalCode="postalCode"
-          :city="city"
-          @points="afterReceiveNewPoints"
-          @complete="afterCompleteDrawMarkersInMap"
-        />
+        <orders-point v-if="receivePoints" :defaultQuery="dateFilter" :driver="driver" :postalCode="postalCode"
+          :city="city" @points="afterReceiveNewPoints" @complete="afterCompleteDrawMarkersInMap" />
         <map-header :total="total" @update="activeFocus" />
         <div class="map-holder-1-info-holder-2">
-          <toggle-online-markers
-            v-if="showDriver"
-            :total="onlineTotal || 0"
-            @toggle="toggleOnlineMarkers"
-            :key="renderMarkerControllers + 'onm'"
-          />
-          <toggle-offline-markers
-            v-if="showDriver"
-            @toggle="toggleOfflineMarkers"
-            :total="offlineTotal || 0"
-            :key="renderMarkerControllers + 'ofm'"
-          />
+          <toggle-online-markers v-if="showDriver" :total="onlineTotal || 0" @toggle="toggleOnlineMarkers"
+            :key="renderMarkerControllers + 'onm'" />
+          <toggle-offline-markers v-if="showDriver" @toggle="toggleOfflineMarkers" :total="offlineTotal || 0"
+            :key="renderMarkerControllers + 'ofm'" />
 
-          <search-address-on-map
-            v-if="geocoder"
-            :geocoder="geocoder"
-            @update="afterSearchAddress"
-          />
-          <v-card
-            class="d-flex white align-start justify-center flex-column pa-1 rounded-xl pt-2 mb-1"
-            outlined
-            flat
-            max-width="200"
-          >
+          <search-address-on-map v-if="geocoder" :geocoder="geocoder" @update="afterSearchAddress" />
+          <v-card class="d-flex white align-start justify-center flex-column pa-1 rounded-xl pt-2 mb-1" outlined flat
+            max-width="200">
             <div class="d-flex align-center justify-center">
-              <v-select
-                v-model="updateMarkerEachTime"
-                :items="[
-                  {
-                    title: 'Live',
-                    value: 3 * 1000,
-                  },
-                  {
-                    title: 'Normal',
-                    value: 5 * 1000,
-                  },
-                  {
-                    title: '1 minute',
-                    value: 60 * 1000,
-                  },
-                  {
-                    title: 'cool polling',
-                    value: 2 * 60 * 1000,
-                  },
-                ]"
-                :menu-props="{
-                  nudgeBottom: 50 + 'px',
-                  zIndex: 999,
-                  rounded: 'xl',
-                }"
-                item-text="title"
-                item-value="value"
-                outlined
-                label="Update Map Timer"
-                class="rounded-xl mt-2"
-                dense
-                hide-details
-              />
-              <v-btn
-                icon
-                outlined
-                class="mx-1 my-0 py-0 rounded-xl"
-                large
-                @click="interrupt"
-              >
+              <v-select v-model="updateMarkerEachTime" :items="[
+                {
+                  title: 'Live',
+                  value: 3 * 1000,
+                },
+                {
+                  title: 'Normal',
+                  value: 5 * 1000,
+                },
+                {
+                  title: '1 minute',
+                  value: 60 * 1000,
+                },
+                {
+                  title: 'cool polling',
+                  value: 2 * 60 * 1000,
+                },
+              ]" :menu-props="{
+                nudgeBottom: 50 + 'px',
+                zIndex: 999,
+                rounded: 'xl',
+              }" item-text="title" item-value="value" outlined label="Update Map Timer" class="rounded-xl mt-2" dense
+                hide-details />
+              <v-btn icon outlined class="mx-1 my-0 py-0 rounded-xl" large @click="interrupt">
                 <v-icon v-if="!getInterval">{{ mdiPlay }}</v-icon>
                 <v-icon color="success" v-else>{{ mdiStop }}</v-icon>
               </v-btn>
             </div>
-            <v-checkbox
-              v-model="enableDirections"
-              hide-details
-              class="rounded-xl"
-              background-color="white"
-              label="Directions"
-              :on-icon="mdiCheck"
-              :off-icon="mdiCircleOutline"
-            />
-            <v-checkbox
-              v-model="enableTrafficLayer"
-              hide-details
-              class="rounded-xl"
-              background-color="white"
-              label="Traffic"
-              :on-icon="mdiCheck"
-              :off-icon="mdiCircleOutline"
-            />
+            <v-checkbox v-model="enableDirections" hide-details class="rounded-xl" background-color="white"
+              label="Directions" :on-icon="mdiCheck" :off-icon="mdiCircleOutline" />
+            <v-checkbox v-model="enableTrafficLayer" hide-details class="rounded-xl" background-color="white"
+              label="Traffic" :on-icon="mdiCheck" :off-icon="mdiCircleOutline" />
           </v-card>
         </div>
       </div>
@@ -131,11 +78,8 @@
               <tbody>
                 <tr v-for="item in dialogData" :key="item._id">
                   <td class="fw-medium">
-                    <nuxt-link
-                      :to="`/orders/details/${item._id}`"
-                      class="text-black fw-semibold text-decoration-underline"
-                      >#{{ item.orderId }}</nuxt-link
-                    >
+                    <nuxt-link :to="`/orders/details/${item._id}`"
+                      class="text-black fw-semibold text-decoration-underline">#{{ item.orderId }}</nuxt-link>
                   </td>
                   <!-- <td class="fw-medium text-no-wrap">{{ item.distance }}</td> -->
                   <td class="fw-medium text-no-wrap">{{ item.ETADuration }}</td>
@@ -148,16 +92,13 @@
                   <!-- <td class="fw-medium text-no-wrap">{{ item.address }}</td> -->
                   <td class="fw-medium text-no-wrap">{{ item.destination }}</td>
                   <td class="fw-medium text-no-wrap">
-                    <span
-                      :class="{
-                        'badge badge-red-1': item.status?.includes('CANCELLED'),
-                        'badge badge-yellow-1': item.status?.includes('PROGRESS'),
-                        'badge badge-green-1': item.status?.includes('DELIVERED'),
-                        'badge badge-blue-1': item.status?.includes('PENDING'),
-                      }"
-                    >
-                      {{ item.status?.replaceAll("_", " ") }}</span
-                    >
+                    <span :class="{
+                      'badge badge-red-1': item.status?.includes('CANCELLED'),
+                      'badge badge-yellow-1': item.status?.includes('PROGRESS'),
+                      'badge badge-green-1': item.status?.includes('DELIVERED'),
+                      'badge badge-blue-1': item.status?.includes('PENDING'),
+                    }">
+                      {{ item.status?.replaceAll("_", " ") }}</span>
                   </td>
                 </tr>
               </tbody>
@@ -465,8 +406,8 @@ export default {
               color: this.whiteColor,
             });
         }
-        // if (this.enableDirections)
-        //   this.drawPathOnMap(point._id, point.status, point.driverPointHistory);
+        if (this.enableDirections)
+          this.drawPathOnMap(point._id, point.status, point.driverPointHistory);
       });
     },
     drawPostalCodeArea(areaCode) {
@@ -532,7 +473,7 @@ export default {
               this.map.fitBounds(this.cityPolygon.getBounds());
               this.map.setZoom(17);
             } catch (error) {
-              
+
             }
           }
         }
@@ -745,7 +686,7 @@ export default {
           order?.activeDriverOrder?.status
         );
       } catch (error) {
-        
+
       }
     },
 
@@ -765,8 +706,8 @@ export default {
         fullscreenControl: true,
       });
       this.geocoder = new google.maps.Geocoder();
-      // this.map.setCenter(newVal);
-      // this.bounds = new google.maps.LatLngBounds();
+      this.map.setCenter(newVal);
+      this.bounds = new google.maps.LatLngBounds();
       this.directionsService = new google.maps.DirectionsService();
 
       this.receivePoints = true;
@@ -876,23 +817,20 @@ export default {
                                 <div class="map-pop-header-left">
                                     <div class="map-pop-dp-holder">
                                         <!-- if driver dp available -->
-                                        <img src="${
-                                          driver?.avatar
-                                            ? `http://api.spamadmin.cloud/files/${driver?.avatar}`
-                                            : "/images/user-placeholder.webp"
-                                        }" width="40" height="40" alt="${
-        driver?.fullName
-      }" class="object-fit-cover w-100 h-100">
+                                        <img src="${driver?.avatar
+          ? `http://api.spamadmin.cloud/files/${driver?.avatar}`
+          : "/images/user-placeholder.webp"
+        }" width="40" height="40" alt="${driver?.fullName
+        }" class="object-fit-cover w-100 h-100">
                                         <!-- \/\/ if driver dp not available \/\/ remove comment of below line -->
                                         <!-- <p class="map-pop-dp-initials">OS</p> -->
                                     </div>
                                     <div class="map-pop-cntnt-holder">
                                         <span class="badge badge-${(driver?.isOnline
-                                          ? "Online"
-                                          : "Offline"
-                                        ).toLowerCase()}-1">${
-        driver?.isOnline ? "Online" : "Offline"
-      }</span>
+          ? "Online"
+          : "Offline"
+        ).toLowerCase()}-1">${driver?.isOnline ? "Online" : "Offline"
+        }</span>
                                         <p class="map-pop-text-1">${driver?.fullName}</p>
                                     </div>
                                 </div>
@@ -927,9 +865,8 @@ export default {
 
       infoContent += `
                     <div class="map-pop-footer py-2 border-top">
-                                <p class="map-pop-text-2"><img src="/images/solar_box-linear.svg" width="18" alt="Orders" class="me-1">Total Orders (${
-                                  total?.total || 0
-                                })</p>
+                                <p class="map-pop-text-2"><img src="/images/solar_box-linear.svg" width="18" alt="Orders" class="me-1">Total Orders (${total?.total || 0
+        })</p>
                                 <div class="progress rounded-4 mt-1" role="progressbar" aria-label="Driver Name 1" aria-valuemin="0" aria-valuemax="100" style="height: 15px">
 
                                     ${progressBarLineContent}
@@ -972,25 +909,25 @@ export default {
           // 1. type of the icon should be svg
           // 2. then try to rotate the svg to show the right angle/rotation
           markerInfo.marker.setIcon(`/images/${icon}`);
-          // markerInfo.marker.setOptions({
-          //   icon: {
-          //     url: `/images/car.svg`,
-          //     scale: 6,
-          //     fillColor: "red",
-          //     fillOpacity: 0.8,
-          //     strokeWeight: 2,
-          //     rotation: item.driver.bearing,
-          //   },
-          // });
-          // markerInfo.marker.setIcon({
-          //   url: `/images/car.svg`,
-          //   // scaledSize: new google.maps.Size(40, 40), // تنظیم اندازه آیکن
-          //   rotation: item.driver.bearing,
-          //   // anchor: new google.maps.Point(19, 19),
-          // });
-          // let icon = markerInfo.marker.getIcon();
-          // icon.rotation = item.driver.bearing;
-          // markerInfo.marker.setIcon(icon);
+          markerInfo.marker.setOptions({
+            icon: {
+              url: `/images/car.svg`,
+              scale: 6,
+              fillColor: "red",
+              fillOpacity: 0.8,
+              strokeWeight: 2,
+              rotation: item.driver.bearing,
+            },
+          });
+          markerInfo.marker.setIcon({
+            url: `/images/car.svg`,
+            // scaledSize: new google.maps.Size(40, 40), // تنظیم اندازه آیکن
+            rotation: item.driver.bearing,
+            // anchor: new google.maps.Point(19, 19),
+          });
+          let icon = markerInfo.marker.getIcon();
+          icon.rotation = item.driver.bearing;
+          markerInfo.marker.setIcon(icon);
           markerInfo.infoWindow.setContent(newContent);
           markerInfo.isOnline = item.driver.isOnline;
         } else {
@@ -1011,7 +948,7 @@ export default {
             type: "driver",
           });
           markerInfo = this.markers.get(item.driver._id);
-          // const customMarker ;
+          // const customMarker;
         }
         this.updateMarkerRotation(markerInfo.marker, item.driver.bearing);
         if (this.showDriver) {
@@ -1033,7 +970,7 @@ export default {
           }
         }
         let mapHaveDirection = this.directions.get(directionKey);
-        // let pointInfo = item.order ? this.markers.get(item.order?._id) : null;
+        let pointInfo = item.order ? this.markers.get(item.order?._id) : null;
         if (item?.order && !mapHaveDirection && this.showDriver) {
           // 2. if update clear last direction
           this.calculateAndDisplayRoute(
@@ -1051,20 +988,20 @@ export default {
 
           this.previewsDirections.set(item.driver._id, item?.order.destination);
 
-          // if (pointInfo) {
-          //   pointInfo.marker.setMap(null);
-          //   this.markers.delete(item.order._id);
-          // }
+          if (pointInfo) {
+            pointInfo.marker.setMap(null);
+            this.markers.delete(item.order._id);
+          }
         } else if (mapHaveDirection) {
           this.updateMarkerColor(item.order.status, mapHaveDirection.marker);
           this.updateDirectionColor(
             item.order.status,
             mapHaveDirection.directionsRenderer
           );
-          // if (pointInfo) {
-          //   pointInfo.marker.setMap(null);
-          //   this.markers.delete(item.order._id);
-          // }
+          if (pointInfo) {
+            pointInfo.marker.setMap(null);
+            this.markers.delete(item.order._id);
+          }
         }
 
         // Add event listeners for interactive popups
@@ -1143,7 +1080,7 @@ export default {
       });
     },
     updateDirectionColor(status, directionsRenderer) {
-      // directionsRenderer.setOptions
+      directionsRenderer.setOptions
       switch (status) {
         case "QUEUE":
         case "PENDING_ORDER":
@@ -1203,17 +1140,17 @@ export default {
           break;
       }
     },
-    // updateMarkerRotation(marker, bearing) {
-    // const icon = marker.getIcon(); // دریافت آیکون فعلی
-    // icon.rotation = bearing; // تنظیم مقدار جدید Bearing
-    // marker.setIcon(icon); // اعمال تغییرات روی Marker
-    // marker.setIcon({
-    //   icon: {
-    //     // url: "driver-icon.png",
-    //     rotation: bearing, // چرخش آیکن براساس زاویه حرکت
-    //   },
-    // });
-    // },
+    updateMarkerRotation(marker, bearing) {
+      const icon = marker.getIcon(); // دریافت آیکون فعلی
+      icon.rotation = bearing; // تنظیم مقدار جدید Bearing
+      marker.setIcon(icon); // اعمال تغییرات روی Marker
+      marker.setIcon({
+        icon: {
+          url: "driver-icon.png",
+          rotation: bearing, // چرخش آیکن براساس زاویه حرکت
+        },
+      });
+    },
     updateMarkerColor(status, marker) {
       switch (status) {
         case "QUEUE":
@@ -1335,7 +1272,6 @@ export default {
     },
 
     async clearMarkers(from) {
-      // this.stopPolling();
       this.receivePoints = false;
       this.markers.forEach((markerInfo) => {
         markerInfo?.marker?.setMap(null);
@@ -1345,7 +1281,6 @@ export default {
         route.setMap(null);
       });
       this.routeOnMap.clear();
-      // update directions
       this.updateDirectionsOnMap(false);
       this.directions.clear();
       this.receivePoints = true;

@@ -32,7 +32,7 @@
       </div>
 
       <!-- MAP -->
-      <all-deliveries-map-v1 v-if="date" :driver="driver" :postalCode="postalCodes" :city="city"
+      <all-deliveries-map v-if="date" :driver="driver" :postalCode="postalCodes" :city="city"
         :dateFilter="`?createdAt[gte]=${date.start}&createdAt[lte]=${date.end}`" :updateMapContent="updateMapContent"
         @openChat="openChat" @openOrder="openOrder" :showDriver="date.showDriver" />
       <div class="col-12">
