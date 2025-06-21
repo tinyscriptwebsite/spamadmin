@@ -775,6 +775,7 @@ export default {
                 system: filterByStatuse([EOrderStatus.CANCELLED_BY_SYSTEM], cancleList).length,
                 growth: cancelledGrowth
               },
+
               orderQuantity: {
                 value: formatWeight(orderqty),
                 timeline: dateWiseOrders.map((dateWiseOrder) => {
@@ -786,7 +787,7 @@ export default {
                 )
               },
               orderAmount: {
-                value: sumByKey("orderAmount", this.list),
+                value: sumByKey("orderAmount", filterByStatuse([EOrderStatus.DELIVERED_ON_TIME, EOrderStatus.DELIVERED_ROLL_OVER, EOrderStatus.DELIVERED_DELAYED], this.list)),
                 timeline: dateWiseOrders.map((dateWiseOrder) => {
                   return {
                     first: dateWiseOrder.date, second: `$${dateWiseOrder.orders.reduce((total, order) => total + order.orderAmount, 0)}`, details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.client.fullName} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName}`, second: `$${order.orderAmount}` } })
