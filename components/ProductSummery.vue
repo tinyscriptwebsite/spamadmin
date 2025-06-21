@@ -260,12 +260,13 @@ export default {
                         const sumbyKey = (key, list) => list.reduce((total, date) => total + (date[key] || 0), 0);
                         const purchasedCostValue = sumbyKey('stockCost', this.inventoryList)
                         const purchasedQuantityValue = sumbyKey('addStock', this.inventoryList)
-                        const soldCostValue = sumbyKey('receivedAmount', this.orderList)
+
+                        const soldCostValue = sumbyKey('orderAmount', this.orderList)
                         const soldQuantityValue = sumbyKey('orderQuantity', this.orderList)
 
                         const purchasedCostValuePre = sumbyKey('stockCost', previousPeriodInventorys)
                         const purchasedQuantityValuePre = sumbyKey('addStock', previousPeriodInventorys)
-                        const soldCostValuePre = sumbyKey('receivedAmount', previousPeriodOrders)
+                        const soldCostValuePre = sumbyKey('orderAmount', previousPeriodOrders)
                         const soldQuantityValuePre = sumbyKey('orderQuantity', previousPeriodOrders)
 
                         const purchasedCostGrowth = calculateGrowth(purchasedCostValue, purchasedCostValuePre)
@@ -274,7 +275,7 @@ export default {
                         const soldQuantityGrowth = calculateGrowth(soldQuantityValue, soldQuantityValuePre)
                         const dateWiseOrders = groupArrayByDate(this.orderList)
                         const dateWiseInventorys = groupArrayByDate(this.inventoryList)
-
+                        console.log("soldCostValue", this.orderList)
                         this.state = {
                             purchasedCost: {
                                 value: purchasedCostValue,
@@ -303,8 +304,8 @@ export default {
                                 growth: soldCostGrowth,
                                 timeline: dateWiseOrders.map((dateWiseOrder) => {
                                     return {
-                                        first: dateWiseOrder.date, second: `$${dateWiseOrder.orders.reduce((total, order) => total + order.receivedAmount, 0)} (qty: ${formatWeight(dateWiseOrder.orders.reduce((total, order) => total + order.orderQuantity, 0))})`,
-                                        details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.client.fullName} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName}`, second: `$${order.receivedAmount} (qty: ${formatWeight(order.orderQuantity)})` } })
+                                        first: dateWiseOrder.date, second: `$${dateWiseOrder.orders.reduce((total, order) => total + order.orderAmount, 0)} (qty: ${formatWeight(dateWiseOrder.orders.reduce((total, order) => total + order.orderQuantity, 0))})`,
+                                        details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.client.fullName} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName}`, second: `$${order.orderAmount} (qty: ${formatWeight(order.orderQuantity)})` } })
                                     }
                                 }
                                 )
