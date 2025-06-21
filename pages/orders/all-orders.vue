@@ -796,7 +796,7 @@ export default {
                 )
               },
               receivedAmount: {
-                value: sumByKey("receivedAmount", deliveredList),
+                value: sumByKey("receivedAmount", filterByStatuse([EOrderStatus.DELIVERED_ON_TIME, EOrderStatus.DELIVERED_ROLL_OVER, EOrderStatus.DELIVERED_DELAYED], this.list)),
                 timeline: dateWiseDeliveredList.map((dateWiseOrder) => {
                   return {
                     first: dateWiseOrder.date, second: `$${dateWiseOrder.orders.reduce((total, order) => total + order.receivedAmount, 0)}`,
