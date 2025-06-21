@@ -34,10 +34,10 @@
                   value: 2 * 60 * 1000,
                 },
               ]" :menu-props="{
-                nudgeBottom: 50 + 'px',
-                zIndex: 999,
-                rounded: 'xl',
-              }" item-text="title" item-value="value" outlined label="Update Map Timer" class="rounded-xl mt-2" dense
+                  nudgeBottom: 50 + 'px',
+                  zIndex: 999,
+                  rounded: 'xl',
+                }" item-text="title" item-value="value" outlined label="Update Map Timer" class="rounded-xl mt-2" dense
                 hide-details />
               <v-btn icon outlined class="mx-1 my-0 py-0 rounded-xl" large @click="interrupt">
                 <v-icon v-if="!getInterval">{{ mdiPlay }}</v-icon>
@@ -406,8 +406,8 @@ export default {
               color: this.whiteColor,
             });
         }
-        if (this.enableDirections)
-          this.drawPathOnMap(point._id, point.status, point.driverPointHistory);
+        // if (this.enableDirections)
+        //   this.drawPathOnMap(point._id, point.status, point.driverPointHistory);
       });
     },
     drawPostalCodeArea(areaCode) {
@@ -439,6 +439,7 @@ export default {
               this.map.fitBounds(this.postalCodePolygon.getBounds());
               this.map.setZoom(17);
             } catch (error) {
+              console.log(error);
             }
           }
         }
@@ -473,7 +474,7 @@ export default {
               this.map.fitBounds(this.cityPolygon.getBounds());
               this.map.setZoom(17);
             } catch (error) {
-
+              console.log(error);
             }
           }
         }
@@ -686,12 +687,13 @@ export default {
           order?.activeDriverOrder?.status
         );
       } catch (error) {
-
+        console.log(error);
       }
     },
 
     updatePointStatus(id, status) {
       let point = this.markers.get(id);
+      // console.log("updatePointStatus", point, status);
       if (point) point.status = status;
       this.markers.set(id, { ...point });
     },
@@ -706,8 +708,8 @@ export default {
         fullscreenControl: true,
       });
       this.geocoder = new google.maps.Geocoder();
-      this.map.setCenter(newVal);
-      this.bounds = new google.maps.LatLngBounds();
+      // this.map.setCenter(newVal);
+      // this.bounds = new google.maps.LatLngBounds();
       this.directionsService = new google.maps.DirectionsService();
 
       this.receivePoints = true;
@@ -909,28 +911,31 @@ export default {
           // 1. type of the icon should be svg
           // 2. then try to rotate the svg to show the right angle/rotation
           markerInfo.marker.setIcon(`/images/${icon}`);
-          markerInfo.marker.setOptions({
-            icon: {
-              url: `/images/car.svg`,
-              scale: 6,
-              fillColor: "red",
-              fillOpacity: 0.8,
-              strokeWeight: 2,
-              rotation: item.driver.bearing,
-            },
-          });
-          markerInfo.marker.setIcon({
-            url: `/images/car.svg`,
-            // scaledSize: new google.maps.Size(40, 40), // تنظیم اندازه آیکن
-            rotation: item.driver.bearing,
-            // anchor: new google.maps.Point(19, 19),
-          });
-          let icon = markerInfo.marker.getIcon();
-          icon.rotation = item.driver.bearing;
-          markerInfo.marker.setIcon(icon);
+          // markerInfo.marker.setOptions({
+          //   icon: {
+          //     url: `/images/car.svg`,
+          //     scale: 6,
+          //     fillColor: "red",
+          //     fillOpacity: 0.8,
+          //     strokeWeight: 2,
+          //     rotation: item.driver.bearing,
+          //   },
+          // });
+          // markerInfo.marker.setIcon({
+          //   url: `/images/car.svg`,
+          //   // scaledSize: new google.maps.Size(40, 40), // تنظیم اندازه آیکن
+          //   rotation: item.driver.bearing,
+          //   // anchor: new google.maps.Point(19, 19),
+          // });
+          // let icon = markerInfo.marker.getIcon();
+          // console.log(icon);
+          // icon.rotation = item.driver.bearing;
+          // markerInfo.marker.setIcon(icon);
+          // console.log("update", item.driver.bearing);
           markerInfo.infoWindow.setContent(newContent);
           markerInfo.isOnline = item.driver.isOnline;
         } else {
+          // console.log("init bearing", item.driver.bearing);
           this.markers.set(item.driver._id, {
             marker: new google.maps.Marker({
               position: newPosition,
@@ -948,7 +953,7 @@ export default {
             type: "driver",
           });
           markerInfo = this.markers.get(item.driver._id);
-          // const customMarker;
+          // const customMarker ;
         }
         this.updateMarkerRotation(markerInfo.marker, item.driver.bearing);
         if (this.showDriver) {
@@ -970,7 +975,7 @@ export default {
           }
         }
         let mapHaveDirection = this.directions.get(directionKey);
-        let pointInfo = item.order ? this.markers.get(item.order?._id) : null;
+        // let pointInfo = item.order ? this.markers.get(item.order?._id) : null;
         if (item?.order && !mapHaveDirection && this.showDriver) {
           // 2. if update clear last direction
           this.calculateAndDisplayRoute(
@@ -988,20 +993,21 @@ export default {
 
           this.previewsDirections.set(item.driver._id, item?.order.destination);
 
-          if (pointInfo) {
-            pointInfo.marker.setMap(null);
-            this.markers.delete(item.order._id);
-          }
+          // if (pointInfo) {
+          //   pointInfo.marker.setMap(null);
+          //   this.markers.delete(item.order._id);
+          // }
         } else if (mapHaveDirection) {
+          // console.log("update direction icon ", item.order.status, item.order.orderId);
           this.updateMarkerColor(item.order.status, mapHaveDirection.marker);
           this.updateDirectionColor(
             item.order.status,
             mapHaveDirection.directionsRenderer
           );
-          if (pointInfo) {
-            pointInfo.marker.setMap(null);
-            this.markers.delete(item.order._id);
-          }
+          // if (pointInfo) {
+          //   pointInfo.marker.setMap(null);
+          //   this.markers.delete(item.order._id);
+          // }
         }
 
         // Add event listeners for interactive popups
@@ -1080,7 +1086,7 @@ export default {
       });
     },
     updateDirectionColor(status, directionsRenderer) {
-      directionsRenderer.setOptions
+      // directionsRenderer.setOptions
       switch (status) {
         case "QUEUE":
         case "PENDING_ORDER":
@@ -1140,18 +1146,19 @@ export default {
           break;
       }
     },
-    updateMarkerRotation(marker, bearing) {
-      const icon = marker.getIcon(); // دریافت آیکون فعلی
-      icon.rotation = bearing; // تنظیم مقدار جدید Bearing
-      marker.setIcon(icon); // اعمال تغییرات روی Marker
-      marker.setIcon({
-        icon: {
-          url: "driver-icon.png",
-          rotation: bearing, // چرخش آیکن براساس زاویه حرکت
-        },
-      });
-    },
+    // updateMarkerRotation(marker, bearing) {
+    // const icon = marker.getIcon(); // دریافت آیکون فعلی
+    // icon.rotation = bearing; // تنظیم مقدار جدید Bearing
+    // marker.setIcon(icon); // اعمال تغییرات روی Marker
+    // marker.setIcon({
+    //   icon: {
+    //     // url: "driver-icon.png",
+    //     rotation: bearing, // چرخش آیکن براساس زاویه حرکت
+    //   },
+    // });
+    // },
     updateMarkerColor(status, marker) {
+      // console.log(status, "update marker color");
       switch (status) {
         case "QUEUE":
         case "PENDING_ORDER":
@@ -1272,6 +1279,7 @@ export default {
     },
 
     async clearMarkers(from) {
+      // this.stopPolling();
       this.receivePoints = false;
       this.markers.forEach((markerInfo) => {
         markerInfo?.marker?.setMap(null);
@@ -1281,6 +1289,7 @@ export default {
         route.setMap(null);
       });
       this.routeOnMap.clear();
+      // update directions
       this.updateDirectionsOnMap(false);
       this.directions.clear();
       this.receivePoints = true;
