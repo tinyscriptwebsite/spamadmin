@@ -1469,8 +1469,6 @@ export default {
     getOrdersList({ order, history }) {
       const { current: currentOrders, all: allOrders, prev: previousOrders } = order;
       const { current: currentHistory, all: allHistory, prev: previousHistory } = history
-
-      console.log("test", currentOrders, allOrders, previousOrders)
       this.orderlist = currentOrders
       const ReceivableStatus = filterByStatuse(deliveredStatuses, currentOrders);
       const orderDeliverd = filterByStatuse(deliveredStatuses, currentOrders);

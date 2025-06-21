@@ -112,7 +112,7 @@
           </div>
           <v-data-table ref="dataTable" :headers="headers" multi-sort :page.sync="page" hide-default-footer
             :items="list" :items-per-page="10" :mobile-breakpoint="0" class="elevation-0" :search="search"
-            :loading="loading" item-key="_id" show-expand single-expand @click:row="toggleExpand"
+            :loading="loading" item-key="_id" show-expand single-expand 
             @page-count="pageCount = $event">
             <template #[`item.status`]="{ item }">
               <span :class="{

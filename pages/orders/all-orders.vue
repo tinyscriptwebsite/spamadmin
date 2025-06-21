@@ -276,21 +276,21 @@
         </Timeline>
       </div>
       <div class="col-2 mb-3">
-        <!-- <Timeline title="Complaints" :items="state.complaints?.timeline || []">
-          <template #trigger="{ openDrawer }"> -->
-        <div class="card rounded-4 p-3 cursor-pointer ao-analytics-opener" data-id="#oq-timeline">
-          <div class="card-body-1 row align-items-center">
-            <div class="col-7 pe-0">
-              <p class="card-header-text-1 fw-medium text-dark text-decoration-underline">Complaints</p>
+        <AllComplaints title="Complaints" :items="state.complaints?.timeline || []">
+          <template #trigger="{ openDrawer }">
+            <div @click="openDrawer" class="card rounded-4 p-3 cursor-pointer ao-analytics-opener"
+              data-id="#oq-timeline">
+              <div class="card-body-1 row align-items-center">
+                <div class="col-7 pe-0">
+                  <p class="card-header-text-1 fw-medium text-dark text-decoration-underline">Complaints</p>
+                </div>
+                <div class="col-5 ps-2 text-end">
+                  <p class="card-header-text-2 fw-bold">{{ state.complaints?.value }}</p>
+                </div>
+              </div>
             </div>
-            <AllComplaints v-if="hasActiveComplaint" showingStyle="icon" :data="list" />
-            <div class="col-5 ps-2 text-end">
-              <p class="card-header-text-2 fw-bold">{{ state.complaints?.value }}</p>
-            </div>
-          </div>
-        </div>
-        <!-- </template>
-        </Timeline> -->
+          </template>
+        </AllComplaints>
       </div>
       <div class="col-12">
         <div class="card rounded-4 p-3 h-100">
@@ -305,8 +305,8 @@
           </div>
           <v-data-table :headers="headers" ref="dataTable" multi-sort :page.sync="page" hide-default-footer
             :items="list" :sort-by="['updatedAt']" :sort-desc="[true]" :items-per-page="10" :mobile-breakpoint="0"
-            class="elevation-0" show-expand single-expand @click:row="toggleExpand" :search="search" :loading="loading"
-            item-key="_id" @page-count="pageCount = $event">
+            class="elevation-0" show-expand single-expand :search="search" :loading="loading" item-key="_id"
+            @page-count="pageCount = $event">
             <template #[`item.status`]="{ item }" class="">
               <span :class="{
                 'badge badge-red-1': item.status.includes('CANCELLED'),
@@ -612,28 +612,7 @@ export default {
           filterable: true,
           cellClass: ["text-no-wrap px-0"],
         },
-        // {
-        //   text: "ETA",
-        //   value: "ETA",
-        //   sortable: true,
-        //   align: "start",
-        //   sortable: true,
-        //   class: "text-no-wrap subtitle-1 px-0",
-        //   groupable: true,
-        //   filterable: true,
-        //   cellClass: ["text-no-wrap px-1"],
-        // },
-        // {
-        //   text: "Actions",
-        //   value: "actions",
-        //   sortable: false,
-        //   sortable: false,
-        //   class: "text-no-wrap subtitle-1 px-0",
-        //   groupable: false,
-        //   filterable: false,
-        //   cellClass: ["text-no-wrap px-1"],
-        // },
-      ],
+      ]
     };
   },
   computed: {
@@ -649,9 +628,6 @@ export default {
     cancelled() {
       return this.allList.filter(order => cancelledStatuses.includes(order.status));
     },
-    hasActiveComplaint() {
-      return this.list?.some(order => order.hasComplaint);
-    }
   },
   methods: {
     formatTime(time) {
@@ -741,18 +717,10 @@ export default {
               })
               .filter(Boolean);
 
-            let complaintDateWiseOrders = groupArrayByDate(this.list)
-              .map(({ date, orders }) => {
-                const complaintOrders = orders.filter(order => order.hasComplaint);
-                if (complaintOrders.length > 0) {
-                  return { date, orders: complaintOrders };
-                }
-                return null;
-              })
-              .filter(Boolean);
+            let complaintOrders = this.list.filter(order => order.hasComplaint);
+
             // --- Stats ---  
             const deliveredList = filterByStatuse(deliveredStatuses, this.list)
-
             const dateWiseDeliveredList = groupArrayByDate(deliveredList);
 
             const pendingList = filterByStatuse(pendingStatuses, this.list);
@@ -776,9 +744,6 @@ export default {
               (total, order) => total + order.orderAmount,
               0
             )
-            const complaints = this.list.filter(
-              (order) => order.hasComplaint
-            ).length
 
             this.state = {
               delivered: {
@@ -843,7 +808,6 @@ export default {
               collectionAmount: {
                 value: sumByKey("unpaidCollection", deliveredList),
                 timeline: dateWiseDeliveredList.map((dateWiseOrder) => {
-                  console.log(dateWiseOrder)
                   return {
                     first: dateWiseOrder.date, second: `$${dateWiseOrder.orders.reduce((total, order) => total + order.unpaidCollection, 0)}`, details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.client.fullName} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName}`, second: `$${order.unpaidCollection}` } })
                   }
@@ -861,13 +825,10 @@ export default {
                 )
               },
               complaints: {
-                value: complaints,
-                timeline: complaintDateWiseOrders.map((dateWiseOrder) => {
-                  return {
-                    first: dateWiseOrder.date, second: `${formatWeight(dateWiseOrder.orders.reduce((total, order) => total + order.orderQuantity, 0))}`, details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${productName(order.product)} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${formatWeight(order.orderQuantity)}` } })
-                  }
-                }
-                )
+                value: complaintOrders.length,
+                timeline: complaintOrders.map((order) => {
+                  return { first: order.complaint.complaintByText, second: order.complaint.createdAt, description: order.complaint.description }
+                })
               }
             };
           } else if (response.data.message)

@@ -230,7 +230,6 @@ export default {
               });
             }
           } else {
-            // console.log("error in create direction");
           }
         }
       );

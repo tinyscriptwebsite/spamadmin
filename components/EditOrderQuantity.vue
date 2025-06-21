@@ -72,7 +72,6 @@ export default {
         this.unit === "kg"
           ? this.orderQuantityAfterEdit * 1000
           : this.orderQuantityAfterEdit;
-      // // console.log(orderQuantity);
       // this.loading = false;
       this.$axios({
         url: `/api/v1/order/quantity/${this.id}`,

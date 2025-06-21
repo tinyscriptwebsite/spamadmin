@@ -209,7 +209,6 @@ export default {
         this.addStockChanges = newVal / 1000;
         stockChange = this.body.totalStock + this.addStockChanges;
       } else {
-        // console.log("invalid unit");
       }
       this.totalStockAfterChange = stockChange;
     },
@@ -229,7 +228,6 @@ export default {
       } else if (unit === "gm") {
         return value * 1000;
       } else {
-        // console.log("invalid unit");
       }
     },
     decreaseStock() {

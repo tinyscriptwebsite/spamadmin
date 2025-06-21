@@ -144,9 +144,8 @@
             </div> -->
           </div>
           <v-data-table :headers="headers" ref="dataTable" multi-sort :page.sync="page" hide-default-footer
-            :items="list" :items-per-page="10" show-expand single-expand @click:row="toggleExpand"
-            :mobile-breakpoint="0" class="elevation-0" :search="search" :loading="loading" item-key="_id"
-            @page-count="pageCount = $event">
+            :items="list" :items-per-page="10" show-expand single-expand :mobile-breakpoint="0" class="elevation-0"
+            :search="search" :loading="loading" item-key="_id" @page-count="pageCount = $event">
             <template #[`item.status`]="{ item }">
               <span :class="{
                 'badge badge-red-1': item.status.includes('CANCELLED'),
@@ -528,7 +527,6 @@ export default {
             const driver = filterByStatuse([EOrderStatus.CANCELLED_BY_DRIVER], this.list);
             const dispatcher = filterByStatuse([EOrderStatus.CANCELLED_BY_DISPATCHER], this.list);
             const system = filterByStatuse([EOrderStatus.CANCELLED_BY_SYSTEM], this.list);
-            console.log(client)
             const dateWiseClient = groupArrayByDate(client)
             const dateWiseDriver = groupArrayByDate(driver)
             const dateWiseDispatcher = groupArrayByDate(dispatcher)
@@ -548,7 +546,6 @@ export default {
                 value: client.length,
                 growth: clientGrowth,
                 timeline: dateWiseClient.map((pendingOrder) => {
-                  // console.log(pendingOrder.date, pendingOrder.orders.reduce((total, order) => total + order?.orderQuantity, 0))
                   return {
                     first: pendingOrder?.date, second: `${formatWeight(pendingOrder.orders.reduce((total, order) => total + order?.orderQuantity, 0))}`,
                     details: pendingOrder?.orders.map((order) => { return { first: `#${order?.orderId} - ${productName(order?.product)} - at ${moment(order?.createdAt).format("hh:mma")}`, second: `${formatWeight(order.orderQuantity)}` } })
@@ -590,7 +587,6 @@ export default {
                 )
               }
             }
-            console.log(this.state)
           } else if (response.data.message)
             this.$root.Notification.error(response.data.message);
         })

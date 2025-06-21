@@ -48,7 +48,6 @@ export default {
             this.dialog = true;
         },
         submit() {
-            console.log('Rescheduling for ID:', this.id, 'New Date:', this.date);
             this.loading = true;
             this.body = { createdAt: this.date };
             this.$axios({

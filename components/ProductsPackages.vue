@@ -44,7 +44,6 @@ export default {
     loadInfo(totalWeight) {
       this.loading = true;
       const list = calculatePackageDistribution(totalWeight)
-      console.log(list)
       this.list = list.result
     },
   },

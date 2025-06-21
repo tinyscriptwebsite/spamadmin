@@ -264,7 +264,6 @@ export default {
         ...this.productEntries[index],
         ...data
       };
-      console.log(this.productEntries)
       this.updateSelectedProducts();
     },
 
@@ -464,7 +463,6 @@ export default {
     selectClient(client) {
       // Prevent blur from hiding dropdown before click is processed
       this.showClientSuggestions = true;
-      console.log(client)
       // Update all client fields
       this.unpaidCollection = client.totalUnpaidCollection || 0;
       this.client = {
