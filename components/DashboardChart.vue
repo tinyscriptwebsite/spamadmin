@@ -24,7 +24,8 @@
       <div class="card-body-1 row">
         <div class="col-8 py-2 px-4">
           <p class="card-header-text-1">{{ title }}</p>
-          <p class="title-1">{{ total }}</p>
+          <p class="title-1">{{ isCurrency ? `$${total}` : total }}</p>
+
         </div>
         <div class="col-4 py-2 px-4 text-end">
           <p class="card-header-text-2 text-green-1">+22%</p>
@@ -49,6 +50,10 @@ export default {
     title: {
       type: String,
       default: "Total Clients",
+    },
+    isCurrency: {
+      type: Boolean,
+      default: false,
     },
     defaultQuery: {
       type: String,

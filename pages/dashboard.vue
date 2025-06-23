@@ -5,88 +5,47 @@
       <datepicker-component @update="afterUpdateDate" />
     </div>
     <div class="col-3 mb-4">
-      <dashboard-chart v-if="date" :defaultDatePickerItem="date.position" title="Total Revenue" :colors="['#9266F7']"
-        colorOffset0="#C5ACFF" colorOffset100="#D4C1FF"
-        :defaultQuery="`/total-revenue?createdAt[gte]=${date.start}&createdAt[lte]=${date.end}`" />
+      <dashboard-chart v-if="start && end" :defaultDatePickerItem="start.position" title="Total Revenue"
+        :colors="['#9266F7']" colorOffset0="#C5ACFF" colorOffset100="#D4C1FF"
+        :defaultQuery="`/total-revenue?createdAt[gte]=${start}&createdAt[lte]=${end}`" :isCurrency="true" />
     </div>
     <div class="col-3 mb-4">
-      <dashboard-chart v-if="date" :defaultDatePickerItem="date.position" title="Total Expenses" :colors="['#1EBBAA']"
-        colorOffset0="#7CE8DC" colorOffset100="#ADFCF3"
-        :defaultQuery="`/total-expenses?createdAt[gte]=${date.start}&createdAt[lte]=${date.end}`" />
+      <dashboard-chart v-if="start && end" :defaultDatePickerItem="start.position" title="Total Expenses"
+        :colors="['#1EBBAA']" colorOffset0="#7CE8DC" colorOffset100="#ADFCF3"
+        :defaultQuery="`/total-expenses?createdAt[gte]=${date.start}&createdAt[lte]=${date.end}`" :isCurrency="true" />
     </div>
     <div class="col-3 mb-4">
-      <dashboard-chart v-if="date" title="Paid Collections" :colors="['#36B4EC']" colorOffset0="#7BD6FE"
+      <dashboard-chart v-if="start && end" title="Paid Collections" :colors="['#36B4EC']" colorOffset0="#7BD6FE"
         colorOffset100="#ACE5FF"
-        :defaultQuery="`/paid-collection?createdAt[gte]=${date.start}&createdAt[lte]=${date.end}`" />
+        :defaultQuery="`/paid-collection?createdAt[gte]=${date.start}&createdAt[lte]=${date.end}`" :isCurrency="true" />
     </div>
     <div class="col-3 mb-4">
-      <dashboard-chart v-if="date" :defaultDatePickerItem="date.position" title="Unpaid Collections"
+      <dashboard-chart v-if="start && end" :defaultDatePickerItem="start.position" title="Unpaid Collections"
         :colors="['#FBD53F']" colorOffset0="#FFE88B" colorOffset100="#FFF0B6"
-        :defaultQuery="`/unpaid-collection?createdAt[gte]=${date.start}&createdAt[lte]=${date.end}`" />
+        :defaultQuery="`/unpaid-collection?createdAt[gte]=${date.start}&createdAt[lte]=${date.end}`"
+        :isCurrency="true" />
     </div>
     <div class="col-3 mb-4">
-      <dashboard-chart v-if="date" :defaultDatePickerItem="date.position" title="Total Orders" :colors="['#0066FF']"
-        colorOffset0="#5297FF" colorOffset100="#AFCFFF"
+      <dashboard-chart v-if="start && end" :defaultDatePickerItem="start.position" title="Total Orders"
+        :colors="['#0066FF']" colorOffset0="#5297FF" colorOffset100="#AFCFFF"
         :defaultQuery="`/total-orders?createdAt[gte]=${date.start}&createdAt[lte]=${date.end}`" />
     </div>
     <div class="col-3 mb-4">
-      <dashboard-chart v-if="date" :defaultDatePickerItem="date.position" title="Total Deliveries" :colors="['#4CAF50']"
-        colorOffset0="#61BB64" colorOffset100="#8EEC91"
+      <dashboard-chart v-if="start && end" :defaultDatePickerItem="start.position" title="Total Deliveries"
+        :colors="['#4CAF50']" colorOffset0="#61BB64" colorOffset100="#8EEC91"
         :defaultQuery="`/total-deliveries?createdAt[gte]=${date.start}&createdAt[lte]=${date.end}`" />
     </div>
     <div class="col-3 mb-4">
-      <dashboard-chart v-if="date" :defaultDatePickerItem="date.position" title="Total inventory" :colors="['#841F65']"
-        colorOffset0="#A04D87" colorOffset100="#BC8FAE"
-        :defaultQuery="`/total-expenses?createdAt[gte]=${date.start}&createdAt[lte]=${date.end}`" />
+      <dashboard-chart v-if="start && end" :defaultDatePickerItem="start.position" title="Total inventory"
+        :colors="['#841F65']" colorOffset0="#A04D87" colorOffset100="#BC8FAE"
+        :defaultQuery="`/total-inventories?createdAt[gte]=${date.start}&createdAt[lte]=${date.end}`" />
     </div>
-    <div v-if="date" class="col-3 mb-4">
-      <dashboard-chart :defaultDatePickerItem="date.position" title="Total Clients"
+    <div v-if="start && end" class="col-3 mb-4">
+      <dashboard-chart :defaultDatePickerItem="start.position" title="Total Clients"
         :defaultQuery="`/total-clients?createdAt[gte]=${date.start}&createdAt[lte]=${date.end}`" />
     </div>
-    <div class="col-6 mb-4">
-      <div class="card rounded-4 p-3">
-        <div class="card-header-1 row align-items-center">
-          <div class="col-8">
-            <p class="title-2">Inventory Health</p>
-          </div>
-          <div class="col-4">
-            <nuxt-link to="/inventories/product-summary"
-              class="btn-blue-bordered-1 border-0 rounded-pill py-2 px-3 d-table ms-auto me-0">View All</nuxt-link>
-          </div>
-        </div>
-        <div class="card-body-1 row row-cols-md-5 mt-3">
-          <div class="col flex-grow-1 text-center">
-            <p class="card-header-text-1 fw-medium text-center text-dark opacity-75">
-              Stock Value
-            </p>
-            <p class="co-title-2 text-center">$124,578</p>
-          </div>
-          <div class="col flex-grow-1 text-center">
-            <p class="card-header-text-1 fw-medium text-center text-dark opacity-75">
-              Added Stock
-            </p>
-            <p class="co-title-2 text-center">578 kg</p>
-          </div>
-          <div class="col flex-grow-1 text-center">
-            <p class="card-header-text-1 fw-medium text-center text-dark opacity-75">
-              Low Stock
-            </p>
-            <p class="co-title-2 text-center">78 kg</p>
-          </div>
-          <div class="col flex-grow-1 text-center">
-            <p class="card-header-text-1 fw-medium text-center text-dark opacity-75">
-              Out of Stock
-            </p>
-            <p class="co-title-2 text-center">21:30 Hrs</p>
-          </div>
-          <div class="col flex-grow-1 text-center">
-            <p class="card-header-text-1 fw-medium text-center text-dark opacity-75">
-              Sold Quantity
-            </p>
-            <p class="co-title-2 text-center">458 kg</p>
-          </div>
-        </div>
-      </div>
+    <div v-if="date" class="col-6 mb-4">
+      <InventoryHealth :defaultQuery="`?createdAt[gte]=${date.start}&createdAt[lte]=${date.end}`" />
     </div>
     <div v-if="date" class="col-6 mb-4">
       <order-health :defaultQuery="`?createdAt[gte]=${date.start}&createdAt[lte]=${date.end}`" />
@@ -119,6 +78,8 @@
 </template>
 
 <script>
+import InventoryHealth from '~/components/InventoryHealth.vue';
+
 export default {
   layout: "dashboard",
 
@@ -128,6 +89,10 @@ export default {
   data() {
     return {
       date: null,
+      start: null,
+      end: null,
+      originalStart: null,
+      originalEnd: null,
       dashchart1options: {
         series: [{ name: "Total Revenue", data: [350, 415, 269, 300, 289, 300, 431] }],
         chart: {
@@ -264,9 +229,29 @@ export default {
     }
   },
   methods: {
-    afterUpdateDate(e) {
-      this.date = e;
+    afterUpdateDate(selectedDate) {
+      this.date = selectedDate;
+      const end = new Date(selectedDate.end);
+      const originalStart = new Date(selectedDate.start);
+
+      // Save original range for later filtering
+      this.originalStart = new Date(originalStart);
+      this.originalEnd = new Date(end);
+      // Calculate duration (in days)
+      const durationInMs = end - originalStart;
+      const durationInDays = Math.ceil(durationInMs / (1000 * 60 * 60 * 24));
+
+      // Set 3x range
+      const newStart = new Date(end);
+      newStart.setDate(end.getDate() - durationInDays * 3);
+
+      newStart.setHours(0, 0, 0, 0);
+      end.setHours(23, 59, 59, 999);
+
+      this.start = newStart;
+      this.end = end;
     },
+
   },
 };
 </script>

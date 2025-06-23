@@ -18,16 +18,16 @@
             </div>
             <div class="col-3 text-end">
               <a href="javascript:" class="text-link-1 ao-analytics-opener opacity-75"
-                @click="openTimeline('Received Amount', state.totalReceivable.value, state.totalReceivable.timeline)">View</a>
+                @click="openTimeline('Received Amount', state.totalReceivable?.value, state.totalReceivable?.timeline)">View</a>
             </div>
           </div>
           <div class="card-body-1 row align-items-center">
             <div class="col-6">
-              <p class="title-1">${{ state.totalReceivable.value || 0 }}</p>
+              <p class="title-1">${{ state.totalReceivable?.value || 0 }}</p>
             </div>
             <div class="col-6 text-end">
-              <p :class="`card-header-text-2 ${getGrowthColor(state.totalReceivable.growth)}`">
-                {{ state.totalReceivable.growth }}%</p>
+              <p :class="`card-header-text-2 ${getGrowthColor(state.totalReceivable?.growth)}`">
+                {{ state.totalReceivable?.growth }}%</p>
             </div>
           </div>
         </div>

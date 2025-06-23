@@ -275,7 +275,7 @@ export default {
                         const soldQuantityGrowth = calculateGrowth(soldQuantityValue, soldQuantityValuePre)
                         const dateWiseOrders = groupArrayByDate(this.orderList)
                         const dateWiseInventorys = groupArrayByDate(this.inventoryList)
-                        console.log("soldCostValue", this.orderList)
+
                         this.state = {
                             purchasedCost: {
                                 value: purchasedCostValue,

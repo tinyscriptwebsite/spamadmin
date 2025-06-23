@@ -5,20 +5,12 @@
         <p class="title-2">Deliveries</p>
       </div>
       <div class="col-4">
-        <nuxt-link
-          to="/deliveries/all-deliveries"
-          class="btn-blue-bordered-1 border-0 rounded-pill py-2 px-3 d-table ms-auto me-0"
-          >View All</nuxt-link
-        >
+        <nuxt-link to="/deliveries/all-deliveries"
+          class="btn-blue-bordered-1 border-0 rounded-pill py-2 px-3 d-table ms-auto me-0">View All</nuxt-link>
       </div>
     </div>
     <div class="cc-body-1 mt-4">
-      <apexchart
-        v-if="!loading"
-        :key="render"
-        :options="options"
-        :series="series"
-      ></apexchart>
+      <apexchart v-if="!loading" :key="render" :options="options" :series="series"></apexchart>
     </div>
   </v-card>
 </template>
@@ -47,9 +39,21 @@ export default {
         dataLabels: {
           enabled: true,
           formatter: function (val, opts) {
-            const label = opts.w.globals.labels[opts.seriesIndex];
-            return `${val.toFixed(0)}%\n${label}`;
+            const label = opts.w.globals.labels[opts.seriesIndex] || "";
+            const value = opts.w.globals.series[opts.seriesIndex];
+            const total = opts.w.globals.series.reduce((acc, cur) => acc + cur, 0);
+
+            // Avoid divide-by-zero
+            if (total === 0) return `0%\n${label}`;
+
+            const percent = ((value / total) * 100).toFixed(0);
+            return `${percent}%\n${label}`;
           },
+
+          // formatter: function (val, opts) {
+          //   const label = opts.w.globals.labels[opts.seriesIndex];
+          //   return `${val.toFixed(0)}%\n${label}`;
+          // },
           style: {
             fontSize: "14px",
             fontWeight: "bold",
