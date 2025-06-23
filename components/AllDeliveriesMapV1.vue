@@ -439,6 +439,7 @@ export default {
               this.map.fitBounds(this.postalCodePolygon.getBounds());
               this.map.setZoom(17);
             } catch (error) {
+              console.log(error);
             }
           }
         }
@@ -473,7 +474,7 @@ export default {
               this.map.fitBounds(this.cityPolygon.getBounds());
               this.map.setZoom(17);
             } catch (error) {
-
+              console.log(error);
             }
           }
         }
@@ -686,12 +687,13 @@ export default {
           order?.activeDriverOrder?.status
         );
       } catch (error) {
-
+        console.log(error);
       }
     },
 
     updatePointStatus(id, status) {
       let point = this.markers.get(id);
+      // console.log("updatePointStatus", point, status);
       if (point) point.status = status;
       this.markers.set(id, { ...point });
     },
@@ -706,8 +708,8 @@ export default {
         fullscreenControl: true,
       });
       this.geocoder = new google.maps.Geocoder();
-      this.map.setCenter(newVal);
-      this.bounds = new google.maps.LatLngBounds();
+      // this.map.setCenter(newVal);
+      // this.bounds = new google.maps.LatLngBounds();
       this.directionsService = new google.maps.DirectionsService();
 
       this.receivePoints = true;
@@ -885,177 +887,127 @@ export default {
 
     iconSelector(status) {
       if (status) {
-        if (status?.includes("IN_PROGRESS")) return "car-icon-in-progress.png";
-        else if (status?.includes("CANCELLED")) return "car-icon-cancelled.png";
-        else if (status?.includes("DELIVERED")) return "car-icon-delivered.png";
-        else return "car-icon-pending.png";
+        if (status?.includes("IN_PROGRESS")) return "car-icon-in-progress.svg";
+        else if (status?.includes("CANCELLED")) return "car-icon-cancelled.svg";
+        else if (status?.includes("DELIVERED")) return "car-icon-delivered.svg";
+        else return "car-icon-pending.svg";
       }
-      return "car-icon-1.png";
+      return "car-icon.svg";
     },
     async updateMap(load) {
-      if (load) this.getData();
-      this.drivers.forEach((item) => {
-        let newPosition = new google.maps.LatLng(item.driver.lat, item.driver.lng);
-        let icon = this.iconSelector(item.order?.status);
-        // Create InfoWindow
-        let newContent = this.createInfoWindow(item.driver, item.total, item.order);
-        // let pointKey = `p_${point.destination}`;
-        let markerInfo = this.markers.get(item.driver._id);
-        if (markerInfo) {
-          // marker exists and update
-          markerInfo.marker.setPosition(newPosition);
+      if (load) await this.getData();
 
-          // var icon = ;
-          // 1. type of the icon should be svg
-          // 2. then try to rotate the svg to show the right angle/rotation
-          markerInfo.marker.setIcon(`/images/${icon}`);
-          markerInfo.marker.setOptions({
-            icon: {
-              url: `/images/car.svg`,
-              scale: 6,
-              fillColor: "red",
-              fillOpacity: 0.8,
-              strokeWeight: 2,
-              rotation: item.driver.bearing,
-            },
+      this.drivers.forEach((item) => {
+        const newPosition = new google.maps.LatLng(item.driver.lat, item.driver.lng);
+        const icon = this.iconSelector(item.order?.status);
+        const newContent = this.createInfoWindow(item.driver, item.total, item.order);
+
+        let markerInfo = this.markers.get(item.driver._id);
+
+        if (markerInfo) {
+          // ✅ Update existing marker
+          const marker = markerInfo.marker;
+
+          marker.setPosition(newPosition);
+
+          // Combine icon options into one consistent call
+          marker.setIcon({
+            url: `/images/${icon}`,
+            scaledSize: new google.maps.Size(40, 40),
+            anchor: new google.maps.Point(19, 19),
+            rotation: item.driver.bearing, // This will not work unless it's SVG with rotation applied
           });
-          markerInfo.marker.setIcon({
-            url: `/images/car.svg`,
-            // scaledSize: new google.maps.Size(40, 40), // تنظیم اندازه آیکن
-            rotation: item.driver.bearing,
-            // anchor: new google.maps.Point(19, 19),
-          });
-          let icon = markerInfo.marker.getIcon();
-          icon.rotation = item.driver.bearing;
-          markerInfo.marker.setIcon(icon);
+
+          // Optional: If rotation is needed, SVG must handle it via transform
+          let iconObj = marker.getIcon();
+          if (iconObj && typeof iconObj === "object") {
+            iconObj.rotation = item.driver.bearing;
+            marker.setIcon(iconObj); // Update with new bearing
+          }
+
           markerInfo.infoWindow.setContent(newContent);
           markerInfo.isOnline = item.driver.isOnline;
         } else {
+          // ✅ Create new marker
+          const marker = new google.maps.Marker({
+            position: newPosition,
+            title: item.driver.name,
+            icon: {
+              url: `/images/${icon}`,
+              scaledSize: new google.maps.Size(40, 40),
+              anchor: new google.maps.Point(19, 19),
+              rotation: item.driver.bearing,
+            },
+          });
+
+          const infoWindow = new google.maps.InfoWindow({
+            content: newContent,
+          });
+
           this.markers.set(item.driver._id, {
-            marker: new google.maps.Marker({
-              position: newPosition,
-              title: item.driver.name,
-              icon: {
-                url: `/images/${icon}`,
-                // icon should be svg to working properly
-                rotation: item.driver.bearing,
-              },
-            }),
-            infoWindow: new google.maps.InfoWindow({
-              content: newContent,
-            }),
+            marker,
+            infoWindow,
             isOnline: item.driver.isOnline,
             type: "driver",
           });
+
           markerInfo = this.markers.get(item.driver._id);
-          // const customMarker;
-        }
-        this.updateMarkerRotation(markerInfo.marker, item.driver.bearing);
-        if (this.showDriver) {
-          if (this.showOnlineMarkers && markerInfo.isOnline)
-            markerInfo.marker.setMap(this.map);
-          if (this.showOfflineMarkers && !markerInfo.isOnline)
-            markerInfo.marker.setMap(this.map);
-        } else markerInfo.marker.setMap(null);
-        let pd = this.previewsDirections.get(item.driver._id);
-        let directionKey = `${item?.driver._id}_${item?.order?.destination}`;
-        let newDestination = item?.order?.destination + "";
-        if (pd !== newDestination) {
-          let pdk = `${item.driver._id}_${pd}`;
-          let pdkE = this.directions.get(pdk);
-          if (pdkE) {
-            pdkE.marker.setMap(null);
-            pdkE.directionsRenderer.setMap(null);
-            this.directions.delete(pdk);
-          }
-        }
-        let mapHaveDirection = this.directions.get(directionKey);
-        let pointInfo = item.order ? this.markers.get(item.order?._id) : null;
-        if (item?.order && !mapHaveDirection && this.showDriver) {
-          // 2. if update clear last direction
-          this.calculateAndDisplayRoute(
-            { lat: item.driver.lat, lng: item.driver.lng },
-            {
-              lat: item.order.lat,
-              lng: item.order.lng,
-            },
-            {
-              activeDriverOrder: item?.order,
-              directionKey: directionKey,
-              driverName: item.driver?.fullName,
-            }
-          );
-
-          this.previewsDirections.set(item.driver._id, item?.order.destination);
-
-          if (pointInfo) {
-            pointInfo.marker.setMap(null);
-            this.markers.delete(item.order._id);
-          }
-        } else if (mapHaveDirection) {
-          this.updateMarkerColor(item.order.status, mapHaveDirection.marker);
-          this.updateDirectionColor(
-            item.order.status,
-            mapHaveDirection.directionsRenderer
-          );
-          if (pointInfo) {
-            pointInfo.marker.setMap(null);
-            this.markers.delete(item.order._id);
-          }
         }
 
-        // Add event listeners for interactive popups
-        markerInfo.marker.addListener("mouseover", () => {
-          if (this.activeInfoWindow) {
-            this.activeInfoWindow.close();
-          }
-          markerInfo.infoWindow.open(this.map, markerInfo.marker);
+        // ✅ Add listeners only once for new or updated markers
+        const marker = markerInfo.marker;
+
+        marker.addListener("mouseover", () => {
+          if (this.activeInfoWindow) this.activeInfoWindow.close();
+          markerInfo.infoWindow.open(this.map, marker);
           this.activeInfoWindow = markerInfo.infoWindow;
         });
-        markerInfo.marker.addListener("mouseout", () => {
-          // Close only if not hovering over the popup
+
+        marker.addListener("mouseout", () => {
           setTimeout(() => {
-            if (markerInfo?.infoWindow?.getMap()) {
-              const popupElement = document.querySelector(".gm-style-iw");
-              const backdropOpen = document.querySelector(".backdrop"); // Check if slider/backdrop is open
-              if (!popupElement || (!popupElement.matches(":hover") && !backdropOpen)) {
-                markerInfo?.infoWindow?.close();
-                this.activeInfoWindow = null;
-              }
+            const popupElement = document.querySelector(".gm-style-iw");
+            const backdropOpen = document.querySelector(".backdrop");
+
+            if (
+              markerInfo?.infoWindow?.getMap() &&
+              (!popupElement || (!popupElement.matches(":hover") && !backdropOpen))
+            ) {
+              markerInfo.infoWindow.close();
+              this.activeInfoWindow = null;
             }
           }, 3000);
         });
 
-        // Keep popup open on hover and allow interaction
         google.maps.event.addListener(markerInfo.infoWindow, "domready", () => {
           const popupElement = document.querySelector(".gm-style-iw");
           const viewOrder = document.getElementById("view-order");
           const viewChat = document.getElementById("view-chat");
 
+          if (viewOrder) {
+            viewOrder.addEventListener("click", () => {
+              const payload = {
+                driverChatId: item.driver._id,
+                orderId: item.order?._id,
+                orderNumber: item.order?.orderId,
+              };
+              this.$emit("openOrder", payload);
+            });
+          }
+
+          if (viewChat) {
+            viewChat.addEventListener("click", () => {
+              if (item.order) this.$emit("openChat", item.order._id);
+            });
+          }
+
           if (popupElement) {
-            if (viewOrder)
-              viewOrder.addEventListener("click", () => {
-                let payload = {};
-                if (item.driver) payload.driverChatId = item.driver._id;
-                if (item.order) {
-                  payload.orderId = item.order._id;
-                  payload.orderNumber = item.order.orderId;
-                }
-                this.$emit("openOrder", payload);
-              });
-            if (viewChat)
-              viewChat.addEventListener("click", () => {
-                if (item.order) this.$emit("openChat", item.order._id);
-              });
-            // Prevent popup from closing while hovered
             popupElement.addEventListener("mouseenter", () => {
               if (this.activeInfoWindow === markerInfo.infoWindow) {
-                markerInfo.infoWindow.open(this.map, markerInfo.marker); // Keep popup open
+                markerInfo.infoWindow.open(this.map, marker);
               }
             });
 
             popupElement.addEventListener("mouseleave", () => {
-              // Do not close if slider/backdrop is open
               const backdropOpen = document.querySelector(".backdrop");
               if (!backdropOpen) {
                 markerInfo.infoWindow.close();
@@ -1063,14 +1015,12 @@ export default {
               }
             });
 
-            // Allow clicks on popup elements to work
-            popupElement.addEventListener("click", (event) => {
-              event.stopPropagation(); // Ensure the map doesn't handle the click
+            popupElement.addEventListener("click", (e) => {
+              e.stopPropagation();
             });
           }
         });
 
-        // Add event to close popup when clicking elsewhere
         google.maps.event.addListener(this.map, "click", () => {
           if (this.activeInfoWindow) {
             markerInfo.infoWindow.close();
@@ -1152,6 +1102,7 @@ export default {
       });
     },
     updateMarkerColor(status, marker) {
+      // console.log(status, "update marker color");
       switch (status) {
         case "QUEUE":
         case "PENDING_ORDER":
@@ -1272,6 +1223,7 @@ export default {
     },
 
     async clearMarkers(from) {
+      // this.stopPolling();
       this.receivePoints = false;
       this.markers.forEach((markerInfo) => {
         markerInfo?.marker?.setMap(null);
@@ -1281,6 +1233,7 @@ export default {
         route.setMap(null);
       });
       this.routeOnMap.clear();
+      // update directions
       this.updateDirectionsOnMap(false);
       this.directions.clear();
       this.receivePoints = true;
