@@ -28,7 +28,8 @@
 
         </div>
         <div class="col-4 py-2 px-4 text-end">
-          <p class="card-header-text-2 text-green-1">+22%</p>
+          <p :class="`card-header-text-2 ${getGrowthColor(growth)}`">
+            {{ growth }}%</p>
         </div>
         <div class="col-12">
           <div class="custom-chart-holder1">
@@ -41,6 +42,8 @@
 </template>
 
 <script>
+import { calculateGrowth, growthColor } from '~/utils/utils';
+
 export default {
   props: {
     defaultDatePickerItem: {
@@ -54,6 +57,14 @@ export default {
     isCurrency: {
       type: Boolean,
       default: false,
+    },
+    originalStart: {
+      type: [String, Date],
+      required: true,
+    },
+    originalEnd: {
+      type: [String, Date],
+      required: true,
     },
     defaultQuery: {
       type: String,
@@ -80,6 +91,7 @@ export default {
       loading: false,
       loadingLargeOptions: false,
       date: undefined,
+      growth: 0,
       series: [],
       largeSeries: [],
       largeOptions: {
@@ -189,34 +201,99 @@ export default {
     },
   },
   methods: {
+    getGrowthColor(value) {
+      return growthColor(value);
+    },
     afterUpdateDate(e) {
       this.date = e;
       this.updateLargeBar();
     },
+
     async getData() {
       this.series = [];
       this.options.labels = [];
       this.loading = true;
+
       try {
         const { data } = await this.$axios({
           url: `/api/v1/dashboard${this.defaultQuery}`,
           method: "get",
         });
-
         if (data.status) {
-          this.series.push({ name: this.title, data: data.data.series });
-          this.options.labels = data.data.labels;
-          this.options.yaxis.max = data.data.max;
-          this.options.yaxis.min = data.data.min;
-          this.total = data.data.total;
+          const originalStart = new Date(this.originalStart);
+          const originalEnd = new Date(this.originalEnd);
+          originalStart.setHours(0, 0, 0, 0);
+          originalEnd.setHours(23, 59, 59, 999);
+
+          const filteredSeries = [];
+          const filteredLabels = [];
+          const previousSeries = [];
+
+          // Calculate current period duration in days
+          const daysDiff = Math.ceil((originalEnd - originalStart) / (1000 * 60 * 60 * 24)) + 1;
+
+          // Setup previous period range
+          const previousEnd = new Date(originalStart);
+          previousEnd.setDate(previousEnd.getDate() - 1);
+          previousEnd.setHours(23, 59, 59, 999);
+
+          const previousStart = new Date(previousEnd);
+          previousStart.setDate(previousEnd.getDate() - (daysDiff - 1));
+          previousStart.setHours(0, 0, 0, 0);
+
+          if (Array.isArray(data.data.createdAt)) {
+            data.data.createdAt.forEach((dateStr, index) => {
+              const createdAt = new Date(dateStr);
+
+              // Current period
+              if (createdAt >= originalStart && createdAt <= originalEnd) {
+                filteredSeries.push(data.data.series[index]);
+                filteredLabels.push(data.data.labels[index]);
+              }
+
+              // Previous period
+              if (createdAt >= previousStart && createdAt <= previousEnd) {
+                console.log("previousStart", previousStart, previousEnd)
+                previousSeries.push(data.data.series[index]);
+              }
+            });
+          }
+
+          // Compute total for current and previous
+          const currentTotal = filteredSeries.reduce((sum, val) => sum + val, 0);
+          const previousTotal = previousSeries.reduce((sum, val) => sum + val, 0);
+
+          // Calculate growth
+          const calculate = calculateGrowth(currentTotal, previousTotal)
+          this.growth = calculate
+
+          // Chart binding
+          this.series.push({
+            name: this.title,
+            data: filteredSeries,
+          });
+
+          this.options.labels = filteredLabels;
+          this.options.yaxis.max = Math.max(...filteredSeries, 0);
+          this.options.yaxis.min = Math.min(...filteredSeries, 0);
+          this.total = currentTotal;
+          this.growth = growth;
           this.loading = false;
-        } else if (data.message) this.$root.Notification.error(response.data.message);
+        }
+
+
+
+        else if (data.message) {
+          this.$root.Notification.error(data.message);
+        }
       } catch (e) {
         this.loading = false;
-        if (e?.response?.data?.message)
+        if (e?.response?.data?.message) {
           this.$root.Notification.error(e.response.data.message);
+        }
       }
     },
+
     async updateLargeBar() {
       this.largeSeries = [];
       this.loadingLargeOptions = true;
