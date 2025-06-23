@@ -7,72 +7,77 @@
     <div class="col-3 mb-4">
       <dashboard-chart v-if="start && end" :defaultDatePickerItem="start.position" title="Total Revenue"
         :colors="['#9266F7']" colorOffset0="#C5ACFF" colorOffset100="#D4C1FF"
-        :defaultQuery="`/total-revenue?createdAt[gte]=${start}&createdAt[lte]=${end}`" :isCurrency="true" />
+        :defaultQuery="`/total-revenue?createdAt[gte]=${start}&createdAt[lte]=${end}`" :isCurrency="true"
+        :originalStart=originalStart :originalEnd="originalEnd" />
     </div>
     <div class="col-3 mb-4">
       <dashboard-chart v-if="start && end" :defaultDatePickerItem="start.position" title="Total Expenses"
         :colors="['#1EBBAA']" colorOffset0="#7CE8DC" colorOffset100="#ADFCF3"
-        :defaultQuery="`/total-expenses?createdAt[gte]=${date.start}&createdAt[lte]=${date.end}`" :isCurrency="true" />
+        :defaultQuery="`/total-expenses?createdAt[gte]=${start}&createdAt[lte]=${end}`" :isCurrency="true"
+        :originalStart=originalStart :originalEnd="originalEnd" />
     </div>
     <div class="col-3 mb-4">
       <dashboard-chart v-if="start && end" title="Paid Collections" :colors="['#36B4EC']" colorOffset0="#7BD6FE"
-        colorOffset100="#ACE5FF"
-        :defaultQuery="`/paid-collection?createdAt[gte]=${date.start}&createdAt[lte]=${date.end}`" :isCurrency="true" />
+        colorOffset100="#ACE5FF" :defaultQuery="`/paid-collection?createdAt[gte]=${start}&createdAt[lte]=${end}`"
+        :isCurrency="true" :originalStart=originalStart :originalEnd="originalEnd" />
     </div>
     <div class="col-3 mb-4">
       <dashboard-chart v-if="start && end" :defaultDatePickerItem="start.position" title="Unpaid Collections"
         :colors="['#FBD53F']" colorOffset0="#FFE88B" colorOffset100="#FFF0B6"
-        :defaultQuery="`/unpaid-collection?createdAt[gte]=${date.start}&createdAt[lte]=${date.end}`"
-        :isCurrency="true" />
+        :defaultQuery="`/unpaid-collection?createdAt[gte]=${start}&createdAt[lte]=${end}`" :isCurrency="true"
+        :originalStart=originalStart :originalEnd="originalEnd" />
     </div>
     <div class="col-3 mb-4">
       <dashboard-chart v-if="start && end" :defaultDatePickerItem="start.position" title="Total Orders"
         :colors="['#0066FF']" colorOffset0="#5297FF" colorOffset100="#AFCFFF"
-        :defaultQuery="`/total-orders?createdAt[gte]=${date.start}&createdAt[lte]=${date.end}`" />
+        :defaultQuery="`/total-orders?createdAt[gte]=${start}&createdAt[lte]=${end}`" :originalStart=originalStart
+        :originalEnd="originalEnd" />
     </div>
     <div class="col-3 mb-4">
       <dashboard-chart v-if="start && end" :defaultDatePickerItem="start.position" title="Total Deliveries"
         :colors="['#4CAF50']" colorOffset0="#61BB64" colorOffset100="#8EEC91"
-        :defaultQuery="`/total-deliveries?createdAt[gte]=${date.start}&createdAt[lte]=${date.end}`" />
+        :defaultQuery="`/total-deliveries?createdAt[gte]=${start}&createdAt[lte]=${end}`" :originalStart=originalStart
+        :originalEnd="originalEnd" />
     </div>
     <div class="col-3 mb-4">
       <dashboard-chart v-if="start && end" :defaultDatePickerItem="start.position" title="Total inventory"
         :colors="['#841F65']" colorOffset0="#A04D87" colorOffset100="#BC8FAE"
-        :defaultQuery="`/total-inventories?createdAt[gte]=${date.start}&createdAt[lte]=${date.end}`" />
+        :defaultQuery="`/total-inventories?createdAt[gte]=${start}&createdAt[lte]=${end}`" :originalStart=originalStart
+        :originalEnd="originalEnd" />
     </div>
     <div v-if="start && end" class="col-3 mb-4">
       <dashboard-chart :defaultDatePickerItem="start.position" title="Total Clients"
-        :defaultQuery="`/total-clients?createdAt[gte]=${date.start}&createdAt[lte]=${date.end}`" />
+        :defaultQuery="`/total-clients?createdAt[gte]=${start}&createdAt[lte]=${end}`" />
     </div>
     <div v-if="date" class="col-6 mb-4">
-      <InventoryHealth :defaultQuery="`?createdAt[gte]=${date.start}&createdAt[lte]=${date.end}`" />
+      <InventoryHealth :defaultQuery="`?createdAt[gte]=${start}&createdAt[lte]=${end}`" />
     </div>
     <div v-if="date" class="col-6 mb-4">
-      <order-health :defaultQuery="`?createdAt[gte]=${date.start}&createdAt[lte]=${date.end}`" />
+      <order-health :defaultQuery="`?createdAt[gte]=${start}&createdAt[lte]=${end}`" />
     </div>
     <div v-if="date" class="col-12 mb-4">
-      <dashboard-average-orders :defaultQuery="`?createdAt[gte]=${date.start}&createdAt[lte]=${date.end}`" />
+      <dashboard-average-orders :defaultQuery="`?createdAt[gte]=${start}&createdAt[lte]=${end}`" />
     </div>
     <div v-if="date" class="col-8 mb-4">
-      <dashboard-driver-status :defaultQuery="`?createdAt[gte]=${date.start}&createdAt[lte]=${date.end}`" />
+      <dashboard-driver-status :defaultQuery="`?createdAt[gte]=${start}&createdAt[lte]=${end}`" />
     </div>
     <div v-if="date" class="col-4 mb-4">
-      <dashboard-deliveries :defaultQuery="`?createdAt[gte]=${date.start}&createdAt[lte]=${date.end}`" />
+      <dashboard-deliveries :defaultQuery="`?createdAt[gte]=${start}&createdAt[lte]=${end}`" />
     </div>
     <div v-if="date" class="col-6 mb-4">
-      <geo-performance :defaultQuery="`?createdAt[gte]=${date.start}&createdAt[lte]=${date.end}`" />
+      <geo-performance :defaultQuery="`?createdAt[gte]=${start}&createdAt[lte]=${end}`" />
     </div>
     <div v-if="date" class="col-6 mb-4">
-      <most-selling-area :defaultQuery="`?createdAt[gte]=${date.start}&createdAt[lte]=${date.end}`" />
+      <most-selling-area :defaultQuery="`?createdAt[gte]=${start}&createdAt[lte]=${end}`" />
     </div>
     <div v-if="date" class="col-4 mb-4">
-      <top-selling-products :defaultQuery="`&createdAt[gte]=${date.start}&createdAt[lte]=${date.end}`" />
+      <top-selling-products :defaultQuery="`&createdAt[gte]=${start}&createdAt[lte]=${end}`" />
     </div>
     <div v-if="date" class="col-4 mb-4">
-      <driver-performance :defaultQuery="`?createdAt[gte]=${date.start}&createdAt[lte]=${date.end}`" />
+      <driver-performance :defaultQuery="`?createdAt[gte]=${start}&createdAt[lte]=${end}`" />
     </div>
     <div v-if="date" class="col-4 mb-4">
-      <new-clients :defaultQuery="`&createdAt[gte]=${date.start}&createdAt[lte]=${date.end}`" />
+      <new-clients :defaultQuery="`&createdAt[gte]=${start}&createdAt[lte]=${end}`" />
     </div>
   </div>
 </template>

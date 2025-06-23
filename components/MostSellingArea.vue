@@ -5,11 +5,8 @@
         <p class="title-2">Most Selling Area</p>
       </div>
       <div class="col-4">
-        <nuxt-link
-          to="/deliveries/delivered"
-          class="btn-blue-bordered-1 border-0 rounded-pill py-2 px-3 d-table ms-auto me-0"
-          >View All</nuxt-link
-        >
+        <nuxt-link to="/deliveries/delivered"
+          class="btn-blue-bordered-1 border-0 rounded-pill py-2 px-3 d-table ms-auto me-0">View All</nuxt-link>
       </div>
     </div>
     <div class="cc-body-1 mt-3 msa-table-holder">
@@ -31,14 +28,12 @@
               <td>
                 <most-selling-area-driver-view :items="item.drivers" />
               </td>
-              <td>{{ item.orderQuantity}}kg</td>
+              <td>{{ formatWeight(item.orderQuantity) }}</td>
               <td>${{ item.paidCollection }}</td>
-              <td
-                :class="{
-                  'text-orange-1': item.unpaidCollection > 0,
-                  'text-green-1': item.unpaidCollection <= 0,
-                }"
-              >
+              <td :class="{
+                'text-orange-1': item.unpaidCollection > 0,
+                'text-green-1': item.unpaidCollection <= 0,
+              }">
                 ${{ item.unpaidCollection }}
               </td>
               <td>{{ item.orders }}</td>
@@ -51,6 +46,8 @@
 </template>
 
 <script>
+import { formatWeight } from '~/utils/utils';
+
 export default {
   props: {
     defaultQuery: {
@@ -60,6 +57,7 @@ export default {
   },
   data() {
     return {
+      formatWeight,
       loading: false,
       items: [],
     };
