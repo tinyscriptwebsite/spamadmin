@@ -16,14 +16,6 @@ export default {
   publicRuntimeConfig: {
     version: packageJson.version,
   },
-
-  // loading: {P
-  //   color: "blue",
-  //   failedColor: "black",
-  //   rtl: true,
-  //   continuous: true,
-  //   duration: 3000,
-  // },
   loadingIndicator: {
     name: "~/loading.html",
     color: "blue",
@@ -149,10 +141,10 @@ export default {
 
   firebase: {
     config: {
-      apiKey: "AIzaSyCEeYWArO5H43zaPWImuIPacnQA2LUulOs",
-      authDomain: "metaverse-501f5.firebaseapp.com",
-      projectId: "metaverse-501f5",
-      storageBucket: "metaverse-501f5.firebasestorage.app",
+      apiKey: "AIzaSyBiz6hUASEyTwLfZeC6SFDg7tCurhWbbxw",
+      authDomain: "metaverse-db66a.firebaseapp.com",
+      projectId: "metaverse-db66a",
+      storageBucket: "metaverse-db66a.firebasestorage.app",
       messagingSenderId: "784329852177",
       appId: "1:784329852177:web:a976ba21e67970cec338b0",
       measurementId: "G-KXZ1GBPM77",

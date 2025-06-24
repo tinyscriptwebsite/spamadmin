@@ -499,7 +499,6 @@ export default {
       this.bounds.extend({ lat: location.lat, lng: location.lng });
       preview = location;
     },
-
     createProgressBar(data) {
       let progressBarHTML = "";
       const totalValue = data.reduce((sum, item) => sum + item.value, 0);
@@ -697,14 +696,12 @@ export default {
         console.log(error);
       }
     },
-
     updatePointStatus(id, status) {
       let point = this.markers.get(id);
       // console.log("updatePointStatus", point, status);
       if (point) point.status = status;
       this.markers.set(id, { ...point });
     },
-
     async initMap() {
       await this.getData();
       this.map = new google.maps.Map(document.getElementById("map"), {
@@ -734,7 +731,6 @@ export default {
         this.$store.commit("pool/interval", undefined);
       }
     },
-
     toggleOnlineMarkers(onlineIsActive) {
       this.showOnlineMarkers = onlineIsActive;
       let bounds = new google.maps.LatLngBounds();
@@ -757,7 +753,6 @@ export default {
       });
       if (useBounds) this.map.fitBounds(bounds);
     },
-
     toggleOfflineMarkers(offlineIsActive) {
       this.showOfflineMarkers = offlineIsActive;
       let bounds = new google.maps.LatLngBounds();
@@ -780,7 +775,6 @@ export default {
       });
       if (useBounds) this.map.fitBounds(bounds);
     },
-
     createInfoWindow(driver, total, order) {
       let progressBarContent = "";
       if (order?.status?.includes("DELIVERED")) {
@@ -891,7 +885,6 @@ export default {
 
       return infoContent;
     },
-
     iconSelector(status) {
       if (status) {
         if (status?.includes("IN_PROGRESS")) return "car-icon-in-progress.svg";
@@ -960,20 +953,20 @@ export default {
 
           markerInfo = this.markers.get(item.driver._id);
         }
-        // console.log()
-        const order = this.orders.find((order) => order._id === item.order._id);
-        console.log(order);
-        this.calculateAndDisplayRoute(
-          {
-            lat: item.driver.lat,
-            lng: item.driver.lng
-          },
-          {
-            lat: item.order.lat,
-            lng: item.order.lng
-          },
-          item.driver
-        )
+
+        if (item.order) {
+          this.calculateAndDisplayRoute(
+            {
+              lat: item.driver.lat,
+              lng: item.driver.lng
+            },
+            {
+              lat: item.order.lat,
+              lng: item.order.lng
+            },
+            item.driver
+          )
+        }
         // ✅ Add listeners only once for new or updated markers
         const marker = markerInfo.marker;
 
@@ -1241,7 +1234,6 @@ export default {
       this.routeOnMap.set(id, routePath);
       return routePath;
     },
-
     async clearMarkers(from) {
       // this.stopPolling();
       this.receivePoints = false;

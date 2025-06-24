@@ -1,63 +1,27 @@
 <template>
   <div>
-    <a
-      v-if="!useSingleDrawer"
-      @click="drawer = true"
-      class="order-id-text-1 di-opener text-decoration-none"
-      >#{{ text }}</a
-    >
-    <v-navigation-drawer
-      overlay-color="blue"
-      :hide-overlay="false"
-      v-model="drawer"
-      fixed
-      right
-      width="600"
-      app
-    >
+    <a v-if="!useSingleDrawer" @click="drawer = true" class="order-id-text-1 di-opener text-decoration-none">#{{ text
+      }}</a>
+    <v-navigation-drawer overlay-color="blue" :hide-overlay="false" v-model="drawer" fixed right width="600" app>
       <loading-card v-if="loading" />
       <div v-else class="pa-4">
         <div class="di-header mb-3 justify-content-start">
-          <nuxt-link
-            to="/orders/all-orders"
-            title="View All Orders"
-            class="di-title-1 blue--text line-height-1"
-            >#{{ text }}</nuxt-link
-          >
-          <nuxt-link
-            :to="`/orders/details/${data?._id}`"
-            title="View Order Details"
-            class="map-pop-link-1 ms-2 line-height-1 blue--text"
-            ><i class="fa-solid fa-up-right-from-square"></i
-          ></nuxt-link>
-          <a
-            @click="drawer = false"
-            title="Close"
-            class="di-closer ms-auto me-0 blue--text"
-            ><i class="fas fa-times"></i
-          ></a>
+          <nuxt-link to="/orders/all-orders" title="View All Orders" class="di-title-1 blue--text line-height-1">#{{
+            text }}</nuxt-link>
+          <nuxt-link :to="`/orders/details/${data?._id}`" title="View Order Details"
+            class="map-pop-link-1 ms-2 line-height-1 blue--text"><i
+              class="fa-solid fa-up-right-from-square"></i></nuxt-link>
+          <a @click="drawer = false" title="Close" class="di-closer ms-auto me-0 blue--text"><i
+              class="fas fa-times"></i></a>
         </div>
         <div class="di-card-1 mb-3">
           <div class="di-card-1-left d-inline-flex flex-wrap align-items-center">
             <div class="di-dr-dp-holder">
-              <img
-                v-if="data?.driver?.avatar"
-                :src="`http://api.spamadmin.cloud/files/${data?.driver?.avatar}`"
-                :alt="data?.driver?.fullName"
-                width="40"
-                height="40"
-                class="d-block object-fit-cover w-100 h-100"
-                id="oi-dr-dp"
-              />
-              <img
-                v-else
-                src="/images/user-placeholder.webp"
-                :alt="data?.driver?.fullName"
-                width="40"
-                height="40"
-                class="d-block object-fit-cover w-100 h-100"
-                id="oi-dr-dp"
-              />
+              <img v-if="data?.driver?.avatar" :src="`http://api.spamadmin.cloud/files/${data?.driver?.avatar}`"
+                :alt="data?.driver?.fullName" width="40" height="40" class="d-block object-fit-cover w-100 h-100"
+                id="oi-dr-dp" />
+              <img v-else src="/images/user-placeholder.webp" :alt="data?.driver?.fullName" width="40" height="40"
+                class="d-block object-fit-cover w-100 h-100" id="oi-dr-dp" />
             </div>
             <div class="di-dr-cntnt-holder text-left">
               <p class="di-text-1">
@@ -65,62 +29,32 @@
               </p>
 
               <div class="di-cr-cntnt-holder-2 d-flex align-items-center mt-1">
-                <span
-                  :class="{
-                    badge: true,
-                    'badge-red-1': data?.driver?.isOnline === false,
-                    'badge-green-1': data?.driver?.isOnline === true,
-                  }"
-                  >{{ data?.driver?.isOnline ? "Online" : "Offline" }}</span
-                >
-                <nuxt-link
-                  v-if="data?.driver"
-                  :to="`/staffs/drivers/details/${data?.driver?._id}`"
-                  class="text-link-1 ms-3 pt-0 blue--text"
-                >
-                  <svg
-                    width="14"
-                    height="10"
-                    viewBox="0 0 14 10"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                    class="me-1"
-                  >
+                <span :class="{
+                  badge: true,
+                  'badge-red-1': data?.driver?.isOnline === false,
+                  'badge-green-1': data?.driver?.isOnline === true,
+                }">{{ data?.driver?.isOnline ? "Online" : "Offline" }}</span>
+                <nuxt-link v-if="data?.driver" :to="`/staffs/drivers/details/${data?.driver?._id}`"
+                  class="text-link-1 ms-3 pt-0 blue--text">
+                  <svg width="14" height="10" viewBox="0 0 14 10" fill="none" xmlns="http://www.w3.org/2000/svg"
+                    class="me-1">
                     <path
                       d="M5.66602 4.99935C5.66602 5.35297 5.80649 5.69211 6.05654 5.94216C6.30659 6.19221 6.64573 6.33268 6.99935 6.33268C7.35297 6.33268 7.69211 6.19221 7.94216 5.94216C8.19221 5.69211 8.33268 5.35297 8.33268 4.99935C8.33268 4.64573 8.19221 4.30659 7.94216 4.05654C7.69211 3.80649 7.35297 3.66602 6.99935 3.66602C6.64573 3.66602 6.30659 3.80649 6.05654 4.05654C5.80649 4.30659 5.66602 4.64573 5.66602 4.99935Z"
-                      stroke="black"
-                      stroke-width="1.5"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    ></path>
+                      stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
                     <path
                       d="M13 5C11.4 7.66667 9.4 9 7 9C4.6 9 2.6 7.66667 1 5C2.6 2.33333 4.6 1 7 1C9.4 1 11.4 2.33333 13 5Z"
-                      stroke="black"
-                      stroke-width="1.5"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    ></path></svg
-                  >View Profile
+                      stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                  </svg>View Profile
                 </nuxt-link>
               </div>
             </div>
           </div>
-          <div
-            class="di-card-1-right d-inline-flex flex-wrap align-items-center justify-content-end flex"
-          >
-            <chat-with-person
-              v-if="data?.driver"
-              :orderId="data?._id"
-              :name="data?.driver.fullName"
-            />
+          <div class="di-card-1-right d-inline-flex flex-wrap align-items-center justify-content-end flex">
+            <chat-with-person v-if="data?.driver" :orderId="data?._id" :name="data?.driver.fullName" />
             <suspension />
           </div>
           <div class="oi-dr-sus-rsnsholder w-100 my-2 d-none">
-            <input
-              type="text"
-              class="oi-dr-sus-input form-control mb-2"
-              placeholder="Please enter reason to suspend"
-            />
+            <input type="text" class="oi-dr-sus-input form-control mb-2" placeholder="Please enter reason to suspend" />
             <div class="row gx-2">
               <div class="col-md-6">
                 <button class="btn-green-1 w-100 submit-sus-dr-btn">
@@ -134,12 +68,8 @@
               </div>
             </div>
           </div>
-          <div
-            role="alert"
-            class="alert alert-danger w-100 p-2 my-2 bg-red-2 border-0"
-            id="oi-dr-sus-alert"
-            v-if="!data?.driver?.hasAccess"
-          >
+          <div role="alert" class="alert alert-danger w-100 p-2 my-2 bg-red-2 border-0" id="oi-dr-sus-alert"
+            v-if="!data?.driver?.hasAccess">
             <p class="text-red-1 fw-medium" style="font-size: 13px">
               This driver is currently suspended due to policy violation.
             </p>
@@ -152,55 +82,27 @@
         <div class="di-card-2 mb-3">
           <div class="di-card-2-header d-flex flex-wrap w-100 mb-1">
             <div class="di-card-2-header-left">
-              <nuxt-link
-                v-if="data?.client"
-                :to="`/clients/details/${data?.client?._id}`"
-                class="di-text-1 blue--text text-decoration-none border-bottom border-black d-table"
-                ><svg
-                  width="14"
-                  height="10"
-                  viewBox="0 0 14 10"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  class="me-1"
-                >
+              <nuxt-link v-if="data?.client" :to="`/clients/details/${data?.client?._id}`"
+                class="di-text-1 blue--text text-decoration-none border-bottom border-black d-table"><svg width="14"
+                  height="10" viewBox="0 0 14 10" fill="none" xmlns="http://www.w3.org/2000/svg" class="me-1">
                   <path
                     d="M5.66602 4.99935C5.66602 5.35297 5.80649 5.69211 6.05654 5.94216C6.30659 6.19221 6.64573 6.33268 6.99935 6.33268C7.35297 6.33268 7.69211 6.19221 7.94216 5.94216C8.19221 5.69211 8.33268 5.35297 8.33268 4.99935C8.33268 4.64573 8.19221 4.30659 7.94216 4.05654C7.69211 3.80649 7.35297 3.66602 6.99935 3.66602C6.64573 3.66602 6.30659 3.80649 6.05654 4.05654C5.80649 4.30659 5.66602 4.64573 5.66602 4.99935Z"
-                    stroke="black"
-                    stroke-width="1.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  ></path>
+                    stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
                   <path
                     d="M13 5C11.4 7.66667 9.4 9 7 9C4.6 9 2.6 7.66667 1 5C2.6 2.33333 4.6 1 7 1C9.4 1 11.4 2.33333 13 5Z"
-                    stroke="black"
-                    stroke-width="1.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  ></path>
+                    stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
                 </svg>
-                {{ data?.client?.fullName }}</nuxt-link
-              >
+                {{ data?.client?.fullName }}</nuxt-link>
             </div>
             <div class="di-card-2-header-right text-end">
-              <a href="javascript:" class="di-text-2 text-decoration-none blue--text"
-                ><i class="fas fa-phone me-1"></i> {{ data?.client?.phone }}</a
-              >
+              <a href="javascript:" class="di-text-2 text-decoration-none blue--text"><i class="fas fa-phone me-1"></i>
+                {{ data?.client?.phone }}</a>
             </div>
           </div>
-          <patch-order-destination
-            v-if="data"
-            :id="data._id"
-            :currentPostalCode="`${data.address} - (${data?.destination})`"
-            @update="getData()"
-          />
+          <patch-order-destination v-if="data" :id="data._id"
+            :currentPostalCode="`${data.address} - (${data?.destination})`" @update="getData()" />
           <div class="di-quick-stats mt-2 row gx-2 text-left">
-            <edit-order-quantity
-              v-if="data"
-              @update="getData()"
-              :id="data._id"
-              :initValue="data.orderQuantity"
-            />
+            <edit-order-quantity v-if="data" @update="getData()" :id="data._id" :initValue="data.orderQuantity" />
             <div class="col-4">
               <div class="di-quick-stat-col">
                 <p class="di-qs-title-1">Order Amount</p>
@@ -232,48 +134,24 @@
           <div class="timeline-holder-1 w-100">
             <div class="timeline-item-1">
               <div class="timeline-item-1-thumb">
-                <img
-                  v-if="data?.status.includes('DELIVERED')"
-                  src="/images/delivery-icon-1-green.svg"
-                  width="40"
-                  height="40"
-                  alt="icon"
-                  class="mw-100 h-auto mb-1"
-                />
-                <img
-                  v-else-if="data?.status.includes('PENDING')"
-                  src="/images/delivery-icon-1-blue.svg"
-                  width="40"
-                  height="40"
-                  alt="icon"
-                  class="mw-100 h-auto mb-1"
-                />
-                <img
-                  v-else
-                  src="/images/delivery-icon-1.svg"
-                  width="40"
-                  height="40"
-                  alt="icon"
-                  class="mw-100 h-auto mb-1"
-                />
+                <img v-if="data?.status.includes('DELIVERED')" src="/images/delivery-icon-1-green.svg" width="40"
+                  height="40" alt="icon" class="mw-100 h-auto mb-1" />
+                <img v-else-if="data?.status.includes('PENDING')" src="/images/delivery-icon-1-blue.svg" width="40"
+                  height="40" alt="icon" class="mw-100 h-auto mb-1" />
+                <img v-else src="/images/delivery-icon-1.svg" width="40" height="40" alt="icon"
+                  class="mw-100 h-auto mb-1" />
               </div>
               <div class="timeline-item-1-cntnt">
                 <p class="timeline-text-1">Delivery Started</p>
-                <p class="timeline-text-2">{{ data?.deliveryStarted || "-" }}</p>
+                <p class="timeline-text-2">{{ formatTime(data?.deliveryStarted || updatedAt) || "-" }}</p>
               </div>
             </div>
-            <div
-              v-for="line in data?.timeline"
-              :key="line._id"
-              class="timeline-item-1 align-items-center"
-            >
+            <div v-for="line in data?.timeline" :key="line._id" class="timeline-item-1 align-items-center">
               <div class="timeline-item-1-thumb">
-                <span
-                  :class="{
-                    'timeline-item-1-ETA-dot': true,
-                    green: data?.status.includes('DELIVERED'),
-                  }"
-                ></span>
+                <span :class="{
+                  'timeline-item-1-ETA-dot': true,
+                  green: data?.status.includes('DELIVERED'),
+                }"></span>
               </div>
               <div class="timeline-item-1-cntnt">
                 <p class="timeline-text-1">{{ line.title }}</p>
@@ -281,45 +159,26 @@
             </div>
             <div v-if="data?.status?.includes('DELIVERED')" class="timeline-item-1">
               <div class="timeline-item-1-thumb">
-                <svg
-                  width="40"
-                  height="40"
-                  viewBox="0 0 40 40"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <rect width="40" height="40" rx="20" fill="#14A92F"></rect>
                   <path
                     d="M30 20C30 25.5228 25.5228 30 20 30C14.4772 30 10 25.5228 10 20C10 14.4772 14.4772 10 20 10C21.5689 10 23.0535 10.3613 24.375 11.0053M28.125 13.75L19.375 22.5L16.875 20"
-                    stroke="white"
-                    stroke-width="1.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  ></path>
+                    stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
                 </svg>
               </div>
               <div class="timeline-item-1-cntnt">
                 <p class="timeline-text-1">Delivered</p>
-                <p class="timeline-text-2">{{ data?.updatedAt }}</p>
+                <p class="timeline-text-2">{{ formatTime(data?.deliveredAt || data?.expectedDeliveryTime,
+                  'MM/DD/YYYY,hh:mm A') }}</p>
               </div>
             </div>
             <div v-if="data?.status?.includes('CANCELLED')" class="timeline-item-1">
               <div class="timeline-item-1-thumb">
-                <svg
-                  width="40"
-                  height="40"
-                  viewBox="0 0 40 40"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <rect width="40" height="40" rx="20" fill="#F30E00"></rect>
                   <path
                     d="M28.5022 15L19.8419 10L11.1816 15V25L19.8419 30M28.5022 15L19.8419 20.625M28.5022 15V20M19.8419 30V20.625M19.8419 30L21.7163 28.9178M19.8419 20.625L11.7169 15.625M23.5919 17.5L15.4669 12.5M24.8408 23.522L26.8299 25.511M26.8299 25.511L28.8183 27.4995M26.8299 25.511L28.8186 23.5223M26.8299 25.511L24.8411 27.4998"
-                    stroke="white"
-                    stroke-width="1.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  ></path>
+                    stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
                 </svg>
               </div>
               <div class="timeline-item-1-cntnt">
@@ -329,37 +188,22 @@
             </div>
           </div>
           <div class="mt-5">
-            <cancel-order
-              v-if="
-                !data?.status.includes('CANCELLED') && !data?.status.includes('DELIVERED')
-              "
-              :id="data?._id"
-              @update="afterCancelOrder"
-            />
+            <cancel-order v-if="
+              !data?.status.includes('CANCELLED') && !data?.status.includes('DELIVERED')
+            " :id="data?._id" @update="afterCancelOrder" />
           </div>
         </div>
         <!-- {{ data?.status }} -->
-        <driver-directions
-          :key="renderMap"
-          :mapId="`1_${data?._id}`"
-          v-if="otherOrders && data?.driver"
-          :driver="{
-            lat: data?.driver?.location?.coordinates[1],
-            lng: data?.driver?.location?.coordinates[0],
-            name: data?.driver?.fullName,
-            _id: data?.driver?._id,
-            status: data?.status,
-          }"
-          :destinations="otherOrders"
-        />
-        <orders
-          v-if="data?.driver"
-          :driver="data?.driver?._id"
-          @update="afterFindOtherOrders"
-          :defaultQuery="`?driver=${data?.driver?._id}&createdAt[gte]=${moment().startOf(
-            'day'
-          )}&createdAt[lte]=${moment().endOf('day')}&sort=order`"
-        />
+        <driver-directions :key="renderMap" :mapId="`1_${data?._id}`" v-if="otherOrders && data?.driver" :driver="{
+          lat: data?.driver?.location?.coordinates[1],
+          lng: data?.driver?.location?.coordinates[0],
+          name: data?.driver?.fullName,
+          _id: data?.driver?._id,
+          status: data?.status,
+        }" :destinations="otherOrders" />
+        <orders v-if="data?.driver" :driver="data?.driver?._id" @update="afterFindOtherOrders" :defaultQuery="`?driver=${data?.driver?._id}&createdAt[gte]=${moment().startOf(
+          'day'
+        )}&createdAt[lte]=${moment().endOf('day')}&sort=order`" />
         <create-order />
       </div>
     </v-navigation-drawer>
@@ -368,6 +212,7 @@
 
 <script>
 import moment from "moment";
+import { formatTime } from "~/utils/utils";
 
 export default {
   props: {
@@ -386,6 +231,7 @@ export default {
   },
   data() {
     return {
+      formatTime,
       renderMap: 1,
       drawer: false,
       loading: false,

@@ -6,7 +6,7 @@
     </div>
     <div class="map-holder-1 position-relative">
       <div :id="mapId" class="map-container"></div>
-      <event-stream-driver-live-location
+      <event-stream-driver-live-location  
         v-if="driver"
         :id="driver?._id"
         @update="onUpdateDriverLiveLocation"
