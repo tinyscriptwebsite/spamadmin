@@ -1,65 +1,33 @@
 <template>
   <v-dialog v-model="dialog" max-width="290" persistent>
     <template v-slot:activator="{ on, attrs }">
-      <v-btn
-        :color="state !== 'granted' ? 'orange' : 'success'"
-        v-bind="attrs"
-        v-on="on"
-        dark
-        depressed
-        class="mx-2"
-        rounded
-        v-if="showActivator"
-      >
-        <v-icon left>{{ mdiInformation }}</v-icon
-        >Push Notification
+      <v-btn :color="state !== 'granted' ? 'orange' : 'success'" v-bind="attrs" v-on="on" dark depressed class="mx-2"
+        rounded v-if="showActivator">
+        <v-icon left>{{ mdiInformation }}</v-icon>Push Notification
       </v-btn>
     </template>
     <!-- style="position: absolute !important; left: 10px !important; top: 10px !important" -->
     <v-card class="py-5 px-7" max-width="300" rounded="xl">
       <div v-if="!showDeniedLayout">
-        <v-btn icon color="orange"
-          ><v-icon>{{ mdiInformation }}</v-icon></v-btn
-        >
+        <v-btn icon color="orange"><v-icon>{{ mdiInformation }}</v-icon></v-btn>
         <h3>Push Notification</h3>
         <h5>
           Allow <span class="font-weight-bold">spamFolder</span> to send you
           notifications?
         </h5>
         <div class="mt-5">
-          <v-btn
-            outlined
-            class="rounded-t-xl"
-            block
-            @click="askNotificationPermission(true)"
-            id="enable"
-            :loading="loading"
-            >Allow</v-btn
-          >
-          <v-btn
-            outlined
-            class="rounded-b-xl mt-1"
-            block
-            @click="dialog = false"
-            id="enable"
-            >Next Time</v-btn
-          >
+          <v-btn outlined class="rounded-t-xl" block @click="askNotificationPermission(true)" id="enable"
+            :loading="loading">Allow</v-btn>
+          <v-btn outlined class="rounded-b-xl mt-1" block @click="dialog = false" id="enable">Next Time</v-btn>
         </div>
       </div>
       <div v-else>
         <h3>Push Notification Blocked</h3>
         <h5>Your browser blocked the request, please enable it in site information</h5>
-        <v-btn
-          text
-          color="blue"
-          rounded
-          class="mt-2"
-          block
-          outlined
+        <v-btn text color="blue" rounded class="mt-2" block outlined
           href="https://support.google.com/chrome/answer/114662?hl=en&co=GENIE.Platform%3DDesktop"
-          target="_blank"
-          >Enable notification</v-btn
-        >
+          target="_blank">Enable
+          notification</v-btn>
       </div>
     </v-card>
   </v-dialog>

@@ -157,6 +157,12 @@
                   height="40" alt="icon" class="mw-100 h-auto mb-1" />
                 <img v-else src="/images/delivery-icon-1.svg" width="40" height="40" alt="icon"
                   class="mw-100 h-auto mb-1" />
+                <img v-if="data?.status.includes('DELIVERED')" src="/images/delivery-icon-1-green.svg" width="40"
+                  height="40" alt="icon" class="mw-100 h-auto mb-1" />
+                <img v-else-if="data?.status.includes('PENDING')" src="/images/delivery-icon-1-blue.svg" width="40"
+                  height="40" alt="icon" class="mw-100 h-auto mb-1" />
+                <img v-else src="/images/delivery-icon-1.svg" width="40" height="40" alt="icon"
+                  class="mw-100 h-auto mb-1" />
               </div>
               <div class="timeline-item-1-cntnt">
                 <p class="timeline-text-1">Delivery Started</p>
@@ -187,7 +193,8 @@
               </div>
               <div class="timeline-item-1-cntnt">
                 <p class="timeline-text-1">Delivered</p>
-                <p class="timeline-text-2">{{ data?.updatedAt }}</p>
+                <p class="timeline-text-2">{{ formatTime(data?.deliveredAt || data?.expectedDeliveryTime,
+                  'MM/DD/YYYY,hh:mm A') }}</p>
               </div>
             </div>
             <div v-if="data?.status?.includes('CANCELLED')" class="timeline-item-1">
@@ -272,6 +279,7 @@
 
 <script>
 import moment from "moment";
+import { formatTime } from "~/utils/utils";
 
 export default {
   props: {
@@ -294,6 +302,7 @@ export default {
   },
   data() {
     return {
+      formatTime,
       renderMap: 1,
       drawer: false,
       loading: false,

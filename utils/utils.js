@@ -185,3 +185,10 @@ export const formatWeight = (weight) => {
 export const productName = (products) => {
   return products?.map((p) => p.name).join(", ") || "Collection";
 };
+
+export const formatTime = (time, format) => {
+  if (format) {
+    return moment(time).format(format);
+  }
+  return moment(time).format("hh:mm:ss A");
+};

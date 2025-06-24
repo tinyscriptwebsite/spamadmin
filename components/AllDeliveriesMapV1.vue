@@ -139,6 +139,10 @@ export default {
       type: Number,
       default: 1,
     },
+    orders: {
+      type: Array,
+      default: () => [],
+    }
   },
   data() {
     return {
@@ -486,14 +490,15 @@ export default {
         lng: position.lng,
       };
     },
-    updateDirectionsOnMap(newVal) {
+    async updateDirectionsOnMap(newVal) {
       const newValue = newVal ? this.map : null;
       this.directions.forEach((direction) => {
         direction.directionsRenderer.setMap(newValue);
         direction.marker.setMap(newValue);
       });
+      this.bounds.extend({ lat: location.lat, lng: location.lng });
+      preview = location;
     },
-
     createProgressBar(data) {
       let progressBarHTML = "";
       const totalValue = data.reduce((sum, item) => sum + item.value, 0);
@@ -554,7 +559,9 @@ export default {
               `;
     },
     async calculateAndDisplayRoute(origin, destination, order) {
+      console.log("calculateAndDisplayRoute", origin, destination, order);
       try {
+        console.log(order)
         const response = await new Promise((resolve, reject) => {
           this.directionsService.route(
             {
@@ -575,7 +582,7 @@ export default {
         let newContent = this.pointBoxInformation({
           distance: info?.distance?.text,
           duration: info?.duration?.text,
-          driverName: order.driverName,
+          driverName: order.activeDriverOrder.driverName,
           orderId: order?.activeDriverOrder?.orderId,
           ETA: order?.activeDriverOrder?.ETA,
           address: order?.activeDriverOrder?.address,
@@ -626,7 +633,6 @@ export default {
             marker: end,
             infoWindow: infoWindow,
           });
-
           end.addListener("mouseover", () => {
             if (this.activeInfoWindow) {
               this.activeInfoWindow.close();
@@ -690,14 +696,12 @@ export default {
         console.log(error);
       }
     },
-
     updatePointStatus(id, status) {
       let point = this.markers.get(id);
       // console.log("updatePointStatus", point, status);
       if (point) point.status = status;
       this.markers.set(id, { ...point });
     },
-
     async initMap() {
       await this.getData();
       this.map = new google.maps.Map(document.getElementById("map"), {
@@ -709,7 +713,7 @@ export default {
       });
       this.geocoder = new google.maps.Geocoder();
       // this.map.setCenter(newVal);
-      // this.bounds = new google.maps.LatLngBounds();
+      this.bounds = new google.maps.LatLngBounds();
       this.directionsService = new google.maps.DirectionsService();
 
       this.receivePoints = true;
@@ -727,7 +731,6 @@ export default {
         this.$store.commit("pool/interval", undefined);
       }
     },
-
     toggleOnlineMarkers(onlineIsActive) {
       this.showOnlineMarkers = onlineIsActive;
       let bounds = new google.maps.LatLngBounds();
@@ -750,7 +753,6 @@ export default {
       });
       if (useBounds) this.map.fitBounds(bounds);
     },
-
     toggleOfflineMarkers(offlineIsActive) {
       this.showOfflineMarkers = offlineIsActive;
       let bounds = new google.maps.LatLngBounds();
@@ -773,7 +775,6 @@ export default {
       });
       if (useBounds) this.map.fitBounds(bounds);
     },
-
     createInfoWindow(driver, total, order) {
       let progressBarContent = "";
       if (order?.status?.includes("DELIVERED")) {
@@ -884,7 +885,6 @@ export default {
 
       return infoContent;
     },
-
     iconSelector(status) {
       if (status) {
         if (status?.includes("IN_PROGRESS")) return "car-icon-in-progress.svg";
@@ -954,6 +954,19 @@ export default {
           markerInfo = this.markers.get(item.driver._id);
         }
 
+        if (item.order) {
+          this.calculateAndDisplayRoute(
+            {
+              lat: item.driver.lat,
+              lng: item.driver.lng
+            },
+            {
+              lat: item.order.lat,
+              lng: item.order.lng
+            },
+            item.driver
+          )
+        }
         // ✅ Add listeners only once for new or updated markers
         const marker = markerInfo.marker;
 
@@ -1216,12 +1229,11 @@ export default {
         strokeOpacity: 1.0,
         strokeWeight: 4,
       });
+      console.log(id)
       routePath.setMap(this.map);
       this.routeOnMap.set(id, routePath);
-
       return routePath;
     },
-
     async clearMarkers(from) {
       // this.stopPolling();
       this.receivePoints = false;
