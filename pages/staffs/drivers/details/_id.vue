@@ -168,7 +168,7 @@
             <div class="card-header-1 row align-items-center">
               <p class="card-header-text-1 text-dark mb-2">Product Sold</p>
               <div class="card-header-img-holder col-6 d-inline-flex  flex-wrap align-items-center">
-                <p class="title-1">{{ state.productSold?.value || 0 }}gm</p>
+                <p class="title-1">{{ state.productSold?.value || 0 }}</p>
               </div>
               <div class="card-header-cntnt-holder col-6 text-end">
                 <p :class="`card-header-text-2 ${getGrowthColor(state.productSold?.growth)}`">
@@ -1206,7 +1206,7 @@ import moment from "moment";
 import { ref } from "vue";
 import ReusableAnalytics from "~/components/ReusableAnalytics.vue";
 import Timeline2 from "~/components/Timeline2.vue";
-import { calculateGrowth, cancelledStatuses, deliveredStatuses, filterByStatuse, fixed4Quantity, groupArrayByDate, growthColor, inProgressStatuses, pendingStatuses, sumByKey, productName } from "~/utils/utils";
+import { calculateGrowth, cancelledStatuses, deliveredStatuses, filterByStatuse, fixed4Quantity, groupArrayByDate, growthColor, inProgressStatuses, pendingStatuses, sumByKey, productName, formatWeight } from "~/utils/utils";
 
 export default {
   components: { Timeline2 },
@@ -1495,10 +1495,9 @@ export default {
         };
       });
       const productSold = currentOrders.reduce(
-        (total, order) => total + order.product?.soldQuantity,
+        (total, order) => total + (order.product?.soldQuantity || 0),
         0
-      )
-
+      );
       const delivered = filterByStatuse(deliveredStatuses, currentOrders).length;
       const pending = filterByStatuse(pendingStatuses, currentOrders).length;
       const inProgress = filterByStatuse(inProgressStatuses, currentOrders).length;
@@ -1679,7 +1678,7 @@ export default {
           }))
         },
         productSold: {
-          value: fixed4Quantity(productSold),
+          value: formatWeight(productSold),
           growth: ProductSoldGrowth,
           timeline: dateWiseProductSold.map((dateWiseOrder) => {
             return {

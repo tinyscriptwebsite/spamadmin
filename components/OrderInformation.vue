@@ -24,9 +24,25 @@
                 class="d-block object-fit-cover w-100 h-100" id="oi-dr-dp" />
             </div>
             <div class="di-dr-cntnt-holder text-left">
-              <p class="di-text-1">
+              <v-autocomplete :label="label" :placeholder="`Please select your ${label}`" outlined class="rounded-lg"
+                v-model="selected" :loading="loading" item-value="_id" clearable background-color="white"
+                item-text="fullName" dense hide-details :items="allDrivers" :menu-props="{
+                  nudgeBottom: 10 + 'px',
+                  zIndex: 999,
+                  rounded: 'lg',
+                }"> <template v-slot:item="data">
+                  <template>
+                    <v-list-item-content>
+                      <v-list-item-title>{{ data.item.fullName }}</v-list-item-title>
+                      <v-list-item-subtitle>{{ data.item.isOnline ? "Online" : "Offline" }}-
+                        {{ data.item.isLive ? "Connect" : "Disconnect" }}</v-list-item-subtitle>
+                    </v-list-item-content>
+                  </template>
+                </template></v-autocomplete>
+
+              <!-- <p class="di-text-1">
                 {{ data?.driver?.fullName }}
-              </p>
+              </p> -->
 
               <div class="di-cr-cntnt-holder-2 d-flex align-items-center mt-1">
                 <span :class="{
@@ -44,7 +60,8 @@
                     <path
                       d="M13 5C11.4 7.66667 9.4 9 7 9C4.6 9 2.6 7.66667 1 5C2.6 2.33333 4.6 1 7 1C9.4 1 11.4 2.33333 13 5Z"
                       stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                  </svg>View Profile
+                  </svg>
+                  >View Profile
                 </nuxt-link>
               </div>
             </div>
@@ -144,10 +161,18 @@
                   height="40" alt="icon" class="mw-100 h-auto mb-1" />
                 <img v-else src="/images/delivery-icon-1.svg" width="40" height="40" alt="icon"
                   class="mw-100 h-auto mb-1" />
+                <img v-if="data?.status.includes('DELIVERED')" src="/images/delivery-icon-1-green.svg" width="40"
+                  height="40" alt="icon" class="mw-100 h-auto mb-1" />
+                <img v-else-if="data?.status.includes('PENDING')" src="/images/delivery-icon-1-blue.svg" width="40"
+                  height="40" alt="icon" class="mw-100 h-auto mb-1" />
+                <img v-else src="/images/delivery-icon-1.svg" width="40" height="40" alt="icon"
+                  class="mw-100 h-auto mb-1" />
               </div>
               <div class="timeline-item-1-cntnt">
                 <p class="timeline-text-1">Delivery Started</p>
-                <p class="timeline-text-2">{{ formatTime(data?.deliveryStarted || updatedAt) || "-" }}</p>
+                <p class="timeline-text-2">
+                  {{ data?.deliveryStarted ? formatTime(data.deliveryStarted, 'MM/DD/YYYY, hh:mm A') :
+                    '-' }}</p>
               </div>
             </div>
             <div v-for="line in data?.timeline" :key="line._id" class="timeline-item-1 align-items-center">
@@ -161,7 +186,7 @@
                 <p class="timeline-text-1">{{ line.title }}</p>
               </div>
             </div>
-            <div v-if="data?.status?.includes('DELIVERED')" class="timeline-item-1">
+            <!-- <div v-if="data?.status?.includes('DELIVERED')" class="timeline-item-1">
               <div class="timeline-item-1-thumb">
                 <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <rect width="40" height="40" rx="20" fill="#14A92F"></rect>
@@ -190,6 +215,48 @@
                 <p class="timeline-text-2">{{ data?.updatedAt }}</p>
               </div>
             </div>
+            <div v-if="data?.status?.includes('')" class="timeline-item-1">
+              <div class="timeline-item-1-thumb">
+                <img src="/images/delivery-icon-gray.svg" width="40" height="40" alt="icon"
+                  class="mw-100 h-auto mb-1" />
+              </div>
+              <div class="timeline-item-1-cntnt">
+                <p class="timeline-text-1">Cancelled</p>
+                <p class="timeline-text-2">{{ formatTime(data.expectedDeliveryTime) }}</p>
+              </div>
+            </div> -->
+            <div class="timeline-item-1">
+              <div class="timeline-item-1-thumb">
+                <img v-if="data?.status?.includes('DELIVERED')" src="/images/delivery-icon-green.svg" width="40"
+                  height="40" alt="Delivered Icon" class="mw-100 h-auto mb-1" />
+                <img v-else-if="data?.status?.includes('PENDING')" src="/images/delivery-icon-gray.svg" width="40"
+                  height="40" alt="Pending Icon" class="mw-100 h-auto mb-1" />
+                <img v-else-if="data?.status?.includes('PROGRESS')" src="/images/delivery-icon-orange.svg" width="40"
+                  height="40" alt="In Progress Icon" class="mw-100 h-auto mb-1" />
+                <img v-else-if="data?.status?.includes('CANCELLED')" src="/images/cancelled-icon-2.svg" width="40"
+                  height="40" alt="Cancelled Icon" class="mw-100 h-auto mb-1" />
+                <img v-else src="/images/delivery-icon-gray.svg" width="40" height="40" alt="Default Icon"
+                  class="mw-100 h-auto mb-1" />
+              </div>
+
+              <div class="timeline-item-1-cntnt">
+                <p class="timeline-text-1">
+                  {{ data?.status?.includes('CANCELLED')
+                    ? data.status.replaceAll('_', ' ')
+                    : data?.status?.includes('DELIVERED')
+                      ? 'Delivered'
+                      : 'Approximate Arrival' }}
+                </p>
+                <p class="timeline-text-2">
+                  {{
+                    data?.status?.includes('DELIVERED') || data?.status?.includes('CANCELLED')
+                      ? formatTime(data?.updatedAt || data?.expectedDeliveryTime, 'MM/DD/YYYY, hh:mm A')
+                      : formatTime(data?.expectedDeliveryTime || data?.deliveredAt, 'MM/DD/YYYY, hh:mm A') || '-'
+                  }}
+                </p>
+              </div>
+            </div>
+
           </div>
           <div class="mt-5">
             <cancel-order v-if="
@@ -232,6 +299,10 @@ export default {
       type: Boolean,
       default: false,
     },
+    allDrivers: {
+      type: Array,
+      default: () => [],
+    }
   },
   data() {
     return {
@@ -240,6 +311,7 @@ export default {
       drawer: false,
       loading: false,
       data: undefined,
+      selected: null,
       otherOrders: undefined,
       allowedState: [
         "PENDING_ORDER",
@@ -259,6 +331,20 @@ export default {
         this.getData();
       } else if (this.useSingleDrawer) this.$emit("clearOrderId");
     },
+    allDrivers(newDrivers) {
+      if (this.data?.driver?._id) {
+        const foundDriver = newDrivers.find(d => d._id === this.data.driver._id);
+        if (foundDriver) {
+          this.selected = foundDriver._id;
+        }
+      }
+    },
+    selected(newVal, oldVal) {
+      console.log("newVal", newVal, oldVal)
+      if (newVal && newVal !== oldVal) {
+        this.getData();
+      }
+    }
   },
   mounted() {
     if (this.useSingleDrawer) {
@@ -266,6 +352,12 @@ export default {
     }
   },
   methods: {
+    formatTime(time, format) {
+      if (format) {
+        return moment(time).format(format);
+      }
+      return moment(time).format("hh:mm:ss A");
+    },
     moment: moment,
     afterUpdate() {
       this.data.driver.hasAccess = false;
@@ -321,6 +413,8 @@ export default {
     },
     getData() {
       this.loading = true;
+      const idToUse = this.selected || this.orderId;
+      console.log("this", this.selected, this.orderId)
       this.$axios({
         url: `/api/v1/order/${this.orderId}`,
         method: "get",
@@ -329,6 +423,16 @@ export default {
           this.loading = false;
           if (response.data.status) {
             this.data = response.data.data;
+
+            const driverId = this.data?.driver?._id;
+            if (driverId) {
+              // Check if the driver exists in allDrivers
+              const foundDriver = this.allDrivers.find(d => d._id === driverId);
+              if (foundDriver) {
+                this.selected = foundDriver._id; // Or the full object if needed
+              }
+            }
+
           } else if (response.data.message)
             this.$root.Notification.error(response.data.message);
         })
