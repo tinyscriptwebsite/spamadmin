@@ -26,7 +26,7 @@
       <div class="col-3 mb-4">
         <div class="form-group h-100">
           <LazyHydrate when-idle>
-            <UserSelector label="Drivers" @update="afterSelectDriver" />
+            <UserSelector label="Drivers" @update="afterSelectDriver" @driversList="setAllDrivers" />
           </LazyHydrate>
         </div>
       </div>
@@ -136,7 +136,7 @@
     </div>
     <LazyHydrate when-idle>
       <OrderInformation v-if="orderId && orderNumber" :useSingleDrawer="true" :orderId="orderId" :text="orderNumber"
-        @update="updateMapIsRequired" @clearOrderId="
+        :allDrivers="allDrivers" @update="updateMapIsRequired" @clearOrderId="
           (e) => {
             orderId = undefined;
             orderNumber = undefined;
@@ -363,6 +363,10 @@ export default {
     openChat(e) {
       this.orderId = e;
     },
+    setAllDrivers(drivers) {
+      console.log("drivers", drivers)
+      this.allDrivers = drivers;
+    },
     openOrder(e) {
       if (e.driverChatId) this.driverChatId = e.driverChatId;
       if (e.orderId) this.orderId = e.orderId;
@@ -408,6 +412,7 @@ export default {
 
         if (response.data.status) {
           this.list = response.data.data;
+          // console.log("test", response.data.data)
         } else if (response.data.message) {
           this.$root.Notification.error(response.data.message);
         }

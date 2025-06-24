@@ -58,6 +58,7 @@ export default {
 
         if (response.data.status) {
           this.list = response.data.data;
+          this.$emit("driversList", response.data.data);
         } else if (response.data.message) {
           this.$root.Notification.error(response.data.message);
         }
