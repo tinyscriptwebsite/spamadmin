@@ -12,8 +12,8 @@
           <toggle-offline-markers v-if="showDriver" @toggle="toggleOfflineMarkers" :total="offlineTotal || 0"
             :key="renderMarkerControllers + 'ofm'" />
 
-          <search-address-on-map v-if="geocoder" :geocoder="geocoder" @update="afterSearchAddress" />
-          <v-card class="d-flex white align-start justify-center flex-column pa-1 rounded-xl pt-2 mb-1" outlined flat
+          <!-- <search-address-on-map v-if="geocoder" :geocoder="geocoder" @update="afterSearchAddress" /> -->
+          <!-- <v-card class="d-flex white align-start justify-center flex-column pa-1 rounded-xl pt-2 mb-1" outlined flat
             max-width="200">
             <div class="d-flex align-center justify-center">
               <v-select v-model="updateMarkerEachTime" :items="[
@@ -48,7 +48,7 @@
               label="Directions" :on-icon="mdiCheck" :off-icon="mdiCircleOutline" />
             <v-checkbox v-model="enableTrafficLayer" hide-details class="rounded-xl" background-color="white"
               label="Traffic" :on-icon="mdiCheck" :off-icon="mdiCircleOutline" />
-          </v-card>
+          </v-card> -->
         </div>
       </div>
     </div>
@@ -234,10 +234,14 @@ export default {
       this.clearMarkers("dateFilter");
     },
     driver(newVal) {
+      this.clearMarkers("Driver");
       this.showOfflineMarkers = true;
       this.showOnlineMarkers = true;
       this.renderMarkerControllers += 1;
-      this.clearMarkers("Driver");
+      this.getData();
+      this.loadGoogleMaps()
+      this.loadMapData();
+      this.updateMap();
     },
     city(newVal) {
       this.clearMarkers("city");
@@ -736,9 +740,24 @@ export default {
       let bounds = new google.maps.LatLngBounds();
       let useBounds = false;
       this.markers.forEach((markerInfo) => {
-        if (markerInfo.type === "driver") {
+        console.log(this.driver)
+        if (markerInfo.type === "driver" && (this.driver === "" || this.driver === null || this.driver === undefined)) {
+          console.log(markerInfo);
           if (onlineIsActive) {
             if (markerInfo.isOnline) {
+              markerInfo.marker.setMap(this.map);
+              bounds.extend({
+                lat: markerInfo.marker.getPosition().lat(),
+                lng: markerInfo.marker.getPosition().lng(),
+              });
+              if (!useBounds) useBounds = true;
+            }
+          } else {
+            if (markerInfo.isOnline) markerInfo.marker.setMap(null);
+          }
+        } else if (markerInfo.type === "driver" && this.driver !== "" && this.driver !== null && this.driver !== undefined) {
+          if (onlineIsActive) {
+            if (markerInfo.isOnline && markerInfo.driver._id === this.driver) {
               markerInfo.marker.setMap(this.map);
               bounds.extend({
                 lat: markerInfo.marker.getPosition().lat(),
@@ -948,6 +967,7 @@ export default {
             marker,
             infoWindow,
             isOnline: item.driver.isOnline,
+            driver: item.driver,
             type: "driver",
           });
 

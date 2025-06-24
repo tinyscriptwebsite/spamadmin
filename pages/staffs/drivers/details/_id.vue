@@ -372,8 +372,7 @@
             <div class="tab-pane fade show active py-3" id="disd-tab-item-2" role="tabpanel"
               aria-labelledby="disd-tab-2" tabindex="0">
               <!-- driver live status -->
-              <orders-list @order-lists="getOrdersList" @order-history="handleOrderHistory" :showFilter="false"
-                v-if="driver && start && end"
+              <orders-list @order-lists="getOrdersList" :showFilter="false" v-if="driver && start && end"
                 :defaultQuery="`&driver=${$route.params.id}&createdAt[gte]=${start}&createdAt[lte]=${end}`"
                 :start="start" :end="end" :originalStart="originalStart" :originalEnd="originalEnd"
                 :driverId="$route.params.id" />
@@ -381,8 +380,7 @@
             </div>
             <div class="tab-pane fade py-3" id="disd-tab-item-3" role="tabpanel" aria-labelledby="disd-tab-3"
               tabindex="0">
-              <orders-list @order-lists="getOrdersList" @order-history="handleOrderHistory" :showFilter="false"
-                v-if="driver && start && end"
+              <orders-list @order-lists="getOrdersList" :showFilter="false" v-if="driver && start && end"
                 :defaultQuery="`&driver=${$route.params.id}&createdAt[gte]=${start}&createdAt[lte]=${end}`"
                 :start="start" :end="end" :originalStart="originalStart" :originalEnd="originalEnd"
                 :driverId="$route.params.id" />

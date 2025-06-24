@@ -1,7 +1,7 @@
 <template>
   <div>
     <a v-if="!useSingleDrawer" @click="drawer = true" class="order-id-text-1 di-opener text-decoration-none">#{{ text
-      }}</a>
+    }}</a>
     <v-navigation-drawer overlay-color="blue" :hide-overlay="false" v-model="drawer" fixed right width="600" app>
       <loading-card v-if="loading" />
       <div v-else class="pa-4">
@@ -51,7 +51,11 @@
           </div>
           <div class="di-card-1-right d-inline-flex flex-wrap align-items-center justify-content-end flex">
             <chat-with-person v-if="data?.driver" :orderId="data?._id" :name="data?.driver.fullName" />
-            <suspension />
+            <v-btn v-if="!data?.driver.hasAccess" :loading="loading" class="btn-red-1 m-0 text-center green white--text"
+              depressed large @click="unsuspendDriver">
+              <i class="fas fa-check me-1"></i> Unsuspend Driver
+            </v-btn>
+            <suspension @update="afterUpdate" v-if="data?.driver.hasAccess" :id="data?.driver?._id" />
           </div>
           <div class="oi-dr-sus-rsnsholder w-100 my-2 d-none">
             <input type="text" class="oi-dr-sus-input form-control mb-2" placeholder="Please enter reason to suspend" />
@@ -263,6 +267,11 @@ export default {
   },
   methods: {
     moment: moment,
+    afterUpdate() {
+      this.data.driver.hasAccess = false;
+      console.log(this.data.driver);
+      this.$emit("update", true);
+    },
     afterFindOtherOrders(e) {
       let o = [];
       e.map((order) => {
@@ -282,7 +291,33 @@ export default {
     },
     afterCancelOrder() {
       this.getData();
-      this.$emit("update");
+      this.$emit("update", true);
+    },
+    unsuspendDriver() {
+      this.loading = true;
+      this.$axios({
+        url: `/api/v1/customer/${this.data?.driver?._id}/un-suspend`,
+        method: "patch",
+        data: {
+          reason: this.reason,
+        },
+      })
+        .then((response) => {
+          this.loading = false;
+          if (response.data.status) {
+            this.dialog = false;
+            this.data.driver.hasAccess = true;
+            this.$root.Notification.success("Driver unsuspended successfully.");
+            this.$emit("update", true);
+          } else if (response.data.message) {
+            this.$root.Notification.error(response.data.message);
+          }
+        })
+        .catch((e) => {
+          this.loading = false;
+          if (e?.response?.data?.message)
+            this.$root.Notification.error(e.response.data.message);
+        });
     },
     getData() {
       this.loading = true;

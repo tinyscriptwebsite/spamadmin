@@ -1,20 +1,8 @@
 <template>
   <v-dialog v-model="dialog" max-width="500">
     <template v-slot:activator="{ on, attrs }">
-      <v-btn
-        class="red ma-1 white--text d-inline-block rounded-lg"
-        depressed
-        large
-        v-bind="attrs"
-        v-on="on"
-      >
-        <img
-          src="/images/suspend-driver-icon.svg"
-          alt="order"
-          width="16"
-          height="18"
-          class="mw-100 h-auto me-1"
-        />
+      <v-btn class="red ma-1 white--text d-inline-block rounded-lg" depressed large v-bind="attrs" v-on="on">
+        <img src="/images/suspend-driver-icon.svg" alt="order" width="16" height="18" class="mw-100 h-auto me-1" />
         Suspend Driver
       </v-btn>
     </template>
@@ -27,33 +15,17 @@
             </h5>
           </div>
           <div class="modal-body text-center">
-            <textarea
-              rows="4"
-              name=""
-              id=""
-              v-model="reason"
-              class="form-control shadow-none"
-              placeholder="Please enter Suspension Reason"
-            ></textarea>
+            <textarea rows="4" name="" id="" v-model="reason" class="form-control shadow-none"
+              placeholder="Please enter Suspension Reason"></textarea>
             <div class="row mt-3 gx-2">
               <div class="col-6">
-                <v-btn
-                  :loading="loading"
-                  class="btn-green-1 m-0 w-100 text-center green white--text"
-                  depressed
-                  large
-                  @click="doJob"
-                >
+                <v-btn :loading="loading" class="btn-green-1 m-0 w-100 text-center green white--text" depressed large
+                  @click="doJob">
                   <i class="fas fa-check me-1"></i> Yes Suspend
                 </v-btn>
               </div>
               <div class="col-6">
-                <v-btn
-                  depressed
-                  large
-                  class="red white--text w-100 text-center rounded-lg"
-                  @click="dialog = !dialog"
-                >
+                <v-btn depressed large class="red white--text w-100 text-center rounded-lg" @click="dialog = !dialog">
                   <i class="fas fa-times me-1"></i> Cancel
                 </v-btn>
               </div>
@@ -82,6 +54,7 @@ export default {
   },
   methods: {
     doJob() {
+      console.log(this.id)
       this.loading = true;
       this.$axios({
         url: `/api/v1/customer/${this.id}/suspend`,
@@ -94,6 +67,7 @@ export default {
           this.loading = false;
           if (response.data.status) {
             this.dialog = false;
+            this.$root.Notification.error("Driver Suspended Successfully");
             this.$emit("update", true);
           } else if (response.data.message) {
             this.$root.Notification.error(response.data.message);

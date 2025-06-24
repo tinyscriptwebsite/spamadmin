@@ -171,12 +171,13 @@
 <script>
 import { orderProvinces, countriesList } from '../utils/tyeps';
 import _ from 'lodash';
+
 export default {
     name: "EditOrder",
     props: {
         orderData: {
             type: Object,
-            required: true,
+            default: () => ({}),
         },
     },
     data() {
