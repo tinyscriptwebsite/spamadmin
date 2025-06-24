@@ -30,7 +30,6 @@
           </LazyHydrate>
         </div>
       </div>
-
       <!-- MAP -->
       <all-deliveries-map-v1 :orders="list" v-if="date" :driver="driver" :postalCode="postalCodes" :city="city"
         :dateFilter="`?createdAt[gte]=${date.start}&createdAt[lte]=${date.end}`" :updateMapContent="updateMapContent"

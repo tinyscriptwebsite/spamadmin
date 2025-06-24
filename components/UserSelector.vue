@@ -38,9 +38,6 @@ export default {
   watch: {
     selected(newVal) {
       this.$emit("update", newVal);
-      // if (newVal) {
-      //   this.$router.push(`/staffs/drivers/details/${newVal}`);
-      // }
     },
   },
   fetch() {
@@ -51,7 +48,7 @@ export default {
       try {
         this.loading = true;
         const response = await this.$axios({
-          url: `/api/v1/customer?page=1&limit=500&deleted=false&fields=fullName,isOnline,isLive${this.defaultQuery}`,
+          url: `/api/v1/customer?page=1&limit=500&deleted=false&fields=fullName,isOnline,isLive,activeOrder${this.defaultQuery}`,
           method: "get",
         });
         this.loading = false;

@@ -26,7 +26,7 @@
             <div class="di-dr-cntnt-holder text-left">
               <v-autocomplete :label="label" :placeholder="`Please select your ${label}`" outlined class="rounded-lg"
                 v-model="selected" :loading="loading" item-value="_id" clearable background-color="white"
-                item-text="fullName" dense hide-details :items="allDrivers" :menu-props="{
+                item-text="fullName" dense hide-details :items="drivers" :menu-props="{
                   nudgeBottom: 10 + 'px',
                   zIndex: 999,
                   rounded: 'lg',
@@ -39,11 +39,6 @@
                     </v-list-item-content>
                   </template>
                 </template></v-autocomplete>
-
-              <!-- <p class="di-text-1">
-                {{ data?.driver?.fullName }}
-              </p> -->
-
               <div class="di-cr-cntnt-holder-2 d-flex align-items-center mt-1">
                 <span :class="{
                   badge: true,
@@ -150,17 +145,10 @@
             </div>
           </div>
         </div>
-
         <div class="di-card-2 mb-3 p-3 text-left">
           <div class="timeline-holder-1 w-100">
             <div class="timeline-item-1">
               <div class="timeline-item-1-thumb">
-                <img v-if="data?.status.includes('DELIVERED')" src="/images/delivery-icon-1-green.svg" width="40"
-                  height="40" alt="icon" class="mw-100 h-auto mb-1" />
-                <img v-else-if="data?.status.includes('PENDING')" src="/images/delivery-icon-1-blue.svg" width="40"
-                  height="40" alt="icon" class="mw-100 h-auto mb-1" />
-                <img v-else src="/images/delivery-icon-1.svg" width="40" height="40" alt="icon"
-                  class="mw-100 h-auto mb-1" />
                 <img v-if="data?.status.includes('DELIVERED')" src="/images/delivery-icon-1-green.svg" width="40"
                   height="40" alt="icon" class="mw-100 h-auto mb-1" />
                 <img v-else-if="data?.status.includes('PENDING')" src="/images/delivery-icon-1-blue.svg" width="40"
@@ -186,45 +174,6 @@
                 <p class="timeline-text-1">{{ line.title }}</p>
               </div>
             </div>
-            <!-- <div v-if="data?.status?.includes('DELIVERED')" class="timeline-item-1">
-              <div class="timeline-item-1-thumb">
-                <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <rect width="40" height="40" rx="20" fill="#14A92F"></rect>
-                  <path
-                    d="M30 20C30 25.5228 25.5228 30 20 30C14.4772 30 10 25.5228 10 20C10 14.4772 14.4772 10 20 10C21.5689 10 23.0535 10.3613 24.375 11.0053M28.125 13.75L19.375 22.5L16.875 20"
-                    stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                </svg>
-              </div>
-              <div class="timeline-item-1-cntnt">
-                <p class="timeline-text-1">Delivered</p>
-                <p class="timeline-text-2">{{ formatTime(data?.deliveredAt || data?.expectedDeliveryTime,
-                  'MM/DD/YYYY,hh:mm A') }}</p>
-              </div>
-            </div>
-            <div v-if="data?.status?.includes('CANCELLED')" class="timeline-item-1">
-              <div class="timeline-item-1-thumb">
-                <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <rect width="40" height="40" rx="20" fill="#F30E00"></rect>
-                  <path
-                    d="M28.5022 15L19.8419 10L11.1816 15V25L19.8419 30M28.5022 15L19.8419 20.625M28.5022 15V20M19.8419 30V20.625M19.8419 30L21.7163 28.9178M19.8419 20.625L11.7169 15.625M23.5919 17.5L15.4669 12.5M24.8408 23.522L26.8299 25.511M26.8299 25.511L28.8183 27.4995M26.8299 25.511L28.8186 23.5223M26.8299 25.511L24.8411 27.4998"
-                    stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                </svg>
-              </div>
-              <div class="timeline-item-1-cntnt">
-                <p class="timeline-text-1">Cancelled</p>
-                <p class="timeline-text-2">{{ data?.updatedAt }}</p>
-              </div>
-            </div>
-            <div v-if="data?.status?.includes('')" class="timeline-item-1">
-              <div class="timeline-item-1-thumb">
-                <img src="/images/delivery-icon-gray.svg" width="40" height="40" alt="icon"
-                  class="mw-100 h-auto mb-1" />
-              </div>
-              <div class="timeline-item-1-cntnt">
-                <p class="timeline-text-1">Cancelled</p>
-                <p class="timeline-text-2">{{ formatTime(data.expectedDeliveryTime) }}</p>
-              </div>
-            </div> -->
             <div class="timeline-item-1">
               <div class="timeline-item-1-thumb">
                 <img v-if="data?.status?.includes('DELIVERED')" src="/images/delivery-icon-green.svg" width="40"
@@ -278,6 +227,7 @@
         <create-order />
       </div>
     </v-navigation-drawer>
+    <div v-if="drawer" @click="drawer = false" class="backdrop"></div>
   </div>
 </template>
 
@@ -311,6 +261,7 @@ export default {
       drawer: false,
       loading: false,
       data: undefined,
+      drivers: [],
       selected: null,
       otherOrders: undefined,
       allowedState: [
@@ -331,18 +282,28 @@ export default {
         this.getData();
       } else if (this.useSingleDrawer) this.$emit("clearOrderId");
     },
-    allDrivers(newDrivers) {
-      if (this.data?.driver?._id) {
-        const foundDriver = newDrivers.find(d => d._id === this.data.driver._id);
-        if (foundDriver) {
-          this.selected = foundDriver._id;
+    orderId(newVal) {
+      this.getData()
+    },
+    allDrivers: {
+      immediate: true,
+      handler(newDrivers) {
+        console.log("newDrivers", newDrivers)
+        this.drivers = newDrivers.filter(d => d.activeOrder !== undefined);
+        console.log(this.drivers)
+        if (this.data?.driver?._id) {
+          const foundDriver = newDrivers.find(d => d._id === this.data.driver._id);
+          if (foundDriver) {
+            this.selected = foundDriver._id;
+          }
         }
       }
     },
     selected(newVal, oldVal) {
-      console.log("newVal", newVal, oldVal)
-      if (newVal && newVal !== oldVal) {
-        this.getData();
+      if (newVal && newVal !== oldVal && this.data) {
+        console.log("newVal", newVal, this.data)
+        this.orderId = this.drivers.filter(d => d._id === newVal)[0]?.activeOrder;
+        this.selected = newVal;
       }
     }
   },
@@ -361,7 +322,6 @@ export default {
     moment: moment,
     afterUpdate() {
       this.data.driver.hasAccess = false;
-      console.log(this.data.driver);
       this.$emit("update", true);
     },
     afterFindOtherOrders(e) {
@@ -411,10 +371,41 @@ export default {
             this.$root.Notification.error(e.response.data.message);
         });
     },
+    // updateDriver(driverId) {
+    //   if (!this.data) return;
+
+    //   this.loading = true;
+    //   this.$axios({
+    //     url: `/api/v1/order/${this.data._id}/assign-driver`,
+    //     method: "patch",
+    //     data: {
+    //       driver: driverId
+    //     }
+    //   })
+    //     .then((response) => {
+    //       this.loading = false;
+    //       if (response.data.status) {
+    //         // Update the driver in our local data
+    //         const newDriver = this.drivers.find(d => d._id === driverId);
+    //         if (newDriver) {
+    //           this.data.driver = newDriver;
+    //         }
+    //         this.$root.Notification.success("Driver updated successfully.");
+    //       } else if (response.data.message) {
+    //         this.$root.Notification.error(response.data.message);
+    //       }
+    //     })
+    //     .catch((e) => {
+    //       this.loading = false;
+    //       if (e?.response?.data?.message) {
+    //         this.$root.Notification.error(e.response.data.message);
+    //       }
+    //       // Revert selection if update failed
+    //       this.selected = oldVal;
+    //     });
+    // },
     getData() {
       this.loading = true;
-      const idToUse = this.selected || this.orderId;
-      console.log("this", this.selected, this.orderId)
       this.$axios({
         url: `/api/v1/order/${this.orderId}`,
         method: "get",
@@ -424,22 +415,22 @@ export default {
           if (response.data.status) {
             this.data = response.data.data;
 
-            const driverId = this.data?.driver?._id;
-            if (driverId) {
-              // Check if the driver exists in allDrivers
-              const foundDriver = this.allDrivers.find(d => d._id === driverId);
-              if (foundDriver) {
-                this.selected = foundDriver._id; // Or the full object if needed
-              }
+            // Set selected driver if the order has one
+            if (this.data?.driver?._id) {
+              const foundDriver = this.drivers.find(d => d._id === this.data.driver._id);
+              this.selected = foundDriver ? foundDriver._id : null;
+            } else {
+              this.selected = null;
             }
-
-          } else if (response.data.message)
+          } else if (response.data.message) {
             this.$root.Notification.error(response.data.message);
+          }
         })
         .catch((e) => {
-          // this.loading = false;
-          if (e?.response?.data?.message)
+          this.loading = false;
+          if (e?.response?.data?.message) {
             this.$root.Notification.error(e.response.data.message);
+          }
         });
     },
   },

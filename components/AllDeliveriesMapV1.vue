@@ -113,6 +113,7 @@
 <script>
 import grayscaleStyle from "~/utils/mapStyleConfig";
 import { mdiCircleOutline, mdiCheck, mdiPlay, mdiStop, mdiClose } from "@mdi/js";
+
 export default {
   props: {
     showDriver: {
@@ -209,6 +210,9 @@ export default {
       } else if (this.trafficLayer) {
         this.trafficLayer.setMap(null);
       }
+    },
+    drivers() {
+
     },
     center(newVal) {
       this.map.setCenter(newVal);
