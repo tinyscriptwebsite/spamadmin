@@ -305,6 +305,12 @@ export default {
         this.orderId = this.drivers.filter(d => d._id === newVal)[0]?.activeOrder;
         this.selected = newVal;
       }
+    },
+    data(newVal) {
+      if (newVal) {
+        this.renderMap += 1;
+        this.text = newVal.orderId;
+      }
     }
   },
   mounted() {
@@ -371,39 +377,6 @@ export default {
             this.$root.Notification.error(e.response.data.message);
         });
     },
-    // updateDriver(driverId) {
-    //   if (!this.data) return;
-
-    //   this.loading = true;
-    //   this.$axios({
-    //     url: `/api/v1/order/${this.data._id}/assign-driver`,
-    //     method: "patch",
-    //     data: {
-    //       driver: driverId
-    //     }
-    //   })
-    //     .then((response) => {
-    //       this.loading = false;
-    //       if (response.data.status) {
-    //         // Update the driver in our local data
-    //         const newDriver = this.drivers.find(d => d._id === driverId);
-    //         if (newDriver) {
-    //           this.data.driver = newDriver;
-    //         }
-    //         this.$root.Notification.success("Driver updated successfully.");
-    //       } else if (response.data.message) {
-    //         this.$root.Notification.error(response.data.message);
-    //       }
-    //     })
-    //     .catch((e) => {
-    //       this.loading = false;
-    //       if (e?.response?.data?.message) {
-    //         this.$root.Notification.error(e.response.data.message);
-    //       }
-    //       // Revert selection if update failed
-    //       this.selected = oldVal;
-    //     });
-    // },
     getData() {
       this.loading = true;
       this.$axios({
