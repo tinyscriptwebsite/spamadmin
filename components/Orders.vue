@@ -8,34 +8,28 @@
         Orders
         <span class="text-subtitle-1">({{ items.length }})</span>
       </h3>
-      <reschedule
-        :driver="driver"
-        :defaultQuery="defaultQuery"
-        @update="afterUpdateSchedule"
-      />
+      <reschedule :driver="driver" :defaultQuery="defaultQuery" @update="afterUpdateSchedule" />
     </div>
 
     <div v-for="item in items" :key="item._id" class="pd-item-1 text-left">
-      <v-card
-        :to="'/orders/details/' + item._id"
-        flat
-        class="pd-item-opener"
-        title="Click for More Info"
-      >
+      <v-card :to="'/orders/details/' + item._id" flat class="pd-item-opener" title="Click for More Info">
         <div class="pd-item-icon-holder">
-          <img
-            src="/images/delivery-Bagde-1.svg"
-            width="36"
-            height="36"
-            alt="Delivery Truck Icon"
-          />
+          <img v-if="item.status.includes('DELIVERED')" src="/images/delivery-Bagde-3.svg" width="36" height="36"
+            alt="Delivery Truck Icon" />
+          <img v-else-if="item.status.includes('PENDING')" src="/images/delivery-Bagde-1.svg" width="36" height="36"
+            alt="Delivery Truck Icon" />
+          <img v-else-if="item.status.includes('PROGRESS')" src="/images/delivery-Bagde-2.svg" width="36" height="36"
+            alt="Delivery Truck Icon" />
+          <img v-else="item.status.includes('CANCELLED')" src="/images/delivery-Bagde-4.svg" width="36" height="36"
+            alt="Delivery Truck Icon" />
         </div>
         <div class="pd-item-cntnt-holder">
           <p class="pd-title-1">
             #{{ item.orderId }} {{ item.status?.replaceAll("_", " ") }}
           </p>
           <p class="pd-text-1">{{ item.address }}</p>
-          <p class="pd-text-2">ETA: {{ item.ETA }}</p>
+          <p class="pd-text-2">ETA: {{ formatTime(item.expectedDeliveryTime || item.updatedAt, "MM/DD/YYYY, hh:mm A")
+            || "-" }}</p>
         </div>
       </v-card>
       <chat-with-person :orderId="item._id" />
@@ -44,6 +38,8 @@
 </template>
 
 <script>
+import { formatTime } from "~/utils/utils";
+
 export default {
   props: {
     driver: {
@@ -57,6 +53,7 @@ export default {
   },
   data() {
     return {
+      formatTime,
       loading: false,
       items: [],
     };
