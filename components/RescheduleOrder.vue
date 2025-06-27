@@ -1,6 +1,7 @@
 <template>
     <div>
-        <a @click="open" v-if="orderData?.status?.includes('PENDING')"
+        <a @click="open"
+            v-if="orderData?.status?.includes('PENDING') || orderData?.status?.includes('RESCHEDULE_REQUEST')"
             class="btn-blue-1 d-inline-block me-1 white--text">Reschedule</a>
 
         <v-dialog v-model="dialog" max-width="500">
@@ -10,8 +11,7 @@
                 </v-card-title>
                 <v-card-text>
                     <v-text-field v-model="date" label="Select Date" type="date"></v-text-field>
-                    <!-- <v-text-field v-model="from" label="Select from time" type="time"></v-text-field>
-                    <v-text-field v-model="to" label="Select to time" type="time"></v-text-field> -->
+                    <v-text-field v-model="time" label="Select Time" type="time"></v-text-field>
                 </v-card-text>
                 <v-card-actions>
                     <v-spacer></v-spacer>
@@ -38,18 +38,25 @@ export default {
         return {
             dialog: false,
             date: null,
-            from: null,
-            to: null,
+            time: null,
         };
     },
     methods: {
-
         open() {
             this.dialog = true;
         },
         submit() {
             this.loading = true;
-            this.body = { createdAt: this.date };
+            console.log(this.date, this.time);
+            if (!this.date || !this.time) {
+                this.$root.Notification.error("Please select both date and time.");
+                return;
+            }
+
+            // Combine date and time to create a JS Date object
+            const localDateTime = new Date(`${this.date}T${this.time}`);
+            const deliveryDate = localDateTime.toISOString(); // Converts to UTC ISO string (e.g., 2025-06-27T08:30:00.000Z)
+            this.body = { createdAt: deliveryDate };
             this.$axios({
                 url: `/api/v1/order/reschedule/${this.id}`,
                 method: "patch",

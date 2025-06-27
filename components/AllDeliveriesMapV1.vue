@@ -322,7 +322,7 @@ export default {
           driverName: point?.driver?.fullName,
           duration: point.ETADuration,
           orderId: point.orderId,
-          ETA: point.ETA,
+          ETA: formatTime(point.expectedDeliveryTime),
           address: point.address,
           destination: point.destination,
           status: point.status,
@@ -562,7 +562,7 @@ export default {
                 <p>Duration : ${body.duration}</p>
                 <p>Driver   : ${body.driverName}</p>
                 <p>OrderId   : ${body?.orderId}</p>
-                <p>ETA   : ${body?.ETA}</p>
+                <p>ETA   : ${formatTime(body?.expectedDeliveryTime || body?.ETA)}</p>
                 <p>Address   : ${body?.address}</p>
                 <p>Destination   : ${body?.destination}</p>
                 <p>Status   : ${body?.status}</p>
@@ -602,7 +602,7 @@ export default {
             duration: info?.duration?.text,
             driverName: driver.activeDriverOrder.driverName,
             orderId: driver?.activeDriverOrder?.orderId,
-            ETA: driver?.activeDriverOrder?.ETA,
+            ETA: formatTime(driver?.activeDriverOrder?.expectedDeliveryTime),
             address: driver?.activeDriverOrder?.address,
             destination: driver?.activeDriverOrder?.destination,
             status: driver?.activeDriverOrder?.status,
@@ -826,118 +826,6 @@ export default {
       });
       if (useBounds) this.map.fitBounds(bounds);
     },
-    // createInfoWindow(driver, total, order) {
-    //   console.log(order.deliveryStarted)
-    //   let progressBarContent = "";
-    //   let progressBarActivity = "";
-    //   if (order?.status?.includes("DELIVERED")) {
-    //     progressBarContent = `<div class="progress-bar rounded-4 bg-green-1" style="width: 100%"></div>`;
-    //   } else if (order?.status?.includes("PENDING")) {
-    //     progressBarContent = `<div class="progress-bar rounded-4 bg-blue-1" style="width: 0%"></div>`;
-    //   } else if (order?.status?.includes("IN_PROGRESS")) {
-    //     progressBarContent = `<div class="progress-bar rounded-4 bg-orange-1" style="width: 70%"></div>`;
-    //   } else if (order?.status?.includes("CANCELLED")) {
-    //     progressBarContent = `<div class="progress-bar rounded-4 bg-red-1" style="width: 100%"></div>`;
-    //   }
-    //   if (order?.status?.includes("DELIVERED")) {
-    //     progressBarActivity = `<p class="order-status-text-2 text-green-1">${order?.status}</p>`;
-    //   } else if (order?.status?.includes("PENDING")) {
-    //     progressBarActivity = `<p class="order-status-text-2 text-blue-1">${order?.status}</p>`;
-    //   } else if (order?.status?.includes("IN_PROGRESS")) {
-    //     progressBarActivity = `<p class="order-status-text-2 text-orange-1">${order?.status}</p>`;
-    //   } else if (order?.status?.includes("CANCELLED")) {
-    //     progressBarActivity = `<p class="order-status-text-2 text-red-1">${order?.status}</p>`;
-    //   }
-    //   let progressBarLineContent = this.createProgressBar([
-    //     {
-    //       class: "bg-blue-1 fw-medium", // pending
-    //       value: total?.pending || 0,
-    //     },
-    //     {
-    //       class: "bg-orange-1 fw-medium", //in-progress
-    //       value: total?.inProgress || 0,
-    //     },
-    //     {
-    //       class: "bg-green-1 fw-medium", //delivered
-    //       value: total?.delivered || 0,
-    //     },
-    //     {
-    //       class: "bg-red-1 fw-medium", //cancelled
-    //       value: total?.cancelled || 0,
-    //     },
-    //   ]);
-    //   let infoContent = `
-    //                     <div class="map-popup">
-    //                         <div class="map-pop-header">
-    //                             <div class="map-pop-header-left">
-    //                                 <div class="map-pop-dp-holder">
-    //                                     <!-- if driver dp available -->
-    //                                     <img src="${driver?.avatar
-    //       ? `http://api.spamadmin.cloud/files/${driver?.avatar}`
-    //       : "/images/user-placeholder.webp"
-    //     }" width="40" height="40" alt="${driver?.fullName
-    //     }" class="object-fit-cover w-100 h-100">
-    //                                     <!-- \/\/ if driver dp not available \/\/ remove comment of below line -->
-    //                                     <!-- <p class="map-pop-dp-initials">OS</p> -->
-    //                                 </div>
-    //                                 <div class="map-pop-cntnt-holder">
-    //                                     <span class="badge badge-${(driver?.isOnline
-    //       ? "Online"
-    //       : "Offline"
-    //     ).toLowerCase()}-1">${driver?.isOnline ? "Online" : "Offline"
-    //     }</span>
-    //                                     <p class="map-pop-text-1">${driver?.fullName}</p>
-    //                                 </div>
-    //                             </div>
-
-
-    //                 `;
-    //   if (order)
-    //     infoContent += `<div class="map-pop-header-right">
-    //                               <a class="map-pop-link-1" id="view-order" title="View Order Details">
-    //                                 <i class="fa-solid fa-up-right-from-square"></i>
-    //                               </a>
-    //                               <a class="text-link-2" title="Chat with Driver" id="view-chat" ">
-    //                                   <img src="/images/chat-icon.png" width="18" height="18" alt="Chat" class="object-fit-cover w-100 h-100">
-    //                               </a>
-    //                             </div>`;
-    //   infoContent += `</div>`;
-
-    //   if (order)
-    //     infoContent += `
-    //                 <div class="map-pop-body my-2">
-    //                             <div class="order-status-bar d-flex justify-content-between">
-    //                                 <p class="order-status-text-1">ETA: ${this.formatTime(order?.expectedDeliveryTime)}</p>
-    //                                 ${progressBarActivity}
-    //                             </div>
-    //                             <div class="progress rounded-4 mt-1" role="progressbar" aria-label="Driver Name 1" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100" style="height: 8px">
-    //                                 ${progressBarContent}
-    //                             </div>
-    //                             <p class="order-status-text-1 opacity-75 mt-1">${order?.destination}-#${order?.orderId}</p>
-    //                         </div>
-
-    //                 `;
-
-    //   infoContent += `
-    //                 <div class="map-pop-footer py-2 border-top">
-    //                             <p class="map-pop-text-2"><img src="/images/solar_box-linear.svg" width="18" alt="Orders" class="me-1">Total Orders (${total?.total || 0
-    //     })</p>
-    //                             <div class="progress rounded-4 mt-1" role="progressbar" aria-label="Driver Name 1" aria-valuemin="0" aria-valuemax="100" style="height: 15px">
-
-    //                                 ${progressBarLineContent}
-    //                             </div>
-    //                             <div class="d-flex flex-wrap mt-1">
-    //                                 <p class="map-pop-text-3 d-flex align-items-center me-1 flex-grow-1"><span class="d-inline me-1 bg-blue-1" style="width:6px; height:6px; border-radius: 100%"></span> Pending</p>
-    //                                 <p class="map-pop-text-3 d-flex align-items-center me-1 flex-grow-1"><span class="d-inline me-1 bg-orange-1" style="width:6px; height:6px; border-radius: 100%"></span> In-Progress</p>
-    //                                 <p class="map-pop-text-3 d-flex align-items-center me-1 flex-grow-1"><span class="d-inline me-1 bg-green-1" style="width:6px; height:6px; border-radius: 100%"></span> Delivered</p>
-    //                                 <p class="map-pop-text-3 d-flex align-items-center flex-grow-1"><span class="d-inline me-1 bg-red-1" style="width:6px; height:6px; border-radius: 100%"></span> Canceled</p>
-    //                             </div>
-    //                         </div>
-    //                 </div>`;
-
-    //   return infoContent;
-    // },
-
     createInfoWindow(driver, total, order) {
       // Calculate progress percentage if order is in progress
       let progressPercentage = 0;
@@ -949,16 +837,20 @@ export default {
         // Format the expected delivery time
         etaDisplay = this.formatTime(order?.expectedDeliveryTime);
 
-        if (order?.status?.includes("IN_PROGRESS") && order.deliveryStarted && order.expectedDeliveryTime) {
-          const now = new Date();
-          const startTime = new Date(order.deliveryStarted);
-          const expectedTime = new Date(order.expectedDeliveryTime);
-
-          const totalDuration = expectedTime - startTime;
-          const elapsedTime = now - startTime;
-
-          // Calculate percentage (clamped between 0-100)
-          progressPercentage = Math.min(Math.max((elapsedTime / totalDuration) * 100, 0), 100);
+        let progressPercentage = 0
+        if (
+          order?.status?.includes("IN_PROGRESS") &&
+          order.deliveryStarted &&
+          order.ETADuration &&
+          order.remainingMinutes !== undefined
+        ) {
+          const totalMinutes = parseInt(order.ETADuration.split(" ")[0], 10) || 0;
+          const remainingMinutes = order.remainingMinutes || 0;
+          const elapsedMinutes = totalMinutes - remainingMinutes;
+          // Avoid divide-by-zero
+          progressPercentage = totalMinutes > 0
+            ? Math.min(Math.max((elapsedMinutes / totalMinutes) * 100, 0), 100)
+            : 0;
         }
 
         // Set progress bar content based on status
@@ -982,8 +874,6 @@ export default {
               const hours = Math.floor(timeRemaining / (1000 * 60 * 60));
               const minutes = Math.floor((timeRemaining % (1000 * 60 * 60)) / (1000 * 60));
               etaDisplay = `${hours}h ${minutes}m remaining`;
-            } else {
-              etaDisplay = "Overdue";
             }
           }
         } else if (order?.status?.includes("CANCELLED")) {
@@ -1445,15 +1335,9 @@ export default {
       });
     },
     updateMarkerRotation(marker, bearing) {
-      const icon = marker.getIcon(); // دریافت آیکون فعلی
-      icon.rotation = bearing; // تنظیم مقدار جدید Bearing
-      marker.setIcon(icon); // اعمال تغییرات روی Marker
-      // marker.setIcon({
-      //   icon: {
-      //     url: "driver-icon.png",
-      //     rotation: bearing, // چرخش آیکن براساس زاویه حرکت
-      //   },
-      // });
+      const icon = marker.getIcon();
+      icon.rotation = bearing
+      marker.setIcon(icon);
     },
     updateMarkerColor(status, marker) {
       // console.log(status, "update marker color");
@@ -1575,23 +1459,6 @@ export default {
       this.routeOnMap.set(id, routePath);
       return routePath;
     },
-    // async clearMarkers(from) {
-    //   // this.stopPolling();
-    //   this.receivePoints = false;
-    //   this.markers.forEach((markerInfo) => {
-    //     markerInfo?.marker?.setMap(null);
-    //   });
-    //   this.markers.clear();
-    //   this.routeOnMap.forEach((route) => {
-    //     route.setMap(null);
-    //   });
-    //   this.routeOnMap.clear();
-    //   // update directions
-    //   this.updateDirectionsOnMap(false);
-    //   this.directions.clear();
-    //   this.receivePoints = true;
-    //   this.getData();
-    // },
     async clearMarkers(from) {
       this.receivePoints = false;
 

@@ -97,6 +97,7 @@
             <!-- <nuxt-link v-if="data?.client" :to="`/clients/edit/${data?.client?._id}`" class=" col-md-3 text-blue-1"
               title="Edit Client"><i class="fas fa-pencil"></i></nuxt-link> -->
           </div>
+          <p class="line-height-1 text-start mt-4 badge badge-blue-1">Reason: {{ data.rescheduleReason }}</p>
           <span v-if="data?.status.includes('CANCELLED')"
             class="badge badge-red-1 w-100 py-2 my-2 rounded-2 text-start fw-medium">This order has been cancelled, {{
               data?.cancelReason }}

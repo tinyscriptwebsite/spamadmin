@@ -145,7 +145,7 @@
             </div>
           </div>
         </div>
-        <!-- <div class="di-card-2 mb-3 p-3 text-left">
+        <div class="di-card-2 mb-3 p-3 text-left">
           <div class="timeline-holder-1 w-100">
             <div class="timeline-item-1">
               <div class="timeline-item-1-thumb">
@@ -163,17 +163,21 @@
                     '-' }}</p>
               </div>
             </div>
-            <div v-for="line in data?.timeline" :key="line._id" class="timeline-item-1 align-items-center">
+            <div class="timeline-item-1 align-items-center" :style="{
+              opacity: getLineProgress(index) <= progressPercentage ? 1 : 0.3
+            }" v-for="(line, index) in data?.timeline" :key="line._id">
               <div class="timeline-item-1-thumb">
                 <span :class="{
                   'timeline-item-1-ETA-dot': true,
                   green: data?.status.includes('DELIVERED'),
+                  orange: data?.status.includes('PROGRESS') && getLineProgress(index) <= progressPercentage,
                 }"></span>
               </div>
               <div class="timeline-item-1-cntnt">
                 <p class="timeline-text-1">{{ line.title }}</p>
               </div>
             </div>
+
             <div class="timeline-item-1">
               <div class="timeline-item-1-thumb">
                 <img v-if="data?.status?.includes('DELIVERED')" src="/images/delivery-icon-green.svg" width="40"
@@ -212,103 +216,8 @@
               !data?.status.includes('CANCELLED') && !data?.status.includes('DELIVERED')
             " :id="data?._id" @update="afterCancelOrder" />
           </div>
-        </div> -->
-
-        <div class="di-card-2 mb-3 p-3 text-left">
-          <div class="timeline-holder-1 w-100">
-            <!-- Delivery Start -->
-            <div class="timeline-item-1">
-              <div class="timeline-item-1-thumb">
-                <img v-if="data?.status.includes('DELIVERED')" src="/images/delivery-icon-1-green.svg" width="40"
-                  height="40" alt="icon" class="mw-100 h-auto mb-1" />
-                <img v-else-if="data?.status.includes('PENDING')" src="/images/delivery-icon-1-blue.svg" width="40"
-                  height="40" alt="icon" class="mw-100 h-auto mb-1" />
-                <img v-else src="/images/delivery-icon-1.svg" width="40" height="40" alt="icon"
-                  class="mw-100 h-auto mb-1" />
-              </div>
-              <div class="timeline-item-1-cntnt">
-                <p class="timeline-text-1">Delivery Started</p>
-                <p class="timeline-text-2">
-                  {{ data?.deliveryStarted ? formatTime(data.deliveryStarted, 'MM/DD/YYYY, hh:mm A') : '-' }}
-                </p>
-              </div>
-            </div>
-
-            <!-- Progress Bar -->
-            <div class="timeline-progress-connector"
-              v-if="data?.status.includes('IN_PROGRESS') && data.deliveryStarted && data.expectedDeliveryTime">
-              <div class="progress-line-container">
-                <div class="progress-line-background"></div>
-                <div class="progress-line-fill" :style="{ height: `${deliveryProgress}%` }"></div>
-                <div class="progress-time-indicator">
-                  {{ formatTimeRemaining(timeRemaining) }} remaining
-                </div>
-              </div>
-            </div>
-
-            <!-- Timeline Events -->
-            <div v-for="(line, index) in data?.timeline" :key="line._id" class="timeline-item-1 align-items-center">
-              <div class="timeline-item-1-thumb">
-                <span :class="{
-                  'timeline-item-1-dot': true,
-                  'dot-active': index < activeTimelineIndex || data?.status.includes('DELIVERED'),
-                  'dot-completed': data?.status.includes('DELIVERED')
-                }"></span>
-                <div class="timeline-connector"
-                  v-if="index < (data?.timeline.length - 1) || data?.status.includes('IN_PROGRESS')" :class="{
-                    'connector-active': index < activeTimelineIndex - 1 || data?.status.includes('DELIVERED'),
-                    'connector-partial': index === activeTimelineIndex - 1 && !data?.status.includes('DELIVERED')
-                  }"></div>
-              </div>
-              <div class="timeline-item-1-cntnt">
-                <p class="timeline-text-1">{{ line.title }}</p>
-                <p class="timeline-text-2" v-if="line.timestamp">
-                  {{ formatTime(line.timestamp, 'MM/DD/YYYY, hh:mm A') }}
-                </p>
-              </div>
-            </div>
-
-            <!-- Delivery End -->
-            <div class="timeline-item-1">
-              <div class="timeline-item-1-thumb">
-                <img v-if="data?.status?.includes('DELIVERED')" src="/images/delivery-icon-green.svg" width="40"
-                  height="40" alt="Delivered Icon" class="mw-100 h-auto mb-1" />
-                <img v-else-if="data?.status?.includes('PENDING')" src="/images/delivery-icon-gray.svg" width="40"
-                  height="40" alt="Pending Icon" class="mw-100 h-auto mb-1" />
-                <img v-else-if="data?.status?.includes('PROGRESS')" src="/images/delivery-icon-orange.svg" width="40"
-                  height="40" alt="In Progress Icon" class="mw-100 h-auto mb-1" />
-                <img v-else-if="data?.status?.includes('CANCELLED')" src="/images/cancelled-icon-2.svg" width="40"
-                  height="40" alt="Cancelled Icon" class="mw-100 h-auto mb-1" />
-                <img v-else src="/images/delivery-icon-gray.svg" width="40" height="40" alt="Default Icon"
-                  class="mw-100 h-auto mb-1" />
-              </div>
-
-              <div class="timeline-item-1-cntnt">
-                <p class="timeline-text-1">
-                  {{ data?.status?.includes('CANCELLED')
-                    ? data.status.replaceAll('_', ' ')
-                    : data?.status?.includes('DELIVERED')
-                      ? 'Delivered'
-                      : 'Expected Delivery' }}
-                </p>
-                <p class="timeline-text-2">
-                  {{
-                    data?.status?.includes('DELIVERED') || data?.status?.includes('CANCELLED')
-                      ? formatTime(data?.updatedAt || data?.expectedDeliveryTime, 'MM/DD/YYYY, hh:mm A')
-                      : formatTime(data?.expectedDeliveryTime || data?.deliveredAt, 'MM/DD/YYYY, hh:mm A') || '-'
-                  }}
-                  <span v-if="data?.status.includes('IN_PROGRESS') && isOverdue"
-                    class="text-danger ml-2">(Overdue)</span>
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div class="mt-5">
-            <cancel-order v-if="!data?.status.includes('CANCELLED') && !data?.status.includes('DELIVERED')"
-              :id="data?._id" @update="afterCancelOrder" />
-          </div>
         </div>
+
         <!-- {{ data?.status }} -->
         <driver-directions :key="renderMap" :mapId="`1_${data?._id}`" v-if="otherOrders && data?.driver" :driver="{
           lat: data?.driver?.location?.coordinates[1],
@@ -373,45 +282,14 @@ export default {
     };
   },
   computed: {
-    activeTimelineIndex() {
-      if (!this.data?.timeline) return 0;
+    progressPercentage() {
+      if (!this.data?.ETADuration || this.data.remainingMinutes === undefined) return 0;
+      const total = parseInt(this.data.ETADuration.split(" ")[0]);
+      const remaining = this.data.remainingMinutes;
+      if (isNaN(total) || total <= 0) return 0;
 
-      // Find the last completed timeline item
-      const now = new Date();
-      for (let i = this.data.timeline.length - 1; i >= 0; i--) {
-        if (this.data.timeline[i].timestamp && new Date(this.data.timeline[i].timestamp) <= now) {
-          return i + 1; // +1 because we want the NEXT step to be active
-        }
-      }
-      return 0;
-    },
-
-    deliveryProgress() {
-      if (!this.data?.deliveryStarted || !this.data?.expectedDeliveryTime ||
-        !this.data?.status.includes('IN_PROGRESS')) {
-        return 0;
-      }
-
-      const now = new Date();
-      const startTime = new Date(this.data.deliveryStarted);
-      const expectedTime = new Date(this.data.expectedDeliveryTime);
-
-      const totalDuration = expectedTime - startTime;
-      const elapsedTime = now - startTime;
-
-      // Calculate percentage (clamped between 0-100)
-      return Math.min(Math.max((elapsedTime / totalDuration) * 100, 0), 100);
-    },
-    timeRemaining() {
-      if (!this.data?.expectedDeliveryTime) return 0;
-      const now = new Date();
-      const expectedTime = new Date(this.data.expectedDeliveryTime);
-      return Math.max(expectedTime - now, 0);
-    },
-
-    isOverdue() {
-      if (!this.data?.expectedDeliveryTime) return false;
-      return new Date() > new Date(this.data.expectedDeliveryTime);
+      const elapsed = total - remaining;
+      return Math.min(Math.max((elapsed / total) * 100, 0), 100);
     }
   },
   watch: {
@@ -467,6 +345,11 @@ export default {
         return `${hours}h ${minutes}m`;
       }
       return `${minutes}m`;
+    },
+    getLineProgress(index) {
+      if (!this.data?.timeline?.length) return 0;
+      const stepPercentage = 100 / this.data.timeline.length;
+      return stepPercentage * (index + 1);
     },
     formatTime(time, format) {
       if (format) {

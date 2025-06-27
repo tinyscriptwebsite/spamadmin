@@ -396,8 +396,14 @@ export default {
     async getData() {
       this.list = [];
       this.loading = true;
+      const yesterday = new Date();
+      yesterday.setDate(yesterday.getDate() - 1);
+      yesterday.setHours(0, 0, 0, 0); // optional: set to start of day
 
-      let url = `/api/v1/order?page=1&limit=${this.limit}&deleted=false${this.orderStatusQuery}&createdAt[gte]=${this.date.start}&createdAt[lte]=${this.date.end}`;
+      // Update the gte value to yesterday
+      this.date.start = yesterday;
+
+      let url = `/api/v1/order?page=1&limit=${this.limit}&deleted=false${this.orderStatusQuery}&createdAt[gte]=${this.date.start.toISOString()}&createdAt[lte]=${this.date.end}`;
       if (this.driver) url += `&driver=${this.driver}`;
       if (this.city) url += `&city=${this.city}`;
       if (this.postalCodes) url += `&destination=${this.postalCodes}`;
@@ -410,8 +416,13 @@ export default {
         this.loading = false;
 
         if (response.data.status) {
-          this.list = response.data.data;
-          // console.log("test", response.data.data)
+          const yesterdayStr = yesterday.toISOString().split("T")[0]; // format: YYYY-MM-DD
+
+          this.list = response.data.data?.filter((item) => {
+            const createdAtStr = new Date(item.createdAt).toISOString().split("T")[0]; // extract date only
+            return createdAtStr !== yesterdayStr && !item.status.includes("CANCELLED") || item.status.includes("DELIVERED") || item.status.includes("PENDING");
+          });
+
         } else if (response.data.message) {
           this.$root.Notification.error(response.data.message);
         }

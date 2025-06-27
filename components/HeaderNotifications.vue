@@ -1,13 +1,7 @@
 <template>
   <div>
     <a class="header-link-1" @click="drawer = true">
-      <img
-        src="/images/bell-icon-1.webp"
-        width="20"
-        height="21"
-        alt="🔔"
-        class="d-block mw-100 h-auto"
-      />
+      <img src="/images/bell-icon-1.webp" width="20" height="21" alt="🔔" class="d-block mw-100 h-auto" />
       <span v-if="counter > 0" class="header-noti-counter">{{ counter }}</span>
     </a>
     <v-navigation-drawer v-model="drawer" fixed right width="450" app>
@@ -16,52 +10,18 @@
           <p class="di-title-1">Notifications</p>
 
           <div class="d-flex align-center justify-center">
-            <v-select
-              v-model="selectedType"
-              outlined
-              hide-details
-              dense
-              rounded
-              :items="[
-                { title: 'all', value: '' },
-                { title: 'Unread', value: '?hasRead=false' },
-                { title: 'Read', value: '?hasRead=true' },
-              ]"
-              style="max-width: 140px"
-              item-text="title"
-              item-value="value"
-              label="Select"
-              class="mx-2"
-              :menu-props="{
-                nudgeBottom: 50 + 'px',
-                zIndex: 999,
-                rounded: 'xl',
-              }"
-            ></v-select>
-            <a href="javascript:" @click="drawer = false" title="Close"
-              ><i class="fas fa-times"></i
-            ></a>
+            <a href="javascript:" @click="drawer = false" title="Close"><i class="fas fa-times"></i></a>
           </div>
         </div>
         <loading-card v-if="loading" />
         <div v-else class="my-5">
-          <a
-            v-for="item in items"
-            :key="item._id"
-            :class="{
-              'noti-item': true,
-              'grey lighten-4 rounded-lg py-4': item.hasRead,
-            }"
-            @click="updateHasReadProperty(item)"
-          >
+          <a v-for="item in items" :key="item._id" :class="{
+            'noti-item': true,
+            'grey lighten-4 rounded-lg py-4': item.hasRead,
+          }" @click="updateHasReadProperty(item)">
             <div class="noti-item-left">
-              <img
-                :src="`/images/${item.icon}`"
-                alt="ETA"
-                width="42"
-                height="42"
-                class="object-fit-cover w-100 h-100 rounded"
-              />
+              <img :src="`/images/${item.icon}`" alt="ETA" width="42" height="42"
+                class="object-fit-cover w-100 h-100 rounded" />
             </div>
             <div class="noti-item-middle">
               <div class="noti-item-middle-header">
@@ -97,7 +57,7 @@ export default {
       loading: false,
       items: [],
       counter: 0,
-      selectedType: "?hasRead=false",
+      selectedType: "",
     };
   },
   created() {
