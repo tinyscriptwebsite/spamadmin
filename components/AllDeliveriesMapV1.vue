@@ -503,7 +503,7 @@ export default {
     },
     async updateDirectionsOnMap(newVal) {
       const newValue = newVal ? this.map : null;
-      this.directions.forEach((direction) => {
+      this.directions.forEach((direction) => {  
         direction.directionsRenderer.setMap(newValue);
         direction.marker.setMap(newValue);
       });

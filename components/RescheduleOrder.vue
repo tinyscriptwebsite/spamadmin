@@ -3,15 +3,29 @@
         <a @click="open"
             v-if="orderData?.status?.includes('PENDING') || orderData?.status?.includes('RESCHEDULE_REQUEST')"
             class="btn-blue-1 d-inline-block me-1 white--text">Reschedule</a>
-
         <v-dialog v-model="dialog" max-width="500">
             <v-card>
-                <v-card-title>
-                    <h5 class="modal-title fw-semibold" id="modalTitleId">Reschedule Order</h5>
-                </v-card-title>
+                <div class="d-flex align-center justify-space-between">
+                    <v-card-title>
+                        <h5 class="modal-title fw-semibold">Reschedule Order</h5>
+                    </v-card-title>
+                    <v-btn text color="red" @click="bookedRange = {}" class="ma-4">Reset</v-btn>
+                </div>
                 <v-card-text>
                     <v-text-field v-model="date" label="Select Date" type="date"></v-text-field>
-                    <v-text-field v-model="time" label="Select Time" type="time"></v-text-field>
+                    <!-- TIME PICKER -->
+                    <v-menu ref="menu" v-model="timeMenu" :close-on-content-click="false" transition="scale-transition"
+                        offset-y max-width="290px" min-width="290px">
+                        <template #activator="{ on, attrs }">
+                            <v-text-field v-model="time" label="Select Time" readonly v-bind="attrs"
+                                v-on="on"></v-text-field>
+                        </template>
+                        <v-time-picker v-model="time" full-width format="24hr" :allowed-minutes="() => [0, 15, 30, 45]"
+                            :allowed-hours="allowedHours">
+                            <v-spacer></v-spacer>
+                            <v-btn text color="primary" @click="timeMenu = false">OK</v-btn>
+                        </v-time-picker>
+                    </v-menu>
                 </v-card-text>
                 <v-card-actions>
                     <v-spacer></v-spacer>
@@ -20,6 +34,7 @@
                 </v-card-actions>
             </v-card>
         </v-dialog>
+
     </div>
 </template>
 
@@ -39,11 +54,49 @@ export default {
             dialog: false,
             date: null,
             time: null,
+            timeMenu: false,
+            bookedRange: {
+                start: null,
+                end: null,
+            },
         };
+    },
+    watch: {
+        date(newDate) {
+            if (newDate) {
+                const startTime = new Date(newDate).setHours(0, 0, 0, 0);
+                const endTime = new Date(newDate).setHours(23, 59, 59, 999);
+
+                this.$axios({
+                    url: `/api/v1/order/slot?createdAt[gte]=${startTime}&createdAt[lte]=${endTime}`,
+                    method: "post",
+                    data: { driver: this.orderData?.driver?._id },
+                })
+                    .then((response) => {
+                        if (response.data.status && response.data.data) {
+                            const { start, end } = response.data.data;
+                            this.bookedRange = { start, end };
+                        }
+                    })
+                    .catch((e) => {
+                        if (e?.response?.data?.message)
+                            this.$root.Notification.error(e.response.data.message);
+                    });
+            }
+        },
     },
     methods: {
         open() {
             this.dialog = true;
+        },
+        allowedHours(hour) {
+            if (!this.bookedRange.start || !this.bookedRange.end) return true;
+
+            const selectedDate = new Date(`${this.date}T${String(hour).padStart(2, '0')}:00`);
+            return (
+                selectedDate < new Date(this.bookedRange.start) ||
+                selectedDate >= new Date(this.bookedRange.end)
+            );
         },
         submit() {
             this.loading = true;
