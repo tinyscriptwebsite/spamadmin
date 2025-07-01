@@ -404,14 +404,7 @@ export default {
     async getData() {
       this.list = [];
       this.loading = true;
-      const yesterday = new Date();
-      yesterday.setDate(yesterday.getDate() - 1);
-      yesterday.setHours(0, 0, 0, 0); // optional: set to start of day
-
-      // Update the gte value to yesterday
-      this.date.start = yesterday;
-
-      let url = `/api/v1/order?page=1&limit=${this.limit}&deleted=false${this.orderStatusQuery}&createdAt[gte]=${this.date.start.toISOString()}&createdAt[lte]=${this.date.end}`;
+      let url = `/api/v1/order?page=1&limit=${this.limit}&deleted=false${this.orderStatusQuery}&createdAt[gte]=${this.date.start}&createdAt[lte]=${this.date.end}`;
       if (this.driver) url += `&driver=${this.driver}`;
       if (this.city) url += `&city=${this.city}`;
       if (this.postalCodes) url += `&destination=${this.postalCodes}`;
