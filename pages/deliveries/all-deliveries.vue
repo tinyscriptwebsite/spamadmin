@@ -9,24 +9,31 @@
 
         </div>
       </div>
-      <div class="col-3 mb-4">
+      <div class="col-2 mb-4">
         <div class="form-group h-100">
           <LazyHydrate when-idle>
             <CitySelector @update="afterSelectCity" />
           </LazyHydrate>
         </div>
       </div>
-      <div class="col-3 mb-4">
+      <div class="col-2 mb-4">
         <div class="form-group h-100">
           <LazyHydrate when-idle>
             <PostalCodeListSelector @update="afterSelectPostalCode" />
           </LazyHydrate>
         </div>
       </div>
-      <div class="col-3 mb-4">
+      <div class="col-2 mb-4">
         <div class="form-group h-100">
           <LazyHydrate when-idle>
             <UserSelector label="Drivers" @update="afterSelectDriver" @driversList="setAllDrivers" />
+          </LazyHydrate>
+        </div>
+      </div>
+      <div class="col-3 mb-4">
+        <div class="form-group h-100">
+          <LazyHydrate when-idle>
+            <DeliveriesMapSearchbar label="Drivers" @update="afterSelectDriver" @driversList="setAllDrivers" />
           </LazyHydrate>
         </div>
       </div>
@@ -159,6 +166,7 @@ export default {
   layout: "dashboard",
   components: {
     LazyHydrate,
+    DeliveriesMapSearchbar: () => import("~/components/DeliveriesMapSearchbar.vue"),
     DatePickerMap: () => import("~/components/DatePickerMap.vue"),
     CitySelector: () => import("~/components/CitySelector.vue"),
     PostalCodeListSelector: () => import("~/components/PostalCodeListSelector.vue"),

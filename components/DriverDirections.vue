@@ -6,22 +6,12 @@
     </div>
     <div class="map-holder-1 position-relative">
       <div :id="mapId" class="map-container"></div>
-      <event-stream-driver-live-location  
-        v-if="driver"
-        :id="driver?._id"
-        @update="onUpdateDriverLiveLocation"
-      />
+      <event-stream-driver-live-location v-if="driver" :id="driver?._id" @update="onUpdateDriverLiveLocation" />
       <div class="map-holder-1-info-holder-1 rounded-top-4 rounded-bottom-0">
         <div class="d-flex align-center justify-end pa-0 ma-0">
           <div class="col-6">
             <div class="card rounded-3 d-flex align-center justify-start flex-row pa-2">
-              <v-switch
-                inset
-                v-model="basedOnSchedule"
-                hide-details
-                dense
-                class="ma-0 pa-0"
-              />
+              <v-switch inset v-model="basedOnSchedule" hide-details dense class="ma-0 pa-0" />
               <h3 class="text-caption mt-1">Schedule</h3>
             </div>
           </div>

@@ -5,7 +5,7 @@
         <div id="map" class="dmap-1 w-100"></div>
         <orders-point v-if="receivePoints" :defaultQuery="dateFilter" :driver="driver" :postalCode="postalCode"
           :city="city" @points="afterReceiveNewPoints" @complete="afterCompleteDrawMarkersInMap" />
-        <map-header :total="total" @update="activeFocus" />
+        <map-header :orders="orders" :total="total" @update="activeFocus" />
         <div class="map-holder-1-info-holder-2">
           <toggle-online-markers v-if="showDriver" :total="onlineTotal || 0" @toggle="toggleOnlineMarkers"
             :key="renderMarkerControllers + 'onm'" />
@@ -96,7 +96,7 @@
                       'badge badge-red-1': item.status?.includes('CANCELLED'),
                       'badge badge-yellow-1': item.status?.includes('PROGRESS'),
                       'badge badge-green-1': item.status?.includes('DELIVERED'),
-                      'badge badge-blue-1': item.status?.includes('PENDING'),
+                      'badge badge-blue-1': item.status?.includes('PENDING') || item.status?.includes('RESCHEDULE'),
                     }">
                       {{ item.status?.replaceAll("_", " ") }}</span>
                   </td>
@@ -297,8 +297,10 @@ export default {
           });
         }
       });
-      if (useBounds) this.map.fitBounds(bounds);
-      else this.$root.Notification.error(" This State Not Found ");
+      if (useBounds) {
+        this.map.fitBounds(bounds);
+      }
+      else this.$root.Notification.error("We don't have any orders");
     },
     updateOrAddItem(array, newItem) {
       // پیدا کردن اندیس آیتم مورد نظر در آرایه
@@ -503,7 +505,7 @@ export default {
     },
     async updateDirectionsOnMap(newVal) {
       const newValue = newVal ? this.map : null;
-      this.directions.forEach((direction) => {  
+      this.directions.forEach((direction) => {
         direction.directionsRenderer.setMap(newValue);
         direction.marker.setMap(newValue);
       });

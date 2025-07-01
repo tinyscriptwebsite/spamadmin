@@ -1,51 +1,118 @@
 <template>
   <div class="map-holder-1-info-holder-1 rounded-top-4 rounded-bottom-0 mr-2">
     <div class="row gx-2 align-center justify-end">
-      <div class="col-2">
-        <v-card rounded="lg" class="py-1 px-3 d-flex align-center justify-space-between" flat
-          @click="$emit('update', 'PENDING')">
-          <p class="fw-semibold text-blue-1">Pending</p>
-          <p class="title-1">{{ total?.pending || 0 }}</p>
-        </v-card>
-      </div>
-      <div class="col-2">
-        <v-card rounded="lg" class="py-1 px-3 d-flex align-center justify-space-between" flat
-          @click="$emit('update', 'PROGRESS')">
-          <p class="fw-semibold text-orange-1">In-Progress</p>
-          <p class="title-1">{{ total?.inProgress || 0 }}</p>
-        </v-card>
-      </div>
-      <div class="col-2">
-        <v-card rounded="lg" class="py-1 px-3 d-flex align-center justify-space-between" flat
-          @click="$emit('update', 'DELIVERED')">
-          <p class="fw-semibold text-green-1">Delivered</p>
-          <p class="title-1">{{ total?.delivered || 0 }}</p>
-        </v-card>
-      </div>
-      <div class="col-2">
-        <v-card rounded="lg" class="py-1 px-3 d-flex align-center justify-space-between" flat
-          @click="$emit('update', 'CANCELLED')">
-          <p class="fw-semibold text-red-1">Cancelled</p>
-          <p class="title-1">{{ total?.cancelled || 0 }}</p>
+      <div class="col-2" v-for="(label, status) in statusMap" :key="status">
+        <v-card rounded="lg" class="py-1 px-3 d-flex align-center justify-space-between" flat :class="{
+          'bg-grey-lighten-3': selectedStatus === status,
+          [`text-${label.color}`]: true,
+        }" @click="toggleStatus(status)">
+          <p class="fw-semibold">{{ label.title }}</p>
+          <p class="title-1">{{ total?.[label.key] || 0 }}</p>
         </v-card>
       </div>
     </div>
+    <v-dialog v-model="dialog" max-width="800">
+      <v-card>
+        <div class="d-flex align-center justify-space-between">
+          <v-card-title>Destination Info ({{ dialogData?.length }})</v-card-title>
+          <v-btn icon @click="dialog = false" class="mr-2">
+            <v-icon>{{ mdiClose }}</v-icon>
+          </v-btn>
+        </div>
+        <v-list>
+          <v-simple-table>
+            <template v-slot:default>
+              <thead>
+                <tr>
+                  <th class="text-left font-weight-bold">Order</th>
+                  <!-- <th class="text-left font-weight-bold">Distance</th> -->
+                  <th class="text-left font-weight-bold">Duration</th>
+                  <th class="text-left font-weight-bold">Driver</th>
+                  <th class="text-left font-weight-bold">ETA</th>
+                  <!-- <th class="text-left font-weight-bold">Address</th> -->
+                  <th class="text-left font-weight-bold">Destination</th>
+                  <th class="text-left font-weight-bold">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="item in dialogData" :key="item._id">
+                  <td class="fw-medium">
+                    <nuxt-link :to="`/orders/details/${item._id}`"
+                      class="text-black fw-semibold text-decoration-underline">#{{ item.orderId }}</nuxt-link>
+                  </td>
+                  <!-- <td class="fw-medium text-no-wrap">{{ item.distance }}</td> -->
+                  <td class="fw-medium text-no-wrap">{{ item.ETADuration }}</td>
+                  <td class="fw-medium text-no-wrap">
+                    <nuxt-link :to="`/staffs/drivers/details/${item?.driver?._id}`">
+                      {{ item?.driver?.fullName }}
+                    </nuxt-link>
+                  </td>
+                  <td class="fw-medium text-no-wrap">{{ item.ETAValue }}</td>
+                  <!-- <td class="fw-medium text-no-wrap">{{ item.address }}</td> -->
+                  <td class="fw-medium text-no-wrap">{{ item.destination }}</td>
+                  <td class="fw-medium text-no-wrap">
+                    <span :class="{
+                      'badge badge-red-1': item.status?.includes('CANCELLED'),
+                      'badge badge-yellow-1': item.status?.includes('PROGRESS'),
+                      'badge badge-green-1': item.status?.includes('DELIVERED'),
+                      'badge badge-blue-1': item.status?.includes('PENDING') || item.status?.includes('RESCHEDULE'),
+                    }">
+                      {{ item.status?.replaceAll("_", " ") }}</span>
+                  </td>
+                </tr>
+              </tbody>
+            </template>
+          </v-simple-table>
+        </v-list>
+      </v-card>
+    </v-dialog>
   </div>
 </template>
 
 <script>
+import { mdiClose } from '@mdi/js';
+
 export default {
   props: {
     total: {
       type: Object,
-      default() {
-        return {};
-      },
+      default: () => ({}),
     },
+    orders: {
+      type: Array,
+      default: () => [],
+    }
   },
-  watch: {
-    total(newVal) {
-      this.total = newVal
+  data() {
+    return {
+      dialog: false,
+      dialogData: [],
+      mdiClose,
+      selectedStatus: null,
+      statusMap: {
+        PENDING: { title: 'Pending', color: 'blue-1', key: 'pending' },
+        PROGRESS: { title: 'In-Progress', color: 'orange-1', key: 'inProgress' },
+        DELIVERED: { title: 'Delivered', color: 'green-1', key: 'delivered' },
+        CANCELLED: { title: 'Cancelled', color: 'red-1', key: 'cancelled' },
+      },
+    };
+  },
+  methods: {
+    toggleStatus(status) {
+      if (this.selectedStatus === status) {
+        this.selectedStatus = null;
+        this.dialog = false;
+        this.dialogData = [];
+        // this.$emit('update', null);
+      } else {
+        this.selectedStatus = status;
+        // Filter orders matching this status
+        const filtered = this.orders.filter(order => order.status.includes(status));
+        this.dialogData = filtered;
+        if (!filtered.length) return;
+        this.dialog = true;
+        this.$emit('update', status);
+      }
     },
   },
 };
