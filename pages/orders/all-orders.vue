@@ -705,7 +705,9 @@ export default {
 
             const orderqty = sumByKey("orderQuantity", this.list)
             // --- Helper methods ---
+            const ordersWithoutCollection = this.list.filter(order => !order.status.includes('COLLECTION'))
             const dateWiseOrders = groupArrayByDate(this.list)
+            const dateWiseWithoutCollection = groupArrayByDate(ordersWithoutCollection)
 
             let rollOverDateWiseOrders = groupArrayByDate(this.list)
               .map(({ date, orders }) => {
@@ -787,8 +789,8 @@ export default {
                 )
               },
               orderAmount: {
-                value: sumByKey("orderAmount", filterByStatuse([EOrderStatus.DELIVERED_ON_TIME, EOrderStatus.DELIVERED_ROLL_OVER, EOrderStatus.DELIVERED_DELAYED], this.list)),
-                timeline: dateWiseOrders.map((dateWiseOrder) => {
+                value: sumByKey("orderAmount", ordersWithoutCollection),
+                timeline: dateWiseWithoutCollection.map((dateWiseOrder) => {
                   return {
                     first: dateWiseOrder.date, second: `$${dateWiseOrder.orders.reduce((total, order) => total + order.orderAmount, 0)}`, details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.client.fullName} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName}`, second: `$${order.orderAmount}` } })
                   }
@@ -796,8 +798,8 @@ export default {
                 )
               },
               receivedAmount: {
-                value: sumByKey("receivedAmount", filterByStatuse([EOrderStatus.DELIVERED_ON_TIME, EOrderStatus.DELIVERED_ROLL_OVER, EOrderStatus.DELIVERED_DELAYED], this.list)),
-                timeline: dateWiseDeliveredList.map((dateWiseOrder) => {
+                value: sumByKey("receivedAmount", ordersWithoutCollection),
+                timeline: dateWiseWithoutCollection.map((dateWiseOrder) => {
                   return {
                     first: dateWiseOrder.date, second: `$${dateWiseOrder.orders.reduce((total, order) => total + order.receivedAmount, 0)}`,
                     details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.client.fullName} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName}`, second: `$${order.receivedAmount}` } })

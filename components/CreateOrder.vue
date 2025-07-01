@@ -378,11 +378,6 @@ export default {
           if (province) this.client.province = province.state_code || province.name;
         }
       }
-
-      // Set address
-      if (result.formatted_address) {
-        this.client.address = result.formatted_address;
-      }
     },
 
     afterUpdateT(e) {

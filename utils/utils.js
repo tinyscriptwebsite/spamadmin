@@ -176,9 +176,9 @@ export const fixed4Quantity = (num) => Number(num / 1000).toFixed(4);
 
 export const formatWeight = (weight) => {
   if (weight < 1000) {
-    return weight.toFixed(2) + "gm";
+    return Number(weight).toFixed(2) + "gm";
   } else {
-    return (weight / 1000).toFixed(4) + "kg";
+    return (Number(weight) / 1000).toFixed(4) + "kg";
   }
 };
 

@@ -89,7 +89,7 @@
           <div class="card-header-1 row align-items-center">
             <p class="card-header-text-1 text-dark mb-2">Product Quantity</p>
             <div class="card-header-img-holder col-6 d-inline-flex align-items-center">
-              <p class="title-1">{{ state.totalProductQuantity?.value || 0 }}kg</p>
+              <p class="title-1">{{ formatWeight(state.totalProductQuantity?.value || 0) }}</p>
             </div>
             <div class="card-header-cntnt-holder col-6 text-end">
               <p :class="`card-header-text-2 ${getGrowthColor(state.totalProductQuantity?.growth)}`">
@@ -253,7 +253,7 @@ import { ref } from 'vue';
 import ReusableAnalytics from '~/components/ReusableAnalytics.vue';
 import Timeline from '~/components/Timeline.vue';
 import Timeline2 from '~/components/Timeline2.vue';
-import { calculateGrowth, deliveredStatuses, filterByStatuse, productName, fixed4Quantity, groupArrayByDate, growthColor } from '~/utils/utils';
+import { calculateGrowth, deliveredStatuses, filterByStatuse, productName, groupArrayByDate, growthColor, formatWeight } from '~/utils/utils';
 
 export default {
   components: { Timeline2 },
@@ -295,6 +295,7 @@ export default {
     return {
       tabs: ["All", "Online", "Offline", "suspended"],
       querySwitch: 0,
+      formatWeight,
       state: {
         totalSalary: {
           value: 0,
@@ -518,7 +519,6 @@ export default {
           const orderDeliverd = filterByStatuse(deliveredStatuses, orders);
           this.analytics = Receivable
           const Salary = sumByKey('salary', customers);
-          const OrderDeliverd = orderDeliverd.length;
           const ReceivableAmount = sumByKey('receivedAmount', Receivable);
           const ProductQuantity = sumByKey('orderQuantity', orders);
           const unpaidCollection = sumByKey('unpaidCollection', orders);
@@ -542,12 +542,11 @@ export default {
           const prevtotalProductQuantity = sumByKey('orderQuantity', previousPeriodOrders);
 
           const SalaryGrowth = calculateGrowth(Salary, prevTotalSalary);
-          const OrderDeliverdGrowth = calculateGrowth(OrderDeliverd, prevtotalOrderDeliverd);
+          const OrderDeliverdGrowth = calculateGrowth(orderDeliverd.length, prevtotalOrderDeliverd);
           const receivableGrowth = calculateGrowth(ReceivableAmount, prevReceivable);
           const ProductQuantityGrowth = calculateGrowth(ProductQuantity, prevtotalProductQuantity);
 
 
-          const dateWisedriver = groupArrayByDate(customers);
           const dateWiseToalOrdersDeliverd = groupArrayByDate(this.orderlist);
           const filterRecieveAmount = filterByStatuse(deliveredStatuses, this.orderlist);
           const dateWiseOrdersTotalRecieveAmount = groupArrayByDate(filterRecieveAmount);
@@ -562,29 +561,34 @@ export default {
               growth: SalaryGrowth,
             },
             totalOrderDeliverd: {
-              value: OrderDeliverd,
+              value: orderDeliverd.length,
               growth: OrderDeliverdGrowth,
               timeline: dateWiseToalOrdersDeliverd.map((dateWiseOrder) => {
                 return {
                   first: dateWiseOrder.date,
-                  second: `$${dateWiseOrder.orders.reduce((total, order) => total + order.product?.soldAmount, 0)}`,
+                  second: `$${dateWiseOrder.orders.reduce(
+                    (total, order) =>
+                      total +
+                      order.product.reduce((sum, product) => sum + (product?.soldAmount || 0), 0),
+                    0
+                  )}`,
                   details: dateWiseOrder.orders.map((order) => {
+                    const totalOrderAmount = order.product.reduce((sum, p) => sum + (p?.soldAmount || 0), 0);
                     return {
                       first: `#${order.orderId} - ${productName(order.product)} - at ${moment(order.createdAt).format("hh:mma")}`,
-                      second: `$${order.product?.soldAmount}`
-                    }
+                      second: `$${totalOrderAmount}`
+                    };
                   })
-                }
-              }
-              )
+                };
+              })
             },
             totalProductQuantity: {
-              value: fixed4Quantity(ProductQuantity),
+              value: ProductQuantity,
               growth: ProductQuantityGrowth,
               timeline: dateWiseOrdersProductQuantity.map((dateWiseOrder) => {
                 return {
-                  first: dateWiseOrder.date, second: `${dateWiseOrder.orders.reduce((total, order) => total + order.orderQuantity, 0)}kg`,
-                  details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${productName(order.product)} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName}`, second: `${order.orderQuantity}kg` } })
+                  first: dateWiseOrder.date, second: `${formatWeight(dateWiseOrder.orders.reduce((total, order) => total + order.orderQuantity, 0))}`,
+                  details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${productName(order.product)} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName}`, second: `${formatWeight(order.orderQuantity)}` } })
                 }
               }
               )
