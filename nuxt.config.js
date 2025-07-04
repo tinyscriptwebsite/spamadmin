@@ -1,18 +1,19 @@
-import { readFileSync } from "fs";
-const packageJson = JSON.parse(readFileSync("./package.json", "utf-8"));
-const _API_ADDRESS = "http://localhost:7010";
-const _WEBSITE_ADDRESS = "http://localhost:4555";
-// const _API_ADDRESS = "https://api.spamadmin.cloud";
-// const _WEBSITE_ADDRESS = "https://spamadmin.cloud";
-const _APP_NAME = "SPAM FOLDER";
-const googleAPIKey = "AIzaSyBoobvW3DjKS-BszqdrBsNi3YQ2B-UMcCQ";
-
+import {
+  _API_ADDRESS,
+  _APP_NAME,
+  _WEBSITE_ADDRESS,
+  googleAPIKey,
+  server,
+} from "./utils/constants";
+let packageJson = { version: "1.0.0" };
+if (process.env.NODE_ENV === "development" || process.server) {
+  const { readFileSync } = require("fs");
+  packageJson = JSON.parse(readFileSync("./package.json", "utf-8"));
+}
 export default {
   ssr: false,
   target: "static",
-  server: {
-    port: 4555,
-  },
+  server,
   publicRuntimeConfig: {
     version: packageJson.version,
   },

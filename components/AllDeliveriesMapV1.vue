@@ -3,8 +3,9 @@
     <div class="card rounded-4 overflow-hidden">
       <div id="map-holder-1" class="map-holder-1 position-relative">
         <div id="map" class="dmap-1 w-100"></div>
-        <orders-point v-if="receivePoints" :defaultQuery="dateFilter" :driver="driver" :postalCode="postalCode"
-          :city="city" @points="afterReceiveNewPoints" @complete="afterCompleteDrawMarkersInMap" />
+        <orders-point v-if="receivePoints" :defaultQuery="dateFilter + '&rollover=true'" :driver="driver"
+          :postalCode="postalCode" :city="city" @points="afterReceiveNewPoints"
+          @complete="afterCompleteDrawMarkersInMap" />
         <map-header :orders="orders" :total="total" @update="activeFocus" />
         <div class="map-holder-1-info-holder-2">
           <toggle-online-markers v-if="showDriver" :total="onlineTotal || 0" @toggle="toggleOnlineMarkers"
@@ -213,9 +214,6 @@ export default {
         this.trafficLayer.setMap(null);
       }
     },
-    drivers() {
-
-    },
     center(newVal) {
       this.map.setCenter(newVal);
     },
@@ -300,7 +298,6 @@ export default {
       if (useBounds) {
         this.map.fitBounds(bounds);
       }
-      else this.$root.Notification.error("We don't have any orders");
     },
     updateOrAddItem(array, newItem) {
       // پیدا کردن اندیس آیتم مورد نظر در آرایه
@@ -413,7 +410,6 @@ export default {
           });
         } else {
           this.updateOrAddItem(pointOnMap.items, point);
-          console.log(pointOnMap.marker)
           pointOnMap.infoWindow.setContent(newContent);
           this.updateMarkerColor(point.status, pointOnMap.marker);
           if (pointOnMap.items.length > 1)
@@ -422,7 +418,6 @@ export default {
               color: this.whiteColor,
             });
         }
-        console.log(point)
         if (this.enableDirections)
           this.drawPathOnMap(point._id, point.status, point.destinationLocation.coordinates);
       });
@@ -541,9 +536,10 @@ export default {
           this.drivers = data.data.drivers;
         } else if (data.message) this.$root.Notification.error(data.message);
       } catch (e) {
+        console.log(e)
         if (e?.response?.data?.message)
           this.$root.Notification.error(e?.response?.data?.message);
-        else this.$root.Notification.error("An unexpected error occurred. Map");
+        else console.error("An unexpected error occurred. Map: " + e);
       }
     },
     loadGoogleMaps() {
@@ -738,7 +734,6 @@ export default {
     },
     updatePointStatus(id, status) {
       let point = this.markers.get(id);
-      // console.log("updatePointStatus", point, status);
       if (point) point.status = status;
       this.markers.set(id, { ...point });
     },
@@ -843,10 +838,10 @@ export default {
         if (
           order?.status?.includes("IN_PROGRESS") &&
           order.deliveryStarted &&
-          order.ETADuration &&
+          order.ETAValue &&
           order.remainingMinutes !== undefined
         ) {
-          const totalMinutes = parseInt(order.ETADuration.split(" ")[0], 10) || 0;
+          const totalMinutes = Math.floor(order.ETAValue / 60);
           const remainingMinutes = order.remainingMinutes || 0;
           const elapsedMinutes = totalMinutes - remainingMinutes;
           // Avoid divide-by-zero
@@ -859,7 +854,7 @@ export default {
         if (order?.status?.includes("DELIVERED")) {
           progressBarContent = `<div class="progress-bar rounded-4 bg-green-1" style="width: 100%"></div>`;
           progressBarActivity = `<p class="order-status-text-2 text-green-1">${order?.status}</p>`;
-        } else if (order?.status?.includes("PENDING")) {
+        } else if (order?.status?.includes("PENDING") || order?.status.includes("RESCHEDULE")) {
           progressBarContent = `<div class="progress-bar rounded-4 bg-blue-1" style="width: 0%"></div>`;
           progressBarActivity = `<p class="order-status-text-2 text-blue-1">${order?.status}</p>`;
         } else if (order?.status?.includes("IN_PROGRESS")) {
@@ -1342,7 +1337,6 @@ export default {
       marker.setIcon(icon);
     },
     updateMarkerColor(status, marker) {
-      // console.log(status, "update marker color");
       switch (status) {
         case "QUEUE":
         case "PENDING_ORDER":
@@ -1424,7 +1418,7 @@ export default {
         case "PENDING_COLLECTION":
         case "PENDING_DELAY":
         case "PENDING_ROLL_OVER":
-          color = this.blueColor;
+          color = this.redColor;
           break;
 
         case "ORDER_IN_PROGRESS":
@@ -1437,17 +1431,19 @@ export default {
         case "DELIVERED_ON_TIME":
         case "DELIVERED_DELAYED":
         case "DELIVERED_ROLL_OVER":
-          color = this.greyColor;
+        case "DELIVERED_COLLECTION":
+          color = this.greenColor;
           break;
 
         case "CANCELLED_BY_DRIVER":
         case "CANCELLED_BY_DISPATCHER":
         case "CANCELLED_BY_CLIENT":
+        case "CANCELLED_BY_SYSTEM":
           color = this.redColor;
           break;
 
         default:
-          color = this.greyColor;
+          color = "#abf12d";
           break;
       }
       var routePath = new google.maps.Polyline({

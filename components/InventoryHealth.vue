@@ -15,31 +15,31 @@
                 <p class="card-header-text-1 fw-medium text-center text-dark opacity-75">
                     Stock Value
                 </p>
-                <p class="co-title-2 text-center">${{ data?.stockValue }}</p>
+                <p class="co-title-2 text-center">${{ data?.stockValue || 0 }}</p>
             </div>
             <div class="col flex-grow-1 text-center">
                 <p class="card-header-text-1 fw-medium text-center text-dark opacity-75">
                     Added Stock
                 </p>
-                <p class="co-title-2 text-center">{{ formatWeight(data?.addedStock) }}</p>
+                <p class="co-title-2 text-center">{{ formatWeight(data?.addedStock || 0) }}</p>
             </div>
             <div class="col flex-grow-1 text-center">
                 <p class="card-header-text-1 fw-medium text-center text-dark opacity-75">
                     Low Stock
                 </p>
-                <p class="co-title-2 text-center">{{ formatWeight(data?.lowStock) }}</p>
+                <p class="co-title-2 text-center">{{ formatWeight(data?.lowStock || 0) }}</p>
             </div>
             <div class="col flex-grow-1 text-center">
                 <p class="card-header-text-1 fw-medium text-center text-dark opacity-75">
                     Out of Stock
                 </p>
-                <p class="co-title-2 text-center">{{ data?.outOfStockTimes }} Hrs</p>
+                <p class="co-title-2 text-center">{{ data?.outOfStockTimes || 0 }} Hrs</p>
             </div>
             <div class="col flex-grow-1 text-center">
                 <p class="card-header-text-1 fw-medium text-center text-dark opacity-75">
                     Sold Quantity
                 </p>
-                <p class="co-title-2 text-center">{{ formatWeight(data?.soldQuantity) }}</p>
+                <p class="co-title-2 text-center">{{ formatWeight(data?.soldQuantity || 0) }}</p>
             </div>
         </div>
     </div>

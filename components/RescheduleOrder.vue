@@ -100,7 +100,6 @@ export default {
         },
         submit() {
             this.loading = true;
-            console.log(this.date, this.time);
             if (!this.date || !this.time) {
                 this.$root.Notification.error("Please select both date and time.");
                 return;

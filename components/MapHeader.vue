@@ -15,7 +15,7 @@
       <v-card>
         <div class="d-flex align-center justify-space-between">
           <v-card-title>Destination Info ({{ dialogData?.length }})</v-card-title>
-          <v-btn icon @click="dialog = false" class="mr-2">
+          <v-btn icon @click="closeDialog" class="mr-2">
             <v-icon>{{ mdiClose }}</v-icon>
           </v-btn>
         </div>
@@ -97,16 +97,24 @@ export default {
       },
     };
   },
+  watch: {
+    dialog(val) {
+      if (!val) {
+        this.selectedStatus = null;
+        this.dialogData = [];
+        this.$emit('update', null);
+      }
+    }
+  },
   methods: {
     toggleStatus(status) {
       if (this.selectedStatus === status) {
         this.selectedStatus = null;
         this.dialog = false;
         this.dialogData = [];
-        // this.$emit('update', null);
+        this.$emit('update', null);
       } else {
         this.selectedStatus = status;
-        // Filter orders matching this status
         const filtered = this.orders.filter(order => order.status.includes(status));
         this.dialogData = filtered;
         if (!filtered.length) return;
@@ -114,6 +122,12 @@ export default {
         this.$emit('update', status);
       }
     },
+    closeDialog() {
+      this.selectedStatus = null;
+      this.dialog = false;
+      this.dialogData = [];
+      this.$emit('update', null);
+    }
   },
 };
 </script>

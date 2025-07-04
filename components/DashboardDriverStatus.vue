@@ -89,61 +89,6 @@ export default {
     },
   },
   methods: {
-    // async getData() {
-    //   this.series[0].data = [];
-    //   this.series[1].data = [];
-    //   // this.options.colors = [];
-    //   this.options.xaxis.categories = [];
-    //   this.loading = true;
-    //   try {
-    //     const { data } = await this.$axios({
-    //       url: `/api/v1/dashboard/driver-status${this.defaultQuery}`,
-    //       method: "get",
-    //     });
-
-    //     if (data.status) {
-    //       // let totalOnline = 0;
-    //       // let totalOffline = 0;
-    //       // data.data.map((item) => {
-    //       //   // online
-    //       //   this.series[0].data.push(item.online);
-    //       //   totalOffline += item.online;
-    //       //   totalOffline += item.offline;
-    //       //   // offline
-    //       //   console.log("item.offline", item.offline, this.series[1].data.push(item.offline), this.series[1].data)
-    //       //   this.series[1].data.push(item.offline);
-    //       //   this.options.xaxis.categories.push(daysOfWeek[item._id - 1]);
-    //       // });
-    //       // this.totalOffline = totalOffline;
-    //       // this.totalOnline = totalOnline;
-    //       let totalOnline = 0;
-    //       let totalOffline = 0;
-
-    //       data.data.forEach((item) => {
-    //         // Push data to chart series
-    //         this.series[0].data.push(item.online);
-    //         this.series[1].data.push(item.offline);
-
-    //         // Accumulate totals correctly
-    //         totalOnline += item.online;
-    //         totalOffline += item.offline;
-
-    //         // Push x-axis label
-    //         this.options.xaxis.categories.push(daysOfWeek[item._id - 1]);
-    //       });
-
-    //       this.totalOnline = totalOnline;
-    //       this.totalOffline = totalOffline;
-
-    //       this.render += 1;
-    //       this.loading = false;
-    //     } else if (data.message) this.$root.Notification.error(response.data.message);
-    //   } catch (e) {
-    //     this.loading = false;
-    //     if (e?.response?.data?.message)
-    //       this.$root.Notification.error(e.response.data.message);
-    //   }
-    // },
     async getData() {
       this.series[0].data = [];
       this.series[1].data = [];
@@ -193,7 +138,6 @@ export default {
           this.$root.Notification.error(e.response.data.message);
       }
     }
-
   },
 };
 </script>

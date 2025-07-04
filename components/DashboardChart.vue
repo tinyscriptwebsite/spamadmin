@@ -253,7 +253,6 @@ export default {
 
               // Previous period
               if (createdAt >= previousStart && createdAt <= previousEnd) {
-                console.log("previousStart", previousStart, previousEnd)
                 previousSeries.push(data.data.series[index]);
               }
             });
