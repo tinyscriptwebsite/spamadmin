@@ -313,7 +313,7 @@ export default {
     },
     afterReceiveNewPoints(newPoints) {
       newPoints.forEach((point) => {
-        let pointKey = `p_${point.destination}`;
+        let pointKey = `p_${point.destinationLocation.coordinates[1]}_${point.destinationLocation.coordinates[0]}`;
         const pointOnMap = this.markers.get(pointKey);
 
         const newContent = this.pointBoxInformation({
