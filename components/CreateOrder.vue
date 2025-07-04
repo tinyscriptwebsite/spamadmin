@@ -134,26 +134,37 @@
                 <div class="col-6 text-end">
                   <div class="d-flex align-items-center">
                     <a href="javascript:" @click="() => { if (payingCollection > 0) payingCollection -= 10 }"
-                      class="ado-package-btn-1 ado-package-btn-1-decrease me-2"><i class="fas fa-minus"></i></a>
+                      class="ado-package-btn-1 ado-package-btn-1-decrease me-2"
+                      :class="{ 'disabled-btn': unpaidCollection <= 0 }"
+                      :style="{ pointerEvents: unpaidCollection <= 0 ? 'none' : 'auto', opacity: unpaidCollection <= 0 ? 0.5 : 1 }">
+                      <i class="fas fa-minus"></i>
+                    </a>
+
                     <div class="input-group ado-package-item-input-group">
                       <div class="input-group-text border-dark-subtle border-end-0">
                         <p class="fw-semibold">$</p>
                       </div>
                       <input type="text" v-model="payingCollection"
                         class="form-control shadow-none px-3 ado-package-item-input border-dark-subtle"
-                        placeholder="Enter Amount">
+                        placeholder="Enter Amount" :disabled="unpaidCollection <= 0" />
                     </div>
+
                     <a href="javascript:"
                       @click="() => { if (payingCollection < unpaidCollection) payingCollection += 10 }"
-                      class=" ado-package-btn-1 ado-package-btn-1-increase ms-2"><i class="fas fa-plus"></i></a>
+                      class="ado-package-btn-1 ado-package-btn-1-increase ms-2"
+                      :class="{ 'disabled-btn': unpaidCollection <= 0 }"
+                      :style="{ pointerEvents: unpaidCollection <= 0 ? 'none' : 'auto', opacity: unpaidCollection <= 0 ? 0.5 : 1 }">
+                      <i class="fas fa-plus"></i>
+                    </a>
                   </div>
                 </div>
               </div>
             </div>
           </div>
+
         </form>
         <v-row>
-          <v-col cols="12" sm="6">
+          <v-col cols="12" sm="6" v-if="this.payingCollection == 0 || this.payingCollection == undefined">
             <p class="co-title-2">Products</p>
             <div v-for="(entry, index) in productEntries" :key="index" class="mb-4">
               <add-order-product-info :ref="`productEntry_${index}`" @update="(data) => updateProductEntry(index, data)"

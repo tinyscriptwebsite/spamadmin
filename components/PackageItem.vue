@@ -4,7 +4,7 @@
     : 'rounded-lg d-flex align-center justify-content-between px-3 py-1 my-1'
     ">
     <div class="d-flex align-center">
-      <v-checkbox v-model="body.enabled" />
+      <!-- <v-checkbox v-model="body.enabled" /> -->
       <p class="ado-package-price" v-if="body.name.startsWith('$')">
         {{ packageData?.name }}
         <span class="ado-package-price">( {{ calculatePacks(body.value) }} packages)</span>
@@ -16,7 +16,6 @@
     </div>
     <div class="d-flex" v-if="body.name !== 'Left Over'">
       <div class="ado-package-item-right">
-        <!-- <a @click="clickMinus" class="ado-package-btn-1 ado-package-btn-1-decrease"><i class="fas fa-minus"></i></a> -->
         <div class="input-group ado-package-item-input-group">
           <input type="number" class="form-control shadow-none px-3 ado-package-item-input" aria-label="Quantity"
             v-model.number="body.value" disabled />
@@ -26,10 +25,8 @@
             <option value="kg">kg</option>
           </select>
         </div>
-        <!-- <a @click="clickPlus" class="ado-package-btn-1 ado-package-btn-1-increase"><i class="fas fa-plus"></i></a> -->
       </div>
       <v-divider class="ml-4 red" vertical />
-      <!-- <delete-package v-if="id" :id="id" @update="afterDeletePackage" /> -->
     </div>
   </v-card>
 </template>
@@ -68,9 +65,6 @@ export default {
     };
   },
   watch: {
-    // save(newVal) {
-    //   // if (newVal) this.updatePackage();
-    // },
     unit(newVal) {
       this.convertWeight(this.body.value, newVal);
     },

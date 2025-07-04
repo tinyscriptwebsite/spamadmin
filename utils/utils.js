@@ -85,7 +85,7 @@ export function getDateRange(tab) {
 }
 
 export const filterByStatuse = (statuses, list) => {
-  return list.filter((order) => statuses.includes(order.status));
+  return list?.filter((order) => statuses.includes(order.status));
 };
 
 export const deliveredStatuses = [
@@ -114,10 +114,10 @@ export const cancelledStatuses = [
 ];
 
 export const sumByKey = (key, list) =>
-  list.reduce((total, order) => total + (order[key] || 0), 0);
+  list?.reduce((total, order) => total + (order[key] || 0), 0);
 
 export const growthColor = (growth) => {
-  return String(growth).startsWith("-") ? "text-red-1" : "text-green-1";
+  return String(growth)?.startsWith("-") ? "text-red-1" : "text-green-1";
 };
 
 export const calculatePackageDistribution = (totalWeightInGrams = 0, from) => {

@@ -88,7 +88,7 @@
             <p class="card-header-text-1 text-dark mb-1">Total Quantity</p>
             <div class="row align-items-end">
               <div class="col-lg-8">
-                <p class="title-1">{{ state.totalQuantity.value }}kg</p>
+                <p class="title-1">{{ formatWeight(state.totalQuantity.value) }}</p>
               </div>
               <div class="col-lg-4 text-end">
                 <p :class="`card-header-text-2 ${getGrowthColor(state.totalQuantity.growth)}`">
@@ -200,8 +200,7 @@
 </template>
 
 <script>
-import OrderAnalytics from '~/components/OrderAnalytics.vue';
-import { calculateGrowth, deliveredStatuses, filterByStatuse, growthColor, sumByKey } from '~/utils/utils';
+import { calculateGrowth, deliveredStatuses, filterByStatuse, formatWeight, growthColor, sumByKey } from '~/utils/utils';
 
 export default {
   layout: "dashboard",
@@ -211,6 +210,7 @@ export default {
   data() {
     return {
       loading: false,
+      formatWeight,
       data: null,
       search: "",
       list: [],
@@ -278,33 +278,45 @@ export default {
     afterReorder() {
       this.loadData();
     },
-    getOrdersList({ current, all, prev }) {
-      this.list = all.map((item) => {
+    getOrdersList(orders) {
+      const { current, prev, all } = orders.order;
+
+      // Process all orders for analytics
+      this.list = all?.map((item) => {
         const isCancelled = item?.status?.includes("CANCELLED");
+        const productName = Array.isArray(item?.product?.name)
+          ? item.product.name.map(value => value.name).join(", ")
+          : item?.product?.name || "N/A";
+
         return {
           ...item,
-          name: item?.product.name.map(value => value.name).join(", "),
+          name: productName,
           cancelledCount: isCancelled ? 1 : 0,
           orderCount: 1,
           totalSpending: (item.unpaidCollection || 0) + (item.paidCollection || 0),
         }
-      })
+      });
+      // Filter current delivered orders
       const Receivable = filterByStatuse(deliveredStatuses, current);
-      const totalOrders = Receivable.length
-      const totalQuantity = sumByKey("orderQuantity", current)
-      const unpaidCollection = sumByKey("unpaidCollection", current)
-      const paidCollection = sumByKey("paidCollection", current)
-      const totalSpending = unpaidCollection + paidCollection
-      const cancelOrders = current.filter((order) => order.status.includes("CANCELLED")).length
+      const prevReceivable = filterByStatuse(deliveredStatuses, prev);
 
-      const preTotalOrders = prev.length
-      const preTotalSpending = sumByKey("orderAmount", prev)
-      const preTotalQuantity = sumByKey("orderQuantity", prev)
-      const preUnpaidCollection = sumByKey("unpaidCollection", prev)
-      const prePaidCollection = sumByKey("paidCollection", prev)
-      const preCancelOrders = prev.filter((order) => order.status.includes("CANCELLED")).length
+      // Current period calculations
+      const totalOrders = current?.length || 0;
+      const totalQuantity = sumByKey("orderQuantity", Receivable) || 0;
+      const unpaidCollection = sumByKey("unpaidCollection", Receivable) || 0;
+      const paidCollection = sumByKey("paidCollection", Receivable) || 0;
+      const totalSpending = unpaidCollection + paidCollection;
+      const cancelOrders = current?.filter((order) => order?.status?.includes("CANCELLED"))?.length || 0;
 
+      // Previous period calculations (using same logic as current)
+      const preTotalOrders = prev?.length || 0;
+      const preUnpaidCollection = sumByKey("unpaidCollection", prevReceivable) || 0;
+      const prePaidCollection = sumByKey("paidCollection", prevReceivable) || 0;
+      const preTotalSpending = preUnpaidCollection + prePaidCollection;
+      const preTotalQuantity = sumByKey("orderQuantity", prevReceivable) || 0;
+      const preCancelOrders = prev?.filter((order) => order?.status?.includes("CANCELLED"))?.length || 0;
 
+      // Calculate growth percentages
       const totalOrdersGrowth = calculateGrowth(totalOrders, preTotalOrders);
       const totalSpendingGrowth = calculateGrowth(totalSpending, preTotalSpending);
       const totalQuantityGrowth = calculateGrowth(totalQuantity, preTotalQuantity);
@@ -312,6 +324,7 @@ export default {
       const paidCollectionGrowth = calculateGrowth(paidCollection, prePaidCollection);
       const cancelOrdersGrowth = calculateGrowth(cancelOrders, preCancelOrders);
 
+      // Update state
       this.state = {
         totalOrders: {
           value: totalOrders,

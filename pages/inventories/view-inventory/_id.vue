@@ -167,10 +167,9 @@
             <div class="card rounded-4 p-3">
               <p class="co-title-2 mt-4 mb-2">Packages</p>
               <div class="row g-3">
-                <div class="col-md-12" v-for="ppackage in inventory.packages">
-                  <label class="ado-package-item" for="checkmark1">
+                <div class="col-md-12 my-0" v-for="ppackage in inventory.packages">
+                  <label class="ado-package-item justify-content-between" for="checkmark1">
                     <input type="checkbox" name="" id="checkmark1" class="ado-package-check" :disabled="!isEditing" />
-                    <!-- <div class="ado-package-item-left"></div> -->
                     <div class="ado-package-item-center pl-2">
                       <p class="ado-package-price" v-if="ppackage.name !== 'Left Over'">{{ ppackage.name }} ({{
                         Math.floor(totalStockAfterChange * 1000 /
@@ -180,20 +179,11 @@
                         {{ ppackage.value }}gm</p>
                     </div>
                     <div class="ado-package-item-right" v-if="ppackage.name !== 'Left Over'">
-                      <!-- <a href="javascript:" class="ado-package-btn-1 ado-package-btn-1-decrease"><i
-                          class="fas fa-minus"></i></a> -->
-                      <div class="input-group ado-package-item-input-group w-0">
-                        <input type="text" class="form-control shadow-none " aria-label="Quantity"
+                      <div class="input-group ado-package-item-input-group ">
+                        <input type="text" class="form-control shadow-none w-full" aria-label="Quantity"
                           :value="`${ppackage.value} gm`" :disabled="!isEditing" :style="{ width: inputWidth + 'px' }"
                           ref="input" />
-                        <!-- <select class="form-select shadow-none py-1 pe-2 ado-package-item-dropdown" aria-label="Measure"
-                          :disabled="!isEditing">
-                          <option value="gm" selected="">gm</option>
-                          <option value="kg">kg</option>
-                        </select> -->
                       </div>
-                      <!-- <a href="javascript:" class="ado-package-btn-1 ado-package-btn-1-increase"><i
-                          class="fas fa-plus"></i></a> -->
                     </div>
                   </label>
                 </div>

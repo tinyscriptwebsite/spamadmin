@@ -545,17 +545,16 @@ export default {
           const prevOrderDeliverdList = filterByStatuse(deliveredStatuses, previousPeriodOrders);
 
           const prevTotalSalary = sumByKey('salary', previousPeriodCustomers);
-          const prevtotalOrderDeliverd = sumByKey('order', prevOrderDeliverdList);
           const prevReceivable = sumByKey('receivedAmount', prevReceivableList);
           const prevtotalProductQuantity = sumByKey('orderQuantity', previousPeriodOrders);
 
           const SalaryGrowth = calculateGrowth(Salary, prevTotalSalary);
-          const OrderDeliverdGrowth = calculateGrowth(orderDeliverd.length, prevtotalOrderDeliverd);
+          const OrderDeliverdGrowth = calculateGrowth(orderDeliverd.length, prevOrderDeliverdList.length);
           const receivableGrowth = calculateGrowth(ReceivableAmount, prevReceivable);
           const ProductQuantityGrowth = calculateGrowth(ProductQuantity, prevtotalProductQuantity);
 
 
-          const dateWiseToalOrdersDeliverd = groupArrayByDate(this.orderlist);
+          const dateWiseToalOrdersDeliverd = groupArrayByDate(orderDeliverd);
           const filterRecieveAmount = filterByStatuse(deliveredStatuses, this.orderlist);
           const dateWiseOrdersTotalRecieveAmount = groupArrayByDate(filterRecieveAmount);
           const dateWiseOrdersProductQuantity = groupArrayByDate(this.orderlist);
@@ -685,12 +684,7 @@ export default {
               )
             },
 
-          }
-
-
-
-
-
+          };
         } catch (error) {
           console.error('Failed to fetch finance chart data:', error);
         }

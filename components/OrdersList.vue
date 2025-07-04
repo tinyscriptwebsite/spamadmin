@@ -189,7 +189,21 @@
                 </div>
               </div>
             </div>
-            <div class="de-h-timeline mt-2">
+            <div class="de-h-timeline mt-2 position-relative">
+              <div class="progress-line">
+                <div class="progress-fill"
+                  :style="{ width: progressPercentage(item) + '%', backgroundColor: item?.status.includes('DELIVERED') ? '#4CAF50' : item?.status.includes('PROGRESS') ? '#FF9800' : '#9E9E9E' }">
+                </div>
+                <div v-if="item?.status.includes('PROGRESS')"
+                  :style="{ position: 'absolute', left: 0, width: progressPercentage(item) + '%', textAlign: 'right' }">
+                  <p class="timeline-text-1">
+                    {{ progressPercentage(item).toFixed(0) }}% Complete
+                    <span v-if="item?.remainingMinutes !== undefined">
+                      (ETA: {{ formatTimeRemaining(item.remainingMinutes) }} remaining)
+                    </span>
+                  </p>
+                </div>
+              </div>
               <div class="de-h-timeline-item">
                 <img v-if="item?.status.includes('DELIVERED')" src="/images/delivery-icon-1-green.svg" width="40"
                   height="40" alt="icon" class="mw-100 h-auto mb-1" />
@@ -197,8 +211,11 @@
                   height="40" alt="icon" class="mw-100 h-auto mb-1" />
                 <img v-else-if="item?.status.includes('CANCELLED')" src="/images/delivery-icon-1-red.svg" width="40"
                   height="40" alt="icon" class="mw-100 h-auto mb-1" />
+
                 <img v-else src="/images/delivery-icon-1.svg" width="40" height="40" alt="icon"
                   class="mw-100 h-auto mb-1" />
+
+
 
                 <p class="timeline-text-1">
                   {{
@@ -210,20 +227,10 @@
                   }}
                 </p>
 
-
                 <p class="timeline-text-2">
-                  {{ item?.deliveryStarted ? formatTime(new Date(item.deliveryStarted), 'MM/DD/YYYY, hh:mm A') :
+                  {{ item?.deliveryStarted ? formatTime(item.deliveryStarted, 'MM/DD/YYYY, hh:mm A') :
                     '-' }}
                 </p>
-              </div>
-              <div v-for="line in item.timeline" :key="line._id" class="de-h-timeline-item">
-                <div class="de-h-timeline-item-1-thumb d-table mx-auto">
-                  <span :class="{
-                    'timeline-item-1-ETA-dot': true,
-                    green: item?.status.includes('DELIVERED'),
-                  }"></span>
-                </div>
-                <p class="timeline-text-1">{{ line.title }}</p>
               </div>
 
               <div class="de-h-timeline-item text-end">
@@ -237,6 +244,7 @@
                   height="40" alt="icon" class="mw-100 h-auto mb-1" />
                 <img v-else src="/images/delivery-icon-gray.svg" width="40" height="40" alt="icon"
                   class="mw-100 h-auto mb-1" />
+
                 <p class="timeline-text-1">
                   {{ item?.status.includes("CANCELLED")
                     ? item?.status?.replaceAll("_", " ")
@@ -247,17 +255,10 @@
                 <p class="timeline-text-2">
                   {{ item?.status.includes("DELIVERED") || item?.status.includes("CANCELLED")
                     ? formatTime(item.expectedDeliveryTime, 'MM/DD/YYYY, hh:mm A')
-                    : '-' }}
+                    : formatTime(item.expectedDeliveryTime || item.deliveredAt, 'MM/DD/YYYY, hh:mm A') || '-' }}
                 </p>
               </div>
             </div>
-            <!-- "destinationLocation": {
-            "type": "Point",
-            "coordinates": [
-            -79.5668412,
-            43.5696565
-            ]
-            }, -->
             <show-marker-in-map v-if="item.destinationLocation.coordinates.length" :locations="[
               {
                 lat: item.destinationLocation.coordinates[1],
@@ -275,6 +276,7 @@
 
 <script>
 import moment from 'moment';
+import { formatTime } from '~/utils/utils';
 
 export default {
   props: {
@@ -307,6 +309,7 @@ export default {
   },
   data() {
     return {
+      formatTime,
       loading: false,
       orderStatusQuery: "",
       list: [],
@@ -334,11 +337,50 @@ export default {
     this.getData();
   },
   methods: {
+    progressPercentage(order) {
+      if (
+        order?.status?.includes("PROGRESS") &&
+        order.deliveryStarted &&
+        order.ETAValue &&
+        order.remainingMinutes !== undefined
+      ) {
+        const totalMinutes = Math.floor(order.ETAValue / 60);
+        const remainingMinutes = order.remainingMinutes || 0;
+        const elapsedMinutes = totalMinutes - remainingMinutes;
+
+        return totalMinutes > 0
+          ? Math.min(Math.max((elapsedMinutes / totalMinutes) * 100, 0), 100)
+          : 0;
+      }
+
+      // If delivered, show 100%
+      if (order?.status?.includes("DELIVERED")) {
+        return 100;
+      }
+
+      // If pending or other status, show 0%
+      return 0;
+    },
+    getLineProgress(index, item) {
+      const totalSteps = item?.timeline?.length || 1;
+      return (index / totalSteps) * 100;
+    },
     formatTime(time, format) {
       if (format) {
         return moment(time).format(format);
       }
       return moment(time).format("hh:mm:ss A");
+    },
+    formatTimeRemaining(minutes) {
+      if (minutes <= 0) return '0m';
+
+      const hours = Math.floor(minutes / 60);
+      const mins = minutes % 60;
+
+      if (hours > 0) {
+        return `${hours}h ${mins}m`;
+      }
+      return `${mins}m`;
     },
     afterReorder() {
       this.getData();
@@ -408,7 +450,6 @@ export default {
 
         this.historyList = filterByRange(this.historyAllList, originalStart, originalEnd);
         const previousHistory = filterByRange(this.historyAllList, prevStart, prevEnd);
-
         this.$emit('order-lists', {
           order: {
             current: this.list,
@@ -424,7 +465,38 @@ export default {
         this.loading = false;
       }
     }
-
-  },
+  }
 };
 </script>
+
+
+<style>
+.de-h-timeline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  padding: 0 10px;
+}
+
+.de-h-timeline::before {
+  background-image: unset;
+}
+
+.progress-line {
+  position: absolute;
+  top: 20px;
+  left: 40px;
+  right: 40px;
+  height: 4px;
+  background-color: #e0e0e0;
+  z-index: 1;
+  border-radius: 2px;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.5s ease-in-out;
+}
+</style>

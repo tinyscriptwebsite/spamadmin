@@ -371,7 +371,6 @@ export default {
       this.orderId = e;
     },
     setAllDrivers(drivers) {
-      console.log("drivers", drivers)
       this.allDrivers = drivers;
     },
     openOrder(e) {
@@ -404,7 +403,7 @@ export default {
     async getData() {
       this.list = [];
       this.loading = true;
-      let url = `/api/v1/order?page=1&limit=${this.limit}&deleted=false${this.orderStatusQuery}&createdAt[gte]=${this.date.start}&createdAt[lte]=${this.date.end}`;
+      let url = `/api/v1/order?rollover=true&page=1&limit=${this.limit}&deleted=false${this.orderStatusQuery}&createdAt[gte]=${this.date.start}&createdAt[lte]=${this.date.end}`;
       if (this.driver) url += `&driver=${this.driver}`;
       if (this.city) url += `&city=${this.city}`;
       if (this.postalCodes) url += `&destination=${this.postalCodes}`;
@@ -417,12 +416,7 @@ export default {
         this.loading = false;
 
         if (response.data.status) {
-          const yesterdayStr = yesterday.toISOString().split("T")[0]; // format: YYYY-MM-DD
-
-          this.list = response.data.data?.filter((item) => {
-            const createdAtStr = new Date(item.createdAt).toISOString().split("T")[0]; // extract date only
-            return createdAtStr !== yesterdayStr && !item.status.includes("CANCELLED") || item.status.includes("DELIVERED") || item.status.includes("PENDING");
-          });
+          this.list = response.data.data;
 
         } else if (response.data.message) {
           this.$root.Notification.error(response.data.message);

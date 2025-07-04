@@ -63,11 +63,8 @@
           </div>
           <div class="di-card-1-right d-inline-flex flex-wrap align-items-center justify-content-end flex">
             <chat-with-person v-if="data?.driver" :orderId="data?._id" :name="data?.driver.fullName" />
-            <v-btn v-if="!data?.driver.hasAccess" :loading="loading" class="btn-red-1 m-0 text-center green white--text"
-              depressed large @click="unsuspendDriver">
-              <i class="fas fa-check me-1"></i> Unsuspend Driver
-            </v-btn>
-            <suspension @update="afterUpdate" v-if="data?.driver.hasAccess" :id="data?.driver?._id" />
+            <UnSuspension @update="afterUnsuspend" v-if="!data?.driver.hasAccess" :id="data?.driver?._id" />
+            <suspension @update="afterSuspend" v-if="data?.driver.hasAccess" :id="data?.driver?._id" />
           </div>
           <div class="oi-dr-sus-rsnsholder w-100 my-2 d-none">
             <input type="text" class="oi-dr-sus-input form-control mb-2" placeholder="Please enter reason to suspend" />
@@ -157,26 +154,51 @@
                   class="mw-100 h-auto mb-1" />
               </div>
               <div class="timeline-item-1-cntnt">
-                <p class="timeline-text-1">Delivery Started</p>
+                <p class="timeline-text-1">
+                  {{
+                    data?.status.includes("PENDING") || data?.status.includes("RESCHEDULE") ? "Pending"
+                      : data?.status.includes("PROGRESS") ? "Delivery Started"
+                        : data?.status.includes("DELIVERED") ? "Delivery Started"
+                          : data?.status.includes("CANCELLED") ? "Delivery Started"
+                            : "Unknown Status"
+                  }}
+                </p>
                 <p class="timeline-text-2">
                   {{ data?.deliveryStarted ? formatTime(data.deliveryStarted, 'MM/DD/YYYY, hh:mm A') :
                     '-' }}</p>
               </div>
             </div>
-            <div class="timeline-item-1 align-items-center" :style="{
-              opacity: getLineProgress(index) <= progressPercentage ? 1 : 0.3
-            }" v-for="(line, index) in data?.timeline" :key="line._id">
-              <div class="timeline-item-1-thumb">
-                <span :class="{
-                  'timeline-item-1-ETA-dot': true,
-                  green: data?.status.includes('DELIVERED'),
-                  orange: data?.status.includes('PROGRESS') && getLineProgress(index) <= progressPercentage,
-                }"></span>
+
+            <!-- Progress indicator line -->
+            <div class="timeline-item-1 align-items-center">
+              <div class="timeline-item-1-thumb" style="width: 4px; position: relative;">
+                <!-- Background line (gray) -->
+                <div
+                  style="height: 91px; width: 4px; background-color: #e0e0e0; border-radius: 2px; position: relative;">
+                  <!-- Foreground line (green progress) -->
+                  <div :style="{
+                    height: `${progressPercentage}%`,
+                    backgroundColor: data?.status.includes('DELIVERED') ? '#4CAF50' :
+                      data?.status.includes('PROGRESS') ? '#FF9800' : '#9E9E9E',
+                    width: '100%',
+                    position: 'absolute',
+                    top: 0,
+                    borderRadius: '2px',
+                    transition: 'height 0.3s ease'
+                  }"></div>
+                </div>
               </div>
+
               <div class="timeline-item-1-cntnt">
-                <p class="timeline-text-1">{{ line.title }}</p>
+                <p class="timeline-text-1">
+                  {{ progressPercentage.toFixed(0) }}% Complete
+                  <span v-if="data?.status.includes('PROGRESS') && data?.remainingMinutes !== undefined">
+                    (ETA: {{ formatTimeRemaining(data.remainingMinutes) }} remaining)
+                  </span>
+                </p>
               </div>
             </div>
+
 
             <div class="timeline-item-1">
               <div class="timeline-item-1-thumb">
@@ -209,8 +231,8 @@
                 </p>
               </div>
             </div>
-
           </div>
+
           <div class="mt-5">
             <cancel-order v-if="
               !data?.status.includes('CANCELLED') && !data?.status.includes('DELIVERED')
@@ -239,6 +261,7 @@
 <script>
 import moment from "moment";
 import { formatTime } from "~/utils/utils";
+import UnSuspension from "./UnSuspension.vue";
 
 export default {
   props: {
@@ -283,13 +306,30 @@ export default {
   },
   computed: {
     progressPercentage() {
-      if (!this.data?.ETADuration || this.data.remainingMinutes === undefined) return 0;
-      const total = parseInt(this.data.ETADuration.split(" ")[0]);
-      const remaining = this.data.remainingMinutes;
-      if (isNaN(total) || total <= 0) return 0;
+      const order = this.data;
 
-      const elapsed = total - remaining;
-      return Math.min(Math.max((elapsed / total) * 100, 0), 100);
+      if (
+        order?.status?.includes("PROGRESS") &&
+        order.deliveryStarted &&
+        order.ETAValue &&
+        order.remainingMinutes !== undefined
+      ) {
+        const totalMinutes = Math.floor(order.ETAValue / 60);
+        const remainingMinutes = order.remainingMinutes || 0;
+        const elapsedMinutes = totalMinutes - remainingMinutes;
+
+        return totalMinutes > 0
+          ? Math.min(Math.max((elapsedMinutes / totalMinutes) * 100, 0), 100)
+          : 0;
+      }
+
+      // If delivered, show 100%
+      if (order?.status?.includes("DELIVERED")) {
+        return 100;
+      }
+
+      // If pending or other status, show 0%
+      return 0;
     }
   },
   watch: {
@@ -304,9 +344,7 @@ export default {
     allDrivers: {
       immediate: true,
       handler(newDrivers) {
-        console.log("newDrivers", newDrivers)
         this.drivers = newDrivers.filter(d => d.activeOrder !== undefined);
-        console.log(this.drivers)
         if (this.data?.driver?._id) {
           const foundDriver = newDrivers.find(d => d._id === this.data.driver._id);
           if (foundDriver) {
@@ -317,7 +355,6 @@ export default {
     },
     selected(newVal, oldVal) {
       if (newVal && newVal !== oldVal && this.data) {
-        console.log("newVal", newVal, this.data)
         this.orderId = this.drivers.filter(d => d._id === newVal)[0]?.activeOrder;
         this.selected = newVal;
       }
@@ -335,31 +372,14 @@ export default {
     }
   },
   methods: {
-    formatTimeRemaining(milliseconds) {
-      if (milliseconds <= 0) return '0m';
-
-      const hours = Math.floor(milliseconds / (1000 * 60 * 60));
-      const minutes = Math.floor((milliseconds % (1000 * 60 * 60)) / (1000 * 60));
-
-      if (hours > 0) {
-        return `${hours}h ${minutes}m`;
-      }
-      return `${minutes}m`;
-    },
-    getLineProgress(index) {
-      if (!this.data?.timeline?.length) return 0;
-      const stepPercentage = 100 / this.data.timeline.length;
-      return stepPercentage * (index + 1);
-    },
-    formatTime(time, format) {
-      if (format) {
-        return moment(time).format(format);
-      }
-      return moment(time).format("hh:mm:ss A");
-    },
     moment: moment,
-    afterUpdate() {
+    afterSuspend() {
       this.data.driver.hasAccess = false;
+      this.$emit("update", true);
+    },
+    afterUnsuspend() {
+      this.data.driver.hasAccess = false;
+      this.getData();
       this.$emit("update", true);
     },
     afterFindOtherOrders(e) {
@@ -383,31 +403,26 @@ export default {
       this.getData();
       this.$emit("update", true);
     },
-    unsuspendDriver() {
-      this.loading = true;
-      this.$axios({
-        url: `/api/v1/customer/${this.data?.driver?._id}/un-suspend`,
-        method: "patch",
-        data: {
-          reason: this.reason,
-        },
-      })
-        .then((response) => {
-          this.loading = false;
-          if (response.data.status) {
-            this.dialog = false;
-            this.data.driver.hasAccess = true;
-            this.$root.Notification.success("Driver unsuspended successfully.");
-            this.$emit("update", true);
-          } else if (response.data.message) {
-            this.$root.Notification.error(response.data.message);
-          }
-        })
-        .catch((e) => {
-          this.loading = false;
-          if (e?.response?.data?.message)
-            this.$root.Notification.error(e.response.data.message);
-        });
+    getLineProgress(index) {
+      const totalSteps = this.data?.timeline?.length || 1;
+      return (index / totalSteps) * 100;
+    },
+    formatTime(time, format) {
+      if (format) {
+        return moment(time).format(format);
+      }
+      return moment(time).format("hh:mm:ss A");
+    },
+    formatTimeRemaining(minutes) {
+      if (minutes <= 0) return '0m';
+
+      const hours = Math.floor(minutes / 60);
+      const mins = minutes % 60;
+
+      if (hours > 0) {
+        return `${hours}h ${mins}m`;
+      }
+      return `${mins}m`;
     },
     getData() {
       this.loading = true;
@@ -441,3 +456,21 @@ export default {
   },
 };
 </script>
+
+<style>
+/* Add these styles for the progress line */
+.progress-line-container {
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-line {
+  border-radius: 2px;
+}
+
+.timeline-item-1-thumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+</style>

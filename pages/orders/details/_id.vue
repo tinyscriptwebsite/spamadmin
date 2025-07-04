@@ -236,7 +236,21 @@
                   </div>
                 </div>
               </div>
-              <div class="de-h-timeline mt-2">
+              <div class="de-h-timeline mt-2 position-relative">
+                <div class="progress-line">
+                  <div class="progress-fill"
+                    :style="{ width: progressPercentage + '%', backgroundColor: data?.status.includes('DELIVERED') ? '#4CAF50' : data?.status.includes('PROGRESS') ? '#FF9800' : '#9E9E9E' }">
+                  </div>
+                  <div v-if="data?.status.includes('PROGRESS')"
+                    :style="{ position: 'absolute', left: 0, width: progressPercentage + '%', textAlign: 'right' }">
+                    <p class="timeline-text-1">
+                      {{ progressPercentage.toFixed(0) }}% Complete
+                      <span v-if="data?.remainingMinutes !== undefined">
+                        (ETA: {{ formatTimeRemaining(data.remainingMinutes) }} remaining)
+                      </span>
+                    </p>
+                  </div>
+                </div>
                 <div class="de-h-timeline-item">
                   <img v-if="data?.status.includes('DELIVERED')" src="/images/delivery-icon-1-green.svg" width="40"
                     height="40" alt="icon" class="mw-100 h-auto mb-1" />
@@ -264,16 +278,6 @@
                     {{ data?.deliveryStarted ? formatTime(data.deliveryStarted, 'MM/DD/YYYY, hh:mm A') :
                       '-' }}
                   </p>
-                </div>
-                <div class="de-h-timeline-item" v-for="line in data?.timeline" :key="line._id">
-                  <div class="de-h-timeline-item-1-thumb d-table mx-auto">
-                    <span :class="[
-                      'timeline-item-1-ETA-dot',
-                      data && data.status.includes('DELIVERED') ? 'green' : '',
-                      data && data.status.includes('PENDING') ? 'grey' : ''
-                    ]"></span>
-                  </div>
-                  <p class="timeline-text-1">{{ line.title }}</p>
                 </div>
 
                 <div class="de-h-timeline-item text-end">
@@ -378,7 +382,56 @@ export default {
   created() {
     this.loadData();
   },
+  computed: {
+    progressPercentage() {
+      const order = this.data;
+
+      if (
+        order?.status?.includes("PROGRESS") &&
+        order.deliveryStarted &&
+        order.ETAValue &&
+        order.remainingMinutes !== undefined
+      ) {
+        const totalMinutes = Math.floor(order.ETAValue / 60);
+        const remainingMinutes = order.remainingMinutes || 0;
+        const elapsedMinutes = totalMinutes - remainingMinutes;
+
+        return totalMinutes > 0
+          ? Math.min(Math.max((elapsedMinutes / totalMinutes) * 100, 0), 100)
+          : 0;
+      }
+
+      // If delivered, show 100%
+      if (order?.status?.includes("DELIVERED")) {
+        return 100;
+      }
+
+      // If pending or other status, show 0%
+      return 0;
+    }
+  },
   methods: {
+    getLineProgress(index) {
+      const totalSteps = this.data?.timeline?.length || 1;
+      return (index / totalSteps) * 100;
+    },
+    formatTime(time, format) {
+      if (format) {
+        return moment(time).format(format);
+      }
+      return moment(time).format("hh:mm:ss A");
+    },
+    formatTimeRemaining(minutes) {
+      if (minutes <= 0) return '0m';
+
+      const hours = Math.floor(minutes / 60);
+      const mins = minutes % 60;
+
+      if (hours > 0) {
+        return `${hours}h ${mins}m`;
+      }
+      return `${mins}m`;
+    },
     formatWeight(weight) {
       if (weight < 1000) {
         return weight.toFixed(2) + "g";
@@ -511,3 +564,34 @@ export default {
   },
 };
 </script>
+
+<style>
+.de-h-timeline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  padding: 0 10px;
+}
+
+.de-h-timeline::before {
+  background-image: unset;
+}
+
+.progress-line {
+  position: absolute;
+  top: 20px;
+  left: 40px;
+  right: 40px;
+  height: 4px;
+  background-color: #e0e0e0;
+  z-index: 1;
+  border-radius: 2px;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.5s ease-in-out;
+}
+</style>

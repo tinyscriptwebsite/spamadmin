@@ -595,7 +595,7 @@ export default {
       // let driverActiveOrderStatus = driver?.activeDriverOrder[0]?.status;
       if (driver?.activeDriverOrder?.status?.includes("DELIVERED")) {
         progressBarContent = `<div class="progress-bar rounded-4 bg-green-1" style="width: 100%"></div>`;
-      } else if (driver?.activeDriverOrder?.status?.includes("PENDING")) {
+      } else if (driver?.activeDriverOrder?.status?.includes("PENDING") || driver?.activeDriverOrder?.status.includes("RESCHEDULE")) {
         progressBarContent = `<div class="progress-bar rounded-4 bg-blue-1" style="width: 0%"></div>`;
       } else if (driver?.activeDriverOrder?.status?.includes("IN_PROGRESS")) {
         progressBarContent = `<div class="progress-bar rounded-4 bg-orange-1" style="width: 70%"></div>`;
@@ -605,7 +605,7 @@ export default {
       let progressBarActivity = "";
       if (driver?.activeDriverOrder?.status?.includes("DELIVERED")) {
         progressBarActivity = `<p class="order-status-text-2 text-green-1">${driver?.activeDriverOrder?.status}</p>`;
-      } else if (driver?.activeDriverOrder?.status?.includes("PENDING")) {
+      } else if (driver?.activeDriverOrder?.status?.includes("PENDING") || driver?.activeDriverOrder?.status.includes("RESCHEDULE")) {
         progressBarActivity = `<p class="order-status-text-2 text-blue-1">${driver?.activeDriverOrder?.status}</p>`;
       } else if (driver?.activeDriverOrder?.status?.includes("IN_PROGRESS")) {
         progressBarActivity = `<p class="order-status-text-2 text-orange-1">${driver?.activeDriverOrder?.status}</p>`;

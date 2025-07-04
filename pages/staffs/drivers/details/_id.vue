@@ -37,8 +37,8 @@
         <div class="col-5 d-flex justify-end align-center">
           <complaint v-if="driver" :defaultQuery="`?people=${driver._id}`" />
           <pay-salary v-if="driver" :id="driver._id" />
-
-          <suspension v-if="driver" :id="driver._id" />
+          <UnSuspension @update="getData" v-if="!driver.hasAccess" :id="driver?._id" />
+          <suspension @update="getData" v-if="driver.hasAccess" :id="driver._id" />
           <datepicker-component @update="afterUpdateDate" />
         </div>
       </div>
@@ -1206,6 +1206,7 @@ import moment from "moment";
 import { ref } from "vue";
 import ReusableAnalytics from "~/components/ReusableAnalytics.vue";
 import Timeline2 from "~/components/Timeline2.vue";
+import UnSuspension from "~/components/UnSuspension.vue";
 import { calculateGrowth, cancelledStatuses, deliveredStatuses, filterByStatuse, fixed4Quantity, groupArrayByDate, growthColor, inProgressStatuses, pendingStatuses, sumByKey, productName, formatWeight } from "~/utils/utils";
 
 export default {
