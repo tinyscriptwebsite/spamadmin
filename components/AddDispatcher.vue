@@ -303,7 +303,10 @@
           <div class="form-group mb-3">
             <label class="fw-medium opacity-50 mb-1" for="">Province</label>
             <select v-model="body.province" class="form-select shadow-none head-dr-dropdown" id="disprovince">
-              <option value="">Select Province</option>
+              <option v-for="province in proviances" :key="province.state_code" :value="province.state_code">
+                {{ province.name }}
+              </option>
+              <!-- <option value="">Select Province</option>
               <option value="AB">Alberta</option>
               <option value="BC">British Columbia</option>
               <option value="MB">Manitoba</option>
@@ -316,7 +319,7 @@
               <option value="PE">Prince Edward Island</option>
               <option value="QC">Quebec</option>
               <option value="SK">Saskatchewan</option>
-              <option value="YT">Yukon</option>
+              <option value="YT">Yukon</option> -->
             </select>
           </div>
         </div>
@@ -667,6 +670,8 @@
 </template>
 
 <script>
+import { orderProvinces } from '~/utils/tyeps';
+
 export default {
   data() {
     return {
@@ -732,6 +737,11 @@ export default {
     };
   },
   mounted() { },
+  watch: {
+    "body.country"(newVal) {
+      this.proviances = orderProvinces.filter((province) => province.country_code === newVal);
+    }
+  },
   methods: {
     convertTimeStringToNumber(timeString) {
       if (typeof timeString !== "string") {

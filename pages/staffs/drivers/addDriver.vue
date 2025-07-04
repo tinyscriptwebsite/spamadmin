@@ -293,7 +293,13 @@
             <div class="col-md-6">
                 <div class="form-group mb-3">
                     <label class="fw-medium opacity-50 mb-1" for="">Province</label>
-                    <select v-model="body.province" class="form-select shadow-none head-dr-dropdown" id="disprovince">
+                    <select v-model="body.province" class="form-control select-control-1 shadow-none" name="province"
+                        id="province1">
+                        <option v-for="province in proviances" :key="province.state_code" :value="province.state_code">
+                            {{ province.name }}
+                        </option>
+                    </select>
+                    <!-- <select v-model="body.province" class="form-select shadow-none head-dr-dropdown" id="disprovince">
                         <option value="">Select Province</option>
                         <option value="AB">Alberta</option>
                         <option value="BC">British Columbia</option>
@@ -308,7 +314,7 @@
                         <option value="QC">Quebec</option>
                         <option value="SK">Saskatchewan</option>
                         <option value="YT">Yukon</option>
-                    </select>
+                    </select> -->
                 </div>
             </div>
         </div>
@@ -658,7 +664,10 @@
     </div>
 </template>
 <script>
+import { orderProvinces } from '~/utils/tyeps';
+
 export default {
+
     layout: "dashboard",
     beforeCreate() {
         this.$store.commit("page/updateTitle", "Drivers / Add Driver");
@@ -726,6 +735,11 @@ export default {
                 workingSchedule: [],
             },
         };
+    },
+    watch: {
+        "body.country"(newVal) {
+            this.proviances = orderProvinces.filter((province) => province.country_code === newVal);
+        }
     },
     methods: {
         afterUpdateT(e) {
