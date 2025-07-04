@@ -195,7 +195,7 @@
                   :style="{ width: progressPercentage(item) + '%', backgroundColor: item?.status.includes('DELIVERED') ? '#4CAF50' : item?.status.includes('PROGRESS') ? '#FF9800' : '#9E9E9E' }">
                 </div>
                 <div v-if="item?.status.includes('PROGRESS')"
-                  :style="{ position: 'absolute', left: 0, width: progressPercentage(item) + '%', textAlign: 'right' }">
+                  :style="{ position: 'absolute', whiteSpace: 'nowrap', left: 0, width: progressPercentage(item) + '%', textAlign: 'right' }">
                   <p class="timeline-text-1">
                     {{ progressPercentage(item).toFixed(0) }}% Complete
                     <span v-if="item?.remainingMinutes !== undefined">
