@@ -79,214 +79,25 @@
             </div>
             <div class="col-md-6">
                 <div class="form-group mb-3">
-                    <label class="fw-medium opacity-50 mb-1" for="postalCode">Postal Code</label>
-                    <auto-complete-google id="postalCode" placeholder="Enter your zip code" @update="
+                    <label class="fw-medium opacity-50 mb-1" for="">Postal Code</label>
+                    <input type="text" v-model="body.postalCode" class="form-control shadow-none"
+                        placeholder="Enter Postal Code" />
+                    <!-- <auto-complete-google id="postalCode" placeholder="Enter your zip code" @update="
                         (e) => {
                             body.postalCode = e;
                         }
-                    " />
+                    " /> -->
                 </div>
             </div>
             <div class="col-md-6">
                 <div class="form-group mb-3">
                     <label class="fw-medium opacity-50 mb-1" for="">Country</label>
-                    <select class="form-select shadow-none head-dr-dropdown" id="discountry" v-model="body.country">
+                    <select v-model="body.country" class="form-control select-control-1 shadow-none" name="country"
+                        id="countries">
                         <option value="">Select Country</option>
-                        <option value="AF">Afghanistan</option>
-                        <option value="AL">Albania</option>
-                        <option value="DZ">Algeria</option>
-                        <option value="AS">American Samoa</option>
-                        <option value="AD">Andorra</option>
-                        <option value="AO">Angola</option>
-                        <option value="AI">Anguilla</option>
-                        <option value="AQ">Antarctica</option>
-                        <option value="AG">Antigua and Barbuda</option>
-                        <option value="AR">Argentina</option>
-                        <option value="AM">Armenia</option>
-                        <option value="AW">Aruba</option>
-                        <option value="AU">Australia</option>
-                        <option value="AT">Austria</option>
-                        <option value="AZ">Azerbaijan</option>
-                        <option value="BS">Bahamas</option>
-                        <option value="BH">Bahrain</option>
-                        <option value="BD">Bangladesh</option>
-                        <option value="BB">Barbados</option>
-                        <option value="BY">Belarus</option>
-                        <option value="BE">Belgium</option>
-                        <option value="BZ">Belize</option>
-                        <option value="BJ">Benin</option>
-                        <option value="BM">Bermuda</option>
-                        <option value="BT">Bhutan</option>
-                        <option value="BO">Bolivia</option>
-                        <option value="BA">Bosnia and Herzegovina</option>
-                        <option value="BW">Botswana</option>
-                        <option value="BR">Brazil</option>
-                        <option value="BN">Brunei</option>
-                        <option value="BG">Bulgaria</option>
-                        <option value="BF">Burkina Faso</option>
-                        <option value="BI">Burundi</option>
-                        <option value="CV">Cabo Verde</option>
-                        <option value="KH">Cambodia</option>
-                        <option value="CM">Cameroon</option>
-                        <option value="CA">Canada</option>
-                        <option value="KY">Cayman Islands</option>
-                        <option value="CF">Central African Republic</option>
-                        <option value="TD">Chad</option>
-                        <option value="CL">Chile</option>
-                        <option value="CN">China</option>
-                        <option value="CO">Colombia</option>
-                        <option value="KM">Comoros</option>
-                        <option value="CG">Congo</option>
-                        <option value="CR">Costa Rica</option>
-                        <option value="HR">Croatia</option>
-                        <option value="CU">Cuba</option>
-                        <option value="CY">Cyprus</option>
-                        <option value="CZ">Czechia</option>
-                        <option value="DK">Denmark</option>
-                        <option value="DJ">Djibouti</option>
-                        <option value="DM">Dominica</option>
-                        <option value="DO">Dominican Republic</option>
-                        <option value="EC">Ecuador</option>
-                        <option value="EG">Egypt</option>
-                        <option value="SV">El Salvador</option>
-                        <option value="GQ">Equatorial Guinea</option>
-                        <option value="ER">Eritrea</option>
-                        <option value="EE">Estonia</option>
-                        <option value="SZ">Eswatini</option>
-                        <option value="ET">Ethiopia</option>
-                        <option value="FJ">Fiji</option>
-                        <option value="FI">Finland</option>
-                        <option value="FR">France</option>
-                        <option value="GA">Gabon</option>
-                        <option value="GM">Gambia</option>
-                        <option value="GE">Georgia</option>
-                        <option value="DE">Germany</option>
-                        <option value="GH">Ghana</option>
-                        <option value="GR">Greece</option>
-                        <option value="GD">Grenada</option>
-                        <option value="GT">Guatemala</option>
-                        <option value="GN">Guinea</option>
-                        <option value="GW">Guinea-Bissau</option>
-                        <option value="GY">Guyana</option>
-                        <option value="HT">Haiti</option>
-                        <option value="HN">Honduras</option>
-                        <option value="HU">Hungary</option>
-                        <option value="IS">Iceland</option>
-                        <option value="IN">India</option>
-                        <option value="ID">Indonesia</option>
-                        <option value="IR">Iran</option>
-                        <option value="IQ">Iraq</option>
-                        <option value="IE">Ireland</option>
-                        <option value="IL">Israel</option>
-                        <option value="IT">Italy</option>
-                        <option value="JM">Jamaica</option>
-                        <option value="JP">Japan</option>
-                        <option value="JO">Jordan</option>
-                        <option value="KZ">Kazakhstan</option>
-                        <option value="KE">Kenya</option>
-                        <option value="KI">Kiribati</option>
-                        <option value="KP">Korea (North)</option>
-                        <option value="KR">Korea (South)</option>
-                        <option value="KW">Kuwait</option>
-                        <option value="KG">Kyrgyzstan</option>
-                        <option value="LA">Laos</option>
-                        <option value="LV">Latvia</option>
-                        <option value="LB">Lebanon</option>
-                        <option value="LS">Lesotho</option>
-                        <option value="LR">Liberia</option>
-                        <option value="LY">Libya</option>
-                        <option value="LI">Liechtenstein</option>
-                        <option value="LT">Lithuania</option>
-                        <option value="LU">Luxembourg</option>
-                        <option value="MG">Madagascar</option>
-                        <option value="MW">Malawi</option>
-                        <option value="MY">Malaysia</option>
-                        <option value="MV">Maldives</option>
-                        <option value="ML">Mali</option>
-                        <option value="MT">Malta</option>
-                        <option value="MH">Marshall Islands</option>
-                        <option value="MR">Mauritania</option>
-                        <option value="MU">Mauritius</option>
-                        <option value="MX">Mexico</option>
-                        <option value="FM">Micronesia</option>
-                        <option value="MD">Moldova</option>
-                        <option value="MC">Monaco</option>
-                        <option value="MN">Mongolia</option>
-                        <option value="ME">Montenegro</option>
-                        <option value="MA">Morocco</option>
-                        <option value="MZ">Mozambique</option>
-                        <option value="MM">Myanmar</option>
-                        <option value="NA">Namibia</option>
-                        <option value="NR">Nauru</option>
-                        <option value="NP">Nepal</option>
-                        <option value="NL">Netherlands</option>
-                        <option value="NZ">New Zealand</option>
-                        <option value="NI">Nicaragua</option>
-                        <option value="NE">Niger</option>
-                        <option value="NG">Nigeria</option>
-                        <option value="MK">North Macedonia</option>
-                        <option value="NO">Norway</option>
-                        <option value="OM">Oman</option>
-                        <option value="PK">Pakistan</option>
-                        <option value="PW">Palau</option>
-                        <option value="PS">Palestine</option>
-                        <option value="PA">Panama</option>
-                        <option value="PG">Papua New Guinea</option>
-                        <option value="PY">Paraguay</option>
-                        <option value="PE">Peru</option>
-                        <option value="PH">Philippines</option>
-                        <option value="PL">Poland</option>
-                        <option value="PT">Portugal</option>
-                        <option value="QA">Qatar</option>
-                        <option value="RO">Romania</option>
-                        <option value="RU">Russia</option>
-                        <option value="RW">Rwanda</option>
-                        <option value="WS">Samoa</option>
-                        <option value="SM">San Marino</option>
-                        <option value="ST">Sao Tome and Principe</option>
-                        <option value="SA">Saudi Arabia</option>
-                        <option value="SN">Senegal</option>
-                        <option value="RS">Serbia</option>
-                        <option value="SC">Seychelles</option>
-                        <option value="SL">Sierra Leone</option>
-                        <option value="SG">Singapore</option>
-                        <option value="SK">Slovakia</option>
-                        <option value="SI">Slovenia</option>
-                        <option value="SB">Solomon Islands</option>
-                        <option value="SO">Somalia</option>
-                        <option value="ZA">South Africa</option>
-                        <option value="ES">Spain</option>
-                        <option value="LK">Sri Lanka</option>
-                        <option value="SD">Sudan</option>
-                        <option value="SR">Suriname</option>
-                        <option value="SE">Sweden</option>
-                        <option value="CH">Switzerland</option>
-                        <option value="SY">Syria</option>
-                        <option value="TW">Taiwan</option>
-                        <option value="TJ">Tajikistan</option>
-                        <option value="TZ">Tanzania</option>
-                        <option value="TH">Thailand</option>
-                        <option value="TL">Timor-Leste</option>
-                        <option value="TG">Togo</option>
-                        <option value="TO">Tonga</option>
-                        <option value="TT">Trinidad and Tobago</option>
-                        <option value="TN">Tunisia</option>
-                        <option value="TR">Turkey</option>
-                        <option value="TM">Turkmenistan</option>
-                        <option value="TV">Tuvalu</option>
-                        <option value="UG">Uganda</option>
-                        <option value="UA">Ukraine</option>
-                        <option value="AE">United Arab Emirates</option>
-                        <option value="GB">United Kingdom</option>
-                        <option value="US">United States</option>
-                        <option value="UY">Uruguay</option>
-                        <option value="UZ">Uzbekistan</option>
-                        <option value="VU">Vanuatu</option>
-                        <option value="VE">Venezuela</option>
-                        <option value="VN">Vietnam</option>
-                        <option value="YE">Yemen</option>
-                        <option value="ZM">Zambia</option>
-                        <option value="ZW">Zimbabwe</option>
+                        <option v-for="country in countries" :key="country.code" :value="country.code">
+                            {{ country.name }}
+                        </option>
                     </select>
                 </div>
             </div>
@@ -664,7 +475,7 @@
     </div>
 </template>
 <script>
-import { orderProvinces } from '~/utils/tyeps';
+import { orderProvinces, countriesList } from '~/utils/tyeps';
 
 export default {
 
@@ -718,6 +529,10 @@ export default {
                 start: "12:00",
                 end: "07:00",
             },
+            provinces: [],
+            countries: [],
+            isFetchingPostalData: false,
+            postalCodeDebounce: null, // Add this line
             body: {
                 fullName: "",
                 lastName: "",
@@ -736,12 +551,130 @@ export default {
             },
         };
     },
+    created() {
+        this.countries = countriesList;
+    },
     watch: {
         "body.country"(newVal) {
             this.proviances = orderProvinces.filter((province) => province.country_code === newVal);
-        }
+        },
+        "body.postalCode": {
+            handler(newVal, oldVal) {
+                if (newVal === oldVal) return;
+                // Only trigger if:
+                // 1. Not a collection order
+                // 2. Postal code has changed
+                // 3. Postal code meets minimum length for the country
+                if (newVal && this.shouldFetchPostalCode(newVal)) {
+                    this.debouncedFetchPostalData(newVal);
+                }
+            },
+            immediate: false
+        },
     },
     methods: {
+        shouldFetchPostalCode(postalCode) {
+            // Basic length checks for different countries
+            if (!postalCode) return false;
+
+            // Canada postal codes are 6 characters (A1A 1A1 format)
+            if (/^[A-Za-z]\d[A-Za-z][ -]?\d[A-Za-z]\d$/.test(postalCode)) return true;
+
+            // US ZIP codes are 5 or 5+4 digits
+            if (/^\d{5}(-\d{4})?$/.test(postalCode)) return true;
+
+            // UK postcodes have variable formats
+            if (/^[A-Z]{1,2}\d[A-Z\d]? \d[A-Z]{2}$/i.test(postalCode)) return true;
+
+            // For other countries, at least 3 characters
+            return postalCode.length >= 3;
+        },
+        // Debounced version of the fetch function
+        debouncedFetchPostalData: _.debounce(function (postalCode) {
+            this.fetchPostalCodeData(postalCode);
+        }, 500),
+
+        async fetchPostalCodeData(postalCode) {
+            if (!postalCode) return;
+
+            this.isFetchingPostalData = true;
+
+            try {
+                const geocoder = new google.maps.Geocoder();
+                const response = await new Promise((resolve, reject) => {
+                    geocoder.geocode({ address: postalCode }, (results, status) => {
+                        if (status === 'OK') resolve(results);
+                        else reject(status);
+                    });
+                });
+
+                if (response && response.length > 0) {
+                    this.processGeocodeResponse(response[0]);
+                }
+            } catch (error) {
+                console.error('Geocoding error:', error);
+            } finally {
+                this.isFetchingPostalData = false;
+            }
+        },
+
+        processGeocodeResponse(result) {
+            const addressComponents = result.address_components;
+
+            // Helper function to find address component
+            const getComponent = (types) => {
+                const component = addressComponents.find(comp =>
+                    types.some(type => comp.types.includes(type))
+                );
+                return component ? component.long_name : '';
+            };
+
+            // Set city
+            this.body.city = getComponent(['locality', 'sublocality', 'administrative_area_level_2', 'postal_town']);
+
+            // Set postal code (in case the API corrected it)
+            this.body.postalCode = getComponent(['postal_code']);
+
+            // Set country
+            const countryName = getComponent(['country']);
+            if (countryName) {
+                const country = this.countries.find(c =>
+                    c.name.toLowerCase() === countryName.toLowerCase()
+                );
+                if (country) {
+                    this.body.country = country.code;
+
+                    // Update provinces list for the selected country
+                    this.proviances = orderProvinces.filter(
+                        province => province.country_code === country.code
+                    );
+                }
+            }
+
+            // Set province/state based on country
+            if (this.body.country) {
+                const provinceName = getComponent([
+                    'administrative_area_level_1',
+                    'administrative_area_level_2'
+                ]);
+
+                if (this.body.country === 'CA') {
+                    // For Canada, find by state code (e.g., "ON")
+                    const province = this.proviances.find(p =>
+                        p.state_code === provinceName ||
+                        p.name === provinceName
+                    );
+                    if (province) this.body.province = province.state_code;
+                } else {
+                    // For other countries, use the name
+                    const province = this.proviances.find(p =>
+                        p.name === provinceName ||
+                        p.state_code === provinceName
+                    );
+                    if (province) this.body.province = province.state_code || province.name;
+                }
+            }
+        },
         afterUpdateT(e) {
             this.body.city = e.city;
             this.body.postalCode = e.name;
