@@ -24,13 +24,11 @@
             </div>
           </div>
           <div class="card-body-1 row">
-            <!-- <div class="col-6">
-              <a href="javascript:" class="text-link-1 opacity-75 ao-analytics-opener border-0"
-                data-id="#ts-timeline"><i class="fas fa-eye me-1"></i> View</a>
-            </div> -->
             <div class="col-6">
               <a href="javascript:" class="text-link-1 ao-analytics-opener opacity-75"
-                @click="openTimeline('Total Salary', state.totalSalary?.value, state.totalSalary?.timeline)">View</a>
+                @click="openTabsTimeline('Total Salary', state.totalSalary?.value, state.totalSalary?.timeline)">View</a>
+
+
             </div>
             <div class="col-6 text-end">
               <ReusableAnalytics title="Total Salary" :data="customerList" calcKey="salary" />
@@ -243,6 +241,8 @@
     </div>
 
 
+    <TabsTimeline ref="tabsTimelineRef" :title="timelineTitle" :items="timelineItems"
+      :tabs="['Paid Salary', 'Unpaid Salary']" :statusKeys="['Paid', 'Unpaid']" />
 
     <Timeline2 ref="timelineRef" :title="timelineTitle" :state="timelineState" :items="timelineItems" />
   </div>
@@ -251,6 +251,7 @@
 <script>
 import { ref } from 'vue';
 import ReusableAnalytics from '~/components/ReusableAnalytics.vue';
+import TabsTimeline from '~/components/TabsTimeline.vue';
 import Timeline from '~/components/Timeline.vue';
 import Timeline2 from '~/components/Timeline2.vue';
 import { calculateGrowth, deliveredStatuses, filterByStatuse, productName, groupArrayByDate, growthColor, formatWeight } from '~/utils/utils';
@@ -262,6 +263,7 @@ export default {
     const timelineTitle = ref('')
     const timelineState = ref('')
     const timelineItems = ref([])
+    const tabsTimelineRef = ref(null);
 
     function openTimeline(title, stateValue, items) {
 
@@ -275,6 +277,7 @@ export default {
       }
     }
     return {
+      tabsTimelineRef,
       timelineRef,
       timelineTitle,
       timelineState,
@@ -444,6 +447,11 @@ export default {
     },
   },
   methods: {
+    openTabsTimeline(title, value, timelineItems) {
+      this.timelineTitle = title;
+      this.timelineItems = timelineItems;
+      this.tabsTimelineRef?.openDrawer?.();
+    },
     getGrowthColor(value) {
       return growthColor(value);
     },
@@ -554,11 +562,45 @@ export default {
           const dateWiseUnpaidCollection = groupArrayByDate(this.orderlist);
           const dateWiseRecieveCollection = groupArrayByDate(this.orderlist);
           const dateWiseRollOver = groupArrayByDate(this.orderlist);
+          const dateWiseTotalSalary = groupArrayByDate(this.customerList);
 
           this.state = {
             totalSalary: {
               value: Salary,
               growth: SalaryGrowth,
+              timeline: dateWiseTotalSalary.map((dateWiseOrder) => {
+                const paidDetails = [];
+                const unpaidDetails = [];
+                let paidTotal = 0;
+                let unpaidTotal = 0;
+                dateWiseOrder.orders.forEach((order) => {
+                  const unpaidAmount = (order.salary || 0) - (order.paidSalary || 0);
+                  if (order.paidSalary && order.paidSalary > 0) {
+                    paidDetails.push({
+                      first: `${order.fullName} - paid by ${order?.creator?.fullName} at ${moment(order.createdAt).format("hh:mma")}`,
+                      second: `$${order.paidSalary}`,
+                      status: 'Paid',
+                    });
+                    paidTotal += order.paidSalary || 0;
+                  }
+
+                  if (unpaidAmount > 0) {
+                    unpaidDetails.push({
+                      first: ` ${order.fullName} - payment pending `,
+                      second: `$${order.salary}`,
+                      status: 'Unpaid',
+                    });
+                  }
+                  unpaidTotal += order.salary || 0;
+                });
+
+                return {
+                  first: dateWiseOrder.date,
+                  paidTotal,
+                  unpaidTotal,
+                  details: [...paidDetails, ...unpaidDetails],
+                };
+              })
             },
             totalOrderDeliverd: {
               value: orderDeliverd.length,
