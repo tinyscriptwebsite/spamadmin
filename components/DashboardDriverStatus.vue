@@ -31,6 +31,14 @@ export default {
       type: String,
       default: "",
     },
+    originalStart: {
+      type: [String, Date],
+      required: true,
+    },
+    originalEnd: {
+      type: [String, Date],
+      required: true,
+    },
   },
   data() {
     return {

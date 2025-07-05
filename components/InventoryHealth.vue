@@ -15,31 +15,31 @@
                 <p class="card-header-text-1 fw-medium text-center text-dark opacity-75">
                     Stock Value
                 </p>
-                <p class="co-title-2 text-center">${{ data?.stockValue || 0 }}</p>
+                <p class="co-title-2 text-center">${{ stockValue || 0 }}</p>
             </div>
             <div class="col flex-grow-1 text-center">
                 <p class="card-header-text-1 fw-medium text-center text-dark opacity-75">
                     Added Stock
                 </p>
-                <p class="co-title-2 text-center">{{ formatWeight(data?.addedStock || 0) }}</p>
+                <p class="co-title-2 text-center">{{ formatWeight(addedStock || 0) }}</p>
             </div>
             <div class="col flex-grow-1 text-center">
                 <p class="card-header-text-1 fw-medium text-center text-dark opacity-75">
                     Low Stock
                 </p>
-                <p class="co-title-2 text-center">{{ formatWeight(data?.lowStock || 0) }}</p>
+                <p class="co-title-2 text-center">{{ formatWeight(lowStock || 0) }}</p>
             </div>
             <div class="col flex-grow-1 text-center">
                 <p class="card-header-text-1 fw-medium text-center text-dark opacity-75">
                     Out of Stock
                 </p>
-                <p class="co-title-2 text-center">{{ data?.outOfStockTimes || 0 }} Hrs</p>
+                <p class="co-title-2 text-center">{{ outOfStockTimes || 0 }} Hrs</p>
             </div>
             <div class="col flex-grow-1 text-center">
                 <p class="card-header-text-1 fw-medium text-center text-dark opacity-75">
                     Sold Quantity
                 </p>
-                <p class="co-title-2 text-center">{{ formatWeight(data?.soldQuantity || 0) }}</p>
+                <p class="co-title-2 text-center">{{ formatWeight(soldQuantity || 0) }}</p>
             </div>
         </div>
     </div>
@@ -54,12 +54,26 @@ export default {
             type: String,
             default: "",
         },
+        originalStart: {
+            type: [String, Date],
+            required: true,
+        },
+        originalEnd: {
+            type: [String, Date],
+            required: true,
+        },
     },
     data() {
         return {
             formatWeight,
             loading: false,
-            data: undefined,
+            data: [],
+            allData: [],
+            stockValue: 0,
+            addedStock: 0,
+            lowStock: 0,
+            outOfStockTimes: 0,
+            soldQuantity: 0,
         };
     },
 
@@ -75,6 +89,7 @@ export default {
         async getData() {
             this.data = undefined;
             this.loading = true;
+            console.log("Fetching Inventory Health Data", this.defaultQuery);
             try {
                 const { data } = await this.$axios({
                     url: `/api/v1/dashboard/inventory-health${this.defaultQuery}`,
@@ -82,7 +97,22 @@ export default {
                 });
                 this.loading = false;
                 if (data.status) {
-                    this.data = data.data;
+                    this.allData = data.data;
+                    const originalStart = new Date(this.originalStart);
+                    const originalEnd = new Date(this.originalEnd);
+                    originalStart.setHours(0, 0, 0, 0);
+                    originalEnd.setHours(23, 59, 59, 999);
+                    this.data = this.allData.filter(order => {
+                        const createdAt = new Date(order.createdAt);
+                        return createdAt >= originalStart && createdAt <= originalEnd;
+                    });
+                    const sumByKey = (key, list) => list.reduce((total, date) => total + (date[key] || 0), 0);
+                    this.stockValue = sumByKey("stockValue", this.data);
+                    this.addedStock = sumByKey("addedStock", this.data);
+                    this.lowStock = sumByKey("lowStock", this.data);
+                    this.outOfStockTimes = sumByKey("outOfStockTimes", this.data);
+                    this.soldQuantity = sumByKey("soldQuantity", this.data);
+
                 } else if (data.message) this.$root.Notification.error(response.data.message);
             } catch (e) {
                 this.loading = false;

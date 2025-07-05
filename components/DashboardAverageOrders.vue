@@ -17,6 +17,14 @@ export default {
       type: String,
       default: "",
     },
+    originalStart: {
+      type: [String, Date],
+      required: true,
+    },
+    originalEnd: {
+      type: [String, Date],
+      required: true,
+    },
   },
   data() {
     return {
@@ -95,43 +103,70 @@ export default {
   created() {
     this.getData();
   },
+
   methods: {
     getData() {
       this.loading = true;
       this.series = [];
       this.options.xaxis.categories = [];
+
       this.$axios({
         url: `/api/v1/dashboard/average-orders${this.defaultQuery}`,
         method: "get",
       })
         .then((response) => {
           if (response.data.status) {
-            this.series.push({
-              name: "Spending",
-              data: response.data.data.series.seriesAverageSpending,
+            const originalStart = new Date(this.originalStart);
+            const originalEnd = new Date(this.originalEnd);
+            originalStart.setHours(0, 0, 0, 0);
+            originalEnd.setHours(23, 59, 59, 999);
+
+            const seriesSpending = [];
+            const seriesQuantity = [];
+            const seriesCollection = [];
+            const categories = [];
+
+            // ✅ Use correct field: dailyAverages
+            const dailyAverages = response.data.data.dailyAverages || [];
+
+            dailyAverages.forEach((entry) => {
+              const createdAt = new Date(entry.createdDate);
+              if (createdAt >= originalStart && createdAt <= originalEnd) {
+                seriesSpending.push(entry.paidCollection);
+                seriesQuantity.push(entry.avgQuantity);
+                seriesCollection.push(entry.unpaidCollection);
+                categories.push(entry.createdDate);
+              }
             });
-            this.series.push({
-              name: "Quantity",
-              data: response.data.data.series.seriesAverageQuantity,
-            });
-            this.series.push({
-              name: "Collection",
-              data: response.data.data.series.seriesUnpaidCollection,
-            });
-            this.options.xaxis.categories = response.data.data.series.categories;
-            this.customValue0 = ` (${response.data.data?.totalAverage?.paidCollection}) `;
-            this.customValue1 = ` (${response.data.data?.totalAverage?.avgQuantity} gm) `;
-            this.customValue2 = ` ($${response.data.data?.totalAverage?.unpaidCollection}) `;
+
+            // Push filtered series
+            this.series.push({ name: "Spending", data: seriesSpending });
+            this.series.push({ name: "Quantity", data: seriesQuantity });
+            this.series.push({ name: "Collection", data: seriesCollection });
+            this.options.xaxis.categories = categories;
+
+            const sumByKey = (key, list) => list.reduce((total, date) => total + (date[key] || 0), 0);
+            let totalPaidCollection = sumByKey("paidCollection", dailyAverages);
+            let totalAvgQuantity = sumByKey("avgQuantity", dailyAverages);
+            let totalUnpaidCollection = sumByKey("unpaidCollection", dailyAverages);
+            // Set legend totals
+            this.customValue0 = ` (${totalPaidCollection}) `;
+            this.customValue1 = ` (${totalAvgQuantity} gm) `;
+            this.customValue2 = ` ($${totalUnpaidCollection}) `;
+
             this.loading = false;
-          } else if (response.data.message)
+          } else if (response.data.message) {
             this.$root.Notification.error(response.data.message);
+          }
         })
         .catch((e) => {
           this.loading = false;
-          if (e?.response?.data?.message)
+          if (e?.response?.data?.message) {
             this.$root.Notification.error(e.response.data.message);
+          }
         });
     },
+
   },
 };
 </script>
