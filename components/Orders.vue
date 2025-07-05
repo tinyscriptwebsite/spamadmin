@@ -16,8 +16,8 @@
         <div class="pd-item-icon-holder">
           <img v-if="item.status.includes('DELIVERED')" src="/images/delivery-Bagde-3.svg" width="36" height="36"
             alt="Delivery Truck Icon" />
-          <img v-else-if="item.status.includes('PENDING')" src="/images/delivery-Bagde-1.svg" width="36" height="36"
-            alt="Delivery Truck Icon" />
+          <img v-else-if="item.status.includes('PENDING') || item.status.includes('RESCHEDULE')"
+            src="/images/delivery-Bagde-1.svg" width="36" height="36" alt="Delivery Truck Icon" />
           <img v-else-if="item.status.includes('PROGRESS')" src="/images/delivery-Bagde-2.svg" width="36" height="36"
             alt="Delivery Truck Icon" />
           <img v-else="item.status.includes('CANCELLED')" src="/images/delivery-Bagde-4.svg" width="36" height="36"
