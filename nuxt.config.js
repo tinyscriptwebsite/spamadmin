@@ -1,3 +1,4 @@
+import { readFileSync } from "fs";
 import {
   _API_ADDRESS,
   _APP_NAME,
@@ -5,11 +6,9 @@ import {
   googleAPIKey,
   server,
 } from "./utils/constants";
-let packageJson = { version: "1.0.0" };
-if (process.env.NODE_ENV === "development" || process.server) {
-  const { readFileSync } = require("fs");
-  packageJson = JSON.parse(readFileSync("./package.json", "utf-8"));
-}
+
+const packageJson = JSON.parse(readFileSync("./package.json", "utf-8"));
+
 export default {
   ssr: false,
   target: "static",
