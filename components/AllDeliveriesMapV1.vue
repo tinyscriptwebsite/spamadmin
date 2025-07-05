@@ -606,11 +606,11 @@ export default {
         } else {
           // Content for drivers without active orders
           infoContent = `
-  < div class='rounded-xl' >
+  <div class='rounded-xl' >
           <p>Driver: ${driver.fullName}</p>
           <p>Status: ${driver.isOnline ? 'Online' : 'Offline'}</p>
           <p>No active order</p>
-        </div >
+        </div>
   `;
         }
 
@@ -851,14 +851,14 @@ export default {
 
         // Set progress bar content based on status
         if (order?.status?.includes("DELIVERED")) {
-          progressBarContent = `< div class="progress-bar rounded-4 bg-green-1" style = "width: 100%" ></div > `;
-          progressBarActivity = `< p class="order-status-text-2 text-green-1" > ${order?.status}</p > `;
+          progressBarContent = `<div class="progress-bar rounded-4 bg-green-1" style = "width: 100%" ></div> `;
+          progressBarActivity = `<p class="order-status-text-2 text-green-1" > ${order?.status}</p> `;
         } else if (order?.status?.includes("PENDING") || order?.status.includes("RESCHEDULE")) {
-          progressBarContent = `< div class="progress-bar rounded-4 bg-blue-1" style = "width: 0%" ></div > `;
-          progressBarActivity = `< p class="order-status-text-2 text-blue-1" > ${order?.status}</p > `;
+          progressBarContent = `<div class="progress-bar rounded-4 bg-blue-1" style = "width: 0%" ></div> `;
+          progressBarActivity = `<p class="order-status-text-2 text-blue-1" > ${order?.status}</p > `;
         } else if (order?.status?.includes("IN_PROGRESS")) {
-          progressBarContent = `< div class="progress-bar rounded-4 bg-orange-1" style = "width: ${progressPercentage}%" ></div > `;
-          progressBarActivity = `< p class="order-status-text-2 text-orange-1" > ${order?.status}</p > `;
+          progressBarContent = `<div class="progress-bar rounded-4 bg-orange-1" style = "width: ${progressPercentage}%" ></div> `;
+          progressBarActivity = `<p class="order-status-text-2 text-orange-1" > ${order?.status}</p> `;
 
           // Add time remaining display for in-progress orders
           if (order.expectedDeliveryTime) {
@@ -873,8 +873,8 @@ export default {
             }
           }
         } else if (order?.status?.includes("CANCELLED")) {
-          progressBarContent = `< div class="progress-bar rounded-4 bg-red-1" style = "width: 100%" ></div > `;
-          progressBarActivity = `< p class="order-status-text-2 text-red-1" > ${order?.status}</p > `;
+          progressBarContent = `<div class="progress-bar rounded-4 bg-red-1" style = "width: 100%" ></div> `;
+          progressBarActivity = `<p class="order-status-text-2 text-red-1" > ${order?.status}</p> `;
         }
       }
 
@@ -899,7 +899,7 @@ export default {
       ]);
 
       let infoContent = `
-  < div class="map-popup" >
+  <div class="map-popup" >
     <div class="map-pop-header">
       <div class="map-pop-header-left">
         <div class="map-pop-dp-holder">
@@ -921,21 +921,21 @@ export default {
 
       if (order) {
         infoContent += `
-      < div class="map-pop-header-right" >
+      <div class="map-pop-header-right" >
         <a class="map-pop-link-1" id="view-order" title="View Order Details">
           <i class="fa-solid fa-up-right-from-square"></i>
         </a>
         <a class="text-link-2" title="Chat with Driver" id="view-chat">
           <img src="/images/chat-icon.png" width="18" height="18" alt="Chat" class="object-fit-cover w-100 h-100">
         </a>
-      </div > `;
+      </div> `;
       }
 
-      infoContent += `</div > `;
+      infoContent += `</div> `;
 
       if (order) {
         infoContent += `
-  < div class="map-pop-body my-2" >
+  <div class="map-pop-body my-2" >
         <div class="order-status-bar d-flex justify-content-between">
           <p class="order-status-text-1">${etaDisplay}</p>
           ${progressBarActivity}
@@ -944,11 +944,11 @@ export default {
           ${progressBarContent}
         </div>
         <p class="order-status-text-1 opacity-75 mt-1">${order?.destination}-#${order?.orderId}</p>
-      </div > `;
+      </div> `;
       }
 
       infoContent += `
-  < div class="map-pop-footer py-2 border-top" >
+  <div class="map-pop-footer py-2 border-top" >
       <p class="map-pop-text-2">
         <img src="/images/solar_box-linear.svg" width="18" alt="Orders" class="me-1">
         Total Orders (${total?.total || 0})
@@ -971,13 +971,13 @@ export default {
         </p>
       </div>
     </div >
-  </div > `;
+  </div> `;
 
       return infoContent;
     },
     iconSelector(status, bearing) {
       if (status) {
-        if (status?.includes("IN_PROGRESS")) return `< svg width = "50" height = "50" viewBox = "0 0 39 39" fill = "none" xmlns = "http://www.w3.org/2000/svg" >
+        if (status?.includes("IN_PROGRESS")) return `<svg width = "50" height = "50" viewBox = "0 0 39 39" fill = "none" xmlns = "http://www.w3.org/2000/svg" >
   <g transform="rotate(${bearing}, 15, 20)">
     <path d="M22.8391 7.64011C22.6949 6.69824 21.8475 5.9092 20.6769 5.63486C19.3501 5.32385 17.3934 5 14.9994 5C12.6053 5 10.6486 5.32385 9.32178 5.63486C8.1512 5.9092 7.30382 6.69824 7.15962 7.64011C6.86972 9.53436 6.43066 13.1765 6.43066 17.858C6.43066 23.1671 7.17359 29.7211 7.53055 32.5637C7.64015 33.4364 8.49032 34.1449 9.60589 34.2876C10.9097 34.4544 12.8011 34.6293 14.9992 34.6293C17.197 34.6293 19.0886 34.4543 20.3924 34.2876C21.5078 34.1449 22.3581 33.4362 22.4678 32.5637C22.8247 29.7209 23.5676 23.1671 23.5676 17.858C23.5679 13.1763 23.1288 9.53419 22.8391 7.64011Z" fill="#FFA400" />
     <path d="M22.5857 8.03508C22.4462 7.1237 21.6264 6.36034 20.4936 6.09483C19.2098 5.79398 17.3167 5.48047 15.0002 5.48047C12.6837 5.48047 10.7906 5.79382 9.5068 6.09483C8.37403 6.36034 7.55417 7.1237 7.4147 8.03508C7.13424 9.86782 8.5941 12.5298 8.5941 17.0596C8.5941 22.1967 8.8666 26.3975 9.21195 29.148C9.3179 29.9924 8.70262 33.6805 9.78188 33.8185C11.0434 33.9799 12.8735 34.1492 15.0002 34.1492C17.1269 34.1492 18.957 33.9799 20.2185 33.8185C21.2978 33.6805 20.6823 29.9924 20.7885 29.148C21.1338 26.3974 21.4063 22.1965 21.4063 17.0596C21.4063 12.5298 22.866 9.86782 22.5857 8.03508Z" fill="#FFE04A" />
@@ -994,9 +994,9 @@ export default {
     <path d="M22.6201 28.5437C22.2407 30.9124 21.8174 32.4843 21.8174 32.4843C21.8174 32.4843 21.8311 30.7781 21.8537 28.5146C22.1088 28.5278 22.3643 28.5372 22.6201 28.5437Z" fill="#45474A" />
     <path d="M21.9238 22.5001C21.9546 20.2748 21.9894 18.3723 22.0242 17.6986C22.1271 15.702 22.8479 12.188 22.8479 12.188C22.8479 12.188 23.2083 15.8988 23.2083 21.6119C23.2083 21.6199 23.2083 21.6279 23.2083 21.6359C22.7968 21.9382 22.367 22.2254 21.9238 22.5001Z" fill="#45474A" />
   </g>
-</svg >
+</svg>
   `;
-        else if (status?.includes("CANCELLED")) return `< svg width = "50" height = "50" viewBox = "0 0 39 39" fill = "none" xmlns = "http://www.w3.org/2000/svg" >
+        else if (status?.includes("CANCELLED")) return `<svg width = "50" height = "50" viewBox = "0 0 39 39" fill = "none" xmlns = "http://www.w3.org/2000/svg" >
   <g transform="rotate(${bearing}, 15, 20)">
     <path
       d="M22.8391 7.64011C22.6949 6.69824 21.8475 5.9092 20.6769 5.63486C19.3501 5.32385 17.3934 5 14.9994 5C12.6053 5 10.6486 5.32385 9.32178 5.63486C8.1512 5.9092 7.30382 6.69824 7.15962 7.64011C6.86972 9.53436 6.43066 13.1765 6.43066 17.858C6.43066 23.1671 7.17359 29.7211 7.53055 32.5637C7.64015 33.4364 8.49032 34.1449 9.60589 34.2876C10.9097 34.4544 12.8011 34.6293 14.9992 34.6293C17.197 34.6293 19.0886 34.4543 20.3924 34.2876C21.5078 34.1449 22.3581 33.4362 22.4678 32.5637C22.8247 29.7209 23.5676 23.1671 23.5676 17.858C23.5679 13.1763 23.1288 9.53419 22.8391 7.64011Z"
@@ -1041,9 +1041,9 @@ export default {
       d="M21.9238 22.5001C21.9546 20.2748 21.9894 18.3723 22.0242 17.6986C22.1271 15.702 22.8479 12.188 22.8479 12.188C22.8479 12.188 23.2083 15.8988 23.2083 21.6119C23.2083 21.6199 23.2083 21.6279 23.2083 21.6359C22.7968 21.9382 22.367 22.2254 21.9238 22.5001Z"
       fill="#45474A" />
   </g>
-</svg >
+</svg>
   `;
-        else if (status?.includes("DELIVERED")) return `< svg width = "50" height = "50" viewBox = "0 0 39 39" fill = "none" xmlns = "http://www.w3.org/2000/svg" >
+        else if (status?.includes("DELIVERED")) return `<svg width = "50" height = "50" viewBox = "0 0 39 39" fill = "none" xmlns = "http://www.w3.org/2000/svg" >
   <g transform="rotate(${bearing}, 15, 20)">
     <path
       d="M22.8391 7.64011C22.6949 6.69824 21.8475 5.9092 20.6769 5.63486C19.3501 5.32385 17.3934 5 14.9994 5C12.6053 5 10.6486 5.32385 9.32178 5.63486C8.1512 5.9092 7.30382 6.69824 7.15962 7.64011C6.86972 9.53436 6.43066 13.1765 6.43066 17.858C6.43066 23.1671 7.17359 29.7211 7.53055 32.5637C7.64015 33.4364 8.49032 34.1449 9.60589 34.2876C10.9097 34.4544 12.8011 34.6293 14.9992 34.6293C17.197 34.6293 19.0886 34.4543 20.3924 34.2876C21.5078 34.1449 22.3581 33.4362 22.4678 32.5637C22.8247 29.7209 23.5676 23.1671 23.5676 17.858C23.5679 13.1763 23.1288 9.53419 22.8391 7.64011Z"
@@ -1088,11 +1088,11 @@ export default {
       d="M21.9238 22.5001C21.9546 20.2748 21.9894 18.3723 22.0242 17.6986C22.1271 15.702 22.8479 12.188 22.8479 12.188C22.8479 12.188 23.2083 15.8988 23.2083 21.6119C23.2083 21.6199 23.2083 21.6279 23.2083 21.6359C22.7968 21.9382 22.367 22.2254 21.9238 22.5001Z"
       fill="#45474A" />
   </g>
-</svg >
+</svg>
   `;
         else return "car-icon-pending.svg";
       }
-      return `< svg width = "50" height = "50" viewBox = "0 0 39 39" fill = "none" xmlns = "http://www.w3.org/2000/svg" >
+      return `<svg width = "50" height = "50" viewBox = "0 0 39 39" fill = "none" xmlns = "http://www.w3.org/2000/svg" >
   <g transform="rotate(${bearing}, 15, 20)">
     <path
       d="M22.8391 7.64011C22.6949 6.69824 21.8475 5.9092 20.6769 5.63486C19.3501 5.32385 17.3934 5 14.9994 5C12.6053 5 10.6486 5.32385 9.32178 5.63486C8.1512 5.9092 7.30382 6.69824 7.15962 7.64011C6.86972 9.53436 6.43066 13.1765 6.43066 17.858C6.43066 23.1671 7.17359 29.7211 7.53055 32.5637C7.64015 33.4364 8.49032 34.1449 9.60589 34.2876C10.9097 34.4544 12.8011 34.6293 14.9992 34.6293C17.197 34.6293 19.0886 34.4543 20.3924 34.2876C21.5078 34.1449 22.3581 33.4362 22.4678 32.5637C22.8247 29.7209 23.5676 23.1671 23.5676 17.858C23.5679 13.1763 23.1288 9.53419 22.8391 7.64011Z"
@@ -1137,7 +1137,7 @@ export default {
       d="M21.9238 22.5001C21.9546 20.2748 21.9894 18.3723 22.0242 17.6986C22.1271 15.702 22.8479 12.188 22.8479 12.188C22.8479 12.188 23.2083 15.8988 23.2083 21.6119C23.2083 21.6199 23.2083 21.6279 23.2083 21.6359C22.7968 21.9382 22.367 22.2254 21.9238 22.5001Z"
       fill="#45474A" />
   </g>
-</svg > `;
+</svg> `;
     },
     async updateMap(load) {
       if (load) await this.getData();
