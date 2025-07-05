@@ -330,7 +330,6 @@ export default {
           lng: point.destinationLocation.coordinates[0],
         };
         if (!pointOnMap) {
-          console.log("Point not in map: ", pointOnMap)
           const infoWindow = new google.maps.InfoWindow({
             content: newContent,
           });
@@ -386,7 +385,6 @@ export default {
                   this.activeInfoWindow = null;
                 }
               });
-              console.log(end)
               // Allow clicks on popup elements to work
               popupElement.addEventListener("click", (event) => {
                 event.stopPropagation(); // Ensure the map doesn't handle the click
@@ -408,9 +406,7 @@ export default {
             status: point.status,
             items: [point],
           });
-          console.log("pointKey: ", this.markers.get(pointKey))
         } else {
-          console.log("Point on map: ", pointOnMap)
           this.updateOrAddItem(pointOnMap.items, point);
           pointOnMap.infoWindow.setContent(newContent);
           this.updateMarkerColor(point.status, pointOnMap.marker);
@@ -420,9 +416,9 @@ export default {
               color: this.whiteColor,
             });
         }
-        this.drawPathOnMap(point._id, point.status, point.destinationLocation.coordinates);
+        this.drawPathOnMap(point._id, point.status, point.driverPointHistory.map((coordinates) => ({ lat: coordinates[1], lng: coordinates[0] })));
       });
-    },
+    },  
     drawPostalCodeArea(areaCode) {
       this.geocoder.geocode({ address: areaCode }, (results, status) => {
         if (status === "OK" && results.length > 0) {
@@ -622,6 +618,7 @@ export default {
             driver?.activeDriverOrder?.status || 'NO_ORDER',
             mapHasRoute.directionsRenderer
           );
+          mapHasRoute.directionsRenderer.setDirections(response); // ✅ update the polyline
         } else {
           var infoWindow = new google.maps.InfoWindow({
             content: infoContent,
@@ -1198,7 +1195,6 @@ export default {
 
           markerInfo = this.markers.get(item.driver._id);
         }
-
         if (item.order) {
           this.calculateAndDisplayRoute(
             {
