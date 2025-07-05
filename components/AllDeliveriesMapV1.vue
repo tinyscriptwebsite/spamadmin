@@ -312,9 +312,7 @@ export default {
     },
     afterReceiveNewPoints(newPoints) {
       newPoints.forEach((point) => {
-        console.log(point._id)
         let pointKey = `p_${point.destinationLocation.coordinates[1]}_${point.destinationLocation.coordinates[0]}`;
-        console.log(pointKey)
         const pointOnMap = this.markers.get(pointKey);
 
         const newContent = this.pointBoxInformation({
@@ -332,12 +330,14 @@ export default {
           lng: point.destinationLocation.coordinates[0],
         };
         if (!pointOnMap) {
+          console.log("Point not in map: ", pointOnMap)
           const infoWindow = new google.maps.InfoWindow({
             content: newContent,
           });
           const end = new google.maps.Marker({
             position: latLng,
             map: this.map,
+            zIndex: 9999,
             label: {
               text: `#${point?.orderId}`,
               color: this.whiteColor,
@@ -386,7 +386,7 @@ export default {
                   this.activeInfoWindow = null;
                 }
               });
-
+              console.log(end)
               // Allow clicks on popup elements to work
               popupElement.addEventListener("click", (event) => {
                 event.stopPropagation(); // Ensure the map doesn't handle the click
@@ -408,7 +408,9 @@ export default {
             status: point.status,
             items: [point],
           });
+          console.log("pointKey: ", this.markers.get(pointKey))
         } else {
+          console.log("Point on map: ", pointOnMap)
           this.updateOrAddItem(pointOnMap.items, point);
           pointOnMap.infoWindow.setContent(newContent);
           this.updateMarkerColor(point.status, pointOnMap.marker);
