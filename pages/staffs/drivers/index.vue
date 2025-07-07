@@ -336,7 +336,8 @@ export default {
       query: "",
       loading: false,
       search: "",
-      list: [],
+      paymentList: [],
+      paymentAllList: [],
       orderlist: [],
       orderAllList: [],
       customerList: [],
@@ -479,15 +480,19 @@ export default {
     },
 
 
-    getData: async function () {
+    async getData() {
       if (process.client) {
         try {
-          const { data } = await this.$axios.get(
-            `/api/v1/customer/driver?page=${this.page}&limit=${this.limit}&deleted=false${this.query}&createdAt[gte]=${this.start}&createdAt[lte]=${this.end}`
-          );
-          this.orderAllList = data?.data.orderDocs || []
-          this.customerAllList = data?.data.customerDocs || []
-          this.list = data.data?.customerDocs;
+          // const { data } = await this.$axios.get(
+          const [driverData, paymentData] = await Promise.all([
+            this.$axios.get(`/api/v1/customer/driver?page=${this.page}&limit=${this.limit}&deleted=false${this.query}&createdAt[gte]=${this.start}&createdAt[lte]=${this.end}`),
+            this.$axios.get(
+              `/api/v1/payment?page=${this.page}&limit=${this.limit}${this.query}&createdAt[gte]=${this.start}&createdAt[lte]=${this.end}`
+            ),
+          ]);
+          this.orderAllList = driverData?.data?.data?.orderDocs || []
+          this.customerAllList = driverData?.data?.data?.customerDocs || []
+          this.paymentAllList = paymentData?.data?.data || []
           // Filter to show only orders within original selected range
           const originalStart = new Date(this.originalStart);
           const originalEnd = new Date(this.originalEnd);
@@ -502,6 +507,10 @@ export default {
             const createdAt = new Date(order.createdAt);
             return createdAt >= originalStart && createdAt <= originalEnd;
           })
+          this.paymentList = this.paymentAllList.filter(payment => {
+            const createdAt = new Date(payment.createdAt);
+            return createdAt >= originalStart && createdAt <= originalEnd;
+          });
           // Filter data for the previous same-sized range
           const previousStart = new Date(originalStart);
           previousStart.setDate(originalStart.getDate() - (originalEnd - originalStart) / (1000 * 60 * 60 * 24));
@@ -561,8 +570,7 @@ export default {
           const dateWiseUnpaidCollection = groupArrayByDate(this.orderlist);
           const dateWiseRecieveCollection = groupArrayByDate(this.orderlist);
           const dateWiseRollOver = groupArrayByDate(this.orderlist);
-          const dateWiseTotalSalary = groupArrayByDate(this.customerList);
-
+          const dateWiseTotalSalary = groupArrayByDate(this.paymentList);
           this.state = {
             totalSalary: {
               value: Salary,
@@ -570,27 +578,46 @@ export default {
               timeline: dateWiseTotalSalary.map((dateWiseOrder) => {
                 const paidDetails = [];
                 const unpaidDetails = [];
+                const paidAmounts = {}; // Track total paid per customer
+                const customerSalaries = {}; // Track salaries per customer
                 let paidTotal = 0;
                 let unpaidTotal = 0;
+
+                // First pass: Calculate total paid per customer and collect salaries
                 dateWiseOrder.orders.forEach((order) => {
-                  const unpaidAmount = (order.salary || 0) - (order.paidSalary || 0);
-                  if (order.paidSalary && order.paidSalary > 0) {
+                  const customerName = order.customer?.fullName;
+                  const salary = order.customer?.salary || 0;
+                  const amount = order.amount || 0;
+
+                  customerSalaries[customerName] = salary; // Store salary
+
+                  if (amount > 0) {
                     paidDetails.push({
-                      first: `${order.fullName} - paid by ${order?.creator?.fullName} at ${moment(order.createdAt).format("hh:mma")}`,
-                      second: `$${order.paidSalary}`,
+                      first: `${customerName} - paid by ${order?.creator?.fullName} at ${moment(order.createdAt).format("hh:mma")}`,
+                      second: `$${amount}`,
                       status: 'Paid',
                     });
-                    paidTotal += order.paidSalary || 0;
-                  }
 
-                  if (unpaidAmount > 0) {
+                    // Accumulate paid amount per customer
+                    paidAmounts[customerName] = (paidAmounts[customerName] || 0) + amount;
+                    paidTotal += amount;
+                  }
+                });
+
+                // Second pass: Calculate unpaid amounts (only once per customer)
+                Object.keys(customerSalaries).forEach(customerName => {
+                  const salary = customerSalaries[customerName];
+                  const paid = paidAmounts[customerName] || 0;
+                  const unpaid = salary - paid;
+
+                  if (unpaid > 0) {
                     unpaidDetails.push({
-                      first: ` ${order.fullName} - payment pending `,
-                      second: `$${order.salary}`,
+                      first: `${customerName} - payment pending`,
+                      second: `$${unpaid}`,
                       status: 'Unpaid',
                     });
+                    unpaidTotal += unpaid;
                   }
-                  unpaidTotal += order.salary || 0;
                 });
 
                 return {
