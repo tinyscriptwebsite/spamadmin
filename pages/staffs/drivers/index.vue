@@ -187,7 +187,7 @@
           :mobile-breakpoint="0" class="elevation-0" :search="search" :page.sync="page" :loading="loading"
           item-key="_id" @page-count="pageCount = $event">
           <template #[`item.delivered`]="{ item }"> {{ item.delivered }} gm </template>
-          <template #[`item.revenue`]="{ item }"> ${{ item.revenue }} </template>
+          <template #[`item.revenue`]="{ item }"> ${{ item.collected }} </template>
           <template #[`item.paidCollection`]="{ item }">
             ${{ item.paidCollection }}
           </template>

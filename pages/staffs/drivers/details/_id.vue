@@ -1469,12 +1469,12 @@ export default {
       const { current: currentOrders, all: allOrders, prev: previousOrders } = order;
       const { current: currentHistory, all: allHistory, prev: previousHistory } = history
       this.orderlist = currentOrders
-      const ReceivableStatus = filterByStatuse(deliveredStatuses, currentOrders);
+      const ReceivableStatus = filterByStatuse([...pendingStatuses, ...inProgressStatuses], currentOrders);
       const orderDeliverd = filterByStatuse(deliveredStatuses, currentOrders);
       const Receivable = sumByKey("receivedAmount", ReceivableStatus)
-
       const Deliveries = orderDeliverd.filter((order) => order.status.includes("DELIVERED")).length
       const unpaidCollection = sumByKey("unpaidCollection", currentOrders)
+      console.log(currentOrders, unpaidCollection)
       const paidCollection = sumByKey("paidCollection", currentOrders)
       const recieveCollection = unpaidCollection + paidCollection
       const startDate = new Date(this.originalStart);
@@ -1512,7 +1512,7 @@ export default {
         0
       )
 
-      const preReceivableStatus = filterByStatuse(deliveredStatuses, previousOrders);
+      const preReceivableStatus = filterByStatuse([...pendingStatuses, ...inProgressStatuses], previousOrders);
       const preOrderDeliverd = filterByStatuse(deliveredStatuses, previousOrders);
       const preReceivable = sumByKey("receivedAmount", preReceivableStatus)
       const preDeliveries = preOrderDeliverd.filter((order) => order.status.includes("DELIVERED")).length
@@ -1574,12 +1574,6 @@ export default {
 
         return totalMinutes;
       }
-
-      function sumByKey(key, list) {
-        return list.reduce((total, item) => {
-          return total + parseFormattedTime(item[key] || "0m");
-        }, 0);
-      }
       const formatTime = (totalMinutes) => {
         const days = Math.floor(totalMinutes / (24 * 60));
         const hours = Math.floor((totalMinutes % (24 * 60)) / 60);
@@ -1616,7 +1610,7 @@ export default {
               first: day.date,
               second: `$${day.orders.reduce((sum, order) => sum + (order.receivedAmount || 0), 0)}`,
               details: day.orders.map(order => ({
-                first: `#${order.orderId} - ${order.product?.name || "NA"} deliverd to ${order.client.fullName}- at ${moment(order.createdAt).format("hh:mma")}`,
+                first: `#${order.orderId} - ${productName(order.product) || "NA"} deliverd to ${order.client.fullName}- at ${moment(order.createdAt).format("hh:mma")}`,
                 second: `$${order.receivedAmount || 0}`
               }))
             }))
@@ -1653,7 +1647,7 @@ export default {
             return {
               first: dateWiseOrder.date,
               second: `$${dateWiseOrder.orders.reduce(
-                (total, order) => total + (order.unpaidCollection || 0) + (order.paidCollection || 0),
+                (total, order) => total + order.receivedAmount,
                 0
               )}`,
               details: dateWiseOrder.orders.map((order) => {
