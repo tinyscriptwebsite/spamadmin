@@ -558,64 +558,6 @@ export default {
         this.loading = false;
       }
     },
-    // async getData() {
-    //   this.list = [];
-    //   this.renderTable += 1;
-    //   this.loading = true;
-
-    //   const dispatcherURL = `/api/v1/customer/dispatcher?page=${this.page}&limit=${this.limit}&deleted=false${this.query}&createdAt[gte]=${this.start}&createdAt[lte]=${this.end}`;
-    //   const orderURL = `/api/v1/order?page=${this.page}&limit=${this.limit}&deleted=false${this.query}&createdAt[gte]=${this.start}&createdAt[lte]=${this.end}`;
-    //   const inventoryURL = `/api/v1/inventory?page=${this.page}&limit=${this.limit}&deleted=false${this.query}&createdAt[gte]=${this.start}&createdAt[lte]=${this.end}`;
-
-    //   try {
-    //     const [dispatcherRes, orderRes, inventoryRes] = await Promise.all([
-    //       this.$axios.get(dispatcherURL),
-    //       this.$axios.get(orderURL),
-    //       this.$axios.get(inventoryURL),
-    //     ]);
-
-    //     const dispatcherData = dispatcherRes.data.status ? dispatcherRes.data.data : [];
-    //     const orderData = orderRes.data.status ? orderRes.data.data : [];
-    //     const inventoryData = inventoryRes.data.status ? inventoryRes.data.data : [];
-
-    //     this.list = dispatcherData;
-    //     this.orderList = orderData;
-    //     this.inventoryList = inventoryData;
-
-    //     // Optional: emit or use these elsewhere
-    //     // this.$emit("orderList", orderData);
-    //     // this.$emit("inventoryList", inventoryData);
-
-    //   } catch (e) {
-    //     const errMsg = e?.response?.data?.message || "Something went wrong";
-    //     this.$root.Notification.error(errMsg);
-    //   } finally {
-    //     this.loading = false;
-    //   }
-    // }
-
-    // getData() {
-    //   this.list = [];
-    //   this.renderTable += 1;
-    //   this.loading = true;
-    //   this.$axios({
-    //     url: `/api/v1/customer/dispatcher?page=${this.page}&limit=${this.limit}&deleted=false${this.query}&createdAt[gte]=${this.start}&createdAt[lte]=${this.end}`,
-    //     method: "get",
-    //   })
-    //     .then((response) => {
-    //       this.loading = false;
-    //       if (response.data.status) {
-    //         this.list = response.data.data;
-
-    //       } else if (response.data.message)
-    //         this.$root.Notification.error(response.data.message);
-    //     })
-    //     .catch((e) => {
-    //       this.loading = false;
-    //       if (e?.response?.data?.message)
-    //         this.$root.Notification.error(e.response.data.message);
-    //     });
-    // },
   },
 };
 </script>
