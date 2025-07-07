@@ -110,26 +110,50 @@ export default {
         });
 
         if (data.status) {
+          const getDatesBetween = (startDate, endDate) => {
+            const dates = [];
+            let current = moment(startDate).startOf("day");
+            const end = moment(endDate).endOf("day");
+
+            while (current <= end) {
+              dates.push(current.format("YYYY-MM-DD"));
+              current = current.add(1, "days");
+            }
+            return dates;
+          };
+
+          const categories = getDatesBetween(this.originalStart, this.originalEnd);
+          this.options.xaxis.categories = categories.map((d) =>
+            moment(d).format("DD")
+          );
+
+          // Step 1: Group data by date
+          const grouped = {};
+          data.data.forEach((item) => {
+            const date = moment(item._id).format("YYYY-MM-DD");
+            if (!grouped[date]) {
+              grouped[date] = { online: 0, offline: 0 };
+            }
+            grouped[date].online += item.online || 0;
+            grouped[date].offline += item.offline || 0;
+          });
+
           let totalOnline = 0;
           let totalOffline = 0;
 
-          // Step 1: Push only Online data and build categories
-          data.data.forEach((item) => {
-            this.series[0].data.push(item.online);
-            totalOnline += item.online;
-            this.options.xaxis.categories.push(daysOfWeek[item._id - 1]);
-          });
-
-          // Step 2: Push only Offline data
-          data.data.forEach((item) => {
-            this.series[1].data.push(item.offline);
-            totalOffline += item.offline;
+          // Step 2: Fill series aligned with x-axis dates
+          categories.forEach((date) => {
+            const entry = grouped[date] || { online: 0, offline: 0 };
+            this.series[0].data.push(entry.online);
+            this.series[1].data.push(entry.offline);
+            totalOnline += entry.online;
+            totalOffline += entry.offline;
           });
 
           this.totalOnline = totalOnline;
           this.totalOffline = totalOffline;
 
-          // Update legend formatter AFTER totals are set
+          // Update legend
           this.options.legend.formatter = (seriesName, opts) => {
             const values = [this.totalOnline, this.totalOffline];
             return `${seriesName} (${values[opts.seriesIndex]})`;
@@ -146,6 +170,7 @@ export default {
           this.$root.Notification.error(e.response.data.message);
       }
     }
+
   },
 };
 </script>
