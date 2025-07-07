@@ -4,19 +4,18 @@
     <div v-else-if="data" class="mcph-right">
       <p class="mcph-right-text-1">
         <!-- <a class="di-opener">#{{ data?.orderId }}</a> -->
-        <order-information
-          :orderId="data._id"
-          :text="data.orderId"
-          @update="afterUpdate"
-        />
+        <order-information :orderId="data._id" :text="data.orderId" @update="afterUpdate" />
         <span class="text-orange-1 ms-1">{{ data?.status?.replaceAll("_", " ") }}</span>
       </p>
-      <p class="mcph-right-text-1 opacity-75">ETA: {{ data?.ETA || "-" }}</p>
+      <p class="mcph-right-text-1 opacity-75">ETA: {{ formatTime(data?.expectedDeliveryTime) || "-" }}</p>
     </div>
   </div>
 </template>
 
 <script>
+import { formatTime } from '~/utils/utils';
+
+
 export default {
   props: {
     orderId: {
@@ -26,6 +25,7 @@ export default {
   },
   data() {
     return {
+      formatTime,
       loading: false,
       data: undefined,
     };

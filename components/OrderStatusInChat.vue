@@ -3,48 +3,26 @@
     <v-progress-circular v-if="loading" indeterminate color="amber" />
     <div v-else class="chat-order-infos pb-3 mb-3 border-bottom">
       <div class="order-status-bar d-flex justify-content-between">
-        <p class="order-status-text-1">ETA: {{ data?.ETA }}</p>
-        <p
-          :class="{
-            'order-status-text-2': true,
-            'blue--text': data?.status?.includes('PENDING'),
-            'orange--text': data?.status?.includes('PROGRESS'),
-            'green--text': data?.status?.includes('DELIVERED'),
-            'red--text': data?.status?.includes('CANCELLED'),
-          }"
-        >
+        <p class="order-status-text-1">ETA: {{ formatTime(data?.expectedDeliveryTime) }}</p>
+        <p :class="{
+          'order-status-text-2': true,
+          'blue--text': data?.status?.includes('PENDING'),
+          'orange--text': data?.status?.includes('PROGRESS'),
+          'green--text': data?.status?.includes('DELIVERED'),
+          'red--text': data?.status?.includes('CANCELLED'),
+        }">
           {{ data?.status?.replaceAll("_", " ") }}
         </p>
       </div>
-      <div
-        class="progress rounded-4 mt-1"
-        role="progressbar"
-        aria-label="Driver Name 1"
-        aria-valuenow="25"
-        aria-valuemin="0"
-        aria-valuemax="100"
-        style="height: 8px"
-      >
-        <div
-          v-if="data?.status?.includes('PENDING')"
-          class="progress-bar rounded-4"
-          style="width: 10%"
-        ></div>
-        <div
-          v-else-if="data?.status?.includes('PROGRESS')"
-          class="progress-bar rounded-4 bg-orange-1"
-          style="width: 70%"
-        ></div>
-        <div
-          v-else-if="data?.status?.includes('DELIVERED')"
-          class="progress-bar rounded-4 bg-green-1"
-          style="width: 100%"
-        ></div>
-        <div
-          v-else-if="data?.status?.includes('CANCELLED')"
-          class="progress-bar rounded-4 bg-red-1"
-          style="width: 100%"
-        ></div>
+      <div class="progress rounded-4 mt-1" role="progressbar" aria-label="Driver Name 1" aria-valuenow="25"
+        aria-valuemin="0" aria-valuemax="100" style="height: 8px">
+        <div v-if="data?.status?.includes('PENDING')" class="progress-bar rounded-4" style="width: 10%"></div>
+        <div v-else-if="data?.status?.includes('PROGRESS')" class="progress-bar rounded-4 bg-orange-1"
+          style="width: 70%"></div>
+        <div v-else-if="data?.status?.includes('DELIVERED')" class="progress-bar rounded-4 bg-green-1"
+          style="width: 100%"></div>
+        <div v-else-if="data?.status?.includes('CANCELLED')" class="progress-bar rounded-4 bg-red-1"
+          style="width: 100%"></div>
       </div>
       <p class="order-status-text-1 opacity-50 mt-1">
         {{ data?.address }}
@@ -86,6 +64,8 @@
 </template>
 
 <script>
+import { formatTime } from '~/utils/utils';
+
 export default {
   props: {
     orderId: {
@@ -95,6 +75,7 @@ export default {
   },
   data() {
     return {
+      formatTime,
       loading: false,
       data: undefined,
     };
