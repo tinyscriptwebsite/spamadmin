@@ -365,12 +365,6 @@ export default {
       const totalSteps = item?.timeline?.length || 1;
       return (index / totalSteps) * 100;
     },
-    formatTime(time, format) {
-      if (format) {
-        return moment(time).format(format);
-      }
-      return moment(time).format("hh:mm:ss A");
-    },
     formatTimeRemaining(minutes) {
       if (minutes <= 0) return '0m';
 

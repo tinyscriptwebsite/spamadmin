@@ -1,7 +1,7 @@
 const isDev = true;
 // const isDev = false;
 
-export const _API_ADDRESS = isDev
+export const _API_ADDRESS = !isDev
   ? "http://localhost:7010"
   : "https://api.spamadmin.cloud";
 
@@ -14,6 +14,6 @@ export const googleAPIKey = "AIzaSyBoobvW3DjKS-BszqdrBsNi3YQ2B-UMcCQ";
 
 export const server = isDev
   ? {
-    port: 4555,
-  }
+      port: 4555,
+    }
   : {};

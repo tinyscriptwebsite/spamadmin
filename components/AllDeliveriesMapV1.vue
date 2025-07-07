@@ -191,6 +191,10 @@ export default {
       drivers: [],
     };
   },
+  mounted() {
+
+    this.toggleOnlineMarkers(true)
+  },
   watch: {
     showMarkerInfoInDialog(newVal) {
       if (newVal) {
@@ -314,7 +318,6 @@ export default {
       newPoints.forEach((point) => {
         let pointKey = `p_${point.destinationLocation.coordinates[1]}_${point.destinationLocation.coordinates[0]}`;
         const pointOnMap = this.markers.get(pointKey);
-
         const newContent = this.pointBoxInformation({
           distance: "-",
           driverName: point?.driver?.fullName,
@@ -418,6 +421,7 @@ export default {
         }
         this.drawPathOnMap(point._id, point.status, point.driverPointHistory);
       });
+      this.toggleOnlineMarkers(true)
     },
     drawPostalCodeArea(areaCode) {
       this.geocoder.geocode({ address: areaCode }, (results, status) => {
@@ -494,6 +498,16 @@ export default {
         lat: position.lat,
         lng: position.lng,
       };
+    },
+    removeDirection(driverId) {
+      const routeKey = `driver_${driverId}`;
+      const direction = this.directions.get(routeKey);
+
+      if (direction) {
+        direction.directionsRenderer.setMap(null);
+        direction.marker?.setMap(null);
+        this.directions.delete(routeKey);
+      }
     },
     async updateDirectionsOnMap(newVal) {
       const newValue = newVal ? this.map : null;
@@ -583,7 +597,7 @@ export default {
         });
 
         // Create a unique key for each driver's route
-        const routeKey = `driver_${driver._id} `;
+        const routeKey = `driver_${driver._id}`;
 
         let mapHasRoute = this.directions.get(routeKey);
         let infoContent = "";
@@ -637,9 +651,12 @@ export default {
           directionsRenderer.setDirections(response);
 
           var end;
+          console.log(driver.activeDriverOrder)
+          console.log(this.markers)
           let destinationMarkerInfo = this.markers.get(
-            `p_${driver.activeDriverOrder?.destinationLocation.coordinates[1]}_${point.destinationLocation.coordinates[0]} `
+            `p_${driver.activeDriverOrder?.destinationLocation.coordinates[1]}_${driver.activeDriverOrder.destinationLocation.coordinates[0]}`
           );
+          console.log(destinationMarkerInfo)
           if (destinationMarkerInfo) {
             end = destinationMarkerInfo.marker;
           } else {
@@ -745,7 +762,6 @@ export default {
         fullscreenControl: true,
       });
       this.geocoder = new google.maps.Geocoder();
-      // this.map.setCenter(newVal);
       this.bounds = new google.maps.LatLngBounds();
       this.directionsService = new google.maps.DirectionsService();
 
@@ -768,35 +784,42 @@ export default {
       this.showOnlineMarkers = onlineIsActive;
       let bounds = new google.maps.LatLngBounds();
       let useBounds = false;
+
       this.markers.forEach((markerInfo) => {
-        if (markerInfo.type === "driver" && (this.driver === "" || this.driver === null || this.driver === undefined)) {
+        // Skip if not a driver marker
+        if (markerInfo.type !== "driver") return;
+
+        const isDriverSpecific = this.driver && this.driver !== "" && this.driver !== null;
+        const isTargetDriver = isDriverSpecific && markerInfo.driver._id === this.driver;
+
+        // Show/hide logic
+        if (isDriverSpecific) {
+          // For specific driver view
+          if (onlineIsActive && markerInfo.isOnline && isTargetDriver) {
+            markerInfo.marker.setMap(this.map);
+            bounds.extend(markerInfo.marker.getPosition());
+            useBounds = true;
+          } else if (!onlineIsActive && markerInfo.isOnline) {
+            markerInfo.marker.setMap(null);
+          }
+        } else {
+          // For all drivers view (default)
           if (onlineIsActive) {
+            // Show online markers
             if (markerInfo.isOnline) {
               markerInfo.marker.setMap(this.map);
-              bounds.extend({
-                lat: markerInfo.marker.getPosition().lat(),
-                lng: markerInfo.marker.getPosition().lng(),
-              });
-              if (!useBounds) useBounds = true;
+              bounds.extend(markerInfo.marker.getPosition());
+              useBounds = true;
             }
           } else {
-            if (markerInfo.isOnline) markerInfo.marker.setMap(null);
-          }
-        } else if (markerInfo.type === "driver" && this.driver !== "" && this.driver !== null && this.driver !== undefined) {
-          if (onlineIsActive) {
-            if (markerInfo.isOnline && markerInfo.driver._id === this.driver) {
-              markerInfo.marker.setMap(this.map);
-              bounds.extend({
-                lat: markerInfo.marker.getPosition().lat(),
-                lng: markerInfo.marker.getPosition().lng(),
-              });
-              if (!useBounds) useBounds = true;
+            // Hide online markers
+            if (markerInfo.isOnline) {
+              markerInfo.marker.setMap(null);
             }
-          } else {
-            if (markerInfo.isOnline) markerInfo.marker.setMap(null);
           }
         }
       });
+
       if (useBounds) this.map.fitBounds(bounds);
     },
     toggleOfflineMarkers(offlineIsActive) {
@@ -1088,7 +1111,52 @@ export default {
           </g>
 </svg>
           `;
-        else return "car-icon-pending.svg";
+        else return `<svg width = "50" height = "50" viewBox = "0 0 39 39" fill = "none" xmlns = "http://www.w3.org/2000/svg">
+          <g transform="rotate(${bearing}, 15, 20)">
+            <path
+              d="M22.8391 7.64011C22.6949 6.69824 21.8475 5.9092 20.6769 5.63486C19.3501 5.32385 17.3934 5 14.9994 5C12.6053 5 10.6486 5.32385 9.32178 5.63486C8.1512 5.9092 7.30382 6.69824 7.15962 7.64011C6.86972 9.53436 6.43066 13.1765 6.43066 17.858C6.43066 23.1671 7.17359 29.7211 7.53055 32.5637C7.64015 33.4364 8.49032 34.1449 9.60589 34.2876C10.9097 34.4544 12.8011 34.6293 14.9992 34.6293C17.197 34.6293 19.0886 34.4543 20.3924 34.2876C21.5078 34.1449 22.3581 33.4362 22.4678 32.5637C22.8247 29.7209 23.5676 23.1671 23.5676 17.858C23.5679 13.1763 23.1288 9.53419 22.8391 7.64011Z"
+              fill="#2e2e2e" />
+            <path
+              d="M22.5857 8.03508C22.4462 7.1237 21.6264 6.36034 20.4936 6.09483C19.2098 5.79398 17.3167 5.48047 15.0002 5.48047C12.6837 5.48047 10.7906 5.79382 9.5068 6.09483C8.37403 6.36034 7.55417 7.1237 7.4147 8.03508C7.13424 9.86782 8.5941 12.5298 8.5941 17.0596C8.5941 22.1967 8.8666 26.3975 9.21195 29.148C9.3179 29.9924 8.70262 33.6805 9.78188 33.8185C11.0434 33.9799 12.8735 34.1492 15.0002 34.1492C17.1269 34.1492 18.957 33.9799 20.2185 33.8185C21.2978 33.6805 20.6823 29.9924 20.7885 29.148C21.1338 26.3974 21.4063 22.1965 21.4063 17.0596C21.4063 12.5298 22.866 9.86782 22.5857 8.03508Z"
+              fill="#363333" />
+            <path
+              d="M6.79182 14.5034C6.79182 14.5034 5.58985 14.5293 5.05474 15.0789C4.91376 15.2238 5.06334 15.4291 5.29565 15.4078L6.79182 15.2705V14.5034Z"
+              fill="#2e2e2e" />
+            <path
+              d="M11.7034 5.38818C10.7742 5.50719 9.97236 5.66236 9.32249 5.81453C8.8426 5.92704 8.41838 6.12704 8.07324 6.38772C8.09645 6.45373 8.15577 6.51607 8.23872 6.5399C8.41838 6.59174 8.61566 6.52706 8.78888 6.46356C9.70588 6.12788 10.6229 5.7922 11.5399 5.45652C11.5945 5.43669 11.6512 5.41435 11.7034 5.38818Z"
+              fill="#E9E8D8" />
+            <path
+              d="M23.208 14.5034C23.208 14.5034 24.41 14.5293 24.9453 15.0789C25.0863 15.2238 24.9367 15.4291 24.7044 15.4078L23.2082 15.2705L23.208 14.5034Z"
+              fill="#2e2e2e" />
+            <path
+              d="M18.2969 5.38818C19.2261 5.50719 20.0279 5.66236 20.6778 5.81453C21.1577 5.92704 21.5819 6.12704 21.9271 6.38772C21.9038 6.45373 21.8445 6.51607 21.7616 6.5399C21.5819 6.59174 21.3846 6.52706 21.2114 6.46356C20.2944 6.12788 19.3774 5.7922 18.4604 5.45652C18.4058 5.43669 18.3491 5.41435 18.2969 5.38818Z"
+              fill="#E9E8D8" />
+            <path
+              d="M9.21191 29.1479V33.4376C9.21191 33.7861 9.53921 34.0812 9.98278 34.1362C11.7527 34.3555 15 34.39 15 34.39C15 34.39 18.2472 34.3555 20.0171 34.1362C20.4609 34.0812 20.788 33.786 20.788 33.4376V29.1479H9.21191Z"
+              fill="#45474A" />
+            <path
+              d="M15.0003 8.47412C10.3964 8.47412 7.77051 10.6704 7.77051 10.6704L8.59424 17.0595C8.59424 17.0595 11.3663 15.8716 15.0003 15.8716C18.6344 15.8716 21.4065 17.0595 21.4065 17.0595L22.2302 10.6704C22.2302 10.6704 19.6043 8.47412 15.0003 8.47412Z"
+              fill="#45474A" />
+            <path
+              d="M8.1411 28.0842C8.12542 26.5401 8.10629 24.7832 8.08458 23.1473C7.66466 22.9835 7.23549 22.833 6.80762 22.6812C6.865 24.6519 7.07152 26.5185 7.3077 28.0844H8.1411V28.0842Z"
+              fill="#45474A" />
+            <path
+              d="M7.37988 28.5437C7.75919 30.9124 8.18255 32.4843 8.18255 32.4843C8.18255 32.4843 8.1688 30.7781 8.14645 28.5146C7.89114 28.5278 7.63562 28.5372 7.37988 28.5437Z"
+              fill="#45474A" />
+            <path
+              d="M8.07648 22.5001C8.04575 20.2748 8.01094 18.3723 7.97612 17.6986C7.87318 15.702 7.15239 12.188 7.15239 12.188C7.15239 12.188 6.79199 15.8988 6.79199 21.6119C6.79199 21.6199 6.79199 21.6279 6.79199 21.6359C7.20354 21.9382 7.63335 22.2254 8.07648 22.5001Z"
+              fill="#45474A" />
+            <path
+              d="M21.8584 28.0842C21.8741 26.5401 21.8932 24.7832 21.9149 23.1473C22.3348 22.9835 22.764 22.833 23.1919 22.6812C23.1345 24.6519 22.928 26.5185 22.6918 28.0844H21.8584V28.0842Z"
+              fill="#45474A" />
+            <path
+              d="M22.6201 28.5437C22.2407 30.9124 21.8174 32.4843 21.8174 32.4843C21.8174 32.4843 21.8311 30.7781 21.8537 28.5146C22.1088 28.5278 22.3643 28.5372 22.6201 28.5437Z"
+              fill="#45474A" />
+            <path
+              d="M21.9238 22.5001C21.9546 20.2748 21.9894 18.3723 22.0242 17.6986C22.1271 15.702 22.8479 12.188 22.8479 12.188C22.8479 12.188 23.2083 15.8988 23.2083 21.6119C23.2083 21.6199 23.2083 21.6279 23.2083 21.6359C22.7968 21.9382 22.367 22.2254 21.9238 22.5001Z"
+              fill="#45474A" />
+          </g>
+</svg>`;
       }
       return `<svg width = "50" height = "50" viewBox = "0 0 39 39" fill = "none" xmlns = "http://www.w3.org/2000/svg">
           <g transform="rotate(${bearing}, 15, 20)">
@@ -1417,7 +1485,7 @@ export default {
         case "PENDING_ROLL_OVER":
         case "RESCHEDULE":
         case "RESCHEDULE_REQUEST":
-          color = this.redColor;
+          color = this.blueColor;
           break;
 
         case "ORDER_IN_PROGRESS":
@@ -1456,9 +1524,8 @@ export default {
       this.routeOnMap.set(id, routePath);
       return routePath;
     },
-    async clearMarkers(from) {
+    async clearMarkers() {
       this.receivePoints = false;
-
       // Clear markers
       this.markers.forEach((markerInfo) => {
         markerInfo?.marker?.setMap(null);
@@ -1471,7 +1538,7 @@ export default {
       });
       this.routeOnMap.clear();
 
-      // Clear directions
+      // Clear directions more thoroughly
       this.directions.forEach((direction) => {
         direction.directionsRenderer.setMap(null);
         direction.marker?.setMap(null);

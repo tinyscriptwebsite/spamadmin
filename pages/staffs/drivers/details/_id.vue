@@ -7,8 +7,7 @@
           <v-btn icon @click="$router.go(-1)" class="text-decoration-none me-3 text-dark opacity-75 title-1"><i
               class="fas fa-long-arrow-left"></i></v-btn>
           <div class="od-driver-card flex-grow-1">
-            <span class="od-driver-status bg-green-1"></span>
-
+            <span v-if="driver.isOnline" class="od-driver-status bg-green-1"></span>
             <div class="od-driver-card-dp-holder">
               <img v-if="driver?.avatar" :src="`http://api.spamadmin.cloud/files/${driver?.avatar}`"
                 :alt="driver?.fullName" width="54" height="54" class="object-fit-cover w-100 h-100" />
@@ -1474,7 +1473,6 @@ export default {
       const Receivable = sumByKey("receivedAmount", ReceivableStatus)
       const Deliveries = orderDeliverd.filter((order) => order.status.includes("DELIVERED")).length
       const unpaidCollection = sumByKey("unpaidCollection", currentOrders)
-      console.log(currentOrders, unpaidCollection)
       const paidCollection = sumByKey("paidCollection", currentOrders)
       const recieveCollection = unpaidCollection + paidCollection
       const startDate = new Date(this.originalStart);
