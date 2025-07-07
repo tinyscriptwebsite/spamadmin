@@ -5,11 +5,8 @@
         <p class="title-2">Order Health</p>
       </div>
       <div class="col-4">
-        <nuxt-link
-          to="/orders/all-orders"
-          class="btn-blue-bordered-1 border-0 rounded-pill py-2 px-3 d-table ms-auto me-0"
-          >View All</nuxt-link
-        >
+        <nuxt-link to="/orders/all-orders"
+          class="btn-blue-bordered-1 border-0 rounded-pill py-2 px-3 d-table ms-auto me-0">View All</nuxt-link>
       </div>
     </div>
     <div class="card-body-1 row row-cols-md-5 mt-3">
@@ -56,11 +53,20 @@ export default {
       type: String,
       default: "",
     },
+    originalStart: {
+      type: [String, Date],
+      required: true,
+    },
+    originalEnd: {
+      type: [String, Date],
+      required: true,
+    },
   },
   data() {
     return {
       loading: false,
-      data: undefined,
+      data: [],
+      allData: [],
     };
   },
 
@@ -83,7 +89,24 @@ export default {
         });
         this.loading = false;
         if (data.status) {
-          this.data = data.data;
+          this.allData = data.data;
+          console.log("Order Health Data", this.allData);
+          const originalStart = new Date(this.originalStart);
+          const originalEnd = new Date(this.originalEnd);
+          originalStart.setHours(0, 0, 0, 0);
+          originalEnd.setHours(23, 59, 59, 999);
+          this.data = this.allData.filter(order => {
+            const createdAt = new Date(order.createdAt);
+            return createdAt >= originalStart && createdAt <= originalEnd;
+          });
+          const sumByKey = (key, list) => list.reduce((total, date) => total + (date[key] || 0), 0);
+          this.data = {
+            amount: sumByKey("amount", this.data),
+            delivered: sumByKey("delivered", this.data),
+            pending: sumByKey("pending", this.data),
+            cancelled: sumByKey("cancelled", this.data),
+            in_progress: sumByKey("in_progress", this.data),
+          };
         } else if (data.message) this.$root.Notification.error(response.data.message);
       } catch (e) {
         this.loading = false;

@@ -54,12 +54,21 @@ export default {
       type: String,
       default: "",
     },
+    originalStart: {
+      type: String,
+      default: "",
+    },
+    originalEnd: {
+      type: String,
+      default: "",
+    },
   },
   data() {
     return {
       formatWeight,
       loading: false,
       items: [],
+      allItems: [],
     };
   },
   mounted() {
@@ -81,7 +90,26 @@ export default {
         });
         this.loading = false;
         if (data.status) {
-          this.items = data.data;
+          this.allItems = data.data;
+          const originalStart = new Date(this.originalStart);
+          const originalEnd = new Date(this.originalEnd);
+          originalStart.setHours(0, 0, 0, 0);
+          originalEnd.setHours(23, 59, 59, 999);
+          this.items = this.allItems.filter(order => {
+            const createdAt = new Date(order.createdAt);
+            return createdAt >= originalStart && createdAt <= originalEnd;
+          });
+          const sumByKey = (key, list) => list.reduce((total, date) => total + (date[key] || 0), 0);
+          this.items = this.items.map((item) => {
+            return {
+              ...item,
+              orderQuantity: sumByKey("orderQuantity", item),
+              paidCollection: sumByKey("paidCollection", item),
+              unpaidCollection: sumByKey("unpaidCollection", item),
+              orders: item.length,
+            };
+          });
+
         } else if (data.message) this.$root.Notification.error(response.data.message);
       } catch (e) {
         this.loading = false;

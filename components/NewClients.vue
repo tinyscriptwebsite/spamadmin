@@ -5,42 +5,21 @@
         <p class="title-2">New Clients</p>
       </div>
       <div class="col-4">
-        <nuxt-link
-          to="/clients/all-clients"
-          class="btn-blue-bordered-1 border-0 rounded-pill py-2 px-3 d-table ms-auto me-0"
-          >View All</nuxt-link
-        >
+        <nuxt-link to="/clients/all-clients"
+          class="btn-blue-bordered-1 border-0 rounded-pill py-2 px-3 d-table ms-auto me-0">View All</nuxt-link>
       </div>
     </div>
     <div v-if="loading" class="h-100 d-flex align-center justify-center">
       <v-progress-circular indeterminate />
     </div>
     <div v-else>
-      <v-card
-        v-for="item in items"
-        :key="item._id"
-        rounded="xl"
-        flat
-        :to="`/clients/details/${item._id}`"
-        class="newcli-item"
-      >
+      <v-card v-for="item in items" :key="item._id" rounded="xl" flat :to="`/clients/details/${item._id}`"
+        class="newcli-item">
         <v-avatar size="40">
-          <img
-            v-if="item.avatar"
-            :src="`http://api.spamadmin.cloud/files/${item?.avatar}`"
-            class="object-fit-cover w-100 h-100"
-            width="40"
-            height="40"
-            :alt="item.fullName"
-          />
-          <img
-            v-else
-            src="/images/user-placeholder.webp"
-            class="object-fit-cover w-100 h-100"
-            width="40"
-            height="40"
-            :alt="item.fullName"
-          />
+          <img v-if="item.avatar" :src="`http://api.spamadmin.cloud/files/${item?.avatar}`"
+            class="object-fit-cover w-100 h-100" width="40" height="40" :alt="item.fullName" />
+          <img v-else src="/images/user-placeholder.webp" class="object-fit-cover w-100 h-100" width="40" height="40"
+            :alt="item.fullName" />
         </v-avatar>
         <div class="newcli-item-cntnt-holder-1">
           <p class="text-3 newcli-item-title-1">{{ item.fullName }}</p>
@@ -65,11 +44,20 @@ export default {
       type: String,
       default: "",
     },
+    originalStart: {
+      type: String,
+      default: "",
+    },
+    originalEnd: {
+      type: String,
+      default: "",
+    },
   },
   data() {
     return {
       loading: false,
       items: [],
+      allItems: [],
     };
   },
   mounted() {
@@ -92,6 +80,14 @@ export default {
         this.loading = false;
         if (data.status) {
           this.items = data.data;
+          this.allItems = data.data;
+          const originalStart = new Date(this.originalStart);
+          const originalEnd = new Date(this.originalEnd);
+          this.items = this.items.filter((item) => {
+            const createdAt = new Date(item.createdAt);
+            return createdAt >= originalStart && createdAt <= originalEnd;
+          });
+
         } else if (data.message) this.$root.Notification.error(response.data.message);
       } catch (e) {
         this.loading = false;

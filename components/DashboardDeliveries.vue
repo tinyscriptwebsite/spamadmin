@@ -22,6 +22,14 @@ export default {
       type: String,
       default: "",
     },
+    originalStart: {
+      type: [String, Date],
+      required: true,
+    },
+    originalEnd: {
+      type: [String, Date],
+      required: true,
+    },
   },
   data() {
     return {
@@ -91,27 +99,24 @@ export default {
         });
 
         if (data.status) {
-          data.data.map((item) => {
-            this.options.labels.push(item._id.toUpperCase());
-            this.series.push(item.counter);
-            switch (item._id) {
-              case "pending":
-                this.options.colors.push("#0000ff");
-                break;
-
-              case "inProgress":
-                this.options.colors.push("#FFA500");
-                break;
-
-              case "delivered":
-                this.options.colors.push("#008000");
-                break;
-
-              case "cancelled":
-                this.options.colors.push("#FF0000");
-                break;
-            }
+          const originalStart = new Date(this.originalStart);
+          const originalEnd = new Date(this.originalEnd);
+          originalStart.setHours(0, 0, 0, 0);
+          originalEnd.setHours(23, 59, 59, 999);
+          const filteredData = data.data.filter((item) => {
+            const createdAt = new Date(item.createdAt);
+            return createdAt >= originalStart && createdAt <= originalEnd;
           });
+          const sumByKey = (key, list) =>
+            list.reduce((total, date) => total + (Number(date[key]) || 0), 0);
+          this.series = [
+            sumByKey("pending", filteredData),
+            sumByKey("inProgress", filteredData),
+            sumByKey("delivered", filteredData),
+            sumByKey("cancelled", filteredData),
+          ];
+          this.options.labels = ["Pending", "In Progress", "Delivered", "Cancelled"];
+          this.options.colors = ["#0000ff", "#FFA500", "#008000", "#FF0000"];
           this.render += 1;
           this.loading = false;
         } else if (data.message) this.$root.Notification.error(response.data.message);

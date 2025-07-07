@@ -294,6 +294,11 @@ export default {
         },
       },
       list: [],
+      allList: [],
+      orderList: [],
+      orderAllList: [],
+      inventoryList: [],
+      inventoryAllList: [],
       renderTable: 1,
       page: 1,
       limit: 500,
@@ -483,28 +488,134 @@ export default {
     afterAddNewOne() {
       this.getData();
     },
-    getData() {
+    async getData() {
+      this.loading = true;
       this.list = [];
       this.renderTable += 1;
-      this.loading = true;
-      this.$axios({
-        url: `/api/v1/customer/dispatcher?page=${this.page}&limit=${this.limit}&deleted=false${this.query}&createdAt[gte]=${this.start}&createdAt[lte]=${this.end}`,
-        method: "get",
-      })
-        .then((response) => {
-          this.loading = false;
-          if (response.data.status) {
-            this.list = response.data.data;
+      try {
+        const [dispatcherRes, orderRes, inventoryRes] = await Promise.all([
+          this.$axios.get(`/api/v1/customer/dispatcher?page=${this.page}&limit=${this.limit}&deleted=false${this.query}&createdAt[gte]=${this.start}&createdAt[lte]=${this.end}`),
+          this.$axios.get(`/api/v1/order?page=${this.page}&limit=${this.limit}&deleted=false${this.query}&createdAt[gte]=${this.start}&createdAt[lte]=${this.end}`),
+          this.$axios.get(
+            `/api/v1/inventory?page=${this.page}&limit=${this.limit}&deleted=false${this.query}&createdAt[gte]=${this.start}&createdAt[lte]=${this.end}`
+          ),
+        ]);
+        this.allList = dispatcherRes.data.data || []
+        this.orderAllList = orderRes.data.data || [];
+        this.inventoryAllList = inventoryRes.data.data || [];
 
-          } else if (response.data.message)
-            this.$root.Notification.error(response.data.message);
-        })
-        .catch((e) => {
-          this.loading = false;
-          if (e?.response?.data?.message)
-            this.$root.Notification.error(e.response.data.message);
+        const originalStart = new Date(this.originalStart);
+        const originalEnd = new Date(this.originalEnd);
+        originalStart.setHours(0, 0, 0, 0);
+        originalEnd.setHours(23, 59, 59, 999);
+
+        this.orderList = this.orderAllList.filter(order => {
+          const createdAt = new Date(order.createdAt);
+          return createdAt >= originalStart && createdAt <= originalEnd;
         });
+        this.list = this.allList.filter(order => {
+          const createdAt = new Date(order.createdAt);
+          return createdAt >= originalStart && createdAt <= originalEnd;
+        })
+        this.inventoryList = this.inventoryAllList.filter(order => {
+          const createdAt = new Date(order.createdAt);
+          return createdAt >= originalStart && createdAt <= originalEnd;
+        })
+        // Filter data for the previous same-sized range
+        const previousStart = new Date(originalStart);
+        previousStart.setDate(originalStart.getDate() - (originalEnd - originalStart) / (1000 * 60 * 60 * 24));
+
+        const previousEnd = new Date(originalStart);
+        previousEnd.setDate(originalStart.getDate() - 1);
+        previousStart.setHours(0, 0, 0, 0);
+        previousEnd.setHours(23, 59, 59, 999);
+
+        const previousPeriodOrders = this.orderAllList.filter(order => {
+          const createdAt = new Date(order.createdAt);
+
+          return createdAt >= previousStart && createdAt <= previousEnd;
+        });
+        const previousPeriodDispatchers = this.allList.filter(order => {
+          const createdAt = new Date(order.createdAt);
+          return createdAt >= previousStart && createdAt <= previousEnd;
+        });
+        const previousPeriodInventory = this.inventoryAllList.filter(order => {
+          const createdAt = new Date(order.createdAt);
+          return createdAt >= previousStart && createdAt <= previousEnd;
+        });
+
+        const sumByKey = (key, list) => list.reduce((total, date) => total + (date[key] || 0), 0);
+
+
+
+
+
+      } catch (e) {
+        this.$root.Notification.error(
+          e?.response?.data?.message || "Failed to load data."
+        );
+      } finally {
+        this.loading = false;
+      }
     },
+    // async getData() {
+    //   this.list = [];
+    //   this.renderTable += 1;
+    //   this.loading = true;
+
+    //   const dispatcherURL = `/api/v1/customer/dispatcher?page=${this.page}&limit=${this.limit}&deleted=false${this.query}&createdAt[gte]=${this.start}&createdAt[lte]=${this.end}`;
+    //   const orderURL = `/api/v1/order?page=${this.page}&limit=${this.limit}&deleted=false${this.query}&createdAt[gte]=${this.start}&createdAt[lte]=${this.end}`;
+    //   const inventoryURL = `/api/v1/inventory?page=${this.page}&limit=${this.limit}&deleted=false${this.query}&createdAt[gte]=${this.start}&createdAt[lte]=${this.end}`;
+
+    //   try {
+    //     const [dispatcherRes, orderRes, inventoryRes] = await Promise.all([
+    //       this.$axios.get(dispatcherURL),
+    //       this.$axios.get(orderURL),
+    //       this.$axios.get(inventoryURL),
+    //     ]);
+
+    //     const dispatcherData = dispatcherRes.data.status ? dispatcherRes.data.data : [];
+    //     const orderData = orderRes.data.status ? orderRes.data.data : [];
+    //     const inventoryData = inventoryRes.data.status ? inventoryRes.data.data : [];
+
+    //     this.list = dispatcherData;
+    //     this.orderList = orderData;
+    //     this.inventoryList = inventoryData;
+
+    //     // Optional: emit or use these elsewhere
+    //     // this.$emit("orderList", orderData);
+    //     // this.$emit("inventoryList", inventoryData);
+
+    //   } catch (e) {
+    //     const errMsg = e?.response?.data?.message || "Something went wrong";
+    //     this.$root.Notification.error(errMsg);
+    //   } finally {
+    //     this.loading = false;
+    //   }
+    // }
+
+    // getData() {
+    //   this.list = [];
+    //   this.renderTable += 1;
+    //   this.loading = true;
+    //   this.$axios({
+    //     url: `/api/v1/customer/dispatcher?page=${this.page}&limit=${this.limit}&deleted=false${this.query}&createdAt[gte]=${this.start}&createdAt[lte]=${this.end}`,
+    //     method: "get",
+    //   })
+    //     .then((response) => {
+    //       this.loading = false;
+    //       if (response.data.status) {
+    //         this.list = response.data.data;
+
+    //       } else if (response.data.message)
+    //         this.$root.Notification.error(response.data.message);
+    //     })
+    //     .catch((e) => {
+    //       this.loading = false;
+    //       if (e?.response?.data?.message)
+    //         this.$root.Notification.error(e.response.data.message);
+    //     });
+    // },
   },
 };
 </script>
