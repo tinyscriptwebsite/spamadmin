@@ -318,7 +318,6 @@ export default {
       newPoints.forEach((point) => {
         let pointKey = `p_${point.destinationLocation.coordinates[1]}_${point.destinationLocation.coordinates[0]}`;
         const pointOnMap = this.markers.get(pointKey);
-        console.log("pointOnMap", pointOnMap);
         const newContent = this.pointBoxInformation({
           distance: "-",
           driverName: point?.driver?.fullName,
@@ -654,8 +653,6 @@ export default {
           directionsRenderer.setDirections(response);
 
           var end;
-          console.log(driver.activeDriverOrder)
-          console.log(this.markers)
           let destinationMarkerInfo = this.markers.get(
             `p_${driver.activeDriverOrder?.destinationLocation.coordinates[1]}_${driver.activeDriverOrder.destinationLocation.coordinates[0]}`
           );
@@ -784,11 +781,9 @@ export default {
       }
     },
     toggleOnlineMarkers(onlineIsActive) {
-      console.log(onlineIsActive)
       this.showOnlineMarkers = onlineIsActive;
       let bounds = new google.maps.LatLngBounds();
       let useBounds = false;
-      console.log(this.markers)
       this.markers.forEach((markerInfo) => {
         if (markerInfo.type === "driver" && (this.driver === "" || this.driver === null || this.driver === undefined)) {
           if (onlineIsActive) {
@@ -821,7 +816,6 @@ export default {
       if (useBounds) this.map.fitBounds(bounds);
     },
     toggleOfflineMarkers(offlineIsActive) {
-      console.log(offlineIsActive)
       this.showOfflineMarkers = offlineIsActive;
       let bounds = new google.maps.LatLngBounds();
       let useBounds = false;

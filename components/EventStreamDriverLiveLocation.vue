@@ -32,7 +32,6 @@ export default {
       this.events.onmessage = (e) => {
         const payload = JSON.parse(e.data);
         const message = payload.message;
-        console.log(message)
         if (message.status) {
           if (payload.type === "config") {
             this.channel = message?.data?.channel;

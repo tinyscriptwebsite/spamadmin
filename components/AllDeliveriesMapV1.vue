@@ -89,7 +89,7 @@
                       {{ item?.driver?.fullName }}
                     </nuxt-link>
                   </td>
-                  <td class="fw-medium text-no-wrap">{{ item.ETAValue }}</td>
+                  <td class="fw-medium text-no-wrap">{{ formatTime(item.expectedDeliveryTime) }}</td>
                   <!-- <td class="fw-medium text-no-wrap">{{ item.address }}</td> -->
                   <td class="fw-medium text-no-wrap">{{ item.destination }}</td>
                   <td class="fw-medium text-no-wrap">
@@ -159,7 +159,7 @@ export default {
       mdiCircleOutline,
       mdiCheck,
       showOnlineMarkers: true,
-      showOfflineMarkers: true,
+      showOfflineMarkers: false,
       receivePoints: false,
       enableTrafficLayer: false,
       enableDirections: true,
@@ -191,9 +191,6 @@ export default {
       drivers: [],
       once: true
     };
-  },
-  mounted() {
-    this.toggleOnlineMarkers(true)
   },
   watch: {
     showMarkerInfoInDialog(newVal) {
@@ -427,7 +424,6 @@ export default {
         }
         this.drawPathOnMap(point._id, point.status, point.driverPointHistory);
       });
-      this.toggleOnlineMarkers(true)
     },
     drawPostalCodeArea(areaCode) {
       this.geocoder.geocode({ address: areaCode }, (results, status) => {
@@ -767,8 +763,10 @@ export default {
       this.geocoder = new google.maps.Geocoder();
       this.bounds = new google.maps.LatLngBounds();
       this.directionsService = new google.maps.DirectionsService();
-
       this.receivePoints = true;
+      setTimeout(() =>
+        this.toggleOnlineMarkers(true)
+        , 1500);
     },
     async loadMapData() {
       this.updateMap(false);
@@ -1226,7 +1224,6 @@ export default {
             url: iconUrl,
             scaledSize: new google.maps.Size(40, 40),
             anchor: new google.maps.Point(19, 19),
-            // rotation: item.driver.bearing, // This will not work unless it's SVG with rotation applied
           });
 
           // Optional: If rotation is needed, SVG must handle it via transform

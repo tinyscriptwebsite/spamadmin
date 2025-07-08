@@ -47,7 +47,7 @@
                       {{ item?.driver?.fullName }}
                     </nuxt-link>
                   </td>
-                  <td class="fw-medium text-no-wrap">{{ item.ETAValue }}</td>
+                  <td class="fw-medium text-no-wrap">{{ formatTime(item.expectedDeliveryTime) }}</td>
                   <!-- <td class="fw-medium text-no-wrap">{{ item.address }}</td> -->
                   <td class="fw-medium text-no-wrap">{{ item.destination }}</td>
                   <td class="fw-medium text-no-wrap">
@@ -71,6 +71,7 @@
 
 <script>
 import { mdiClose } from '@mdi/js';
+import { formatTime } from '~/utils/utils';
 
 export default {
   props: {
@@ -87,6 +88,7 @@ export default {
     return {
       dialog: false,
       dialogData: [],
+      formatTime,
       mdiClose,
       selectedStatus: null,
       statusMap: {

@@ -134,48 +134,6 @@ export default {
           this.$root.Notification.error(e.response.data.message);
       }
     }
-
-    // async getData() {
-    //   this.items = [];
-    //   this.loading = true;
-    //   try {
-    //     const { data } = await this.$axios({
-    //       url: `/api/v1/dashboard/driver-performance${this.defaultQuery}`,
-    //       method: "get",
-    //     });
-    //     this.loading = false;
-    //     if (data.status) {
-    //       this.allItems = data.data;
-    //       const originalStart = new Date(this.originalStart);
-    //       const originalEnd = new Date(this.originalEnd);
-    //       originalStart.setHours(0, 0, 0, 0);
-    //       originalEnd.setHours(23, 59, 59, 999);
-    //       this.items = this.allItems.filter(order => {
-
-    //         const createdAt = new Date(order.createdAt);
-    //         return createdAt >= originalStart && createdAt <= originalEnd;
-    //       });
-    //       console.log("this.items", this.items);
-    //       const sumByKey = (key, list) => list.reduce((total, date) => total + (date[key] || 0), 0);
-    //       // this.items = this.items.map(item => ({
-    //       //   ...item,
-    //       //   collected: sumByKey("collected", item || []),
-    //       //   delivered: sumByKey("delivered", item || []),
-    //       //   taskTimeInSeconds: sumByKey("taskTimeInSeconds", item || []),
-    //       // }));
-    //       console.log("12", this.items);
-
-
-
-
-    //       this.items = data.data;
-    //     } else if (data.message) this.$root.Notification.error(response.data.message);
-    //   } catch (e) {
-    //     this.loading = false;
-    //     if (e?.response?.data?.message)
-    //       this.$root.Notification.error(e.response.data.message);
-    //   }
-    // },
   },
 };
 </script>

@@ -325,7 +325,7 @@
               </div>
             </template>
             <template #[`item.createdAt`]="{ item }">
-              {{ new Date(item.createdAt).toDateString() }} <br />
+              {{ formatTime(item.createdAt, "HH:mm A MM/DD/YYYY") }} <br />
             </template>
             <template #[`item.orderQuantity`]="{ item }">
               {{ formatWeight(item.orderQuantity) }}
@@ -341,16 +341,6 @@
                 </div>
               </div>
             </template>
-            <!-- <template #[`item.orderAmount`]="{ item }">
-              ${{ item.orderAmount }}
-            </template>
-            <template #[`item.ETA`]="{ item }">
-              <div>
-                <p>Approximate Arrival</p>
-                {{ item.expectedDeliveryTime ? formatTime(item.expectedDeliveryTime) : "To be calculate" }}
-              </div>
-            </template> -->
-
             <template #[`item.customer`]="{ item }">
               <div>
                 <nuxt-link :to="`/clients/details/${item?.client?._id}`"
@@ -374,14 +364,6 @@
                 {{ item?.creator?.fullName }}
               </div>
             </template>
-            <!-- <template #[`item.actions`]="{ item }">
-              <div class="d-flex align-center justify-space-between">
-                <chat-with-person v-if="item.driver" :orderId="item._id" :name="item.driver.fullName" />
-                <nuxt-link :to="'/orders/details/' + item._id" class="list-action-1 mx-1" title="View"><i
-                    class="fas fa-eye"></i></nuxt-link>
-                <delete-order :id="item._id" :reloadRequired="false" @update="getData" />
-              </div>
-            </template> -->
             <template #expanded-item="{ headers, item }">
               <td :colspan="headers.length">
                 <div class="px-10 py-2 expanded-content">
@@ -422,7 +404,7 @@
 </template>
 
 <script>
-import { calculateGrowth, cancelledStatuses, deliveredStatuses, filterByStatuse, formatWeight, productName, groupArrayByDate, growthColor, inProgressStatuses, pendingStatuses, sumByKey } from '~/utils/utils';
+import { calculateGrowth, cancelledStatuses, deliveredStatuses, filterByStatuse, formatWeight, productName, groupArrayByDate, growthColor, inProgressStatuses, pendingStatuses, sumByKey, formatTime } from '~/utils/utils';
 import { EOrderStatus } from "~/utils/tyeps";
 import moment from 'moment';
 import AllComplaints from '~/components/AllComplaints.vue';
@@ -435,6 +417,7 @@ export default {
   data() {
     return {
       formatWeight,
+      formatTime,
       loading: false,
       list: [],
       allList: [],
@@ -630,9 +613,6 @@ export default {
     },
   },
   methods: {
-    formatTime(time) {
-      return moment(time).format("hh:mm:ss A");
-    },
     afterCreateNewOrder() {
       this.getData();
     },

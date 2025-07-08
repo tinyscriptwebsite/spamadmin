@@ -89,7 +89,6 @@ export default {
         async getData() {
             this.data = undefined;
             this.loading = true;
-            console.log("Fetching Inventory Health Data", this.defaultQuery);
             try {
                 const { data } = await this.$axios({
                     url: `/api/v1/dashboard/inventory-health${this.defaultQuery}`,

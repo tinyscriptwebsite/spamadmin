@@ -90,7 +90,6 @@ export default {
         this.loading = false;
         if (data.status) {
           this.allData = data.data;
-          console.log("Order Health Data", this.allData);
           const originalStart = new Date(this.originalStart);
           const originalEnd = new Date(this.originalEnd);
           originalStart.setHours(0, 0, 0, 0);

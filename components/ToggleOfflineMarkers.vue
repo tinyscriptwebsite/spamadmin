@@ -1,28 +1,13 @@
 <template>
-  <div
-    :class="{
-      'map-holder-1-info-holder-2-item mb-1 dr-on-map-toggle-1 ': true,
-      active: offlineIsActive,
-    }"
-    @click="toggleOfflineMarkers"
-  >
+  <div :class="{
+    'map-holder-1-info-holder-2-item mb-1 dr-on-map-toggle-1 ': true,
+    active: offlineIsActive,
+  }" @click="toggleOfflineMarkers">
     <div class="map-holder-1-info-holder-2-item-dp-holder">
-      <img
-        v-if="offlineIsActive"
-        src="/images/offline-icon-1-bright.webp"
-        width="40"
-        height="40"
-        alt="offline"
-        class="d-block mw-100 h-auto me-3"
-      />
-      <img
-        v-else
-        src="/images/offline-icon-1.webp"
-        width="40"
-        height="40"
-        alt="offline"
-        class="d-block mw-100 h-auto me-3"
-      />
+      <img v-if="offlineIsActive" src="/images/offline-icon-1-bright.webp" width="40" height="40" alt="offline"
+        class="d-block mw-100 h-auto me-3" />
+      <img v-else src="/images/offline-icon-1.webp" width="40" height="40" alt="offline"
+        class="d-block mw-100 h-auto me-3" />
     </div>
     <div class="map-holder-1-info-holder-2-item-cntn-holder">
       <p class="fw-semibold">
@@ -42,7 +27,7 @@ export default {
   },
   data() {
     return {
-      offlineIsActive: true,
+      offlineIsActive: false,
     };
   },
   watch: {
