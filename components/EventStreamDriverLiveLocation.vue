@@ -24,7 +24,7 @@ export default {
       const token = bearerToken.split(" ")[1];
       this.events = new EventSource(
         this.$axios.defaults.baseURL +
-          `/api/v1/authentication/driver-live-location-report/${this.id}?authorization=${token}`,
+        `/api/v1/authentication/driver-live-location-report/${this.id}?authorization=${token}`,
         {
           withCredentials: true,
         }
@@ -32,6 +32,7 @@ export default {
       this.events.onmessage = (e) => {
         const payload = JSON.parse(e.data);
         const message = payload.message;
+        console.log(message)
         if (message.status) {
           if (payload.type === "config") {
             this.channel = message?.data?.channel;

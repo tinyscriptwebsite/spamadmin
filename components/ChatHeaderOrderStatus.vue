@@ -3,8 +3,8 @@
     <v-progress-circular v-if="loading" indeterminate />
     <div v-else-if="data" class="mcph-right">
       <p class="mcph-right-text-1">
-        <!-- <a class="di-opener">#{{ data?.orderId }}</a> -->
-        <order-information :orderId="data._id" :text="data.orderId" @update="afterUpdate" />
+        <order-information :value="data.driver._id" :driversList="[data.driver]" :orderId="data._id"
+          :text="data.orderId" @update="afterUpdate" />
         <span class="text-orange-1 ms-1">{{ data?.status?.replaceAll("_", " ") }}</span>
       </p>
       <p class="mcph-right-text-1 opacity-75">ETA: {{ formatTime(data?.expectedDeliveryTime) || "-" }}</p>

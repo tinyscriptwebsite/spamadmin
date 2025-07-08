@@ -24,21 +24,8 @@
                 class="d-block object-fit-cover w-100 h-100" id="oi-dr-dp" />
             </div>
             <div class="di-dr-cntnt-holder text-left">
-              <v-autocomplete :label="label" :placeholder="`Please select your ${label}`" outlined class="rounded-lg"
-                v-model="selected" :loading="loading" item-value="_id" clearable background-color="white"
-                item-text="fullName" dense hide-details :items="drivers" :menu-props="{
-                  nudgeBottom: 10 + 'px',
-                  zIndex: 999,
-                  rounded: 'lg',
-                }"> <template v-slot:item="data">
-                  <template>
-                    <v-list-item-content>
-                      <v-list-item-title>{{ data.item.fullName }}</v-list-item-title>
-                      <v-list-item-subtitle>{{ data.item.isOnline ? "Online" : "Offline" }}-
-                        {{ data.item.isLive ? "Connect" : "Disconnect" }}</v-list-item-subtitle>
-                    </v-list-item-content>
-                  </template>
-                </template></v-autocomplete>
+              <UserSelector defaultQuery="&role=DRIVER" :driversList="driversList" label="Driver"
+                @update="afterFindDriver" :value="data?.driver?._id" />
               <div class="di-cr-cntnt-holder-2 d-flex align-items-center mt-1">
                 <span :class="{
                   badge: true,
@@ -248,7 +235,7 @@
           _id: data?.driver?._id,
           status: data?.status,
         }" :destinations="otherOrders" />
-        <orders v-if="data?.driver" :driver="data?.driver?._id" @update="afterFindOtherOrders" :defaultQuery="`?driver=${data?.driver?._id}&createdAt[gte]=${moment().startOf(
+        <orders v-if="data?.driver" :driver="data?.driver?._id" @update="afterFindOtherOrders" :defaultQuery="`?rollover=true&driver=${data?.driver?._id}&createdAt[gte]=${moment().startOf(
           'day'
         )}&createdAt[lte]=${moment().endOf('day')}&sort=order`" />
         <create-order />
@@ -262,6 +249,7 @@
 import moment from "moment";
 import { formatTime } from "~/utils/utils";
 import UnSuspension from "./UnSuspension.vue";
+import UserSelector from "./UserSelector.vue";
 
 export default {
   props: {
@@ -277,7 +265,7 @@ export default {
       type: Boolean,
       default: false,
     },
-    allDrivers: {
+    driversList: {
       type: Array,
       default: () => [],
     }
@@ -287,6 +275,7 @@ export default {
       formatTime,
       renderMap: 1,
       drawer: false,
+      label: "driver",
       loading: false,
       data: undefined,
       drivers: [],
@@ -341,24 +330,6 @@ export default {
     orderId(newVal) {
       this.getData()
     },
-    allDrivers: {
-      immediate: true,
-      handler(newDrivers) {
-        this.drivers = newDrivers.filter(d => d.activeOrder !== undefined);
-        if (this.data?.driver?._id) {
-          const foundDriver = newDrivers.find(d => d._id === this.data.driver._id);
-          if (foundDriver) {
-            this.selected = foundDriver._id;
-          }
-        }
-      }
-    },
-    selected(newVal, oldVal) {
-      if (newVal && newVal !== oldVal && this.data) {
-        this.orderId = this.drivers.filter(d => d._id === newVal)[0]?.activeOrder;
-        this.selected = newVal;
-      }
-    },
     data(newVal) {
       if (newVal) {
         this.renderMap += 1;
@@ -382,6 +353,12 @@ export default {
       this.getData();
       this.$emit("update", true);
     },
+    afterFindDriver(driver) {
+      if (driver) {
+        this.selected = driver;
+        this.orderId = this.driversList.find((driver) => driver._id === this.selected).activeDriverOrder._id
+      }
+    },
     afterFindOtherOrders(e) {
       let o = [];
       e.map((order) => {
@@ -390,7 +367,7 @@ export default {
             lat: order.destinationLocation.coordinates[1],
             lng: order.destinationLocation.coordinates[0],
             name: order.address,
-            icon: "car-icon-delivered.png",
+            icon: "car-icon-delivered.svg",
             orderId: order.orderId,
             ETA: order.ETA,
             _id: order._id,
@@ -406,12 +383,6 @@ export default {
     getLineProgress(index) {
       const totalSteps = this.data?.timeline?.length || 1;
       return (index / totalSteps) * 100;
-    },
-    formatTime(time, format) {
-      if (format) {
-        return moment(time).format(format);
-      }
-      return moment(time).format("hh:mm:ss A");
     },
     formatTimeRemaining(minutes) {
       if (minutes <= 0) return '0m';
@@ -434,14 +405,6 @@ export default {
           this.loading = false;
           if (response.data.status) {
             this.data = response.data.data;
-
-            // Set selected driver if the order has one
-            if (this.data?.driver?._id) {
-              const foundDriver = this.drivers.find(d => d._id === this.data.driver._id);
-              this.selected = foundDriver ? foundDriver._id : null;
-            } else {
-              this.selected = null;
-            }
           } else if (response.data.message) {
             this.$root.Notification.error(response.data.message);
           }

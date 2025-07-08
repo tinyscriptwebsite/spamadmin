@@ -85,12 +85,12 @@ export default {
   methods: {
     iconSelector(status) {
       if (status) {
-        if (status?.includes("IN_PROGRESS")) return "car-icon-in-progress.png";
-        else if (status?.includes("CANCELLED")) return "car-icon-cancelled.png";
-        else if (status?.includes("DELIVERED")) return "car-icon-delivered.png";
-        else return "car-icon-pending.png";
+        if (status?.includes("IN_PROGRESS")) return "car-icon-in-progress.svg";
+        else if (status?.includes("CANCELLED")) return "car-icon-cancelled.svg";
+        else if (status?.includes("DELIVERED")) return "car-icon-delivered.svg";
+        else return "car-icon-pending.svg";
       }
-      return "car-icon-1.png";
+      return "car-icon.svg";
     },
     onUpdateDriverLiveLocation(NewLocation) {
       this.driverLocation = { lat: NewLocation.lat, lng: NewLocation.lng };

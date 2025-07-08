@@ -27,17 +27,28 @@ export default {
       type: String,
       default: "&role=DRIVER",
     },
+    value: {
+      type: [String, Object],
+      default: null,
+    },
+    driversList: {
+      type: Array,
+      default: () => [],
+    },
   },
   data() {
     return {
       loading: false,
       list: [],
-      selected: undefined,
+      selected: this.value,
     };
   },
   watch: {
     selected(newVal) {
       this.$emit("update", newVal);
+    },
+    value(val) {
+      this.selected = val;
     },
   },
   fetch() {
@@ -47,6 +58,12 @@ export default {
     async loadInfo() {
       try {
         this.loading = true;
+        // If driversList is passed, use it directly
+        if (this.driversList.length) {
+          this.list = this.driversList;
+          this.loading = false;
+          return;
+        }
         const response = await this.$axios({
           url: `/api/v1/customer?page=1&limit=500&deleted=false&fields=fullName,isOnline,isLive,activeOrder${this.defaultQuery}`,
           method: "get",

@@ -189,10 +189,10 @@ export default {
       onlineTotal: undefined,
       offlineTotal: undefined,
       drivers: [],
+      once: true
     };
   },
   mounted() {
-
     this.toggleOnlineMarkers(true)
   },
   watch: {
@@ -207,6 +207,12 @@ export default {
       setTimeout(() => {
         this.showMarkerInfoInDialog = undefined;
       }, 200);
+    },
+    drivers(newVal) {
+      if (this.once) {
+        this.$emit("driversList", this.drivers);
+        this.once = false
+      } else return;
     },
     enableTrafficLayer(newVal) {
       if (newVal) {
@@ -650,13 +656,10 @@ export default {
           );
           directionsRenderer.setDirections(response);
 
-          var end;
-          console.log(driver.activeDriverOrder)
-          console.log(this.markers)
+          var end
           let destinationMarkerInfo = this.markers.get(
             `p_${driver.activeDriverOrder?.destinationLocation.coordinates[1]}_${driver.activeDriverOrder.destinationLocation.coordinates[0]}`
           );
-          console.log(destinationMarkerInfo)
           if (destinationMarkerInfo) {
             end = destinationMarkerInfo.marker;
           } else {
@@ -850,7 +853,6 @@ export default {
       let progressBarContent = "";
       let progressBarActivity = "";
       let etaDisplay = "";
-
       if (order) {
         // Format the expected delivery time
         etaDisplay = this.formatTime(order?.expectedDeliveryTime);

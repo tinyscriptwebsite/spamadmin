@@ -40,7 +40,7 @@
       <!-- MAP -->
       <all-deliveries-map-v1 :orders="list" v-if="date" :driver="driver" :postalCode="postalCodes" :city="city"
         :dateFilter="`?createdAt[gte]=${date.start}&createdAt[lte]=${date.end}`" :updateMapContent="updateMapContent"
-        @openChat="openChat" @openOrder="openOrder" :showDriver="date.showDriver" />
+        @openChat="openChat" @openOrder="openOrder" :showDriver="date.showDriver" @driversList="afterDriversList" />
       <div class="col-12">
         <div class="card rounded-4 p-3 h-100">
           <div class="cc-header-1 row align-items-center">
@@ -142,7 +142,7 @@
     </div>
     <LazyHydrate when-idle>
       <OrderInformation v-if="orderId && orderNumber" :useSingleDrawer="true" :orderId="orderId" :text="orderNumber"
-        :allDrivers="allDrivers" @update="updateMapIsRequired" @clearOrderId="
+        :driversList="driversList" @update="updateMapIsRequired" @clearOrderId="
           (e) => {
             orderId = undefined;
             orderNumber = undefined;
@@ -196,6 +196,7 @@ export default {
         //  "suspended"
       ],
       querySwitch: 0,
+      driversList: [],
       query: "",
       loading: false,
       search: "",
@@ -361,6 +362,9 @@ export default {
     },
   },
   methods: {
+    afterDriversList(drivers) {
+      this.driversList = drivers.filter((driver) => driver.order !== null).map((driver) => driver.driver);
+    },
     formatTime(time) {
       return moment(time).format("hh:mm:ss A");
     },
@@ -369,9 +373,6 @@ export default {
     },
     openChat(e) {
       this.orderId = e;
-    },
-    setAllDrivers(drivers) {
-      this.allDrivers = drivers;
     },
     openOrder(e) {
       if (e.driverChatId) this.driverChatId = e.driverChatId;

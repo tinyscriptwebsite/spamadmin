@@ -16,9 +16,9 @@
       </div>
       <div class="progress rounded-4 mt-1" role="progressbar" aria-label="Driver Name 1" aria-valuenow="25"
         aria-valuemin="0" aria-valuemax="100" style="height: 8px">
-        <div v-if="data?.status?.includes('PENDING')" class="progress-bar rounded-4" style="width: 10%"></div>
-        <div v-else-if="data?.status?.includes('PROGRESS')" class="progress-bar rounded-4 bg-orange-1"
-          style="width: 70%"></div>
+        <div v-if="data?.status?.includes('PENDING')" class="progress-bar rounded-4" style="width: 0%"></div>
+        <div v-else-if="data?.status?.includes('PROGRESS')" :class="['progress-bar', 'rounded-4', 'bg-orange-1']"
+          :style="{ width: progressPercentage }"></div>
         <div v-else-if="data?.status?.includes('DELIVERED')" class="progress-bar rounded-4 bg-green-1"
           style="width: 100%"></div>
         <div v-else-if="data?.status?.includes('CANCELLED')" class="progress-bar rounded-4 bg-red-1"
@@ -82,6 +82,18 @@ export default {
   },
   mounted() {
     this.getData();
+  },
+  computed: {
+    progressWidth() {
+      const totalMinutes = Math.floor(data.ETAValue / 60);
+      const remainingMinutes = data.remainingMinutes || 0;
+      const elapsedMinutes = totalMinutes - remainingMinutes;
+      // Avoid divide-by-zero
+      progressPercentage = totalMinutes > 0
+        ? Math.min(Math.max((elapsedMinutes / totalMinutes) * 100, 0), 100)
+        : 0;
+      return progressPercentage
+    }
   },
   methods: {
     getData() {

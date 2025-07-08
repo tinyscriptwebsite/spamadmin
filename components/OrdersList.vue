@@ -122,7 +122,8 @@
               <tbody>
                 <tr>
                   <td class="dt-type-numeric dtr-control">
-                    <order-information :orderId="item._id" :text="item.orderId" @update="updateListIsRequired" />
+                    <order-information :value="item.driver._id" :driversList="[item.driver]" :orderId="item._id"
+                      :text="item.orderId" @update="updateListIsRequired" />
                   </td>
                   <td>
                     <nuxt-link v-if="item.driver" :to="'/staffs/drivers/details/' + item.driver?._id"
