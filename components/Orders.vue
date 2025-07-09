@@ -25,7 +25,8 @@
         </div>
         <div class="pd-item-cntnt-holder">
           <p class="pd-title-1">
-            #{{ item.orderId }} {{ item.status?.replaceAll("_", " ") }}
+            #{{ item.orderId }} {{ item.status?.replaceAll("_", " ") + " " + (item?.status.includes("ROLL_OVER") ?
+              "(Late Deliveries)" : "") }}
           </p>
           <p class="pd-text-1">{{ item.address }}</p>
           <p class="pd-text-2">ETA: {{ formatTime(item.expectedDeliveryTime || item.updatedAt, "MM/DD/YYYY, hh:mm A")

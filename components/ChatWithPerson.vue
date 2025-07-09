@@ -2,8 +2,10 @@
   <div>
     <a v-if="!useSingleDrawer" @click="drawer = true" class="me-1 d-inline-block" title="Chat with Driver"><img
         src="/images/chat-icon.svg" alt="complaint" width="24" height="24" class="mw-100 h-auto" /></a>
-    <v-navigation-drawer :hide-overlay="false" v-model="drawer" fixed right width="390" app>
-      <div class="chat-slider active" style="right: 0px">
+    <!-- <v-navigation-drawer :hide-overlay="false" v-model="drawer" fixed right width="390" app> -->
+    <v-navigation-drawer :hide-overlay="false" v-model="drawer" :fixed="true" :right="!orderInformation"
+      :left="orderInformation" width="390" app>
+      <div class="chat-slider active" :style="orderInformation ? 'left: 0' : 'right: 0'">
         <div v-if="chatInformation" class="chat-slider-header">
           <div class="d-flex align-center justify-start">
             <div class="chat-p-dp-holder">
@@ -59,6 +61,10 @@ export default {
       default: "",
     },
     useSingleDrawer: {
+      type: Boolean,
+      default: false,
+    },
+    orderInformation: {
       type: Boolean,
       default: false,
     },

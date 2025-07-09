@@ -1,45 +1,20 @@
 <template>
-  <div class="chat-slider-footer d-flex">
-    <div class="chat-slider-footer-inner">
+  <div class="chat-slider-footer d-flex align-center">
+    <div class="chat-slider-footer-inner ">
       <!-- <a href="javascript:" class="chat-emoji-opener"
         ><i class="fas fa-face-laugh"></i
       ></a> -->
-      <textarea
-        v-model="text"
-        name=""
-        id=""
-        class="chat-input textareaautoresize"
-        rows="1"
-        v-on:keyup.enter="sendMessage"
-        style="height: 30px"
-      ></textarea>
+      <textarea v-model="text" name="" id="" class="chat-input textareaautoresize" rows="1"
+        v-on:keyup.enter="sendMessage" style="height: 40px"></textarea>
       <!-- <a href="javascript:" class="chat-attachment-opener"
         ><i class="fas fa-paperclip"></i
       ></a> -->
     </div>
-    <v-btn
-      :disabled="!text.length"
-      :loading="loading"
-      fab
-      small
-      @click="sendMessage"
-      depressed
-      class="blue white--text"
-    >
-      <svg
-        width="21"
-        height="18"
-        viewBox="0 0 21 18"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          d="M20 9L1 17L4.563 9L1 1L20 9ZM20 9H4.5"
-          stroke="#FFFFFF"
-          stroke-width="1.5"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        ></path>
+    <v-btn :disabled="!text.length" :loading="loading" fab small @click="sendMessage" depressed
+      class="blue white--text align-center">
+      <svg width="21" height="18" viewBox="0 0 21 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20 9L1 17L4.563 9L1 1L20 9ZM20 9H4.5" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"
+          stroke-linejoin="round"></path>
       </svg>
     </v-btn>
   </div>
