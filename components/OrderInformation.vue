@@ -194,7 +194,7 @@
                   <!-- {{ progressPercentage.toFixed(0) }}% Complete -->
                   <span v-if="data?.status.includes('PROGRESS') && data?.remainingMinutes !== undefined"
                     style="font-weight: 700;">
-                    ({{ formatTimeRemaining(data.remainingMinutes) }} remaining)
+                    {{ formatTimeRemaining(data.remainingMinutes) }} remaining
                     <!-- (ETA: {{ formatTimeRemaining(data.remainingMinutes) }} remaining) -->
                   </span>
                 </p>
@@ -400,15 +400,15 @@ export default {
       return (index / totalSteps) * 100;
     },
     formatTimeRemaining(minutes) {
-      if (minutes <= 0) return '0m';
+      if (minutes <= 0) return '0min';
 
       const hours = Math.floor(minutes / 60);
       const mins = minutes % 60;
 
       if (hours > 0) {
-        return `${hours}h ${mins}m`;
+        return `${hours}h ${mins}min`;
       }
-      return `${mins}m`;
+      return `${mins}min`;
     },
     refreshData() {
       this.getData();
