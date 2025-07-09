@@ -26,7 +26,7 @@
       <div class="col-2 mb-4">
         <div class="form-group h-100">
           <LazyHydrate when-idle>
-            <UserSelector label="Drivers" @update="afterSelectDriver" @driversList="setAllDrivers" />
+            <UserSelector label="Drivers" @update="afterSelectDriver" />
           </LazyHydrate>
         </div>
       </div>
@@ -368,6 +368,9 @@ export default {
     formatTime(time) {
       return moment(time).format("hh:mm:ss A");
     },
+    setAllDrivers(drivers) {
+      this.allDrivers = drivers;
+    },
     updateMapIsRequired() {
       this.updateMapContent += 1;
     },
@@ -421,7 +424,6 @@ export default {
 
           this.list = response.data.data.sort((a, b) => {
             const getPriority = (status) => {
-              console.log(status)
               const upperStatus = status.toUpperCase();
               for (let i = 0; i < priority.length; i++) {
                 if (upperStatus.includes(priority[i])) return i;
