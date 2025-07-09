@@ -47,9 +47,10 @@
     </div>
   </div>
 </template>
-
 <script>
 import { mdiClose } from "@mdi/js";
+import { debounce } from 'lodash';
+
 export default {
   props: {
     postalCode: {
@@ -63,24 +64,30 @@ export default {
       loading: false,
       selected: undefined,
       list: [],
+      debouncedFindBestDriver: null, // Will hold our debounced function
     };
+  },
+  created() {
+    // Create the debounced function with 1000ms delay
+    this.debouncedFindBestDriver = debounce(this.findBestDriver, 1000);
   },
   watch: {
     selected(newVal) {
       this.$emit("update", newVal);
     },
     postalCode(newVal) {
-      if (newVal.length >= 3) this.findBestDriver();
+      if (newVal && newVal.length >= 3) {
+        this.loading = true;
+        this.debouncedFindBestDriver();
+      } else {
+        // Cancel any pending debounced calls if postal code is invalid
+        this.debouncedFindBestDriver.cancel();
+        this.loading = false;
+      }
     },
-  },
-  mounted() {
-    if (this.postalCode && this.postalCode.length >= 3) {
-      this.findBestDriver();
-    }
   },
   methods: {
     findBestDriver() {
-      this.loading = true;
       this.$axios({
         url: `/api/v1/order/suggest-driver`,
         method: "post",
@@ -92,25 +99,22 @@ export default {
           this.loading = false;
           if (response.data.status) {
             this.list = response.data.data;
-            // setTimeout(() => {
-            if (this.list.length) {
-              this.selected = this.list[0]?._id || undefined;
-              this.$emit("update", this.list[0]?._id);
-            }
-            // );
+            this.selected = this.list[0]?._id || undefined;
           } else if (response.data.message) {
             this.$root.Notification.error(response.data.message);
           }
         })
         .catch((e) => {
           this.loading = false;
-          if (e?.response?.data?.message)
+          if (e?.response?.data?.message) {
             this.$root.Notification.error(e.response.data.message);
-          else {
-            this.dialog = false;
           }
         });
     },
+  },
+  beforeDestroy() {
+    // Cancel any pending debounced calls when component is destroyed
+    this.debouncedFindBestDriver.cancel();
   },
 };
 </script>

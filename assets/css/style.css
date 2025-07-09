@@ -1130,7 +1130,7 @@ div.dt-container .dt-paging .dt-paging-button.disabled {
   background: rgba(0, 0, 0, 0.5);
   z-index: 1;
 }
-.chat-slider {
+/* .chat-slider {
   position: fixed;
   top: 0;
   right: 0;
@@ -1147,6 +1147,13 @@ div.dt-container .dt-paging .dt-paging-button.disabled {
   opacity: 0;
   visibility: hidden;
   transition: all 0.3s;
+} */
+.chat-slider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 390px;
+  z-index: 999;
 }
 .chat-slider.active {
   transform: translateX(0%);

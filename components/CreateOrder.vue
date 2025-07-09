@@ -241,15 +241,6 @@ export default {
       },
       immediate: false
     },
-    // "client.fullName"(newVal) {
-    //   if (newVal) this.findUnpaidCollection();
-    // },
-    // "client.lastName"(newVal) {
-    //   if (newVal) this.findUnpaidCollection();
-    // },
-    // "client.phone"(newVal) {
-    //   if (newVal) this.findUnpaidCollection();
-    // },
     "client.fullName"(newVal) {
       if (newVal && newVal.length > 2) { // Only search when at least 3 characters are entered
         this.debouncedSearchClients(newVal);
@@ -258,6 +249,35 @@ export default {
         this.showClientSuggestions = false;
       }
     },
+    dialog(newVal) {
+      if (!newVal) { // When dialog closes
+        // Reset client data
+        this.client = {
+          fullName: undefined,
+          lastName: undefined,
+          address: undefined,
+          city: undefined,
+          province: undefined,
+          country: undefined,
+          postalCode: "",
+          phone: undefined,
+        };
+        // Reset products & driver
+        this.selectedProduct = [], // Add these if missing
+          this.productEntries = [{
+            product: "",
+            package: ""
+          }],
+          this.driver = undefined;
+
+        // Reset collections
+        this.payingCollection = 0;
+        this.unpaidCollection = 0;
+
+        // Force driver-suggest to reload
+        this.driverSuggestKey++;
+      }
+    }
   },
   methods: {
     addProductEntry() {

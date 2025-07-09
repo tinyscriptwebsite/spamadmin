@@ -11,6 +11,11 @@
           <nuxt-link :to="`/orders/details/${data?._id}`" title="View Order Details"
             class="map-pop-link-1 ms-2 line-height-1 blue--text"><i
               class="fa-solid fa-up-right-from-square"></i></nuxt-link>
+
+          <a @click="refreshData" title="Refresh Data" class="blue--text ms-4">
+            <i class="fas fa-sync-alt" :class="{ 'fa-spin': loading }"></i>
+          </a>
+
           <a @click="drawer = false" title="Close" class="di-closer ms-auto me-0 blue--text"><i
               class="fas fa-times"></i></a>
         </div>
@@ -49,7 +54,8 @@
             </div>
           </div>
           <div class="di-card-1-right d-inline-flex flex-wrap align-items-center justify-content-end flex">
-            <chat-with-person v-if="data?.driver" :orderId="data?._id" :name="data?.driver.fullName" />
+            <chat-with-person v-if="data?.driver" :orderId="data?._id" :name="data?.driver.fullName"
+              :orderInformation=true :orderDrawerWidth="600" />
             <UnSuspension @update="afterUnsuspend" v-if="!data?.driver.hasAccess" :id="data?.driver?._id" />
             <suspension @update="afterSuspend" v-if="data?.driver.hasAccess" :id="data?.driver?._id" />
           </div>
@@ -112,19 +118,19 @@
             <div class="col-4">
               <div class="di-quick-stat-col">
                 <p class="di-qs-title-1">Received Amount</p>
-                <p class="di-qs-text-1">{{ data?.receivedAmount }}</p>
+                <p class="di-qs-text-1">${{ data?.receivedAmount }}</p>
               </div>
             </div>
             <div class="col-6">
               <div class="di-quick-stat-col">
                 <p class="di-qs-title-1">Unpaid Collection</p>
-                <p class="di-qs-text-1">{{ data?.unpaidCollection }}</p>
+                <p class="di-qs-text-1">${{ data?.unpaidCollection }}</p>
               </div>
             </div>
             <div class="col-6">
               <div class="di-quick-stat-col">
                 <p class="di-qs-title-1">Paid Collection</p>
-                <p class="di-qs-text-1">{{ data?.paidCollection }}</p>
+                <p class="di-qs-text-1">${{ data?.paidCollection }}</p>
               </div>
             </div>
           </div>
@@ -143,15 +149,22 @@
               <div class="timeline-item-1-cntnt">
                 <p class="timeline-text-1">
                   {{
-                    data?.status.includes("PENDING") || data?.status.includes("RESCHEDULE") ? "Pending"
-                      : data?.status.includes("PROGRESS") ? "Delivery Started"
-                        : data?.status.includes("DELIVERED") ? "Delivery Started"
-                          : data?.status.includes("CANCELLED") ? "Delivery Started"
+                    data?.status.includes("PENDING") || data?.status.includes("RESCHEDULE") ? "Pending" +
+                      (data?.status.includes("ROLL_OVER") ?
+                        "(Roll Over)" : "")
+                      : data?.status.includes("PROGRESS") ? "Delivery Started" + (data?.status.includes("ROLL_OVER") ?
+                        "(Roll Over)" : "")
+                        : data?.status.includes("DELIVERED") ? "Delivery Started" + (data?.status.includes("ROLL_OVER") ?
+                          "(Roll Over)" : "")
+                          : data?.status.includes("CANCELLED") ? "Delivery Started" + (data?.status.includes("ROLL_OVER") ?
+                            "(Roll Over)" : "")
                             : "Unknown Status"
                   }}
                 </p>
                 <p class="timeline-text-2">
-                  {{ data?.deliveryStarted ? formatTime(data.deliveryStarted, 'MM/DD/YYYY, hh:mm A') :
+                  {{ data?.status.includes("PENDING") ? data?.createdAt ? formatTime(data.createdAt,
+                    'MM/DD/YYYY, hh:mm A') :
+                    '-' : data?.deliveryStarted ? formatTime(data.deliveryStarted, 'MM/DD/YYYY, hh:mm A') :
                     '-' }}</p>
               </div>
             </div>
@@ -178,9 +191,11 @@
 
               <div class="timeline-item-1-cntnt">
                 <p class="timeline-text-1">
-                  {{ progressPercentage.toFixed(0) }}% Complete
-                  <span v-if="data?.status.includes('PROGRESS') && data?.remainingMinutes !== undefined">
-                    (ETA: {{ formatTimeRemaining(data.remainingMinutes) }} remaining)
+                  <!-- {{ progressPercentage.toFixed(0) }}% Complete -->
+                  <span v-if="data?.status.includes('PROGRESS') && data?.remainingMinutes !== undefined"
+                    style="font-weight: 700;">
+                    {{ formatTimeRemaining(data.remainingMinutes) }} remaining
+                    <!-- (ETA: {{ formatTimeRemaining(data.remainingMinutes) }} remaining) -->
                   </span>
                 </p>
               </div>
@@ -385,15 +400,18 @@ export default {
       return (index / totalSteps) * 100;
     },
     formatTimeRemaining(minutes) {
-      if (minutes <= 0) return '0m';
+      if (minutes <= 0) return '0min';
 
       const hours = Math.floor(minutes / 60);
       const mins = minutes % 60;
 
       if (hours > 0) {
-        return `${hours}h ${mins}m`;
+        return `${hours}h ${mins}min`;
       }
-      return `${mins}m`;
+      return `${mins}min`;
+    },
+    refreshData() {
+      this.getData();
     },
     getData() {
       this.loading = true;

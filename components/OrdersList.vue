@@ -229,9 +229,10 @@
                 </p>
 
                 <p class="timeline-text-2">
-                  {{ item?.deliveryStarted ? formatTime(item.deliveryStarted, 'MM/DD/YYYY, hh:mm A') :
-                    '-' }}
-                </p>
+                  {{ item?.status.includes("PENDING") ? item?.createdAt ? formatTime(item.createdAt,
+                    'MM/DD/YYYY, hh:mm A') :
+                    '-' : item?.deliveryStarted ? formatTime(item.deliveryStarted, 'MM/DD/YYYY, hh:mm A') :
+                  '-' }}</p>
               </div>
 
               <div class="de-h-timeline-item text-end">

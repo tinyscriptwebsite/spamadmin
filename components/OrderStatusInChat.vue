@@ -4,7 +4,7 @@
     <div v-else class="chat-order-infos pb-3 mb-3 border-bottom">
       <div class="order-status-bar d-flex justify-content-between">
         <p class="order-status-text-1">ETA: {{ formatTime(data?.expectedDeliveryTime) }}</p>
-        <p :class="{
+        <!-- <p :class="{
           'order-status-text-2': true,
           'blue--text': data?.status?.includes('PENDING'),
           'orange--text': data?.status?.includes('PROGRESS'),
@@ -12,7 +12,7 @@
           'red--text': data?.status?.includes('CANCELLED'),
         }">
           {{ data?.status?.replaceAll("_", " ") }}
-        </p>
+        </p> -->
       </div>
       <div class="progress rounded-4 mt-1" role="progressbar" aria-label="Driver Name 1" aria-valuenow="25"
         aria-valuemin="0" aria-valuemax="100" style="height: 8px">
