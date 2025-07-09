@@ -404,7 +404,7 @@
 </template>
 
 <script>
-import { calculateGrowth, cancelledStatuses, deliveredStatuses, filterByStatuse, formatWeight, productName, groupArrayByDate, growthColor, inProgressStatuses, pendingStatuses, sumByKey, formatTime } from '~/utils/utils';
+import { calculateGrowth, cancelledStatuses, deliveredStatuses, filterByStatuse, formatWeight, productName, groupArrayByDate, growthColor, inProgressStatuses, pendingStatuses, sumByKey, formatTime, getPriority } from '~/utils/utils';
 import { EOrderStatus } from "~/utils/tyeps";
 import moment from 'moment';
 import AllComplaints from '~/components/AllComplaints.vue';
@@ -663,19 +663,10 @@ export default {
             const originalEnd = new Date(this.originalEnd);
             originalStart.setHours(0, 0, 0, 0);
             originalEnd.setHours(23, 59, 59, 999);
-            const priority = ['PROGRESS', 'PENDING', 'DELIVERED', 'CANCELLED'];
-
             this.list = this.allList.filter(order => {
               const createdAt = new Date(order.createdAt);
               return createdAt >= originalStart && createdAt <= originalEnd;
             }).sort((a, b) => {
-              const getPriority = (status) => {
-                const upperStatus = status.toUpperCase();
-                for (let i = 0; i < priority.length; i++) {
-                  if (upperStatus.includes(priority[i])) return i;
-                }
-                return priority.length;
-              };
               return getPriority(a.status) - getPriority(b.status);
             });
             // Filter data for the previous same-sized range

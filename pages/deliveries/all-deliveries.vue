@@ -161,6 +161,7 @@
 <script>
 import LazyHydrate from "vue-lazy-hydration";
 import moment from 'moment';
+import { getPriority } from "~/utils/utils";
 
 export default {
   layout: "dashboard",
@@ -420,19 +421,9 @@ export default {
         this.loading = false;
 
         if (response.data.status) {
-          const priority = ['PROGRESS', 'PENDING', 'DELIVERED', 'CANCELLED'];
-
           this.list = response.data.data.sort((a, b) => {
-            const getPriority = (status) => {
-              const upperStatus = status.toUpperCase();
-              for (let i = 0; i < priority.length; i++) {
-                if (upperStatus.includes(priority[i])) return i;
-              }
-              return priority.length;
-            };
             return getPriority(a.status) - getPriority(b.status);
           });
-
         } else if (response.data.message) {
           this.$root.Notification.error(response.data.message);
         }

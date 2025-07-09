@@ -192,3 +192,12 @@ export const formatTime = (time, format) => {
   }
   return moment(time).format("hh:mm:ss A");
 };
+
+export const getPriority = (status) => {
+  const priority = ["PROGRESS", "PENDING", "DELIVERED", "CANCELLED"];
+  const upperStatus = status.toUpperCase();
+  for (let i = 0; i < priority.length; i++) {
+    if (upperStatus.includes(priority[i])) return i;
+  }
+  return priority.length;
+};

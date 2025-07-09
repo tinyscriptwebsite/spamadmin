@@ -53,7 +53,11 @@
         </div>
       </div>
     </div>
-    <v-dialog v-model="dialog" max-width="800">
+    <OrderInformation v-if="orderInfo !== null && orderInfo._id && orderInfo.orderId" :key="orderInfo._id"
+      :useSingleDrawer="true" :orderId="orderInfo._id" :text="orderInfo.orderId"
+      :driversList="[{ _id: orderInfo.driver._id, fullName: orderInfo.driver.fullName }]" />
+
+    <v-dialog v-model="dialog" max-width="900">
       <v-card>
         <div class="d-flex align-center justify-space-between">
           <v-card-title>Destination Info ({{ dialogData?.length }})</v-card-title>
@@ -61,60 +65,66 @@
             <v-icon>{{ mdiClose }}</v-icon>
           </v-btn>
         </div>
-        <v-list>
-          <v-simple-table>
-            <template v-slot:default>
-              <thead>
-                <tr>
-                  <th class="text-left font-weight-bold">Order</th>
-                  <!-- <th class="text-left font-weight-bold">Distance</th> -->
-                  <th class="text-left font-weight-bold">Duration</th>
-                  <th class="text-left font-weight-bold">Driver</th>
-                  <th class="text-left font-weight-bold">ETA</th>
-                  <!-- <th class="text-left font-weight-bold">Address</th> -->
-                  <th class="text-left font-weight-bold">Destination</th>
-                  <th class="text-left font-weight-bold">Status</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr v-for="item in dialogData" :key="item._id">
-                  <td class="fw-medium">
-                    <nuxt-link :to="`/orders/details/${item._id}`"
-                      class="text-black fw-semibold text-decoration-underline">#{{ item.orderId }}</nuxt-link>
-                  </td>
-                  <!-- <td class="fw-medium text-no-wrap">{{ item.distance }}</td> -->
-                  <td class="fw-medium text-no-wrap">{{ item.ETADuration }}</td>
-                  <td class="fw-medium text-no-wrap">
-                    <nuxt-link :to="`/staffs/drivers/details/${item?.driver?._id}`">
-                      {{ item?.driver?.fullName }}
-                    </nuxt-link>
-                  </td>
-                  <td class="fw-medium text-no-wrap">{{ formatTime(item.expectedDeliveryTime) }}</td>
-                  <!-- <td class="fw-medium text-no-wrap">{{ item.address }}</td> -->
-                  <td class="fw-medium text-no-wrap">{{ item.destination }}</td>
-                  <td class="fw-medium text-no-wrap">
-                    <span :class="{
-                      'badge badge-red-1': item.status?.includes('CANCELLED'),
-                      'badge badge-yellow-1': item.status?.includes('PROGRESS'),
-                      'badge badge-green-1': item.status?.includes('DELIVERED'),
-                      'badge badge-blue-1': item.status?.includes('PENDING') || item.status?.includes('RESCHEDULE'),
-                    }">
-                      {{ item.status?.replaceAll("_", " ") }}</span>
-                  </td>
-                </tr>
-              </tbody>
-            </template>
-          </v-simple-table>
-        </v-list>
+        <v-simple-table dense class="p-0">
+          <thead>
+            <tr>
+              <th class="text-left font-weight-bold">Sr.</th>
+              <th class="text-left font-weight-bold">Order</th>
+              <th class="text-left font-weight-bold">Driver</th>
+              <th class="text-left font-weight-bold">Duration</th>
+              <th class="text-left font-weight-bold">ETA</th>
+              <th class="text-left font-weight-bold">Destination</th>
+              <th class="text-left font-weight-bold">Status</th>
+              <th class="text-left font-weight-bold">Details</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="(item, index) in dialogData" :key="item._id">
+              <td>
+                {{ item.sr }}
+              </td>
+              <td>
+                <nuxt-link :to="`/orders/details/${item._id}`"
+                  class="text-black fw-semibold text-decoration-underline">#{{
+                    item.orderId }}</nuxt-link>
+              </td>
+              <td>
+                <nuxt-link :to="`/staffs/drivers/details/${item.driver._id}`"
+                  class="text-black fw-semibold text-decoration-underline">{{
+                    item.driver.fullName }}</nuxt-link>
+              </td>
+              <td>{{ item.ETADuration }}</td>
+              <td>{{ formatTime(item.expectedDeliveryTime) }}</td>
+              <td>{{ item.destination }}</td>
+              <td class="!w-fit">
+                <span :class="{
+                  'badge badge-red-1': item.status?.includes('CANCELLED'),
+                  'badge badge-yellow-1': item.status?.includes('PROGRESS'),
+                  'badge badge-green-1': item.status?.includes('DELIVERED'),
+                  'badge badge-blue-1': item.status?.includes('PENDING') || item.status?.includes('RESCHEDULE'),
+                }">
+                  {{ item.status?.replaceAll('_', ' ') }}
+                </span>
+              </td>
+              <td class="pa-1">
+                <i @click="showOrderInfo(item)" class="fa-solid fa-up-right-from-square"></i>
+              </td>
+            </tr>
+          </tbody>
+        </v-simple-table>
+        <!-- Accordion End -->
       </v-card>
     </v-dialog>
+
+
   </div>
 </template>
 
 <script>
 import grayscaleStyle from "~/utils/mapStyleConfig";
 import { mdiCircleOutline, mdiCheck, mdiPlay, mdiStop, mdiClose } from "@mdi/js";
-import { formatTime } from "~/utils/utils";
+import { formatTime, getPriority } from "~/utils/utils";
+import OrderInformation from "./OrderInformation.vue";
 
 export default {
   props: {
@@ -154,6 +164,7 @@ export default {
       showMarkerInfoInDialog: undefined,
       dialogData: undefined,
       dialog: false,
+      orderInfo: null,
       mdiPlay,
       mdiStop,
       mdiCircleOutline,
@@ -198,6 +209,44 @@ export default {
         let x = this.markers.get(newVal);
         if (x) {
           this.dialogData = x.items.sort((a, b) => a.order - b.order);
+          if (!this.dialogData || !Array.isArray(this.dialogData)) return [];
+
+          const groups = {};
+
+          for (const item of this.dialogData) {
+            const driverName = item.driver?.fullName || 'Unassigned Driver';
+
+            if (!groups[driverName]) {
+              groups[driverName] = [];
+            }
+            groups[driverName].push(item);
+          }
+          const data = Object.keys(groups).map(driverName => {
+            return {
+              driverName,
+              orders: groups[driverName].sort((a, b) => {
+                const timeA = a.ETAValue
+                const timeB = b.ETAValue
+                return timeA - timeB;
+              }).sort((a, b) => {
+                return getPriority(a.status) - getPriority(b.status);
+              })
+
+
+            }
+          })
+          const list = []
+          for (const item of data) {
+            if (item.orders.length > 0) {
+              list.push(...(item.orders.map((order, i) => {
+                return {
+                  ...order,
+                  sr: i + 1
+                }
+              })))
+            }
+          }
+          this.dialogData = list;
           this.dialog = true;
         }
       }
@@ -281,6 +330,11 @@ export default {
     this.loadGoogleMaps();
   },
   methods: {
+    showOrderInfo(item) {
+      this.orderInfo = item
+      this.dialogData = null
+      this.dialog = false
+    },
     async afterCompleteDrawMarkersInMap(e) {
       this.receivePoints = false;
       await this.loadMapData();
@@ -342,7 +396,6 @@ export default {
           const end = new google.maps.Marker({
             position: latLng,
             map: this.map,
-            zIndex: 9999,
             label: {
               text: `#${point?.orderId}`,
               color: this.whiteColor,
@@ -850,10 +903,8 @@ export default {
       let progressBarContent = "";
       let progressBarActivity = "";
       let etaDisplay = "";
-
       if (order) {
         etaDisplay = this.formatTime(order?.expectedDeliveryTime);
-
         if (
           order?.status?.includes("IN_PROGRESS") &&
           order.deliveryStarted &&
@@ -933,7 +984,7 @@ export default {
         infoContent += `
       <div class="map-pop-body my-2">
         <div class="order-status-bar d-flex justify-content-between">
-          <p class="order-status-text-1">${order.remainingMinutes} minutes left</p>
+          <p class="order-status-text-1">${order.status.includes("PROGRESS") ? order.remainingMinutes + " minutes left" : order.status.includes("PENDING") ? formatTime(order.expectedDeliveryTime) : ""}</p>
           ${progressBarActivity}
         </div>
         <div class="progress rounded-4 mt-1" role="progressbar" aria-label="Delivery Progress" style="height: 8px">
@@ -973,7 +1024,7 @@ export default {
     },
     iconSelector(status, bearing) {
       if (status) {
-        if (status?.includes("IN_PROGRESS")) return `<svg width = "50" height = "50" viewBox = "0 0 39 39" fill = "none" xmlns = "http://www.w3.org/2000/svg" >
+        if (status?.includes("IN_PROGRESS")) return `<svg style="z-index='9999'" width = "50" height = "50" viewBox = "0 0 39 39" fill = "none" xmlns = "http://www.w3.org/2000/svg" >
               <g transform="rotate(${bearing}, 15, 20)">
                 <path d="M22.8391 7.64011C22.6949 6.69824 21.8475 5.9092 20.6769 5.63486C19.3501 5.32385 17.3934 5 14.9994 5C12.6053 5 10.6486 5.32385 9.32178 5.63486C8.1512 5.9092 7.30382 6.69824 7.15962 7.64011C6.86972 9.53436 6.43066 13.1765 6.43066 17.858C6.43066 23.1671 7.17359 29.7211 7.53055 32.5637C7.64015 33.4364 8.49032 34.1449 9.60589 34.2876C10.9097 34.4544 12.8011 34.6293 14.9992 34.6293C17.197 34.6293 19.0886 34.4543 20.3924 34.2876C21.5078 34.1449 22.3581 33.4362 22.4678 32.5637C22.8247 29.7209 23.5676 23.1671 23.5676 17.858C23.5679 13.1763 23.1288 9.53419 22.8391 7.64011Z" fill="#FFA400" />
                 <path d="M22.5857 8.03508C22.4462 7.1237 21.6264 6.36034 20.4936 6.09483C19.2098 5.79398 17.3167 5.48047 15.0002 5.48047C12.6837 5.48047 10.7906 5.79382 9.5068 6.09483C8.37403 6.36034 7.55417 7.1237 7.4147 8.03508C7.13424 9.86782 8.5941 12.5298 8.5941 17.0596C8.5941 22.1967 8.8666 26.3975 9.21195 29.148C9.3179 29.9924 8.70262 33.6805 9.78188 33.8185C11.0434 33.9799 12.8735 34.1492 15.0002 34.1492C17.1269 34.1492 18.957 33.9799 20.2185 33.8185C21.2978 33.6805 20.6823 29.9924 20.7885 29.148C21.1338 26.3974 21.4063 22.1965 21.4063 17.0596C21.4063 12.5298 22.866 9.86782 22.5857 8.03508Z" fill="#FFE04A" />
@@ -992,7 +1043,7 @@ export default {
               </g>
 </svg>
               `;
-        else if (status?.includes("CANCELLED")) return `<svg width = "50" height = "50" viewBox = "0 0 39 39" fill = "none" xmlns = "http://www.w3.org/2000/svg" >
+        else if (status?.includes("CANCELLED")) return `<svg style="z-index='9999'" width = "50" height = "50" viewBox = "0 0 39 39" fill = "none" xmlns = "http://www.w3.org/2000/svg" >
               <g transform="rotate(${bearing}, 15, 20)">
                 <path
                   d="M22.8391 7.64011C22.6949 6.69824 21.8475 5.9092 20.6769 5.63486C19.3501 5.32385 17.3934 5 14.9994 5C12.6053 5 10.6486 5.32385 9.32178 5.63486C8.1512 5.9092 7.30382 6.69824 7.15962 7.64011C6.86972 9.53436 6.43066 13.1765 6.43066 17.858C6.43066 23.1671 7.17359 29.7211 7.53055 32.5637C7.64015 33.4364 8.49032 34.1449 9.60589 34.2876C10.9097 34.4544 12.8011 34.6293 14.9992 34.6293C17.197 34.6293 19.0886 34.4543 20.3924 34.2876C21.5078 34.1449 22.3581 33.4362 22.4678 32.5637C22.8247 29.7209 23.5676 23.1671 23.5676 17.858C23.5679 13.1763 23.1288 9.53419 22.8391 7.64011Z"
@@ -1039,7 +1090,7 @@ export default {
               </g>
 </svg>
               `;
-        else if (status?.includes("DELIVERED")) return `<svg width = "50" height = "50" viewBox = "0 0 39 39" fill = "none" xmlns = "http://www.w3.org/2000/svg" >
+        else if (status?.includes("DELIVERED")) return `<svg style="z-index='9999'" width = "50" height = "50" viewBox = "0 0 39 39" fill = "none" xmlns = "http://www.w3.org/2000/svg" >
               <g transform="rotate(${bearing}, 15, 20)">
                 <path
                   d="M22.8391 7.64011C22.6949 6.69824 21.8475 5.9092 20.6769 5.63486C19.3501 5.32385 17.3934 5 14.9994 5C12.6053 5 10.6486 5.32385 9.32178 5.63486C8.1512 5.9092 7.30382 6.69824 7.15962 7.64011C6.86972 9.53436 6.43066 13.1765 6.43066 17.858C6.43066 23.1671 7.17359 29.7211 7.53055 32.5637C7.64015 33.4364 8.49032 34.1449 9.60589 34.2876C10.9097 34.4544 12.8011 34.6293 14.9992 34.6293C17.197 34.6293 19.0886 34.4543 20.3924 34.2876C21.5078 34.1449 22.3581 33.4362 22.4678 32.5637C22.8247 29.7209 23.5676 23.1671 23.5676 17.858C23.5679 13.1763 23.1288 9.53419 22.8391 7.64011Z"
@@ -1086,7 +1137,7 @@ export default {
               </g>
 </svg>
               `;
-        else return `<svg width="50" height="50" viewBox="0 0 39 39" fill="none" xmlns="http://www.w3.org/2000/svg">
+        else return `<svg width="50" height="50" style="z-index='9999'" viewBox="0 0 39 39" fill="none" xmlns="http://www.w3.org/2000/svg">
     <g transform="rotate(${bearing}, 15, 20)">
         <path
             d="M22.8391 7.64011C22.6949 6.69824 21.8475 5.9092 20.6769 5.63486C19.3501 5.32385 17.3934 5 14.9994 5C12.6053 5 10.6486 5.32385 9.32178 5.63486C8.1512 5.9092 7.30382 6.69824 7.15962 7.64011C6.86972 9.53436 6.43066 13.1765 6.43066 17.858C6.43066 23.1671 7.17359 29.7211 7.53055 32.5637C7.64015 33.4364 8.49032 34.1449 9.60589 34.2876C10.9097 34.4544 12.8011 34.6293 14.9992 34.6293C17.197 34.6293 19.0886 34.4543 20.3924 34.2876C21.5078 34.1449 22.3581 33.4362 22.4678 32.5637C22.8247 29.7209 23.5676 23.1671 23.5676 17.858C23.5679 13.1763 23.1288 9.53419 22.8391 7.64011Z"
@@ -1133,7 +1184,7 @@ export default {
     </g>
 </svg>`;
       }
-      return `<svg width = "50" height = "50" viewBox = "0 0 39 39" fill = "none" xmlns = "http://www.w3.org/2000/svg" >
+      return `<svg width = "50" height = "50" style="z-index='9999'" viewBox = "0 0 39 39" fill = "none" xmlns = "http://www.w3.org/2000/svg" >
               <g transform="rotate(${bearing}, 15, 20)">
                 <path
                   d="M22.8391 7.64011C22.6949 6.69824 21.8475 5.9092 20.6769 5.63486C19.3501 5.32385 17.3934 5 14.9994 5C12.6053 5 10.6486 5.32385 9.32178 5.63486C8.1512 5.9092 7.30382 6.69824 7.15962 7.64011C6.86972 9.53436 6.43066 13.1765 6.43066 17.858C6.43066 23.1671 7.17359 29.7211 7.53055 32.5637C7.64015 33.4364 8.49032 34.1449 9.60589 34.2876C10.9097 34.4544 12.8011 34.6293 14.9992 34.6293C17.197 34.6293 19.0886 34.4543 20.3924 34.2876C21.5078 34.1449 22.3581 33.4362 22.4678 32.5637C22.8247 29.7209 23.5676 23.1671 23.5676 17.858C23.5679 13.1763 23.1288 9.53419 22.8391 7.64011Z"
@@ -1197,6 +1248,7 @@ export default {
           // Combine icon options into one consistent call
           marker.setIcon({
             url: iconUrl,
+            zIndex: 9999,
             scaledSize: new google.maps.Size(40, 40),
             anchor: new google.maps.Point(19, 19),
           });
@@ -1214,7 +1266,7 @@ export default {
           // ✅ Create new marker
           const marker = new google.maps.Marker({
             position: newPosition,
-            title: item.driver.name,
+            title: item.driver.fullName,
             icon: {
               url: iconUrl,
               scaledSize: new google.maps.Size(40, 40),
@@ -1236,26 +1288,28 @@ export default {
 
           markerInfo = this.markers.get(item.driver._id);
         }
-        if (item.order && item.order.createdAt) {
-          this.calculateAndDisplayRoute(
-            {
-              lat: item.driver.lat,
-              lng: item.driver.lng
-            },
-            item.order ? {
-              lat: item.order.lat,
-              lng: item.order.lng
-            } : {
-              // Fallback position if no order (could be driver's home or last location)
-              lat: item.driver.lat,
-              lng: item.driver.lng
-            },
-            item.driver
-          )
+        if (item.order) {
+          const todayInProgress = new Date(item.order.createdAt).getDate() === new Date().getDate() && item.order.status.includes('PROGRESS');
+          if (todayInProgress) {
+            this.calculateAndDisplayRoute(
+              {
+                lat: item.driver.lat,
+                lng: item.driver.lng
+              },
+              item.order ? {
+                lat: item.order.lat,
+                lng: item.order.lng
+              } : {
+                // Fallback position if no order (could be driver's home or last location)
+                lat: item.driver.lat,
+                lng: item.driver.lng
+              },
+              item.driver
+            )
+          }
         }
         // ✅ Add listeners only once for new or updated markers
         const marker = markerInfo.marker;
-
         marker.addListener("mouseover", () => {
           if (this.activeInfoWindow) this.activeInfoWindow.close();
           markerInfo.infoWindow.open(this.map, marker);
@@ -1350,12 +1404,14 @@ export default {
         case "DELIVERED_ON_TIME":
         case "DELIVERED_DELAYED":
         case "DELIVERED_ROLL_OVER":
+        case "DELIVERED_COLLECTION":
           color = this.greenColor;
           break;
 
         case "CANCELLED_BY_DRIVER":
         case "CANCELLED_BY_DISPATCHER":
         case "CANCELLED_BY_CLIENT":
+        case "CANCELLED_BY_SYSTEM":
           color = this.redColor;
           break;
       }
@@ -1525,3 +1581,9 @@ export default {
   },
 };
 </script>
+
+<style scoped>
+::v-deep(.v-expansion-panel-content__wrap) {
+  padding: 0 0 .5rem !important;
+}
+</style>
