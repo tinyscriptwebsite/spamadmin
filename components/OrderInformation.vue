@@ -112,19 +112,19 @@
             <div class="col-4">
               <div class="di-quick-stat-col">
                 <p class="di-qs-title-1">Received Amount</p>
-                <p class="di-qs-text-1">{{ data?.receivedAmount }}</p>
+                <p class="di-qs-text-1">${{ data?.receivedAmount }}</p>
               </div>
             </div>
             <div class="col-6">
               <div class="di-quick-stat-col">
                 <p class="di-qs-title-1">Unpaid Collection</p>
-                <p class="di-qs-text-1">{{ data?.unpaidCollection }}</p>
+                <p class="di-qs-text-1">${{ data?.unpaidCollection }}</p>
               </div>
             </div>
             <div class="col-6">
               <div class="di-quick-stat-col">
                 <p class="di-qs-title-1">Paid Collection</p>
-                <p class="di-qs-text-1">{{ data?.paidCollection }}</p>
+                <p class="di-qs-text-1">${{ data?.paidCollection }}</p>
               </div>
             </div>
           </div>
@@ -143,10 +143,15 @@
               <div class="timeline-item-1-cntnt">
                 <p class="timeline-text-1">
                   {{
-                    data?.status.includes("PENDING") || data?.status.includes("RESCHEDULE") ? "Pending"
-                      : data?.status.includes("PROGRESS") ? "Delivery Started"
-                        : data?.status.includes("DELIVERED") ? "Delivery Started"
-                          : data?.status.includes("CANCELLED") ? "Delivery Started"
+                    data?.status.includes("PENDING") || data?.status.includes("RESCHEDULE") ? "Pending" +
+                      (data?.status.includes("ROLL_OVER") ?
+                        "(Roll Over)" : "")
+                      : data?.status.includes("PROGRESS") ? "Delivery Started" + (data?.status.includes("ROLL_OVER") ?
+                        "(Roll Over)" : "")
+                        : data?.status.includes("DELIVERED") ? "Delivery Started" + (data?.status.includes("ROLL_OVER") ?
+                          "(Roll Over)" : "")
+                          : data?.status.includes("CANCELLED") ? "Delivery Started" + (data?.status.includes("ROLL_OVER") ?
+                            "(Roll Over)" : "")
                             : "Unknown Status"
                   }}
                 </p>
@@ -178,9 +183,11 @@
 
               <div class="timeline-item-1-cntnt">
                 <p class="timeline-text-1">
-                  {{ progressPercentage.toFixed(0) }}% Complete
-                  <span v-if="data?.status.includes('PROGRESS') && data?.remainingMinutes !== undefined">
-                    (ETA: {{ formatTimeRemaining(data.remainingMinutes) }} remaining)
+                  <!-- {{ progressPercentage.toFixed(0) }}% Complete -->
+                  <span v-if="data?.status.includes('PROGRESS') && data?.remainingMinutes !== undefined"
+                    style="font-weight: 700;">
+                    ({{ formatTimeRemaining(data.remainingMinutes) }} remaining)
+                    <!-- (ETA: {{ formatTimeRemaining(data.remainingMinutes) }} remaining) -->
                   </span>
                 </p>
               </div>
