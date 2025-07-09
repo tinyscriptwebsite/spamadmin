@@ -663,10 +663,20 @@ export default {
             const originalEnd = new Date(this.originalEnd);
             originalStart.setHours(0, 0, 0, 0);
             originalEnd.setHours(23, 59, 59, 999);
+            const priority = ['PROGRESS', 'PENDING', 'DELIVERED', 'CANCELLED'];
 
             this.list = this.allList.filter(order => {
               const createdAt = new Date(order.createdAt);
               return createdAt >= originalStart && createdAt <= originalEnd;
+            }).sort((a, b) => {
+              const getPriority = (status) => {
+                const upperStatus = status.toUpperCase();
+                for (let i = 0; i < priority.length; i++) {
+                  if (upperStatus.includes(priority[i])) return i;
+                }
+                return priority.length;
+              };
+              return getPriority(a.status) - getPriority(b.status);
             });
             // Filter data for the previous same-sized range
             const previousStart = new Date(originalStart);

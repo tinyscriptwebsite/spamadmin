@@ -11,6 +11,8 @@
 </template>
 
 <script>
+import { formatWeight } from '~/utils/utils';
+
 export default {
   props: {
     defaultQuery: {
@@ -30,6 +32,7 @@ export default {
     return {
       date: undefined,
       loading: true,
+      formatWeight,
       series: [],
       customValue0: " (-) ",
       customValue1: " (- gm) ",
@@ -150,9 +153,9 @@ export default {
             let totalAvgQuantity = sumByKey("avgQuantity", dailyAverages);
             let totalUnpaidCollection = sumByKey("unpaidCollection", dailyAverages);
             // Set legend totals
-            this.customValue0 = ` (${totalPaidCollection}) `;
-            this.customValue1 = ` (${totalAvgQuantity} gm) `;
-            this.customValue2 = ` ($${totalUnpaidCollection}) `;
+            this.customValue0 = `(${totalPaidCollection.toFixed(2)})`;
+            this.customValue1 = `(${formatWeight(totalAvgQuantity)})`;
+            this.customValue2 = `($${totalUnpaidCollection})`;
 
             this.loading = false;
           } else if (response.data.message) {

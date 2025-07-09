@@ -230,7 +230,7 @@ export default {
           const previousSeries = [];
 
           // Calculate current period duration in days
-          const daysDiff = Math.ceil((originalEnd - originalStart) / (1000 * 60 * 60 * 24)) + 1;
+          const daysDiff = Math.ceil((originalEnd - originalStart) / (1000 * 60 * 60 * 24));
 
           // Setup previous period range
           const previousEnd = new Date(originalStart);

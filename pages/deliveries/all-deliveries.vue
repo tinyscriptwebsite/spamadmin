@@ -417,13 +417,26 @@ export default {
         this.loading = false;
 
         if (response.data.status) {
-          this.list = response.data.data;
+          const priority = ['PROGRESS', 'PENDING', 'DELIVERED', 'CANCELLED'];
+
+          this.list = response.data.data.sort((a, b) => {
+            const getPriority = (status) => {
+              console.log(status)
+              const upperStatus = status.toUpperCase();
+              for (let i = 0; i < priority.length; i++) {
+                if (upperStatus.includes(priority[i])) return i;
+              }
+              return priority.length;
+            };
+            return getPriority(a.status) - getPriority(b.status);
+          });
 
         } else if (response.data.message) {
           this.$root.Notification.error(response.data.message);
         }
       } catch (e) {
         this.loading = false;
+        console.log(e)
         if (e?.response?.data?.message) {
           this.$root.Notification.error(e.response.data.message);
         } else {

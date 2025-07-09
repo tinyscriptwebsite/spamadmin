@@ -307,7 +307,7 @@ export default {
     // Debounced version of the fetch function
     debouncedFetchPostalData: _.debounce(function (postalCode) {
       this.fetchPostalCodeData(postalCode);
-    }, 500),
+    }, 1000),
 
     async fetchPostalCodeData(postalCode) {
       if (!postalCode) return;
