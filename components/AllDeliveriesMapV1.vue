@@ -808,7 +808,37 @@ export default {
       this.map = new google.maps.Map(document.getElementById("map"), {
         center: this.center,
         zoom: 9,
-        styles: [],
+        styles: [// Hide city names
+          {
+            featureType: "administrative.locality",
+            elementType: "labels.text",
+            stylers: [{ visibility: "off" }]
+          },
+          // Hide POIs (Points of Interest like shops, restaurants)
+          // {
+          //   featureType: "poi",
+          //   elementType: "all",
+          //   stylers: [{ visibility: "off" }]
+          // },
+          // Hide Transit (bus, train stations)
+          {
+            featureType: "transit",
+            elementType: "all",
+            stylers: [{ visibility: "off" }]
+          },
+          // Optional: Hide road labels
+          {
+            featureType: "road",
+            elementType: "labels",
+            stylers: [{ visibility: "off" }]
+          },
+          // Optional: Hide water labels
+          {
+            featureType: "water",
+            elementType: "labels",
+            stylers: [{ visibility: "off" }]
+          }
+        ],
         zoomControl: true,
         fullscreenControl: true,
       });
