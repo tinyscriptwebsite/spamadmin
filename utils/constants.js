@@ -14,6 +14,6 @@ export const googleAPIKey = "AIzaSyBoobvW3DjKS-BszqdrBsNi3YQ2B-UMcCQ";
 
 export const server = isDev
   ? {
-      port: 4555,
-    }
+    port: 4555,
+  }
   : {};

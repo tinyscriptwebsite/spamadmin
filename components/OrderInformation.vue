@@ -340,7 +340,10 @@ export default {
     drawer(newVal) {
       if (newVal) {
         this.getData();
-      } else if (this.useSingleDrawer) this.$emit("clearOrderId");
+      } else if (this.useSingleDrawer) {
+        this.$emit("clearOrderId");
+        this.$emit("close");
+      }
     },
     orderId(newVal) {
       this.getData()

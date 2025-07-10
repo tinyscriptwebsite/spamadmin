@@ -55,7 +55,7 @@
     </div>
     <OrderInformation v-if="orderInfo !== null && orderInfo._id && orderInfo.orderId" :key="orderInfo._id"
       :useSingleDrawer="true" :orderId="orderInfo._id" :text="orderInfo.orderId"
-      :driversList="[{ _id: orderInfo.driver._id, fullName: orderInfo.driver.fullName }]" />
+      :driversList="[{ _id: orderInfo.driver._id, fullName: orderInfo.driver.fullName }]" @close="clearOrderInfo" />
 
     <v-dialog v-model="dialog" max-width="900">
       <v-card>
@@ -326,9 +326,13 @@ export default {
   },
   methods: {
     showOrderInfo(item) {
+      console.log("item", item)
       this.orderInfo = item
       this.dialogData = null
       this.dialog = false
+    },
+    clearOrderInfo() {
+      this.orderInfo = null;
     },
     async afterCompleteDrawMarkersInMap(e) {
       this.receivePoints = false;
