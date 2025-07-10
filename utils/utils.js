@@ -451,27 +451,29 @@ export class CustomMarker extends google.maps.OverlayView {
     const radius = 35; // Customize as needed
     const count = this.items.length;
     const angleStep = (2 * Math.PI) / count;
+    console.log(this.items.length);
+    if (count > 1) {
+      this.items.forEach((item, i) => {
+        const angle = i * angleStep;
 
-    this.items.forEach((item, i) => {
-      const angle = i * angleStep;
+        const x = Math.cos(angle) * radius;
+        const y = Math.sin(angle) * radius;
 
-      const x = Math.cos(angle) * radius;
-      const y = Math.sin(angle) * radius;
+        const span = document.createElement("span");
+        span.className = "label-circle";
+        span.innerText = `#${item.orderId}`;
 
-      const span = document.createElement("span");
-      span.className = "label-circle";
-      span.innerText = `#${item.orderId}`;
+        // Absolute position from center of parent container
+        span.style.position = "absolute";
+        span.style.left = `${60 + x}px`;
+        span.style.top = `${60 + y}px`;
 
-      // Absolute position from center of parent container
-      span.style.position = "absolute";
-      span.style.left = `${60 + x}px`;
-      span.style.top = `${60 + y}px`;
+        this.div.appendChild(span);
+      });
 
-      this.div.appendChild(span);
-    });
-
-    const panes = this.getPanes();
-    panes.overlayMouseTarget.appendChild(this.div);
+      const panes = this.getPanes();
+      panes.overlayMouseTarget.appendChild(this.div);
+    }
   }
 
   draw() {
