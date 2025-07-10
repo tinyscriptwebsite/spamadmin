@@ -1,5 +1,8 @@
 <template>
   <div class="col-12 mb-4">
+    <div v-if="mapLoading">
+      <v-progress-linear indeterminate height="10" class="rounded-xl"></v-progress-linear>
+    </div>
     <div class="card rounded-4 overflow-hidden">
       <div id="map-holder-1" class="map-holder-1 position-relative">
         <div id="map" class="dmap-1 w-100"></div>
@@ -53,11 +56,7 @@
         </div>
       </div>
     </div>
-    <OrderInformation v-if="orderInfo !== null && orderInfo._id && orderInfo.orderId" :key="orderInfo._id"
-      :useSingleDrawer="true" :orderId="orderInfo._id" :text="orderInfo.orderId"
-      :driversList="[{ _id: orderInfo.driver._id, fullName: orderInfo.driver.fullName }]" @close="clearOrderInfo" />
-
-    <v-dialog v-model="dialog" max-width="900">
+    <v-dialog v-model="dialog" max-width="800">
       <v-card>
         <div class="d-flex align-center justify-space-between">
           <v-card-title>Destination Info ({{ dialogData?.length }})</v-card-title>
@@ -115,16 +114,13 @@
         <!-- Accordion End -->
       </v-card>
     </v-dialog>
-
-
   </div>
 </template>
 
 <script>
 import grayscaleStyle from "~/utils/mapStyleConfig";
 import { mdiCircleOutline, mdiCheck, mdiPlay, mdiStop, mdiClose } from "@mdi/js";
-import { formatTime, getPriority } from "~/utils/utils";
-import OrderInformation from "./OrderInformation.vue";
+import { formatTime } from "~/utils/utils";
 
 export default {
   props: {
@@ -164,7 +160,7 @@ export default {
       showMarkerInfoInDialog: undefined,
       dialogData: undefined,
       dialog: false,
-      orderInfo: null,
+      mapLoading: false,
       mdiPlay,
       mdiStop,
       mdiCircleOutline,
@@ -288,16 +284,48 @@ export default {
     dateFilter(newVal) {
       this.clearMarkers("dateFilter");
     },
-    driver(newVal) {
-      this.clearMarkers("Driver");
-      this.showOfflineMarkers = true;
-      this.showOnlineMarkers = true;
-      this.renderMarkerControllers += 1;
-      this.getData();
-      this.loadGoogleMaps()
-      this.loadMapData();
-      this.updateMap();
+    async driver(newVal) {
+      try {
+        this.mapLoading = true; // Show loader
+
+        // 1. First clear existing markers
+        await this.clearMarkers("Driver");
+
+        // 2. Then fetch new data
+        await this.getData();
+
+        // 3. Initialize map if not already done
+        if (!this.map) {
+          await this.loadGoogleMaps();
+        }
+
+        // 4. Update map with new data
+        await this.updateMap(false);
+
+        // 5. Set up polling
+        this.loadMapData();
+
+        // Update controls
+        this.showOfflineMarkers = true;
+        this.showOnlineMarkers = true;
+        this.renderMarkerControllers += 1;
+
+      } catch (error) {
+        console.error("Error updating driver:", error);
+      } finally {
+        this.mapLoading = false; // Hide loader
+      }
     },
+    // driver(newVal) {
+    //   this.clearMarkers("Driver");
+    //   this.showOfflineMarkers = true;
+    //   this.showOnlineMarkers = true;
+    //   this.renderMarkerControllers += 1;
+    //   this.getData();
+    //   this.loadGoogleMaps()
+    //   this.loadMapData();
+    //   this.updateMap();
+    // },
     city(newVal) {
       this.clearMarkers("city");
       if (this.cityPolygon) {
@@ -325,15 +353,6 @@ export default {
     this.loadGoogleMaps();
   },
   methods: {
-    showOrderInfo(item) {
-      console.log("item", item)
-      this.orderInfo = item
-      this.dialogData = null
-      this.dialog = false
-    },
-    clearOrderInfo() {
-      this.orderInfo = null;
-    },
     async afterCompleteDrawMarkersInMap(e) {
       this.receivePoints = false;
       await this.loadMapData();
@@ -395,6 +414,7 @@ export default {
           const end = new google.maps.Marker({
             position: latLng,
             map: this.map,
+            zIndex: 9999,
             label: {
               text: `#${point?.orderId}`,
               color: this.whiteColor,
@@ -585,6 +605,7 @@ export default {
       return progressBarHTML;
     },
     async getData() {
+      // this.mapLoading = true
       try {
         let url = `/api/v1/dashboard/all-deliveries-map${this.dateFilter}`;
         if (this.driver?.length > 0) url += `&driver=${this.driver}`;
@@ -605,6 +626,8 @@ export default {
         if (e?.response?.data?.message)
           this.$root.Notification.error(e?.response?.data?.message);
         else console.error("An unexpected error occurred. Map: " + e);
+      } finally {
+        // this.mapLoading = false
       }
     },
     loadGoogleMaps() {
@@ -932,8 +955,10 @@ export default {
       let progressBarContent = "";
       let progressBarActivity = "";
       let etaDisplay = "";
+
       if (order) {
         etaDisplay = this.formatTime(order?.expectedDeliveryTime);
+
         if (
           order?.status?.includes("IN_PROGRESS") &&
           order.deliveryStarted &&
@@ -1013,7 +1038,7 @@ export default {
         infoContent += `
       <div class="map-pop-body my-2">
         <div class="order-status-bar d-flex justify-content-between">
-          <p class="order-status-text-1">${order.status.includes("PROGRESS") ? order.remainingMinutes + " minutes left" : order.status.includes("PENDING") ? formatTime(order.expectedDeliveryTime) : ""}</p>
+          <p class="order-status-text-1">${order.remainingMinutes} minutes left</p>
           ${progressBarActivity}
         </div>
         <div class="progress rounded-4 mt-1" role="progressbar" aria-label="Delivery Progress" style="height: 8px">
@@ -1053,7 +1078,7 @@ export default {
     },
     iconSelector(status, bearing) {
       if (status) {
-        if (status?.includes("IN_PROGRESS")) return `<svg style="z-index='9999'" width = "50" height = "50" viewBox = "0 0 39 39" fill = "none" xmlns = "http://www.w3.org/2000/svg" >
+        if (status?.includes("IN_PROGRESS")) return `<svg width = "50" height = "50" viewBox = "0 0 39 39" fill = "none" xmlns = "http://www.w3.org/2000/svg" >
               <g transform="rotate(${bearing}, 15, 20)">
                 <path d="M22.8391 7.64011C22.6949 6.69824 21.8475 5.9092 20.6769 5.63486C19.3501 5.32385 17.3934 5 14.9994 5C12.6053 5 10.6486 5.32385 9.32178 5.63486C8.1512 5.9092 7.30382 6.69824 7.15962 7.64011C6.86972 9.53436 6.43066 13.1765 6.43066 17.858C6.43066 23.1671 7.17359 29.7211 7.53055 32.5637C7.64015 33.4364 8.49032 34.1449 9.60589 34.2876C10.9097 34.4544 12.8011 34.6293 14.9992 34.6293C17.197 34.6293 19.0886 34.4543 20.3924 34.2876C21.5078 34.1449 22.3581 33.4362 22.4678 32.5637C22.8247 29.7209 23.5676 23.1671 23.5676 17.858C23.5679 13.1763 23.1288 9.53419 22.8391 7.64011Z" fill="#FFA400" />
                 <path d="M22.5857 8.03508C22.4462 7.1237 21.6264 6.36034 20.4936 6.09483C19.2098 5.79398 17.3167 5.48047 15.0002 5.48047C12.6837 5.48047 10.7906 5.79382 9.5068 6.09483C8.37403 6.36034 7.55417 7.1237 7.4147 8.03508C7.13424 9.86782 8.5941 12.5298 8.5941 17.0596C8.5941 22.1967 8.8666 26.3975 9.21195 29.148C9.3179 29.9924 8.70262 33.6805 9.78188 33.8185C11.0434 33.9799 12.8735 34.1492 15.0002 34.1492C17.1269 34.1492 18.957 33.9799 20.2185 33.8185C21.2978 33.6805 20.6823 29.9924 20.7885 29.148C21.1338 26.3974 21.4063 22.1965 21.4063 17.0596C21.4063 12.5298 22.866 9.86782 22.5857 8.03508Z" fill="#FFE04A" />
@@ -1072,7 +1097,7 @@ export default {
               </g>
 </svg>
               `;
-        else if (status?.includes("CANCELLED")) return `<svg style="z-index='9999'" width = "50" height = "50" viewBox = "0 0 39 39" fill = "none" xmlns = "http://www.w3.org/2000/svg" >
+        else if (status?.includes("CANCELLED")) return `<svg width = "50" height = "50" viewBox = "0 0 39 39" fill = "none" xmlns = "http://www.w3.org/2000/svg" >
               <g transform="rotate(${bearing}, 15, 20)">
                 <path
                   d="M22.8391 7.64011C22.6949 6.69824 21.8475 5.9092 20.6769 5.63486C19.3501 5.32385 17.3934 5 14.9994 5C12.6053 5 10.6486 5.32385 9.32178 5.63486C8.1512 5.9092 7.30382 6.69824 7.15962 7.64011C6.86972 9.53436 6.43066 13.1765 6.43066 17.858C6.43066 23.1671 7.17359 29.7211 7.53055 32.5637C7.64015 33.4364 8.49032 34.1449 9.60589 34.2876C10.9097 34.4544 12.8011 34.6293 14.9992 34.6293C17.197 34.6293 19.0886 34.4543 20.3924 34.2876C21.5078 34.1449 22.3581 33.4362 22.4678 32.5637C22.8247 29.7209 23.5676 23.1671 23.5676 17.858C23.5679 13.1763 23.1288 9.53419 22.8391 7.64011Z"
@@ -1119,7 +1144,7 @@ export default {
               </g>
 </svg>
               `;
-        else if (status?.includes("DELIVERED")) return `<svg style="z-index='9999'" width = "50" height = "50" viewBox = "0 0 39 39" fill = "none" xmlns = "http://www.w3.org/2000/svg" >
+        else if (status?.includes("DELIVERED")) return `<svg width = "50" height = "50" viewBox = "0 0 39 39" fill = "none" xmlns = "http://www.w3.org/2000/svg" >
               <g transform="rotate(${bearing}, 15, 20)">
                 <path
                   d="M22.8391 7.64011C22.6949 6.69824 21.8475 5.9092 20.6769 5.63486C19.3501 5.32385 17.3934 5 14.9994 5C12.6053 5 10.6486 5.32385 9.32178 5.63486C8.1512 5.9092 7.30382 6.69824 7.15962 7.64011C6.86972 9.53436 6.43066 13.1765 6.43066 17.858C6.43066 23.1671 7.17359 29.7211 7.53055 32.5637C7.64015 33.4364 8.49032 34.1449 9.60589 34.2876C10.9097 34.4544 12.8011 34.6293 14.9992 34.6293C17.197 34.6293 19.0886 34.4543 20.3924 34.2876C21.5078 34.1449 22.3581 33.4362 22.4678 32.5637C22.8247 29.7209 23.5676 23.1671 23.5676 17.858C23.5679 13.1763 23.1288 9.53419 22.8391 7.64011Z"
@@ -1166,7 +1191,7 @@ export default {
               </g>
 </svg>
               `;
-        else return `<svg width="50" height="50" style="z-index='9999'" viewBox="0 0 39 39" fill="none" xmlns="http://www.w3.org/2000/svg">
+        else return `<svg width="50" height="50" viewBox="0 0 39 39" fill="none" xmlns="http://www.w3.org/2000/svg">
     <g transform="rotate(${bearing}, 15, 20)">
         <path
             d="M22.8391 7.64011C22.6949 6.69824 21.8475 5.9092 20.6769 5.63486C19.3501 5.32385 17.3934 5 14.9994 5C12.6053 5 10.6486 5.32385 9.32178 5.63486C8.1512 5.9092 7.30382 6.69824 7.15962 7.64011C6.86972 9.53436 6.43066 13.1765 6.43066 17.858C6.43066 23.1671 7.17359 29.7211 7.53055 32.5637C7.64015 33.4364 8.49032 34.1449 9.60589 34.2876C10.9097 34.4544 12.8011 34.6293 14.9992 34.6293C17.197 34.6293 19.0886 34.4543 20.3924 34.2876C21.5078 34.1449 22.3581 33.4362 22.4678 32.5637C22.8247 29.7209 23.5676 23.1671 23.5676 17.858C23.5679 13.1763 23.1288 9.53419 22.8391 7.64011Z"
@@ -1213,7 +1238,7 @@ export default {
     </g>
 </svg>`;
       }
-      return `<svg width = "50" height = "50" style="z-index='9999'" viewBox = "0 0 39 39" fill = "none" xmlns = "http://www.w3.org/2000/svg" >
+      return `<svg width = "50" height = "50" viewBox = "0 0 39 39" fill = "none" xmlns = "http://www.w3.org/2000/svg" >
               <g transform="rotate(${bearing}, 15, 20)">
                 <path
                   d="M22.8391 7.64011C22.6949 6.69824 21.8475 5.9092 20.6769 5.63486C19.3501 5.32385 17.3934 5 14.9994 5C12.6053 5 10.6486 5.32385 9.32178 5.63486C8.1512 5.9092 7.30382 6.69824 7.15962 7.64011C6.86972 9.53436 6.43066 13.1765 6.43066 17.858C6.43066 23.1671 7.17359 29.7211 7.53055 32.5637C7.64015 33.4364 8.49032 34.1449 9.60589 34.2876C10.9097 34.4544 12.8011 34.6293 14.9992 34.6293C17.197 34.6293 19.0886 34.4543 20.3924 34.2876C21.5078 34.1449 22.3581 33.4362 22.4678 32.5637C22.8247 29.7209 23.5676 23.1671 23.5676 17.858C23.5679 13.1763 23.1288 9.53419 22.8391 7.64011Z"
@@ -1277,7 +1302,6 @@ export default {
           // Combine icon options into one consistent call
           marker.setIcon({
             url: iconUrl,
-            zIndex: 9999,
             scaledSize: new google.maps.Size(40, 40),
             anchor: new google.maps.Point(19, 19),
           });
@@ -1295,7 +1319,7 @@ export default {
           // ✅ Create new marker
           const marker = new google.maps.Marker({
             position: newPosition,
-            title: item.driver.fullName,
+            title: item.driver.name,
             icon: {
               url: iconUrl,
               scaledSize: new google.maps.Size(40, 40),
@@ -1339,6 +1363,7 @@ export default {
         }
         // ✅ Add listeners only once for new or updated markers
         const marker = markerInfo.marker;
+
         marker.addListener("mouseover", () => {
           if (this.activeInfoWindow) this.activeInfoWindow.close();
           markerInfo.infoWindow.open(this.map, marker);
@@ -1433,14 +1458,12 @@ export default {
         case "DELIVERED_ON_TIME":
         case "DELIVERED_DELAYED":
         case "DELIVERED_ROLL_OVER":
-        case "DELIVERED_COLLECTION":
           color = this.greenColor;
           break;
 
         case "CANCELLED_BY_DRIVER":
         case "CANCELLED_BY_DISPATCHER":
         case "CANCELLED_BY_CLIENT":
-        case "CANCELLED_BY_SYSTEM":
           color = this.redColor;
           break;
       }
@@ -1610,9 +1633,3 @@ export default {
   },
 };
 </script>
-
-<style scoped>
-::v-deep(.v-expansion-panel-content__wrap) {
-  padding: 0 0 .5rem !important;
-}
-</style>
