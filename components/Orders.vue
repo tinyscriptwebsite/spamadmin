@@ -16,24 +16,27 @@
 
         <div style="
         position: absolute;
-        left: -27px;
-        top: 5px;
+        left: -19px;
+        top: 10px;
         z-index: 10;
-        width: 22px;
-        height: 22px;
+        width: 16px;
+        height: 16px;
         display: flex;
+        padding: 2px;
         align-items: center;
         justify-content: center;
         border-radius: 50%;
-        border-width: 4px;
+        border-width: 1px;
         border-style: solid;
+        font-size: 12px;
+        font-weight: 600;
       " :style="{
         'border-color': item.status.includes('DELIVERED') ? '#10B981' :
           item.status.includes('PENDING') ? '#3B82F6' :
             item.status.includes('PROGRESS') ? '#F59E0B' : '#9CA3AF',
-        'background-color': item.status.includes('DELIVERED') ? '#D1FAE5' :
-          item.status.includes('PENDING') ? '#DBEAFE' :
-            item.status.includes('PROGRESS') ? '#FEF3C7' : '#F3F4F6',
+        // 'background-color': item.status.includes('DELIVERED') ? '#D1FAE5' :
+        //   item.status.includes('PENDING') ? '#DBEAFE' :
+        //     item.status.includes('PROGRESS') ? '#FEF3C7' : '#F3F4F6',
         'color': item.status.includes('DELIVERED') ? '#047857' :
           item.status.includes('PENDING') ? '#1E40AF' :
             item.status.includes('PROGRESS') ? '#92400E' : '#6B7280'
@@ -42,11 +45,11 @@
         </div>
         <div v-if="index !== items.length - 1" style="
         position: absolute;
-        left: -15px;
-        top: 27px;
-        height: calc(100% - 14px);
+        left: -12px;
+        top: 20px;
+        height: calc(100% - 9px);
         width: 2px;
-        background-color: #e5e7eb;
+        border: 1px dotted #e5e7eb;
         z-index: 0;
       "></div>
         <div class="pd-item-icon-holder">
