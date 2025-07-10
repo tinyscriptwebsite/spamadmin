@@ -56,6 +56,9 @@
         </div>
       </div>
     </div>
+    <OrderInformation v-if="orderInfo !== null && orderInfo?._id && orderInfo?.orderId" :key="orderInfo?._id"
+      :useSingleDrawer="true" :orderId="orderInfo?._id" :text="orderInfo.orderId"
+      :driversList="[{ _id: orderInfo.driver._id, fullName: orderInfo.driver.fullName }]" @close="clearOrderInfo" />
     <v-dialog v-model="dialog" max-width="800">
       <v-card>
         <div class="d-flex align-center justify-space-between">
@@ -120,6 +123,7 @@
 <script>
 import { mdiCircleOutline, mdiCheck, mdiPlay, mdiStop, mdiClose } from "@mdi/js";
 import { CustomMarker, formatTime, getPriority, getStatusColor, iconSelector } from "~/utils/utils";
+import OrderInformation from "./OrderInformation.vue";
 
 export default {
   props: {
@@ -342,6 +346,14 @@ export default {
     this.loadGoogleMaps();
   },
   methods: {
+    showOrderInfo(item) {
+      this.orderInfo = item
+      this.dialogData = null
+      this.dialog = false
+    },
+    clearOrderInfo() {
+      this.orderInfo = null;
+    },
     async afterCompleteDrawMarkersInMap(e) {
       this.receivePoints = false;
       await this.loadMapData();
@@ -1035,6 +1047,10 @@ export default {
     },
     toggleOfflineMarkers(offlineIsActive) {
       this.showOfflineMarkers = offlineIsActive;
+      if (!offlineIsActive) {
+        this.toggleOnlineMarkers(true);
+        this.showOnlineMarkers = true
+      }
       let bounds = new google.maps.LatLngBounds();
       let useBounds = false;
       this.markers.forEach((markerInfo) => {

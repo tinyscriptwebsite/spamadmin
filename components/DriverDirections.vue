@@ -182,10 +182,9 @@ export default {
                 label: `#${locationInformation.orderId}`,
               });
 
-              var infoWindow = new google.maps.InfoWindow({
+              let infoWindow = new google.maps.InfoWindow({
                 content: newContent,
               });
-
               this.routes[locationInformation._id] = {
                 marker: endMarker,
                 directionsRenderer: dr,
@@ -201,21 +200,21 @@ export default {
                 infoWindow.open(this.map, endMarker);
                 this.activeInfoWindow = infoWindow;
               });
-
               endMarker.addListener("mouseout", () => {
                 setTimeout(() => {
-                  if (infoWindow.getMap()) {
-                    const popupElement = document.querySelector(".gm-style-iw");
-                    const backdropOpen = document.querySelector(".backdrop");
-                    if (
-                      !popupElement ||
-                      (!popupElement.matches(":hover") && !backdropOpen)
-                    ) {
-                      infoWindow.close();
-                      this.activeInfoWindow = null;
-                    }
+                  const popupElement = document.querySelector(".gm-style-iw");
+                  const backdropOpen = document.querySelector(".backdrop");
+
+                  // Only close if popup and backdrop are not hovered
+                  if (
+                    !popupElement ||
+                    (!popupElement.matches(":hover") && !backdropOpen || !backdropOpen.matches(":hover")
+                    )
+                  ) {
+                    infoWindow.close();
+                    this.activeInfoWindow = null;
                   }
-                }, 3000);
+                }, 100);
               });
             }
           } else {
