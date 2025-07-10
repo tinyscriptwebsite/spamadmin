@@ -54,8 +54,7 @@
             </div>
           </div>
           <div class="di-card-1-right d-inline-flex flex-wrap align-items-center justify-content-end flex">
-            <chat-with-person v-if="data?.driver" :orderId="data?._id" :name="data?.driver.fullName"
-              :orderInformation=true :orderDrawerWidth="600" />
+            <chat-with-person v-if="data?.driver" :orderId="data?._id" :name="data?.driver.fullName" />
             <UnSuspension @update="afterUnsuspend" v-if="!data?.driver.hasAccess" :id="data?.driver?._id" />
             <suspension @update="afterSuspend" v-if="data?.driver.hasAccess" :id="data?.driver?._id" />
           </div>

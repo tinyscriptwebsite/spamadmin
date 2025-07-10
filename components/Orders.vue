@@ -43,8 +43,8 @@
         <div v-if="index !== items.length - 1" style="
         position: absolute;
         left: -15px;
-        top: 30px;
-        height: calc(100% - 36px);
+        top: 27px;
+        height: calc(100% - 14px);
         width: 2px;
         background-color: #e5e7eb;
         z-index: 0;

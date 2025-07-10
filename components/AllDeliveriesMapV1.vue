@@ -1050,6 +1050,10 @@ export default {
     },
     toggleOfflineMarkers(offlineIsActive) {
       this.showOfflineMarkers = offlineIsActive;
+      if (!offlineIsActive) {
+        this.toggleOnlineMarkers(true);
+        this.showOnlineMarkers = true
+      }
       let bounds = new google.maps.LatLngBounds();
       let useBounds = false;
       this.markers.forEach((markerInfo) => {
