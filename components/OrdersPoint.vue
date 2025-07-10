@@ -49,7 +49,7 @@ export default {
   methods: {
     async getData() {
       try {
-        let url = `/api/v1/order${this.defaultQuery}&page=${this.page}&limit=${this.limit}&sort=createdAt&fields=expectedDeliveryTime,destinationLocation,status,destination,order,orderId,address,ETA,ETADuration,ETAValue,createdAt,driverPointHistory`;
+        let url = `/api/v1/order${this.defaultQuery}&orderSequence=true&page=${this.page}&limit=${this.limit}&sort=createdAt&fields=expectedDeliveryTime,destinationLocation,status,destination,order,orderId,address,ETA,ETADuration,ETAValue,createdAt,driverPointHistory`;
         if (this.driver?.length > 0) url += `&driver=${this.driver}`;
         if (this.city?.length > 0) url += `&city=${this.city}`;
         if (this.postalCode?.length > 0) url += `&destination[eq]=${this.postalCode}`;
@@ -60,7 +60,7 @@ export default {
           timeout: 5000,
         });
         if (data.status) {
-          this.$emit("points", data.data);
+          this.$emit("points", data.data.sort((a, b) => b.ETAValue - a.ETAValue).map((item, i) => { return { ...item, orderSeq: i + 1 } }));
           if (data.data.length === this.limit)
             setTimeout(() => {
               this.nextPage();
@@ -70,7 +70,9 @@ export default {
       } catch (e) {
         if (e?.response?.data?.message)
           this.$root.Notification.error(e?.response?.data?.message);
-        else this.$root.Notification.error("An unexpected error occurred. Orders Point");
+        else {
+          this.$root.Notification.error("An unexpected error occurred. Orders Point");
+        }
       }
     },
     nextPage() {

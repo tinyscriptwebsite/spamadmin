@@ -64,51 +64,54 @@
             <v-icon>{{ mdiClose }}</v-icon>
           </v-btn>
         </div>
-        <v-list>
-          <v-simple-table>
-            <template v-slot:default>
-              <thead>
-                <tr>
-                  <th class="text-left font-weight-bold">Order</th>
-                  <!-- <th class="text-left font-weight-bold">Distance</th> -->
-                  <th class="text-left font-weight-bold">Duration</th>
-                  <th class="text-left font-weight-bold">Driver</th>
-                  <th class="text-left font-weight-bold">ETA</th>
-                  <!-- <th class="text-left font-weight-bold">Address</th> -->
-                  <th class="text-left font-weight-bold">Destination</th>
-                  <th class="text-left font-weight-bold">Status</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr v-for="item in dialogData" :key="item._id">
-                  <td class="fw-medium">
-                    <nuxt-link :to="`/orders/details/${item._id}`"
-                      class="text-black fw-semibold text-decoration-underline">#{{ item.orderId }}</nuxt-link>
-                  </td>
-                  <!-- <td class="fw-medium text-no-wrap">{{ item.distance }}</td> -->
-                  <td class="fw-medium text-no-wrap">{{ item.ETADuration }}</td>
-                  <td class="fw-medium text-no-wrap">
-                    <nuxt-link :to="`/staffs/drivers/details/${item?.driver?._id}`">
-                      {{ item?.driver?.fullName }}
-                    </nuxt-link>
-                  </td>
-                  <td class="fw-medium text-no-wrap">{{ formatTime(item.expectedDeliveryTime) }}</td>
-                  <!-- <td class="fw-medium text-no-wrap">{{ item.address }}</td> -->
-                  <td class="fw-medium text-no-wrap">{{ item.destination }}</td>
-                  <td class="fw-medium text-no-wrap">
-                    <span :class="{
-                      'badge badge-red-1': item.status?.includes('CANCELLED'),
-                      'badge badge-yellow-1': item.status?.includes('PROGRESS'),
-                      'badge badge-green-1': item.status?.includes('DELIVERED'),
-                      'badge badge-blue-1': item.status?.includes('PENDING') || item.status?.includes('RESCHEDULE'),
-                    }">
-                      {{ item.status?.replaceAll("_", " ") }}</span>
-                  </td>
-                </tr>
-              </tbody>
-            </template>
-          </v-simple-table>
-        </v-list>
+        <v-simple-table dense class="p-0">
+          <thead>
+            <tr>
+              <th class="text-left font-weight-bold">Order Seq</th>
+              <th class="text-left font-weight-bold">Order</th>
+              <th class="text-left font-weight-bold">Driver</th>
+              <th class="text-left font-weight-bold">Duration</th>
+              <th class="text-left font-weight-bold">ETA</th>
+              <th class="text-left font-weight-bold">Destination</th>
+              <th class="text-left font-weight-bold">Status</th>
+              <th class="text-left font-weight-bold">Details</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="(item) in dialogData" :key="item._id">
+              <td>
+                {{ item.orderSequence }}
+              </td>
+              <td>
+                <nuxt-link :to="`/orders/details/${item._id}`"
+                  class="text-black fw-semibold text-decoration-underline">#{{
+                    item.orderId }}</nuxt-link>
+              </td>
+              <td>
+                <nuxt-link :to="`/staffs/drivers/details/${item.driver._id}`"
+                  class="text-black fw-semibold text-decoration-underline">{{
+                    item.driver.fullName }}</nuxt-link>
+              </td>
+              <td>{{ item.ETADuration }}</td>
+              <td>{{ formatTime(item.expectedDeliveryTime) }}</td>
+              <td>{{ item.destination }}</td>
+              <td class="!w-fit">
+                <span :class="{
+                  'badge badge-red-1': item.status?.includes('CANCELLED'),
+                  'badge badge-yellow-1': item.status?.includes('PROGRESS'),
+                  'badge badge-green-1': item.status?.includes('DELIVERED'),
+                  'badge badge-blue-1': item.status?.includes('PENDING') || item.status?.includes('RESCHEDULE'),
+                }">
+                  {{ item.status?.replaceAll('_', ' ') }}
+                </span>
+              </td>
+              <td class="pa-1">
+                <i @click="showOrderInfo(item)" class="fa-solid fa-up-right-from-square"></i>
+              </td>
+            </tr>
+          </tbody>
+        </v-simple-table>
+        <!-- Accordion End -->
       </v-card>
     </v-dialog>
   </div>
@@ -202,6 +205,39 @@ export default {
         let x = this.markers.get(newVal);
         if (x) {
           this.dialogData = x.items.sort((a, b) => a.order - b.order);
+          if (!this.dialogData || !Array.isArray(this.dialogData)) return [];
+
+          const groups = {};
+
+          for (const item of this.dialogData) {
+            const driverName = item.driver?.fullName || 'Unassigned Driver';
+
+            if (!groups[driverName]) {
+              groups[driverName] = [];
+            }
+            groups[driverName].push(item);
+          }
+          const data = Object.keys(groups).map(driverName => {
+            return {
+              driverName,
+              orders: groups[driverName].sort((a, b) => {
+                const timeA = a.ETAValue
+                const timeB = b.ETAValue
+                return timeA - timeB;
+              }).sort((a, b) => {
+                return getPriority(a.status) - getPriority(b.status);
+              })
+
+
+            }
+          })
+          const list = []
+          for (const item of data) {
+            if (item.orders.length > 0) {
+              list.push(...item.orders)
+            }
+          }
+          this.dialogData = list;
           this.dialog = true;
         }
       }
@@ -454,7 +490,7 @@ export default {
           this.updateMarkerColor(point.status, pointOnMap.marker);
           if (pointOnMap.items.length > 1)
             pointOnMap.marker.setLabel({
-              text: `+${pointOnMap.items.length - 1}`,
+              text: Object.values(pointOnMap.items).map((item) => `#${item?.orderId}`).join(","),
               color: this.whiteColor,
             });
         }
@@ -795,7 +831,37 @@ export default {
       this.map = new google.maps.Map(document.getElementById("map"), {
         center: this.center,
         zoom: 9,
-        styles: grayscaleStyle,
+        styles: [// Hide city names
+          {
+            featureType: "administrative.locality",
+            elementType: "labels.text",
+            stylers: [{ visibility: "off" }]
+          },
+          // Hide POIs (Points of Interest like shops, restaurants)
+          // {
+          //   featureType: "poi",
+          //   elementType: "all",
+          //   stylers: [{ visibility: "off" }]
+          // },
+          // Hide Transit (bus, train stations)
+          {
+            featureType: "transit",
+            elementType: "all",
+            stylers: [{ visibility: "off" }]
+          },
+          // Optional: Hide road labels
+          {
+            featureType: "road",
+            elementType: "labels",
+            stylers: [{ visibility: "off" }]
+          },
+          // Optional: Hide water labels
+          {
+            featureType: "water",
+            elementType: "labels",
+            stylers: [{ visibility: "off" }]
+          }
+        ],
         zoomControl: true,
         fullscreenControl: true,
       });
@@ -1275,22 +1341,25 @@ export default {
 
           markerInfo = this.markers.get(item.driver._id);
         }
-        if (item.order && item.order.createdAt) {
-          this.calculateAndDisplayRoute(
-            {
-              lat: item.driver.lat,
-              lng: item.driver.lng
-            },
-            item.order ? {
-              lat: item.order.lat,
-              lng: item.order.lng
-            } : {
-              // Fallback position if no order (could be driver's home or last location)
-              lat: item.driver.lat,
-              lng: item.driver.lng
-            },
-            item.driver
-          )
+        if (item.order) {
+          const todayInProgress = item.order.status.includes('PROGRESS');
+          if (todayInProgress) {
+            this.calculateAndDisplayRoute(
+              {
+                lat: item.driver.lat,
+                lng: item.driver.lng
+              },
+              item.order ? {
+                lat: item.order.lat,
+                lng: item.order.lng
+              } : {
+                // Fallback position if no order (could be driver's home or last location)
+                lat: item.driver.lat,
+                lng: item.driver.lng
+              },
+              item.driver
+            )
+          }
         }
         // ✅ Add listeners only once for new or updated markers
         const marker = markerInfo.marker;

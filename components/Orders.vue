@@ -25,8 +25,9 @@
         </div>
         <div class="pd-item-cntnt-holder">
           <p class="pd-title-1">
-            #{{ item.orderId }} {{ item.status?.replaceAll("_", " ") + " " + (item?.status.includes("ROLL_OVER") ?
-              "(Late Deliveries)" : "") }}
+            ({{ item.orderSequence }}) #{{ item.orderId }} {{ item.status?.replaceAll("_", " ") + " " +
+              (item?.status.includes("ROLL_OVER") ?
+                "(Late Deliveries)" : "") }}
           </p>
           <p class="pd-text-1">{{ item.address }}</p>
           <p class="pd-text-2">ETA: {{ formatTime(item.expectedDeliveryTime || item.updatedAt, "MM/DD/YYYY, hh:mm A")
@@ -69,13 +70,13 @@ export default {
     getData() {
       this.loading = true;
       this.$axios({
-        url: `/api/v1/order${this.defaultQuery}`,
+        url: `/api/v1/order${this.defaultQuery}&orderSequence=true`,
         method: "get",
       })
         .then((response) => {
           this.loading = false;
           if (response.data.status) {
-            this.items = response.data.data;
+            this.items = response.data.data.sort((a, b) => a.orderSequence - b.orderSequence);
             this.$emit("update", this.items);
           } else if (response.data.message)
             this.$root.Notification.error(response.data.message);
