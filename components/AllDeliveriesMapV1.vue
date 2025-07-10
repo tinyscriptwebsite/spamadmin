@@ -1318,7 +1318,7 @@ export default {
           markerInfo = this.markers.get(item.driver._id);
         }
         if (item.order) {
-          const todayInProgress = item.order.status.includes('PROGRESS');
+          const todayInProgress = item.order.status.includes('PROGRESS') && new Date(item.order.expectedDeliveryTime).getDate() === new Date().getDate();
           if (todayInProgress) {
             this.calculateAndDisplayRoute(
               {
