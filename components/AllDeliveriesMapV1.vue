@@ -68,7 +68,7 @@
         <v-simple-table dense class="p-0">
           <thead>
             <tr>
-              <th class="text-left font-weight-bold">Sr.</th>
+              <th class="text-left font-weight-bold">Order Seq</th>
               <th class="text-left font-weight-bold">Order</th>
               <th class="text-left font-weight-bold">Driver</th>
               <th class="text-left font-weight-bold">Duration</th>
@@ -79,9 +79,9 @@
             </tr>
           </thead>
           <tbody>
-            <tr v-for="(item, index) in dialogData" :key="item._id">
+            <tr v-for="(item) in dialogData" :key="item._id">
               <td>
-                {{ item.sr }}
+                {{ item.orderSequence }}
               </td>
               <td>
                 <nuxt-link :to="`/orders/details/${item._id}`"
@@ -238,12 +238,7 @@ export default {
           const list = []
           for (const item of data) {
             if (item.orders.length > 0) {
-              list.push(...(item.orders.map((order, i) => {
-                return {
-                  ...order,
-                  sr: i + 1
-                }
-              })))
+              list.push(...item.orders)
             }
           }
           this.dialogData = list;
@@ -471,7 +466,7 @@ export default {
           this.updateMarkerColor(point.status, pointOnMap.marker);
           if (pointOnMap.items.length > 1)
             pointOnMap.marker.setLabel({
-              text: `+${pointOnMap.items.length - 1}`,
+              text: Object.values(pointOnMap.items).map((item) => `#${item?.orderId}`).join(","),
               color: this.whiteColor,
             });
         }
@@ -809,7 +804,7 @@ export default {
       this.map = new google.maps.Map(document.getElementById("map"), {
         center: this.center,
         zoom: 9,
-        styles: grayscaleStyle,
+        styles: [],
         zoomControl: true,
         fullscreenControl: true,
       });
