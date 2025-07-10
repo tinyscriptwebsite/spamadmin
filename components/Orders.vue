@@ -12,7 +12,43 @@
     </div>
 
     <div v-for="item in items" :key="item._id" class="pd-item-1 text-left">
-      <v-card :to="'/orders/details/' + item._id" flat class="pd-item-opener" title="Click for More Info">
+      <v-card :to="'/orders/details/' + item._id" flat class="pd-item-opener ml-4" title="Click for More Info">
+
+        <div style="
+        position: absolute;
+        left: -27px;
+        top: 5px;
+        z-index: 10;
+        width: 22px;
+        height: 22px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        border-width: 4px;
+        border-style: solid;
+      " :style="{
+        'border-color': item.status.includes('DELIVERED') ? '#10B981' :
+          item.status.includes('PENDING') ? '#3B82F6' :
+            item.status.includes('PROGRESS') ? '#F59E0B' : '#9CA3AF',
+        'background-color': item.status.includes('DELIVERED') ? '#D1FAE5' :
+          item.status.includes('PENDING') ? '#DBEAFE' :
+            item.status.includes('PROGRESS') ? '#FEF3C7' : '#F3F4F6',
+        'color': item.status.includes('DELIVERED') ? '#047857' :
+          item.status.includes('PENDING') ? '#1E40AF' :
+            item.status.includes('PROGRESS') ? '#92400E' : '#6B7280'
+      }">
+          {{ item.orderSequence }}
+        </div>
+        <div v-if="index !== items.length - 1" style="
+        position: absolute;
+        left: -15px;
+        top: 30px;
+        height: calc(100% - 36px);
+        width: 2px;
+        background-color: #e5e7eb;
+        z-index: 0;
+      "></div>
         <div class="pd-item-icon-holder">
           <img v-if="item.status.includes('DELIVERED')" src="/images/delivery-Bagde-3.svg" width="36" height="36"
             alt="Delivery Truck Icon" />
@@ -25,7 +61,7 @@
         </div>
         <div class="pd-item-cntnt-holder">
           <p class="pd-title-1">
-            ({{ item.orderSequence }}) #{{ item.orderId }} {{ item.status?.replaceAll("_", " ") + " " +
+            #{{ item.orderId }} {{ item.status?.replaceAll("_", " ") + " " +
               (item?.status.includes("ROLL_OVER") ?
                 "(Late Deliveries)" : "") }}
           </p>

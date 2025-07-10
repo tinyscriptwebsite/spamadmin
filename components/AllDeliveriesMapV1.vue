@@ -56,6 +56,9 @@
         </div>
       </div>
     </div>
+    <OrderInformation v-if="orderInfo !== null && orderInfo?._id && orderInfo?.orderId" :key="orderInfo?._id"
+      :useSingleDrawer="true" :orderId="orderInfo?._id" :text="orderInfo.orderId"
+      :driversList="[{ _id: orderInfo.driver._id, fullName: orderInfo.driver.fullName }]" @close="clearOrderInfo" />
     <v-dialog v-model="dialog" max-width="800">
       <v-card>
         <div class="d-flex align-center justify-space-between">
@@ -121,6 +124,7 @@
 import grayscaleStyle from "~/utils/mapStyleConfig";
 import { mdiCircleOutline, mdiCheck, mdiPlay, mdiStop, mdiClose } from "@mdi/js";
 import { formatTime } from "~/utils/utils";
+import OrderInformation from "./OrderInformation.vue";
 
 export default {
   props: {
@@ -353,6 +357,14 @@ export default {
     this.loadGoogleMaps();
   },
   methods: {
+    showOrderInfo(item) {
+      this.orderInfo = item
+      this.dialogData = null
+      this.dialog = false
+    },
+    clearOrderInfo() {
+      this.orderInfo = null;
+    },
     async afterCompleteDrawMarkersInMap(e) {
       this.receivePoints = false;
       await this.loadMapData();
