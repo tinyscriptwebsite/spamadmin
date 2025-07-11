@@ -330,6 +330,25 @@ export default {
       }
       if (newVal && newVal?.length) this.drawPostalCodeArea(newVal);
     },
+    total(newVal, oldVal) {
+      // If keys changed in length, something is added or removed
+      const newKeys = Object.keys(newVal || {});
+      const oldKeys = Object.keys(oldVal || {});
+
+      if (newKeys.length !== oldKeys.length) {
+        this.reloadOrderPoints();
+        return;
+      }
+
+      // If any status count changed, reload
+      for (const key of newKeys) {
+        if (newVal[key] !== oldVal[key]) {
+          this.reloadOrderPoints();
+          return;
+        }
+      }
+    },
+
   },
   computed: {
     getInterval() {
@@ -340,6 +359,18 @@ export default {
     this.loadGoogleMaps();
   },
   methods: {
+    reloadOrderPoints() {
+      // Clear existing markers first
+      this.clearMarkers("total");
+      // Reset and fetch new points
+      this.receivePoints = false;
+      this.$nextTick(() => {
+        this.receivePoints = true;
+      });
+
+      // Also update the map data
+      this.loadMapData();
+    },
     showOrderInfo(item) {
       this.orderInfo = item
       this.dialogData = null
