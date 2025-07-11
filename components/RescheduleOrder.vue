@@ -1,7 +1,6 @@
 <template>
     <div>
-        <a @click="open"
-            v-if="orderData?.status?.includes('PENDING') || orderData?.status?.includes('RESCHEDULE_REQUEST')"
+        <a @click="open" v-if="!orderData?.isScheduled || orderData?.status?.includes('RESCHEDULE_REQUEST')"
             class="btn-blue-1 d-inline-block me-1 white--text !w-fit">Reschedule</a>
         <v-dialog v-model="dialog" max-width="500">
             <v-card>
@@ -10,7 +9,7 @@
                         <h5 class="modal-title fw-semibold">Reschedule Order</h5>
                     </v-card-title>
                     <v-btn text color="red" @click="bookedRange = {}" class="ma-4">Reset</v-btn>
-                </div>
+                </div>  
                 <v-card-text>
                     <v-text-field v-model="date" label="Select Date" type="date"></v-text-field>
                     <!-- TIME PICKER -->

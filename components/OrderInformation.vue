@@ -472,6 +472,11 @@ export default {
         this.renderMap += 1;
         this.text = newVal.orderId;
       }
+    },
+    driversList(newVal) {
+      if (newVal) {
+        console.log("newVal", newVal);
+      }
     }
   },
   mounted() {

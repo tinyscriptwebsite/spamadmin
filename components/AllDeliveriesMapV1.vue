@@ -57,8 +57,11 @@
       </div>
     </div>
     <OrderInformation v-if="orderInfo !== null && orderInfo?._id && orderInfo?.orderId" :key="orderInfo?._id"
-      :useSingleDrawer="true" :orderId="orderInfo?._id" :text="orderInfo.orderId"
-      :driversList="[{ _id: orderInfo.driver._id, fullName: orderInfo.driver.fullName }]" @close="clearOrderInfo" />
+      :useSingleDrawer="true" :orderId="orderInfo?._id" :text="orderInfo.orderId" @close="clearOrderInfo"
+      :driversList="driversList" />
+    <!-- :driversList=" [{ _id: orderInfo.driver._id, fullName: orderInfo.driver.fullName }]" -->
+
+
     <v-dialog v-model="dialog" max-width="800">
       <v-card>
         <div class="d-flex align-center justify-space-between">
@@ -200,6 +203,7 @@ export default {
       onlineTotal: undefined,
       offlineTotal: undefined,
       drivers: [],
+      driversList: [],
       once: true
     };
   },
@@ -372,6 +376,7 @@ export default {
       this.loadMapData();
     },
     showOrderInfo(item) {
+      console.log("item", item);
       this.orderInfo = item
       this.dialogData = null
       this.dialog = false
@@ -653,6 +658,7 @@ export default {
           this.onlineTotal = data.data.online;
           this.offlineTotal = data.data.offline;
           this.drivers = data.data.drivers;
+          this.driversList = data.data.drivers.filter((driver) => driver.order !== null).map((driver) => driver.driver);
         } else if (data.message) this.$root.Notification.error(data.message);
       } catch (e) {
         if (e?.response?.data?.message)
