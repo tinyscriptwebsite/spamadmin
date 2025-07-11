@@ -170,6 +170,7 @@ export default {
       mdiCheck,
       showOnlineMarkers: true,
       showOfflineMarkers: false,
+      orderInfo: null,
       receivePoints: false,
       enableTrafficLayer: false,
       enableDirections: true,
@@ -302,23 +303,19 @@ export default {
           await this.loadGoogleMaps();
         }
 
-        // 4. Update map with new data
-        await this.updateMap(false);
-
-        // 5. Set up polling
+        await this.updateMap(true);
         this.loadMapData();
 
-        // Update controls
         this.showOfflineMarkers = true;
         this.showOnlineMarkers = true;
         this.renderMarkerControllers += 1;
-
       } catch (error) {
         console.error("Error updating driver:", error);
       } finally {
-        this.mapLoading = false; // Hide loader
+        this.mapLoading = false;
       }
-    },
+    }
+    ,
     city(newVal) {
       this.clearMarkers("city");
       if (this.cityPolygon) {
@@ -531,7 +528,6 @@ export default {
               color: this.whiteColor,
             },
           });
-
           this.updateMarkerColor(point.status, end);
 
           end.addListener("mouseover", () => {
@@ -586,7 +582,7 @@ export default {
               this.activeInfoWindow = null;
             }
           });
-          const customLabelMarker = new CustomMarker(latLng, end, this.map);
+          const customLabelMarker = new CustomMarker(latLng, point, this.map);
           this.markers.set(pointKey, {
             marker: end,
             infoWindow,
@@ -604,6 +600,7 @@ export default {
           // Remove previous custom HTML marker
           if (pointOnMap.customLabelMarker) {
             pointOnMap.customLabelMarker.onRemove();
+            pointOnMap.customLabelMarker.remove();
           }
           // Add new custom marker
           pointOnMap.customLabelMarker = new CustomMarker(latLng, pointOnMap.items, this.map);
@@ -1408,9 +1405,42 @@ export default {
       this.routeOnMap.set(id, routePath);
       return routePath;
     },
+    // async clearMarkers() {
+    //   this.receivePoints = false;
+    //   // Clear markers
+    //   this.markers.forEach((markerInfo) => {
+    //     markerInfo?.marker?.setMap(null);
+    //   });
+    //   this.markers.clear();
+
+    //   this.routeOnMap.forEach((route) => {
+    //     route.setMap(null);
+    //   });
+    //   this.routeOnMap.clear();
+
+    //   // Clear directions more thoroughly
+    //   this.directions.forEach((direction) => {
+    //     direction.directionsRenderer.setMap(null);
+    //     direction.marker?.setMap(null);
+    //   });
+    //   this.directions.clear();
+
+    //   this.receivePoints = true;
+    //   await this.getData();
+    // }
     async clearMarkers() {
       this.receivePoints = false;
-      // Clear markers
+
+      // Clear custom label markers first
+      this.markers.forEach((markerInfo) => {
+        if (markerInfo.customLabelMarker) {
+          markerInfo.customLabelMarker.onRemove(); // Call the cleanup method
+          markerInfo.customLabelMarker.remove(); // Call the cleanup method
+          markerInfo.customLabelMarker = null;
+        }
+      });
+
+      // Clear regular markers
       this.markers.forEach((markerInfo) => {
         markerInfo?.marker?.setMap(null);
       });
@@ -1422,7 +1452,7 @@ export default {
       });
       this.routeOnMap.clear();
 
-      // Clear directions more thoroughly
+      // Clear directions
       this.directions.forEach((direction) => {
         direction.directionsRenderer.setMap(null);
         direction.marker?.setMap(null);
