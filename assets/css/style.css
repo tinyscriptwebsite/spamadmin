@@ -1079,7 +1079,7 @@ div.dt-container .dt-paging .dt-paging-button.disabled {
   margin-bottom: 8px;
 }
 .pd-item-1:last-child {
-  margin-bottom: 0px;
+  margin-bottom: 10px;
 }
 .pd-item-chat-opener {
   flex-basis: 50px;

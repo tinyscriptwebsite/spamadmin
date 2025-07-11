@@ -366,10 +366,11 @@
           name: data?.driver?.fullName,
           _id: data?.driver?._id,
           status: data?.status,
-        }" :destinations="otherOrders" />
+        }" :destinations="otherOrders" @direction-hover="handleDirectionHover"
+          @direction-hover-end="handleDirectionHoverEnd" />
         <orders v-if="data?.driver" :driver="data?.driver?._id" @update="afterFindOtherOrders" :defaultQuery="`?rollover=true&driver=${data?.driver?._id}&createdAt[gte]=${moment().startOf(
           'day'
-        )}&createdAt[lte]=${moment().endOf('day')}&sort=order`" />
+        )}&createdAt[lte]=${moment().endOf('day')}&sort=order`" :hovered-order="hoveredOrderId" />
         <create-order />
       </div>
     </v-navigation-drawer>
@@ -412,6 +413,7 @@ export default {
       data: undefined,
       drivers: [],
       selected: null,
+      hoveredOrderId: null,
       otherOrders: undefined,
       allowedState: [
         "PENDING_ORDER",
@@ -478,6 +480,14 @@ export default {
     }
   },
   methods: {
+    handleDirectionHover(orderId) {
+      this.hoveredOrderId = orderId;
+    },
+    handleDirectionHoverEnd() {
+      this.hoveredOrderId = null;
+    },
+
+
     moment: moment,
     afterEditOrder() {
       this.getData();

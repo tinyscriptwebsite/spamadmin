@@ -199,6 +199,7 @@ export default {
                 }
                 infoWindow.open(this.map, endMarker);
                 this.activeInfoWindow = infoWindow;
+                this.$emit('direction-hover', locationInformation._id);
               });
               endMarker.addListener("mouseout", () => {
                 setTimeout(() => {
@@ -214,6 +215,7 @@ export default {
                     infoWindow.close();
                     this.activeInfoWindow = null;
                   }
+                  this.$emit('direction-hover-end', locationInformation._id);
                 }, 100);
               });
             }
