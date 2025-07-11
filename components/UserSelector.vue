@@ -2,7 +2,6 @@
   <v-autocomplete :label="label" :placeholder="`Please select your ${label}`" outlined class="rounded-lg"
     v-model="selected" :loading="loading" item-value="_id" clearable background-color="white" item-text="fullName" dense
     hide-details :items="list" :menu-props="{
-      nudgeBottom: 10 + 'px',
       zIndex: 999,
       rounded: 'lg',
     }">

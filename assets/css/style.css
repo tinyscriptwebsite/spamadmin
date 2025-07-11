@@ -3519,3 +3519,12 @@ textarea:disabled {
   line-height: 30px;
   margin: 0px;
 }
+
+.di-card-1 {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+}

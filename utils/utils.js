@@ -193,6 +193,7 @@ export const productName = (products) => {
 };
 
 export const formatTime = (time, format) => {
+  if (!time) return "-";
   if (format) {
     return moment(time).format(format);
   }
@@ -468,7 +469,9 @@ export class CustomMarker extends google.maps.OverlayView {
     totalspan.style.borderRadius = "50%";
     totalspan.style.width = "45px";
     totalspan.style.height = "45px";
-    totalspan.style.backgroundColor = getStatusColor(this.items[0].status);
+    totalspan.style.backgroundColor = getStatusColor(
+      this.items.length ? this.items[0].status : this.items.status
+    );
 
     totalspan.appendChild(p);
     this.div.appendChild(totalspan);

@@ -1,7 +1,7 @@
 <template>
   <v-dialog v-model="dialog" max-width="500">
     <template v-slot:activator="{ on, attrs }">
-      <v-btn class="red ma-1 white--text d-inline-block rounded-lg" depressed large v-bind="attrs" v-on="on">
+      <v-btn class="red ma-1 white--text d-inline-block rounded-lg !w-fit" depressed large v-bind="attrs" v-on="on">
         <img src="/images/suspend-driver-icon.svg" alt="order" width="16" height="18" class="mw-100 h-auto me-1" />
         Suspend Driver
       </v-btn>

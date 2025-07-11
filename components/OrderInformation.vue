@@ -19,7 +19,7 @@
           <a @click="drawer = false" title="Close" class="di-closer ms-auto me-0 blue--text"><i
               class="fas fa-times"></i></a>
         </div>
-        <div class="di-card-1 mb-3">
+        <!-- <div class="di-card-1 mb-3">
           <div class="d-flex mb-3">
             <reschedule-order @update="afterEditOrder" :id="data?._id" :orderData="data"
               @rescheduleDate="onRescheduleDate" />
@@ -102,6 +102,102 @@
             <i class="fas fa-mobile-alt me-1 text-black"></i>
             {{ data?.driver?.device || "-" }}
           </p>
+        </div> -->
+
+        <div class="di-card-1 mb-3">
+          <!-- Action buttons row -->
+          <div class="d-flex mb-3 flex-wrap gap-1">
+            <reschedule-order @update="afterEditOrder" :id="data?._id" :orderData="data"
+              @rescheduleDate="onRescheduleDate" />
+            <assign-for-collection v-if="data?.unpaidCollection > 0" @update="afterEditOrder" :orderId="data?.orderId"
+              :order="data" />
+            <create-complaint @update="afterEditOrder" :driver="data?.driver?._id" :creator="data?.creator?._id"
+              :client="data?.client?._id" :currentDriverName="data?.driver?.fullName" :orderId="data?.orderId"
+              :order="data?._id" />
+            <div v-if="data?.status.includes('PENDING')">
+              <edit-order :orderData="data" @update="afterEditOrder" />
+            </div>
+            <reorder
+              v-if="(data?.status.includes('DELIVERED') && data.status !== 'DELIVERED_COLLECTION') && data?.client && data?.product && data?.package"
+              :payload="data" @update="afterReorder" />
+            <UnSuspension @update="afterUnsuspend" v-if="!data?.driver.hasAccess" :id="data?.driver?._id" />
+            <suspension @update="afterSuspend" v-if="data?.driver.hasAccess" :id="data?.driver?._id" />
+          </div>
+
+          <!-- Driver info section -->
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-2">
+            <!-- Left side - Driver details -->
+            <div class="d-flex align-items-center gap-3">
+              <!-- profile -->
+              <div class="d-flex align-items-center gap-2">
+                <div class="di-dr-dp-holder flex-shrink-0 mb-2">
+                  <img v-if="data?.driver?.avatar" :src="`http://api.spamadmin.cloud/files/${data?.driver?.avatar}`"
+                    :alt="data?.driver?.fullName" width="40" height="40"
+                    class="d-block object-fit-cover rounded-circle" />
+                  <img v-else src="/images/user-placeholder.webp" :alt="data?.driver?.fullName" width="40" height="40"
+                    class="d-block object-fit-cover rounded-circle" />
+                </div>
+                <UserSelector defaultQuery="&role=DRIVER" :driversList="driversList" label="Driver"
+                  @update="afterFindDriver" :value="data?.driver?._id" />
+                <!-- Right side - Actions -->
+                <div class="d-flex align-items-center gap-2 ml-auto mb-2">
+                  <chat-with-person v-if="data?.driver" :orderId="data?._id" :name="data?.driver.fullName"
+                    :orderInformation="true" :orderDrawerWidth="600" />
+                  <complaint @update="afterEditOrder" :defaultQuery="`?order=${data?._id}`" />
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Suspension section -->
+          <div class="oi-dr-sus-rsnsholder w-100 my-2 d-none">
+            <input type="text" class="form-control mb-2" placeholder="Please enter reason to suspend" />
+            <div class="d-flex gap-2">
+              <button class="btn btn-success flex-grow-1 submit-sus-dr-btn">
+                <i class="fas fa-check me-1"></i> Submit
+              </button>
+              <button class="btn btn-danger flex-grow-1 cancel-sus-dr-btn">
+                <i class="fas fa-times me-1"></i> Cancel
+              </button>
+            </div>
+          </div>
+
+          <!-- Suspension alert -->
+          <div v-if="!data?.driver?.hasAccess" class="alert alert-danger p-2 my-2">
+            <p class="m-0 small">
+              This driver is currently suspended due to policy violation.
+            </p>
+          </div>
+
+          <!-- Device info -->
+          <div class="d-flex flex-wrap align-items-center gap-4">
+            <p class="m-0 text-muted small">
+              <i class="fas fa-mobile-alt me-1"></i>
+              {{ data?.driver?.device || "-" }}
+            </p>
+            <!-- online status -->
+            <span :class="{
+              'badge': true,
+              'bg-danger': data?.driver?.isOnline === false,
+              'bg-success': data?.driver?.isOnline === true,
+            }">
+              {{ data?.driver?.isOnline ? "Online" : "Offline" }}
+            </span>
+
+            <!-- view profile -->
+            <nuxt-link v-if="data?.driver" :to="`/staffs/drivers/details/${data?.driver?._id}`"
+              class="text-primary text-decoration-none d-flex align-items-center">
+              <svg width="14" height="10" viewBox="0 0 14 10" fill="none" xmlns="http://www.w3.org/2000/svg"
+                class="me-1">
+                <path
+                  d="M5.66602 4.99935C5.66602 5.35297 5.80649 5.69211 6.05654 5.94216C6.30659 6.19221 6.64573 6.33268 6.99935 6.33268C7.35297 6.33268 7.69211 6.19221 7.94216 5.94216C8.19221 5.69211 8.33268 5.35297 8.33268 4.99935C8.33268 4.64573 8.19221 4.30659 7.94216 4.05654C7.69211 3.80649 7.35297 3.66602 6.99935 3.66602C6.64573 3.66602 6.30659 3.80649 6.05654 4.05654C5.80649 4.30659 5.66602 4.64573 5.66602 4.99935Z"
+                  stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path
+                  d="M13 5C11.4 7.66667 9.4 9 7 9C4.6 9 2.6 7.66667 1 5C2.6 2.33333 4.6 1 7 1C9.4 1 11.4 2.33333 13 5Z"
+                  stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+              View Profile
+            </nuxt-link>
+          </div>
         </div>
         <div class="di-card-2 mb-3">
           <div class="di-card-2-header d-flex flex-wrap w-100 mb-1">
@@ -246,7 +342,10 @@
                   {{
                     data?.status?.includes('DELIVERED') || data?.status?.includes('CANCELLED')
                       ? formatTime(data?.updatedAt || data?.expectedDeliveryTime, 'MM/DD/YYYY, hh:mm A')
-                      : formatTime(data?.expectedDeliveryTime || data?.deliveredAt, 'MM/DD/YYYY, hh:mm A') || '-'
+                      :
+                      data?.deliveryDate ?
+                        formatTime(data?.deliveryDate, 'MM/DD/YYYY, hh:mmA') + " (Reschedule)" :
+                        formatTime(data?.expectedDeliveryTime || data?.deliveredAt, 'MM/DD/YYYY, hh:mm A') || "-"
                   }}
                 </p>
               </div>
