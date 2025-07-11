@@ -3,7 +3,7 @@
     <div class="d-flex align-center justify-space-between mb-3">
       <datepicker-component @update="afterUpdateDate" />
       <div class="d-flex align-center justify-space-between">
-        <user-selector />
+        <!-- <user-selector /> -->
         <v-divider vertical class="px-1" />
         <!-- <add-driver @update="getData" /> -->
         <nuxt-link to="/staffs/drivers/adddriver"

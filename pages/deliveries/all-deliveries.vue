@@ -33,7 +33,7 @@
       <div class="col-3 mb-4">
         <div class="form-group h-100">
           <LazyHydrate when-idle>
-            <DeliveriesMapSearchbar label="Drivers" @update="afterSelectDriver" @driversList="setAllDrivers" />
+            <DeliveriesMapSearchbar label="Drivers" @update="afterSelectDriverFilter" @driversList="setAllDrivers" />
           </LazyHydrate>
         </div>
       </div>
@@ -194,7 +194,6 @@ export default {
         "All",
         "Online",
         "Offline",
-        //  "suspended"
       ],
       querySwitch: 0,
       driversList: [],
@@ -299,17 +298,6 @@ export default {
           filterable: true,
           cellClass: ["text-no-wrap"],
         },
-        // {
-        //   text: "Created At",
-        //   value: "createdAt",
-        //   align: "start",
-        //   sortable: true,
-        //   sortable: true,
-        //   class: "text-no-wrap subtitle-1",
-        //   groupable: true,
-        //   filterable: true,
-        //   cellClass: ["text-no-wrap"],
-        // },
         {
           text: "ETA",
           value: "ETA",
@@ -363,6 +351,11 @@ export default {
     },
   },
   methods: {
+    afterSelectDriverFilter(e) {
+      if (e?.type === "City") return this.afterSelectCity(e.value);
+      else if (e?.type.toLowerCase().includes("Driver")) return this.afterSelectDriver(e.value);
+      else if (e?.type === "Postal Code") return this.afterSelectPostalCode(e.value);
+    },
     afterDriversList(drivers) {
       console.log(drivers.filter((driver) => driver.order !== null).map((driver) => driver.driver));
       this.driversList = drivers.filter((driver) => driver.order !== null).map((driver) => driver.driver);
@@ -395,7 +388,7 @@ export default {
       this.getData();
     },
     afterSelectDriver(e) {
-      this.driver = e;
+      this.driver = e?._id ? e._id : e;
       this.getData();
     },
     afterUpdateDate(e) {

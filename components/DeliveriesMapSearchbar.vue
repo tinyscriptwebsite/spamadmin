@@ -1,7 +1,7 @@
 <template>
     <v-autocomplete label="Search (City / Postal Code / Driver)" placeholder="Type to search..." outlined
         class="rounded-lg" v-model="selected" :loading="loading" clearable background-color="white" dense hide-details
-        :items="combinedList" item-value="value" item-text="text" :menu-props="{
+        :items="combinedList" :item-value="item => item" item-text="text" :menu-props="{
             nudgeBottom: 10 + 'px',
             zIndex: 999,
             rounded: 'lg',
@@ -38,6 +38,7 @@ export default {
     },
     watch: {
         selected(newVal) {
+            console.log(newVal);
             this.$emit("update", newVal);
         },
     },

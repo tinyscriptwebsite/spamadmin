@@ -57,8 +57,11 @@
       </div>
     </div>
     <OrderInformation v-if="orderInfo !== null && orderInfo?._id && orderInfo?.orderId" :key="orderInfo?._id"
-      :useSingleDrawer="true" :orderId="orderInfo?._id" :text="orderInfo.orderId"
-      :driversList="[{ _id: orderInfo.driver._id, fullName: orderInfo.driver.fullName }]" @close="clearOrderInfo" />
+      :useSingleDrawer="true" :orderId="orderInfo?._id" :text="orderInfo.orderId" @close="clearOrderInfo"
+      :driversList="driversList" />
+    <!-- :driversList=" [{ _id: orderInfo.driver._id, fullName: orderInfo.driver.fullName }]" -->
+
+
     <v-dialog v-model="dialog" max-width="800">
       <v-card>
         <div class="d-flex align-center justify-space-between">
@@ -200,6 +203,7 @@ export default {
       onlineTotal: undefined,
       offlineTotal: undefined,
       drivers: [],
+      driversList: [],
       once: true
     };
   },
@@ -280,7 +284,7 @@ export default {
           this.updateMap(true);
         }, this.updateMarkerEachTime);
         this.$store.commit("pool/interval", interval);
-      }, 100);
+      }, 1000);
     },
     updateMapContent(newVal) {
       this.updateMap(false);
@@ -314,6 +318,7 @@ export default {
     }
     ,
     city(newVal) {
+      console.log(newVal);
       this.clearMarkers("city");
       if (this.cityPolygon) {
         this.cityPolygon.setMap(null);
@@ -372,6 +377,7 @@ export default {
       this.loadMapData();
     },
     showOrderInfo(item) {
+      console.log("item", item);
       this.orderInfo = item
       this.dialogData = null
       this.dialog = false
@@ -565,22 +571,60 @@ export default {
         }
       });
     },
+    // drawCityArea(city) {
+    //   this.geocoder.geocode({ address: city }, (results, status) => {
+    //     if (status === "OK" && results.length > 0) {
+    //       const result = results[0];
+    //       this.map.setCenter(result.geometry.location);
+    //       // Handle boundary coordinates for accurate highlight
+    //       if (result.geometry.bounds) {
+    //         const ne = result.geometry.bounds.getNorthEast();
+    //         const sw = result.geometry.bounds.getSouthWest();
+    //         // Request exact geometry boundaries for more accuracy
+    //         const coords = [
+    //           { lat: ne.lat(), lng: ne.lng() },
+    //           { lat: ne.lat(), lng: sw.lng() },
+    //           { lat: sw.lat(), lng: sw.lng() },
+    //           { lat: sw.lat(), lng: ne.lng() },
+    //         ];
+    //         try {
+    //           this.cityPolygon = new google.maps.Polygon({
+    //             paths: coords,
+    //             strokeColor: this.cityAreaColor,
+    //             strokeOpacity: 0.8,
+    //             strokeWeight: 2,
+    //             fillColor: this.cityAreaColor,
+    //             fillOpacity: 0.3,
+    //           });
+    //           this.cityPolygon.setMap(this.map);
+
+    //           this.map.fitBounds(this.cityPolygon.getBounds());
+    //           this.map.setZoom(17);
+    //         } catch (error) {
+    //           console.log(error);
+    //         }
+    //       }
+    //     }
+    //   });
+    // },
+
     drawCityArea(city) {
       this.geocoder.geocode({ address: city }, (results, status) => {
         if (status === "OK" && results.length > 0) {
           const result = results[0];
           this.map.setCenter(result.geometry.location);
-          // Handle boundary coordinates for accurate highlight
+
           if (result.geometry.bounds) {
             const ne = result.geometry.bounds.getNorthEast();
             const sw = result.geometry.bounds.getSouthWest();
-            // Request exact geometry boundaries for more accuracy
+
             const coords = [
               { lat: ne.lat(), lng: ne.lng() },
               { lat: ne.lat(), lng: sw.lng() },
               { lat: sw.lat(), lng: sw.lng() },
               { lat: sw.lat(), lng: ne.lng() },
             ];
+
             try {
               this.cityPolygon = new google.maps.Polygon({
                 paths: coords,
@@ -591,7 +635,14 @@ export default {
                 fillOpacity: 0.3,
               });
               this.cityPolygon.setMap(this.map);
-              this.map.fitBounds(this.cityPolygon.getBounds());
+
+              // Manually calculate the bounds
+              const bounds = new google.maps.LatLngBounds();
+              coords.forEach(coord => {
+                bounds.extend(new google.maps.LatLng(coord.lat, coord.lng));
+              });
+
+              this.map.fitBounds(bounds);
               this.map.setZoom(17);
             } catch (error) {
               console.log(error);
@@ -653,6 +704,7 @@ export default {
           this.onlineTotal = data.data.online;
           this.offlineTotal = data.data.offline;
           this.drivers = data.data.drivers;
+          this.driversList = data.data.drivers.filter((driver) => driver.order !== null).map((driver) => driver.driver);
         } else if (data.message) this.$root.Notification.error(data.message);
       } catch (e) {
         if (e?.response?.data?.message)
@@ -671,7 +723,7 @@ export default {
             this.initMap();
             clearInterval(intervalId);
           }
-        }, 100);
+        }, 1000);
       }
     },
     pointBoxInformation(body) {
@@ -1305,7 +1357,7 @@ export default {
             this.updateMap(true);
           }, this.updateMarkerEachTime);
           this.$store.commit("pool/interval", interval);
-        }, 100);
+        }, 1000);
     },
     // routeCoordinates [{lat:1,lng:1}]
     drawPathOnMap(id, status, routeCoordinates) {

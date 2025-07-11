@@ -7,7 +7,7 @@
       <div v-else class="pa-4">
         <div class="di-header mb-3 justify-content-start">
           <nuxt-link to="/orders/all-orders" title="View All Orders" class="di-title-1 blue--text line-height-1">#{{
-            text }}</nuxt-link>
+            data?.orderId }}</nuxt-link>
           <nuxt-link :to="`/orders/details/${data?._id}`" title="View Order Details"
             class="map-pop-link-1 ms-2 line-height-1 blue--text"><i
               class="fa-solid fa-up-right-from-square"></i></nuxt-link>
@@ -221,11 +221,9 @@
 
               <div class="timeline-item-1-cntnt">
                 <p class="timeline-text-1">
-                  <!-- {{ progressPercentage.toFixed(0) }}% Complete -->
                   <span v-if="data?.status.includes('PROGRESS') && data?.remainingMinutes !== undefined"
                     style="font-weight: 700;">
                     {{ formatTimeRemaining(data.remainingMinutes) }} remaining
-                    <!-- (ETA: {{ formatTimeRemaining(data.remainingMinutes) }} remaining) -->
                   </span>
                 </p>
               </div>
@@ -275,7 +273,6 @@
           </div>
         </div>
 
-        <!-- {{ data?.status }} -->
         <driver-directions :key="renderMap" :mapId="`1_${data?._id}`" v-if="otherOrders && data?.driver" :driver="{
           lat: data?.driver?.location?.coordinates[1],
           lng: data?.driver?.location?.coordinates[0],
@@ -301,6 +298,10 @@ import UnSuspension from "./UnSuspension.vue";
 import UserSelector from "./UserSelector.vue";
 
 export default {
+  components: {
+    UnSuspension,
+    UserSelector
+  },
   props: {
     text: {
       type: Number,
@@ -326,11 +327,12 @@ export default {
       drawer: false,
       label: "driver",
       loading: false,
-      data: undefined,
+      data: null,
+      order: this.orderId,
       drivers: [],
       selected: null,
       hoveredOrderId: null,
-      otherOrders: undefined,
+      otherOrders: null,
       allowedState: [
         "PENDING_ORDER",
         "PENDING_COLLECTION",
@@ -362,12 +364,10 @@ export default {
           : 0;
       }
 
-      // If delivered, show 100%
       if (order?.status?.includes("DELIVERED")) {
         return 100;
       }
 
-      // If pending or other status, show 0%
       return 0;
     }
   },
@@ -375,13 +375,21 @@ export default {
     drawer(newVal) {
       if (newVal) {
         this.getData();
-      } else if (this.useSingleDrawer) {
-        this.$emit("clearOrderId");
-        this.$emit("close");
+      } else {
+        this.resetState();
+        if (this.useSingleDrawer) {
+          this.$emit("clearOrderId");
+          this.$emit("close");
+        }
       }
     },
     orderId(newVal) {
-      this.getData()
+      if (newVal && newVal !== this.order) {
+        this.order = newVal;
+        if (this.drawer) {
+          this.getData();
+        }
+      }
     },
     data(newVal) {
       if (newVal) {
@@ -389,11 +397,6 @@ export default {
         this.text = newVal.orderId;
       }
     },
-    "this.driversList"(newVal) {
-      if (newVal) {
-        console.log(newVal)
-      }
-    }
   },
   mounted() {
     if (this.useSingleDrawer) {
@@ -401,11 +404,21 @@ export default {
     }
   },
   methods: {
+    afterReorder() {
+      this.getData();
+    },
+    resetState() {
+      this.data = null;
+      this.otherOrders = null;
+      this.hoveredOrderId = null;
+    },
     handleDirectionHover(orderId) {
       this.hoveredOrderId = orderId;
     },
     onRescheduleDate(newDate) {
-      this.data.deliveryDate = newDate;
+      if (this.data) {
+        this.data.deliveryDate = newDate;
+      }
     },
     handleDirectionHoverEnd() {
       this.hoveredOrderId = null;
@@ -415,25 +428,34 @@ export default {
       this.getData();
     },
     afterSuspend() {
-      this.data.driver.hasAccess = false;
+      if (this.data?.driver) {
+        this.data.driver.hasAccess = false;
+      }
       this.$emit("update", true);
     },
     afterUnsuspend() {
-      this.data.driver.hasAccess = false;
+      if (this.data?.driver) {
+        this.data.driver.hasAccess = true;
+      }
       this.getData();
       this.$emit("update", true);
     },
     afterFindDriver(driver) {
-      if (driver) {
-        this.selected = driver;
-        const driver = this.driversList.find((driver) => driver?._id === this.selected)
-        console.log(this.selected, driver)
+      if (!driver) return;
+
+      this.resetState();
+
+      if (driver.activeDriverOrder?._id) {
+        this.order = driver.activeDriverOrder._id;
+        this.getData();
+      } else {
+        this.$root.Notification.info('Selected driver has no active orders');
       }
     },
     afterFindOtherOrders(e) {
       let o = [];
-      e.map((order) => {
-        if (this.allowedState.includes(order.status))
+      e.forEach((order) => {
+        if (this.allowedState.includes(order.status)) {
           o.push({
             lat: order.destinationLocation.coordinates[1],
             lng: order.destinationLocation.coordinates[0],
@@ -443,6 +465,7 @@ export default {
             ETA: order.ETA,
             _id: order._id,
           });
+        }
       });
       this.otherOrders = o;
       this.renderMap += 1;
@@ -469,26 +492,31 @@ export default {
     refreshData() {
       this.getData();
     },
-    getData() {
+    async getData() {
+      if (!this.order) return;
+
       this.loading = true;
-      this.$axios({
-        url: `/api/v1/order/${this.orderId}`,
-        method: "get",
-      })
-        .then((response) => {
-          this.loading = false;
-          if (response.data.status) {
-            this.data = response.data.data;
-          } else if (response.data.message) {
-            this.$root.Notification.error(response.data.message);
-          }
-        })
-        .catch((e) => {
-          this.loading = false;
-          if (e?.response?.data?.message) {
-            this.$root.Notification.error(e.response.data.message);
-          }
+      this.data = null;
+
+      try {
+        const response = await this.$axios({
+          url: `/api/v1/order/${this.order}`,
+          method: "get",
         });
+
+        this.loading = false;
+
+        if (response.data.status) {
+          this.data = response.data.data;
+        } else if (response.data.message) {
+          this.$root.Notification.error(response.data.message);
+        }
+      } catch (e) {
+        this.loading = false;
+        if (e?.response?.data?.message) {
+          this.$root.Notification.error(e.response.data.message);
+        }
+      }
     },
   },
 };
