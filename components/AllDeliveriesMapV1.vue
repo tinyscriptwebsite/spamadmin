@@ -571,43 +571,6 @@ export default {
         }
       });
     },
-    // drawCityArea(city) {
-    //   this.geocoder.geocode({ address: city }, (results, status) => {
-    //     if (status === "OK" && results.length > 0) {
-    //       const result = results[0];
-    //       this.map.setCenter(result.geometry.location);
-    //       // Handle boundary coordinates for accurate highlight
-    //       if (result.geometry.bounds) {
-    //         const ne = result.geometry.bounds.getNorthEast();
-    //         const sw = result.geometry.bounds.getSouthWest();
-    //         // Request exact geometry boundaries for more accuracy
-    //         const coords = [
-    //           { lat: ne.lat(), lng: ne.lng() },
-    //           { lat: ne.lat(), lng: sw.lng() },
-    //           { lat: sw.lat(), lng: sw.lng() },
-    //           { lat: sw.lat(), lng: ne.lng() },
-    //         ];
-    //         try {
-    //           this.cityPolygon = new google.maps.Polygon({
-    //             paths: coords,
-    //             strokeColor: this.cityAreaColor,
-    //             strokeOpacity: 0.8,
-    //             strokeWeight: 2,
-    //             fillColor: this.cityAreaColor,
-    //             fillOpacity: 0.3,
-    //           });
-    //           this.cityPolygon.setMap(this.map);
-
-    //           this.map.fitBounds(this.cityPolygon.getBounds());
-    //           this.map.setZoom(17);
-    //         } catch (error) {
-    //           console.log(error);
-    //         }
-    //       }
-    //     }
-    //   });
-    // },
-
     drawCityArea(city) {
       this.geocoder.geocode({ address: city }, (results, status) => {
         if (status === "OK" && results.length > 0) {
@@ -921,12 +884,6 @@ export default {
             elementType: "labels.text",
             stylers: [{ visibility: "off" }]
           },
-          // Hide POIs (Points of Interest like shops, restaurants)
-          // {
-          //   featureType: "poi",
-          //   elementType: "all",
-          //   stylers: [{ visibility: "off" }]
-          // },
           // Hide Transit (bus, train stations)
           {
             featureType: "transit",
@@ -1375,29 +1332,6 @@ export default {
       this.routeOnMap.set(id, routePath);
       return routePath;
     },
-    // async clearMarkers() {
-    //   this.receivePoints = false;
-    //   // Clear markers
-    //   this.markers.forEach((markerInfo) => {
-    //     markerInfo?.marker?.setMap(null);
-    //   });
-    //   this.markers.clear();
-
-    //   this.routeOnMap.forEach((route) => {
-    //     route.setMap(null);
-    //   });
-    //   this.routeOnMap.clear();
-
-    //   // Clear directions more thoroughly
-    //   this.directions.forEach((direction) => {
-    //     direction.directionsRenderer.setMap(null);
-    //     direction.marker?.setMap(null);
-    //   });
-    //   this.directions.clear();
-
-    //   this.receivePoints = true;
-    //   await this.getData();
-    // }
     async clearMarkers() {
       this.receivePoints = false;
 

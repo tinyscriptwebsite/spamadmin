@@ -352,9 +352,26 @@ export default {
   },
   methods: {
     afterSelectDriverFilter(e) {
-      if (e?.type === "City") return this.afterSelectCity(e.value);
-      else if (e?.type.toLowerCase().includes("Driver")) return this.afterSelectDriver(e.value);
-      else if (e?.type === "Postal Code") return this.afterSelectPostalCode(e.value);
+      // Reset all filters first
+      this.city = undefined;
+      this.driver = undefined;
+      this.postalCodes = undefined;
+
+      // If a value is provided, set the appropriate filter
+      if (e?.value) {
+        if (e?.type === "City") {
+          this.afterSelectCity(e.value === "" ? null : e.value);
+        }
+        else if (e?.type.toLowerCase().includes("Driver")) {
+          this.afterSelectDriver(e.value === "" ? null : e.value);
+        }
+        else if (e?.type === "Postal Code") {
+          this.afterSelectPostalCode(e.value === "" ? null : e.value);
+        }
+      }
+
+      // Always refresh data
+      this.getData();
     },
     afterDriversList(drivers) {
       console.log(drivers.filter((driver) => driver.order !== null).map((driver) => driver.driver));
@@ -384,10 +401,12 @@ export default {
       this.getData();
     },
     afterSelectCity(e) {
+      console.log(e)
       this.city = e;
       this.getData();
     },
     afterSelectDriver(e) {
+      console.log(e)
       this.driver = e?._id ? e._id : e;
       this.getData();
     },
@@ -396,6 +415,7 @@ export default {
       this.getData();
     },
     afterSelectPostalCode(e) {
+      console.log(e)
       this.postalCodes = e;
       this.getData();
     },

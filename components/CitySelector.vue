@@ -1,30 +1,17 @@
 <template>
-  <v-autocomplete
-    label="City"
-    placeholder="Please select your city"
-    outlined
-    class="rounded-lg"
-    v-model="selected"
-    :loading="loading"
-    clearable
-    background-color="white"
-    dense
-    hide-details
-    :items="list"
-    :menu-props="{
+  <v-autocomplete label="City" placeholder="Please select your city" outlined class="rounded-lg" v-model="selected"
+    :loading="loading" clearable background-color="white" dense hide-details :items="list" :menu-props="{
       nudgeBottom: 10 + 'px',
       zIndex: 999,
       rounded: 'lg',
-    }"
-  >
+    }">
     <template v-slot:item="data">
       <template>
         <v-list-item-content>
           <v-list-item-title>{{ data.item }}</v-list-item-title>
         </v-list-item-content>
       </template>
-    </template></v-autocomplete
-  >
+    </template></v-autocomplete>
 </template>
 <script>
 export default {
