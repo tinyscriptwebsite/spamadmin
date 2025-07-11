@@ -170,6 +170,7 @@ export default {
       mdiCheck,
       showOnlineMarkers: true,
       showOfflineMarkers: false,
+      orderInfo: null,
       receivePoints: false,
       enableTrafficLayer: false,
       enableDirections: true,
@@ -302,23 +303,19 @@ export default {
           await this.loadGoogleMaps();
         }
 
-        // 4. Update map with new data
-        await this.updateMap(false);
-
-        // 5. Set up polling
+        await this.updateMap(true);
         this.loadMapData();
 
-        // Update controls
         this.showOfflineMarkers = true;
         this.showOnlineMarkers = true;
         this.renderMarkerControllers += 1;
-
       } catch (error) {
         console.error("Error updating driver:", error);
       } finally {
-        this.mapLoading = false; // Hide loader
+        this.mapLoading = false;
       }
-    },
+    }
+    ,
     city(newVal) {
       this.clearMarkers("city");
       if (this.cityPolygon) {
@@ -531,7 +528,6 @@ export default {
               color: this.whiteColor,
             },
           });
-
           this.updateMarkerColor(point.status, end);
 
           end.addListener("mouseover", () => {
@@ -586,9 +582,7 @@ export default {
               this.activeInfoWindow = null;
             }
           });
-
-          const customLabelMarker = new CustomMarker(latLng, end, this.map);
-
+          const customLabelMarker = new CustomMarker(latLng, point, this.map);
           this.markers.set(pointKey, {
             marker: end,
             infoWindow,
@@ -603,10 +597,10 @@ export default {
           this.updateOrAddItem(pointOnMap.items, point);
           pointOnMap.infoWindow.setContent(newContent);
           this.updateMarkerColor(point.status, pointOnMap.marker);
-
           // Remove previous custom HTML marker
           if (pointOnMap.customLabelMarker) {
             pointOnMap.customLabelMarker.onRemove();
+            pointOnMap.customLabelMarker.remove();
           }
           // Add new custom marker
           pointOnMap.customLabelMarker = new CustomMarker(latLng, pointOnMap.items, this.map);
@@ -1154,26 +1148,35 @@ export default {
             <img src="/images/chat-icon.png" width="18" height="18" alt="Chat" class="object-fit-cover w-100 h-100">
           </a>
         </div>`;
+      } else {
+        infoContent += `<div class="map-pop-header-right">
+          <a class="text-link-2" title="Chat with Driver" id="view-chat">
+            <img src="/images/chat-icon.png" width="18" height="18" alt="Chat" class="object-fit-cover w-100 h-100">
+          </a>
+        </div>`;
       }
 
-      infoContent += `</div>`; // Close map-pop-header
-
+      infoContent += `</div > `; // Close map-pop-header
       if (order) {
+        let content = ""
+        if (order.status.includes("PENDING")) content = "ETA: " + formatTime(order.expectedDeliveryTime)
+        else if (order.status.includes("PROGRESS")) content = order.remainingMinutes + " minutes left"
+        else if (order.status.includes("DELIVERED")) content = formatTime(order.deliveryStarted)
         infoContent += `
-      <div class="map-pop-body my-2">
+          <div div class="map-pop-body my-2" >
         <div class="order-status-bar d-flex justify-content-between">
-          <p class="order-status-text-1">${order.remainingMinutes} minutes left</p>
+          <p class="order-status-text-1">${content}</p>
           ${progressBarActivity}
         </div>
         <div class="progress rounded-4 mt-1" role="progressbar" aria-label="Delivery Progress" style="height: 8px">
           ${progressBarContent}
         </div>
         <p class="order-status-text-1 opacity-75 mt-1">${order?.destination} - #${order?.orderId}</p>
-      </div>`;
+      </div > `;
       }
 
       infoContent += `
-    <div class="map-pop-footer py-2 border-top">
+          <div class="map-pop-footer py-2 border-top" >
       <p class="map-pop-text-2">
         <img src="/images/solar_box-linear.svg" width="18" alt="Orders" class="me-1">
         Total Orders (${total?.total || 0})
@@ -1195,8 +1198,8 @@ export default {
           <span class="d-inline me-1 bg-red-1" style="width:6px; height:6px; border-radius: 100%"></span> Canceled
         </p>
       </div>
-    </div>
-  </div>`;
+    </div >
+  </div > `;
 
       return infoContent;
     },
@@ -1217,7 +1220,7 @@ export default {
           // Combine icon options into one consistent call
           marker.setIcon({
             url: iconUrl,
-            scaledSize: new google.maps.Size(40, 40),
+            scaledSize: new google.maps.Size(50, 50),
             anchor: new google.maps.Point(19, 19),
           });
 
@@ -1314,10 +1317,9 @@ export default {
               this.$emit("openOrder", payload);
             });
           }
-
           if (viewChat) {
             viewChat.addEventListener("click", () => {
-              if (item.order) this.$emit("openChat", item.order._id);
+              this.$emit("openChat", item?.order?._id);
             });
           }
 
@@ -1403,9 +1405,42 @@ export default {
       this.routeOnMap.set(id, routePath);
       return routePath;
     },
+    // async clearMarkers() {
+    //   this.receivePoints = false;
+    //   // Clear markers
+    //   this.markers.forEach((markerInfo) => {
+    //     markerInfo?.marker?.setMap(null);
+    //   });
+    //   this.markers.clear();
+
+    //   this.routeOnMap.forEach((route) => {
+    //     route.setMap(null);
+    //   });
+    //   this.routeOnMap.clear();
+
+    //   // Clear directions more thoroughly
+    //   this.directions.forEach((direction) => {
+    //     direction.directionsRenderer.setMap(null);
+    //     direction.marker?.setMap(null);
+    //   });
+    //   this.directions.clear();
+
+    //   this.receivePoints = true;
+    //   await this.getData();
+    // }
     async clearMarkers() {
       this.receivePoints = false;
-      // Clear markers
+
+      // Clear custom label markers first
+      this.markers.forEach((markerInfo) => {
+        if (markerInfo.customLabelMarker) {
+          markerInfo.customLabelMarker.onRemove(); // Call the cleanup method
+          markerInfo.customLabelMarker.remove(); // Call the cleanup method
+          markerInfo.customLabelMarker = null;
+        }
+      });
+
+      // Clear regular markers
       this.markers.forEach((markerInfo) => {
         markerInfo?.marker?.setMap(null);
       });
@@ -1417,7 +1452,7 @@ export default {
       });
       this.routeOnMap.clear();
 
-      // Clear directions more thoroughly
+      // Clear directions
       this.directions.forEach((direction) => {
         direction.directionsRenderer.setMap(null);
         direction.marker?.setMap(null);

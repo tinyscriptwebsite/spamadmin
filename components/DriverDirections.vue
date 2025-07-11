@@ -10,10 +10,10 @@
       <div class="map-holder-1-info-holder-1 rounded-top-4 rounded-bottom-0">
         <div class="d-flex align-center justify-end pa-0 ma-0">
           <div class="col-6">
-            <div class="card rounded-3 d-flex align-center justify-start flex-row pa-2">
+            <!-- <div class="card rounded-3 d-flex align-center justify-start flex-row pa-2">
               <v-switch inset v-model="basedOnSchedule" hide-details dense class="ma-0 pa-0" />
               <h3 class="text-caption mt-1">Schedule</h3>
-            </div>
+            </div> -->
           </div>
         </div>
       </div>
@@ -122,7 +122,6 @@ export default {
       if (this.enableBounds) this.map.fitBounds(this.bounds);
     },
     async updateDirections() {
-      // await this.clearDirections();
       this.destinations.forEach(async (location, index) => {
         let preview = this.basedOnSchedule ? this.destinations[index - 1] : null;
         await this.draw(

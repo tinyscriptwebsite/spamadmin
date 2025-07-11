@@ -6,6 +6,12 @@ function formatDate(dateStr) {
   return date.toLocaleDateString("en-GB", options); // "16 May 2025"
 }
 
+export const redColor = "#FF0000";
+export const blueColor = "#0000ff";
+export const greenColor = "#008000";
+export const yellowColor = "#FFA500";
+export const greyColor = "#787878";
+
 export function groupArrayByDate(array) {
   const grouped = {};
   array.forEach((data) => {
@@ -203,11 +209,6 @@ export const getPriority = (status) => {
 };
 
 export const getStatusColor = (status) => {
-  const redColor = "#FF0000";
-  const blueColor = "#0000ff";
-  const greenColor = "#008000";
-  const yellowColor = "#FFA500";
-  const greyColor = "#787878";
   if (status.includes("DELIVERED")) return greenColor;
   if (status.includes("PROGRESS")) return yellowColor;
   if (
@@ -438,7 +439,7 @@ export class CustomMarker extends google.maps.OverlayView {
   constructor(position, items, map) {
     super();
     this.position = position;
-    this.items = items; // ✅ You missed this!
+    this.items = items;
     this.map = map;
     this.div = null;
     this.setMap(map);
@@ -448,31 +449,113 @@ export class CustomMarker extends google.maps.OverlayView {
     this.div = document.createElement("div");
     this.div.className = "circular-label-cluster";
 
+    // Create center circle with total count
+    const totalspan = document.createElement("div");
+    const p = document.createElement("p");
+    p.innerText = this.items.length;
+    p.style.color = "white";
+    p.style.margin = "0"; // prevent default margin
+    p.style.fontWeight = "bold";
+    p.style.fontSize = "1rem";
+
+    totalspan.style.display = "flex";
+    totalspan.style.justifyContent = "center";
+    totalspan.style.alignItems = "center";
+    totalspan.style.position = "absolute";
+    totalspan.style.left = "50%";
+    totalspan.style.top = "50%";
+    totalspan.style.transform = "translate(-50%, -50%)";
+    totalspan.style.borderRadius = "50%";
+    totalspan.style.width = "45px";
+    totalspan.style.height = "45px";
+    totalspan.style.backgroundColor = getStatusColor(this.items[0].status);
+
+    totalspan.appendChild(p);
+    this.div.appendChild(totalspan);
     const radius = 35; // Customize as needed
     const count = this.items.length;
     const angleStep = (2 * Math.PI) / count;
+    if (count > 1) {
+      this.items.forEach((item, i) => {
+        const angle = i * angleStep;
+        const x = Math.cos(angle) * radius;
+        const y = Math.sin(angle) * radius;
+        console.log("x", x);
+        console.log("y", y);
+        console.log("angle", angle);
+        console.log("item", item);
+        const span = document.createElement("span");
+        span.className = "label-circle";
+        span.innerText =
+          i === this.items.length ? `${this.items.length}` : `#${item.orderId}`;
 
-    this.items.forEach((item, i) => {
-      const angle = i * angleStep;
+        // Absolute position from center of parent container
+        span.style.position = "absolute";
+        span.style.left = `${60 + x}px`;
+        span.style.backgroundColor = getStatusColor(item.status);
+        span.style.top = `${60 + y}px`;
 
-      const x = Math.cos(angle) * radius;
-      const y = Math.sin(angle) * radius;
+        this.div.appendChild(span);
+      });
 
-      const span = document.createElement("span");
-      span.className = "label-circle";
-      span.innerText = `#${item.orderId}`;
-
-      // Absolute position from center of parent container
-      span.style.position = "absolute";
-      span.style.left = `${60 + x}px`;
-      span.style.top = `${60 + y}px`;
-
-      this.div.appendChild(span);
-    });
-
-    const panes = this.getPanes();
-    panes.overlayMouseTarget.appendChild(this.div);
+      const panes = this.getPanes();
+      panes.overlayMouseTarget.appendChild(this.div);
+    }
   }
+
+  // onAdd() {
+  //   this.div = document.createElement("div");
+  //   this.div.className = "circular-label-cluster";
+  //   this.div.style.position = "relative";
+  //   this.div.style.width = "120px";
+  //   this.div.style.height = "120px";
+
+  //   const radius = 35; // Customize as needed
+  //   const count = this.items.length;
+  //   const angleStep = (2 * Math.PI) / count;
+
+  //   if (count > 1) {
+  //     this.items.forEach((item, i) => {
+  //       const angle = i * angleStep;
+  //       const x = Math.cos(angle) * radius;
+  //       const y = Math.sin(angle) * radius;
+
+  //       const span = document.createElement("span");
+  //       span.className = "label-circle";
+  //       span.innerText = `#${item.orderId}`;
+
+  //       // Absolute position from center of parent container
+  //       span.style.position = "absolute";
+  //       span.style.left = `${60 + x}px`;
+  //       span.style.top = `${60 + y}px`;
+
+  //       this.div.appendChild(span);
+  //     });
+
+  //     // Add center circle for total count
+  //     const centerSpan = document.createElement("span");
+  //     centerSpan.className = "label-center";
+  //     centerSpan.innerText = `${this.items.length}`;
+  //     centerSpan.style.position = "absolute";
+  //     centerSpan.style.background = "#0000ff";
+  //     centerSpan.style.left = "50%";
+  //     centerSpan.style.top = "50%";
+  //     centerSpan.style.transform = "translate(-50%, -50%)";
+  //     centerSpan.style.color = "#fff";
+  //     centerSpan.style.borderRadius = "50%";
+  //     centerSpan.style.width = "30px";
+  //     centerSpan.style.height = "30px";
+  //     centerSpan.style.display = "flex";
+  //     centerSpan.style.alignItems = "center";
+  //     centerSpan.style.justifyContent = "center";
+  //     centerSpan.style.fontSize = "14px";
+
+  //     this.div.appendChild(centerSpan);
+
+  //     const panes = this.getPanes();
+  //     panes.overlayMouseTarget.appendChild(this.div);
+  //   }
+  // }
 
   draw() {
     const projection = this.getProjection();
@@ -489,6 +572,10 @@ export class CustomMarker extends google.maps.OverlayView {
     if (this.div) {
       this.div.remove();
       this.div = null;
+      this.setMap(null); // This will trigger onRemove()
     }
+  }
+  remove() {
+    this.setMap(null); // This will trigger onRemove()
   }
 }

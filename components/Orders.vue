@@ -8,7 +8,7 @@
         Orders
         <span class="text-subtitle-1">({{ items.length }})</span>
       </h3>
-      <reschedule :driver="driver" :defaultQuery="defaultQuery" @update="afterUpdateSchedule" />
+      <!-- <reschedule :driver="driver" :defaultQuery="defaultQuery" @update="afterUpdateSchedule" /> -->
     </div>
     <div v-for="item in items" :key="item._id" :class="{ 'blink-active': hoveredOrder === item._id }">
       <div v-for="item in items" :key="item._id" class="pd-item-1 text-left"

@@ -20,6 +20,25 @@
               class="fas fa-times"></i></a>
         </div>
         <div class="di-card-1 mb-3">
+          <div class="d-flex mb-3">
+            <reschedule-order @update="afterEditOrder" :id="data?._id" :orderData="data"
+              @rescheduleDate="onRescheduleDate" />
+            <assign-for-collection v-if="data?.unpaidCollection > 0" @update="afterEditOrder" :orderId="data?.orderId"
+              :order="data" />
+            <create-complaint @update="afterEditOrder" :driver="data?.driver?._id" :creator="data?.creator?._id"
+              :client="data?.client?._id" :currentDriverName="data?.driver?.fullName" :orderId="data?.orderId"
+              :order="data?._id" />
+            <div v-if="data?.status.includes('PENDING_ORDER')">
+              <edit-order :orderData="data" @update="afterEditOrder" />
+            </div>
+            <reorder
+              v-if="(data?.status.includes('DELIVERED') && data.status !== 'DELIVERED_COLLECTION') && data?.client && data?.product && data?.package"
+              :payload="data
+                " @update="afterReorder" />
+            <UnSuspension @update="afterUnsuspend" v-if="!data?.driver.hasAccess" :id="data?.driver?._id" />
+            <suspension @update="afterSuspend" v-if="data?.driver.hasAccess" :id="data?.driver?._id" />
+          </div>
+
           <div class="di-card-1-left d-inline-flex flex-wrap align-items-center">
             <div class="di-dr-dp-holder">
               <img v-if="data?.driver?.avatar" :src="`http://api.spamadmin.cloud/files/${data?.driver?.avatar}`"
@@ -54,9 +73,9 @@
             </div>
           </div>
           <div class="di-card-1-right d-inline-flex flex-wrap align-items-center justify-content-end flex">
-            <chat-with-person v-if="data?.driver" :orderId="data?._id" :name="data?.driver.fullName" />
-            <UnSuspension @update="afterUnsuspend" v-if="!data?.driver.hasAccess" :id="data?.driver?._id" />
-            <suspension @update="afterSuspend" v-if="data?.driver.hasAccess" :id="data?.driver?._id" />
+            <chat-with-person v-if="data?.driver" :orderId="data?._id" :name="data?.driver.fullName"
+              :orderInformation=true :orderDrawerWidth="600" />
+            <complaint @update="afterEditOrder" :defaultQuery="`?order=${data?._id}`" />
           </div>
           <div class="oi-dr-sus-rsnsholder w-100 my-2 d-none">
             <input type="text" class="oi-dr-sus-input form-control mb-2" placeholder="Please enter reason to suspend" />
@@ -371,6 +390,9 @@ export default {
 
 
     moment: moment,
+    afterEditOrder() {
+      this.getData();
+    },
     afterSuspend() {
       this.data.driver.hasAccess = false;
       this.$emit("update", true);
