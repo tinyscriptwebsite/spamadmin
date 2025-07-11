@@ -283,12 +283,12 @@ export default {
       }, 100);
     },
     updateMapContent(newVal) {
-      this.updateMap();
+      this.updateMap(false);
     },
     dateFilter(newVal) {
       this.clearMarkers("dateFilter");
     },
-    async driver(newVal) {
+    async driver() {
       try {
         this.mapLoading = true; // Show loader
 
@@ -296,15 +296,12 @@ export default {
         await this.clearMarkers("Driver");
 
         // 2. Then fetch new data
-        await this.getData();
-
-        // 3. Initialize map if not already done
         if (!this.map) {
           await this.loadGoogleMaps();
         }
 
-        await this.updateMap(true);
-        this.loadMapData();
+        await this.loadMapData();
+        // 3. Initialize map if not already done
 
         this.showOfflineMarkers = true;
         this.showOnlineMarkers = true;
@@ -387,116 +384,6 @@ export default {
         array.push(newItem);
       }
     },
-    // afterReceiveNewPoints(newPoints) {
-    //   newPoints.forEach((point) => {
-    //     let pointKey = `p_${point.destinationLocation.coordinates[1]}_${point.destinationLocation.coordinates[0]}`;
-    //     const pointOnMap = this.markers.get(pointKey);
-    //     const newContent = this.pointBoxInformation({
-    //       distance: "-",
-    //       driverName: point?.driver?.fullName,
-    //       duration: point.ETADuration,
-    //       orderId: point.orderId,
-    //       ETA: formatTime(point.expectedDeliveryTime),
-    //       address: point.address,
-    //       destination: point.destination,
-    //       status: point.status,
-    //     });
-    //     const latLng = {
-    //       lat: point.destinationLocation.coordinates[1],
-    //       lng: point.destinationLocation.coordinates[0],
-    //     };
-    //     if (!pointOnMap) {
-    //       const infoWindow = new google.maps.InfoWindow({
-    //         content: newContent,
-    //       });
-    //       const end = new google.maps.Marker({
-    //         position: latLng,
-    //         map: this.map,
-    //         zIndex: 9999,
-    //         label: {
-    //           text: `#${point?.orderId}`,
-    //           color: this.whiteColor,
-    //         },
-    //       });
-    //       this.updateMarkerColor(point.status, end);
-    //       end.addListener("mouseover", () => {
-    //         if (this.activeInfoWindow) {
-    //           this.activeInfoWindow.close();
-    //         }
-    //         infoWindow.open(this.map, end);
-    //         this.activeInfoWindow = infoWindow;
-    //       });
-    //       end.addListener("click", () => {
-    //         this.showMarkerInfoInDialog = pointKey;
-    //       });
-    //       end.addListener("mouseout", () => {
-    //         // Close only if not hovering over the popup
-    //         setTimeout(() => {
-    //           if (infoWindow.getMap()) {
-    //             const popupElement = document.querySelector(".gm-style-iw");
-    //             const backdropOpen = document.querySelector(".backdrop"); // Check if slider/backdrop is open
-    //             if (!popupElement || (!popupElement.matches(":hover") && !backdropOpen)) {
-    //               infoWindow.close();
-    //               this.activeInfoWindow = null;
-    //             }
-    //           }
-    //         }, 3000);
-    //       });
-    //       google.maps.event.addListener(infoWindow, "domready", () => {
-    //         const popupElement = document.querySelector(".gm-style-iw");
-
-    //         if (popupElement) {
-    //           // Prevent popup from closing while hovered
-    //           popupElement.addEventListener("mouseenter", () => {
-    //             if (this.activeInfoWindow === infoWindow) {
-    //               infoWindow.open(this.map, end); // Keep popup open
-    //             }
-    //           });
-
-    //           popupElement.addEventListener("mouseleave", () => {
-    //             // Do not close if slider/backdrop is open
-    //             const backdropOpen = document.querySelector(".backdrop");
-    //             if (!backdropOpen) {
-    //               infoWindow.close();
-    //               this.activeInfoWindow = null;
-    //             }
-    //           });
-    //           // Allow clicks on popup elements to work
-    //           popupElement.addEventListener("click", (event) => {
-    //             event.stopPropagation(); // Ensure the map doesn't handle the click
-    //           });
-    //         }
-    //       });
-
-    //       // Add event to close popup when clicking elsewhere
-    //       google.maps.event.addListener(this.map, "click", () => {
-    //         if (this.activeInfoWindow) {
-    //           infoWindow.close();
-    //           this.activeInfoWindow = null;
-    //         }
-    //       });
-    //       this.markers.set(pointKey, {
-    //         marker: end,
-    //         infoWindow: infoWindow,
-    //         type: "point",
-    //         status: point.status,
-    //         items: [point],
-    //       });
-    //     } else {
-    //       this.updateOrAddItem(pointOnMap.items, point);
-    //       pointOnMap.infoWindow.setContent(newContent);
-    //       this.updateMarkerColor(point.status, pointOnMap.marker);
-    //       if (pointOnMap.items.length > 1)
-    //         pointOnMap.marker.setLabel({
-    //           text: Object.values(pointOnMap.items).map((item) => `#${item?.orderId}`).join(","),
-    //           color: this.whiteColor,
-    //         });
-    //     }
-    //     if (new Date(point.createdAt).getDate() !== new Date().getDate())
-    //       this.drawPathOnMap(point._id, point.status, point.driverPointHistory);
-    //   });
-    // },
-
     afterReceiveNewPoints(newPoints) {
       newPoints.forEach((point) => {
         let pointKey = `p_${point.destinationLocation.coordinates[1]}_${point.destinationLocation.coordinates[0]}`;
@@ -988,9 +875,9 @@ export default {
         , 1500);
     },
     async loadMapData() {
-      this.updateMap(false);
-      let interval = setInterval(() => {
-        this.updateMap(true);
+      await this.updateMap(true);
+      let interval = setInterval(async () => {
+        await this.updateMap(true);
       }, this.updateMarkerEachTime);
       this.$store.commit("pool/interval", interval);
     },
