@@ -10,7 +10,7 @@
     <a v-if="showingStyle === 'icon'" class="order-id-text-1 text-decoration-none d-inline-flex mt-1"
       title="View Complaints" @click="drawer = true">
       <img src="/images/complaint-icon-2.svg" width="20" height="20" alt="complaint" />
-    </a>
+  </a>
     <v-navigation-drawer :hide-overlay="false" v-model="drawer" fixed right width="450" app>
       <div class="slider-1 active">
         <div class="charts-header mb-3">

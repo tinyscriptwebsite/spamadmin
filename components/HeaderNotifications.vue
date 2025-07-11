@@ -46,6 +46,7 @@
         </div>
       </div>
     </v-navigation-drawer>
+    <div v-if="drawer" @click="drawer = false" class="backdrop"></div>
   </div>
 </template>
 

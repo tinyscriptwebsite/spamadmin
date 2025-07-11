@@ -19,111 +19,7 @@
           <a @click="drawer = false" title="Close" class="di-closer ms-auto me-0 blue--text"><i
               class="fas fa-times"></i></a>
         </div>
-        <!-- <div class="di-card-1 mb-3">
-          <div class="d-flex mb-3">
-            <reschedule-order @update="afterEditOrder" :id="data?._id" :orderData="data"
-              @rescheduleDate="onRescheduleDate" />
-            <assign-for-collection v-if="data?.unpaidCollection > 0" @update="afterEditOrder" :orderId="data?.orderId"
-              :order="data" />
-            <create-complaint @update="afterEditOrder" :driver="data?.driver?._id" :creator="data?.creator?._id"
-              :client="data?.client?._id" :currentDriverName="data?.driver?.fullName" :orderId="data?.orderId"
-              :order="data?._id" />
-            <div v-if="data?.status.includes('PENDING_ORDER')">
-              <edit-order :orderData="data" @update="afterEditOrder" />
-            </div>
-            <reorder
-              v-if="(data?.status.includes('DELIVERED') && data.status !== 'DELIVERED_COLLECTION') && data?.client && data?.product && data?.package"
-              :payload="data
-                " @update="afterReorder" />
-            <UnSuspension @update="afterUnsuspend" v-if="!data?.driver.hasAccess" :id="data?.driver?._id" />
-            <suspension @update="afterSuspend" v-if="data?.driver.hasAccess" :id="data?.driver?._id" />
-          </div>
-
-          <div class="di-card-1-left d-inline-flex flex-wrap align-items-center">
-            <div class="di-dr-dp-holder">
-              <img v-if="data?.driver?.avatar" :src="`http://api.spamadmin.cloud/files/${data?.driver?.avatar}`"
-                :alt="data?.driver?.fullName" width="40" height="40" class="d-block object-fit-cover w-100 h-100"
-                id="oi-dr-dp" />
-              <img v-else src="/images/user-placeholder.webp" :alt="data?.driver?.fullName" width="40" height="40"
-                class="d-block object-fit-cover w-100 h-100" id="oi-dr-dp" />
-            </div>
-            <div class="di-dr-cntnt-holder text-left">
-              <UserSelector defaultQuery="&role=DRIVER" :driversList="driversList" label="Driver"
-                @update="afterFindDriver" :value="data?.driver?._id" />
-              <div class="di-cr-cntnt-holder-2 d-flex align-items-center mt-1">
-                <span :class="{
-                  badge: true,
-                  'badge-red-1': data?.driver?.isOnline === false,
-                  'badge-green-1': data?.driver?.isOnline === true,
-                }">{{ data?.driver?.isOnline ? "Online" : "Offline" }}</span>
-                <nuxt-link v-if="data?.driver" :to="`/staffs/drivers/details/${data?.driver?._id}`"
-                  class="text-link-1 ms-3 pt-0 blue--text">
-                  <svg width="14" height="10" viewBox="0 0 14 10" fill="none" xmlns="http://www.w3.org/2000/svg"
-                    class="me-1">
-                    <path
-                      d="M5.66602 4.99935C5.66602 5.35297 5.80649 5.69211 6.05654 5.94216C6.30659 6.19221 6.64573 6.33268 6.99935 6.33268C7.35297 6.33268 7.69211 6.19221 7.94216 5.94216C8.19221 5.69211 8.33268 5.35297 8.33268 4.99935C8.33268 4.64573 8.19221 4.30659 7.94216 4.05654C7.69211 3.80649 7.35297 3.66602 6.99935 3.66602C6.64573 3.66602 6.30659 3.80649 6.05654 4.05654C5.80649 4.30659 5.66602 4.64573 5.66602 4.99935Z"
-                      stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                    <path
-                      d="M13 5C11.4 7.66667 9.4 9 7 9C4.6 9 2.6 7.66667 1 5C2.6 2.33333 4.6 1 7 1C9.4 1 11.4 2.33333 13 5Z"
-                      stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                  </svg>
-                  >View Profile
-                </nuxt-link>
-              </div>
-            </div>
-          </div>
-          <div class="di-card-1-right d-inline-flex flex-wrap align-items-center justify-content-end flex">
-            <chat-with-person v-if="data?.driver" :orderId="data?._id" :name="data?.driver.fullName"
-              :orderInformation=true :orderDrawerWidth="600" />
-            <complaint @update="afterEditOrder" :defaultQuery="`?order=${data?._id}`" />
-          </div>
-          <div class="oi-dr-sus-rsnsholder w-100 my-2 d-none">
-            <input type="text" class="oi-dr-sus-input form-control mb-2" placeholder="Please enter reason to suspend" />
-            <div class="row gx-2">
-              <div class="col-md-6">
-                <button class="btn-green-1 w-100 submit-sus-dr-btn">
-                  <i class="fas fa-check me-1"></i> Submit
-                </button>
-              </div>
-              <div class="col-md-6">
-                <button class="btn-red-1 w-100 cancel-sus-dr-btn">
-                  <i class="fas fa-times me-1"></i> Cancel
-                </button>
-              </div>
-            </div>
-          </div>
-          <div role="alert" class="alert alert-danger w-100 p-2 my-2 bg-red-2 border-0" id="oi-dr-sus-alert"
-            v-if="!data?.driver?.hasAccess">
-            <p class="text-red-1 fw-medium" style="font-size: 13px">
-              This driver is currently suspended due to policy violation.
-            </p>
-          </div>
-          <p class="oi-dr-device">
-            <i class="fas fa-mobile-alt me-1 text-black"></i>
-            {{ data?.driver?.device || "-" }}
-          </p>
-        </div> -->
-
         <div class="di-card-1 mb-3">
-          <!-- Action buttons row -->
-          <div class="d-flex mb-3 flex-wrap gap-1">
-            <reschedule-order @update="afterEditOrder" :id="data?._id" :orderData="data"
-              @rescheduleDate="onRescheduleDate" />
-            <assign-for-collection v-if="data?.unpaidCollection > 0" @update="afterEditOrder" :orderId="data?.orderId"
-              :order="data" />
-            <create-complaint @update="afterEditOrder" :driver="data?.driver?._id" :creator="data?.creator?._id"
-              :client="data?.client?._id" :currentDriverName="data?.driver?.fullName" :orderId="data?.orderId"
-              :order="data?._id" />
-            <div v-if="data?.status.includes('PENDING')">
-              <edit-order :orderData="data" @update="afterEditOrder" />
-            </div>
-            <reorder
-              v-if="(data?.status.includes('DELIVERED') && data.status !== 'DELIVERED_COLLECTION') && data?.client && data?.product && data?.package"
-              :payload="data" @update="afterReorder" />
-            <UnSuspension @update="afterUnsuspend" v-if="!data?.driver.hasAccess" :id="data?.driver?._id" />
-            <suspension @update="afterSuspend" v-if="data?.driver.hasAccess" :id="data?.driver?._id" />
-          </div>
-
           <!-- Driver info section -->
           <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-2">
             <!-- Left side - Driver details -->
@@ -144,8 +40,28 @@
                   <chat-with-person v-if="data?.driver" :orderId="data?._id" :name="data?.driver.fullName"
                     :orderInformation="true" :orderDrawerWidth="600" />
                   <complaint @update="afterEditOrder" :defaultQuery="`?order=${data?._id}`" />
+                  <div v-if="data?.status.includes('PENDING')">
+                    <edit-order :orderData="data" @update="afterEditOrder" />
+                  </div>
                 </div>
               </div>
+            </div>
+          </div>
+          <!-- Action buttons row -->
+          <div class="d-flex mb-3">
+            <reschedule-order @update="afterEditOrder" :id="data?._id" :orderData="data"
+              @rescheduleDate="onRescheduleDate" />
+            <assign-for-collection v-if="data?.unpaidCollection > 0" @update="afterEditOrder" :orderId="data?.orderId"
+              :order="data" />
+            <create-complaint @update="afterEditOrder" :driver="data?.driver?._id" :creator="data?.creator?._id"
+              :client="data?.client?._id" :currentDriverName="data?.driver?.fullName" :orderId="data?.orderId"
+              :order="data?._id" />
+            <reorder
+              v-if="(data?.status.includes('DELIVERED') && data.status !== 'DELIVERED_COLLECTION') && data?.client && data?.product && data?.package"
+              :payload="data" @update="afterReorder" />
+            <UnSuspension @update="afterUnsuspend" v-if="!data?.driver.hasAccess" :id="data?.driver?._id" />
+            <div>
+              <suspension @update="afterSuspend" v-if="data?.driver.hasAccess" :id="data?.driver?._id" />
             </div>
           </div>
           <!-- Suspension section -->
@@ -472,6 +388,11 @@ export default {
         this.renderMap += 1;
         this.text = newVal.orderId;
       }
+    },
+    "this.driversList"(newVal) {
+      if (newVal) {
+        console.log(newVal)
+      }
     }
   },
   mounted() {
@@ -483,11 +404,12 @@ export default {
     handleDirectionHover(orderId) {
       this.hoveredOrderId = orderId;
     },
+    onRescheduleDate(newDate) {
+      this.data.deliveryDate = newDate;
+    },
     handleDirectionHoverEnd() {
       this.hoveredOrderId = null;
     },
-
-
     moment: moment,
     afterEditOrder() {
       this.getData();
@@ -504,7 +426,8 @@ export default {
     afterFindDriver(driver) {
       if (driver) {
         this.selected = driver;
-        this.orderId = this.driversList.find((driver) => driver._id === this.selected).activeDriverOrder._id
+        const driver = this.driversList.find((driver) => driver?._id === this.selected)
+        console.log(this.selected, driver)
       }
     },
     afterFindOtherOrders(e) {

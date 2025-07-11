@@ -483,10 +483,6 @@ export class CustomMarker extends google.maps.OverlayView {
         const angle = i * angleStep;
         const x = Math.cos(angle) * radius;
         const y = Math.sin(angle) * radius;
-        console.log("x", x);
-        console.log("y", y);
-        console.log("angle", angle);
-        console.log("item", item);
         const span = document.createElement("span");
         span.className = "label-circle";
         span.innerText =

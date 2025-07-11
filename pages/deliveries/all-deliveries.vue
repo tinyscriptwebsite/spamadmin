@@ -364,6 +364,7 @@ export default {
   },
   methods: {
     afterDriversList(drivers) {
+      console.log(drivers.filter((driver) => driver.order !== null).map((driver) => driver.driver));
       this.driversList = drivers.filter((driver) => driver.order !== null).map((driver) => driver.driver);
     },
     formatTime(time) {

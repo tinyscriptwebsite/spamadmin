@@ -122,7 +122,6 @@ export default {
                         this.dialog = false;
                     } else if (response.data.message)
                         this.dialog = false;
-                    this.$root.Notification.error(response.data.message);
                 })
                 .catch((e) => {
                     if (e?.response?.data?.message)

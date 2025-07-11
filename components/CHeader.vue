@@ -8,22 +8,10 @@
     <div class="header-user-item dropdown">
       <v-menu rounded="xl" offset-y>
         <template v-slot:activator="{ attrs, on }">
-          <a
-            class="header-user-dropdown dropdown-toggle"
-            title="Username"
-            data-bs-toggle="dropdown"
-            v-bind="attrs"
-            v-on="on"
-            aria-expanded="false"
-          >
+          <a class="header-user-dropdown dropdown-toggle" title="Username" data-bs-toggle="dropdown" v-bind="attrs"
+            v-on="on" aria-expanded="false">
             <div class="header-user-dp-holder">
-              <img
-                src="/images/dp-1.webp"
-                width="34"
-                height="34"
-                class="object-fit-cover w-100 h-100"
-                alt="username"
-              />
+              <img src="/images/dp-1.webp" width="34" height="34" class="object-fit-cover w-100 h-100" alt="username" />
             </div>
             <div class="header-user-info-holder">
               <p class="header-username">{{ $auth.user.data.fullName }}</p>

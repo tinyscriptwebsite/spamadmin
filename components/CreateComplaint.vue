@@ -1,7 +1,7 @@
 <template>
   <v-dialog v-model="dialog" max-width="450">
     <template v-slot:activator="{ on, attrs }">
-      <a v-bind="attrs" v-on="on" class="btn-orange-1 d-inline-block me-1 white--text">Complaint</a>
+      <a v-bind="attrs" v-on="on" class="btn-orange-1 me-1 white--text w-fit">Complaint</a>
     </template>
     <v-card class="pa-4">
       <div class="modal-content">
