@@ -425,7 +425,7 @@ export default {
       let url = `/api/v1/order?rollover=true&page=1&limit=${this.limit}&deleted=false${this.orderStatusQuery}&createdAt[gte]=${this.date.start}&createdAt[lte]=${this.date.end}`;
       if (this.driver) url += `&driver=${this.driver}`;
       if (this.city) url += `&city=${this.city}`;
-      if (this.postalCodes) url += `&destination=${this.postalCodes}`;
+      if (this.postalCodes) url += `&postalCode=${this.postalCodes}`;
 
       try {
         const response = await this.$axios({

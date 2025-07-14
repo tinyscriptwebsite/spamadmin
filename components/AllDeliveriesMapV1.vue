@@ -649,7 +649,7 @@ export default {
         let url = `/api/v1/dashboard/all-deliveries-map${this.dateFilter}`;
         if (this.driver?.length > 0) url += `&driver=${this.driver}`;
         if (this.city?.length > 0) url += `&city=${this.city}`;
-        if (this.postalCode?.length > 0) url += `&destination[eq]=${this.postalCode}`;
+        if (this.postalCode?.length > 0) url += `&postalCode=${this.postalCode}`;
         const { data } = await this.$axios({
           url,
           method: "get",
