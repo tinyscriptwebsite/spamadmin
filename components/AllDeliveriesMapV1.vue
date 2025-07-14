@@ -295,10 +295,6 @@ export default {
     async driver() {
       try {
         this.mapLoading = true; // Show loader
-
-        // 1. First clear existing markers
-        await this.clearMarkers("Driver");
-
         // 2. Then fetch new data
         if (!this.map) {
           await this.loadGoogleMaps();
