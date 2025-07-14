@@ -361,9 +361,6 @@ export default {
   },
   methods: {
     reloadOrderPoints() {
-      // Clear existing markers first
-      this.clearMarkers("total");
-      // Reset and fetch new points
       this.receivePoints = false;
       this.$nextTick(() => {
         this.receivePoints = true;
