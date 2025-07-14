@@ -1071,12 +1071,6 @@ export default {
             <img src="/images/chat-icon.png" width="18" height="18" alt="Chat" class="object-fit-cover w-100 h-100">
           </a>
         </div>`;
-      } else {
-        infoContent += `<div class="map-pop-header-right">
-          <a class="text-link-2" title="Chat with Driver" id="view-chat">
-            <img src="/images/chat-icon.png" width="18" height="18" alt="Chat" class="object-fit-cover w-100 h-100">
-          </a>
-        </div>`;
       }
 
       infoContent += `</div > `; // Close map-pop-header
