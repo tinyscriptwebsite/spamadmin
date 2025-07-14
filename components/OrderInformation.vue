@@ -324,6 +324,9 @@ export default {
     return {
       formatTime,
       renderMap: 1,
+      progressKey: 0,
+      refreshTimer: null,
+      initialLoad: true,
       drawer: false,
       label: "driver",
       loading: false,
@@ -375,7 +378,9 @@ export default {
     drawer(newVal) {
       if (newVal) {
         this.getData();
+        this.startAutoRefresh();
       } else {
+        this.stopAutoRefresh();
         this.resetState();
         if (this.useSingleDrawer) {
           this.$emit("clearOrderId");
@@ -402,6 +407,9 @@ export default {
     if (this.useSingleDrawer) {
       this.drawer = true;
     }
+  },
+  beforeDestroy() {
+    this.stopAutoRefresh();
   },
   methods: {
     afterReorder() {
@@ -479,15 +487,15 @@ export default {
       return (index / totalSteps) * 100;
     },
     formatTimeRemaining(minutes) {
-      if (minutes <= 0) return '0min';
+      if (minutes <= 0) return '0 min';
 
       const hours = Math.floor(minutes / 60);
       const mins = minutes % 60;
 
       if (hours > 0) {
-        return `${hours}h ${mins}min`;
+        return `${hours}h ${mins} min`;
       }
-      return `${mins}min`;
+      return `${mins} min`;
     },
     refreshData() {
       this.getData();
@@ -508,6 +516,7 @@ export default {
 
         if (response.data.status) {
           this.data = response.data.data;
+          this.startAutoRefresh();
         } else if (response.data.message) {
           this.$root.Notification.error(response.data.message);
         }
@@ -518,6 +527,54 @@ export default {
         }
       }
     },
+    async refreshTimelineData() {
+      if (!this.order) return;
+
+      try {
+        const response = await this.$axios({
+          url: `/api/v1/order/${this.order}`,
+          method: "get",
+          params: {
+            fields: 'status,deliveryStarted,ETAValue,remainingMinutes,updatedAt,expectedDeliveryTime,deliveryDate,deliveredAt' // Only request needed fields
+          }
+        });
+
+        if (response.data.status) {
+          // Only update timeline-related properties
+          const newData = response.data.data;
+          this.data.status = newData.status;
+          this.data.deliveryStarted = newData.deliveryStarted;
+          this.data.ETAValue = newData.ETAValue;
+          this.data.remainingMinutes = newData.remainingMinutes;
+          this.data.updatedAt = newData.updatedAt;
+          this.data.expectedDeliveryTime = newData.expectedDeliveryTime;
+          this.data.deliveryDate = newData.deliveryDate;
+          this.data.deliveredAt = newData.deliveredAt;
+        }
+      } catch (e) {
+        console.error("Error refreshing timeline data:", e);
+      }
+    },
+
+    startAutoRefresh() {
+      // Clear existing interval if any
+      if (this.refreshInterval) {
+        clearInterval(this.refreshInterval);
+      }
+      // Start new interval
+      this.refreshInterval = setInterval(() => {
+        if (this.drawer && this.data && !this.loading) {
+          this.refreshTimelineData();
+        }
+      }, 2000);
+    },
+
+    stopAutoRefresh() {
+      if (this.refreshInterval) {
+        clearInterval(this.refreshInterval);
+        this.refreshInterval = null;
+      }
+    }
   },
 };
 </script>
