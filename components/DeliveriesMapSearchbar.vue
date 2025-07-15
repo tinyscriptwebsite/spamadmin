@@ -38,7 +38,6 @@ export default {
     },
     watch: {
         selected(newVal) {
-            console.log(newVal);
             this.$emit("update", newVal);
         },
     },
@@ -82,6 +81,8 @@ export default {
                             value: item._id,
                             type: `Driver - ${item.isOnline ? "Online" : "Offline"} / ${item.isLive ? "Connected" : "Disconnected"
                                 }`,
+                            type2: "driver"
+
                         }))
                         : [];
 

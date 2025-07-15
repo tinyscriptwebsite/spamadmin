@@ -37,8 +37,10 @@
           </LazyHydrate>
         </div>
       </div>
+      <EventCompiler v-if="socketIsConnected" @update="handleSocketEvent" />
       <!-- MAP -->
-      <all-deliveries-map-v1 :orders="list" v-if="date" :driver="driver" :postalCode="postalCodes" :city="city"
+      <all-deliveries-map-v1 :socketEvent="socketEventTimestamp" :orders="list" v-if="date" :driver="driver"
+        :postalCode="postalCodes" :date="date" :city="city"
         :dateFilter="`?createdAt[gte]=${date.start}&createdAt[lte]=${date.end}`" :updateMapContent="updateMapContent"
         @openChat="openChat" @openOrder="openOrder" :showDriver="date.showDriver" @driversList="afterDriversList" />
       <div class="col-12">
@@ -84,10 +86,6 @@
                 item?.driver?.isOnline ? "Online" : "Offline"
               }}</span>
             </template>
-            <!-- <template #[`item.createdAt`]="{ item }">
-              {{ new Date(item.createdAt).toDateString("ca") }} <br />
-              {{ $timeAgo.format(new Date(item.createdAt)) }}
-            </template> -->
             <template #[`item.orderQuantity`]="{ item }">
               {{ item.orderQuantity }} gm
             </template>
@@ -101,9 +99,6 @@
                   "To be calculate" }}
               </div>
             </template>
-            <!-- <template #[`item.driverName`]="{ item }">
-              {{ item.driver?.fullName }}
-            </template> -->
             <template #[`item.actions`]="{ item }">
               <div class="list-actions">
                 <nuxt-link :to="'/orders/details/' + item._id" class="di-opener list-action-1" title="View"><i
@@ -162,6 +157,7 @@
 import LazyHydrate from "vue-lazy-hydration";
 import moment from 'moment';
 import { getPriority } from "~/utils/utils";
+import EventCompiler from "~/components/EventCompiler.vue";
 
 export default {
   layout: "dashboard",
@@ -184,6 +180,7 @@ export default {
       script: [],
     };
   },
+
   data() {
     return {
       updateMapContent: 1,
@@ -197,8 +194,8 @@ export default {
       ],
       querySwitch: 0,
       driversList: [],
+      socketEventTimestamp: 0,
       query: "",
-      loading: false,
       search: "",
       loading: false,
       pageCount: 0,
@@ -350,23 +347,35 @@ export default {
       this.getData();
     },
   },
+  computed: {
+    socketIsConnected() {
+      return this.$store.state.socket.isEnabled;
+    },
+  },
   methods: {
+    handleSocketEvent(data) {
+      console.log("handleSocketEvent");
+      if (data.type === "order") {
+        this.getData();
+        this.socketEventTimestamp = Date.now();
+      }
+    },
     afterSelectDriverFilter(e) {
       // Reset all filters first
-      this.city = undefined;
-      this.driver = undefined;
-      this.postalCodes = undefined;
 
       // If a value is provided, set the appropriate filter
       if (e?.value) {
         if (e?.type === "City") {
+          this.city = undefined;
           this.afterSelectCity(e.value === "" ? null : e.value);
-        }
-        else if (e?.type.toLowerCase().includes("Driver")) {
-          this.afterSelectDriver(e.value === "" ? null : e.value);
         }
         else if (e?.type === "Postal Code") {
           this.afterSelectPostalCode(e.value === "" ? null : e.value);
+          this.postalCodes = undefined;
+        }
+        else if (e?.type2 === "driver") {
+          this.driver = undefined;
+          this.afterSelectDriver(e.value === "" ? null : e.value);
         }
       }
 
@@ -374,7 +383,6 @@ export default {
       this.getData();
     },
     afterDriversList(drivers) {
-      console.log(drivers.filter((driver) => driver.order !== null).map((driver) => driver.driver));
       this.driversList = drivers.filter((driver) => driver.order !== null).map((driver) => driver.driver);
     },
     formatTime(time) {
@@ -401,12 +409,10 @@ export default {
       this.getData();
     },
     afterSelectCity(e) {
-      console.log(e)
       this.city = e;
       this.getData();
     },
     afterSelectDriver(e) {
-      console.log(e)
       this.driver = e?._id ? e._id : e;
       this.getData();
     },
@@ -415,24 +421,23 @@ export default {
       this.getData();
     },
     afterSelectPostalCode(e) {
-      console.log(e)
       this.postalCodes = e;
       this.getData();
     },
     async getData() {
+      if (this.loading) return;
       this.list = [];
       this.loading = true;
-      let url = `/api/v1/order?rollover=true&page=1&limit=${this.limit}&deleted=false${this.orderStatusQuery}&createdAt[gte]=${this.date.start}&createdAt[lte]=${this.date.end}`;
+      let url = `/api/v1/order?page=1&limit=${this.limit}&deleted=false${this.orderStatusQuery}&createdAt[gte]=${this.date.start}&createdAt[lte]=${this.date.end}&rollover=true`;
       if (this.driver) url += `&driver=${this.driver}`;
       if (this.city) url += `&city=${this.city}`;
-      if (this.postalCodes) url += `&postalCode=${this.postalCodes}`;
+      if (this.postalCodes) url += `&destination=${this.postalCodes}`;
 
       try {
         const response = await this.$axios({
           url,
           method: "get",
         });
-        this.loading = false;
 
         if (response.data.status) {
           this.list = response.data.data.sort((a, b) => {
@@ -442,12 +447,13 @@ export default {
           this.$root.Notification.error(response.data.message);
         }
       } catch (e) {
-        this.loading = false;
         if (e?.response?.data?.message) {
           this.$root.Notification.error(e.response.data.message);
         } else {
           this.$root.Notification.error("An unexpected error occurred.");
         }
+      } finally {
+        this.loading = false;
       }
     },
   },

@@ -52,7 +52,7 @@ export default {
         let url = `/api/v1/order${this.defaultQuery}&orderSequence=true&page=${this.page}&limit=${this.limit}&sort=createdAt&fields=expectedDeliveryTime,destinationLocation,status,destination,order,orderId,address,ETA,ETADuration,ETAValue,createdAt,driverPointHistory`;
         if (this.driver?.length > 0) url += `&driver=${this.driver}`;
         if (this.city?.length > 0) url += `&city=${this.city}`;
-        if (this.postalCode?.length > 0) url += `&postalCode[eq]=${this.postalCode}`;
+        if (this.postalCode?.length > 0) url += `&destination=${this.postalCode}`;
 
         const { data } = await this.$axios({
           url,

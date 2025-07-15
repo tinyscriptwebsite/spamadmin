@@ -17,6 +17,9 @@ export default {
     this.$root.socket.on("create_chat", (msg, cb) => {
       this.$emit("update", { type: "create_chat", data: JSON.parse(msg) });
     });
+    this.$root.socket.on("order", (msg, cb) => {
+      this.$emit("update", { type: "order", data: msg });
+    });
   },
 };
 </script>

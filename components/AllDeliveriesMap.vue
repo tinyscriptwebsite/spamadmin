@@ -1,5 +1,8 @@
 <template>
   <div class="col-12 mb-4">
+    <div v-if="mapLoading">
+      <v-progress-linear indeterminate height="10" class="rounded-xl"></v-progress-linear>
+    </div>
     <div class="card rounded-4 overflow-hidden">
       <div id="map-holder-1" class="map-holder-1 position-relative">
         <div id="map" class="dmap-1 w-100"></div>
@@ -53,6 +56,12 @@
         </div>
       </div>
     </div>
+    <OrderInformation v-if="orderInfo !== null && orderInfo?._id && orderInfo?.orderId" :key="orderInfo?._id"
+      :useSingleDrawer="true" :orderId="orderInfo?._id" :text="orderInfo.orderId" @close="clearOrderInfo"
+      :driversList="driversList" />
+    <!-- :driversList=" [{ _id: orderInfo.driver._id, fullName: orderInfo.driver.fullName }]" -->
+
+
     <v-dialog v-model="dialog" max-width="800">
       <v-card>
         <div class="d-flex align-center justify-space-between">
@@ -61,60 +70,63 @@
             <v-icon>{{ mdiClose }}</v-icon>
           </v-btn>
         </div>
-        <v-list>
-          <v-simple-table>
-            <template v-slot:default>
-              <thead>
-                <tr>
-                  <th class="text-left font-weight-bold">Order</th>
-                  <!-- <th class="text-left font-weight-bold">Distance</th> -->
-                  <th class="text-left font-weight-bold">Duration</th>
-                  <th class="text-left font-weight-bold">Driver</th>
-                  <th class="text-left font-weight-bold">ETA</th>
-                  <!-- <th class="text-left font-weight-bold">Address</th> -->
-                  <th class="text-left font-weight-bold">Destination</th>
-                  <th class="text-left font-weight-bold">Status</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr v-for="item in dialogData" :key="item._id">
-                  <td class="fw-medium">
-                    <nuxt-link :to="`/orders/details/${item._id}`"
-                      class="text-black fw-semibold text-decoration-underline">#{{ item.orderId }}</nuxt-link>
-                  </td>
-                  <!-- <td class="fw-medium text-no-wrap">{{ item.distance }}</td> -->
-                  <td class="fw-medium text-no-wrap">{{ item.ETADuration }}</td>
-                  <td class="fw-medium text-no-wrap">
-                    <nuxt-link :to="`/staffs/drivers/details/${item?.driver?._id}`">
-                      {{ item?.driver?.fullName }}
-                    </nuxt-link>
-                  </td>
-                  <td class="fw-medium text-no-wrap">{{ item.ETAValue }}</td>
-                  <!-- <td class="fw-medium text-no-wrap">{{ item.address }}</td> -->
-                  <td class="fw-medium text-no-wrap">{{ item.destination }}</td>
-                  <td class="fw-medium text-no-wrap">
-                    <span :class="{
-                      'badge badge-red-1': item.status?.includes('CANCELLED'),
-                      'badge badge-yellow-1': item.status?.includes('PROGRESS'),
-                      'badge badge-green-1': item.status?.includes('DELIVERED'),
-                      'badge badge-blue-1': item.status?.includes('PENDING') || item.status?.includes('RESCHEDULE'),
-                    }">
-                      {{ item.status?.replaceAll("_", " ") }}</span>
-                  </td>
-                </tr>
-              </tbody>
-            </template>
-          </v-simple-table>
-        </v-list>
+        <v-simple-table dense class="p-0">
+          <thead>
+            <tr>
+              <th class="text-left font-weight-bold">Order Seq</th>
+              <th class="text-left font-weight-bold">Order</th>
+              <th class="text-left font-weight-bold">Driver</th>
+              <th class="text-left font-weight-bold">Duration</th>
+              <th class="text-left font-weight-bold">ETA</th>
+              <th class="text-left font-weight-bold">Destination</th>
+              <th class="text-left font-weight-bold">Status</th>
+              <th class="text-left font-weight-bold">Details</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="(item) in dialogData" :key="item._id">
+              <td>
+                {{ item.orderSequence }}
+              </td>
+              <td>
+                <nuxt-link :to="`/orders/details/${item._id}`"
+                  class="text-black fw-semibold text-decoration-underline">#{{
+                    item.orderId }}</nuxt-link>
+              </td>
+              <td>
+                <nuxt-link :to="`/staffs/drivers/details/${item.driver._id}`"
+                  class="text-black fw-semibold text-decoration-underline">{{
+                    item.driver.fullName }}</nuxt-link>
+              </td>
+              <td>{{ item.ETADuration }}</td>
+              <td>{{ formatTime(item.expectedDeliveryTime) }}</td>
+              <td>{{ item.destination }}</td>
+              <td class="!w-fit">
+                <span :class="{
+                  'badge badge-red-1': item.status?.includes('CANCELLED'),
+                  'badge badge-yellow-1': item.status?.includes('PROGRESS'),
+                  'badge badge-green-1': item.status?.includes('DELIVERED'),
+                  'badge badge-blue-1': item.status?.includes('PENDING') || item.status?.includes('RESCHEDULE'),
+                }">
+                  {{ item.status?.replaceAll('_', ' ') }}
+                </span>
+              </td>
+              <td class="pa-1">
+                <i @click="showOrderInfo(item)" class="fa-solid fa-up-right-from-square"></i>
+              </td>
+            </tr>
+          </tbody>
+        </v-simple-table>
+        <!-- Accordion End -->
       </v-card>
     </v-dialog>
   </div>
 </template>
 
 <script>
-import grayscaleStyle from "~/utils/mapStyleConfig";
 import { mdiCircleOutline, mdiCheck, mdiPlay, mdiStop, mdiClose } from "@mdi/js";
-import { formatTime } from "~/utils/utils";
+import { CustomMarker, formatTime, getPriority, getStatusColor, iconSelector } from "~/utils/utils";
+import OrderInformation from "./OrderInformation.vue";
 
 export default {
   props: {
@@ -154,12 +166,14 @@ export default {
       showMarkerInfoInDialog: undefined,
       dialogData: undefined,
       dialog: false,
+      mapLoading: false,
       mdiPlay,
       mdiStop,
       mdiCircleOutline,
       mdiCheck,
       showOnlineMarkers: true,
-      showOfflineMarkers: true,
+      showOfflineMarkers: false,
+      orderInfo: null,
       receivePoints: false,
       enableTrafficLayer: false,
       enableDirections: true,
@@ -189,11 +203,9 @@ export default {
       onlineTotal: undefined,
       offlineTotal: undefined,
       drivers: [],
+      driversList: [],
+      once: true
     };
-  },
-  mounted() {
-
-    this.toggleOnlineMarkers(true)
   },
   watch: {
     showMarkerInfoInDialog(newVal) {
@@ -201,12 +213,51 @@ export default {
         let x = this.markers.get(newVal);
         if (x) {
           this.dialogData = x.items.sort((a, b) => a.order - b.order);
+          if (!this.dialogData || !Array.isArray(this.dialogData)) return [];
+
+          const groups = {};
+
+          for (const item of this.dialogData) {
+            const driverName = item.driver?.fullName || 'Unassigned Driver';
+
+            if (!groups[driverName]) {
+              groups[driverName] = [];
+            }
+            groups[driverName].push(item);
+          }
+          const data = Object.keys(groups).map(driverName => {
+            return {
+              driverName,
+              orders: groups[driverName].sort((a, b) => {
+                const timeA = a.ETAValue
+                const timeB = b.ETAValue
+                return timeA - timeB;
+              }).sort((a, b) => {
+                return getPriority(a.status) - getPriority(b.status);
+              })
+
+
+            }
+          })
+          const list = []
+          for (const item of data) {
+            if (item.orders.length > 0) {
+              list.push(...item.orders)
+            }
+          }
+          this.dialogData = list;
           this.dialog = true;
         }
       }
       setTimeout(() => {
         this.showMarkerInfoInDialog = undefined;
       }, 200);
+    },
+    drivers(newVal) {
+      if (this.once) {
+        this.$emit("driversList", this.drivers);
+        this.once = false
+      } else return;
     },
     enableTrafficLayer(newVal) {
       if (newVal) {
@@ -233,25 +284,37 @@ export default {
           this.updateMap(true);
         }, this.updateMarkerEachTime);
         this.$store.commit("pool/interval", interval);
-      }, 100);
+      }, 1000);
     },
     updateMapContent(newVal) {
-      this.updateMap();
+      this.updateMap(false);
     },
     dateFilter(newVal) {
       this.clearMarkers("dateFilter");
     },
-    driver(newVal) {
-      this.clearMarkers("Driver");
-      this.showOfflineMarkers = true;
-      this.showOnlineMarkers = true;
-      this.renderMarkerControllers += 1;
-      this.getData();
-      this.loadGoogleMaps()
-      this.loadMapData();
-      this.updateMap();
-    },
+    async driver() {
+      try {
+        this.mapLoading = true; // Show loader
+        // 2. Then fetch new data
+        if (!this.map) {
+          await this.loadGoogleMaps();
+        }
+
+        await this.loadMapData();
+        // 3. Initialize map if not already done
+
+        this.showOfflineMarkers = true;
+        this.showOnlineMarkers = true;
+        this.renderMarkerControllers += 1;
+      } catch (error) {
+        console.error("Error updating driver:", error);
+      } finally {
+        this.mapLoading = false;
+      }
+    }
+    ,
     city(newVal) {
+      console.log(newVal);
       this.clearMarkers("city");
       if (this.cityPolygon) {
         this.cityPolygon.setMap(null);
@@ -268,6 +331,25 @@ export default {
       }
       if (newVal && newVal?.length) this.drawPostalCodeArea(newVal);
     },
+    total(newVal, oldVal) {
+      // If keys changed in length, something is added or removed
+      const newKeys = Object.keys(newVal || {});
+      const oldKeys = Object.keys(oldVal || {});
+
+      if (newKeys.length !== oldKeys.length) {
+        this.reloadOrderPoints();
+        return;
+      }
+
+      // If any status count changed, reload
+      for (const key of newKeys) {
+        if (newVal[key] !== oldVal[key]) {
+          this.reloadOrderPoints();
+          return;
+        }
+      }
+    },
+
   },
   computed: {
     getInterval() {
@@ -278,6 +360,24 @@ export default {
     this.loadGoogleMaps();
   },
   methods: {
+    reloadOrderPoints() {
+      this.receivePoints = false;
+      this.$nextTick(() => {
+        this.receivePoints = true;
+      });
+
+      // Also update the map data
+      this.loadMapData();
+    },
+    showOrderInfo(item) {
+      console.log("item", item);
+      this.orderInfo = item
+      this.dialogData = null
+      this.dialog = false
+    },
+    clearOrderInfo() {
+      this.orderInfo = null;
+    },
     async afterCompleteDrawMarkersInMap(e) {
       this.receivePoints = false;
       await this.loadMapData();
@@ -332,10 +432,10 @@ export default {
           lat: point.destinationLocation.coordinates[1],
           lng: point.destinationLocation.coordinates[0],
         };
+
         if (!pointOnMap) {
-          const infoWindow = new google.maps.InfoWindow({
-            content: newContent,
-          });
+          const infoWindow = new google.maps.InfoWindow({ content: newContent });
+
           const end = new google.maps.Marker({
             position: latLng,
             map: this.map,
@@ -346,6 +446,7 @@ export default {
             },
           });
           this.updateMarkerColor(point.status, end);
+
           end.addListener("mouseover", () => {
             if (this.activeInfoWindow) {
               this.activeInfoWindow.close();
@@ -353,15 +454,16 @@ export default {
             infoWindow.open(this.map, end);
             this.activeInfoWindow = infoWindow;
           });
+
           end.addListener("click", () => {
             this.showMarkerInfoInDialog = pointKey;
           });
+
           end.addListener("mouseout", () => {
-            // Close only if not hovering over the popup
             setTimeout(() => {
               if (infoWindow.getMap()) {
                 const popupElement = document.querySelector(".gm-style-iw");
-                const backdropOpen = document.querySelector(".backdrop"); // Check if slider/backdrop is open
+                const backdropOpen = document.querySelector(".backdrop");
                 if (!popupElement || (!popupElement.matches(":hover") && !backdropOpen)) {
                   infoWindow.close();
                   this.activeInfoWindow = null;
@@ -369,59 +471,63 @@ export default {
               }
             }, 3000);
           });
+
           google.maps.event.addListener(infoWindow, "domready", () => {
             const popupElement = document.querySelector(".gm-style-iw");
-
             if (popupElement) {
-              // Prevent popup from closing while hovered
               popupElement.addEventListener("mouseenter", () => {
                 if (this.activeInfoWindow === infoWindow) {
-                  infoWindow.open(this.map, end); // Keep popup open
+                  infoWindow.open(this.map, end);
                 }
               });
-
               popupElement.addEventListener("mouseleave", () => {
-                // Do not close if slider/backdrop is open
                 const backdropOpen = document.querySelector(".backdrop");
                 if (!backdropOpen) {
                   infoWindow.close();
                   this.activeInfoWindow = null;
                 }
               });
-              // Allow clicks on popup elements to work
               popupElement.addEventListener("click", (event) => {
-                event.stopPropagation(); // Ensure the map doesn't handle the click
+                event.stopPropagation();
               });
             }
           });
 
-          // Add event to close popup when clicking elsewhere
           google.maps.event.addListener(this.map, "click", () => {
             if (this.activeInfoWindow) {
-              infoWindow.close();
+              this.activeInfoWindow.close();
               this.activeInfoWindow = null;
             }
           });
+          const customLabelMarker = new CustomMarker(latLng, point, this.map);
           this.markers.set(pointKey, {
             marker: end,
-            infoWindow: infoWindow,
+            infoWindow,
             type: "point",
             status: point.status,
             items: [point],
+            customLabelMarker,
           });
+
         } else {
+          // Update items array and content
           this.updateOrAddItem(pointOnMap.items, point);
           pointOnMap.infoWindow.setContent(newContent);
           this.updateMarkerColor(point.status, pointOnMap.marker);
-          if (pointOnMap.items.length > 1)
-            pointOnMap.marker.setLabel({
-              text: `+${pointOnMap.items.length - 1}`,
-              color: this.whiteColor,
-            });
+          // Remove previous custom HTML marker
+          if (pointOnMap.customLabelMarker) {
+            pointOnMap.customLabelMarker.onRemove();
+            pointOnMap.customLabelMarker.remove();
+          }
+          // Add new custom marker
+          pointOnMap.customLabelMarker = new CustomMarker(latLng, pointOnMap.items, this.map);
         }
-        this.drawPathOnMap(point._id, point.status, point.driverPointHistory);
+
+        // Path drawing (unchanged)
+        if (new Date(point.createdAt).getDate() !== new Date().getDate()) {
+          this.drawPathOnMap(point._id, point.status, point.driverPointHistory);
+        }
       });
-      this.toggleOnlineMarkers(true)
     },
     drawPostalCodeArea(areaCode) {
       this.geocoder.geocode({ address: areaCode }, (results, status) => {
@@ -463,17 +569,18 @@ export default {
         if (status === "OK" && results.length > 0) {
           const result = results[0];
           this.map.setCenter(result.geometry.location);
-          // Handle boundary coordinates for accurate highlight
+
           if (result.geometry.bounds) {
             const ne = result.geometry.bounds.getNorthEast();
             const sw = result.geometry.bounds.getSouthWest();
-            // Request exact geometry boundaries for more accuracy
+
             const coords = [
               { lat: ne.lat(), lng: ne.lng() },
               { lat: ne.lat(), lng: sw.lng() },
               { lat: sw.lat(), lng: sw.lng() },
               { lat: sw.lat(), lng: ne.lng() },
             ];
+
             try {
               this.cityPolygon = new google.maps.Polygon({
                 paths: coords,
@@ -484,7 +591,14 @@ export default {
                 fillOpacity: 0.3,
               });
               this.cityPolygon.setMap(this.map);
-              this.map.fitBounds(this.cityPolygon.getBounds());
+
+              // Manually calculate the bounds
+              const bounds = new google.maps.LatLngBounds();
+              coords.forEach(coord => {
+                bounds.extend(new google.maps.LatLng(coord.lat, coord.lng));
+              });
+
+              this.map.fitBounds(bounds);
               this.map.setZoom(17);
             } catch (error) {
               console.log(error);
@@ -530,11 +644,12 @@ export default {
       return progressBarHTML;
     },
     async getData() {
+      // this.mapLoading = true
       try {
         let url = `/api/v1/dashboard/all-deliveries-map${this.dateFilter}`;
         if (this.driver?.length > 0) url += `&driver=${this.driver}`;
         if (this.city?.length > 0) url += `&city=${this.city}`;
-        if (this.postalCode?.length > 0) url += `&destination[eq]=${this.postalCode}`;
+        if (this.postalCode?.length > 0) url += `&postalCode=${this.postalCode}`;
         const { data } = await this.$axios({
           url,
           method: "get",
@@ -545,11 +660,14 @@ export default {
           this.onlineTotal = data.data.online;
           this.offlineTotal = data.data.offline;
           this.drivers = data.data.drivers;
+          this.driversList = data.data.drivers.filter((driver) => driver.order !== null).map((driver) => driver.driver);
         } else if (data.message) this.$root.Notification.error(data.message);
       } catch (e) {
         if (e?.response?.data?.message)
           this.$root.Notification.error(e?.response?.data?.message);
         else console.error("An unexpected error occurred. Map: " + e);
+      } finally {
+        // this.mapLoading = false
       }
     },
     loadGoogleMaps() {
@@ -561,7 +679,7 @@ export default {
             this.initMap();
             clearInterval(intervalId);
           }
-        }, 100);
+        }, 1000);
       }
     },
     pointBoxInformation(body) {
@@ -628,8 +746,6 @@ export default {
 
         if (mapHasRoute) {
           mapHasRoute.infoWindow.setContent(infoContent);
-          existingDirection.directionsRenderer.setMap(null);
-          existingDirection.marker?.setMap(null);
           this.updateDirectionColor(
             driver?.activeDriverOrder?.status || 'NO_ORDER',
             mapHasRoute.directionsRenderer
@@ -652,7 +768,7 @@ export default {
           );
           directionsRenderer.setDirections(response);
 
-          var end;
+          var end
           let destinationMarkerInfo = this.markers.get(
             `p_${driver.activeDriverOrder?.destinationLocation.coordinates[1]}_${driver.activeDriverOrder.destinationLocation.coordinates[0]}`
           );
@@ -669,8 +785,7 @@ export default {
             });
           }
           this.updateMarkerColor(driver?.activeDriverOrder?.status, end);
-
-          this.directions.set(driver.directionKey, {
+          this.directions.set(routeKey, {
             directionsRenderer,
             marker: end,
             infoWindow: infoWindow,
@@ -756,21 +871,46 @@ export default {
       this.map = new google.maps.Map(document.getElementById("map"), {
         center: this.center,
         zoom: 9,
-        styles: grayscaleStyle,
+        styles: [// Hide city names
+          {
+            featureType: "administrative.locality",
+            elementType: "labels.text",
+            stylers: [{ visibility: "off" }]
+          },
+          // Hide Transit (bus, train stations)
+          {
+            featureType: "transit",
+            elementType: "all",
+            stylers: [{ visibility: "off" }]
+          },
+          // Optional: Hide road labels
+          {
+            featureType: "road",
+            elementType: "labels",
+            stylers: [{ visibility: "off" }]
+          },
+          // Optional: Hide water labels
+          {
+            featureType: "water",
+            elementType: "labels",
+            stylers: [{ visibility: "off" }]
+          }
+        ],
         zoomControl: true,
         fullscreenControl: true,
       });
       this.geocoder = new google.maps.Geocoder();
-      // this.map.setCenter(newVal);
       this.bounds = new google.maps.LatLngBounds();
       this.directionsService = new google.maps.DirectionsService();
-
       this.receivePoints = true;
+      setTimeout(() =>
+        this.toggleOnlineMarkers(true)
+        , 1500);
     },
     async loadMapData() {
-      this.updateMap(false);
-      let interval = setInterval(() => {
-        this.updateMap(true);
+      await this.updateMap(true);
+      let interval = setInterval(async () => {
+        await this.updateMap(true);
       }, this.updateMarkerEachTime);
       this.$store.commit("pool/interval", interval);
     },
@@ -784,39 +924,50 @@ export default {
       this.showOnlineMarkers = onlineIsActive;
       let bounds = new google.maps.LatLngBounds();
       let useBounds = false;
+
       this.markers.forEach((markerInfo) => {
-        if (markerInfo.type === "driver" && (this.driver === "" || this.driver === null || this.driver === undefined)) {
+        // Skip if not a driver marker
+        if (markerInfo.type !== "driver") return;
+
+        const isDriverSpecific = this.driver && this.driver !== "" && this.driver !== null;
+        const isTargetDriver = isDriverSpecific && markerInfo.driver._id === this.driver;
+
+        // Show/hide logic
+        if (isDriverSpecific) {
+          // For specific driver view
+          if (onlineIsActive && markerInfo.isOnline && isTargetDriver) {
+            markerInfo.marker.setMap(this.map);
+            bounds.extend(markerInfo.marker.getPosition());
+            useBounds = true;
+          } else if (!onlineIsActive && markerInfo.isOnline) {
+            markerInfo.marker.setMap(null);
+          }
+        } else {
+          // For all drivers view (default)
           if (onlineIsActive) {
+            // Show online markers
             if (markerInfo.isOnline) {
               markerInfo.marker.setMap(this.map);
-              bounds.extend({
-                lat: markerInfo.marker.getPosition().lat(),
-                lng: markerInfo.marker.getPosition().lng(),
-              });
-              if (!useBounds) useBounds = true;
+              bounds.extend(markerInfo.marker.getPosition());
+              useBounds = true;
             }
           } else {
-            if (markerInfo.isOnline) markerInfo.marker.setMap(null);
-          }
-        } else if (markerInfo.type === "driver" && this.driver !== "" && this.driver !== null && this.driver !== undefined) {
-          if (onlineIsActive) {
-            if (markerInfo.isOnline && markerInfo.driver._id === this.driver) {
-              markerInfo.marker.setMap(this.map);
-              bounds.extend({
-                lat: markerInfo.marker.getPosition().lat(),
-                lng: markerInfo.marker.getPosition().lng(),
-              });
-              if (!useBounds) useBounds = true;
+            // Hide online markers
+            if (markerInfo.isOnline) {
+              markerInfo.marker.setMap(null);
             }
-          } else {
-            if (markerInfo.isOnline) markerInfo.marker.setMap(null);
           }
         }
       });
+
       if (useBounds) this.map.fitBounds(bounds);
     },
     toggleOfflineMarkers(offlineIsActive) {
       this.showOfflineMarkers = offlineIsActive;
+      if (!offlineIsActive) {
+        this.toggleOnlineMarkers(true);
+        this.showOnlineMarkers = true
+      }
       let bounds = new google.maps.LatLngBounds();
       let useBounds = false;
       this.markers.forEach((markerInfo) => {
@@ -838,17 +989,14 @@ export default {
       if (useBounds) this.map.fitBounds(bounds);
     },
     createInfoWindow(driver, total, order) {
-      // Calculate progress percentage if order is in progress
       let progressPercentage = 0;
       let progressBarContent = "";
       let progressBarActivity = "";
       let etaDisplay = "";
 
       if (order) {
-        // Format the expected delivery time
         etaDisplay = this.formatTime(order?.expectedDeliveryTime);
 
-        let progressPercentage = 0
         if (
           order?.status?.includes("IN_PROGRESS") &&
           order.deliveryStarted &&
@@ -858,111 +1006,91 @@ export default {
           const totalMinutes = Math.floor(order.ETAValue / 60);
           const remainingMinutes = order.remainingMinutes || 0;
           const elapsedMinutes = totalMinutes - remainingMinutes;
-          // Avoid divide-by-zero
-          progressPercentage = totalMinutes > 0
-            ? Math.min(Math.max((elapsedMinutes / totalMinutes) * 100, 0), 100)
-            : 0;
+
+          progressPercentage =
+            totalMinutes > 0
+              ? Math.min(Math.max((elapsedMinutes / totalMinutes) * 100, 0), 100)
+              : 0;
         }
 
-        // Set progress bar content based on status
         if (order?.status?.includes("DELIVERED")) {
-          progressBarContent = `<div class="progress-bar rounded-4 bg-green-1" style = "width: 100%"></div> `;
-          progressBarActivity = `<p class="order-status-text-2 text-green-1"> ${order?.status}</p> `;
-        } else if (order?.status?.includes("PENDING") || order?.status.includes("RESCHEDULE")) {
-          progressBarContent = `<div class="progress-bar rounded-4 bg-blue-1" style = "width: 0%"></div> `;
-          progressBarActivity = `<p class="order-status-text-2 text-blue-1"> ${order?.status}</p> `;
+          progressBarContent = `<div class="progress-bar rounded-4 bg-green-1" style="width: 100%"></div>`;
+          progressBarActivity = `<p class="order-status-text-2 text-green-1">${order?.status}</p>`;
+        } else if (
+          order?.status?.includes("PENDING") ||
+          order?.status?.includes("RESCHEDULE")
+        ) {
+          progressBarContent = `<div class="progress-bar rounded-4 bg-blue-1" style="width: 0%"></div>`;
+          progressBarActivity = `<p class="order-status-text-2 text-blue-1">${order?.status}</p>`;
         } else if (order?.status?.includes("IN_PROGRESS")) {
-          progressBarContent = `<div class="progress-bar rounded-4 bg-orange-1" style = "width: ${progressPercentage}%"></div> `;
-          progressBarActivity = `<p class="order-status-text-2 text-orange-1"> ${order?.status}</p> `;
-
-          // Add time remaining display for in-progress orders
-          if (order.expectedDeliveryTime) {
-            const now = new Date();
-            const expectedTime = new Date(order.expectedDeliveryTime);
-            const timeRemaining = expectedTime - now;
-
-            if (timeRemaining > 0) {
-              const hours = Math.floor(timeRemaining / (1000 * 60 * 60));
-              const minutes = Math.floor((timeRemaining % (1000 * 60 * 60)) / (1000 * 60));
-              etaDisplay = `${hours}h ${minutes}m remaining`;
-            }
-          }
+          progressBarContent = `<div class="progress-bar rounded-4 bg-orange-1" style="width: ${progressPercentage}%"></div>`;
+          progressBarActivity = `<p class="order-status-text-2 text-orange-1">${order?.status}</p>`;
         } else if (order?.status?.includes("CANCELLED")) {
-          progressBarContent = `<div class="progress-bar rounded-4 bg-red-1" style = "width: 100%"></div> `;
-          progressBarActivity = `<p class="order-status-text-2 text-red-1"> ${order?.status}</p> `;
+          progressBarContent = `<div class="progress-bar rounded-4 bg-red-1" style="width: 100%"></div>`;
+          progressBarActivity = `<p class="order-status-text-2 text-red-1">${order?.status}</p>`;
         }
       }
 
-      // Rest of your existing code for progress bar line and info content
+      // Progress bar line content
       let progressBarLineContent = this.createProgressBar([
-        {
-          class: "bg-blue-1 fw-medium",
-          value: total?.pending || 0,
-        },
-        {
-          class: "bg-orange-1 fw-medium",
-          value: total?.inProgress || 0,
-        },
-        {
-          class: "bg-green-1 fw-medium",
-          value: total?.delivered || 0,
-        },
-        {
-          class: "bg-red-1 fw-medium",
-          value: total?.cancelled || 0,
-        },
+        { class: "bg-blue-1 fw-medium", value: total?.pending || 0 },
+        { class: "bg-orange-1 fw-medium", value: total?.inProgress || 0 },
+        { class: "bg-green-1 fw-medium", value: total?.delivered || 0 },
+        { class: "bg-red-1 fw-medium", value: total?.cancelled || 0 },
       ]);
 
+      // Constructing infoContent
       let infoContent = `
-          <div class="map-popup">
-            <div class="map-pop-header">
-              <div class="map-pop-header-left">
-                <div class="map-pop-dp-holder">
-                  <img src="${driver?.avatar
+    <div class="map-popup">
+      <div class="map-pop-header">
+        <div class="map-pop-header-left">
+          <div class="map-pop-dp-holder">
+            <img src="${driver?.avatar
           ? `http://api.spamadmin.cloud/files/${driver?.avatar}`
-          : "/images/user-placeholder.webp"
-        }" width="40" height="40" alt="${driver?.fullName
-        }" class="object-fit-cover w-100 h-100">
-                </div>
-                <div class="map-pop-cntnt-holder">
-                  <span class="badge badge-${(driver?.isOnline
-          ? "Online"
-          : "Offline"
-        ).toLowerCase()}-1">${driver?.isOnline ? "Online" : "Offline"
-        }</span>
-                <p class="map-pop-text-1">${driver?.fullName}</p>
-              </div>
-            </div>`;
+          : "/images/user-placeholder.webp"}"
+              width="40" height="40" alt="${driver?.fullName}" class="object-fit-cover w-100 h-100">
+          </div>
+          <div class="map-pop-cntnt-holder">
+            <span class="badge badge-${driver?.isOnline ? "online-1" : "offline-1"}">
+              ${driver?.isOnline ? "Online" : "Offline"}
+            </span>
+            <p class="map-pop-text-1">${driver?.fullName}</p>
+          </div>
+        </div>`;
 
       if (order) {
         infoContent += `
-              <div class="map-pop-header-right">
-        <a class="map-pop-link-1" id="view-order" title="View Order Details">
-          <i class="fa-solid fa-up-right-from-square"></i>
-        </a>
-        <a class="text-link-2" title="Chat with Driver" id="view-chat">
-          <img src="/images/chat-icon.png" width="18" height="18" alt="Chat" class="object-fit-cover w-100 h-100">
-        </a>
-      </div> `;
+        <div class="map-pop-header-right">
+          <a class="map-pop-link-1" id="view-order" title="View Order Details">
+            <i class="fa-solid fa-up-right-from-square"></i>
+          </a>
+          <a class="text-link-2" title="Chat with Driver" id="view-chat">
+            <img src="/images/chat-icon.png" width="18" height="18" alt="Chat" class="object-fit-cover w-100 h-100">
+          </a>
+        </div>`;
       }
 
-      infoContent += `</div> `;
+      infoContent += `</div > `; // Close map-pop-header
       if (order) {
+        let content = ""
+        if (order.status.includes("PENDING")) content = "ETA: " + formatTime(order.expectedDeliveryTime)
+        else if (order.status.includes("PROGRESS")) content = order.remainingMinutes + " minutes left"
+        else if (order.status.includes("DELIVERED")) content = formatTime(order.deliveryStarted)
         infoContent += `
-          <div class="map-pop-body my-2">
+          <div div class="map-pop-body my-2" >
         <div class="order-status-bar d-flex justify-content-between">
-          <p class="order-status-text-1">${etaDisplay}</p>
+          <p class="order-status-text-1">${content}</p>
           ${progressBarActivity}
         </div>
         <div class="progress rounded-4 mt-1" role="progressbar" aria-label="Delivery Progress" style="height: 8px">
           ${progressBarContent}
         </div>
-        <p class="order-status-text-1 opacity-75 mt-1">${order?.destination}-#${order?.orderId}</p>
-      </div> `;
+        <p class="order-status-text-1 opacity-75 mt-1">${order?.destination} - #${order?.orderId}</p>
+      </div > `;
       }
 
       infoContent += `
-          <div class="map-pop-footer py-2 border-top">
+          <div class="map-pop-footer py-2 border-top" >
       <p class="map-pop-text-2">
         <img src="/images/solar_box-linear.svg" width="18" alt="Orders" class="me-1">
         Total Orders (${total?.total || 0})
@@ -984,251 +1112,20 @@ export default {
           <span class="d-inline me-1 bg-red-1" style="width:6px; height:6px; border-radius: 100%"></span> Canceled
         </p>
       </div>
-    </div>
-  </div> `;
+    </div >
+  </div > `;
 
       return infoContent;
-    },
-    iconSelector(status, bearing) {
-      if (status) {
-        if (status?.includes("IN_PROGRESS")) return `<svg width = "50" height = "50" viewBox = "0 0 39 39" fill = "none" xmlns = "http://www.w3.org/2000/svg">
-          <g transform="rotate(${bearing}, 15, 20)">
-            <path d="M22.8391 7.64011C22.6949 6.69824 21.8475 5.9092 20.6769 5.63486C19.3501 5.32385 17.3934 5 14.9994 5C12.6053 5 10.6486 5.32385 9.32178 5.63486C8.1512 5.9092 7.30382 6.69824 7.15962 7.64011C6.86972 9.53436 6.43066 13.1765 6.43066 17.858C6.43066 23.1671 7.17359 29.7211 7.53055 32.5637C7.64015 33.4364 8.49032 34.1449 9.60589 34.2876C10.9097 34.4544 12.8011 34.6293 14.9992 34.6293C17.197 34.6293 19.0886 34.4543 20.3924 34.2876C21.5078 34.1449 22.3581 33.4362 22.4678 32.5637C22.8247 29.7209 23.5676 23.1671 23.5676 17.858C23.5679 13.1763 23.1288 9.53419 22.8391 7.64011Z" fill="#FFA400" />
-            <path d="M22.5857 8.03508C22.4462 7.1237 21.6264 6.36034 20.4936 6.09483C19.2098 5.79398 17.3167 5.48047 15.0002 5.48047C12.6837 5.48047 10.7906 5.79382 9.5068 6.09483C8.37403 6.36034 7.55417 7.1237 7.4147 8.03508C7.13424 9.86782 8.5941 12.5298 8.5941 17.0596C8.5941 22.1967 8.8666 26.3975 9.21195 29.148C9.3179 29.9924 8.70262 33.6805 9.78188 33.8185C11.0434 33.9799 12.8735 34.1492 15.0002 34.1492C17.1269 34.1492 18.957 33.9799 20.2185 33.8185C21.2978 33.6805 20.6823 29.9924 20.7885 29.148C21.1338 26.3974 21.4063 22.1965 21.4063 17.0596C21.4063 12.5298 22.866 9.86782 22.5857 8.03508Z" fill="#FFE04A" />
-            <path d="M6.79182 14.5034C6.79182 14.5034 5.58985 14.5293 5.05474 15.0789C4.91376 15.2238 5.06334 15.4291 5.29565 15.4078L6.79182 15.2705V14.5034Z" fill="#FFA400" />
-            <path d="M11.7034 5.38818C10.7742 5.50719 9.97236 5.66236 9.32249 5.81453C8.8426 5.92704 8.41838 6.12704 8.07324 6.38772C8.09645 6.45373 8.15577 6.51607 8.23872 6.5399C8.41838 6.59174 8.61566 6.52706 8.78888 6.46356C9.70588 6.12788 10.6229 5.7922 11.5399 5.45652C11.5945 5.43669 11.6512 5.41435 11.7034 5.38818Z" fill="#E9E8D8" />
-            <path d="M23.208 14.5034C23.208 14.5034 24.41 14.5293 24.9453 15.0789C25.0863 15.2238 24.9367 15.4291 24.7044 15.4078L23.2082 15.2705L23.208 14.5034Z" fill="#FFA400" />
-            <path d="M18.2969 5.38818C19.2261 5.50719 20.0279 5.66236 20.6778 5.81453C21.1577 5.92704 21.5819 6.12704 21.9271 6.38772C21.9038 6.45373 21.8445 6.51607 21.7616 6.5399C21.5819 6.59174 21.3846 6.52706 21.2114 6.46356C20.2944 6.12788 19.3774 5.7922 18.4604 5.45652C18.4058 5.43669 18.3491 5.41435 18.2969 5.38818Z" fill="#E9E8D8" />
-            <path d="M9.21191 29.1479V33.4376C9.21191 33.7861 9.53921 34.0812 9.98278 34.1362C11.7527 34.3555 15 34.39 15 34.39C15 34.39 18.2472 34.3555 20.0171 34.1362C20.4609 34.0812 20.788 33.786 20.788 33.4376V29.1479H9.21191Z" fill="#45474A" />
-            <path d="M15.0003 8.47412C10.3964 8.47412 7.77051 10.6704 7.77051 10.6704L8.59424 17.0595C8.59424 17.0595 11.3663 15.8716 15.0003 15.8716C18.6344 15.8716 21.4065 17.0595 21.4065 17.0595L22.2302 10.6704C22.2302 10.6704 19.6043 8.47412 15.0003 8.47412Z" fill="#45474A" />
-            <path d="M8.1411 28.0842C8.12542 26.5401 8.10629 24.7832 8.08458 23.1473C7.66466 22.9835 7.23549 22.833 6.80762 22.6812C6.865 24.6519 7.07152 26.5185 7.3077 28.0844H8.1411V28.0842Z" fill="#45474A" />
-            <path d="M7.37988 28.5437C7.75919 30.9124 8.18255 32.4843 8.18255 32.4843C8.18255 32.4843 8.1688 30.7781 8.14645 28.5146C7.89114 28.5278 7.63562 28.5372 7.37988 28.5437Z" fill="#45474A" />
-            <path d="M8.07648 22.5001C8.04575 20.2748 8.01094 18.3723 7.97612 17.6986C7.87318 15.702 7.15239 12.188 7.15239 12.188C7.15239 12.188 6.79199 15.8988 6.79199 21.6119C6.79199 21.6199 6.79199 21.6279 6.79199 21.6359C7.20354 21.9382 7.63335 22.2254 8.07648 22.5001Z" fill="#45474A" />
-            <path d="M21.8584 28.0842C21.8741 26.5401 21.8932 24.7832 21.9149 23.1473C22.3348 22.9835 22.764 22.833 23.1919 22.6812C23.1345 24.6519 22.928 26.5185 22.6918 28.0844H21.8584V28.0842Z" fill="#45474A" />
-            <path d="M22.6201 28.5437C22.2407 30.9124 21.8174 32.4843 21.8174 32.4843C21.8174 32.4843 21.8311 30.7781 21.8537 28.5146C22.1088 28.5278 22.3643 28.5372 22.6201 28.5437Z" fill="#45474A" />
-            <path d="M21.9238 22.5001C21.9546 20.2748 21.9894 18.3723 22.0242 17.6986C22.1271 15.702 22.8479 12.188 22.8479 12.188C22.8479 12.188 23.2083 15.8988 23.2083 21.6119C23.2083 21.6199 23.2083 21.6279 23.2083 21.6359C22.7968 21.9382 22.367 22.2254 21.9238 22.5001Z" fill="#45474A" />
-          </g>
-</svg>
-          `;
-        else if (status?.includes("CANCELLED")) return `<svg width = "50" height = "50" viewBox = "0 0 39 39" fill = "none" xmlns = "http://www.w3.org/2000/svg">
-          <g transform="rotate(${bearing}, 15, 20)">
-            <path
-              d="M22.8391 7.64011C22.6949 6.69824 21.8475 5.9092 20.6769 5.63486C19.3501 5.32385 17.3934 5 14.9994 5C12.6053 5 10.6486 5.32385 9.32178 5.63486C8.1512 5.9092 7.30382 6.69824 7.15962 7.64011C6.86972 9.53436 6.43066 13.1765 6.43066 17.858C6.43066 23.1671 7.17359 29.7211 7.53055 32.5637C7.64015 33.4364 8.49032 34.1449 9.60589 34.2876C10.9097 34.4544 12.8011 34.6293 14.9992 34.6293C17.197 34.6293 19.0886 34.4543 20.3924 34.2876C21.5078 34.1449 22.3581 33.4362 22.4678 32.5637C22.8247 29.7209 23.5676 23.1671 23.5676 17.858C23.5679 13.1763 23.1288 9.53419 22.8391 7.64011Z"
-              fill="#d32d2d" />
-            <path
-              d="M22.5857 8.03508C22.4462 7.1237 21.6264 6.36034 20.4936 6.09483C19.2098 5.79398 17.3167 5.48047 15.0002 5.48047C12.6837 5.48047 10.7906 5.79382 9.5068 6.09483C8.37403 6.36034 7.55417 7.1237 7.4147 8.03508C7.13424 9.86782 8.5941 12.5298 8.5941 17.0596C8.5941 22.1967 8.8666 26.3975 9.21195 29.148C9.3179 29.9924 8.70262 33.6805 9.78188 33.8185C11.0434 33.9799 12.8735 34.1492 15.0002 34.1492C17.1269 34.1492 18.957 33.9799 20.2185 33.8185C21.2978 33.6805 20.6823 29.9924 20.7885 29.148C21.1338 26.3974 21.4063 22.1965 21.4063 17.0596C21.4063 12.5298 22.866 9.86782 22.5857 8.03508Z"
-              fill="#e85454" />
-            <path
-              d="M6.79182 14.5034C6.79182 14.5034 5.58985 14.5293 5.05474 15.0789C4.91376 15.2238 5.06334 15.4291 5.29565 15.4078L6.79182 15.2705V14.5034Z"
-              fill="#d32d2d" />
-            <path
-              d="M11.7034 5.38818C10.7742 5.50719 9.97236 5.66236 9.32249 5.81453C8.8426 5.92704 8.41838 6.12704 8.07324 6.38772C8.09645 6.45373 8.15577 6.51607 8.23872 6.5399C8.41838 6.59174 8.61566 6.52706 8.78888 6.46356C9.70588 6.12788 10.6229 5.7922 11.5399 5.45652C11.5945 5.43669 11.6512 5.41435 11.7034 5.38818Z"
-              fill="#E9E8D8" />
-            <path
-              d="M23.208 14.5034C23.208 14.5034 24.41 14.5293 24.9453 15.0789C25.0863 15.2238 24.9367 15.4291 24.7044 15.4078L23.2082 15.2705L23.208 14.5034Z"
-              fill="#d32d2d" />
-            <path
-              d="M18.2969 5.38818C19.2261 5.50719 20.0279 5.66236 20.6778 5.81453C21.1577 5.92704 21.5819 6.12704 21.9271 6.38772C21.9038 6.45373 21.8445 6.51607 21.7616 6.5399C21.5819 6.59174 21.3846 6.52706 21.2114 6.46356C20.2944 6.12788 19.3774 5.7922 18.4604 5.45652C18.4058 5.43669 18.3491 5.41435 18.2969 5.38818Z"
-              fill="#E9E8D8" />
-            <path
-              d="M9.21191 29.1479V33.4376C9.21191 33.7861 9.53921 34.0812 9.98278 34.1362C11.7527 34.3555 15 34.39 15 34.39C15 34.39 18.2472 34.3555 20.0171 34.1362C20.4609 34.0812 20.788 33.786 20.788 33.4376V29.1479H9.21191Z"
-              fill="#45474A" />
-            <path
-              d="M15.0003 8.47412C10.3964 8.47412 7.77051 10.6704 7.77051 10.6704L8.59424 17.0595C8.59424 17.0595 11.3663 15.8716 15.0003 15.8716C18.6344 15.8716 21.4065 17.0595 21.4065 17.0595L22.2302 10.6704C22.2302 10.6704 19.6043 8.47412 15.0003 8.47412Z"
-              fill="#45474A" />
-            <path
-              d="M8.1411 28.0842C8.12542 26.5401 8.10629 24.7832 8.08458 23.1473C7.66466 22.9835 7.23549 22.833 6.80762 22.6812C6.865 24.6519 7.07152 26.5185 7.3077 28.0844H8.1411V28.0842Z"
-              fill="#45474A" />
-            <path
-              d="M7.37988 28.5437C7.75919 30.9124 8.18255 32.4843 8.18255 32.4843C8.18255 32.4843 8.1688 30.7781 8.14645 28.5146C7.89114 28.5278 7.63562 28.5372 7.37988 28.5437Z"
-              fill="#45474A" />
-            <path
-              d="M8.07648 22.5001C8.04575 20.2748 8.01094 18.3723 7.97612 17.6986C7.87318 15.702 7.15239 12.188 7.15239 12.188C7.15239 12.188 6.79199 15.8988 6.79199 21.6119C6.79199 21.6199 6.79199 21.6279 6.79199 21.6359C7.20354 21.9382 7.63335 22.2254 8.07648 22.5001Z"
-              fill="#45474A" />
-            <path
-              d="M21.8584 28.0842C21.8741 26.5401 21.8932 24.7832 21.9149 23.1473C22.3348 22.9835 22.764 22.833 23.1919 22.6812C23.1345 24.6519 22.928 26.5185 22.6918 28.0844H21.8584V28.0842Z"
-              fill="#45474A" />
-            <path
-              d="M22.6201 28.5437C22.2407 30.9124 21.8174 32.4843 21.8174 32.4843C21.8174 32.4843 21.8311 30.7781 21.8537 28.5146C22.1088 28.5278 22.3643 28.5372 22.6201 28.5437Z"
-              fill="#45474A" />
-            <path
-              d="M21.9238 22.5001C21.9546 20.2748 21.9894 18.3723 22.0242 17.6986C22.1271 15.702 22.8479 12.188 22.8479 12.188C22.8479 12.188 23.2083 15.8988 23.2083 21.6119C23.2083 21.6199 23.2083 21.6279 23.2083 21.6359C22.7968 21.9382 22.367 22.2254 21.9238 22.5001Z"
-              fill="#45474A" />
-          </g>
-</svg>
-          `;
-        else if (status?.includes("DELIVERED")) return `<svg width = "50" height = "50" viewBox = "0 0 39 39" fill = "none" xmlns = "http://www.w3.org/2000/svg">
-          <g transform="rotate(${bearing}, 15, 20)">
-            <path
-              d="M22.8391 7.64011C22.6949 6.69824 21.8475 5.9092 20.6769 5.63486C19.3501 5.32385 17.3934 5 14.9994 5C12.6053 5 10.6486 5.32385 9.32178 5.63486C8.1512 5.9092 7.30382 6.69824 7.15962 7.64011C6.86972 9.53436 6.43066 13.1765 6.43066 17.858C6.43066 23.1671 7.17359 29.7211 7.53055 32.5637C7.64015 33.4364 8.49032 34.1449 9.60589 34.2876C10.9097 34.4544 12.8011 34.6293 14.9992 34.6293C17.197 34.6293 19.0886 34.4543 20.3924 34.2876C21.5078 34.1449 22.3581 33.4362 22.4678 32.5637C22.8247 29.7209 23.5676 23.1671 23.5676 17.858C23.5679 13.1763 23.1288 9.53419 22.8391 7.64011Z"
-              fill="#15da57" />
-            <path
-              d="M22.5857 8.03508C22.4462 7.1237 21.6264 6.36034 20.4936 6.09483C19.2098 5.79398 17.3167 5.48047 15.0002 5.48047C12.6837 5.48047 10.7906 5.79382 9.5068 6.09483C8.37403 6.36034 7.55417 7.1237 7.4147 8.03508C7.13424 9.86782 8.5941 12.5298 8.5941 17.0596C8.5941 22.1967 8.8666 26.3975 9.21195 29.148C9.3179 29.9924 8.70262 33.6805 9.78188 33.8185C11.0434 33.9799 12.8735 34.1492 15.0002 34.1492C17.1269 34.1492 18.957 33.9799 20.2185 33.8185C21.2978 33.6805 20.6823 29.9924 20.7885 29.148C21.1338 26.3974 21.4063 22.1965 21.4063 17.0596C21.4063 12.5298 22.866 9.86782 22.5857 8.03508Z"
-              fill="#7be69f" />
-            <path
-              d="M6.79182 14.5034C6.79182 14.5034 5.58985 14.5293 5.05474 15.0789C4.91376 15.2238 5.06334 15.4291 5.29565 15.4078L6.79182 15.2705V14.5034Z"
-              fill="#15da57" />
-            <path
-              d="M11.7034 5.38818C10.7742 5.50719 9.97236 5.66236 9.32249 5.81453C8.8426 5.92704 8.41838 6.12704 8.07324 6.38772C8.09645 6.45373 8.15577 6.51607 8.23872 6.5399C8.41838 6.59174 8.61566 6.52706 8.78888 6.46356C9.70588 6.12788 10.6229 5.7922 11.5399 5.45652C11.5945 5.43669 11.6512 5.41435 11.7034 5.38818Z"
-              fill="#E9E8D8" />
-            <path
-              d="M23.208 14.5034C23.208 14.5034 24.41 14.5293 24.9453 15.0789C25.0863 15.2238 24.9367 15.4291 24.7044 15.4078L23.2082 15.2705L23.208 14.5034Z"
-              fill="#15da57" />
-            <path
-              d="M18.2969 5.38818C19.2261 5.50719 20.0279 5.66236 20.6778 5.81453C21.1577 5.92704 21.5819 6.12704 21.9271 6.38772C21.9038 6.45373 21.8445 6.51607 21.7616 6.5399C21.5819 6.59174 21.3846 6.52706 21.2114 6.46356C20.2944 6.12788 19.3774 5.7922 18.4604 5.45652C18.4058 5.43669 18.3491 5.41435 18.2969 5.38818Z"
-              fill="#E9E8D8" />
-            <path
-              d="M9.21191 29.1479V33.4376C9.21191 33.7861 9.53921 34.0812 9.98278 34.1362C11.7527 34.3555 15 34.39 15 34.39C15 34.39 18.2472 34.3555 20.0171 34.1362C20.4609 34.0812 20.788 33.786 20.788 33.4376V29.1479H9.21191Z"
-              fill="#45474A" />
-            <path
-              d="M15.0003 8.47412C10.3964 8.47412 7.77051 10.6704 7.77051 10.6704L8.59424 17.0595C8.59424 17.0595 11.3663 15.8716 15.0003 15.8716C18.6344 15.8716 21.4065 17.0595 21.4065 17.0595L22.2302 10.6704C22.2302 10.6704 19.6043 8.47412 15.0003 8.47412Z"
-              fill="#45474A" />
-            <path
-              d="M8.1411 28.0842C8.12542 26.5401 8.10629 24.7832 8.08458 23.1473C7.66466 22.9835 7.23549 22.833 6.80762 22.6812C6.865 24.6519 7.07152 26.5185 7.3077 28.0844H8.1411V28.0842Z"
-              fill="#45474A" />
-            <path
-              d="M7.37988 28.5437C7.75919 30.9124 8.18255 32.4843 8.18255 32.4843C8.18255 32.4843 8.1688 30.7781 8.14645 28.5146C7.89114 28.5278 7.63562 28.5372 7.37988 28.5437Z"
-              fill="#45474A" />
-            <path
-              d="M8.07648 22.5001C8.04575 20.2748 8.01094 18.3723 7.97612 17.6986C7.87318 15.702 7.15239 12.188 7.15239 12.188C7.15239 12.188 6.79199 15.8988 6.79199 21.6119C6.79199 21.6199 6.79199 21.6279 6.79199 21.6359C7.20354 21.9382 7.63335 22.2254 8.07648 22.5001Z"
-              fill="#45474A" />
-            <path
-              d="M21.8584 28.0842C21.8741 26.5401 21.8932 24.7832 21.9149 23.1473C22.3348 22.9835 22.764 22.833 23.1919 22.6812C23.1345 24.6519 22.928 26.5185 22.6918 28.0844H21.8584V28.0842Z"
-              fill="#45474A" />
-            <path
-              d="M22.6201 28.5437C22.2407 30.9124 21.8174 32.4843 21.8174 32.4843C21.8174 32.4843 21.8311 30.7781 21.8537 28.5146C22.1088 28.5278 22.3643 28.5372 22.6201 28.5437Z"
-              fill="#45474A" />
-            <path
-              d="M21.9238 22.5001C21.9546 20.2748 21.9894 18.3723 22.0242 17.6986C22.1271 15.702 22.8479 12.188 22.8479 12.188C22.8479 12.188 23.2083 15.8988 23.2083 21.6119C23.2083 21.6199 23.2083 21.6279 23.2083 21.6359C22.7968 21.9382 22.367 22.2254 21.9238 22.5001Z"
-              fill="#45474A" />
-          </g>
-</svg>
-          `;
-        else return `<svg width = "50" height = "50" viewBox = "0 0 39 39" fill = "none" xmlns = "http://www.w3.org/2000/svg">
-          <g transform="rotate(${bearing}, 15, 20)">
-            <path
-              d="M22.8391 7.64011C22.6949 6.69824 21.8475 5.9092 20.6769 5.63486C19.3501 5.32385 17.3934 5 14.9994 5C12.6053 5 10.6486 5.32385 9.32178 5.63486C8.1512 5.9092 7.30382 6.69824 7.15962 7.64011C6.86972 9.53436 6.43066 13.1765 6.43066 17.858C6.43066 23.1671 7.17359 29.7211 7.53055 32.5637C7.64015 33.4364 8.49032 34.1449 9.60589 34.2876C10.9097 34.4544 12.8011 34.6293 14.9992 34.6293C17.197 34.6293 19.0886 34.4543 20.3924 34.2876C21.5078 34.1449 22.3581 33.4362 22.4678 32.5637C22.8247 29.7209 23.5676 23.1671 23.5676 17.858C23.5679 13.1763 23.1288 9.53419 22.8391 7.64011Z"
-              fill="#2e2e2e" />
-            <path
-              d="M22.5857 8.03508C22.4462 7.1237 21.6264 6.36034 20.4936 6.09483C19.2098 5.79398 17.3167 5.48047 15.0002 5.48047C12.6837 5.48047 10.7906 5.79382 9.5068 6.09483C8.37403 6.36034 7.55417 7.1237 7.4147 8.03508C7.13424 9.86782 8.5941 12.5298 8.5941 17.0596C8.5941 22.1967 8.8666 26.3975 9.21195 29.148C9.3179 29.9924 8.70262 33.6805 9.78188 33.8185C11.0434 33.9799 12.8735 34.1492 15.0002 34.1492C17.1269 34.1492 18.957 33.9799 20.2185 33.8185C21.2978 33.6805 20.6823 29.9924 20.7885 29.148C21.1338 26.3974 21.4063 22.1965 21.4063 17.0596C21.4063 12.5298 22.866 9.86782 22.5857 8.03508Z"
-              fill="#363333" />
-            <path
-              d="M6.79182 14.5034C6.79182 14.5034 5.58985 14.5293 5.05474 15.0789C4.91376 15.2238 5.06334 15.4291 5.29565 15.4078L6.79182 15.2705V14.5034Z"
-              fill="#2e2e2e" />
-            <path
-              d="M11.7034 5.38818C10.7742 5.50719 9.97236 5.66236 9.32249 5.81453C8.8426 5.92704 8.41838 6.12704 8.07324 6.38772C8.09645 6.45373 8.15577 6.51607 8.23872 6.5399C8.41838 6.59174 8.61566 6.52706 8.78888 6.46356C9.70588 6.12788 10.6229 5.7922 11.5399 5.45652C11.5945 5.43669 11.6512 5.41435 11.7034 5.38818Z"
-              fill="#E9E8D8" />
-            <path
-              d="M23.208 14.5034C23.208 14.5034 24.41 14.5293 24.9453 15.0789C25.0863 15.2238 24.9367 15.4291 24.7044 15.4078L23.2082 15.2705L23.208 14.5034Z"
-              fill="#2e2e2e" />
-            <path
-              d="M18.2969 5.38818C19.2261 5.50719 20.0279 5.66236 20.6778 5.81453C21.1577 5.92704 21.5819 6.12704 21.9271 6.38772C21.9038 6.45373 21.8445 6.51607 21.7616 6.5399C21.5819 6.59174 21.3846 6.52706 21.2114 6.46356C20.2944 6.12788 19.3774 5.7922 18.4604 5.45652C18.4058 5.43669 18.3491 5.41435 18.2969 5.38818Z"
-              fill="#E9E8D8" />
-            <path
-              d="M9.21191 29.1479V33.4376C9.21191 33.7861 9.53921 34.0812 9.98278 34.1362C11.7527 34.3555 15 34.39 15 34.39C15 34.39 18.2472 34.3555 20.0171 34.1362C20.4609 34.0812 20.788 33.786 20.788 33.4376V29.1479H9.21191Z"
-              fill="#45474A" />
-            <path
-              d="M15.0003 8.47412C10.3964 8.47412 7.77051 10.6704 7.77051 10.6704L8.59424 17.0595C8.59424 17.0595 11.3663 15.8716 15.0003 15.8716C18.6344 15.8716 21.4065 17.0595 21.4065 17.0595L22.2302 10.6704C22.2302 10.6704 19.6043 8.47412 15.0003 8.47412Z"
-              fill="#45474A" />
-            <path
-              d="M8.1411 28.0842C8.12542 26.5401 8.10629 24.7832 8.08458 23.1473C7.66466 22.9835 7.23549 22.833 6.80762 22.6812C6.865 24.6519 7.07152 26.5185 7.3077 28.0844H8.1411V28.0842Z"
-              fill="#45474A" />
-            <path
-              d="M7.37988 28.5437C7.75919 30.9124 8.18255 32.4843 8.18255 32.4843C8.18255 32.4843 8.1688 30.7781 8.14645 28.5146C7.89114 28.5278 7.63562 28.5372 7.37988 28.5437Z"
-              fill="#45474A" />
-            <path
-              d="M8.07648 22.5001C8.04575 20.2748 8.01094 18.3723 7.97612 17.6986C7.87318 15.702 7.15239 12.188 7.15239 12.188C7.15239 12.188 6.79199 15.8988 6.79199 21.6119C6.79199 21.6199 6.79199 21.6279 6.79199 21.6359C7.20354 21.9382 7.63335 22.2254 8.07648 22.5001Z"
-              fill="#45474A" />
-            <path
-              d="M21.8584 28.0842C21.8741 26.5401 21.8932 24.7832 21.9149 23.1473C22.3348 22.9835 22.764 22.833 23.1919 22.6812C23.1345 24.6519 22.928 26.5185 22.6918 28.0844H21.8584V28.0842Z"
-              fill="#45474A" />
-            <path
-              d="M22.6201 28.5437C22.2407 30.9124 21.8174 32.4843 21.8174 32.4843C21.8174 32.4843 21.8311 30.7781 21.8537 28.5146C22.1088 28.5278 22.3643 28.5372 22.6201 28.5437Z"
-              fill="#45474A" />
-            <path
-              d="M21.9238 22.5001C21.9546 20.2748 21.9894 18.3723 22.0242 17.6986C22.1271 15.702 22.8479 12.188 22.8479 12.188C22.8479 12.188 23.2083 15.8988 23.2083 21.6119C23.2083 21.6199 23.2083 21.6279 23.2083 21.6359C22.7968 21.9382 22.367 22.2254 21.9238 22.5001Z"
-              fill="#45474A" />
-          </g>
-</svg>`;
-      }
-      return `<svg width = "50" height = "50" viewBox = "0 0 39 39" fill = "none" xmlns = "http://www.w3.org/2000/svg">
-          <g transform="rotate(${bearing}, 15, 20)">
-            <path
-              d="M22.8391 7.64011C22.6949 6.69824 21.8475 5.9092 20.6769 5.63486C19.3501 5.32385 17.3934 5 14.9994 5C12.6053 5 10.6486 5.32385 9.32178 5.63486C8.1512 5.9092 7.30382 6.69824 7.15962 7.64011C6.86972 9.53436 6.43066 13.1765 6.43066 17.858C6.43066 23.1671 7.17359 29.7211 7.53055 32.5637C7.64015 33.4364 8.49032 34.1449 9.60589 34.2876C10.9097 34.4544 12.8011 34.6293 14.9992 34.6293C17.197 34.6293 19.0886 34.4543 20.3924 34.2876C21.5078 34.1449 22.3581 33.4362 22.4678 32.5637C22.8247 29.7209 23.5676 23.1671 23.5676 17.858C23.5679 13.1763 23.1288 9.53419 22.8391 7.64011Z"
-              fill="#2e2e2e" />
-            <path
-              d="M22.5857 8.03508C22.4462 7.1237 21.6264 6.36034 20.4936 6.09483C19.2098 5.79398 17.3167 5.48047 15.0002 5.48047C12.6837 5.48047 10.7906 5.79382 9.5068 6.09483C8.37403 6.36034 7.55417 7.1237 7.4147 8.03508C7.13424 9.86782 8.5941 12.5298 8.5941 17.0596C8.5941 22.1967 8.8666 26.3975 9.21195 29.148C9.3179 29.9924 8.70262 33.6805 9.78188 33.8185C11.0434 33.9799 12.8735 34.1492 15.0002 34.1492C17.1269 34.1492 18.957 33.9799 20.2185 33.8185C21.2978 33.6805 20.6823 29.9924 20.7885 29.148C21.1338 26.3974 21.4063 22.1965 21.4063 17.0596C21.4063 12.5298 22.866 9.86782 22.5857 8.03508Z"
-              fill="#363333" />
-            <path
-              d="M6.79182 14.5034C6.79182 14.5034 5.58985 14.5293 5.05474 15.0789C4.91376 15.2238 5.06334 15.4291 5.29565 15.4078L6.79182 15.2705V14.5034Z"
-              fill="#2e2e2e" />
-            <path
-              d="M11.7034 5.38818C10.7742 5.50719 9.97236 5.66236 9.32249 5.81453C8.8426 5.92704 8.41838 6.12704 8.07324 6.38772C8.09645 6.45373 8.15577 6.51607 8.23872 6.5399C8.41838 6.59174 8.61566 6.52706 8.78888 6.46356C9.70588 6.12788 10.6229 5.7922 11.5399 5.45652C11.5945 5.43669 11.6512 5.41435 11.7034 5.38818Z"
-              fill="#E9E8D8" />
-            <path
-              d="M23.208 14.5034C23.208 14.5034 24.41 14.5293 24.9453 15.0789C25.0863 15.2238 24.9367 15.4291 24.7044 15.4078L23.2082 15.2705L23.208 14.5034Z"
-              fill="#2e2e2e" />
-            <path
-              d="M18.2969 5.38818C19.2261 5.50719 20.0279 5.66236 20.6778 5.81453C21.1577 5.92704 21.5819 6.12704 21.9271 6.38772C21.9038 6.45373 21.8445 6.51607 21.7616 6.5399C21.5819 6.59174 21.3846 6.52706 21.2114 6.46356C20.2944 6.12788 19.3774 5.7922 18.4604 5.45652C18.4058 5.43669 18.3491 5.41435 18.2969 5.38818Z"
-              fill="#E9E8D8" />
-            <path
-              d="M9.21191 29.1479V33.4376C9.21191 33.7861 9.53921 34.0812 9.98278 34.1362C11.7527 34.3555 15 34.39 15 34.39C15 34.39 18.2472 34.3555 20.0171 34.1362C20.4609 34.0812 20.788 33.786 20.788 33.4376V29.1479H9.21191Z"
-              fill="#45474A" />
-            <path
-              d="M15.0003 8.47412C10.3964 8.47412 7.77051 10.6704 7.77051 10.6704L8.59424 17.0595C8.59424 17.0595 11.3663 15.8716 15.0003 15.8716C18.6344 15.8716 21.4065 17.0595 21.4065 17.0595L22.2302 10.6704C22.2302 10.6704 19.6043 8.47412 15.0003 8.47412Z"
-              fill="#45474A" />
-            <path
-              d="M8.1411 28.0842C8.12542 26.5401 8.10629 24.7832 8.08458 23.1473C7.66466 22.9835 7.23549 22.833 6.80762 22.6812C6.865 24.6519 7.07152 26.5185 7.3077 28.0844H8.1411V28.0842Z"
-              fill="#45474A" />
-            <path
-              d="M7.37988 28.5437C7.75919 30.9124 8.18255 32.4843 8.18255 32.4843C8.18255 32.4843 8.1688 30.7781 8.14645 28.5146C7.89114 28.5278 7.63562 28.5372 7.37988 28.5437Z"
-              fill="#45474A" />
-            <path
-              d="M8.07648 22.5001C8.04575 20.2748 8.01094 18.3723 7.97612 17.6986C7.87318 15.702 7.15239 12.188 7.15239 12.188C7.15239 12.188 6.79199 15.8988 6.79199 21.6119C6.79199 21.6199 6.79199 21.6279 6.79199 21.6359C7.20354 21.9382 7.63335 22.2254 8.07648 22.5001Z"
-              fill="#45474A" />
-            <path
-              d="M21.8584 28.0842C21.8741 26.5401 21.8932 24.7832 21.9149 23.1473C22.3348 22.9835 22.764 22.833 23.1919 22.6812C23.1345 24.6519 22.928 26.5185 22.6918 28.0844H21.8584V28.0842Z"
-              fill="#45474A" />
-            <path
-              d="M22.6201 28.5437C22.2407 30.9124 21.8174 32.4843 21.8174 32.4843C21.8174 32.4843 21.8311 30.7781 21.8537 28.5146C22.1088 28.5278 22.3643 28.5372 22.6201 28.5437Z"
-              fill="#45474A" />
-            <path
-              d="M21.9238 22.5001C21.9546 20.2748 21.9894 18.3723 22.0242 17.6986C22.1271 15.702 22.8479 12.188 22.8479 12.188C22.8479 12.188 23.2083 15.8988 23.2083 21.6119C23.2083 21.6199 23.2083 21.6279 23.2083 21.6359C22.7968 21.9382 22.367 22.2254 21.9238 22.5001Z"
-              fill="#45474A" />
-          </g>
-</svg> `;
     },
     async updateMap(load) {
       if (load) await this.getData();
 
-
-      // First pass: remove directions for drivers that no longer exist or no longer have orders
-      const currentDriverIds = new Set(this.drivers.map(item => item.driver._id));
-      const directionsToRemove = [];
-
-      this.directions.forEach((value, key) => {
-        const driverId = key.replace('driver_', '');
-        if (!currentDriverIds.has(driverId)) {
-          directionsToRemove.push(key);
-        }
-      });
-
-      directionsToRemove.forEach(key => {
-        const direction = this.directions.get(key);
-        direction.directionsRenderer.setMap(null);
-        direction.marker?.setMap(null);
-        this.directions.delete(key);
-      });
-
       this.drivers.forEach((item) => {
         const newPosition = new google.maps.LatLng(item.driver.lat, item.driver.lng);
-        const icon = this.iconSelector(item.order?.status, item.driver.bearing);
+        const icon = iconSelector(item.order?.status, item.driver.bearing);
         const newContent = this.createInfoWindow(item.driver, item.total, item.order);
         let markerInfo = this.markers.get(item.driver._id);
         const iconUrl = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(icon);
-        if (item.order) {
-          this.removeDirection(item.driver._id);
-        }
         if (markerInfo) {
           // ✅ Update existing marker
           const marker = markerInfo.marker;
@@ -1237,9 +1134,8 @@ export default {
           // Combine icon options into one consistent call
           marker.setIcon({
             url: iconUrl,
-            scaledSize: new google.maps.Size(40, 40),
+            scaledSize: new google.maps.Size(50, 50),
             anchor: new google.maps.Point(19, 19),
-            // rotation: item.driver.bearing, // This will not work unless it's SVG with rotation applied
           });
 
           // Optional: If rotation is needed, SVG must handle it via transform
@@ -1278,21 +1174,24 @@ export default {
           markerInfo = this.markers.get(item.driver._id);
         }
         if (item.order) {
-          this.calculateAndDisplayRoute(
-            {
-              lat: item.driver.lat,
-              lng: item.driver.lng
-            },
-            item.order ? {
-              lat: item.order.lat,
-              lng: item.order.lng
-            } : {
-              // Fallback position if no order (could be driver's home or last location)
-              lat: item.driver.lat,
-              lng: item.driver.lng
-            },
-            item.driver
-          )
+          const todayInProgress = item.order.status.includes('PROGRESS') && new Date(item.order.expectedDeliveryTime).getDate() === new Date().getDate();
+          if (todayInProgress) {
+            this.calculateAndDisplayRoute(
+              {
+                lat: item.driver.lat,
+                lng: item.driver.lng
+              },
+              item.order ? {
+                lat: item.order.lat,
+                lng: item.order.lng
+              } : {
+                // Fallback position if no order (could be driver's home or last location)
+                lat: item.driver.lat,
+                lng: item.driver.lng
+              },
+              item.driver
+            )
+          }
         }
         // ✅ Add listeners only once for new or updated markers
         const marker = markerInfo.marker;
@@ -1332,10 +1231,9 @@ export default {
               this.$emit("openOrder", payload);
             });
           }
-
           if (viewChat) {
             viewChat.addEventListener("click", () => {
-              if (item.order) this.$emit("openChat", item.order._id);
+              this.$emit("openChat", item?.order?._id);
             });
           }
 
@@ -1369,37 +1267,7 @@ export default {
       });
     },
     updateDirectionColor(status, directionsRenderer) {
-      directionsRenderer.setOptions
-      let color = "";
-      switch (status) {
-        case "QUEUE":
-        case "PENDING_ORDER":
-        case "PENDING_COLLECTION":
-        case "PENDING_DELAY":
-        case "PENDING_ROLL_OVER":
-        case "RESCHEDULE":
-        case "RESCHEDULE_REQUEST":
-          color = this.blueColor;
-          break;
-        case "ORDER_IN_PROGRESS":
-        case "IN_PROGRESS_COLLECTION":
-        case "IN_PROGRESS_DELAY":
-        case "IN_PROGRESS_ROLL_OVER":
-          color = this.yellowColor;
-          break;
-
-        case "DELIVERED_ON_TIME":
-        case "DELIVERED_DELAYED":
-        case "DELIVERED_ROLL_OVER":
-          color = this.greenColor;
-          break;
-
-        case "CANCELLED_BY_DRIVER":
-        case "CANCELLED_BY_DISPATCHER":
-        case "CANCELLED_BY_CLIENT":
-          color = this.redColor;
-          break;
-      }
+      let color = getStatusColor(status);
       directionsRenderer.setOptions({
         map: this.map,
         polylineOptions: {
@@ -1415,67 +1283,14 @@ export default {
       marker.setIcon(icon);
     },
     updateMarkerColor(status, marker) {
-      switch (status) {
-        case "QUEUE":
-        case "PENDING_ORDER":
-        case "PENDING_COLLECTION":
-        case "PENDING_DELAY":
-        case "PENDING_ROLL_OVER":
-        case "RESCHEDULE":
-        case "RESCHEDULE_REQUEST":
-          // Handle PENDING_ROLL_OVER
-          marker.setIcon({
-            path: google.maps.SymbolPath.CIRCLE,
-            scale: 20,
-            fillColor: this.blueColor,
-            fillOpacity: 1.0,
-            strokeWeight: 2,
-            strokeColor: this.blueColor,
-          });
-          break;
-
-        case "ORDER_IN_PROGRESS":
-        case "IN_PROGRESS_COLLECTION":
-        case "IN_PROGRESS_DELAY":
-        case "IN_PROGRESS_ROLL_OVER":
-          marker.setIcon({
-            path: google.maps.SymbolPath.CIRCLE,
-            scale: 20,
-            fillColor: this.yellowColor,
-            fillOpacity: 1.0,
-            strokeWeight: 2,
-            strokeColor: this.yellowColor,
-          });
-          break;
-
-        case "DELIVERED_ON_TIME":
-        case "DELIVERED_DELAYED":
-        case "DELIVERED_ROLL_OVER":
-        case "DELIVERED_COLLECTION":
-          marker.setIcon({
-            path: google.maps.SymbolPath.CIRCLE,
-            scale: 20,
-            fillColor: this.greyColor,
-            fillOpacity: 1.0,
-            strokeWeight: 2,
-            strokeColor: this.greyColor,
-          });
-          break;
-
-        case "CANCELLED_BY_DRIVER":
-        case "CANCELLED_BY_DISPATCHER":
-        case "CANCELLED_BY_CLIENT":
-        case "CANCELLED_BY_SYSTEM":
-          marker.setIcon({
-            path: google.maps.SymbolPath.CIRCLE,
-            scale: 20,
-            fillColor: this.redColor,
-            fillOpacity: 1.0,
-            strokeWeight: 2,
-            strokeColor: this.redColor,
-          });
-          break;
-      }
+      marker.setIcon({
+        path: google.maps.SymbolPath.CIRCLE,
+        scale: 20,
+        fillColor: getStatusColor(status),
+        fillOpacity: 1.0,
+        strokeWeight: 2,
+        strokeColor: getStatusColor(status),
+      });
     },
     interrupt() {
       if (this.getInterval) this.stopPolling();
@@ -1485,49 +1300,13 @@ export default {
             this.updateMap(true);
           }, this.updateMarkerEachTime);
           this.$store.commit("pool/interval", interval);
-        }, 100);
+        }, 1000);
     },
     // routeCoordinates [{lat:1,lng:1}]
     drawPathOnMap(id, status, routeCoordinates) {
       let route = this.routeOnMap.get(id);
       if (route) return;
-      let color;
-      switch (status) {
-        case "QUEUE":
-        case "PENDING_ORDER":
-        case "PENDING_COLLECTION":
-        case "PENDING_DELAY":
-        case "PENDING_ROLL_OVER":
-        case "RESCHEDULE":
-        case "RESCHEDULE_REQUEST":
-          color = this.blueColor;
-          break;
-
-        case "ORDER_IN_PROGRESS":
-        case "IN_PROGRESS_COLLECTION":
-        case "IN_PROGRESS_DELAY":
-        case "IN_PROGRESS_ROLL_OVER":
-          color = this.yellowColor;
-          break;
-
-        case "DELIVERED_ON_TIME":
-        case "DELIVERED_DELAYED":
-        case "DELIVERED_ROLL_OVER":
-        case "DELIVERED_COLLECTION":
-          color = this.greenColor;
-          break;
-
-        case "CANCELLED_BY_DRIVER":
-        case "CANCELLED_BY_DISPATCHER":
-        case "CANCELLED_BY_CLIENT":
-        case "CANCELLED_BY_SYSTEM":
-          color = this.redColor;
-          break;
-
-        default:
-          color = "#abf12d";
-          break;
-      }
+      let color = getStatusColor(status);
       var routePath = new google.maps.Polyline({
         path: routeCoordinates,
         geodesic: true,
@@ -1541,7 +1320,17 @@ export default {
     },
     async clearMarkers() {
       this.receivePoints = false;
-      // Clear markers
+
+      // Clear custom label markers first
+      this.markers.forEach((markerInfo) => {
+        if (markerInfo.customLabelMarker) {
+          markerInfo.customLabelMarker.onRemove(); // Call the cleanup method
+          markerInfo.customLabelMarker.remove(); // Call the cleanup method
+          markerInfo.customLabelMarker = null;
+        }
+      });
+
+      // Clear regular markers
       this.markers.forEach((markerInfo) => {
         markerInfo?.marker?.setMap(null);
       });
@@ -1553,12 +1342,9 @@ export default {
       });
       this.routeOnMap.clear();
 
-      // Clear directions more thoroughly
+      // Clear directions
       this.directions.forEach((direction) => {
-        if (direction.directionsRenderer) {
-          direction.directionsRenderer.setMap(null);
-          direction.directionsRenderer.setDirections(null);
-        }
+        direction.directionsRenderer.setMap(null);
         direction.marker?.setMap(null);
       });
       this.directions.clear();
@@ -1569,3 +1355,72 @@ export default {
   },
 };
 </script>
+
+
+<style>
+.custom-html-marker {
+  position: absolute;
+  transform: translate(-50%, -120%);
+  z-index: 9999;
+  background: #222;
+  border-radius: 5px;
+  padding: 2px 4px;
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.circular-label-cluster {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  pointer-events: none;
+  /* Optional: allows map clicks */
+}
+
+.label-circle {
+  width: 30px;
+  height: 30px;
+  background: blue;
+  color: white;
+  font-size: 12px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+
+.center-label {
+  background: orange;
+  left: 50%;
+  top: 50%;
+  z-index: 2;
+}
+
+.badge-circle-container {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.badge-circle {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: blue;
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translate(-50%, -50%);
+}
+</style>
