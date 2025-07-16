@@ -55,6 +55,9 @@
           </v-card>
         </div>
       </div>
+      <OrderInformation v-if="orderInfo !== null && orderInfo?._id && orderInfo?.orderId" :key="orderInfo?._id"
+        :useSingleDrawer="true" :orderId="orderInfo?._id" :text="orderInfo.orderId" @close="clearOrderInfo"
+        :driversList="driversList" />
     </div>
     <v-dialog v-model="dialog" max-width="800">
       <v-card>
@@ -122,6 +125,7 @@
 <script>
 import { mdiCheck, mdiCircleOutline, mdiClose, mdiPlay, mdiStop } from '@mdi/js';
 import { CustomMarker, formatTime, getPriority, getStatusColor, iconSelector, redColor } from '~/utils/utils';
+import OrderInformation from './OrderInformation.vue';
 
 export default {
   props: {
@@ -173,6 +177,7 @@ export default {
       dialog: false,
       mapRefreshInterval: null,
       isMapRefreshing: false,
+      orderInfo: null,
       mdiPlay,
       mdiStop,
       mdiCircleOutline,
@@ -267,10 +272,8 @@ export default {
     },
     socketEvent(newVal, oldVal) {
       if (newVal !== oldVal) {
+        this.receivePoints = false;
         this.clearMarkersForFilterChange();
-        this.receivePoints = true;
-
-        this.updateMap()
       }
     },
     city(newVal, oldVal) {
@@ -612,10 +615,8 @@ export default {
       this.bounds = new google.maps.LatLngBounds();
 
       // Force re-render of points component
-      this.receivePoints = false;
-      this.$nextTick(() => {
-        this.receivePoints = true;
-      });
+      this.receivePoints = true;
+      this.updateMap()
     },
     activeFocus(target) {
       let bounds = new google.maps.LatLngBounds();
@@ -1122,8 +1123,8 @@ export default {
         }
         if (item.order) {
           console.log(this.dateFilter)
-          console.log(new Date(item.order.expectedDeliveryTime).getDate(), new Date(this.date.end).getDate(), this.date.end)
-          const todayInProgress = item.order.status.includes('PROGRESS') && new Date(item.order.expectedDeliveryTime).getDate() === new Date(this.date?.end).getDate();
+          console.log(new Date(item.order.updatedAt).getDate(), new Date(this.date.end).getDate(), this.date.end)
+          const todayInProgress = item.order.status.includes('PROGRESS') && new Date(item.order.updatedAt).getDate() === new Date(this.date?.end).getDate();
           if (todayInProgress) {
             this.calculateAndDisplayRoute(
               {
