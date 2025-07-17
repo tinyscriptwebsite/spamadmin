@@ -436,6 +436,30 @@ export const iconSelector = (status, bearing) => {
 </svg> `;
 };
 
+export const getMarkerIconByStatus = (status) => {
+  let fillColor = blueColor;
+  if (status.includes("PROGRESS")) {
+    fillColor = yellowColor;
+  } else if (status.includes("DELIVERED")) {
+    fillColor = greenColor;
+  } else if (status.includes("CANCELLED")) {
+    fillColor = redColor;
+  }
+  const svg = `<svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="20"
+    height="24"
+    viewBox="0 0 24 24"
+  >
+    <path
+      fill="${fillColor}"
+      d="M6.14 4.648A8.34 8.34 0 0 1 12 2.25c2.196 0 4.304.861 5.86 2.398c1.409 1.39 2.143 2.946 2.337 4.562c.193 1.602-.152 3.21-.81 4.718c-1.306 3-3.902 5.728-6.392 7.503a1.71 1.71 0 0 1-1.99 0c-2.49-1.775-5.086-4.504-6.393-7.503c-.657-1.508-1.001-3.116-.809-4.719c.194-1.615.928-3.17 2.337-4.561M9.25 10a2.75 2.75 0 1 1 5.5 0a2.75 2.75 0 0 1-5.5 0"
+    />
+  </svg>`;
+
+  return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+};
+
 export class CustomMarker extends google.maps.OverlayView {
   constructor(position, items, map) {
     super();
@@ -467,15 +491,15 @@ export class CustomMarker extends google.maps.OverlayView {
     totalspan.style.top = "50%";
     totalspan.style.transform = "translate(-50%, -50%)";
     totalspan.style.borderRadius = "50%";
-    totalspan.style.width = "45px";
-    totalspan.style.height = "45px";
+    totalspan.style.width = "32px";
+    totalspan.style.height = "32px";
     totalspan.style.backgroundColor = getStatusColor(
       this.items.length ? this.items[0].status : this.items.status
     );
 
     totalspan.appendChild(p);
     this.div.appendChild(totalspan);
-    const radius = 35; // Customize as needed
+    const radius = 30; // Customize as needed
     const count = this.items.length;
     const angleStep = (2 * Math.PI) / count;
     if (count > 1) {
@@ -501,60 +525,6 @@ export class CustomMarker extends google.maps.OverlayView {
       panes.overlayMouseTarget.appendChild(this.div);
     }
   }
-
-  // onAdd() {
-  //   this.div = document.createElement("div");
-  //   this.div.className = "circular-label-cluster";
-  //   this.div.style.position = "relative";
-  //   this.div.style.width = "120px";
-  //   this.div.style.height = "120px";
-
-  //   const radius = 35; // Customize as needed
-  //   const count = this.items.length;
-  //   const angleStep = (2 * Math.PI) / count;
-
-  //   if (count > 1) {
-  //     this.items.forEach((item, i) => {
-  //       const angle = i * angleStep;
-  //       const x = Math.cos(angle) * radius;
-  //       const y = Math.sin(angle) * radius;
-
-  //       const span = document.createElement("span");
-  //       span.className = "label-circle";
-  //       span.innerText = `#${item.orderId}`;
-
-  //       // Absolute position from center of parent container
-  //       span.style.position = "absolute";
-  //       span.style.left = `${60 + x}px`;
-  //       span.style.top = `${60 + y}px`;
-
-  //       this.div.appendChild(span);
-  //     });
-
-  //     // Add center circle for total count
-  //     const centerSpan = document.createElement("span");
-  //     centerSpan.className = "label-center";
-  //     centerSpan.innerText = `${this.items.length}`;
-  //     centerSpan.style.position = "absolute";
-  //     centerSpan.style.background = "#0000ff";
-  //     centerSpan.style.left = "50%";
-  //     centerSpan.style.top = "50%";
-  //     centerSpan.style.transform = "translate(-50%, -50%)";
-  //     centerSpan.style.color = "#fff";
-  //     centerSpan.style.borderRadius = "50%";
-  //     centerSpan.style.width = "30px";
-  //     centerSpan.style.height = "30px";
-  //     centerSpan.style.display = "flex";
-  //     centerSpan.style.alignItems = "center";
-  //     centerSpan.style.justifyContent = "center";
-  //     centerSpan.style.fontSize = "14px";
-
-  //     this.div.appendChild(centerSpan);
-
-  //     const panes = this.getPanes();
-  //     panes.overlayMouseTarget.appendChild(this.div);
-  //   }
-  // }
 
   draw() {
     const projection = this.getProjection();

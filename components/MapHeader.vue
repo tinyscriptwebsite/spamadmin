@@ -11,7 +11,7 @@
         </v-card>
       </div>
     </div>
-    <v-dialog v-model="dialog" max-width="800">
+    <v-dialog v-model="dialog" max-width="850">
       <v-card>
         <div class="d-flex align-center justify-space-between">
           <v-card-title>Destination Info ({{ dialogData?.length }})</v-card-title>
@@ -25,13 +25,14 @@
               <thead>
                 <tr>
                   <th class="text-left font-weight-bold">Order</th>
-                  <!-- <th class="text-left font-weight-bold">Distance</th> -->
                   <th class="text-left font-weight-bold">Duration</th>
+                  <th class="text-left font-weight-bold">Delivery Time</th>
                   <th class="text-left font-weight-bold">Driver</th>
                   <th class="text-left font-weight-bold">ETA</th>
-                  <!-- <th class="text-left font-weight-bold">Address</th> -->
                   <th class="text-left font-weight-bold">Destination</th>
                   <th class="text-left font-weight-bold">Status</th>
+                  <th class="text-left font-weight-bold">Details</th>
+
                 </tr>
               </thead>
               <tbody>
@@ -42,6 +43,7 @@
                   </td>
                   <!-- <td class="fw-medium text-no-wrap">{{ item.distance }}</td> -->
                   <td class="fw-medium text-no-wrap">{{ item.ETADuration }}</td>
+                  <td class="fw-medium text-no-wrap">{{ calculateDeliveryTime(item) || "-" }}</td>
                   <td class="fw-medium text-no-wrap">
                     <nuxt-link :to="`/staffs/drivers/details/${item?.driver?._id}`">
                       {{ item?.driver?.fullName }}
@@ -59,6 +61,10 @@
                     }">
                       {{ item.status?.replaceAll("_", " ") }}</span>
                   </td>
+                  <td class="fw-medium text-no-wrap">
+                    <i @click="showOrderInfo(item)" class="fa-solid fa-up-right-from-square"></i>
+
+                  </td>
                 </tr>
               </tbody>
             </template>
@@ -66,6 +72,9 @@
         </v-list>
       </v-card>
     </v-dialog>
+    <OrderInformation v-if="orderInfo !== null && orderInfo?._id && orderInfo?.orderId" :key="orderInfo?._id"
+      :useSingleDrawer="true" :orderId="orderInfo?._id" :text="orderInfo.orderId" @close="clearOrderInfo"
+      :driversList="driversList" />
   </div>
 </template>
 
@@ -82,12 +91,17 @@ export default {
     orders: {
       type: Array,
       default: () => [],
+    },
+    driversList: {
+      type: Array,
+      default: () => [],
     }
   },
   data() {
     return {
       dialog: false,
       dialogData: [],
+      orderInfo: null,
       formatTime,
       mdiClose,
       selectedStatus: null,
@@ -109,6 +123,30 @@ export default {
     }
   },
   methods: {
+    calculateDeliveryTime(item) {
+      const deliveryTime = new Date(item.deliveryStarted).getTime() / 60000;
+      const deliveredAt = new Date(item.deliveredAt).getTime() / 60000;
+
+      const totalMinutes = Math.floor(deliveredAt - deliveryTime);
+      const hours = Math.floor(totalMinutes / 60);
+      const minutes = totalMinutes % 60;
+
+      let result = "";
+      if (hours > 0) result += `${hours}h `;
+      if (minutes > 0 || hours === 0) result += `${minutes} min`;
+
+      return result.trim();
+    },
+    showOrderInfo(item) {
+      this.orderInfo = item
+      this.dialogData = null
+      this.dialog = false
+    },
+    clearOrderInfo(item) {
+      this.orderInfo = null
+      this.dialogData = null
+      this.dialog = false
+    },
     toggleStatus(status) {
       if (this.selectedStatus === status) {
         this.selectedStatus = null;

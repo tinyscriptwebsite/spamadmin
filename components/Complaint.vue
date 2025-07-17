@@ -4,13 +4,20 @@
       class="btn-orange-1 me-1 d-inline-flex align-items-center justify-content-center p-2 white--text"><img
         src="/images/complaint-icon-3.svg" alt="complaint" width="24" height="24" class="mw-100 h-auto me-1" />
       All Complaints</a>
-    <a v-if="showingStyle === 'normal'" class="btn-orange-1 me-1 d-inline-block p-2" title="Complaints"
-      @click="drawer = true"><img src="/images/complaint-icon-3.svg" alt="complaint" width="24" height="24"
-        class="mw-100 h-auto" /></a>
+    <a v-if="showingStyle === 'normal'" class="btn-orange-1 me-1 d-inline-block p-2 position-relative"
+      title="Complaints" @click="drawer = true"><img src="/images/complaint-icon-3.svg" alt="complaint" width="24"
+        height="24" class="mw-100 h-auto" />
+      <div v-if="items.length" style="width: 1.5rem; height: 1.5rem; display: grid; place-items: center; margin-top: -8px;"
+        class="bg-white shadow rounded-circle position-absolute  ml-4  top-0">
+        <p>
+          {{ items.length }}
+        </p>
+      </div>
+    </a>
     <a v-if="showingStyle === 'icon'" class="order-id-text-1 text-decoration-none d-inline-flex mt-1"
       title="View Complaints" @click="drawer = true">
       <img src="/images/complaint-icon-2.svg" width="20" height="20" alt="complaint" />
-  </a>
+    </a>
     <v-navigation-drawer :hide-overlay="false" v-model="drawer" fixed right width="450" app>
       <div class="slider-1 active">
         <div class="charts-header mb-3">

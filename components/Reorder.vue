@@ -23,6 +23,7 @@ export default {
       this.loading = true;
       delete this.payload.client._id
       delete this.payload.client.createdAt
+      delete this.payload?.client?.creator
       const product = this.payload.product.map(p => {
         return {
           product: p._id,

@@ -6,9 +6,9 @@
       <loading-card v-if="loading" />
       <div v-else class="pa-4">
         <div class="di-header mb-3 justify-content-start">
-          <nuxt-link to="/orders/all-orders" title="View All Orders" class="di-title-1 blue--text line-height-1">#{{
-            data?.orderId }}</nuxt-link>
-          <nuxt-link :to="`/orders/details/${data?._id}`" title="View Order Details"
+          <p title="View All Orders" class="di-title-1 blue--text line-height-1">#{{
+            data?.orderId }}</p>
+          <nuxt-link :to="'/orders/details/' + data?._id" title="View Order Details"
             class="map-pop-link-1 ms-2 line-height-1 blue--text"><i
               class="fa-solid fa-up-right-from-square"></i></nuxt-link>
 
@@ -223,7 +223,11 @@
                 <p class="timeline-text-1">
                   <span v-if="data?.status.includes('PROGRESS') && data?.remainingMinutes !== undefined"
                     style="font-weight: 700;">
-                    {{ formatTimeRemaining(data.remainingMinutes) }} remaining
+                    {{ formatTimeRemaining(remainingMinutes) }} remaining
+                  </span>
+                  <span v-if="data?.status.includes('DELIVERED') && data?.deliveredAt && data.deliveryStarted"
+                    style="font-weight: 700;">
+                    Delivered in {{ calculateDeliveryTime(data) }}
                   </span>
                 </p>
               </div>
@@ -278,6 +282,7 @@
           lng: data?.driver?.location?.coordinates[0],
           name: data?.driver?.fullName,
           _id: data?.driver?._id,
+          bearing: data?.driver?.bearing,
           status: data?.status,
         }" :destinations="otherOrders" @direction-hover="handleDirectionHover"
           @direction-hover-end="handleDirectionHoverEnd" />
@@ -293,7 +298,7 @@
 
 <script>
 import moment from "moment";
-import { formatTime } from "~/utils/utils";
+import { formatTime, iconSelector } from "~/utils/utils";
 import UnSuspension from "./UnSuspension.vue";
 import UserSelector from "./UserSelector.vue";
 
@@ -336,6 +341,7 @@ export default {
       selected: null,
       hoveredOrderId: null,
       otherOrders: null,
+      remainingMinutes: 0,
       allowedState: [
         "PENDING_ORDER",
         "PENDING_COLLECTION",
@@ -356,22 +362,26 @@ export default {
         order?.status?.includes("PROGRESS") &&
         order.deliveryStarted &&
         order.ETAValue &&
-        order.remainingMinutes !== undefined
+        order.remainingMinutes !== 0
       ) {
         const totalMinutes = Math.floor(order.ETAValue / 60);
         const remainingMinutes = order.remainingMinutes || 0;
         const elapsedMinutes = totalMinutes - remainingMinutes;
 
+        if (elapsedMinutes < 0) {
+          return 0;
+        }
+
+        this.remainingMinutes = remainingMinutes
+
         return totalMinutes > 0
           ? Math.min(Math.max((elapsedMinutes / totalMinutes) * 100, 0), 100)
-          : 0;
+          : totalMinutes;
       }
 
       if (order?.status?.includes("DELIVERED")) {
         return 100;
       }
-
-      return 0;
     }
   },
   watch: {
@@ -398,6 +408,7 @@ export default {
     },
     data(newVal) {
       if (newVal) {
+        console.log("newVal", newVal);
         this.renderMap += 1;
         this.text = newVal.orderId;
       }
@@ -412,6 +423,20 @@ export default {
     this.stopAutoRefresh();
   },
   methods: {
+    calculateDeliveryTime(item) {
+      const deliveryTime = new Date(item.deliveryStarted).getTime() / 60000;
+      const deliveredAt = new Date(item.deliveredAt).getTime() / 60000;
+
+      const totalMinutes = Math.floor(deliveredAt - deliveryTime);
+      const hours = Math.floor(totalMinutes / 60);
+      const minutes = totalMinutes % 60;
+
+      let result = "";
+      if (hours > 0) result += `${hours}h `;
+      if (minutes > 0 || hours === 0) result += `${minutes} min`;
+
+      return result.trim();
+    },
     afterReorder() {
       this.getData();
     },
@@ -464,12 +489,14 @@ export default {
       let o = [];
       e.forEach((order) => {
         if (this.allowedState.includes(order.status)) {
+          console.log("order", order);
           o.push({
             lat: order.destinationLocation.coordinates[1],
             lng: order.destinationLocation.coordinates[0],
             name: order.address,
-            icon: "car-icon-delivered.svg",
+            icon: iconSelector(order.status, order.driver.bearing),
             orderId: order.orderId,
+            status: order.status,
             ETA: order.ETA,
             _id: order._id,
           });
@@ -495,7 +522,7 @@ export default {
       if (hours > 0) {
         return `${hours}h ${mins} min`;
       }
-      return `${mins} min`;
+      return `${mins === 0 ? remainingMinutes : mins} min`;
     },
     refreshData() {
       this.getData();

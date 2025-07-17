@@ -1,7 +1,6 @@
 <template>
     <div>
         <slot name="trigger" :openDrawer="openDrawer">
-            <!-- Fallback if no slot is provided -->
             <a @click="drawer = true" class="text-link-1 opacity-75">View</a>
         </slot>
         <v-navigation-drawer :hide-overlay="true" v-model="drawer" fixed right width="450" app>

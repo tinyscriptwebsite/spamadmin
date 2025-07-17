@@ -20,7 +20,7 @@
             <span class="opacity-75 fw-medium">Complaint by:</span>
           </p>
           <v-radio-group v-model="body.complaintBy" row hide-details>
-            <v-radio label="Creator" v-if="creator" :value="creator"></v-radio>
+            <v-radio label="Dispatcher" v-if="creator" :value="creator"></v-radio>
             <v-radio label="Client" v-if="client" :value="client"></v-radio>
             <v-radio label="Driver" v-if="driver" :value="driver"></v-radio>
           </v-radio-group>
@@ -89,7 +89,7 @@ export default {
     "body.complaintBy"(newVal) {
       if (this.driver === newVal) this.body.complaintByText = "Driver Complaint";
       if (this.client === newVal) this.body.complaintByText = "Client Complaint";
-      if (this.creator === newVal) this.body.complaintByText = "Creator Complaint";
+      if (this.creator === newVal) this.body.complaintByText = "Dispatcher Complaint";
     },
   },
   methods: {

@@ -6,10 +6,10 @@
     <div class="card rounded-4 overflow-hidden">
       <div id="map-holder-1" class="map-holder-1 position-relative">
         <div id="map" class="dmap-1 w-100"></div>
-        <orders-point v-if="receivePoints" :defaultQuery="dateFilter + '&rollover=true'" :driver="driver"
-          :postalCode="postalCode" :city="city" @points="afterReceiveNewPoints"
-          @complete="afterCompleteDrawMarkersInMap" />
-        <map-header :orders="orders" :total="total" @update="activeFocus" />
+        <orders-point v-if="receivePoints" :orderId="orderId" :client="client"
+          :defaultQuery="dateFilter + '&rollover=true'" :driver="driver" :postalCode="postalCode" :city="city"
+          @points="afterReceiveNewPoints" @complete="afterCompleteDrawMarkersInMap" />
+        <map-header :driversList="driversList" :orders="orders" :total="total" @update="activeFocus" />
         <div class="map-holder-1-info-holder-2">
           <toggle-online-markers v-if="showDriver" :total="onlineTotal || 0" @toggle="toggleOnlineMarkers"
             :key="renderMarkerControllers + 'onm'" />
@@ -59,7 +59,7 @@
         :useSingleDrawer="true" :orderId="orderInfo?._id" :text="orderInfo.orderId" @close="clearOrderInfo"
         :driversList="driversList" />
     </div>
-    <v-dialog v-model="dialog" max-width="800">
+    <v-dialog v-model="dialog" max-width="850">
       <v-card>
         <div class="d-flex align-center justify-space-between">
           <v-card-title>Destination Info ({{ dialogData?.length }})</v-card-title>
@@ -72,6 +72,7 @@
             <tr>
               <th class="text-left font-weight-bold">Order Seq</th>
               <th class="text-left font-weight-bold">Order</th>
+              <th class="text-left font-weight-bold">Delivery Time</th>
               <th class="text-left font-weight-bold">Driver</th>
               <th class="text-left font-weight-bold">Duration</th>
               <th class="text-left font-weight-bold">ETA</th>
@@ -90,6 +91,7 @@
                   class="text-black fw-semibold text-decoration-underline">#{{
                     item.orderId }}</nuxt-link>
               </td>
+              <td class="fw-medium text-no-wrap">{{ calculateDeliveryTime(item) || "-" }}</td>
               <td>
                 <nuxt-link :to="`/staffs/drivers/details/${item.driver._id}`"
                   class="text-black fw-semibold text-decoration-underline">{{
@@ -117,7 +119,6 @@
         <!-- Accordion End -->
       </v-card>
     </v-dialog>
-
   </div>
 </template>
 
@@ -142,6 +143,14 @@ export default {
       default: "",
     },
     city: {
+      type: String,
+      default: "",
+    },
+    orderId: {
+      type: Number,
+      default: null,
+    },
+    client: {
       type: String,
       default: "",
     },
@@ -263,6 +272,7 @@ export default {
             }
           }
           this.dialogData = list;
+          console.log(this.dialogData)
           this.dialog = true;
         }
       }
@@ -302,6 +312,16 @@ export default {
         this.clearMarkersForFilterChange();
       }
     },
+    client(newVal, oldVal) {
+      if (newVal !== oldVal) {
+        this.clearMarkersForFilterChange();
+      }
+    },
+    orderId(newVal, oldVal) {
+      if (newVal !== oldVal) {
+        this.clearMarkersForFilterChange();
+      }
+    },
     dateFilter(newVal, oldVal) {
       if (newVal !== oldVal) {
         this.clearMarkersForFilterChange();
@@ -319,7 +339,7 @@ export default {
       // Set up interval for every minute (2 seconds)
       this.mapRefreshInterval = setInterval(async () => {
         await this.refreshMapData();
-      }, 5000);
+      }, 2000);
     },
 
     async refreshMapData() {
@@ -351,6 +371,20 @@ export default {
           this.initMap();
         }
       }
+    },
+    calculateDeliveryTime(item) {
+      const deliveryTime = new Date(item.deliveryStarted).getTime() / 60000;
+      const deliveredAt = new Date(item.deliveredAt).getTime() / 60000;
+
+      const totalMinutes = Math.floor(deliveredAt - deliveryTime);
+      const hours = Math.floor(totalMinutes / 60);
+      const minutes = totalMinutes % 60;
+
+      let result = "";
+      if (hours > 0) result += `${hours}h `;
+      if (minutes > 0 || hours === 0) result += `${minutes} min`;
+
+      return result.trim();
     },
     async initMap() {
       this.map = new google.maps.Map(document.getElementById("map"), {
@@ -391,7 +425,6 @@ export default {
       await this.getData()
     },
     afterReceiveNewPoints(newPoints) {
-      console.log("newPoints", newPoints.length);
       newPoints.forEach((point) => {
         let pointKey = `p_${point.destinationLocation.coordinates[1]}_${point.destinationLocation.coordinates[0]}`;
         const pointOnMap = this.markers.get(pointKey);
@@ -526,7 +559,7 @@ export default {
     updateMarkerColor(status, marker) {
       marker.setIcon({
         path: google.maps.SymbolPath.CIRCLE,
-        scale: 20,
+        scale: 15,
         fillColor: getStatusColor(status),
         fillOpacity: 1.0,
         strokeWeight: 2,
@@ -725,6 +758,8 @@ export default {
         if (this.driver?.length > 0) url += `&driver=${this.driver}`;
         if (this.city?.length > 0) url += `&city=${this.city}`;
         if (this.postalCode?.length > 0) url += `&destination=${this.postalCode}`;
+        if (this.client?.length > 0) url += `&client=${this.client}`;
+        if (this.orderId > 0) url += `&orderId=${this.orderId}`;
         const { data } = await this.$axios({
           url,
           method: "get",
@@ -758,16 +793,32 @@ export default {
           order?.status?.includes("IN_PROGRESS") &&
           order.deliveryStarted &&
           order.ETAValue &&
-          order.remainingMinutes !== undefined
+          order.remainingMinutes
         ) {
+          // Assume this is declared outside and retains its value across calls
+          let lastRemainingMinutes = null;
+
+          // Inside your function or update logic
           const totalMinutes = Math.floor(order.ETAValue / 60);
-          const remainingMinutes = order.remainingMinutes || 0;
+
+          // Use order.remainingMinutes if available, otherwise fallback to last known
+          let remainingMinutes;
+          if (typeof order.remainingMinutes === 'number' && !isNaN(order.remainingMinutes)) {
+            remainingMinutes = order.remainingMinutes;
+            lastRemainingMinutes = remainingMinutes; // update the last known
+          } else if (lastRemainingMinutes !== null) {
+            remainingMinutes = lastRemainingMinutes;
+          } else {
+            remainingMinutes = totalMinutes; // fallback if no data at all
+          }
+
           const elapsedMinutes = totalMinutes - remainingMinutes;
 
           progressPercentage =
             totalMinutes > 0
               ? Math.min(Math.max((elapsedMinutes / totalMinutes) * 100, 0), 100)
               : 0;
+
         }
 
         if (order?.status?.includes("DELIVERED")) {
@@ -1067,7 +1118,6 @@ export default {
       this.markers.set(id, { ...point });
     },
     async updateMap() {
-      console.log("updateMap");
       await this.getData();
       this.drivers.forEach((item) => {
         const newPosition = new google.maps.LatLng(item.driver.lat, item.driver.lng);
@@ -1122,8 +1172,6 @@ export default {
           markerInfo = this.markers.get(item.driver._id);
         }
         if (item.order) {
-          console.log(this.dateFilter)
-          console.log(new Date(item.order.updatedAt).getDate(), new Date(this.date.end).getDate(), this.date.end)
           const todayInProgress = item.order.status.includes('PROGRESS') && new Date(item.order.updatedAt).getDate() === new Date(this.date?.end).getDate();
           if (todayInProgress) {
             this.calculateAndDisplayRoute(
@@ -1317,7 +1365,6 @@ export default {
   height: 120px;
   border-radius: 50%;
   pointer-events: none;
-  /* Optional: allows map clicks */
 }
 
 .label-circle {
@@ -1343,16 +1390,16 @@ export default {
 
 .badge-circle-container {
   position: absolute;
-  width: 100px;
-  height: 100px;
+  width: 20px;
+  height: 20px;
   transform: translate(-50%, -50%);
   pointer-events: none;
 }
 
 .badge-circle {
   position: absolute;
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
   background-color: blue;
   color: white;

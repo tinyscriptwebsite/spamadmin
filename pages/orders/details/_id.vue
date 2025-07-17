@@ -71,7 +71,7 @@
 
               <!-- <v-btn outlined large depressed v-if="data?.status.includes('PENDING_ORDER')"
                 class="btn-blue-bordered-1 d-inline-block co-slider-opener mx-1">Edit Order</v-btn> -->
-              <div v-if="data?.status.includes('PENDING_ORDER')">
+              <div v-if="data?.status.includes('PENDING')">
                 <EditOrder :orderData="data" @update="afterEditOrder" />
               </div>
               <reorder

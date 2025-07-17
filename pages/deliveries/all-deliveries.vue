@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="row">
-      <div class="col-3 mb-4">
+      <div class="col-2 mb-4">
         <div class="form-group h-100">
           <LazyHydrate when-idle>
             <DatePickerMap :defaultItem="0" @update="afterUpdateDate" />
@@ -30,17 +30,32 @@
           </LazyHydrate>
         </div>
       </div>
-      <div class="col-3 mb-4">
+      <div class="col-2 mb-4">
         <div class="form-group h-100">
           <LazyHydrate when-idle>
-            <DeliveriesMapSearchbar label="Drivers" @update="afterSelectDriverFilter" @driversList="setAllDrivers" />
+            <ClientSelector label="Clients" @update="afterSelectClient" />
           </LazyHydrate>
         </div>
       </div>
+      <div class="col-2 mb-4">
+        <div class="form-group h-100">
+          <LazyHydrate when-idle>
+            <OrderSelector label="Order ID" @update="afterSelectOrder" :orderList="this.list" />
+          </LazyHydrate>
+        </div>
+      </div>
+      <!-- <div class="col-3 mb-4">
+        <div class="form-group h-100">
+          <LazyHydrate when-idle>
+            <DeliveriesMapSearchbar label="Drivers" @update="afterSelectDriverFilter" @driversList="setAllDrivers" /> 
+          </LazyHydrate>
+        </div>
+      </div> -->
+
       <EventCompiler v-if="socketIsConnected" @update="handleSocketEvent" />
       <!-- MAP -->
-      <all-deliveries-map-v1 :socketEvent="socketEventTimestamp" :orders="list" v-if="date" :driver="driver"
-        :postalCode="postalCodes" :date="date" :city="city"
+      <all-deliveries-map-v1 :socketEvent="socketEventTimestamp" :client="client" :orderId="orderId" :orders="list"
+        v-if="date" :driver="driver" :postalCode="postalCodes" :date="date" :city="city"
         :dateFilter="`?createdAt[gte]=${date.start}&createdAt[lte]=${date.end}`" :updateMapContent="updateMapContent"
         @openChat="openChat" @openOrder="openOrder" :showDriver="date.showDriver" @driversList="afterDriversList" />
       <div class="col-12">
@@ -145,11 +160,13 @@
         " />
     </LazyHydrate>
     <LazyHydrate when-idle>
-      <ChatWithPerson :useSingleDrawer="true" v-if="orderId && !orderNumber" :orderId="orderId" @clearOrderId="
-        (e) => {
-          orderId = undefined;
-        }
-      " />
+      <ChatWithPerson :useSingleDrawer="true" v-if="orderId && !orderNumber && isChatOpen" :orderId="orderId"
+        @clearOrderId="
+          (e) => {
+            orderId = undefined;
+            isChatOpen = false;
+          }
+        " />
     </LazyHydrate>
   </div>
 </template>
@@ -170,6 +187,8 @@ export default {
     UserSelector: () => import("~/components/UserSelector.vue"),
     OrderInformation: () => import("~/components/OrderInformation.vue"),
     ChatWithPerson: () => import("~/components/ChatWithPerson.vue"),
+    OrderSelector: () => import("~/components/OrderSelector.vue"),
+    ClientSelector: () => import("~/components/ClientSelector.vue"),
   },
   beforeCreate() {
     this.$store.commit("page/updateTitle", "Monitoring / All Deliveries");
@@ -322,6 +341,8 @@ export default {
       date: undefined,
       driver: undefined,
       city: undefined,
+      isChatOpen: false,
+      client: undefined,
       postalCodes: undefined,
     };
   },
@@ -354,7 +375,6 @@ export default {
   },
   methods: {
     handleSocketEvent(data) {
-      console.log("handleSocketEvent");
       if (data.type === "order") {
         this.getData();
         this.socketEventTimestamp = Date.now();
@@ -362,7 +382,6 @@ export default {
     },
     afterSelectDriverFilter(e) {
       // Reset all filters first
-
       // If a value is provided, set the appropriate filter
       if (e?.value) {
         if (e?.type === "City") {
@@ -378,7 +397,6 @@ export default {
           this.afterSelectDriver(e.value === "" ? null : e.value);
         }
       }
-
       // Always refresh data
       this.getData();
     },
@@ -388,13 +406,11 @@ export default {
     formatTime(time) {
       return moment(time).format("hh:mm:ss A");
     },
-    setAllDrivers(drivers) {
-      this.allDrivers = drivers;
-    },
     updateMapIsRequired() {
       this.updateMapContent += 1;
     },
     openChat(e) {
+      this.isChatOpen = true;
       this.orderId = e;
     },
     openOrder(e) {
@@ -410,6 +426,14 @@ export default {
     },
     afterSelectCity(e) {
       this.city = e;
+      this.getData();
+    },
+    afterSelectClient(e) {
+      this.client = e._id;
+      this.getData();
+    },
+    afterSelectOrder(e) {
+      this.orderId = e?.orderId;
       this.getData();
     },
     afterSelectDriver(e) {
@@ -431,6 +455,8 @@ export default {
       let url = `/api/v1/order?page=1&limit=${this.limit}&deleted=false${this.orderStatusQuery}&createdAt[gte]=${this.date.start}&createdAt[lte]=${this.date.end}&rollover=true`;
       if (this.driver) url += `&driver=${this.driver}`;
       if (this.city) url += `&city=${this.city}`;
+      if (this.orderId) url += `&orderId=${this.orderId}`;
+      if (this.client) url += `&client=${this.client}`;
       if (this.postalCodes) url += `&destination=${this.postalCodes}`;
 
       try {

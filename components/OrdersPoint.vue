@@ -20,6 +20,14 @@ export default {
       type: String,
       default: "",
     },
+    orderId: {
+      type: Number,
+      default: null,
+    },
+    client: {
+      type: String,
+      default: "",
+    },
   },
   data() {
     return {
@@ -49,10 +57,12 @@ export default {
   methods: {
     async getData() {
       try {
-        let url = `/api/v1/order${this.defaultQuery}&orderSequence=true&page=${this.page}&limit=${this.limit}&sort=createdAt&fields=expectedDeliveryTime,destinationLocation,status,destination,order,orderId,address,ETA,ETADuration,ETAValue,createdAt,driverPointHistory`;
+        let url = `/api/v1/order${this.defaultQuery}&orderSequence=true&page=${this.page}&limit=${this.limit}&sort=createdAt&fields=expectedDeliveryTime,destinationLocation,status,destination,order,orderId,address,ETA,ETADuration,ETAValue,createdAt,driverPointHistory,deliveredAt,deliveryStarted`;
         if (this.driver?.length > 0) url += `&driver=${this.driver}`;
         if (this.city?.length > 0) url += `&city=${this.city}`;
         if (this.postalCode?.length > 0) url += `&destination=${this.postalCode}`;
+        if (this.client?.length > 0) url += `&client=${this.client}`;
+        if (this.orderId > 0) url += `&orderId=${this.orderId}`;
 
         const { data } = await this.$axios({
           url,
