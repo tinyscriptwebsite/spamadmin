@@ -58,34 +58,11 @@ export default {
         lng: undefined,
       },
       enableBounds: true,
-      lastUpdate: 0,
-      updateThrottle: 400, // Update at most once per second
+      updateThrottle: 1000, // Update at most once per second
+      initialLoad: true // Track initial load for full route drawing
     };
   },
   watch: {
-    async basedOnSchedule(newVal) {
-      await this.clearDirections();
-      this.loadMap();
-    },
-    // driverLocation(newVal) {
-    //   if (this.driverMarker) {
-    //     if (this.driverMarker) {
-    //       // Update position
-    //       this.driverMarker.setPosition({ lat: newVal.lat, lng: newVal.lng });
-
-    //       // Update icon with new bearing
-    //       const icon = iconSelector(this.driver.status, newVal.bearing);
-    //       const iconUrl = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(icon);
-    //       this.driverMarker.setIcon(iconUrl);
-    //     }
-    //   }
-    //   if (this.bounds) this.bounds.extend({ lat: newVal.lat, lng: newVal.lng });
-
-    //   if (this.map) {
-    //     this.updateDirections();
-    //     if (this.enableBounds) this.map.fitBounds(this.bounds);
-    //   }
-    // },
     async basedOnSchedule(newVal) {
       await this.clearDirections();
       this.loadMap();
@@ -96,6 +73,16 @@ export default {
       }, 1000),
       deep: true
     },
+    destinations: {
+      handler() {
+        if (!this.initialLoad) {
+          this.clearDirections().then(() => {
+            this.updateAllRoutes();
+          });
+        }
+      },
+      deep: true
+    }
   },
   created() {
     this.driverLocation = {
@@ -114,24 +101,23 @@ export default {
         lng: NewLocation.lng,
         bearing: NewLocation.bearing
       };
-      // Clear and redraw routes when location updates
-      this.clearDirections().then(() => {
-        this.updateDirections();
-      });
     },
     loadMap() {
       this.map = new google.maps.Map(document.getElementById(this.mapId), {
         zoom: 17,
-        center: { lat: this.driverLocation.lat, lng: this.driverLocation.lng }, // Default center (Canada example)
+        center: { lat: this.driverLocation.lat, lng: this.driverLocation.lng },
         fullscreenControl: true,
         fullscreen: true,
       });
+
       google.maps.event.addListener(this.map, "mouseout", () => {
         this.enableBounds = true;
       });
       google.maps.event.addListener(this.map, "mouseover", () => {
         this.enableBounds = false;
       });
+
+      // Initialize driver marker
       let icon = iconSelector(this.driver.status, this.driver.bearing);
       const iconUrl = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(icon);
       this.driverMarker = new google.maps.Marker({
@@ -139,78 +125,42 @@ export default {
         map: this.map,
         icon: iconUrl,
       });
-      this.bounds = new google.maps.LatLngBounds();
-      this.bounds.extend({ lat: this.driverLocation.lat, lng: this.driverLocation.lng });
-      // let preview = null;
-      this.directionsService = new google.maps.DirectionsService();
-      this.updateDirections();
-      if (this.enableBounds) this.map.fitBounds(this.bounds);
-    },
-    async updateDirections() {
-      // Clear existing bounds and extend with new driver location
+
       this.bounds = new google.maps.LatLngBounds();
       this.bounds.extend({ lat: this.driverLocation.lat, lng: this.driverLocation.lng });
 
-      // Process each destination
-      for (const [index, location] of this.destinations.entries()) {
-        let preview = this.basedOnSchedule ? this.destinations[index - 1] : null;
-        await this.draw(
-          { lat: this.driverLocation.lat, lng: this.driverLocation.lng, bearing: this.driverLocation.bearing },
-          { lat: location.lat, lng: location.lng },
-          location,
-          preview ? { lat: preview.lat, lng: preview.lng } : null
+      this.directionsService = new google.maps.DirectionsService();
+      this.updateAllRoutes();
+      this.initialLoad = false;
+    },
+    async updateAllRoutes() {
+      this.bounds = new google.maps.LatLngBounds();
+      this.bounds.extend({ lat: this.driverLocation.lat, lng: this.driverLocation.lng });
+
+      if (this.destinations.length === 0) return;
+
+      // First draw route from driver to first destination
+      const firstDestination = this.destinations[0];
+      await this.drawRoute(
+        this.driverLocation,
+        { lat: firstDestination.lat, lng: firstDestination.lng },
+        firstDestination
+      );
+
+      // Then draw routes between destinations
+      for (let i = 1; i < this.destinations.length; i++) {
+        const prevDest = this.destinations[i - 1];
+        const currentDest = this.destinations[i];
+        await this.drawRoute(
+          { lat: prevDest.lat, lng: prevDest.lng },
+          { lat: currentDest.lat, lng: currentDest.lng },
+          currentDest
         );
-        this.bounds.extend({ lat: location.lat, lng: location.lng });
       }
 
       if (this.enableBounds && this.map) {
         this.map.fitBounds(this.bounds);
       }
-    },
-    clearDirections() {
-      return new Promise((resolve) => {
-        const keys = Object.keys(this.routes);
-        keys.map((key) => {
-          this.routes[key].directionsRenderer.setMap(null);
-          this.routes[key].marker.setMap(null);
-        });
-        this.routes = {};
-        return resolve(true);
-      });
-    },
-    updateSingleRoute(origin, destination, locationInformation) {
-      this.directionsService.route(
-        {
-          origin: origin,
-          destination: destination,
-          travelMode: google.maps.TravelMode.DRIVING,
-        },
-        (response, status) => {
-          if (status === "OK") {
-            const info = response.routes[0].legs[0];
-            const newContent = `
-              <div class='rounded-xl'>
-                <p>Distance : ${info?.distance?.text}</p>
-                <p>Duration : ${info?.duration?.text}</p>
-                <p>ETA : ${locationInformation.ETA}</p>
-                <p>OrderId : #${locationInformation.orderId}</p>
-                <p>Address : ${locationInformation.name}</p>
-              </div>`;
-
-            const routeId = locationInformation._id;
-            const existingRoute = this.routes[routeId];
-
-            if (existingRoute) {
-              // Update existing route
-              existingRoute.directionsRenderer.setDirections(response);
-              existingRoute.infoWindow.setContent(newContent);
-            } else {
-              // Create new route if doesn't exist
-              this.createRoute(response, locationInformation, newContent);
-            }
-          }
-        }
-      );
     },
     smoothUpdateDirections(newLocation) {
       // Update driver marker
@@ -221,7 +171,7 @@ export default {
         this.driverMarker.setIcon(iconUrl);
       }
 
-      // Only update the first route (from driver to first destination)
+      // Only update the first route (from driver to first destination) if it exists
       if (this.destinations.length > 0) {
         const firstDestination = this.destinations[0];
         this.updateSingleRoute(
@@ -232,6 +182,9 @@ export default {
       }
 
       // Update bounds
+      this.updateBounds(newLocation);
+    },
+    updateBounds(newLocation) {
       if (this.bounds) {
         this.bounds = new google.maps.LatLngBounds();
         this.bounds.extend({ lat: newLocation.lat, lng: newLocation.lng });
@@ -243,96 +196,47 @@ export default {
         }
       }
     },
-    // draw(origin, destination, locationInformation, preview) {
-    //   return new Promise((resolve) => {
-    //     this.directionsService.route(
-    //       {
-    //         origin: preview ? preview : origin,
-    //         destination: destination,
-    //         travelMode: google.maps.TravelMode.DRIVING,
-    //       },
-    //       (response, status) => {
-    //         if (status === "OK") {
-    //           const info = response.routes[0].legs[0];
-    //           const newContent = `
-    //         <div class='rounded-xl'>
-    //           <p>Distance : ${info?.distance?.text}</p>
-    //           <p>Duration : ${info?.duration?.text}</p>
-    //           <p>ETA : ${locationInformation.ETA}</p>
-    //           <p>OrderId : #${locationInformation.orderId}</p>
-    //           <p>Address : ${locationInformation.name}</p>
-    //         </div>`;
+    async drawRoute(origin, destination, locationInformation) {
+      return new Promise((resolve) => {
+        this.directionsService.route(
+          {
+            origin: origin,
+            destination: destination,
+            travelMode: google.maps.TravelMode.DRIVING,
+          },
+          (response, status) => {
+            if (status === "OK") {
+              this.createOrUpdateRoute(response, locationInformation);
+              this.bounds.extend(destination);
+            }
+            resolve();
+          }
+        );
+      });
+    },
+    createOrUpdateRoute(response, locationInformation) {
+      const info = response.routes[0].legs[0];
+      const newContent = `
+        <div class='rounded-xl'>
+          <p>Distance: ${info?.distance?.text}</p>
+          <p>Duration: ${info?.duration?.text}</p>
+          <p>ETA: ${locationInformation.ETA}</p>
+          <p>OrderId: #${locationInformation.orderId}</p>
+          <p>Address: ${locationInformation.name}</p>
+        </div>`;
 
-    //           let route = this.routes[locationInformation._id];
+      const routeId = locationInformation._id;
+      const existingRoute = this.routes[routeId];
 
-    //           if (route) {
-    //             // Update existing route
-    //             route.directionsRenderer.setDirections(response);
-    //             route.marker.setPosition(destination);
-    //             route.infoWindow.setContent(newContent);
-    //           } else {
-    //             // Create new route
-    //             let dr = new google.maps.DirectionsRenderer({
-    //               map: this.map,
-    //               preserveViewport: true,
-    //               suppressMarkers: true,
-    //             });
-    //             dr.setDirections(response);
-
-    //             const endMarker = new google.maps.Marker({
-    //               position: destination,
-    //               map: this.map,
-    //               icon: {
-    //                 url: getMarkerIconByStatus(locationInformation.status),
-    //                 scaledSize: new google.maps.Size(50, 50),
-    //               },
-    //               label: {
-    //                 text: `#${locationInformation.orderId}`,
-    //                 color: '#fff',
-    //                 fontWeight: 'bold',
-    //                 fontSize: '12px'
-    //               }
-    //             });
-
-    //             let infoWindow = new google.maps.InfoWindow({
-    //               content: newContent,
-    //             });
-
-    //             this.routes[locationInformation._id] = {
-    //               marker: endMarker,
-    //               directionsRenderer: dr,
-    //               infoWindow: infoWindow,
-    //             };
-
-    //             // Add event listeners
-    //             endMarker.addListener("mouseover", () => {
-    //               if (this.activeInfoWindow) {
-    //                 this.activeInfoWindow.close();
-    //               }
-    //               infoWindow.open(this.map, endMarker);
-    //               this.activeInfoWindow = infoWindow;
-    //               this.$emit('direction-hover', locationInformation._id);
-    //             });
-
-    //             endMarker.addListener("mouseout", () => {
-    //               setTimeout(() => {
-    //                 const popupElement = document.querySelector(".gm-style-iw");
-    //                 const backdropOpen = document.querySelector(".backdrop");
-
-    //                 if (!popupElement?.matches(":hover") && !backdropOpen?.matches(":hover")) {
-    //                   infoWindow.close();
-    //                   this.activeInfoWindow = null;
-    //                 }
-    //                 this.$emit('direction-hover-end', locationInformation._id);
-    //               }, 100);
-    //             });
-    //           }
-    //         }
-    //         resolve();
-    //       }
-    //     );
-    //   });
-    // },
+      if (existingRoute) {
+        // Update existing route
+        existingRoute.directionsRenderer.setDirections(response);
+        existingRoute.infoWindow.setContent(newContent);
+      } else {
+        // Create new route
+        this.createRoute(response, locationInformation, newContent);
+      }
+    },
     createRoute(response, locationInformation, content) {
       const dr = new google.maps.DirectionsRenderer({
         map: this.map,
@@ -385,6 +289,30 @@ export default {
         }, 100);
       });
     },
-  },
+    clearDirections() {
+      return new Promise((resolve) => {
+        Object.values(this.routes).forEach(route => {
+          route.directionsRenderer.setMap(null);
+          route.marker.setMap(null);
+        });
+        this.routes = {};
+        resolve(true);
+      });
+    },
+    updateSingleRoute(origin, destination, locationInformation) {
+      this.directionsService.route(
+        {
+          origin: origin,
+          destination: destination,
+          travelMode: google.maps.TravelMode.DRIVING,
+        },
+        (response, status) => {
+          if (status === "OK") {
+            this.createOrUpdateRoute(response, locationInformation);
+          }
+        }
+      );
+    }
+  }
 };
 </script>
