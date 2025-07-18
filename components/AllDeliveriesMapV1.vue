@@ -125,7 +125,7 @@
 
 <script>
 import { mdiCheck, mdiCircleOutline, mdiClose, mdiPlay, mdiStop } from '@mdi/js';
-import { CustomMarker, formatTime, getPriority, getStatusColor, iconSelector, redColor } from '~/utils/utils';
+import { CustomMarker, formatTime, getMarkerIconByStatus, getPriority, getStatusColor, iconSelector, redColor } from '~/utils/utils';
 import OrderInformation from './OrderInformation.vue';
 
 export default {
@@ -449,13 +449,17 @@ export default {
           const end = new google.maps.Marker({
             position: latLng,
             map: this.map,
-            zIndex: 9999,
+            zIndex: -200,
+            icon: {
+              url: getMarkerIconByStatus(point.status),
+              scaledSize: new google.maps.Size(30, 40),
+            },
             label: {
               text: `#${point?.orderId}`,
               color: this.whiteColor,
+              fontSize: "11px",
             },
           });
-          this.updateMarkerColor(point.status, end);
 
           end.addListener("mouseover", () => {
             if (this.activeInfoWindow) {
@@ -523,7 +527,7 @@ export default {
           // Update items array and content
           this.updateOrAddItem(pointOnMap.items, point);
           pointOnMap.infoWindow.setContent(newContent);
-          this.updateMarkerColor(point.status, pointOnMap.marker);
+          // this.updateMarkerColor(point.status, pointOnMap.marker);
           // Remove previous custom HTML marker
           if (pointOnMap.customLabelMarker) {
             pointOnMap.customLabelMarker.onRemove();
@@ -556,16 +560,16 @@ export default {
               </div>
   `;
     },
-    updateMarkerColor(status, marker) {
-      marker.setIcon({
-        path: google.maps.SymbolPath.CIRCLE,
-        scale: 15,
-        fillColor: getStatusColor(status),
-        fillOpacity: 1.0,
-        strokeWeight: 2,
-        strokeColor: getStatusColor(status),
-      });
-    },
+    // updateMarkerColor(status, marker) {
+    //   // marker.setIcon({
+    //   //   path: google.maps.SymbolPath.CIRCLE,
+    //   //   scale: 15,
+    //   //   fillColor: getStatusColor(status),
+    //   //   fillOpacity: 1.0,
+    //   //   strokeWeight: 2,
+    //   //   strokeColor: getStatusColor(status),
+    //   // });
+    // },
     updateOrAddItem(array, newItem) {
       // پیدا کردن اندیس آیتم مورد نظر در آرایه
       const index = array.findIndex((item) => item._id === newItem._id);
@@ -763,7 +767,7 @@ export default {
         const { data } = await this.$axios({
           url,
           method: "get",
-          timeout: 5000,
+          timeout: 10000,
         });
         if (data.status) {
           this.total = data.data.total;
@@ -1025,7 +1029,7 @@ export default {
               },
             });
           }
-          this.updateMarkerColor(driver?.activeDriverOrder?.status, end);
+          // this.updateMarkerColor(driver?.activeDriverOrder?.status, end);
           this.directions.set(routeKey, {
             directionsRenderer,
             marker: end,
@@ -1134,14 +1138,8 @@ export default {
             url: iconUrl,
             scaledSize: new google.maps.Size(50, 50),
             anchor: new google.maps.Point(19, 19),
+            zIndex: 1000,
           });
-
-          // Optional: If rotation is needed, SVG must handle it via transform
-          let iconObj = marker.getIcon();
-          if (iconObj && typeof iconObj === "object") {
-            iconObj.rotation = item.driver.bearing;
-            marker.setIcon(iconObj); // Update with new bearing
-          }
 
           markerInfo.infoWindow.setContent(newContent);
           markerInfo.isOnline = item.driver.isOnline;
@@ -1349,7 +1347,7 @@ export default {
 .custom-html-marker {
   position: absolute;
   transform: translate(-50%, -120%);
-  z-index: 9999;
+  z-index: -200;
   background: #222;
   border-radius: 5px;
   padding: 2px 4px;
@@ -1378,13 +1376,13 @@ export default {
   align-items: center;
   justify-content: center;
   position: absolute;
-  transform: translate(-50%, -50%);
+  transform: translate(-50%, -135%);
 }
 
 .center-label {
   background: orange;
   left: 50%;
-  top: 50%;
+  top: 0%;
   z-index: 2;
 }
 

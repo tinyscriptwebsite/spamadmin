@@ -22,7 +22,7 @@
 </template>
 
 <script>
-import { getMarkerIconByStatus, iconSelector } from '~/utils/utils';
+import { CustomMarker, getMarkerIconByStatus, getStatusColor, iconSelector } from '~/utils/utils';
 import { throttle } from 'lodash';
 
 export default {
@@ -124,6 +124,7 @@ export default {
         position: { lat: this.driverLocation.lat, lng: this.driverLocation.lng },
         map: this.map,
         icon: iconUrl,
+        zIndex: 1000,
       });
 
       this.bounds = new google.maps.LatLngBounds();
@@ -168,7 +169,12 @@ export default {
         this.driverMarker.setPosition({ lat: newLocation.lat, lng: newLocation.lng });
         const icon = iconSelector(this.driver.status, newLocation.bearing);
         const iconUrl = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(icon);
-        this.driverMarker.setIcon(iconUrl);
+        this.driverMarker.setIcon({
+          icon: iconUrl,
+          zIndex: 1000,
+          scaledSize: new google.maps.Size(50, 50),
+          anchor: new google.maps.Point(19, 19),
+        });
       }
 
       // Only update the first route (from driver to first destination) if it exists
@@ -232,6 +238,14 @@ export default {
         // Update existing route
         existingRoute.directionsRenderer.setDirections(response);
         existingRoute.infoWindow.setContent(newContent);
+        existingRoute.directionsRenderer.setOptions({
+          polylineOptions: {
+            strokeColor: getStatusColor(locationInformation.status),
+            strokeOpacity: 0.8,
+            strokeWeight: 5
+          }
+        });
+
       } else {
         // Create new route
         this.createRoute(response, locationInformation, newContent);
@@ -242,6 +256,11 @@ export default {
         map: this.map,
         preserveViewport: true,
         suppressMarkers: true,
+        polylineOptions: {
+          strokeColor: getStatusColor(locationInformation.status),
+          strokeOpacity: 0.8,
+          strokeWeight: 5
+        }
       });
       dr.setDirections(response);
 
@@ -251,14 +270,15 @@ export default {
         map: this.map,
         icon: {
           url: getMarkerIconByStatus(locationInformation.status),
-          scaledSize: new google.maps.Size(50, 50),
+          scaledSize: new google.maps.Size(30, 40),
         },
         label: {
           text: `#${locationInformation.orderId}`,
           color: '#fff',
           fontWeight: 'bold',
           fontSize: '12px'
-        }
+        },
+
       });
 
       const infoWindow = new google.maps.InfoWindow({ content });

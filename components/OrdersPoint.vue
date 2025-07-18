@@ -2,6 +2,7 @@
 </template>
 
 <script>
+
 export default {
   props: {
     defaultQuery: {
@@ -21,7 +22,7 @@ export default {
       default: "",
     },
     orderId: {
-      type: Number,
+      type: String,
       default: null,
     },
     client: {
@@ -67,7 +68,7 @@ export default {
         const { data } = await this.$axios({
           url,
           method: "get",
-          timeout: 5000,
+          timeout: 10000,
         });
         if (data.status) {
           this.$emit("points", data.data.sort((a, b) => b.ETAValue - a.ETAValue).map((item, i) => { return { ...item, orderSeq: i + 1 } }));
@@ -78,6 +79,7 @@ export default {
           else this.$emit("complete", true);
         } else if (data.message) this.$root.Notification.error(data.message);
       } catch (e) {
+        console.log(e)
         if (e?.response?.data?.message)
           this.$root.Notification.error(e?.response?.data?.message);
         else {

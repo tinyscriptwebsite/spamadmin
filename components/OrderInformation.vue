@@ -334,6 +334,7 @@ export default {
       initialLoad: true,
       drawer: false,
       label: "driver",
+      previousStatus: null, // Added
       loading: false,
       data: null,
       order: this.orderId,
@@ -433,7 +434,7 @@ export default {
 
       let result = "";
       if (hours > 0) result += `${hours}h `;
-      if (minutes > 0 || hours === 0) result += `${minutes} min`;
+      if (minutes > 0 || hours === 0) result += `${minutes === 0 ? 1 : minutes} min`;
 
       return result.trim();
     },
@@ -543,6 +544,7 @@ export default {
 
         if (response.data.status) {
           this.data = response.data.data;
+          this.previousStatus = this.data.status; // Update the tracked status
           this.startAutoRefresh();
         } else if (response.data.message) {
           this.$root.Notification.error(response.data.message);
@@ -569,6 +571,12 @@ export default {
         if (response.data.status) {
           // Only update timeline-related properties
           const newData = response.data.data;
+          // Check if status has changed
+          if (this.previousStatus !== newData.status) {
+            // If status changed, do a full refresh
+            this.getData();
+            return;
+          }
           this.data.status = newData.status;
           this.data.deliveryStarted = newData.deliveryStarted;
           this.data.ETAValue = newData.ETAValue;

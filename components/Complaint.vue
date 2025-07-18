@@ -8,7 +8,7 @@
       title="Complaints" @click="drawer = true"><img src="/images/complaint-icon-3.svg" alt="complaint" width="24"
         height="24" class="mw-100 h-auto" />
       <div v-if="items.length" style="width: 1.5rem; height: 1.5rem; display: grid; place-items: center; margin-top: -8px;"
-        class="bg-white shadow rounded-circle position-absolute  ml-4  top-0">
+        class="bg-white shadow rounded-circle position-absolute  top-0">
         <p>
           {{ items.length }}
         </p>
