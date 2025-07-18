@@ -36,11 +36,12 @@ export default {
     },
   },
   mounted() {
-    this.$emit("toggle", true);
+    this.$emit("toggle", true, false);
   },
   methods: {
     toggleOnlineMarkers() {
       this.onlineIsActive = !this.onlineIsActive;
+      this.$emit("toggle", this.onlineIsActive, true);
     },
   },
 };

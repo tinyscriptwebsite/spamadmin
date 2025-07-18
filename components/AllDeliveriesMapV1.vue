@@ -15,7 +15,12 @@
             :key="renderMarkerControllers + 'onm'" />
           <toggle-offline-markers v-if="showDriver" @toggle="toggleOfflineMarkers" :total="offlineTotal || 0"
             :key="renderMarkerControllers + 'ofm'" />
-
+          <dialog-box v-model="showDialog" :title="dialogTitle" :data="driverOnlineOfflineList" :headers="headers"
+            :keys="{
+              idKey: '_id',
+              firstKey: 'userName',
+              secondKey: 'phone'
+            }" />
           <!-- <search-address-on-map v-if="geocoder" :geocoder="geocoder" @update="afterSearchAddress" /> -->
           <v-card class="d-flex white align-start justify-center flex-column pa-1 rounded-xl pt-2 mb-1" outlined flat
             max-width="200">
@@ -218,8 +223,11 @@ export default {
       offlineTotal: undefined,
       drivers: [],
       driversList: [],
-      once: true
-
+      once: true,
+      showDialog: false,
+      dialogTitle: '',
+      driverOnlineOfflineList: [],
+      headers: []
     };
   },
   mounted() {
@@ -1264,15 +1272,13 @@ export default {
         });
       });
     },
-    toggleOnlineMarkers(onlineIsActive) {
+    toggleOnlineMarkers(onlineIsActive, triggeredByUser = false) {
       this.showOnlineMarkers = onlineIsActive;
       let bounds = new google.maps.LatLngBounds();
       let useBounds = false;
-
       this.markers.forEach((markerInfo) => {
         // Skip if not a driver marker
         if (markerInfo.type !== "driver") return;
-
         const isDriverSpecific = this.driver && this.driver !== "" && this.driver !== null;
         const isTargetDriver = isDriverSpecific && markerInfo.driver._id === this.driver;
 
@@ -1303,8 +1309,18 @@ export default {
           }
         }
       });
-
       if (useBounds) this.map.fitBounds(bounds);
+      if (triggeredByUser) {
+        this.dialogTitle = "Online Drivers Info";
+        this.driverOnlineOfflineList = this.drivers
+          .filter(driver => driver.driver?.isOnline)
+          .map(driver => driver.driver);
+        this.showDialog = true;
+        this.headers = [
+          { text: "Name", value: "name" },
+          { text: "Phone", value: "phone" },
+        ]
+      }
     },
     toggleOfflineMarkers(offlineIsActive) {
       this.showOfflineMarkers = offlineIsActive;
@@ -1331,6 +1347,11 @@ export default {
         }
       });
       if (useBounds) this.map.fitBounds(bounds);
+      this.dialogTitle = 'Offline Drivers Info';
+      this.driverOnlineOfflineList = this.drivers
+        .filter(driver => driver.driver?.isOnline === false)
+        .map(driver => driver.driver);
+      this.showDialog = true;
     },
     async updateDirectionsOnMap(newVal) {
       const newValue = newVal ? this.map : null;
