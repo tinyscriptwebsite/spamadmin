@@ -1,5 +1,5 @@
 <template>
-    <v-dialog v-model="internalValue" max-width="850">
+    <v-dialog v-model="internalValue" max-width="400">
         <v-card>
             <v-card-title class="d-flex justify-space-between">
                 <span>{{ title }} ({{ data?.length || 0 }})</span>
