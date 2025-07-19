@@ -73,7 +73,7 @@
       </v-card>
     </v-dialog>
     <OrderInformation v-if="orderInfo !== null && orderInfo?._id && orderInfo?.orderId" :key="orderInfo?._id"
-      :useSingleDrawer="true" :orderId="orderInfo?._id" :text="orderInfo.orderId" @close="clearOrderInfo"
+      :useSingleDrawer="true" :id="orderInfo?._id" :text="orderInfo.orderId" @close="clearOrderInfo"
       :driversList="driversList" />
   </div>
 </template>

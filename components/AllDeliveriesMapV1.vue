@@ -6,7 +6,7 @@
     <div class="card rounded-4 overflow-hidden">
       <div id="map-holder-1" class="map-holder-1 position-relative">
         <div id="map" class="dmap-1 w-100"></div>
-        <orders-point v-if="receivePoints" :orderId="orderId" :client="client"
+        <orders-point v-if="receivePoints" :id="id" :orderId="orderId" :client="client"
           :defaultQuery="dateFilter + '&rollover=true'" :driver="driver" :postalCode="postalCode" :city="city"
           @points="afterReceiveNewPoints" @complete="afterCompleteDrawMarkersInMap" />
         <map-header :driversList="driversList" :orders="orders" :total="total" @update="activeFocus" />
@@ -61,7 +61,7 @@
         </div>
       </div>
       <OrderInformation v-if="orderInfo !== null && orderInfo?._id && orderInfo?.orderId" :key="orderInfo?._id"
-        :useSingleDrawer="true" :orderId="orderInfo?._id" :text="orderInfo.orderId" @close="clearOrderInfo"
+        :useSingleDrawer="true" :id="orderInfo?._id" :text="orderInfo.orderId" @close="clearOrderInfo"
         :driversList="driversList" />
     </div>
     <v-dialog v-model="dialog" max-width="850">
@@ -155,6 +155,10 @@ export default {
       type: Number,
       default: null,
     },
+    id: {
+      type: String,
+      default: "",
+    },
     client: {
       type: String,
       default: "",
@@ -188,6 +192,7 @@ export default {
       intialLoad: true,
       showMarkerInfoInDialog: undefined,
       dialogData: undefined,
+      lastRemainingMinutesMap: {},
       dialog: false,
       mapRefreshInterval: null,
       isMapRefreshing: false,
@@ -280,7 +285,6 @@ export default {
             }
           }
           this.dialogData = list;
-          console.log(this.dialogData)
           this.dialog = true;
         }
       }
@@ -290,7 +294,8 @@ export default {
     },
     socketEvent(newVal, oldVal) {
       if (newVal !== oldVal) {
-        this.receivePoints = false;
+        console.log("socket change")
+        this.receivePoints = true;
         this.clearMarkersForFilterChange();
       }
     },
@@ -326,6 +331,7 @@ export default {
       }
     },
     orderId(newVal, oldVal) {
+      console.log("orderId", newVal, oldVal, this._id)
       if (newVal !== oldVal) {
         this.clearMarkersForFilterChange();
       }
@@ -457,7 +463,7 @@ export default {
           const end = new google.maps.Marker({
             position: latLng,
             map: this.map,
-            zIndex: -200,
+            zIndex: 999,
             icon: {
               url: getMarkerIconByStatus(point.status),
               scaledSize: new google.maps.Size(30, 40),
@@ -568,16 +574,6 @@ export default {
               </div>
   `;
     },
-    // updateMarkerColor(status, marker) {
-    //   // marker.setIcon({
-    //   //   path: google.maps.SymbolPath.CIRCLE,
-    //   //   scale: 15,
-    //   //   fillColor: getStatusColor(status),
-    //   //   fillOpacity: 1.0,
-    //   //   strokeWeight: 2,
-    //   //   strokeColor: getStatusColor(status),
-    //   // });
-    // },
     updateOrAddItem(array, newItem) {
       // پیدا کردن اندیس آیتم مورد نظر در آرایه
       const index = array.findIndex((item) => item._id === newItem._id);
@@ -771,7 +767,8 @@ export default {
         if (this.city?.length > 0) url += `&city=${this.city}`;
         if (this.postalCode?.length > 0) url += `&destination=${this.postalCode}`;
         if (this.client?.length > 0) url += `&client=${this.client}`;
-        if (this.orderId > 0) url += `&orderId=${this.orderId}`;
+        if (this.id?.length && this.orderId !== null) url += `&_id=${this.id}`;
+        if (this.orderId !== null) url += `&orderId=${this.orderId}`;
         const { data } = await this.$axios({
           url,
           method: "get",
@@ -782,7 +779,8 @@ export default {
           this.onlineTotal = data.data.online;
           this.offlineTotal = data.data.offline;
           this.drivers = data.data.drivers;
-          this.driversList = data.data.drivers.filter((driver) => driver.order !== null).map((driver) => driver.driver);
+          this.driversList = this.drivers.filter((driver) => driver.order !== null).map((driver) => driver.driver);
+          this.$emit("driversList", this.driversList);
         } else if (data.message) this.$root.Notification.error(data.message);
       } catch (e) {
         if (e?.response?.data?.message)
@@ -796,41 +794,39 @@ export default {
       let progressPercentage = 0;
       let progressBarContent = "";
       let progressBarActivity = "";
-      let etaDisplay = "";
-
+      let content = "";
       if (order) {
-        etaDisplay = this.formatTime(order?.expectedDeliveryTime);
-
         if (
-          order?.status?.includes("IN_PROGRESS") &&
+          order?.status?.includes("PROGRESS") &&
           order.deliveryStarted &&
-          order.ETAValue &&
-          order.remainingMinutes
+          order.ETAValue
         ) {
-          // Assume this is declared outside and retains its value across calls
-          let lastRemainingMinutes = null;
-
-          // Inside your function or update logic
           const totalMinutes = Math.floor(order.ETAValue / 60);
+          let remainingMinutes = order.remainingMinutes;
 
-          // Use order.remainingMinutes if available, otherwise fallback to last known
-          let remainingMinutes;
-          if (typeof order.remainingMinutes === 'number' && !isNaN(order.remainingMinutes)) {
-            remainingMinutes = order.remainingMinutes;
-            lastRemainingMinutes = remainingMinutes; // update the last known
-          } else if (lastRemainingMinutes !== null) {
-            remainingMinutes = lastRemainingMinutes;
+          // If remainingMinutes is invalid (null, undefined, 0, or NaN), use last known value
+          if (remainingMinutes === null || remainingMinutes === undefined ||
+            remainingMinutes === 0 || isNaN(remainingMinutes)) {
+            remainingMinutes = this.lastRemainingMinutesMap[order.orderId] || totalMinutes;
           } else {
-            remainingMinutes = totalMinutes; // fallback if no data at all
+            // Store valid remainingMinutes for future use
+            this.lastRemainingMinutesMap[order.orderId] = remainingMinutes;
           }
 
           const elapsedMinutes = totalMinutes - remainingMinutes;
+          progressPercentage = totalMinutes > 0
+            ? Math.min(Math.max((elapsedMinutes / totalMinutes) * 100, 0), 100)
+            : 0;
+        }
 
-          progressPercentage =
-            totalMinutes > 0
-              ? Math.min(Math.max((elapsedMinutes / totalMinutes) * 100, 0), 100)
-              : 0;
-
+        if (order.status.includes("PENDING")) {
+          content = "ETA: " + this.formatTime(order.expectedDeliveryTime);
+        } else if (order.status.includes("PROGRESS")) {
+          // Use the calculated remainingMinutes (which now has fallback logic)
+          const remaining = this.lastRemainingMinutesMap[order.orderId] || 1;
+          content = `${remaining} minutes left`;
+        } else if (order.status.includes("DELIVERED")) {
+          content = this.formatTime(order.deliveryStarted);
         }
 
         if (order?.status?.includes("DELIVERED")) {
@@ -892,10 +888,6 @@ export default {
 
       infoContent += `</div > `; // Close map-pop-header
       if (order) {
-        let content = ""
-        if (order.status.includes("PENDING")) content = "ETA: " + formatTime(order.expectedDeliveryTime)
-        else if (order.status.includes("PROGRESS")) content = order.remainingMinutes + " minutes left"
-        else if (order.status.includes("DELIVERED")) content = formatTime(order.deliveryStarted)
         infoContent += `
           <div div class="map-pop-body my-2" >
         <div class="order-status-bar d-flex justify-content-between">

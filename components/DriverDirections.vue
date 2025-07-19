@@ -169,12 +169,7 @@ export default {
         this.driverMarker.setPosition({ lat: newLocation.lat, lng: newLocation.lng });
         const icon = iconSelector(this.driver.status, newLocation.bearing);
         const iconUrl = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(icon);
-        this.driverMarker.setIcon({
-          icon: iconUrl,
-          zIndex: 1000,
-          scaledSize: new google.maps.Size(50, 50),
-          anchor: new google.maps.Point(19, 19),
-        });
+        this.driverMarker.setIcon(iconUrl);
       }
 
       // Only update the first route (from driver to first destination) if it exists

@@ -122,7 +122,7 @@
               <tbody>
                 <tr>
                   <td class="dt-type-numeric dtr-control">
-                    <order-information :value="item.driver._id" :driversList="[item.driver]" :orderId="item._id"
+                    <order-information :value="item.driver._id" :driversList="[item.driver]" :id="item._id"
                       :text="item.orderId" @update="updateListIsRequired" />
                   </td>
                   <td>
@@ -232,7 +232,7 @@
                   {{ item?.status.includes("PENDING") ? item?.createdAt ? formatTime(item.createdAt,
                     'MM/DD/YYYY, hh:mm A') :
                     '-' : item?.deliveryStarted ? formatTime(item.deliveryStarted, 'MM/DD/YYYY, hh:mm A') :
-                  '-' }}</p>
+                    '-' }}</p>
               </div>
 
               <div class="de-h-timeline-item text-end">

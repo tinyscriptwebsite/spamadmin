@@ -1,4 +1,4 @@
-<template>
+LazyHydrate<template>
   <div>
     <div class="row">
       <div class="col-2 mb-4">
@@ -54,8 +54,8 @@
 
       <EventCompiler v-if="socketIsConnected" @update="handleSocketEvent" />
       <!-- MAP -->
-      <all-deliveries-map-v1 :socketEvent="socketEventTimestamp" :client="client" :orderId="orderId" :orders="list"
-        v-if="date" :driver="driver" :postalCode="postalCodes" :date="date" :city="city"
+      <all-deliveries-map-v1 :socketEvent="socketEventTimestamp" :client="client" :id="id" :orderId="orderId"
+        :orders="list" v-if="date" :driver="driver" :postalCode="postalCodes" :date="date" :city="city"
         :dateFilter="`?createdAt[gte]=${date.start}&createdAt[lte]=${date.end}`" :updateMapContent="updateMapContent"
         @openChat="openChat" @openOrder="openOrder" :showDriver="date.showDriver" @driversList="afterDriversList" />
       <div class="col-12">
@@ -151,22 +151,21 @@
       </div>
     </div>
     <LazyHydrate when-idle>
-      <OrderInformation v-if="orderId && orderNumber" :useSingleDrawer="true" :orderId="orderId" :text="orderNumber"
+      <OrderInformation v-if="id && orderNumber" :useSingleDrawer="true" :id="id" :text="orderNumber"
         :driversList="driversList" @update="updateMapIsRequired" @clearOrderId="
           (e) => {
-            orderId = undefined;
+            id = undefined;
             orderNumber = undefined;
           }
         " />
     </LazyHydrate>
     <LazyHydrate when-idle>
-      <ChatWithPerson :useSingleDrawer="true" v-if="orderId && !orderNumber && isChatOpen" :orderId="orderId"
-        @clearOrderId="
-          (e) => {
-            orderId = undefined;
-            isChatOpen = false;
-          }
-        " />
+      <ChatWithPerson :useSingleDrawer="true" v-if="id && !orderNumber && isChatOpen" :orderId="id" @clearOrderId="
+        (e) => {
+          id = undefined;
+          isChatOpen = false;
+        }
+      " />
     </LazyHydrate>
   </div>
 </template>
@@ -204,6 +203,7 @@ export default {
     return {
       updateMapContent: 1,
       orderId: undefined,
+      id: undefined,
       orderNumber: undefined,
       driverChatId: undefined,
       tabs: [
@@ -401,7 +401,7 @@ export default {
       this.getData();
     },
     afterDriversList(drivers) {
-      this.driversList = drivers.filter((driver) => driver.order !== null).map((driver) => driver.driver);
+      this.driversList = drivers;
     },
     formatTime(time) {
       return moment(time).format("hh:mm:ss A");
@@ -411,11 +411,11 @@ export default {
     },
     openChat(e) {
       this.isChatOpen = true;
-      this.orderId = e;
+      this.id = e;
     },
     openOrder(e) {
       if (e.driverChatId) this.driverChatId = e.driverChatId;
-      if (e.orderId) this.orderId = e.orderId;
+      if (e.orderId) this.id = e.orderId;
       if (e.orderNumber) this.orderNumber = e.orderNumber;
     },
     afterSelectOrderStatus(newVal) {
@@ -429,7 +429,7 @@ export default {
       this.getData();
     },
     afterSelectClient(e) {
-      this.client = e._id;
+      this.client = e?._id;
       this.getData();
     },
     afterSelectOrder(e) {
@@ -455,6 +455,7 @@ export default {
       let url = `/api/v1/order?page=1&limit=${this.limit}&deleted=false${this.orderStatusQuery}&createdAt[gte]=${this.date.start}&createdAt[lte]=${this.date.end}&rollover=true`;
       if (this.driver) url += `&driver=${this.driver}`;
       if (this.city) url += `&city=${this.city}`;
+      if (this.id) url += `&_id=${this.id}`;
       if (this.orderId) url += `&orderId=${this.orderId}`;
       if (this.client) url += `&client=${this.client}`;
       if (this.postalCodes) url += `&destination=${this.postalCodes}`;

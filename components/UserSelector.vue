@@ -36,8 +36,11 @@ export default {
     },
     driversList: {
       type: Array,
-      default: () => [],
+      default: () => ([])
     },
+  },
+  mounted() {
+    this.loadInfo();
   },
   data() {
     return {
@@ -67,7 +70,7 @@ export default {
     async loadInfo() {
       try {
         this.loading = true;
-
+        console.log(this.driversList.length)
         if (this.driversList.length) {
           this.list = this.driversList;
           this.loading = false;
@@ -96,11 +99,6 @@ export default {
         }
       }
     },
-  },
-  created() {
-    if (!this.driversList.length) {
-      this.loadInfo();
-    }
   },
 };
 </script>

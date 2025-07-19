@@ -57,7 +57,7 @@
       </div>
     </div>
     <OrderInformation v-if="orderInfo !== null && orderInfo?._id && orderInfo?.orderId" :key="orderInfo?._id"
-      :useSingleDrawer="true" :orderId="orderInfo?._id" :text="orderInfo.orderId" @close="clearOrderInfo"
+      :useSingleDrawer="true" :_id="orderInfo?._id" :text="orderInfo.orderId" @close="clearOrderInfo"
       :driversList="driversList" />
     <!-- :driversList=" [{ _id: orderInfo.driver._id, fullName: orderInfo.driver.fullName }]" -->
 

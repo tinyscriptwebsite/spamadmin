@@ -21,8 +21,12 @@ export default {
       type: String,
       default: "",
     },
-    orderId: {
+    id: {
       type: String,
+      default: "",
+    },
+    orderId: {
+      type: Number,
       default: null,
     },
     client: {
@@ -63,7 +67,8 @@ export default {
         if (this.city?.length > 0) url += `&city=${this.city}`;
         if (this.postalCode?.length > 0) url += `&destination=${this.postalCode}`;
         if (this.client?.length > 0) url += `&client=${this.client}`;
-        if (this.orderId > 0) url += `&orderId=${this.orderId}`;
+        if (this.orderId !== null) url += `&orderId=${this.orderId}`;
+        if (this.id?.length > 0) url += `&_id=${this.id}`;
 
         const { data } = await this.$axios({
           url,
@@ -79,7 +84,6 @@ export default {
           else this.$emit("complete", true);
         } else if (data.message) this.$root.Notification.error(data.message);
       } catch (e) {
-        console.log(e)
         if (e?.response?.data?.message)
           this.$root.Notification.error(e?.response?.data?.message);
         else {

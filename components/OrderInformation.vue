@@ -1,6 +1,7 @@
 <template>
   <div class="!w-full">
-    <a v-if="!useSingleDrawer" @click="drawer = true" class="order-id-text-1 di-opener text-decoration-none">#{{ text
+    <a v-if="!useSingleDrawer" @click="drawer = true" class="order-id-text-1 di-opener text-decoration-none">#{{
+      orderNumber
     }}</a>
     <v-navigation-drawer overlay-color="blue" :hide-overlay="false" v-model="drawer" fixed right width="600" app>
       <loading-card v-if="loading" />
@@ -312,7 +313,7 @@ export default {
       type: Number,
       default: 0,
     },
-    orderId: {
+    id: {
       type: String,
       default: "",
     },
@@ -322,7 +323,7 @@ export default {
     },
     driversList: {
       type: Array,
-      default: () => [],
+      default: () => ([]),
     }
   },
   data() {
@@ -335,9 +336,11 @@ export default {
       drawer: false,
       label: "driver",
       previousStatus: null, // Added
+      lastRemainingMinutes: null,
       loading: false,
       data: null,
-      order: this.orderId,
+      orderNumber: null,
+      order: this.id,
       drivers: [],
       selected: null,
       hoveredOrderId: null,
@@ -358,31 +361,36 @@ export default {
   computed: {
     progressPercentage() {
       const order = this.data;
-
       if (
         order?.status?.includes("PROGRESS") &&
         order.deliveryStarted &&
-        order.ETAValue &&
-        order.remainingMinutes !== 0
+        order.ETAValue
       ) {
         const totalMinutes = Math.floor(order.ETAValue / 60);
-        const remainingMinutes = order.remainingMinutes || 0;
-        const elapsedMinutes = totalMinutes - remainingMinutes;
+        let remainingMinutes = order.remainingMinutes;
 
-        if (elapsedMinutes < 0) {
-          return 0;
+        // If remainingMinutes is invalid (null, undefined, 0, or NaN), use last known value
+        if (remainingMinutes === null || remainingMinutes === undefined ||
+          remainingMinutes === 0 || isNaN(remainingMinutes)) {
+          remainingMinutes = this.lastRemainingMinutes || totalMinutes;
+        } else {
+          // Store valid remainingMinutes for future use
+          this.lastRemainingMinutes = remainingMinutes;
         }
 
-        this.remainingMinutes = remainingMinutes
+        this.remainingMinutes = remainingMinutes;
+        console.log("RemainingMinutes ", this.remainingMinutes);
 
+        const elapsedMinutes = totalMinutes - remainingMinutes;
         return totalMinutes > 0
           ? Math.min(Math.max((elapsedMinutes / totalMinutes) * 100, 0), 100)
-          : totalMinutes;
+          : 0;
       }
 
       if (order?.status?.includes("DELIVERED")) {
         return 100;
       }
+      return 0;
     }
   },
   watch: {
@@ -399,7 +407,7 @@ export default {
         }
       }
     },
-    orderId(newVal) {
+    id(newVal) {
       if (newVal && newVal !== this.order) {
         this.order = newVal;
         if (this.drawer) {
@@ -409,9 +417,8 @@ export default {
     },
     data(newVal) {
       if (newVal) {
-        console.log("newVal", newVal);
         this.renderMap += 1;
-        this.text = newVal.orderId;
+        this.orderNumber = newVal.orderId;
       }
     },
   },
@@ -490,7 +497,6 @@ export default {
       let o = [];
       e.forEach((order) => {
         if (this.allowedState.includes(order.status)) {
-          console.log("order", order);
           o.push({
             lat: order.destinationLocation.coordinates[1],
             lng: order.destinationLocation.coordinates[0],
@@ -515,7 +521,14 @@ export default {
       return (index / totalSteps) * 100;
     },
     formatTimeRemaining(minutes) {
-      if (minutes <= 0) return '0 min';
+      if (minutes === null || minutes === undefined || isNaN(minutes)) {
+        // If minutes is invalid, try to use lastRemainingMinutes
+        minutes = this.lastRemainingMinutes;
+      }
+
+      if (minutes <= 0 || minutes === null || minutes === undefined) {
+        return '0 min';
+      }
 
       const hours = Math.floor(minutes / 60);
       const mins = minutes % 60;
@@ -523,7 +536,7 @@ export default {
       if (hours > 0) {
         return `${hours}h ${mins} min`;
       }
-      return `${mins === 0 ? remainingMinutes : mins} min`;
+      return `${mins} min`;
     },
     refreshData() {
       this.getData();
@@ -544,7 +557,6 @@ export default {
 
         if (response.data.status) {
           this.data = response.data.data;
-          this.previousStatus = this.data.status; // Update the tracked status
           this.startAutoRefresh();
         } else if (response.data.message) {
           this.$root.Notification.error(response.data.message);
@@ -569,14 +581,31 @@ export default {
         });
 
         if (response.data.status) {
-          // Only update timeline-related properties
           const newData = response.data.data;
-          // Check if status has changed
-          if (this.previousStatus !== newData.status) {
-            // If status changed, do a full refresh
-            this.getData();
-            return;
+
+          // Initialize previousStatus if not set
+          if (!this.previousStatus && this.data) {
+            this.previousStatus = this.data.status;
           }
+
+          // Check if status has changed significantly
+          if (this.previousStatus && newData.status) {
+            const statusChanged = this.previousStatus !== newData.status;
+            const majorStatusChange =
+              (this.previousStatus.includes("PENDING") && newData.status.includes("PROGRESS")) ||
+              (this.previousStatus.includes("PROGRESS") && newData.status.includes("DELIVERED")) ||
+              (this.previousStatus.includes("DELIVERED") && newData.status.includes("CANCELLED")) ||
+              (this.previousStatus.includes("PROGRESS") && newData.status.includes("CANCELLED"));
+
+            if (statusChanged && majorStatusChange) {
+              this.previousStatus = newData.status;
+              this.getData(); // Full refresh for major status changes
+              return;
+            }
+          }
+
+          // Update timeline-related properties
+          this.previousStatus = newData.status;
           this.data.status = newData.status;
           this.data.deliveryStarted = newData.deliveryStarted;
           this.data.ETAValue = newData.ETAValue;
