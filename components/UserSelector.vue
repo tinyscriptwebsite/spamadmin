@@ -70,7 +70,6 @@ export default {
     async loadInfo() {
       try {
         this.loading = true;
-        console.log(this.driversList.length)
         if (this.driversList.length) {
           this.list = this.driversList;
           this.loading = false;

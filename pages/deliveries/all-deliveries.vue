@@ -64,11 +64,11 @@ LazyHydrate<template>
             <div class="cc-header-1-col col-3">
               <p class="cc-header-title-1">Recent Orders</p>
             </div>
-            <div class="cc-header-1-col col-2">
+            <div class="cc-header-1-col col-2 mt-2">
               <v-text-field type="text" prefix="🔍" placeholder="Search..." id="to-search" outlined hide-details dense
                 class="rounded-lg" v-model="search" />
             </div>
-            <div class="cc-header-1-col col-2">
+            <div class="cc-header-1-col col-2 mt-2">
               <all-order-status-selector @update="afterSelectOrderStatus" />
             </div>
             <div class="cc-header-1-col col-5">

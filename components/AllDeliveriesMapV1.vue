@@ -15,12 +15,8 @@
             :key="renderMarkerControllers + 'onm'" />
           <toggle-offline-markers v-if="showDriver" @toggle="toggleOfflineMarkers" :total="offlineTotal || 0"
             :key="renderMarkerControllers + 'ofm'" />
-          <dialog-box v-model="showDialog" :title="dialogTitle" :data="driverOnlineOfflineList" :headers="headers"
-            :keys="{
-              idKey: '_id',
-              firstKey: 'fullName',
-              secondKey: 'phone'
-            }" />
+          <DialogBox v-model="showDialog" :title="dialogTitle" :data="driverOnlineOfflineList"
+            :keys="{ idKey: 'id', firstKey: 'fullName', secondKey: 'phone' }" @select="zoomToDriver" />
           <!-- <search-address-on-map v-if="geocoder" :geocoder="geocoder" @update="afterSearchAddress" /> -->
           <v-card class="d-flex white align-start justify-center flex-column pa-1 rounded-xl pt-2 mb-1" outlined flat
             max-width="200">
@@ -132,6 +128,7 @@
 import { mdiCheck, mdiCircleOutline, mdiClose, mdiPlay, mdiStop } from '@mdi/js';
 import { CustomMarker, formatTime, getMarkerIconByStatus, getPriority, getStatusColor, iconSelector, redColor } from '~/utils/utils';
 import OrderInformation from './OrderInformation.vue';
+import { EOrderStatus } from '~/utils/tyeps';
 
 export default {
   props: {
@@ -331,7 +328,6 @@ export default {
       }
     },
     orderId(newVal, oldVal) {
-      console.log("orderId", newVal, oldVal, this._id)
       if (newVal !== oldVal) {
         this.clearMarkersForFilterChange();
       }
@@ -1121,19 +1117,64 @@ export default {
       if (point) point.status = status;
       this.markers.set(id, { ...point });
     },
+    clearAllAnimations() {
+      this.markers.forEach(markerInfo => {
+        this.clearMarkerAnimation(markerInfo);
+      });
+    },
+
+    clearMarkerAnimation(markerInfo) {
+      if (markerInfo.animationFrame) {
+        cancelAnimationFrame(markerInfo.animationFrame);
+        markerInfo.animationFrame = null;
+      }
+      if (markerInfo.marker) {
+        markerInfo.marker.setOpacity(1);
+        markerInfo.marker.setAnimation(null);
+      }
+    },
+
+    startSmoothBlinking(markerInfo) {
+      const marker = markerInfo.marker;
+      const duration = 1000; // 1 second per blink cycle
+      let startTime = null;
+
+      const animate = (timestamp) => {
+        if (!startTime) startTime = timestamp;
+        const elapsed = timestamp - startTime;
+        const progress = (elapsed % duration) / duration; // 0-1 repeating
+
+        // Use sine wave for smooth pulsing (ease-in-out)
+        const opacity = 0.5 + 0.5 * Math.sin(progress * Math.PI * 2);
+        marker.setOpacity(opacity);
+
+        // Continue animation
+        markerInfo.animationFrame = requestAnimationFrame(animate);
+      };
+
+      // Start animation
+      markerInfo.animationFrame = requestAnimationFrame(animate);
+    },
     async updateMap() {
       await this.getData();
+
+      // Clear all existing animations
+      this.clearAllAnimations();
+
       this.drivers.forEach((item) => {
         const newPosition = new google.maps.LatLng(item.driver.lat, item.driver.lng);
         const icon = iconSelector(item.order?.status, item.driver.bearing);
         const newContent = this.createInfoWindow(item.driver, item.total, item.order);
-        let markerInfo = this.markers.get(item.driver._id);
         const iconUrl = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(icon);
+        const isDelayed = item.order?.status === EOrderStatus.IN_PROGRESS_DELAY;
+
+        // Get or create marker info
+        let markerInfo = this.markers.get(item.driver._id);
+
         if (markerInfo) {
-          // ✅ Update existing marker
+          // Update existing marker
           const marker = markerInfo.marker;
           marker.setPosition(newPosition);
-          // Combine icon options into one consistent call
           marker.setIcon({
             url: iconUrl,
             scaledSize: new google.maps.Size(50, 50),
@@ -1143,8 +1184,19 @@ export default {
 
           markerInfo.infoWindow.setContent(newContent);
           markerInfo.isOnline = item.driver.isOnline;
+
+          // Clear any existing animation
+          this.clearMarkerAnimation(markerInfo);
+
+          // Set new animation if delayed
+          if (isDelayed) {
+            this.startSmoothBlinking(markerInfo);
+          } else {
+            marker.setOpacity(1);
+            marker.setAnimation(null);
+          }
         } else {
-          // ✅ Create new marker
+          // Create new marker
           const marker = new google.maps.Marker({
             position: newPosition,
             title: item.driver.name,
@@ -1153,21 +1205,31 @@ export default {
               scaledSize: new google.maps.Size(40, 40),
               anchor: new google.maps.Point(19, 19),
             },
+            opacity: 1
           });
 
           const infoWindow = new google.maps.InfoWindow({
             content: newContent,
           });
 
-          this.markers.set(item.driver._id, {
+          // Create new marker info
+          markerInfo = {
             marker,
             infoWindow,
             isOnline: item.driver.isOnline,
             driver: item.driver,
             type: "driver",
-          });
+            animationFrame: null,
+            startTime: null
+          };
 
-          markerInfo = this.markers.get(item.driver._id);
+          // Set animation if delayed
+          if (isDelayed) {
+            this.startSmoothBlinking(markerInfo);
+          }
+
+          // Store in the map
+          this.markers.set(item.driver._id, markerInfo);
         }
         if (item.order) {
           const todayInProgress = item.order.status.includes('PROGRESS') && new Date(item.order.updatedAt).getDate() === new Date(this.date?.end).getDate();
@@ -1300,48 +1362,95 @@ export default {
         }
       });
       if (useBounds) this.map.fitBounds(bounds);
-      if (triggeredByUser) {
-        this.dialogTitle = "Online Drivers Info";
-        this.driverOnlineOfflineList = this.drivers
-          .filter(driver => driver.driver?.isOnline)
-          .map(driver => driver.driver);
-        this.showDialog = true;
-        this.headers = [
-          { text: "Name", value: "name" },
-          { text: "Phone", value: "phone" },
-        ]
-      }
+      // if (triggeredByUser) {
+      //   this.dialogTitle = "Online Drivers Info";
+      //   this.driverOnlineOfflineList = this.drivers
+      //     .filter(driver => driver.driver?.isOnline)
+      //     .map(driver => driver.driver);
+      //   this.showDialog = true;
+      //   this.headers = [
+      //     { text: "Name", value: "name" },
+      //     { text: "Phone", value: "phone" },
+      //   ]
+      // }
     },
+    // toggleOfflineMarkers(offlineIsActive) {
+    //   this.showOfflineMarkers = offlineIsActive;
+    //   if (!offlineIsActive) {
+    //     this.toggleOnlineMarkers(true);
+    //     this.showOnlineMarkers = true
+    //   }
+    //   let bounds = new google.maps.LatLngBounds();
+    //   let useBounds = false;
+    //   this.markers.forEach((markerInfo) => {
+    //     if (markerInfo.type === "driver") {
+    //       if (offlineIsActive) {
+    //         if (!markerInfo.isOnline) {
+    //           markerInfo.marker.setMap(this.map);
+    //           bounds.extend({
+    //             lat: markerInfo.marker.getPosition().lat(),
+    //             lng: markerInfo.marker.getPosition().lng(),
+    //           });
+    //           if (!useBounds) useBounds = true;
+    //         }
+    //       } else {
+    //         if (!markerInfo.isOnline) markerInfo.marker.setMap(null);
+    //       }
+    //     }
+    //   });
+    //   if (useBounds) this.map.fitBounds(bounds);
+    //   this.dialogTitle = 'Offline Drivers Info';
+    //   this.driverOnlineOfflineList = this.drivers
+    //     .filter(driver => driver.driver?.isOnline === false)
+    //     .map(driver => driver.driver);
+    //   this.showDialog = true;
+    // },
     toggleOfflineMarkers(offlineIsActive) {
+      // Just toggle the dialog visibility and prepare the list
       this.showOfflineMarkers = offlineIsActive;
-      if (!offlineIsActive) {
-        this.toggleOnlineMarkers(true);
-        this.showOnlineMarkers = true
-      }
-      let bounds = new google.maps.LatLngBounds();
-      let useBounds = false;
-      this.markers.forEach((markerInfo) => {
-        if (markerInfo.type === "driver") {
-          if (offlineIsActive) {
-            if (!markerInfo.isOnline) {
-              markerInfo.marker.setMap(this.map);
-              bounds.extend({
-                lat: markerInfo.marker.getPosition().lat(),
-                lng: markerInfo.marker.getPosition().lng(),
-              });
-              if (!useBounds) useBounds = true;
-            }
-          } else {
-            if (!markerInfo.isOnline) markerInfo.marker.setMap(null);
-          }
-        }
-      });
-      if (useBounds) this.map.fitBounds(bounds);
       this.dialogTitle = 'Offline Drivers Info';
+
+      // Convert the Map to array of marker objects for easier searching
+      const markersArray = Array.from(this.markers.values());
+
       this.driverOnlineOfflineList = this.drivers
         .filter(driver => driver.driver?.isOnline === false)
-        .map(driver => driver.driver);
-      this.showDialog = true;
+        .map(driver => {
+          // Find marker by driver ID - check both possible key formats
+          const markerInfo = markersArray.find(m =>
+            m.driver?._id === driver.driver?._id ||
+            m._id === driver.driver?._id
+          );
+
+
+          return {
+            ...driver.driver,
+            _marker: markerInfo
+          };
+        });
+
+      this.showDialog = true; // Show the dialog
+    },
+
+    zoomToDriver(selectedDriver) {
+      if (selectedDriver._marker) {
+        // First ensure the marker is visible
+        selectedDriver._marker.marker.setMap(this.map);
+
+        // Then zoom to it
+        const position = selectedDriver._marker.marker.getPosition();
+        this.map.setCenter(position);
+        this.map.setZoom(15);
+
+        // Highlight the marker
+        selectedDriver._marker.marker.setAnimation(google.maps.Animation.BOUNCE);
+        setTimeout(() => {
+          selectedDriver._marker.marker.setAnimation(null);
+        }, 1500);
+
+        // Close the dialog
+        this.showDialog = false;
+      }
     },
     async updateDirectionsOnMap(newVal) {
       const newValue = newVal ? this.map : null;
