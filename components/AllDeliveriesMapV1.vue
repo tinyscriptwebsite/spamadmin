@@ -58,7 +58,9 @@
       </div>
       <OrderInformation v-if="orderInfo !== null && orderInfo?._id && orderInfo?.orderId" :key="orderInfo?._id"
         :useSingleDrawer="true" :id="orderInfo?._id" :text="orderInfo.orderId" @close="clearOrderInfo"
-        :driversList="driversList" />
+        :driversList="driversList" @open-chat="openExternalChat" />
+      <ExternalChat v-model="showExternalChat" :orderId="currentChatOrderId" :driverName="currentChatDriverName" />
+
     </div>
     <v-dialog v-model="dialog" max-width="850">
       <v-card>
@@ -129,6 +131,7 @@ import { mdiCheck, mdiCircleOutline, mdiClose, mdiPlay, mdiStop } from '@mdi/js'
 import { CustomMarker, formatTime, getMarkerIconByStatus, getPriority, getStatusColor, iconSelector, redColor } from '~/utils/utils';
 import OrderInformation from './OrderInformation.vue';
 import { EOrderStatus } from '~/utils/tyeps';
+import ExternalChat from './ExternalChat.vue';
 
 export default {
   props: {
@@ -229,7 +232,10 @@ export default {
       showDialog: false,
       dialogTitle: '',
       driverOnlineOfflineList: [],
-      headers: []
+      headers: [],
+      showExternalChat: false,
+      currentChatOrderId: '',
+      currentChatDriverName: ''
     };
   },
   mounted() {
@@ -339,6 +345,11 @@ export default {
     }
   },
   methods: {
+    openExternalChat(payload) {
+      this.currentChatOrderId = payload?._id
+      this.currentChatDriverName = payload?.driverName
+      this.showExternalChat = true
+    },
     async startMapRefreshInterval() {
       // Clear any existing interval first
       this.clearMapRefreshInterval();
@@ -606,6 +617,8 @@ export default {
     },
     clearOrderInfo() {
       this.orderInfo = null;
+      this.showExternalChat = false;
+
     },
     clearMarkersForFilterChange() {
       // Clear all markers from the map
@@ -1254,10 +1267,30 @@ export default {
         // ✅ Add listeners only once for new or updated markers
         const marker = markerInfo.marker;
 
-        marker.addListener("mouseover", () => {
-          if (this.activeInfoWindow) this.activeInfoWindow.close();
+        marker.addListener("click", () => {
+          // Close any currently open info window
+          if (this.activeInfoWindow) {
+            this.activeInfoWindow.close();
+          }
+
+          // Open the clicked marker's info window
           markerInfo.infoWindow.open(this.map, marker);
           this.activeInfoWindow = markerInfo.infoWindow;
+
+          // Add a flag to indicate this was opened by click
+          this.activeInfoWindow.openedByClick = true;
+        });
+
+        marker.addListener("mouseover", () => {
+          // Only open on hover if there's no click-opened info window
+          if (!this.activeInfoWindow || !this.activeInfoWindow.openedByClick) {
+            if (this.activeInfoWindow) {
+              this.activeInfoWindow.close();
+            }
+            markerInfo.infoWindow.open(this.map, marker);
+            this.activeInfoWindow = markerInfo.infoWindow;
+            this.activeInfoWindow.openedByClick = false; // Mark as hover-opened
+          }
         });
 
         marker.addListener("mouseout", () => {
@@ -1265,16 +1298,24 @@ export default {
             const popupElement = document.querySelector(".gm-style-iw");
             const backdropOpen = document.querySelector(".backdrop");
 
-            if (
-              markerInfo?.infoWindow?.getMap() &&
-              (!popupElement || (!popupElement.matches(":hover") && !backdropOpen))
-            ) {
-              markerInfo.infoWindow.close();
-              this.activeInfoWindow = null;
+            // Only close if it's a hover-opened window and not being interacted with
+            if (this.activeInfoWindow && !this.activeInfoWindow.openedByClick) {
+              if (markerInfo?.infoWindow?.getMap() &&
+                (!popupElement || (!popupElement.matches(":hover") && !backdropOpen))) {
+                markerInfo.infoWindow.close();
+                this.activeInfoWindow = null;
+              }
             }
           }, 3000);
         });
 
+        // Add listener to close click-opened windows when clicking elsewhere on the map
+        this.map.addListener("click", () => {
+          if (this.activeInfoWindow && this.activeInfoWindow.openedByClick) {
+            this.activeInfoWindow.close();
+            this.activeInfoWindow = null;
+          }
+        });
         google.maps.event.addListener(markerInfo.infoWindow, "domready", () => {
           const popupElement = document.querySelector(".gm-style-iw");
           const viewOrder = document.getElementById("view-order");
@@ -1441,12 +1482,6 @@ export default {
         const position = selectedDriver._marker.marker.getPosition();
         this.map.setCenter(position);
         this.map.setZoom(15);
-
-        // Highlight the marker
-        selectedDriver._marker.marker.setAnimation(google.maps.Animation.BOUNCE);
-        setTimeout(() => {
-          selectedDriver._marker.marker.setAnimation(null);
-        }, 1500);
 
         // Close the dialog
         this.showDialog = false;

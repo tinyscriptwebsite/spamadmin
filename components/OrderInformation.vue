@@ -38,8 +38,10 @@
                   @update="afterFindDriver" :value="data?.driver?._id" />
                 <!-- Right side - Actions -->
                 <div class="d-flex align-items-center gap-2 ml-auto mb-2">
-                  <chat-with-person v-if="data?.driver" :orderId="data?._id" :name="data?.driver.fullName"
-                    :orderInformation="true" :orderDrawerWidth="600" />
+                  <!-- <chat-with-person v-if="data?.driver" :orderId="data?._id" :name="data?.driver.fullName"
+                    :orderInformation="true" :orderDrawerWidth="600" /> -->
+                  <a @click="openChat(data)" class="me-1 d-inline-block" title="Chat with Driver"><img
+                      src="/images/chat-icon.svg" alt="complaint" width="24" height="24" class="mw-100 h-auto" /></a>
                   <complaint @update="afterEditOrder" :defaultQuery="`?order=${data?._id}`" />
                   <div v-if="data?.status.includes('PENDING')">
                     <edit-order :orderData="data" @update="afterEditOrder" />
@@ -289,7 +291,8 @@
           @direction-hover-end="handleDirectionHoverEnd" />
         <orders v-if="data?.driver" :driver="data?.driver?._id" @update="afterFindOtherOrders" :defaultQuery="`?rollover=true&driver=${data?.driver?._id}&createdAt[gte]=${moment().startOf(
           'day'
-        )}&createdAt[lte]=${moment().endOf('day')}&sort=order`" :hovered-order="hoveredOrderId" />
+        )}&createdAt[lte]=${moment().endOf('day')}&sort=order`" :hovered-order="hoveredOrderId"
+          @open-chat="openChat" />
         <create-order />
       </div>
     </v-navigation-drawer>
@@ -429,6 +432,9 @@ export default {
     this.stopAutoRefresh();
   },
   methods: {
+    openChat(payload) {
+      this.$emit('open-chat', payload)
+    },
     calculateDeliveryTime(item) {
       const deliveryTime = new Date(item.deliveryStarted).getTime() / 60000;
       const deliveredAt = new Date(item.deliveredAt).getTime() / 60000;

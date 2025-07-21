@@ -66,13 +66,18 @@
             #{{ item.orderId }} {{ item.status?.replaceAll("_", " ") + " " +
               (item?.status.includes("ROLL_OVER") ?
                 "(Late Deliveries)" : "") }}
+            <span v-if="isDelayed(item.status)">
+              (Late by {{ formatDelay(item.expectedDeliveryTime) }})
+            </span>
           </p>
           <p class="pd-text-1">{{ item.address }}</p>
           <p class="pd-text-2">ETA: {{ formatTime(item.expectedDeliveryTime || item.updatedAt, "MM/DD/YYYY, hh:mm A")
             || "-" }}</p>
         </div>
       </v-card>
-      <chat-with-person :orderId="item._id" />
+      <!-- <chat-with-person :orderId="item._id" /> -->
+      <a @click="onChatClick(item)" class="me-1 d-inline-block" title="Chat with Driver"><img
+          src="/images/chat-icon.svg" alt="complaint" width="24" height="24" class="mw-100 h-auto" /></a>
     </div>
   </div>
 </template>
@@ -105,6 +110,31 @@ export default {
     this.getData();
   },
   methods: {
+    isDelayed(status) {
+      return status === 'IN_PROGRESS_DELAY' || status === 'DELIVERED_DELAYED';
+    },
+    formatDelay(expectedDeliveryTime) {
+      if (!expectedDeliveryTime) return '0 min';
+
+      const now = new Date();
+      const expected = new Date(expectedDeliveryTime);
+      const diffMs = now - expected;
+      console.log(diffMs, expected, now);
+      if (diffMs <= 0) return '0 min';
+
+      const totalMinutes = Math.floor(diffMs / 60000);
+      const hours = Math.floor(totalMinutes / 60);
+      const minutes = totalMinutes % 60;
+
+      let result = '';
+      if (hours > 0) result += `${hours} hr `;
+      if (minutes > 0) result += `${minutes} min`;
+
+      return result.trim();
+    },
+    onChatClick(item) {
+      this.$emit('open-chat', item)
+    },
     afterUpdateSchedule() {
       this.getData();
     },

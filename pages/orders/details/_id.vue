@@ -251,6 +251,12 @@
                       </span>
                     </p>
                   </div>
+                  <div v-else-if="data?.status.includes('DELIVERED')"
+                    :style="{ position: 'absolute', whiteSpace: 'nowrap', left: 0, width: 100 + '%', textAlign: 'center' }">
+                    <p class="timeline-text-1">
+                      Delivered in {{ deliveryTime }}
+                    </p>
+                  </div>
                 </div>
                 <div class="de-h-timeline-item">
                   <img v-if="data?.status.includes('DELIVERED')" src="/images/delivery-icon-1-green.svg" width="40"
@@ -303,8 +309,8 @@
                   </p>
                   <p class="timeline-text-2">
                     {{ data?.status.includes("DELIVERED") || data?.status.includes("CANCELLED")
-                      ? formatTime(data.expectedDeliveryTime, 'MM/DD/YYYY, hh:mm A')
-                      : formatTime(data.expectedDeliveryTime || data.deliveredAt, 'MM/DD/YYYY, hh:mm A') || '-' }}
+                      ? formatTime(data?.deliveredAt, 'MM/DD/YYYY, hh:mm A')
+                      : formatTime(data.expectedDeliveryTime, 'MM/DD/YYYY, hh:mm A') || '-' }}
                   </p>
                 </div>
               </div>
@@ -385,6 +391,20 @@ export default {
     this.loadData();
   },
   computed: {
+    deliveryTime() {
+      const deliveryTime = new Date(this.data.deliveryStarted).getTime() / 60000;
+      const deliveredAt = new Date(this.data.deliveredAt).getTime() / 60000;
+
+      const totalMinutes = Math.floor(deliveredAt - deliveryTime);
+      const hours = Math.floor(totalMinutes / 60);
+      const minutes = totalMinutes % 60;
+
+      let result = "";
+      if (hours > 0) result += `${hours}h `;
+      if (minutes > 0 || hours === 0) result += `${minutes === 0 ? 1 : minutes} min`;
+
+      return result.trim();
+    },
     progressPercentage() {
       const order = this.data;
 
