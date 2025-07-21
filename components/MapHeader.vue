@@ -74,7 +74,9 @@
     </v-dialog>
     <OrderInformation v-if="orderInfo !== null && orderInfo?._id && orderInfo?.orderId" :key="orderInfo?._id"
       :useSingleDrawer="true" :id="orderInfo?._id" :text="orderInfo.orderId" @close="clearOrderInfo"
-      :driversList="driversList" />
+      :driversList="driversList" @open-chat="OpenExternalChat" />
+
+    <ExternalChat v-model="showExternalChat" :orderId="currentChatOrderId" :driverName="currentChatDriverName" />
   </div>
 </template>
 
@@ -111,6 +113,9 @@ export default {
         DELIVERED: { title: 'Delivered', color: 'green-1', key: 'delivered' },
         CANCELLED: { title: 'Cancelled', color: 'red-1', key: 'cancelled' },
       },
+      showExternalChat: false,
+      currentChatOrderId: '',
+      currentChatDriverName: ''
     };
   },
   watch: {
@@ -123,6 +128,11 @@ export default {
     }
   },
   methods: {
+    OpenExternalChat(payload) {
+      this.currentChatOrderId = payload?._id
+      this.currentChatDriverName = payload?.driverName
+      this.showExternalChat = true
+    },
     calculateDeliveryTime(item) {
       const deliveryTime = new Date(item.deliveryStarted).getTime() / 60000;
       const deliveredAt = new Date(item.deliveredAt).getTime() / 60000;
@@ -146,6 +156,7 @@ export default {
       this.orderInfo = null
       this.dialogData = null
       this.dialog = false
+      this.showExternalChat = false
     },
     toggleStatus(status) {
       if (this.selectedStatus === status) {

@@ -156,9 +156,11 @@ LazyHydrate<template>
           (e) => {
             id = undefined;
             orderNumber = undefined;
+            showExternalChat = false
           }
-        " />
+        " @open-chat="OpenExternalChat" />
     </LazyHydrate>
+    <ExternalChat v-model="showExternalChat" :orderId="currentChatOrderId" :driverName="currentChatDriverName" />
     <LazyHydrate when-idle>
       <ChatWithPerson :useSingleDrawer="true" v-if="id && !orderNumber && isChatOpen" :orderId="id" @clearOrderId="
         (e) => {
@@ -344,6 +346,9 @@ export default {
       isChatOpen: false,
       client: undefined,
       postalCodes: undefined,
+      showExternalChat: false,
+      currentChatOrderId: '',
+      currentChatDriverName: ''
     };
   },
   watch: {
@@ -374,6 +379,11 @@ export default {
     },
   },
   methods: {
+    OpenExternalChat(payload) {
+      this.currentChatOrderId = payload?._id
+      this.currentChatDriverName = payload?.driverName
+      this.showExternalChat = true
+    },
     handleSocketEvent(data) {
       if (data.type === "order") {
         this.getData();

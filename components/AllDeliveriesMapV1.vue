@@ -62,7 +62,8 @@
       </div>
       <OrderInformation v-if="orderInfo !== null && orderInfo?._id && orderInfo?.orderId" :key="orderInfo?._id"
         :useSingleDrawer="true" :id="orderInfo?._id" :text="orderInfo.orderId" @close="clearOrderInfo"
-        :driversList="driversList" @open-chat="openExternalChat" />
+        :driversList="driversList" @open-chat="OpenExternalChat" />
+
       <ExternalChat v-model="showExternalChat" :orderId="currentChatOrderId" :driverName="currentChatDriverName" />
 
     </div>
@@ -135,6 +136,7 @@ import { mdiCheck, mdiCircleOutline, mdiClose, mdiPlay, mdiStop } from '@mdi/js'
 import { CustomMarker, formatTime, getMarkerIconByStatus, getPriority, getStatusColor, iconSelector, redColor } from '~/utils/utils';
 import OrderInformation from './OrderInformation.vue';
 import ExternalChat from './ExternalChat.vue';
+
 
 export default {
   props: {
@@ -349,7 +351,7 @@ export default {
     }
   },
   methods: {
-    openExternalChat(payload) {
+    OpenExternalChat(payload) {
       this.currentChatOrderId = payload?._id
       this.currentChatDriverName = payload?.driverName
       this.showExternalChat = true

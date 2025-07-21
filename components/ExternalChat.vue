@@ -56,7 +56,7 @@
 <script>
 export default {
     props: {
-        value: Boolean, // v-model
+        value: Boolean,
         orderId: {
             type: String,
             default: '',
