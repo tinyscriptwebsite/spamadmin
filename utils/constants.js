@@ -1,5 +1,5 @@
-const isDev = true;
-// const isDev = false;
+// const isDev = true;
+const isDev = false;
 
 export const _API_ADDRESS = isDev
   ? "http://localhost:7010"
@@ -7,7 +7,7 @@ export const _API_ADDRESS = isDev
 
 export const _WEBSITE_ADDRESS = isDev
   ? "http://localhost:4555"
-  : "https://spamadmin.cloud";
+  : "https://spamadmin.cloud";  
 
 export const _APP_NAME = "SPAM FOLDER";
 export const googleAPIKey = "AIzaSyBoobvW3DjKS-BszqdrBsNi3YQ2B-UMcCQ";
