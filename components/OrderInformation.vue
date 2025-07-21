@@ -1,7 +1,7 @@
 <template>
   <div class="!w-full">
     <a v-if="!useSingleDrawer" @click="drawer = true" class="order-id-text-1 di-opener text-decoration-none">#{{
-      orderNumber
+      text
     }}</a>
     <v-navigation-drawer overlay-color="blue" :hide-overlay="false" v-model="drawer" fixed right width="600" app>
       <loading-card v-if="loading" />
@@ -339,7 +339,6 @@ export default {
       lastRemainingMinutes: null,
       loading: false,
       data: null,
-      orderNumber: null,
       order: this.id,
       drivers: [],
       selected: null,
@@ -418,7 +417,7 @@ export default {
     data(newVal) {
       if (newVal) {
         this.renderMap += 1;
-        this.orderNumber = newVal.orderId;
+        this.text = newVal.orderId;
       }
     },
   },
