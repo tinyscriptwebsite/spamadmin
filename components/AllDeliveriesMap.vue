@@ -314,7 +314,6 @@ export default {
     }
     ,
     city(newVal) {
-      console.log(newVal);
       this.clearMarkers("city");
       if (this.cityPolygon) {
         this.cityPolygon.setMap(null);
@@ -370,7 +369,6 @@ export default {
       this.loadMapData();
     },
     showOrderInfo(item) {
-      console.log("item", item);
       this.orderInfo = item
       this.dialogData = null
       this.dialog = false

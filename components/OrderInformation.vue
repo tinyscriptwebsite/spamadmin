@@ -381,7 +381,6 @@ export default {
         }
 
         this.remainingMinutes = remainingMinutes;
-        console.log("RemainingMinutes ", this.remainingMinutes);
 
         const elapsedMinutes = totalMinutes - remainingMinutes;
         return totalMinutes > 0

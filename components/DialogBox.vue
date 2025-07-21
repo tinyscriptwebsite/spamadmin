@@ -16,7 +16,8 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr v-for="(row, index) in data" :key="row?.[keys.idKey] || index" style="cursor: pointer">
+                        <tr v-for="(row, index) in data" :key="row?.[keys.idKey] || index" style="cursor: pointer"
+                            @click="selectRow(row)">
                             <td>{{ row?.[keys.firstKey] || '-' }}</td>
                             <td>{{ row?.[keys.secondKey] || '-' }}</td>
                         </tr>
@@ -71,6 +72,9 @@ export default {
         close() {
             this.internalValue = false;
         },
+        selectRow(row) {
+            this.$emit('select', row); // Emit selected row to parent
+        }
     },
 };
 </script>
