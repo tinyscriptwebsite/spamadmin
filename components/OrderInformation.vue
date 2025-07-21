@@ -51,7 +51,7 @@
             </div>
           </div>
           <!-- Action buttons row -->
-          <div class="d-flex mb-3">
+          <div class="d-flex mb-3 flex-md-wrap ga-6 p-2">
             <reschedule-order @update="afterEditOrder" :id="data?._id" :orderData="data"
               @rescheduleDate="onRescheduleDate" />
             <assign-for-collection v-if="data?.unpaidCollection > 0" @update="afterEditOrder" :orderId="data?.orderId"
