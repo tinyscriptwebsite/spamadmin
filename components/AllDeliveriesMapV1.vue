@@ -304,7 +304,6 @@ export default {
     },
     socketEvent(newVal, oldVal) {
       if (newVal !== oldVal) {
-        console.log("socket change")
         this.receivePoints = true;
         this.clearMarkersForFilterChange();
       }

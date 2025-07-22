@@ -67,7 +67,7 @@
               (item?.status.includes("ROLL_OVER") ?
                 "(Late Deliveries)" : "") }}
             <span v-if="isDelayed(item.status)">
-              (Late by {{ formatDelay(item.expectedDeliveryTime) }})
+              (Late by {{ item.ETADelay + " min" || formatDelay(item.expectedDeliveryTime) }})
             </span>
           </p>
           <p class="pd-text-1">{{ item.address }}</p>
@@ -82,7 +82,7 @@
   </div>
 </template>
 <script>
-import { formatTime } from "~/utils/utils";
+import { formatTime, getPriority } from "~/utils/utils";
 
 export default {
   props: {
@@ -119,7 +119,6 @@ export default {
       const now = new Date();
       const expected = new Date(expectedDeliveryTime);
       const diffMs = now - expected;
-      console.log(diffMs, expected, now);
       if (diffMs <= 0) return '0 min';
 
       const totalMinutes = Math.floor(diffMs / 60000);
@@ -147,7 +146,7 @@ export default {
         .then((response) => {
           this.loading = false;
           if (response.data.status) {
-            this.items = response.data.data.sort((a, b) => a.orderSequence - b.orderSequence);
+            this.items = response.data.data.sort((a, b) => getPriority(a.status) - getPriority(b.status));
             this.$emit("update", this.items);
           } else if (response.data.message)
             this.$root.Notification.error(response.data.message);

@@ -503,6 +503,14 @@ export default {
             status: order.status,
             ETA: order.ETA,
             _id: order._id,
+            driverPointHistory: order.driverPointHistory,
+            driver: {
+              lat: order.driver.location.coordinates[1],
+              lng: order.driver.location.coordinates[0],
+              name: order.driver.fullName,
+              _id: order.driver._id,
+              bearing: order.driver.bearing,
+            },
           });
         }
       });
