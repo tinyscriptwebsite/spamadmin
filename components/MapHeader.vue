@@ -11,7 +11,7 @@
         </v-card>
       </div>
     </div>
-    <v-dialog v-model="dialog" max-width="850">
+    <v-dialog v-model="dialog" max-width="900">
       <v-card>
         <div class="d-flex align-center justify-space-between">
           <v-card-title>Destination Info ({{ dialogData?.length }})</v-card-title>
@@ -67,7 +67,11 @@
 
                   </td>
                   <td class="fw-medium text-no-wrap">
-                    <v-btn small @click="viewETA(item)" color="primary">View ETA</v-btn>
+                    <v-btn v-if="item.status.includes('PENDING')" small @click="ViewETA(item)" color="primary">View
+                      ETA</v-btn>
+                    <P v-else>
+                      -
+                    </P>
                   </td>
                 </tr>
               </tbody>

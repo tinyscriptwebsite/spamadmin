@@ -64,7 +64,7 @@
       <ExternalChat v-model="showExternalChat" :orderId="currentChatOrderId" :driverName="currentChatDriverName" />
 
     </div>
-    <v-dialog v-model="dialog" max-width="850">
+    <v-dialog v-model="dialog" max-width="950">
       <v-card>
         <div class="d-flex align-center justify-space-between">
           <v-card-title>Destination Info ({{ dialogData?.length }})</v-card-title>
@@ -120,7 +120,11 @@
                 <i @click="showOrderInfo(item)" class="fa-solid fa-up-right-from-square"></i>
               </td>
               <td class="fw-medium text-no-wrap">
-                <v-btn small @click="showRouteOnMap(item)" color="primary">View ETA</v-btn>
+                <v-btn v-if="item.status.includes('PENDING')" small @click="showRouteOnMap(item)" color="primary">View
+                  ETA</v-btn>
+                <P v-else>
+                  -
+                </P>
               </td>
             </tr>
           </tbody>
