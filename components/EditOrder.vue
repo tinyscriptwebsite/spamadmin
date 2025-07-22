@@ -7,7 +7,7 @@
             <v-btn outlined large depressed v-bind="attrs" v-on="on"
                 class="btn-blue-bordered-1 d-inline-block co-slider-opener mx-1">Edit Order</v-btn>
         </template>
-        <v-card class=" pa-10" rounded="xl">
+        <v-card class=" pa-10" rounded="xl" v-if="dialog">
             <div class="pa-10">
                 <div class="co-header mb-3 pb-3 border-bottom">
                     <div class="row align-items-center">
@@ -158,8 +158,60 @@
                             depressed><i class="fas fa-save me-1"></i>Add Product</v-btn>
                     </v-col>
                     <v-col cols="12" sm="6">
-                        <driver-suggest :key="driverSuggestKey" :postalCode="client.postalCode"
-                            @update="afterSelectDriver" />
+                        <div>
+                            <div v-if="loading">
+                                <v-progress-linear indeterminate height="10" class="rounded-xl"></v-progress-linear>
+                            </div>
+                            <div v-else>
+                                <div class="d-flex align-center justify-space-between">
+                                    <p class="co-title-2">Drivers</p>
+                                    <p>{{ list.length }}</p>
+                                </div>
+                                <v-row>
+                                    <v-col cols="12">
+                                        <v-autocomplete v-model="driver" :items="list" outlined class="rounded-lg mt-3"
+                                            color="blue-grey lighten-2" placeholder="Please select the driver"
+                                            item-text="fullName" item-value="_id" return-object counter clearable
+                                            :clear-icon="mdiClose" :menu-props="{
+                                                nudgeBottom: '20px',
+                                                zIndex: 999,
+                                                rounded: 'lg',
+                                            }">
+                                            <template v-slot:item="data">
+                                                <v-list-item-avatar>
+                                                    <img v-if="data.item?.avatar"
+                                                        :src="`http://api.spamadmin.cloud/files/${data.item?.avatar}`"
+                                                        :alt="data.item?.fullName" width="54" height="54"
+                                                        class="object-fit-cover w-100 h-100" />
+                                                    <img v-else src="/images/user-placeholder.webp"
+                                                        :alt="data.item?.fullName" width="54" height="54"
+                                                        class="object-fit-cover w-100 h-100" />
+                                                </v-list-item-avatar>
+                                                <v-list-item-content>
+                                                    <v-list-item-title>
+                                                        <p class="ado-driver-name1 mb-1">
+                                                            {{ data.item.fullName }}
+                                                            <span v-if="data.item.status === 'Online'"
+                                                                class="badge badge-green-1 ms-2">Online</span>
+                                                            <span v-else-if="data.item.status === 'NoCapacity'"
+                                                                class="badge badge-orange-1 ms-2">NoCapacity</span>
+                                                            <span v-else-if="data.item.status === 'Unavailable'"
+                                                                class="badge badge-red-1 ms-2">Unavailable</span>
+                                                            <span v-else-if="data.item.status === 'Offline'"
+                                                                class="badge badge-red-1 ms-2">Offline</span>
+                                                            <span v-else-if="data.item.status === 'in-progress'"
+                                                                class="badge badge-yellow-1 ms-2">in-progress</span>
+                                                        </p>
+                                                    </v-list-item-title>
+                                                    <v-list-item-subtitle>Area Code : {{ data.item.area.join(", ")
+                                                    }}</v-list-item-subtitle>
+                                                </v-list-item-content>
+                                            </template>
+                                        </v-autocomplete>
+                                    </v-col>
+                                </v-row>
+                            </div>
+                        </div>
                     </v-col>
 
                 </v-row>
@@ -184,7 +236,6 @@ export default {
         return {
             dialog: false,
             loading: false,
-            driverSuggestKey: 1,
             proviances: [],
             countries: [],
             products: [],
@@ -212,10 +263,16 @@ export default {
                 package: null
             }],
             driver: undefined,
+            selected: undefined,
+            list: [],
+            debouncedFindBestDriver: null, // Will hold our debounced function
         };
     },
     created() {
         this.countries = countriesList;
+        // Initialize all debounced functions
+        this.debouncedFindBestDriver = _.debounce(this.findBestDriver, 500);
+        this.debouncedFetchPostalData = _.debounce(this.fetchPostalCodeData, 500);
     },
     watch: {
         "client.country"(newVal) {
@@ -224,15 +281,33 @@ export default {
         "client.postalCode": {
             handler(newVal, oldVal) {
                 if (newVal === oldVal) return;
-                // Only trigger if:
-                // 1. Not a collection order
-                // 2. Postal code has changed
-                // 3. Postal code meets minimum length for the country
+
+                // Only proceed if debounced functions are initialized
+                if (!this.debouncedFindBestDriver || !this.debouncedFetchPostalData) {
+                    return;
+                }
+
+                // Cancel any previous debounced calls
+                if (this.debouncedFindBestDriver.cancel) {
+                    this.debouncedFindBestDriver.cancel();
+                }
+                if (this.debouncedFetchPostalData.cancel) {
+                    this.debouncedFetchPostalData.cancel();
+                }
+
                 if (newVal && this.shouldFetchPostalCode(newVal)) {
                     this.debouncedFetchPostalData(newVal);
                 }
+
+                if (newVal && newVal.length >= 3) {
+                    this.loading = true;
+                    this.debouncedFindBestDriver();
+                } else {
+                    this.loading = false;
+                    this.list = [];
+                }
             },
-            immediate: false
+            immediate: true
         },
         orderData: {
             immediate: true,
@@ -244,6 +319,37 @@ export default {
         },
     },
     methods: {
+        findBestDriver() {
+            // Use this.client.postalCode instead of this.postalCode
+            if (!this.client.postalCode || this.client.postalCode.length < 3) {
+                this.loading = false;
+                this.list = [];
+                return;
+            }
+
+            this.$axios({
+                url: `/api/v1/order/suggest-driver`,
+                method: "post",
+                data: {
+                    postalCode: this.client.postalCode, // Use client.postalCode
+                },
+            })
+                .then((response) => {
+                    this.loading = false;
+                    if (response.data.status) {
+                        this.list = response.data.data;
+                        this.selected = this.list[0]?._id || undefined;
+                    } else if (response.data.message) {
+                        this.$root.Notification.error(response.data.message);
+                    }
+                })
+                .catch((e) => {
+                    this.loading = false;
+                    if (e?.response?.data?.message) {
+                        this.$root.Notification.error(e.response.data.message);
+                    }
+                });
+        },
         populateForm(order) {
             this.client = {
                 fullName: order?.client?.fullName || "",
@@ -255,6 +361,9 @@ export default {
                 country: order?.client?.country || "",
                 province: order?.client?.province || "",
             };
+            // Set the driver object if it exists
+            this.driver = order?.driver || undefined;
+
 
             this.unpaidCollection = order.unpaidCollection || 0;
             this.payingCollection = order.payingCollection || 0;
@@ -266,7 +375,10 @@ export default {
                     package: pkg,
                 };
             })
-            // .filter(entry => entry.product && entry.package); // only keep valid pairs
+            // If we have a driver but no list yet, find the driver
+            if (this.driver?._id && !this.list.some(d => d._id === this.driver._id)) {
+                this.findBestDriver();
+            }
         },
         addProductEntry() {
             this.productEntries.push({
@@ -319,8 +431,9 @@ export default {
         }, 500),
 
         async fetchPostalCodeData(postalCode) {
+            console.log("Fetching postal data for:", postalCode);
             if (!postalCode) return;
-
+            console.log("Fetching postal data for:", postalCode);
             this.isFetchingPostalData = true;
 
             try {
@@ -331,7 +444,7 @@ export default {
                         else reject(status);
                     });
                 });
-
+                console.log("Geocode response:", response);
                 if (response && response.length > 0) {
                     this.processGeocodeResponse(response[0]);
                 }
@@ -410,6 +523,12 @@ export default {
             this.client.postalCode = e.postalCode;
             this.client.country = this.countries.find((country) => country.name === e.country)?.code;
             this.client.province = this.proviances.find((province) => province.name === e.province)?.state_code;
+            // Force update driver suggestions by triggering a reactive update
+            this.$nextTick(() => {
+                if (this.$refs.driverSuggest) {
+                    this.$refs.driverSuggest.updateSuggestions();
+                }
+            });
         },
         afterSelectPackage(e) {
             this.selectedPackage = e.package;
@@ -478,6 +597,15 @@ export default {
                 });
         },
     },
+    beforeDestroy() {
+        // Only try to cancel if functions exist
+        if (this.debouncedFindBestDriver?.cancel) {
+            this.debouncedFindBestDriver.cancel();
+        }
+        if (this.debouncedFetchPostalData?.cancel) {
+            this.debouncedFetchPostalData.cancel();
+        }
+    }
 };
 </script>
 

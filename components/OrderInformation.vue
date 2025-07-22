@@ -305,6 +305,7 @@ import moment from "moment";
 import { formatTime, iconSelector } from "~/utils/utils";
 import UnSuspension from "./UnSuspension.vue";
 import UserSelector from "./UserSelector.vue";
+import { EOrderStatus } from "~/utils/tyeps";
 
 export default {
   components: {
@@ -348,16 +349,7 @@ export default {
       hoveredOrderId: null,
       otherOrders: null,
       remainingMinutes: 0,
-      allowedState: [
-        "PENDING_ORDER",
-        "PENDING_COLLECTION",
-        "PENDING_DELAY",
-        "PENDING_ROLL_OVER",
-        "ORDER_IN_PROGRESS",
-        "IN_PROGRESS_COLLECTION",
-        "IN_PROGRESS_DELAY",
-        "IN_PROGRESS_ROLL_OVER",
-      ],
+      allowedState: EOrderStatus,
     };
   },
   computed: {
@@ -500,7 +492,8 @@ export default {
     afterFindOtherOrders(e) {
       let o = [];
       e.forEach((order) => {
-        if (this.allowedState.includes(order.status)) {
+
+        if (Object.values(this.allowedState).includes(order.status)) {
           o.push({
             lat: order.destinationLocation.coordinates[1],
             lng: order.destinationLocation.coordinates[0],

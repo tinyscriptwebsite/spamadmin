@@ -247,6 +247,7 @@ export default {
       }
     },
     createRoute(response, locationInformation, content) {
+      console.log("Creating new route for:", locationInformation._id);
       const dr = new google.maps.DirectionsRenderer({
         map: this.map,
         preserveViewport: true,

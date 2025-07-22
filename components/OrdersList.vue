@@ -204,6 +204,12 @@
                     </span>
                   </p>
                 </div>
+                <div v-else-if="item?.status.includes('DELIVERED')"
+                  :style="{ position: 'absolute', whiteSpace: 'nowrap', left: 0, width: 100 + '%', textAlign: 'center' }">
+                  <p class="timeline-text-1">
+                    Delivered in {{ calculateDeliveryTime(item) || '-' }}
+                  </p>
+                </div>
               </div>
               <div class="de-h-timeline-item">
                 <img v-if="item?.status.includes('DELIVERED')" src="/images/delivery-icon-1-green.svg" width="40"
@@ -362,6 +368,20 @@ export default {
 
       // If pending or other status, show 0%
       return 0;
+    },
+    calculateDeliveryTime(item) {
+      const deliveryTime = new Date(item.deliveryStarted).getTime() / 60000;
+      const deliveredAt = new Date(item.deliveredAt).getTime() / 60000;
+
+      const totalMinutes = Math.floor(deliveredAt - deliveryTime);
+      const hours = Math.floor(totalMinutes / 60);
+      const minutes = totalMinutes % 60;
+
+      let result = "";
+      if (hours > 0) result += `${hours}h `;
+      if (minutes > 0 || hours === 0) result += `${minutes} min`;
+
+      return result.trim();
     },
     getLineProgress(index, item) {
       const totalSteps = item?.timeline?.length || 1;

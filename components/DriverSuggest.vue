@@ -76,6 +76,7 @@ export default {
       this.$emit("update", newVal);
     },
     postalCode(newVal) {
+      console.log("Finding best driver for postal code:", this.postalCode);
       if (newVal && newVal.length >= 3) {
         this.loading = true;
         this.debouncedFindBestDriver();
