@@ -1,7 +1,8 @@
 <template>
     <div>
-        <v-navigation-drawer v-model="drawer" fixed right width="390" class="external-chat-drawer" hide-overlay
-            disable-resize-watcher disable-route-watcher scrim="false">
+        <v-navigation-drawer v-model="drawer" fixed right :style="{ '--drawer-right': computedRight + 'px' }"
+            width="390" class="external-chat-drawer" hide-overlay disable-resize-watcher disable-route-watcher
+            scrim="false">
             <div class="align-center mb-4">
                 <div v-if="chatInformation" class="chat-slider-header">
                     <div class="d-flex align-center justify-start">
@@ -85,9 +86,19 @@ export default {
             this.drawer = true;
         }
     },
+    computed: {
+        computedRight() {
+            return Math.max(0, window.innerWidth - 990); // Ensure it doesn't go negative
+        }
+    },
     watch: {
         value(val) {
             this.drawer = val;
+        },
+        // Add this to your existing watchers
+        '$vuetify.breakpoint.width'() {
+            // This will force recomputation when window resizes
+            this.$forceUpdate();
         },
         drawer(val) {
             this.$emit('input', val);
@@ -215,7 +226,7 @@ export default {
 <style scoped>
 .external-chat-drawer {
     position: fixed !important;
-    right: 39% !important;
+    left: var(--drawer-right) !important;
     /* Position to the left of the order info */
     z-index: 2100 !important;
     transition: right 0.3s ease;
