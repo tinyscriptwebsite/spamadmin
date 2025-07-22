@@ -1448,31 +1448,79 @@ export default {
     //     .map(driver => driver.driver);
     //   this.showDialog = true;
     // },
+    // toggleOfflineMarkers(offlineIsActive) {
+    //   // Just toggle the dialog visibility and prepare the list
+    //   this.showOfflineMarkers = offlineIsActive;
+    //   this.dialogTitle = 'Offline Drivers Info';
+
+    //   // Convert the Map to array of marker objects for easier searching
+    //   const markersArray = Array.from(this.markers.values());
+
+    //   this.driverOnlineOfflineList = this.drivers
+    //     .filter(driver => driver.driver?.isOnline === false)
+    //     .map(driver => {
+    //       // Find marker by driver ID - check both possible key formats
+    //       const markerInfo = markersArray.find(m =>
+    //         m.driver?._id === driver.driver?._id ||
+    //         m._id === driver.driver?._id
+    //       );
+
+
+    //       return {
+    //         ...driver.driver,
+    //         _marker: markerInfo
+    //       };
+    //     });
+
+    //   this.showDialog = true; // Show the dialog
+    // },
     toggleOfflineMarkers(offlineIsActive) {
-      // Just toggle the dialog visibility and prepare the list
       this.showOfflineMarkers = offlineIsActive;
       this.dialogTitle = 'Offline Drivers Info';
 
-      // Convert the Map to array of marker objects for easier searching
       const markersArray = Array.from(this.markers.values());
 
-      this.driverOnlineOfflineList = this.drivers
-        .filter(driver => driver.driver?.isOnline === false)
-        .map(driver => {
-          // Find marker by driver ID - check both possible key formats
-          const markerInfo = markersArray.find(m =>
-            m.driver?._id === driver.driver?._id ||
-            m._id === driver.driver?._id
-          );
+      if (offlineIsActive) {
+        //  Show offline markers and prepare list
+        this.driverOnlineOfflineList = this.drivers
+          .filter(driver => driver.driver?.isOnline === false)
+          .map(driver => {
+            const markerInfo = markersArray.find(m =>
+              m.driver?._id === driver.driver?._id ||
+              m._id === driver.driver?._id
+            );
 
+            // Show the offline marker if it exists
+            if (markerInfo?.marker) {
+              markerInfo.marker.setVisible(true);
+            }
 
-          return {
-            ...driver.driver,
-            _marker: markerInfo
-          };
-        });
+            return {
+              ...driver.driver,
+              _marker: markerInfo
+            };
+          });
 
-      this.showDialog = true; // Show the dialog
+        this.showDialog = true;
+      } else {
+        // 3. Close dialog, hide offline markers, show online ones
+        this.showDialog = false;
+        this.showOfflineMarkers = false;
+        this.toggleOnlineMarkers(true);
+        this.showOnlineMarkers = true;
+
+        this.drivers
+          .filter(driver => driver.driver?.isOnline === false)
+          .forEach(driver => {
+            const markerInfo = markersArray.find(m =>
+              m.driver?._id === driver.driver?._id ||
+              m._id === driver.driver?._id
+            );
+            if (markerInfo?.marker) {
+              markerInfo.marker.setVisible(false);
+            }
+          });
+      }
     },
 
     zoomToDriver(selectedDriver) {
