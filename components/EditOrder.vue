@@ -171,7 +171,7 @@
                                     <v-col cols="12">
                                         <v-autocomplete v-model="driver" :items="list" outlined class="rounded-lg mt-3"
                                             color="blue-grey lighten-2" placeholder="Please select the driver"
-                                            item-text="fullName" item-value="_id" return-object counter clearable
+                                            item-text="fullName" item-value="_id" counter clearable
                                             :clear-icon="mdiClose" :menu-props="{
                                                 nudgeBottom: '20px',
                                                 zIndex: 999,
@@ -204,7 +204,7 @@
                                                         </p>
                                                     </v-list-item-title>
                                                     <v-list-item-subtitle>Area Code : {{ data.item.area.join(", ")
-                                                    }}</v-list-item-subtitle>
+                                                        }}</v-list-item-subtitle>
                                                 </v-list-item-content>
                                             </template>
                                         </v-autocomplete>
@@ -431,9 +431,7 @@ export default {
         }, 500),
 
         async fetchPostalCodeData(postalCode) {
-            console.log("Fetching postal data for:", postalCode);
             if (!postalCode) return;
-            console.log("Fetching postal data for:", postalCode);
             this.isFetchingPostalData = true;
 
             try {
@@ -444,7 +442,6 @@ export default {
                         else reject(status);
                     });
                 });
-                console.log("Geocode response:", response);
                 if (response && response.length > 0) {
                     this.processGeocodeResponse(response[0]);
                 }
@@ -534,9 +531,6 @@ export default {
             this.selectedPackage = e.package;
             this.selectedProduct = e.product;
         },
-        afterSelectDriver(event) {
-            this.driver = event;
-        },
         submit() {
             this.loading = true;
             const body = {
@@ -546,7 +540,7 @@ export default {
                 clientDocument: this.client,
                 payingCollection: this.payingCollection
             };
-            if (this.driver) body.driver = this.driver;
+            if (this.driver) body.driver = this.driver._id;
             if (this.clientId) body.client = this.clientId;
             this.$axios({
                 url: `/api/v1/order/${this.orderData._id}`,
