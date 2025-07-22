@@ -9,7 +9,8 @@
         <orders-point v-if="receivePoints" :id="id" :orderId="orderId" :client="client"
           :defaultQuery="dateFilter + '&rollover=true'" :driver="driver" :postalCode="postalCode" :city="city"
           @points="afterReceiveNewPoints" @complete="afterCompleteDrawMarkersInMap" />
-        <map-header :driversList="driversList" :orders="orders" :total="total" @update="activeFocus" />
+        <map-header :driversList="driversList" :orders="orders" :total="total" @update="activeFocus"
+          @open-map="showRouteOnMap" />
         <div class="map-holder-1-info-holder-2">
           <toggle-online-markers v-if="showDriver" :total="onlineTotal || 0" @toggle="toggleOnlineMarkers"
             :key="renderMarkerControllers + 'onm'" />
@@ -83,6 +84,7 @@
               <th class="text-left font-weight-bold">Destination</th>
               <th class="text-left font-weight-bold">Status</th>
               <th class="text-left font-weight-bold">Details</th>
+              <th class="text-left font-weight-bold">View ETA</th>
             </tr>
           </thead>
           <tbody>
@@ -116,6 +118,9 @@
               </td>
               <td class="pa-1">
                 <i @click="showOrderInfo(item)" class="fa-solid fa-up-right-from-square"></i>
+              </td>
+              <td class="fw-medium text-no-wrap">
+                <v-btn small @click="showRouteOnMap(item)" color="primary">View ETA</v-btn>
               </td>
             </tr>
           </tbody>
@@ -347,6 +352,124 @@ export default {
     }
   },
   methods: {
+    async showRouteOnMap(item) {
+      try {
+        // Set loading state
+        this.$set(item, '_isShowingRoute', true);
+        this.dialog = false
+        // Get driver's current location (last point in history)
+        const driverPoints = item.driverPointHistory || [];
+        const lastDriverPoint = driverPoints.length > 0 ?
+          driverPoints[driverPoints.length - 1] :
+          { lat: item.driver.location.coordinates[1], lng: item.driver.location.coordinates[0] };
+
+        const origin = {
+          lat: lastDriverPoint.lat,
+          lng: lastDriverPoint.lng
+        };
+
+        const destination = {
+          lat: item.destinationLocation.coordinates[1],
+          lng: item.destinationLocation.coordinates[0]
+        };
+
+        // Clear any existing route for this item
+        if (item._directionsRenderer) {
+          item._directionsRenderer.setMap(null);
+        }
+        if (item._actualPathRenderer) {
+          item._actualPathRenderer.setMap(null);
+        }
+
+        // 1. Draw the actual path taken by driver (from driverPointHistory)
+        if (driverPoints.length > 1) {
+          const actualPath = new google.maps.Polyline({
+            path: driverPoints.map(p => ({ lat: p.lat, lng: p.lng })),
+            geodesic: true,
+            strokeColor: '#FF0000', // Red for actual path
+            strokeOpacity: 0.8,
+            strokeWeight: 4,
+            zIndex: 1000
+          });
+          actualPath.setMap(this.map);
+          this.$set(item, '_actualPathRenderer', actualPath);
+        }
+
+        // 2. Draw the route from last position to destination
+        const directionsRenderer = new google.maps.DirectionsRenderer({
+          map: this.map,
+          suppressMarkers: true,
+          polylineOptions: {
+            strokeColor: '#4285F4', // Blue for planned route
+            strokeOpacity: 1.0,
+            strokeWeight: 5,
+            zIndex: 999
+          }
+        });
+
+        // Calculate and display route
+        const response = await new Promise((resolve, reject) => {
+          this.directionsService.route({
+            origin: origin,
+            destination: destination,
+            travelMode: google.maps.TravelMode.DRIVING
+          }, (result, status) => {
+            if (status === 'OK') resolve(result);
+            else reject(status);
+          });
+        });
+
+        // Display the route
+        directionsRenderer.setDirections(response);
+
+        // Fit bounds to show entire route and actual path
+        const bounds = new google.maps.LatLngBounds();
+        bounds.extend(origin);
+        bounds.extend(destination);
+
+        // Include all driver points in bounds
+        driverPoints.forEach(point => {
+          bounds.extend(new google.maps.LatLng(point.lat, point.lng));
+        });
+
+        this.map.fitBounds(bounds);
+
+        // Store the renderer reference on the item
+        this.$set(item, '_directionsRenderer', directionsRenderer);
+
+        // Automatically remove after 20 seconds
+        setTimeout(() => {
+          this.removeRouteFromMap(item);
+        }, 10000);
+
+      } catch (error) {
+        console.error('Error showing route:', error);
+        this.$root.Notification.error('Could not display route');
+      } finally {
+        this.$set(item, '_isShowingRoute', false);
+      }
+    },
+
+    removeRouteFromMap(item) {
+      if (item._directionsRenderer) {
+        item._directionsRenderer.setMap(null);
+        this.$delete(item, '_directionsRenderer');
+      }
+      if (item._actualPathRenderer) {
+        item._actualPathRenderer.setMap(null);
+        this.$delete(item, '_actualPathRenderer');
+      }
+    },
+
+    // Add this to your beforeDestroy hook
+    beforeDestroy() {
+      // Clean up any remaining routes
+      if (this.dialogData) {
+        this.dialogData.forEach(item => {
+          this.removeRouteFromMap(item);
+        });
+      }
+    },
     OpenExternalChat(payload) {
       this.currentChatOrderId = payload?._id
       this.currentChatDriverName = payload?.driverName
@@ -1417,63 +1540,7 @@ export default {
       //   ]
       // }
     },
-    // toggleOfflineMarkers(offlineIsActive) {
-    //   this.showOfflineMarkers = offlineIsActive;
-    //   if (!offlineIsActive) {
-    //     this.toggleOnlineMarkers(true);
-    //     this.showOnlineMarkers = true
-    //   }
-    //   let bounds = new google.maps.LatLngBounds();
-    //   let useBounds = false;
-    //   this.markers.forEach((markerInfo) => {
-    //     if (markerInfo.type === "driver") {
-    //       if (offlineIsActive) {
-    //         if (!markerInfo.isOnline) {
-    //           markerInfo.marker.setMap(this.map);
-    //           bounds.extend({
-    //             lat: markerInfo.marker.getPosition().lat(),
-    //             lng: markerInfo.marker.getPosition().lng(),
-    //           });
-    //           if (!useBounds) useBounds = true;
-    //         }
-    //       } else {
-    //         if (!markerInfo.isOnline) markerInfo.marker.setMap(null);
-    //       }
-    //     }
-    //   });
-    //   if (useBounds) this.map.fitBounds(bounds);
-    //   this.dialogTitle = 'Offline Drivers Info';
-    //   this.driverOnlineOfflineList = this.drivers
-    //     .filter(driver => driver.driver?.isOnline === false)
-    //     .map(driver => driver.driver);
-    //   this.showDialog = true;
-    // },
-    // toggleOfflineMarkers(offlineIsActive) {
-    //   // Just toggle the dialog visibility and prepare the list
-    //   this.showOfflineMarkers = offlineIsActive;
-    //   this.dialogTitle = 'Offline Drivers Info';
 
-    //   // Convert the Map to array of marker objects for easier searching
-    //   const markersArray = Array.from(this.markers.values());
-
-    //   this.driverOnlineOfflineList = this.drivers
-    //     .filter(driver => driver.driver?.isOnline === false)
-    //     .map(driver => {
-    //       // Find marker by driver ID - check both possible key formats
-    //       const markerInfo = markersArray.find(m =>
-    //         m.driver?._id === driver.driver?._id ||
-    //         m._id === driver.driver?._id
-    //       );
-
-
-    //       return {
-    //         ...driver.driver,
-    //         _marker: markerInfo
-    //       };
-    //     });
-
-    //   this.showDialog = true; // Show the dialog
-    // },
     toggleOfflineMarkers(offlineIsActive) {
       this.showOfflineMarkers = offlineIsActive;
       this.dialogTitle = 'Offline Drivers Info';

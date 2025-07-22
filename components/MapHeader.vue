@@ -32,6 +32,7 @@
                   <th class="text-left font-weight-bold">Destination</th>
                   <th class="text-left font-weight-bold">Status</th>
                   <th class="text-left font-weight-bold">Details</th>
+                  <th class="text-left font-weight-bold">View ETA</th>
 
                 </tr>
               </thead>
@@ -64,6 +65,9 @@
                   <td class="fw-medium text-no-wrap">
                     <i @click="showOrderInfo(item)" class="fa-solid fa-up-right-from-square"></i>
 
+                  </td>
+                  <td class="fw-medium text-no-wrap">
+                    <v-btn small @click="viewETA(item)" color="primary">View ETA</v-btn>
                   </td>
                 </tr>
               </tbody>
@@ -128,6 +132,10 @@ export default {
     }
   },
   methods: {
+    viewETA(payload) {
+      this.dialog = false
+      this.$emit('open-map', payload)
+    },
     OpenExternalChat(payload) {
       this.currentChatOrderId = payload?._id
       this.currentChatDriverName = payload?.driverName

@@ -84,7 +84,7 @@
 
           <div class="row">
             <div class="col-md-3">
-              <p class="text-1 opacity-50 mb-1">Full Name</p>
+              <p class="text-1 opacity-50 mb-1">Client Name</p>
               <p class="text-2">{{ data?.client?.fullName || "-" }}</p>
             </div>
             <div class="col-md-3">
