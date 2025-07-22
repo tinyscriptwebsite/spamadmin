@@ -140,28 +140,50 @@ export default {
 
       if (this.destinations.length === 0) return;
 
-      // First draw route from driver to first destination
-      const firstDestination = this.destinations[0];
-      await this.drawRoute(
-        this.driverLocation,
-        { lat: firstDestination.lat, lng: firstDestination.lng },
-        firstDestination
-      );
+      // // First draw route from driver to first destination
+      // const firstDestination = this.destinations[0];
+      // await this.drawRoute(
+      //   this.driverLocation,
+      //   { lat: firstDestination.lat, lng: firstDestination.lng },
+      //   firstDestination
+      // );
 
       // Then draw routes between destinations
       for (let i = 1; i < this.destinations.length; i++) {
         const prevDest = this.destinations[i - 1];
         const currentDest = this.destinations[i];
-        await this.drawRoute(
-          { lat: prevDest.lat, lng: prevDest.lng },
-          { lat: currentDest.lat, lng: currentDest.lng },
-          currentDest
-        );
+        console.log("Drawing path for delivered destination:", currentDest);
+        if (currentDest.status.includes("delivered")) {
+          this.drawPathOnMap(currentDest._id, currentDest.status, currentDest.driverPointHistory);
+        } else if (currentDest.status.includes("cancelled")) {
+          continue;
+        } else {
+          await this.drawRoute(
+            { lat: prevDest.lat, lng: prevDest.lng },
+            { lat: currentDest.lat, lng: currentDest.lng },
+            currentDest
+          );
+        }
       }
 
       if (this.enableBounds && this.map) {
         this.map.fitBounds(this.bounds);
       }
+    },
+    drawPathOnMap(id, status, routeCoordinates) {
+      let route = this.routeOnMap.get(id);
+      if (route) return;
+      let color = getStatusColor(status);
+      var routePath = new google.maps.Polyline({
+        path: routeCoordinates,
+        geodesic: true,
+        strokeColor: color,
+        strokeOpacity: 1.0,
+        strokeWeight: 4,
+      });
+      routePath.setMap(this.map);
+      this.routeOnMap.set(id, routePath);
+      return routePath;
     },
     smoothUpdateDirections(newLocation) {
       // Update driver marker
