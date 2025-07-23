@@ -204,7 +204,7 @@
                                                         </p>
                                                     </v-list-item-title>
                                                     <v-list-item-subtitle>Area Code : {{ data.item.area.join(", ")
-                                                    }}</v-list-item-subtitle>
+                                                        }}</v-list-item-subtitle>
                                                 </v-list-item-content>
                                             </template>
                                         </v-autocomplete>
@@ -299,6 +299,7 @@ export default {
                 }
 
                 if (newVal && this.shouldFetchPostalCode(newVal) && !this.initial) {
+                    console.log("Fetching postal code data for:", newVal);
                     this.debouncedFetchPostalData(newVal);
                 }
 
@@ -360,9 +361,9 @@ export default {
                 fullName: order?.client?.fullName || "",
                 lastName: order?.client?.lastName || "",
                 phone: order?.client?.phone || "",
-                address: order?.client?.address || "",
-                city: order?.client?.city || "",
-                postalCode: order?.client?.postalCode || "",
+                address: order?.address || "",
+                city: order?.city || "",
+                postalCode: order?.destination || "",
                 country: order?.client?.country || "",
                 province: order?.client?.province || "",
             };
