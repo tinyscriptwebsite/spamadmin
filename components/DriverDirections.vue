@@ -2,7 +2,7 @@
   <div>
     <div class="d-flex align-center justify-space-between py-5">
       <h3>Directions</h3>
-      <h3 class="text-decoration-underline">{{ destinations.length }}</h3>
+      <!-- <h3 class="text-decoration-underline">{{ destinations.length }}</h3> -->
     </div>
     <div class="map-holder-1 position-relative">
       <div :id="mapId" class="map-container"></div>

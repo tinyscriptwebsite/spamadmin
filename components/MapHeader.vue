@@ -24,20 +24,20 @@
             <template v-slot:default>
               <thead>
                 <tr>
-                  <th class="text-left font-weight-bold">Order</th>
-                  <th class="text-left font-weight-bold">Duration</th>
-                  <th class="text-left font-weight-bold">Delivery Time</th>
-                  <th class="text-left font-weight-bold">Driver</th>
-                  <th class="text-left font-weight-bold">ETA</th>
-                  <th class="text-left font-weight-bold">Destination</th>
-                  <th class="text-left font-weight-bold">Status</th>
-                  <th class="text-left font-weight-bold">Details</th>
-                  <th class="text-left font-weight-bold">View ETA</th>
+                  <th class="text-center font-weight-bold">Order</th>
+                  <th class="text-center font-weight-bold">Duration</th>
+                  <th class="text-center font-weight-bold">Delivery Time</th>
+                  <th class="text-center font-weight-bold">Driver</th>
+                  <th class="text-center font-weight-bold">ETA</th>
+                  <th class="text-center font-weight-bold">Destination</th>
+                  <th class="text-center font-weight-bold">Status</th>
+                  <th class="text-center font-weight-bold">Details</th>
+                  <th class="text-center font-weight-bold">View ETA</th>
 
                 </tr>
               </thead>
               <tbody>
-                <tr v-for="item in dialogData" :key="item._id">
+                <tr v-for="item in dialogData" :key="item._id" class="text-center">
                   <td class="fw-medium">
                     <nuxt-link :to="`/orders/details/${item._id}`"
                       class="text-black fw-semibold text-decoration-underline">#{{ item.orderId }}</nuxt-link>

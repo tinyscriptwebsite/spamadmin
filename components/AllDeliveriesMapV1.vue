@@ -64,7 +64,7 @@
       <ExternalChat v-model="showExternalChat" :orderId="currentChatOrderId" :driverName="currentChatDriverName" />
 
     </div>
-    <v-dialog v-model="dialog" max-width="950">
+    <v-dialog v-model="dialog" max-width="1025">
       <v-card>
         <div class="d-flex align-center justify-space-between">
           <v-card-title>Destination Info ({{ dialogData?.length }})</v-card-title>
@@ -75,21 +75,21 @@
         <v-simple-table dense class="p-0">
           <thead>
             <tr>
-              <th class="text-left font-weight-bold">Order Seq</th>
-              <th class="text-left font-weight-bold">Order</th>
-              <th class="text-left font-weight-bold">Delivery Time</th>
-              <th class="text-left font-weight-bold">Driver</th>
-              <th class="text-left font-weight-bold">Duration</th>
-              <th class="text-left font-weight-bold">ETA</th>
-              <th class="text-left font-weight-bold">Destination</th>
-              <th class="text-left font-weight-bold">Status</th>
-              <th class="text-left font-weight-bold">Details</th>
-              <th class="text-left font-weight-bold">View ETA</th>
+              <th class="text-center font-weight-bold text-no-wrap">Order Seq</th>
+              <th class="text-center font-weight-bold">Order</th>
+              <th class="text-center font-weight-bold text-no-wrap">Delivery Time</th>
+              <th class=" text-center font-weight-bold">Driver</th>
+              <th class="text-center font-weight-bold">Duration</th>
+              <th class="text-center font-weight-bold">ETA</th>
+              <th class="text-center font-weight-bold">Destination</th>
+              <th class="text-center font-weight-bold">Status</th>
+              <th class="text-center font-weight-bold">Details</th>
+              <th class="text-center font-weight-bold">View ETA</th>
             </tr>
           </thead>
           <tbody>
-            <tr v-for="(item) in dialogData" :key="item._id">
-              <td>
+            <tr v-for="(item) in dialogData" :key="item._id" class="text-center">
+              <td class="fw-medium">
                 {{ item.orderSequence }}
               </td>
               <td>
@@ -98,14 +98,14 @@
                     item.orderId }}</nuxt-link>
               </td>
               <td class="fw-medium text-no-wrap">{{ calculateDeliveryTime(item) || "-" }}</td>
-              <td>
+              <td class="fw-medium text-no-wrap">
                 <nuxt-link :to="`/staffs/drivers/details/${item.driver._id}`"
                   class="text-black fw-semibold text-decoration-underline">{{
                     item.driver.fullName }}</nuxt-link>
               </td>
-              <td>{{ item.ETADuration }}</td>
-              <td>{{ formatTime(item.expectedDeliveryTime) }}</td>
-              <td>{{ item.destination }}</td>
+              <td class="fw-medium text-no-wrap">{{ item.ETADuration }}</td>
+              <td class="fw-medium text-no-wrap">{{ formatTime(item.expectedDeliveryTime) }}</td>
+              <td class="fw-medium text-no-wrap">{{ item.destination }}</td>
               <td class="!w-fit">
                 <span :class="{
                   'badge badge-red-1': item.status?.includes('CANCELLED'),
@@ -357,22 +357,14 @@ export default {
   methods: {
     async showRouteOnMap(item) {
       try {
-        // Hide any dialog (optional)
-        this.dialog = false;
-
-        // Ensure directionsService is initialized
-        if (!this.directionsService) {
-          this.directionsService = new google.maps.DirectionsService();
-        }
-
+        // Set loading state
+        this.$set(item, '_isShowingRoute', true);
+        this.dialog = false
+        // Get driver's current location (last point in history)
         const driverPoints = item.driverPointHistory || [];
-
-        const lastDriverPoint = driverPoints.length > 0
-          ? driverPoints[driverPoints.length - 1]
-          : {
-            lat: item.driver.location.coordinates[1],
-            lng: item.driver.location.coordinates[0]
-          };
+        const lastDriverPoint = driverPoints.length > 0 ?
+          driverPoints[driverPoints.length - 1] :
+          { lat: item.driver.location.coordinates[1], lng: item.driver.location.coordinates[0] };
 
         const origin = {
           lat: lastDriverPoint.lat,
@@ -385,14 +377,19 @@ export default {
         };
 
         // Clear any existing route for this item
-        this.removeRouteFromMap(item);
+        if (item._directionsRenderer) {
+          item._directionsRenderer.setMap(null);
+        }
+        if (item._actualPathRenderer) {
+          item._actualPathRenderer.setMap(null);
+        }
 
-        // 1. Draw actual path (in red)
-        if (driverPoints.length >= 2) {
+        // 1. Draw the actual path taken by driver (from driverPointHistory)
+        if (driverPoints.length > 1) {
           const actualPath = new google.maps.Polyline({
             path: driverPoints.map(p => ({ lat: p.lat, lng: p.lng })),
             geodesic: true,
-            strokeColor: '#FF0000', // Red
+            strokeColor: '#FF0000', // Red for actual path
             strokeOpacity: 0.8,
             strokeWeight: 4,
             zIndex: 1000
@@ -401,64 +398,58 @@ export default {
           this.$set(item, '_actualPathRenderer', actualPath);
         }
 
-        // 2. Draw planned route (in blue)
+        // 2. Draw the route from last position to destination
         const directionsRenderer = new google.maps.DirectionsRenderer({
           map: this.map,
           suppressMarkers: true,
           polylineOptions: {
-            strokeColor: '#4285F4',
+            strokeColor: '#4285F4', // Blue for planned route
             strokeOpacity: 1.0,
             strokeWeight: 5,
             zIndex: 999
           }
         });
 
-        // Get route from Google
-        const directionsResult = await new Promise((resolve, reject) => {
-          this.directionsService.route(
-            {
-              origin,
-              destination,
-              travelMode: google.maps.TravelMode.DRIVING
-            },
-            (result, status) => {
-              if (status === 'OK') resolve(result);
-              else reject(new Error('Google Maps route failed: ' + status));
-            }
-          );
+        // Calculate and display route
+        const response = await new Promise((resolve, reject) => {
+          this.directionsService.route({
+            origin: origin,
+            destination: destination,
+            travelMode: google.maps.TravelMode.DRIVING
+          }, (result, status) => {
+            if (status === 'OK') resolve(result);
+            else reject(status);
+          });
         });
 
-        directionsRenderer.setDirections(directionsResult);
-        this.$set(item, '_directionsRenderer', directionsRenderer);
+        // Display the route
+        directionsRenderer.setDirections(response);
 
-        // Fit map bounds
+        // Fit bounds to show entire route and actual path
         const bounds = new google.maps.LatLngBounds();
         bounds.extend(origin);
         bounds.extend(destination);
-        driverPoints.forEach(p => bounds.extend(new google.maps.LatLng(p.lat, p.lng)));
+
+        // Include all driver points in bounds
+        driverPoints.forEach(point => {
+          bounds.extend(new google.maps.LatLng(point.lat, point.lng));
+        });
+
         this.map.fitBounds(bounds);
 
-        // Automatically remove after 10 seconds
-        setTimeout(() => this.removeRouteFromMap(item), 10000);
+        // Store the renderer reference on the item
+        this.$set(item, '_directionsRenderer', directionsRenderer);
+
+        // Automatically remove after 20 seconds
+        setTimeout(() => {
+          this.removeRouteFromMap(item);
+        }, 10000);
 
       } catch (error) {
         console.error('Error showing route:', error);
-        if (this.$root?.Notification?.error) {
-          this.$root.Notification.error('Could not display route');
-        } else {
-          alert('Could not display route');
-        }
-      }
-    },
-
-    removeRouteFromMap(item) {
-      if (item._actualPathRenderer) {
-        item._actualPathRenderer.setMap(null);
-        this.$set(item, '_actualPathRenderer', null);
-      }
-      if (item._directionsRenderer) {
-        item._directionsRenderer.setMap(null);
-        this.$set(item, '_directionsRenderer', null);
+        this.$root.Notification.error('Could not display route');
+      } finally {
+        this.$set(item, '_isShowingRoute', false);
       }
     },
 
@@ -1017,6 +1008,25 @@ export default {
               ${driver?.isOnline ? "Online" : "Offline"}
             </span>
             <p class="map-pop-text-1">${driver?.fullName}</p>
+        <button id="close-info-window"
+  style="
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 21px;
+    height: 21px;
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 50%;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 999;
+    line-height: 22px;
+    text-align: center;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+    display: none;
+  ">✕</button>
           </div>
         </div>`;
 
@@ -1474,7 +1484,6 @@ export default {
           if (this.activeInfoWindow) {
             this.activeInfoWindow.close();
           }
-
           // Open the clicked marker's info window
           markerInfo.infoWindow.open(this.map, marker);
           this.activeInfoWindow = markerInfo.infoWindow;
@@ -1496,6 +1505,7 @@ export default {
         });
 
         marker.addListener("mouseout", () => {
+          if (this.activeInfoWindow?.openedByClick) return;
           setTimeout(() => {
             const popupElement = document.querySelector(".gm-style-iw");
             const backdropOpen = document.querySelector(".backdrop");
@@ -1511,17 +1521,24 @@ export default {
           }, 3000);
         });
 
-        // Add listener to close click-opened windows when clicking elsewhere on the map
-        this.map.addListener("click", () => {
-          if (this.activeInfoWindow && this.activeInfoWindow.openedByClick) {
-            this.activeInfoWindow.close();
-            this.activeInfoWindow = null;
-          }
-        });
         google.maps.event.addListener(markerInfo.infoWindow, "domready", () => {
           const popupElement = document.querySelector(".gm-style-iw");
           const viewOrder = document.getElementById("view-order");
           const viewChat = document.getElementById("view-chat");
+          const closeBtn = document.getElementById("close-info-window");
+
+          if (this.activeInfoWindow?.openedByClick && closeBtn) {
+            closeBtn.style.display = "block";
+          } else if (closeBtn) {
+            closeBtn.style.display = "none";
+          }
+          if (closeBtn) {
+            closeBtn.addEventListener("click", () => {
+              markerInfo.infoWindow.close();
+              this.activeInfoWindow = null;
+            });
+          }
+
           if (viewOrder) {
             viewOrder.addEventListener("click", () => {
               const payload = {
@@ -1558,9 +1575,9 @@ export default {
             });
           }
         });
-
+        google.maps.event.clearListeners(this.map, "click");
         google.maps.event.addListener(this.map, "click", () => {
-          if (this.activeInfoWindow) {
+          if (this.activeInfoWindow && !this.activeInfoWindow.openedByClick) {
             markerInfo.infoWindow.close();
             this.activeInfoWindow = null;
           }
