@@ -610,7 +610,7 @@ export default {
             },
           });
 
-          end.addListener("mouseover", () => {
+          end.addListener("click", () => {
             if (this.activeInfoWindow) {
               this.activeInfoWindow.close();
             }
@@ -622,12 +622,13 @@ export default {
             this.showMarkerInfoInDialog = pointKey;
           });
 
-          end.addListener("mouseout", () => {
+          end.addListener("click", () => {
             setTimeout(() => {
               if (infoWindow.getMap()) {
                 const popupElement = document.querySelector(".gm-style-iw");
                 const backdropOpen = document.querySelector(".backdrop");
                 if (!popupElement || (!popupElement.matches(":hover") && !backdropOpen)) {
+                  popupElement.style.overflow = "visible";
                   infoWindow.close();
                   this.activeInfoWindow = null;
                 }
@@ -638,12 +639,13 @@ export default {
           google.maps.event.addListener(infoWindow, "domready", () => {
             const popupElement = document.querySelector(".gm-style-iw");
             if (popupElement) {
-              popupElement.addEventListener("mouseenter", () => {
+              popupElement.style.overflow = "visible";
+              popupElement.addEventListener("click", () => {
                 if (this.activeInfoWindow === infoWindow) {
                   infoWindow.open(this.map, end);
                 }
               });
-              popupElement.addEventListener("mouseleave", () => {
+              popupElement.addEventListener("click", () => {
                 const backdropOpen = document.querySelector(".backdrop");
                 if (!backdropOpen) {
                   infoWindow.close();
@@ -956,7 +958,7 @@ export default {
             : 0;
         }
 
-        if (order.status.includes("PENDING")) {
+        if (order.status.includes("PENDING") || order.status.includes("RESCHEDULE")) {
           content = "ETA: " + this.formatTime(order.expectedDeliveryTime || order.updatedAt);
         } else if (order.status.includes("PROGRESS")) {
           // Use the calculated remainingMinutes (which now has fallback logic)
@@ -994,7 +996,7 @@ export default {
 
       // Constructing infoContent
       let infoContent = `
-    <div class="map-popup">
+    <div class="map-popup" style="overflow: visible;">
       <div class="map-pop-header">
         <div class="map-pop-header-left">
           <div class="map-pop-dp-holder">
@@ -1011,8 +1013,8 @@ export default {
         <button id="close-info-window"
   style="
     position: absolute;
-    top: 2px;
-    right: 2px;
+    top: -0.5rem;
+    right: -0.5rem;
     width: 21px;
     height: 21px;
     background: white;
@@ -1267,7 +1269,7 @@ export default {
         });
 
         // Hover window
-        end.addListener("mouseover", () => {
+        end.addListener("click", () => {
           if (this.activeInfoWindow) {
             this.activeInfoWindow.close();
           }
@@ -1275,12 +1277,13 @@ export default {
           this.activeInfoWindow = infoWindow;
         });
 
-        end.addListener("mouseout", () => {
+        end.addListener("click", () => {
           setTimeout(() => {
             if (infoWindow.getMap()) {
               const popupElement = document.querySelector(".gm-style-iw");
               const backdropOpen = document.querySelector(".backdrop");
-              if (!popupElement || (!popupElement.matches(":hover") && !backdropOpen)) {
+              if (!popupElement || (!popupElement.matches(":clicked") && !backdropOpen)) {
+                popupElement.style.overflow = "visible";
                 infoWindow.close();
                 this.activeInfoWindow = null;
               }
@@ -1291,13 +1294,14 @@ export default {
         google.maps.event.addListener(infoWindow, "domready", () => {
           const popupElement = document.querySelector(".gm-style-iw");
           if (popupElement) {
+            popupElement.style.overflow = "visible";
             popupElement.addEventListener("mouseenter", () => {
               if (this.activeInfoWindow === infoWindow) {
                 infoWindow.open(this.map, end);
               }
             });
 
-            popupElement.addEventListener("mouseleave", () => {
+            popupElement.addEventListener("click", () => {
               const backdropOpen = document.querySelector(".backdrop");
               if (!backdropOpen) {
                 infoWindow.close();
@@ -1492,34 +1496,34 @@ export default {
           this.activeInfoWindow.openedByClick = true;
         });
 
-        marker.addListener("mouseover", () => {
-          // Only open on hover if there's no click-opened info window
-          if (!this.activeInfoWindow || !this.activeInfoWindow.openedByClick) {
-            if (this.activeInfoWindow) {
-              this.activeInfoWindow.close();
-            }
-            markerInfo.infoWindow.open(this.map, marker);
-            this.activeInfoWindow = markerInfo.infoWindow;
-            this.activeInfoWindow.openedByClick = false; // Mark as hover-opened
-          }
-        });
+        // marker.addListener("click", () => {
+        //   // Only open on hover if there's no click-opened info window
+        //   if (!this.activeInfoWindow || !this.activeInfoWindow.openedByClick) {
+        //     if (this.activeInfoWindow) {
+        //       this.activeInfoWindow.close();
+        //     }
+        //     markerInfo.infoWindow.open(this.map, marker);
+        //     this.activeInfoWindow = markerInfo.infoWindow;
+        //     this.activeInfoWindow.openedByClick = false; // Mark as hover-opened
+        //   }
+        // });
 
-        marker.addListener("mouseout", () => {
-          if (this.activeInfoWindow?.openedByClick) return;
-          setTimeout(() => {
-            const popupElement = document.querySelector(".gm-style-iw");
-            const backdropOpen = document.querySelector(".backdrop");
+        // marker.addListener("click", () => {
+        //   if (this.activeInfoWindow?.openedByClick) return;
+        //   setTimeout(() => {
+        //     const popupElement = document.querySelector(".gm-style-iw");
+        //     const backdropOpen = document.querySelector(".backdrop");
 
-            // Only close if it's a hover-opened window and not being interacted with
-            if (this.activeInfoWindow && !this.activeInfoWindow.openedByClick) {
-              if (markerInfo?.infoWindow?.getMap() &&
-                (!popupElement || (!popupElement.matches(":hover") && !backdropOpen))) {
-                markerInfo.infoWindow.close();
-                this.activeInfoWindow = null;
-              }
-            }
-          }, 3000);
-        });
+        //     // Only close if it's a hover-opened window and not being interacted with
+        //     if (this.activeInfoWindow && !this.activeInfoWindow.openedByClick) {
+        //       if (markerInfo?.infoWindow?.getMap() &&
+        //         (!popupElement || (!popupElement.matches(":click") && !backdropOpen))) {
+        //         markerInfo.infoWindow.close();
+        //         this.activeInfoWindow = null;
+        //       }
+        //     }
+        //   }, 3000);
+        // });
 
         google.maps.event.addListener(markerInfo.infoWindow, "domready", () => {
           const popupElement = document.querySelector(".gm-style-iw");
@@ -1556,19 +1560,20 @@ export default {
           }
 
           if (popupElement) {
-            popupElement.addEventListener("mouseenter", () => {
+            popupElement.style.overflow = "visible";
+            popupElement.addEventListener("click", () => {
               if (this.activeInfoWindow === markerInfo.infoWindow) {
                 markerInfo.infoWindow.open(this.map, marker);
               }
             });
 
-            popupElement.addEventListener("mouseleave", () => {
-              const backdropOpen = document.querySelector(".backdrop");
-              if (!backdropOpen) {
-                markerInfo.infoWindow.close();
-                this.activeInfoWindow = null;
-              }
-            });
+            // popupElement.addEventListener("click", () => {
+            //   const backdropOpen = document.querySelector(".backdrop");
+            //   if (!backdropOpen) {
+            //     markerInfo.infoWindow.close();
+            //     this.activeInfoWindow = null;
+            //   }
+            // });
 
             popupElement.addEventListener("click", (e) => {
               e.stopPropagation();
