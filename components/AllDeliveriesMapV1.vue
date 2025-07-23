@@ -1008,6 +1008,25 @@ export default {
               ${driver?.isOnline ? "Online" : "Offline"}
             </span>
             <p class="map-pop-text-1">${driver?.fullName}</p>
+        <button id="close-info-window"
+  style="
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 21px;
+    height: 21px;
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 50%;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 999;
+    line-height: 22px;
+    text-align: center;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+    display: none;
+  ">✕</button>
           </div>
         </div>`;
 
@@ -1400,7 +1419,6 @@ export default {
           if (this.activeInfoWindow) {
             this.activeInfoWindow.close();
           }
-
           // Open the clicked marker's info window
           markerInfo.infoWindow.open(this.map, marker);
           this.activeInfoWindow = markerInfo.infoWindow;
@@ -1422,6 +1440,7 @@ export default {
         });
 
         marker.addListener("mouseout", () => {
+          if (this.activeInfoWindow?.openedByClick) return;
           setTimeout(() => {
             const popupElement = document.querySelector(".gm-style-iw");
             const backdropOpen = document.querySelector(".backdrop");
@@ -1437,17 +1456,24 @@ export default {
           }, 3000);
         });
 
-        // Add listener to close click-opened windows when clicking elsewhere on the map
-        this.map.addListener("click", () => {
-          if (this.activeInfoWindow && this.activeInfoWindow.openedByClick) {
-            this.activeInfoWindow.close();
-            this.activeInfoWindow = null;
-          }
-        });
         google.maps.event.addListener(markerInfo.infoWindow, "domready", () => {
           const popupElement = document.querySelector(".gm-style-iw");
           const viewOrder = document.getElementById("view-order");
           const viewChat = document.getElementById("view-chat");
+          const closeBtn = document.getElementById("close-info-window");
+
+          if (this.activeInfoWindow?.openedByClick && closeBtn) {
+            closeBtn.style.display = "block";
+          } else if (closeBtn) {
+            closeBtn.style.display = "none";
+          }
+          if (closeBtn) {
+            closeBtn.addEventListener("click", () => {
+              markerInfo.infoWindow.close();
+              this.activeInfoWindow = null;
+            });
+          }
+
           if (viewOrder) {
             viewOrder.addEventListener("click", () => {
               const payload = {
@@ -1484,9 +1510,9 @@ export default {
             });
           }
         });
-
+        google.maps.event.clearListeners(this.map, "click");
         google.maps.event.addListener(this.map, "click", () => {
-          if (this.activeInfoWindow) {
+          if (this.activeInfoWindow && !this.activeInfoWindow.openedByClick) {
             markerInfo.infoWindow.close();
             this.activeInfoWindow = null;
           }
