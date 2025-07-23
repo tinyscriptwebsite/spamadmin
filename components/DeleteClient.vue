@@ -55,6 +55,10 @@ export default {
       loading: false,
     };
   },
+  mounted() {
+    console.log("Mounted: showAsBtn =", this.showAsBtn);
+  },
+
   methods: {
     submit() {
       this.loading = true;
