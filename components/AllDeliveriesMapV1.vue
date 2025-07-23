@@ -966,7 +966,7 @@ export default {
         }
 
         if (order.status.includes("PENDING")) {
-          content = "ETA: " + this.formatTime(order.expectedDeliveryTime);
+          content = "ETA: " + this.formatTime(order.expectedDeliveryTime || order.updatedAt);
         } else if (order.status.includes("PROGRESS")) {
           // Use the calculated remainingMinutes (which now has fallback logic)
           const remaining = this.lastRemainingMinutesMap[order.orderId] || 1;

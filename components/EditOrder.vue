@@ -204,7 +204,7 @@
                                                         </p>
                                                     </v-list-item-title>
                                                     <v-list-item-subtitle>Area Code : {{ data.item.area.join(", ")
-                                                        }}</v-list-item-subtitle>
+                                                    }}</v-list-item-subtitle>
                                                 </v-list-item-content>
                                             </template>
                                         </v-autocomplete>
@@ -221,6 +221,7 @@
 </template>
 
 <script>
+import { mdiClose } from '@mdi/js';
 import { orderProvinces, countriesList } from '../utils/tyeps';
 import _ from 'lodash';
 
@@ -238,6 +239,7 @@ export default {
             loading: false,
             proviances: [],
             countries: [],
+            mdiClose,
             products: [],
             isFetchingPostalData: false,
             postalCodeDebounce: null, // Add this line
@@ -245,6 +247,7 @@ export default {
             unpaidCollection: 0,
             clientSuggestions: [],
             showClientSuggestions: false,
+            initial: true,
             isFetchingClients: false,
             clientSearchDebounce: null,
             client: {
@@ -295,7 +298,7 @@ export default {
                     this.debouncedFetchPostalData.cancel();
                 }
 
-                if (newVal && this.shouldFetchPostalCode(newVal)) {
+                if (newVal && this.shouldFetchPostalCode(newVal) && !this.initial) {
                     this.debouncedFetchPostalData(newVal);
                 }
 
@@ -306,6 +309,8 @@ export default {
                     this.loading = false;
                     this.list = [];
                 }
+                this.initial = false; // Set initial to false after first valid postal code fetch
+
             },
             immediate: true
         },
