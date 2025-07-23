@@ -357,14 +357,22 @@ export default {
   methods: {
     async showRouteOnMap(item) {
       try {
-        // Set loading state
-        this.$set(item, '_isShowingRoute', true);
-        this.dialog = false
-        // Get driver's current location (last point in history)
+        // Hide any dialog (optional)
+        this.dialog = false;
+
+        // Ensure directionsService is initialized
+        if (!this.directionsService) {
+          this.directionsService = new google.maps.DirectionsService();
+        }
+
         const driverPoints = item.driverPointHistory || [];
-        const lastDriverPoint = driverPoints.length > 0 ?
-          driverPoints[driverPoints.length - 1] :
-          { lat: item.driver.location.coordinates[1], lng: item.driver.location.coordinates[0] };
+
+        const lastDriverPoint = driverPoints.length > 0
+          ? driverPoints[driverPoints.length - 1]
+          : {
+            lat: item.driver.location.coordinates[1],
+            lng: item.driver.location.coordinates[0]
+          };
 
         const origin = {
           lat: lastDriverPoint.lat,
@@ -377,19 +385,14 @@ export default {
         };
 
         // Clear any existing route for this item
-        if (item._directionsRenderer) {
-          item._directionsRenderer.setMap(null);
-        }
-        if (item._actualPathRenderer) {
-          item._actualPathRenderer.setMap(null);
-        }
+        this.removeRouteFromMap(item);
 
-        // 1. Draw the actual path taken by driver (from driverPointHistory)
-        if (driverPoints.length > 1) {
+        // 1. Draw actual path (in red)
+        if (driverPoints.length >= 2) {
           const actualPath = new google.maps.Polyline({
             path: driverPoints.map(p => ({ lat: p.lat, lng: p.lng })),
             geodesic: true,
-            strokeColor: '#FF0000', // Red for actual path
+            strokeColor: '#FF0000', // Red
             strokeOpacity: 0.8,
             strokeWeight: 4,
             zIndex: 1000
@@ -398,58 +401,64 @@ export default {
           this.$set(item, '_actualPathRenderer', actualPath);
         }
 
-        // 2. Draw the route from last position to destination
+        // 2. Draw planned route (in blue)
         const directionsRenderer = new google.maps.DirectionsRenderer({
           map: this.map,
           suppressMarkers: true,
           polylineOptions: {
-            strokeColor: '#4285F4', // Blue for planned route
+            strokeColor: '#4285F4',
             strokeOpacity: 1.0,
             strokeWeight: 5,
             zIndex: 999
           }
         });
 
-        // Calculate and display route
-        const response = await new Promise((resolve, reject) => {
-          this.directionsService.route({
-            origin: origin,
-            destination: destination,
-            travelMode: google.maps.TravelMode.DRIVING
-          }, (result, status) => {
-            if (status === 'OK') resolve(result);
-            else reject(status);
-          });
+        // Get route from Google
+        const directionsResult = await new Promise((resolve, reject) => {
+          this.directionsService.route(
+            {
+              origin,
+              destination,
+              travelMode: google.maps.TravelMode.DRIVING
+            },
+            (result, status) => {
+              if (status === 'OK') resolve(result);
+              else reject(new Error('Google Maps route failed: ' + status));
+            }
+          );
         });
 
-        // Display the route
-        directionsRenderer.setDirections(response);
+        directionsRenderer.setDirections(directionsResult);
+        this.$set(item, '_directionsRenderer', directionsRenderer);
 
-        // Fit bounds to show entire route and actual path
+        // Fit map bounds
         const bounds = new google.maps.LatLngBounds();
         bounds.extend(origin);
         bounds.extend(destination);
-
-        // Include all driver points in bounds
-        driverPoints.forEach(point => {
-          bounds.extend(new google.maps.LatLng(point.lat, point.lng));
-        });
-
+        driverPoints.forEach(p => bounds.extend(new google.maps.LatLng(p.lat, p.lng)));
         this.map.fitBounds(bounds);
 
-        // Store the renderer reference on the item
-        this.$set(item, '_directionsRenderer', directionsRenderer);
-
-        // Automatically remove after 20 seconds
-        setTimeout(() => {
-          this.removeRouteFromMap(item);
-        }, 10000);
+        // Automatically remove after 10 seconds
+        setTimeout(() => this.removeRouteFromMap(item), 10000);
 
       } catch (error) {
         console.error('Error showing route:', error);
-        this.$root.Notification.error('Could not display route');
-      } finally {
-        this.$set(item, '_isShowingRoute', false);
+        if (this.$root?.Notification?.error) {
+          this.$root.Notification.error('Could not display route');
+        } else {
+          alert('Could not display route');
+        }
+      }
+    },
+
+    removeRouteFromMap(item) {
+      if (item._actualPathRenderer) {
+        item._actualPathRenderer.setMap(null);
+        this.$set(item, '_actualPathRenderer', null);
+      }
+      if (item._directionsRenderer) {
+        item._directionsRenderer.setMap(null);
+        this.$set(item, '_directionsRenderer', null);
       }
     },
 
