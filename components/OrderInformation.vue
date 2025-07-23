@@ -1,7 +1,7 @@
 <template>
   <div class="!w-full">
     <a v-if="!useSingleDrawer" @click="drawer = true" class="order-id-text-1 di-opener text-decoration-none">#{{
-      data.orderId
+      text
     }}</a>
     <v-navigation-drawer overlay-color="blue" :hide-overlay="false" v-model="drawer" fixed right width="600" app>
       <loading-card v-if="loading" />
