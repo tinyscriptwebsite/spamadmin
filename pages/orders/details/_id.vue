@@ -252,7 +252,7 @@
                     </p>
                   </div>
                   <div v-else-if="data?.status.includes('DELIVERED')"
-                    :style="{ position: 'absolute', whiteSpace: 'nowrap', left: 0, width: 100 + '%', textAlign: 'center' }">
+                    :style="{ position: 'absolute', whiteSpace: 'nowrap', left: 0, width: 100 + '%', textAlign: 'center', top: '23px', }">
                     <p class="timeline-text-1">
                       Delivered in {{ deliveryTime }}
                     </p>
