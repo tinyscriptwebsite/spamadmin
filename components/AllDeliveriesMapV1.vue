@@ -1091,29 +1091,52 @@ export default {
         const response = await new Promise((resolve, reject) => {
           this.directionsService.route(
             {
-              origin: origin,
-              destination: destination,
+              origin,
+              destination,
               travelMode: google.maps.TravelMode.DRIVING,
             },
             (result, status) => {
               if (status === "OK") {
                 resolve(result);
               } else {
-                reject(`Route not found: ${status} `);
+                reject(`Route not found: ${status}`);
               }
             }
           );
         });
 
-        // Create a unique key for each driver's route
         const routeKey = `driver_${driver._id}`;
+        const fullPath = response.routes[0].overview_path;
+        const pathLength = fullPath.length;
+        const firstPoint = fullPath[0];
+        const lastPoint = fullPath[pathLength - 1];
+
+        const distanceFromOrigin = google.maps.geometry.spherical.computeDistanceBetween(
+          new google.maps.LatLng(origin.lat, origin.lng),
+          firstPoint
+        );
+
+        const distanceToDest = google.maps.geometry.spherical.computeDistanceBetween(
+          lastPoint,
+          new google.maps.LatLng(destination.lat, destination.lng)
+        );
+
+        const walkFromOrigin = distanceFromOrigin > 10;
+        const walkToDest = distanceToDest > 10;
+
+        const originWalkPath = walkFromOrigin
+          ? [new google.maps.LatLng(origin.lat, origin.lng), firstPoint]
+          : [];
+
+        const destinationWalkPath = walkToDest
+          ? [lastPoint, new google.maps.LatLng(destination.lat, destination.lng)]
+          : [];
 
         let mapHasRoute = this.directions.get(routeKey);
         let infoContent = "";
 
         if (driver.activeDriverOrder) {
-          // Existing order info window content
-          var info = response.routes[0].legs[0];
+          const info = response.routes[0].legs[0];
           infoContent = this.pointBoxInformation({
             distance: info?.distance?.text,
             duration: info?.duration?.text,
@@ -1125,124 +1148,166 @@ export default {
             status: driver?.activeDriverOrder?.status,
           });
         } else {
-          // Content for drivers without active orders
           infoContent = `
-          <div class='rounded-xl' >
+        <div class='rounded-xl'>
           <p>Driver: ${driver.fullName}</p>
           <p>Status: ${driver.isOnline ? 'Online' : 'Offline'}</p>
           <p>No active order</p>
         </div>
-          `;
+      `;
         }
 
         if (mapHasRoute) {
           mapHasRoute.infoWindow.setContent(infoContent);
-          this.updateDirectionColor(
-            driver?.activeDriverOrder?.status || 'NO_ORDER',
-            mapHasRoute.directionsRenderer
-          );
-          mapHasRoute.directionsRenderer.setDirections(response); // ✅ update the polyline
-        } else {
-          var infoWindow = new google.maps.InfoWindow({
-            content: infoContent,
-          });
+          mapHasRoute.drivingPolyline?.setMap(null);
+          mapHasRoute.walkingPolylineStart?.setMap(null);
+          mapHasRoute.walkingPolylineEnd?.setMap(null);
+        }
 
-          let directionsRenderer = new google.maps.DirectionsRenderer({
-            map: this.enableDirections ? this.map : null,
-            preserveViewport: true,
-            suppressMarkers: true,
-          });
+        const statusColor = getStatusColor(driver.activeDriverOrder?.status);
 
-          this.updateDirectionColor(
-            driver?.activeDriverOrder?.status || 'NO_ORDER',
-            directionsRenderer
-          );
-          directionsRenderer.setDirections(response);
+        // 🚗 Solid driving path
+        const drivingPolyline = new google.maps.Polyline({
+          path: fullPath,
+          geodesic: true,
+          strokeColor: statusColor,
+          strokeOpacity: 1.0,
+          strokeWeight: 4,
+          map: this.map,
+        });
 
-          var end
-          let destinationMarkerInfo = this.markers.get(
-            `p_${driver.activeDriverOrder?.destinationLocation.coordinates[1]}_${driver.activeDriverOrder.destinationLocation.coordinates[0]}`
-          );
-          if (destinationMarkerInfo) {
-            end = destinationMarkerInfo.marker;
-          } else {
-            var end = new google.maps.Marker({
-              position: destination,
-              map: this.map,
-              label: {
-                text: `${driver.activeDriverOrder?.orderId} `,
-                color: this.whiteColor,
+        // 🟠 Dotted walking path from origin
+        let walkingPolylineStart = null;
+        if (originWalkPath.length === 2) {
+          walkingPolylineStart = new google.maps.Polyline({
+            path: originWalkPath,
+            geodesic: true,
+            strokeOpacity: 0,
+            strokeWeight: 4,
+            icons: [{
+              icon: {
+                path: google.maps.SymbolPath.CIRCLE,
+                scale: 3,
+                fillColor: statusColor,
+                fillOpacity: 1,
+                strokeColor: statusColor,
+                strokeWeight: 1,
               },
-            });
-          }
-          // this.updateMarkerColor(driver?.activeDriverOrder?.status, end);
-          this.directions.set(routeKey, {
-            directionsRenderer,
-            marker: end,
-            infoWindow: infoWindow,
-          });
-          end.addListener("mouseover", () => {
-            if (this.activeInfoWindow) {
-              this.activeInfoWindow.close();
-            }
-            infoWindow.open(this.map, end);
-            this.activeInfoWindow = infoWindow;
-          });
-          end.addListener("mouseout", () => {
-            // Close only if not hovering over the popup
-            setTimeout(() => {
-              if (infoWindow.getMap()) {
-                const popupElement = document.querySelector(".gm-style-iw");
-                const backdropOpen = document.querySelector(".backdrop"); // Check if slider/backdrop is open
-                if (!popupElement || (!popupElement.matches(":hover") && !backdropOpen)) {
-                  infoWindow.close();
-                  this.activeInfoWindow = null;
-                }
-              }
-            }, 3000);
-          });
-          google.maps.event.addListener(infoWindow, "domready", () => {
-            const popupElement = document.querySelector(".gm-style-iw");
-
-            if (popupElement) {
-              // Prevent popup from closing while hovered
-              popupElement.addEventListener("mouseenter", () => {
-                if (this.activeInfoWindow === infoWindow) {
-                  infoWindow.open(this.map, end); // Keep popup open
-                }
-              });
-
-              popupElement.addEventListener("mouseleave", () => {
-                // Do not close if slider/backdrop is open
-                const backdropOpen = document.querySelector(".backdrop");
-                if (!backdropOpen) {
-                  infoWindow.close();
-                  this.activeInfoWindow = null;
-                }
-              });
-
-              // Allow clicks on popup elements to work
-              popupElement.addEventListener("click", (event) => {
-                event.stopPropagation(); // Ensure the map doesn't handle the click
-              });
-            }
-          });
-
-          // Add event to close popup when clicking elsewhere
-          google.maps.event.addListener(this.map, "click", () => {
-
-            if (this.activeInfoWindow) {
-              infoWindow.close();
-              this.activeInfoWindow = null;
-            }
-          });
-
-          this.directions.set(routeKey, {
-            directionsRenderer,
-            marker: end,
-            infoWindow: infoWindow,
+              offset: "0",
+              repeat: "10px",
+            }],
+            map: this.map,
           });
         }
+
+        // 🟢 Dotted walking path to destination
+        let walkingPolylineEnd = null;
+        if (destinationWalkPath.length === 2) {
+          walkingPolylineEnd = new google.maps.Polyline({
+            path: destinationWalkPath,
+            geodesic: true,
+            strokeOpacity: 0,
+            strokeWeight: 4,
+            icons: [{
+              icon: {
+                path: google.maps.SymbolPath.CIRCLE,
+                scale: 3,
+                fillColor: statusColor,
+                fillOpacity: 1,
+                strokeColor: statusColor,
+                strokeWeight: 1,
+              },
+              offset: "0",
+              repeat: "10px",
+            }],
+            map: this.map,
+          });
+        }
+
+        // 📍 Marker
+        const infoWindow = new google.maps.InfoWindow({
+          content: infoContent,
+        });
+
+        let end;
+        let destinationMarkerInfo = this.markers.get(
+          `p_${driver.activeDriverOrder?.destinationLocation.coordinates[1]}_${driver.activeDriverOrder.destinationLocation.coordinates[0]}`
+        );
+
+        if (destinationMarkerInfo) {
+          end = destinationMarkerInfo.marker;
+        } else {
+          end = new google.maps.Marker({
+            position: destination,
+            map: this.map,
+            label: {
+              text: `${driver.activeDriverOrder?.orderId} `,
+              color: this.whiteColor,
+            },
+          });
+        }
+
+        // Save everything
+        this.directions.set(routeKey, {
+          drivingPolyline,
+          walkingPolylineStart,
+          walkingPolylineEnd,
+          marker: end,
+          infoWindow,
+        });
+
+        // Hover window
+        end.addListener("mouseover", () => {
+          if (this.activeInfoWindow) {
+            this.activeInfoWindow.close();
+          }
+          infoWindow.open(this.map, end);
+          this.activeInfoWindow = infoWindow;
+        });
+
+        end.addListener("mouseout", () => {
+          setTimeout(() => {
+            if (infoWindow.getMap()) {
+              const popupElement = document.querySelector(".gm-style-iw");
+              const backdropOpen = document.querySelector(".backdrop");
+              if (!popupElement || (!popupElement.matches(":hover") && !backdropOpen)) {
+                infoWindow.close();
+                this.activeInfoWindow = null;
+              }
+            }
+          }, 3000);
+        });
+
+        google.maps.event.addListener(infoWindow, "domready", () => {
+          const popupElement = document.querySelector(".gm-style-iw");
+          if (popupElement) {
+            popupElement.addEventListener("mouseenter", () => {
+              if (this.activeInfoWindow === infoWindow) {
+                infoWindow.open(this.map, end);
+              }
+            });
+
+            popupElement.addEventListener("mouseleave", () => {
+              const backdropOpen = document.querySelector(".backdrop");
+              if (!backdropOpen) {
+                infoWindow.close();
+                this.activeInfoWindow = null;
+              }
+            });
+
+            popupElement.addEventListener("click", (event) => {
+              event.stopPropagation();
+            });
+          }
+        });
+
+        google.maps.event.addListener(this.map, "click", () => {
+          if (this.activeInfoWindow) {
+            infoWindow.close();
+            this.activeInfoWindow = null;
+          }
+        });
+
         this.updatePointStatus(
           driver?.activeDriverOrder?._id,
           driver?.activeDriverOrder?.status

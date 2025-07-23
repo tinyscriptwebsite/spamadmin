@@ -273,6 +273,7 @@ export default {
           },
           (response, status) => {
             if (status === "OK") {
+              console.log(response)
               this.createOrUpdateRoute(response, locationInformation);
               this.bounds.extend(destination);
             }
@@ -284,45 +285,294 @@ export default {
     createOrUpdateRoute(response, locationInformation) {
       const info = response.routes[0].legs[0];
       const newContent = `
-      <div class='rounded-xl'>
-          <p>Distance: ${info?.distance?.text}</p>
-          <p>Duration: ${info?.duration?.text}</p>
-          <p>ETA: ${locationInformation.ETA}</p>
-          <p>OrderId: #${locationInformation.orderId}</p>
-          <p>Address: ${locationInformation.name}</p>
-        </div> `;
+  <div class='rounded-xl'>
+      <p>Distance: ${info?.distance?.text}</p>
+      <p>Duration: ${info?.duration?.text}</p>
+      <p>ETA: ${locationInformation.ETA}</p>
+      <p>OrderId: #${locationInformation.orderId}</p>
+      <p>Address: ${locationInformation.name}</p>
+    </div> `;
 
       const routeId = locationInformation._id;
       const existingRoute = this.routes[routeId];
-
+      const statusColor = getStatusColor(locationInformation.status);
       if (existingRoute) {
+        // Clear existing walking paths if they exist
+        if (existingRoute.walkingPolylineStart) {
+          existingRoute.walkingPolylineStart.setMap(null);
+        }
+        if (existingRoute.walkingPolylineEnd) {
+          existingRoute.walkingPolylineEnd.setMap(null);
+        }
+
+        // Calculate new walking paths
+        const fullPath = response.routes[0].overview_path;
+        const pathLength = fullPath.length;
+        const firstPoint = fullPath[0];
+        const lastPoint = fullPath[pathLength - 1];
+        const distanceFromOrigin = google.maps.geometry.spherical.computeDistanceBetween(
+          new google.maps.LatLng(response.request.origin.location.lat(), response.request.origin.location.lng()),
+          firstPoint
+        );
+
+        const distanceToDest = google.maps.geometry.spherical.computeDistanceBetween(
+          lastPoint,
+          new google.maps.LatLng(response.request.destination.location.lat(), response.request.destination.location.lng())
+        );
+        const walkFromOrigin = distanceFromOrigin > 1;
+        const walkToDest = distanceToDest > 1;
+
+        const originWalkPath = walkFromOrigin
+          ? [new google.maps.LatLng(response.request.origin.location.lat(), response.request.origin.location.lng()), firstPoint]
+          : [];
+
+        const destinationWalkPath = walkToDest
+          ? [lastPoint, new google.maps.LatLng(response.request.destination.location.lat(), response.request.destination.location.lng())]
+          : [];
+
+        // Update the main route
         existingRoute.directionsRenderer.setDirections(response);
         existingRoute.infoWindow.setContent(newContent);
         existingRoute.directionsRenderer.setOptions({
           polylineOptions: {
-            strokeColor: getStatusColor(locationInformation.status),
+            strokeColor: statusColor,
             strokeOpacity: this.activeRouteOptions.strokeOpacity,
             strokeWeight: this.activeRouteOptions.strokeWeight,
             zIndex: this.activeRouteOptions.zIndex
           }
         });
+
+        // Add new walking paths if needed
+        if (originWalkPath.length === 2) {
+          existingRoute.walkingPolylineStart = new google.maps.Polyline({
+            path: originWalkPath,
+            geodesic: true,
+            strokeOpacity: 0,
+            strokeWeight: 4,
+            icons: [{
+              icon: {
+                path: google.maps.SymbolPath.CIRCLE,
+                scale: 3,
+                fillColor: statusColor,
+                fillOpacity: 1,
+                strokeColor: statusColor,
+                strokeWeight: 1,
+              },
+              offset: "0",
+              repeat: "10px",
+            }],
+            map: this.map,
+            zIndex: this.activeRouteOptions.zIndex
+          });
+        }
+
+        if (destinationWalkPath.length === 2) {
+          existingRoute.walkingPolylineEnd = new google.maps.Polyline({
+            path: destinationWalkPath,
+            geodesic: true,
+            strokeOpacity: 0,
+            strokeWeight: 4,
+            icons: [{
+              icon: {
+                path: google.maps.SymbolPath.CIRCLE,
+                scale: 3,
+                fillColor: statusColor,
+                fillOpacity: 1,
+                strokeColor: statusColor,
+                strokeWeight: 1,
+              },
+              offset: "0",
+              repeat: "10px",
+            }],
+            map: this.map,
+            zIndex: this.activeRouteOptions.zIndex
+          });
+        }
       } else {
         this.createRoute(response, locationInformation, newContent);
       }
     },
+    // createOrUpdateRoute(response, locationInformation) {
+    //   const info = response.routes[0].legs[0];
+    //   const newContent = `
+    //   <div class='rounded-xl'>
+    //       <p>Distance: ${info?.distance?.text}</p>
+    //       <p>Duration: ${info?.duration?.text}</p>
+    //       <p>ETA: ${locationInformation.ETA}</p>
+    //       <p>OrderId: #${locationInformation.orderId}</p>
+    //       <p>Address: ${locationInformation.name}</p>
+    //     </div> `;
+
+    //   const routeId = locationInformation._id;
+    //   const existingRoute = this.routes[routeId];
+
+    //   if (existingRoute) {
+    //     existingRoute.directionsRenderer.setDirections(response);
+    //     existingRoute.infoWindow.setContent(newContent);
+    //     existingRoute.directionsRenderer.setOptions({
+    //       polylineOptions: {
+    //         strokeColor: getStatusColor(locationInformation.status),
+    //         strokeOpacity: this.activeRouteOptions.strokeOpacity,
+    //         strokeWeight: this.activeRouteOptions.strokeWeight,
+    //         zIndex: this.activeRouteOptions.zIndex
+    //       }
+    //     });
+    //   } else {
+    //     this.createRoute(response, locationInformation, newContent);
+    //   }
+    // },
+    // createRoute(response, locationInformation, content) {
+    //   const dr = new google.maps.DirectionsRenderer({
+    //     map: this.map,
+    //     preserveViewport: true,
+    //     suppressMarkers: true,
+    //     polylineOptions: {
+    //       strokeColor: getStatusColor(locationInformation.status),
+    //       strokeOpacity: this.activeRouteOptions.strokeOpacity,
+    //       strokeWeight: this.activeRouteOptions.strokeWeight,
+    //       zIndex: this.activeRouteOptions.zIndex
+    //     }
+    //   });
+    //   dr.setDirections(response);
+
+    //   const destination = response.routes[0].legs[0].end_location;
+    //   const endMarker = new google.maps.Marker({
+    //     position: destination,
+    //     map: this.map,
+    //     icon: {
+    //       url: getMarkerIconByStatus(locationInformation.status),
+    //       scaledSize: new google.maps.Size(30, 40),
+    //     },
+    //     label: {
+    //       text: `#${locationInformation.orderId} `,
+    //       color: '#fff',
+    //       fontWeight: 'bold',
+    //       fontSize: '12px'
+    //     },
+    //     zIndex: 100
+    //   });
+
+    //   const infoWindow = new google.maps.InfoWindow({ content });
+
+    //   this.routes[locationInformation._id] = {
+    //     marker: endMarker,
+    //     directionsRenderer: dr,
+    //     infoWindow: infoWindow,
+    //   };
+
+    //   // Add event listeners
+    //   endMarker.addListener("mouseover", () => {
+    //     if (this.activeInfoWindow) this.activeInfoWindow.close();
+    //     infoWindow.open(this.map, endMarker);
+    //     this.activeInfoWindow = infoWindow;
+    //     this.$emit('direction-hover', locationInformation._id);
+    //   });
+
+    //   endMarker.addListener("mouseout", () => {
+    //     setTimeout(() => {
+    //       const popupElement = document.querySelector(".gm-style-iw");
+    //       const backdropOpen = document.querySelector(".backdrop");
+    //       if (!popupElement?.matches(":hover") && !backdropOpen?.matches(":hover")) {
+    //         infoWindow.close();
+    //         this.activeInfoWindow = null;
+    //       }
+    //       this.$emit('direction-hover-end', locationInformation._id);
+    //     }, 100);
+    //   });
+    // },
     createRoute(response, locationInformation, content) {
+      const fullPath = response.routes[0].overview_path;
+      const pathLength = fullPath.length;
+      const firstPoint = fullPath[0];
+      const lastPoint = fullPath[pathLength - 1];
+
+      // Calculate distances for walking paths
+      const distanceFromOrigin = google.maps.geometry.spherical.computeDistanceBetween(
+        new google.maps.LatLng(response.request.origin.location.lat(), response.request.origin.location.lng()),
+        firstPoint
+      );
+
+      const distanceToDest = google.maps.geometry.spherical.computeDistanceBetween(
+        lastPoint,
+        new google.maps.LatLng(response.request.destination.location.lat(), response.request.destination.location.lng())
+      );
+
+      const walkFromOrigin = distanceFromOrigin > 1; // 10 meters threshold
+      const walkToDest = distanceToDest > 1;
+
+      const originWalkPath = walkFromOrigin
+        ? [new google.maps.LatLng(response.request.origin.location.lat(), response.request.origin.location.lng()), firstPoint]
+        : [];
+
+      const destinationWalkPath = walkToDest
+        ? [lastPoint, new google.maps.LatLng(response.request.destination.location.lat(), response.request.destination.location.lng())]
+        : [];
+      console.log("Origin walk path:", originWalkPath, "Destination walk path:", destinationWalkPath);
+      const statusColor = getStatusColor(locationInformation.status);
+
+      // Main driving path
       const dr = new google.maps.DirectionsRenderer({
         map: this.map,
         preserveViewport: true,
         suppressMarkers: true,
         polylineOptions: {
-          strokeColor: getStatusColor(locationInformation.status),
+          strokeColor: statusColor,
           strokeOpacity: this.activeRouteOptions.strokeOpacity,
           strokeWeight: this.activeRouteOptions.strokeWeight,
           zIndex: this.activeRouteOptions.zIndex
         }
       });
       dr.setDirections(response);
+
+      // Walking path from origin (if needed)
+      let walkingPolylineStart = null;
+      if (originWalkPath.length === 2) {
+        walkingPolylineStart = new google.maps.Polyline({
+          path: originWalkPath,
+          geodesic: true,
+          strokeOpacity: 0,
+          strokeWeight: 4,
+          icons: [{
+            icon: {
+              path: google.maps.SymbolPath.CIRCLE,
+              scale: 3,
+              fillColor: statusColor,
+              fillOpacity: 1,
+              strokeColor: statusColor,
+              strokeWeight: 1,
+            },
+            offset: "0",
+            repeat: "10px",
+          }],
+          map: this.map,
+          zIndex: this.activeRouteOptions.zIndex
+        });
+      }
+
+      // Walking path to destination (if needed)
+      let walkingPolylineEnd = null;
+      if (destinationWalkPath.length === 2) {
+        walkingPolylineEnd = new google.maps.Polyline({
+          path: destinationWalkPath,
+          geodesic: true,
+          strokeOpacity: 0,
+          strokeWeight: 4,
+          icons: [{
+            icon: {
+              path: google.maps.SymbolPath.CIRCLE,
+              scale: 3,
+              fillColor: statusColor,
+              fillOpacity: 1,
+              strokeColor: statusColor,
+              strokeWeight: 1,
+            },
+            offset: "0",
+            repeat: "10px",
+          }],
+          map: this.map,
+          zIndex: this.activeRouteOptions.zIndex
+        });
+      }
 
       const destination = response.routes[0].legs[0].end_location;
       const endMarker = new google.maps.Marker({
@@ -333,7 +583,7 @@ export default {
           scaledSize: new google.maps.Size(30, 40),
         },
         label: {
-          text: `#${locationInformation.orderId} `,
+          text: `#${locationInformation.orderId}`,
           color: '#fff',
           fontWeight: 'bold',
           fontSize: '12px'
@@ -347,6 +597,8 @@ export default {
         marker: endMarker,
         directionsRenderer: dr,
         infoWindow: infoWindow,
+        walkingPolylineStart: walkingPolylineStart,
+        walkingPolylineEnd: walkingPolylineEnd
       };
 
       // Add event listeners
@@ -414,6 +666,29 @@ export default {
         }
       }
     },
+    // clearAllPaths() {
+    //   return new Promise((resolve) => {
+    //     // Clear all polylines and markers
+    //     this.routeOnMap.forEach((item) => {
+    //       if (item.setMap) {
+    //         item.setMap(null);
+    //       }
+    //     });
+    //     this.routeOnMap.clear();
+
+    //     // Clear directions renderers
+    //     Object.values(this.routes).forEach(route => {
+    //       if (route.directionsRenderer) {
+    //         route.directionsRenderer.setMap(null);
+    //       }
+    //       if (route.marker) {
+    //         route.marker.setMap(null);
+    //       }
+    //     });
+    //     this.routes = {};
+    //     resolve(true);
+    //   });
+    // }
     clearAllPaths() {
       return new Promise((resolve) => {
         // Clear all polylines and markers
@@ -424,13 +699,19 @@ export default {
         });
         this.routeOnMap.clear();
 
-        // Clear directions renderers
+        // Clear directions renderers and walking paths
         Object.values(this.routes).forEach(route => {
           if (route.directionsRenderer) {
             route.directionsRenderer.setMap(null);
           }
           if (route.marker) {
             route.marker.setMap(null);
+          }
+          if (route.walkingPolylineStart) {
+            route.walkingPolylineStart.setMap(null);
+          }
+          if (route.walkingPolylineEnd) {
+            route.walkingPolylineEnd.setMap(null);
           }
         });
         this.routes = {};

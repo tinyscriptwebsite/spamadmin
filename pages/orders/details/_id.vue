@@ -69,9 +69,7 @@
                 !data?.status.includes('DELIVERED')
               " :id="data?._id" @update="afterCancelOrder" />
 
-              <!-- <v-btn outlined large depressed v-if="data?.status.includes('PENDING_ORDER')"
-                class="btn-blue-bordered-1 d-inline-block co-slider-opener mx-1">Edit Order</v-btn> -->
-              <div v-if="data?.status.includes('PENDING')">
+              <div v-if="data?.status.includes('PENDING') || data?.status.includes('RESCHEDULE')">
                 <EditOrder :orderData="data" @update="afterEditOrder" />
               </div>
               <reorder
@@ -261,8 +259,9 @@
                 <div class="de-h-timeline-item">
                   <img v-if="data?.status.includes('DELIVERED')" src="/images/delivery-icon-1-green.svg" width="40"
                     height="40" alt="icon" class="mw-100 h-auto mb-1" />
-                  <img v-else-if="data?.status.includes('PENDING')" src="/images/delivery-icon-1-blue.svg" width="40"
-                    height="40" alt="icon" class="mw-100 h-auto mb-1" />
+                  <img v-else-if="data?.status.includes('PENDING') || data?.status.includes('RESCHEDULE')"
+                    src="/images/delivery-icon-1-blue.svg" width="40" height="40" alt="icon"
+                    class="mw-100 h-auto mb-1" />
                   <img v-else-if="data?.status.includes('CANCELLED')" src="/images/delivery-icon-1-red.svg" width="40"
                     height="40" alt="icon" class="mw-100 h-auto mb-1" />
 
@@ -282,8 +281,9 @@
                   </p>
 
                   <p class="timeline-text-2">
-                    {{ data?.status.includes("PENDING") ? data?.createdAt ? formatTime(data.createdAt,
-                      'MM/DD/YYYY, hh:mm A') :
+                    {{ data?.status.includes("PENDING") || data?.status.includes('RESCHEDULE') ? data?.createdAt ?
+                      formatTime(data.createdAt,
+                        'MM/DD/YYYY, hh:mm A') :
                       '-' : data?.deliveryStarted ? formatTime(data.deliveryStarted, 'MM/DD/YYYY, hh:mm A') :
                       '-' }}</p>
                 </div>
@@ -291,8 +291,8 @@
                 <div class="de-h-timeline-item text-end">
                   <img v-if="data?.status.includes('DELIVERED')" src="/images/delivery-icon-green.svg" width="40"
                     height="40" alt="icon" class="mw-100 h-auto mb-1" />
-                  <img v-else-if="data?.status.includes('PENDING')" src="/images/delivery-icon-gray.svg" width="40"
-                    height="40" alt="icon" class="mw-100 h-auto mb-1" />
+                  <img v-else-if="data?.status.includes('PENDING') || data?.status.includes('RESCHEDULE')"
+                    src="/images/delivery-icon-gray.svg" width="40" height="40" alt="icon" class="mw-100 h-auto mb-1" />
                   <img v-else-if="data?.status.includes('PROGRESS')" src="/images/delivery-icon-orange.svg" width="40"
                     height="40" alt="icon" class="mw-100 h-auto mb-1" />
                   <img v-else-if="data?.status.includes('CANCELLED')" src="/images/cancelled-icon-2.svg" width="40"

@@ -1,7 +1,7 @@
 <template>
   <div class="!w-full">
     <a v-if="!useSingleDrawer" @click="drawer = true" class="order-id-text-1 di-opener text-decoration-none">#{{
-      text
+      data.orderId
     }}</a>
     <v-navigation-drawer overlay-color="blue" :hide-overlay="false" v-model="drawer" fixed right width="600" app>
       <loading-card v-if="loading" />
@@ -174,8 +174,8 @@
               <div class="timeline-item-1-thumb">
                 <img v-if="data?.status.includes('DELIVERED')" src="/images/delivery-icon-1-green.svg" width="40"
                   height="40" alt="icon" class="mw-100 h-auto mb-1" />
-                <img v-else-if="data?.status.includes('PENDING')" src="/images/delivery-icon-1-blue.svg" width="40"
-                  height="40" alt="icon" class="mw-100 h-auto mb-1" />
+                <img v-else-if="data?.status.includes('PENDING') || data?.status?.includes('RESCHEDULE')"
+                  src="/images/delivery-icon-1-blue.svg" width="40" height="40" alt="icon" class="mw-100 h-auto mb-1" />
                 <img v-else src="/images/delivery-icon-1.svg" width="40" height="40" alt="icon"
                   class="mw-100 h-auto mb-1" />
               </div>
@@ -241,8 +241,9 @@
               <div class="timeline-item-1-thumb">
                 <img v-if="data?.status?.includes('DELIVERED')" src="/images/delivery-icon-green.svg" width="40"
                   height="40" alt="Delivered Icon" class="mw-100 h-auto mb-1" />
-                <img v-else-if="data?.status?.includes('PENDING')" src="/images/delivery-icon-gray.svg" width="40"
-                  height="40" alt="Pending Icon" class="mw-100 h-auto mb-1" />
+                <img v-else-if="data?.status?.includes('PENDING') || data?.status?.includes('RESCHEDULE')"
+                  src="/images/delivery-icon-gray.svg" width="40" height="40" alt="Pending Icon"
+                  class="mw-100 h-auto mb-1" />
                 <img v-else-if="data?.status?.includes('PROGRESS')" src="/images/delivery-icon-orange.svg" width="40"
                   height="40" alt="In Progress Icon" class="mw-100 h-auto mb-1" />
                 <img v-else-if="data?.status?.includes('CANCELLED')" src="/images/cancelled-icon-2.svg" width="40"
@@ -411,7 +412,8 @@ export default {
     data(newVal) {
       if (newVal) {
         this.renderMap += 1;
-        this.text = newVal.orderId;
+        // this.text = newVal.orderId;
+        // this.orderId
       }
     },
   },
