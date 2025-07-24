@@ -9,7 +9,7 @@
                         <h5 class="modal-title fw-semibold">Reschedule Order</h5>
                     </v-card-title>
                     <v-btn text color="red" @click="bookedRange = {}" class="ma-4">Reset</v-btn>
-                </div>  
+                </div>
                 <v-card-text>
                     <v-text-field v-model="date" label="Select Date" type="date"></v-text-field>
                     <!-- TIME PICKER -->
@@ -87,6 +87,12 @@ export default {
     methods: {
         open() {
             this.dialog = true;
+            const rescheduleTime = this.orderData?.rescheduleTime;
+            if (rescheduleTime) {
+                const dt = new Date(rescheduleTime);
+                this.date = dt.toISOString().slice(0, 10);
+                this.time = dt.toTimeString().slice(0, 5);
+            }
         },
         allowedHours(hour) {
             if (!this.bookedRange.start || !this.bookedRange.end) return true;
