@@ -67,7 +67,7 @@
               (item?.status.includes("ROLL_OVER") ?
                 "(Late Deliveries)" : "") }}
             <span v-if="isDelayed(item.status)">
-              (Late by {{ item.ETADelay + " min" || formatDelay(item.expectedDeliveryTime) }})
+              (Late by {{ formatDelay(item) }})
             </span>
           </p>
           <p class="pd-text-1">{{ item.address }}</p>
@@ -113,12 +113,19 @@ export default {
     isDelayed(status) {
       return status === 'IN_PROGRESS_DELAY' || status === 'DELIVERED_DELAYED';
     },
-    formatDelay(expectedDeliveryTime) {
-      if (!expectedDeliveryTime) return '0 min';
+    formatDelay(item) {
+      if (!item || !item.expectedDeliveryTime) return '0 min';
 
-      const now = new Date();
-      const expected = new Date(expectedDeliveryTime);
-      const diffMs = now - expected;
+      const expected = new Date(item.expectedDeliveryTime);
+      let referenceTime;
+
+      if (item.status === 'DELIVERED_DELAYED' && item.deliveredAt) {
+        referenceTime = new Date(item.deliveredAt);
+      } else {
+        referenceTime = new Date(); // current time for IN_PROGRESS_DELAY
+      }
+
+      const diffMs = referenceTime - expected;
       if (diffMs <= 0) return '0 min';
 
       const totalMinutes = Math.floor(diffMs / 60000);
