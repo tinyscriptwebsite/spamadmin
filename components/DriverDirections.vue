@@ -480,37 +480,174 @@ export default {
     //     }, 100);
     //   });
     // },
+    // createRoute(response, locationInformation, content) {
+    //   const fullPath = response.routes[0].overview_path;
+    //   const pathLength = fullPath.length;
+    //   const firstPoint = fullPath[0];
+    //   const lastPoint = fullPath[pathLength - 1];
+
+    //   // Calculate distances for walking paths
+    //   const distanceFromOrigin = google.maps.geometry.spherical.computeDistanceBetween(
+    //     new google.maps.LatLng(response.request.origin.location.lat(), response.request.origin.location.lng()),
+    //     firstPoint
+    //   );
+
+    //   const distanceToDest = google.maps.geometry.spherical.computeDistanceBetween(
+    //     lastPoint,
+    //     new google.maps.LatLng(response.request.destination.location.lat(), response.request.destination.location.lng())
+    //   );
+
+    //   const walkFromOrigin = distanceFromOrigin > 1; // 10 meters threshold
+    //   const walkToDest = distanceToDest > 1;
+
+    //   const originWalkPath = walkFromOrigin
+    //     ? [new google.maps.LatLng(response.request.origin.location.lat(), response.request.origin.location.lng()), firstPoint]
+    //     : [];
+
+    //   const destinationWalkPath = walkToDest
+    //     ? [lastPoint, new google.maps.LatLng(response.request.destination.location.lat(), response.request.destination.location.lng())]
+    //     : [];
+    //   console.log("Origin walk path:", originWalkPath, "Destination walk path:", destinationWalkPath);
+    //   const statusColor = getStatusColor(locationInformation.status);
+
+    //   // Main driving path
+    //   const dr = new google.maps.DirectionsRenderer({
+    //     map: this.map,
+    //     preserveViewport: true,
+    //     suppressMarkers: true,
+    //     polylineOptions: {
+    //       strokeColor: statusColor,
+    //       strokeOpacity: this.activeRouteOptions.strokeOpacity,
+    //       strokeWeight: this.activeRouteOptions.strokeWeight,
+    //       zIndex: this.activeRouteOptions.zIndex
+    //     }
+    //   });
+    //   dr.setDirections(response);
+
+    //   // Walking path from origin (if needed)
+    //   let walkingPolylineStart = null;
+    //   if (originWalkPath.length === 2) {
+    //     walkingPolylineStart = new google.maps.Polyline({
+    //       path: originWalkPath,
+    //       geodesic: true,
+    //       strokeOpacity: 0,
+    //       strokeWeight: 4,
+    //       icons: [{
+    //         icon: {
+    //           path: google.maps.SymbolPath.CIRCLE,
+    //           scale: 3,
+    //           fillColor: statusColor,
+    //           fillOpacity: 1,
+    //           strokeColor: statusColor,
+    //           strokeWeight: 1,
+    //         },
+    //         offset: "0",
+    //         repeat: "10px",
+    //       }],
+    //       map: this.map,
+    //       zIndex: this.activeRouteOptions.zIndex
+    //     });
+    //   }
+
+    //   // Walking path to destination (if needed)
+    //   let walkingPolylineEnd = null;
+    //   if (destinationWalkPath.length === 2) {
+    //     walkingPolylineEnd = new google.maps.Polyline({
+    //       path: destinationWalkPath,
+    //       geodesic: true,
+    //       strokeOpacity: 0,
+    //       strokeWeight: 4,
+    //       icons: [{
+    //         icon: {
+    //           path: google.maps.SymbolPath.CIRCLE,
+    //           scale: 3,
+    //           fillColor: statusColor,
+    //           fillOpacity: 1,
+    //           strokeColor: statusColor,
+    //           strokeWeight: 1,
+    //         },
+    //         offset: "0",
+    //         repeat: "10px",
+    //       }],
+    //       map: this.map,
+    //       zIndex: this.activeRouteOptions.zIndex
+    //     });
+    //   }
+
+    //   const destination = response.routes[0].legs[0].end_location;
+    //   const endMarker = new google.maps.Marker({
+    //     position: destination,
+    //     map: this.map,
+    //     icon: {
+    //       url: getMarkerIconByStatus(locationInformation.status),
+    //       scaledSize: new google.maps.Size(30, 40),
+    //     },
+    //     label: {
+    //       text: `#${locationInformation.orderId}`,
+    //       color: '#fff',
+    //       fontWeight: 'bold',
+    //       fontSize: '12px'
+    //     },
+    //     zIndex: 100
+    //   });
+
+    //   const infoWindow = new google.maps.InfoWindow({ content });
+
+    //   this.routes[locationInformation._id] = {
+    //     marker: endMarker,
+    //     directionsRenderer: dr,
+    //     infoWindow: infoWindow,
+    //     walkingPolylineStart: walkingPolylineStart,
+    //     walkingPolylineEnd: walkingPolylineEnd
+    //   };
+
+    //   // Add event listeners
+    //   endMarker.addListener("mouseover", () => {
+    //     if (this.activeInfoWindow) this.activeInfoWindow.close();
+    //     infoWindow.open(this.map, endMarker);
+    //     this.activeInfoWindow = infoWindow;
+    //     this.$emit('direction-hover', locationInformation._id);
+    //   });
+
+    //   endMarker.addListener("mouseout", () => {
+    //     setTimeout(() => {
+    //       const popupElement = document.querySelector(".gm-style-iw");
+    //       const backdropOpen = document.querySelector(".backdrop");
+    //       if (!popupElement?.matches(":hover") && !backdropOpen?.matches(":hover")) {
+    //         infoWindow.close();
+    //         this.activeInfoWindow = null;
+    //       }
+    //       this.$emit('direction-hover-end', locationInformation._id);
+    //     }, 100);
+    //   });
+    // },
     createRoute(response, locationInformation, content) {
       const fullPath = response.routes[0].overview_path;
       const pathLength = fullPath.length;
       const firstPoint = fullPath[0];
       const lastPoint = fullPath[pathLength - 1];
-
-      // Calculate distances for walking paths
-      const distanceFromOrigin = google.maps.geometry.spherical.computeDistanceBetween(
-        new google.maps.LatLng(response.request.origin.location.lat(), response.request.origin.location.lng()),
-        firstPoint
-      );
-
-      const distanceToDest = google.maps.geometry.spherical.computeDistanceBetween(
-        lastPoint,
-        new google.maps.LatLng(response.request.destination.location.lat(), response.request.destination.location.lng())
-      );
-
-      const walkFromOrigin = distanceFromOrigin > 1; // 10 meters threshold
-      const walkToDest = distanceToDest > 1;
-
-      const originWalkPath = walkFromOrigin
-        ? [new google.maps.LatLng(response.request.origin.location.lat(), response.request.origin.location.lng()), firstPoint]
-        : [];
-
-      const destinationWalkPath = walkToDest
-        ? [lastPoint, new google.maps.LatLng(response.request.destination.location.lat(), response.request.destination.location.lng())]
-        : [];
-      console.log("Origin walk path:", originWalkPath, "Destination walk path:", destinationWalkPath);
       const statusColor = getStatusColor(locationInformation.status);
 
-      // Main driving path
+      const originLatLng = new google.maps.LatLng(
+        response.request.origin.location.lat(),
+        response.request.origin.location.lng()
+      );
+
+      const destLatLng = new google.maps.LatLng(
+        response.request.destination.location.lat(),
+        response.request.destination.location.lng()
+      );
+
+      // Calculate distances for "walking" threshold (10m)
+      const distanceFromOrigin = google.maps.geometry.spherical.computeDistanceBetween(originLatLng, firstPoint);
+      const distanceToDest = google.maps.geometry.spherical.computeDistanceBetween(lastPoint, destLatLng);
+
+      const walkFromOrigin = Math.round(distanceFromOrigin) > 10;
+      const walkToDest = Math.round(distanceToDest) > 10
+      const originWalkPath = walkFromOrigin ? [originLatLng, firstPoint] : [];
+      const destinationWalkPath = walkToDest ? [lastPoint, destLatLng] : [];
+
+      // Draw driving route
       const dr = new google.maps.DirectionsRenderer({
         map: this.map,
         preserveViewport: true,
@@ -519,12 +656,12 @@ export default {
           strokeColor: statusColor,
           strokeOpacity: this.activeRouteOptions.strokeOpacity,
           strokeWeight: this.activeRouteOptions.strokeWeight,
-          zIndex: this.activeRouteOptions.zIndex
+          zIndex: this.activeRouteOptions.zIndex,
         }
       });
       dr.setDirections(response);
 
-      // Walking path from origin (if needed)
+      // Draw origin walking path (dotted)
       let walkingPolylineStart = null;
       if (originWalkPath.length === 2) {
         walkingPolylineStart = new google.maps.Polyline({
@@ -545,11 +682,11 @@ export default {
             repeat: "10px",
           }],
           map: this.map,
-          zIndex: this.activeRouteOptions.zIndex
+          zIndex: this.activeRouteOptions.zIndex,
         });
       }
 
-      // Walking path to destination (if needed)
+      // Draw destination walking path (dotted)
       let walkingPolylineEnd = null;
       if (destinationWalkPath.length === 2) {
         walkingPolylineEnd = new google.maps.Polyline({
@@ -570,13 +707,13 @@ export default {
             repeat: "10px",
           }],
           map: this.map,
-          zIndex: this.activeRouteOptions.zIndex
+          zIndex: this.activeRouteOptions.zIndex,
         });
       }
 
-      const destination = response.routes[0].legs[0].end_location;
+      // Always place destination marker at actual destination location
       const endMarker = new google.maps.Marker({
-        position: destination,
+        position: destLatLng,
         map: this.map,
         icon: {
           url: getMarkerIconByStatus(locationInformation.status),
@@ -588,11 +725,12 @@ export default {
           fontWeight: 'bold',
           fontSize: '12px'
         },
-        zIndex: 100
+        zIndex: 100,
       });
 
       const infoWindow = new google.maps.InfoWindow({ content });
 
+      // Store references
       this.routes[locationInformation._id] = {
         marker: endMarker,
         directionsRenderer: dr,
@@ -601,7 +739,7 @@ export default {
         walkingPolylineEnd: walkingPolylineEnd
       };
 
-      // Add event listeners
+      // Hover behavior
       endMarker.addListener("mouseover", () => {
         if (this.activeInfoWindow) this.activeInfoWindow.close();
         infoWindow.open(this.map, endMarker);
