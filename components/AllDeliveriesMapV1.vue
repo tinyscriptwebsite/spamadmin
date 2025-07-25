@@ -616,7 +616,7 @@ export default {
             label: {
               text: `#${point?.orderId}`,
               color: this.whiteColor,
-              fontSize: "11px",
+              fontSize: point.orderId > 100 ? "9px" : "11px",
             },
           });
 

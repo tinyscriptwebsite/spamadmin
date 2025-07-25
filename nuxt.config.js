@@ -1,6 +1,5 @@
 import { readFileSync } from "fs";
-import {
-  _API_ADDRESS,
+import _API_ADDRESS, {
   _APP_NAME,
   _WEBSITE_ADDRESS,
   googleAPIKey,
