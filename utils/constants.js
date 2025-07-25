@@ -1,7 +1,7 @@
-const isDev = true;
-// const isDev = false;
+// const isDev = true;
+const isDev = false;
 
-export const _API_ADDRESS = !isDev
+export const _API_ADDRESS = isDev
   ? "http://localhost:7010"
   : "https://api.spamadmin.cloud";
 
