@@ -258,9 +258,6 @@ export default {
     this.clearMapRefreshInterval();
   },
   watch: {
-    enableDirections(newVal) {
-      this.updateDirectionsOnMap(newVal);
-    },
     showMarkerInfoInDialog(newVal) {
       if (newVal) {
         let x = this.markers.get(newVal);
@@ -352,7 +349,20 @@ export default {
       if (newVal !== oldVal) {
         this.clearMarkersForFilterChange();
       }
-    }
+    },
+    enableDirections(newVal) {
+      this.updateDirectionsOnMap(newVal);
+    },
+    enableTrafficLayer(newVal) {
+      if (newVal) {
+        if (!this.trafficLayer) {
+          this.trafficLayer = new google.maps.TrafficLayer();
+          this.trafficLayer.setMap(this.map);
+        } else this.trafficLayer.setMap(this.map);
+      } else if (this.trafficLayer) {
+        this.trafficLayer.setMap(null);
+      }
+    },
   },
   methods: {
     async showRouteOnMap(item) {
@@ -1176,66 +1186,68 @@ export default {
           mapHasRoute.walkingPolylineEnd?.setMap(null);
         }
 
-        const statusColor = getStatusColor(driver.activeDriverOrder?.status);
-
-        // 🚗 Solid driving path
-        const drivingPolyline = new google.maps.Polyline({
-          path: fullPath,
-          geodesic: true,
-          strokeColor: statusColor,
-          strokeOpacity: 1.0,
-          strokeWeight: 4,
-          map: this.map,
-        });
-
-        // 🟠 Dotted walking path from origin
+        let drivingPolyline = null;
         let walkingPolylineStart = null;
-        if (originWalkPath.length === 2) {
-          walkingPolylineStart = new google.maps.Polyline({
-            path: originWalkPath,
-            geodesic: true,
-            strokeOpacity: 0,
-            strokeWeight: 4,
-            icons: [{
-              icon: {
-                path: google.maps.SymbolPath.CIRCLE,
-                scale: 3,
-                fillColor: statusColor,
-                fillOpacity: 1,
-                strokeColor: statusColor,
-                strokeWeight: 1,
-              },
-              offset: "0",
-              repeat: "10px",
-            }],
-            map: this.map,
-          });
-        }
-
-        // 🟢 Dotted walking path to destination
         let walkingPolylineEnd = null;
-        if (destinationWalkPath.length === 2) {
-          walkingPolylineEnd = new google.maps.Polyline({
-            path: destinationWalkPath,
+        if (this.enableDirections) {
+          const statusColor = getStatusColor(driver.activeDriverOrder?.status);
+
+          // 🚗 Solid driving path
+          drivingPolyline = new google.maps.Polyline({
+            path: fullPath,
             geodesic: true,
-            strokeOpacity: 0,
+            strokeColor: statusColor,
+            strokeOpacity: 1.0,
             strokeWeight: 4,
-            icons: [{
-              icon: {
-                path: google.maps.SymbolPath.CIRCLE,
-                scale: 3,
-                fillColor: statusColor,
-                fillOpacity: 1,
-                strokeColor: statusColor,
-                strokeWeight: 1,
-              },
-              offset: "0",
-              repeat: "10px",
-            }],
             map: this.map,
           });
-        }
 
+          // 🟠 Dotted walking path from origin
+          if (originWalkPath.length === 2) {
+            walkingPolylineStart = new google.maps.Polyline({
+              path: originWalkPath,
+              geodesic: true,
+              strokeOpacity: 0,
+              strokeWeight: 4,
+              icons: [{
+                icon: {
+                  path: google.maps.SymbolPath.CIRCLE,
+                  scale: 3,
+                  fillColor: statusColor,
+                  fillOpacity: 1,
+                  strokeColor: statusColor,
+                  strokeWeight: 1,
+                },
+                offset: "0",
+                repeat: "10px",
+              }],
+              map: this.map,
+            });
+          }
+
+          // 🟢 Dotted walking path to destination
+          if (destinationWalkPath.length === 2) {
+            walkingPolylineEnd = new google.maps.Polyline({
+              path: destinationWalkPath,
+              geodesic: true,
+              strokeOpacity: 0,
+              strokeWeight: 4,
+              icons: [{
+                icon: {
+                  path: google.maps.SymbolPath.CIRCLE,
+                  scale: 3,
+                  fillColor: statusColor,
+                  fillOpacity: 1,
+                  strokeColor: statusColor,
+                  strokeWeight: 1,
+                },
+                offset: "0",
+                repeat: "10px",
+              }],
+              map: this.map,
+            });
+          }
+        }
         // 📍 Marker
         const infoWindow = new google.maps.InfoWindow({
           content: infoContent,
@@ -1395,8 +1407,7 @@ export default {
         const icon = iconSelector(item.order?.status, item.driver.bearing);
         const newContent = this.createInfoWindow(item.driver, item.total, item.order);
         const iconUrl = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(icon);
-        const isDelayed = item.order?.status === EOrderStatus.IN_PROGRESS_DELAY;
-
+        const isBlink = item.driver?.isBlink === true;
         // Get or create marker info
         let markerInfo = this.markers.get(item.driver._id);
 
@@ -1418,7 +1429,7 @@ export default {
           this.clearMarkerAnimation(markerInfo);
 
           // Set new animation if delayed
-          if (isDelayed) {
+          if (isBlink) {
             this.startSmoothBlinking(markerInfo);
           } else {
             marker.setOpacity(1);
@@ -1453,7 +1464,7 @@ export default {
           };
 
           // Set animation if delayed
-          if (isDelayed) {
+          if (isBlink) {
             this.startSmoothBlinking(markerInfo);
           }
 
