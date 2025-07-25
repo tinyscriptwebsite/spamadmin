@@ -1027,7 +1027,7 @@ export default {
     line-height: 22px;
     text-align: center;
     box-shadow: 0 1px 4px rgba(0,0,0,0.3);
-    display: none;
+    display: block;
   ">✕</button>
           </div>
         </div>`;
@@ -1531,11 +1531,6 @@ export default {
           const viewChat = document.getElementById("view-chat");
           const closeBtn = document.getElementById("close-info-window");
 
-          if (this.activeInfoWindow?.openedByClick && closeBtn) {
-            closeBtn.style.display = "block";
-          } else if (closeBtn) {
-            closeBtn.style.display = "none";
-          }
           if (closeBtn) {
             closeBtn.addEventListener("click", () => {
               markerInfo.infoWindow.close();

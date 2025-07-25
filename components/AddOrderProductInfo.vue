@@ -54,11 +54,9 @@ export default {
     if (this.productData?.product?._id) {
       this.selectedProducts = this.productData.product._id;
       await this.loadPackages();
-
-      if (this.productData?.package?._id) {
-        this.selectedPackages = [this.productData.package.name];
+      if (this.productData?.package?.length > 0) {
+        this.selectedPackages = this.productData.package.map(pkg => pkg.name); // or pkg._id
       }
-
       this.emitUpdate();
     }
   },

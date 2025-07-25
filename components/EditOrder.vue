@@ -263,7 +263,7 @@ export default {
             selectedProduct: [], // Add these if missing
             productEntries: [{
                 product: null,
-                package: null
+                package: []
             }],
             driver: undefined,
             selected: undefined,
@@ -373,14 +373,15 @@ export default {
 
             this.unpaidCollection = order.unpaidCollection || 0;
             this.payingCollection = order.payingCollection || 0;
-
-            this.productEntries = (order.product || []).map((product, index) => {
-                const pkg = order.package?.[index] || null;
+            this.productEntries = (order.product || []).map((product) => {
+                const productId = product._id;
+                const matchingPackages = (order.package || []).filter(pkg => pkg.product === productId);
                 return {
-                    product: product,
-                    package: pkg,
+                    product,
+                    package: matchingPackages // always an array
                 };
-            })
+            });
+
             // If we have a driver but no list yet, find the driver
             if (this.driver?._id && !this.list.some(d => d._id === this.driver._id)) {
                 this.findBestDriver();
@@ -389,7 +390,7 @@ export default {
         addProductEntry() {
             this.productEntries.push({
                 product: null,
-                package: null
+                package: []
             });
         },
         removeProductEntry(index) {
@@ -404,14 +405,15 @@ export default {
             };
             this.updateSelectedProducts();
         },
-
         updateSelectedProducts() {
             this.selectedProduct = this.productEntries
-                .filter(entry => entry.product && entry.package)
-                .map(entry => ({
-                    product: entry.product,
-                    package: entry.package
-                }));
+                .filter(entry => entry.product && Array.isArray(entry.package) && entry.package.length)
+                .flatMap(entry =>
+                    entry.package.map(pkg => ({
+                        product: entry.product,
+                        package: pkg
+                    }))
+                );
         },
         // Determine if we should fetch based on postal code length rules
         shouldFetchPostalCode(postalCode) {
