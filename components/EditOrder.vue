@@ -407,13 +407,11 @@ export default {
         },
         updateSelectedProducts() {
             this.selectedProduct = this.productEntries
-                .filter(entry => entry.product && Array.isArray(entry.package) && entry.package.length)
-                .flatMap(entry =>
-                    entry.package.map(pkg => ({
-                        product: entry.product,
-                        package: pkg
-                    }))
-                );
+                .filter(entry => entry.product && entry.package)
+                .map(entry => ({
+                    product: entry.product,
+                    package: entry.package
+                }));
         },
         // Determine if we should fetch based on postal code length rules
         shouldFetchPostalCode(postalCode) {
