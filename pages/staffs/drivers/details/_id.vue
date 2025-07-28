@@ -1488,15 +1488,15 @@ export default {
         return {
           ...item,
           receivedCollection: (item.unpaidCollection || 0) + (item.paidCollection || 0),
-          productSold: item?.product?.soldQuantity || 0,
+          productSold: item?.product.reduce((total, prd) => total + (prd?.soldQuantity || 0), 0),
           totalDeliveries: isDelivered ? 1 : 0,
           AvgDeliveries: isDelivered / dayDifference
         };
       });
-      const productSold = currentOrders.reduce(
-        (total, order) => total + (order.product?.soldQuantity || 0),
-        0
-      );
+      const productSold = currentOrders.reduce((total, order) => {
+        const orderTotal = order.product.reduce((ttl, prd) => ttl + (prd?.soldQuantity || 0), 0);
+        return total + orderTotal;
+      }, 0);
       const delivered = filterByStatuse(deliveredStatuses, currentOrders).length;
       const pending = filterByStatuse(pendingStatuses, currentOrders).length;
       const inProgress = filterByStatuse(inProgressStatuses, currentOrders).length;
@@ -1659,14 +1659,14 @@ export default {
           )
         },
         averageDeliveriesDay: {
-          value: fixed4Quantity(avgDeliveriesPerDay),
+          value: formatWeight(avgDeliveriesPerDay),
           growth: avgDeliveriesPerDayGrowth,
           timeline: dateWisRecieveCollection?.map(day => ({
             first: day.date,
-            second: `${fixed4Quantity(day.orders.reduce((sum, order) => sum + (order.totalDeliveries || 0), 0) / dayDifference)}`,
+            second: `${formatWeight(day.orders.reduce((sum, order) => sum + (order.totalDeliveries || 0), 0) / dayDifference)}`,
             details: day.orders.map(order => ({
               first: `${order.orderId}. Deliverd by ${order.driver.fullName}, at ${moment(order.createdAt).format("hh:mma")}`,
-              second: `${fixed4Quantity(order.totalDeliveries / dayDifference) || 0}`
+              second: `${formatWeight(order.totalDeliveries / dayDifference) || 0}`
             }))
           }))
         },
@@ -1675,11 +1675,11 @@ export default {
           growth: ProductSoldGrowth,
           timeline: dateWiseProductSold.map((dateWiseOrder) => {
             return {
-              first: dateWiseOrder.date, second: `${fixed4Quantity(dateWiseOrder.orders.reduce((total, order) => total + order.product.soldQuantity, 0))}kg`,
+              first: dateWiseOrder.date, second: `${formatWeight(dateWiseOrder.orders.reduce((total, order) => total + order.productSold, 0))}`,
               details: dateWiseOrder.orders.map((order) => {
+                console.log(order.product.reduce((total, prd) => total + prd.soldQuantity, 0))
                 return {
-                  first: `#${order.orderId} - ${productName(order.product)} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName}`, second: `${fixed4Quantity(order.product.
-                    soldQuantity)}kg`
+                  first: `#${order.orderId} - ${productName(order.product)} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName}`, second: `${formatWeight(order.product.reduce((total, prd) => total + prd.soldQuantity || 0), 0)}`
                 }
               })
             }
@@ -1702,10 +1702,10 @@ export default {
           timeline: dateWisePendingOrders.map((day) => {
             return {
               first: day.date,
-              second: `${day.orders.reduce((total, order) => total + order.orderQuantity, 0)}kg`,
+              second: `${formatWeight(day.orders.reduce((total, order) => total + order.orderQuantity, 0))}`,
               details: day.orders.map((order) => ({
                 first: `#${order.orderId} - ${productName(order.product)} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName}`,
-                second: `${order.orderQuantity}kg`
+                second: `${order.orderQuantity}`
               }))
             };
           })

@@ -320,6 +320,7 @@ export default {
   data() {
     return {
       formatTime,
+      productName,
       loading: false,
       orderStatusQuery: "",
       list: [],
