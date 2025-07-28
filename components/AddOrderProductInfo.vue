@@ -37,6 +37,10 @@ export default {
       type: Object,
       default: () => ({}),
     },
+    dialog: {
+      type: Boolean,
+      default: false,
+    },
   },
   data() {
     return {
@@ -71,6 +75,15 @@ export default {
         this.emitUpdate();
       }
     },
+    dialog(newVal) {
+      if (newVal) {
+        this.loadProducts();
+        this.selectedProducts = null;
+        this.selectedPackages = null;
+      } else {
+        this.$emit("close");
+      }
+    }
   },
   methods: {
     emitUpdate() {

@@ -167,7 +167,7 @@
           <v-col cols="12" sm="6" v-if="this.payingCollection == 0 || this.payingCollection == undefined">
             <p class="co-title-2">Products</p>
             <div v-for="(entry, index) in productEntries" :key="index" class="mb-4">
-              <add-order-product-info :ref="`productEntry_${index}`" ref="productRef"
+              <add-order-product-info :dialog="dialog" :ref="`productEntry_${index}`" ref="productRef"
                 @update="(data) => updateProductEntry(index, data)" @remove="() => removeProductEntry(index)"
                 :showRemove="productEntries.length > 1" />
             </div>
