@@ -291,9 +291,10 @@
           isBlink: data?.driver?.isBlink || false,
         }" :destinations="otherOrders" @direction-hover="handleDirectionHover"
           @direction-hover-end="handleDirectionHoverEnd" />
-        <orders v-if="data?.driver" :driver="data?.driver?._id" @update="afterFindOtherOrders" :defaultQuery="`?rollover=true&driver=${data?.driver?._id}&createdAt[gte]=${moment().startOf(
-          'day'
-        )}&createdAt[lte]=${moment().endOf('day')}&sort=order`" :hovered-order="hoveredOrderId"
+        <orders v-if="data?.driver" :driver="data?.driver?._id" :isBlink="data?.driver?.isBlink || false"
+          @update="afterFindOtherOrders" :defaultQuery="`?rollover=true&driver=${data?.driver?._id}&createdAt[gte]=${moment().startOf(
+            'day'
+          )}&createdAt[lte]=${moment().endOf('day')}&sort=order`" :hovered-order="hoveredOrderId"
           @open-chat="openChat" />
         <create-order />
       </div>
@@ -453,7 +454,8 @@ export default {
       this.hoveredOrderId = null;
     },
     handleDirectionHover(orderId) {
-      this.hoveredOrderId = orderId;
+      this.hoveredOrderId = orderId || data?.driver?.isBlink || false;
+
     },
     onRescheduleDate(newDate) {
       if (this.data) {
@@ -513,6 +515,8 @@ export default {
               name: order.driver.fullName,
               _id: order.driver._id,
               bearing: order.driver.bearing,
+              isBlink: order.driver?.isBlink || false,
+
             },
           });
         }

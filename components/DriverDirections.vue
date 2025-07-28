@@ -67,7 +67,8 @@ export default {
         strokeOpacity: 0.8,
         strokeWeight: 5,
         zIndex: 2
-      }
+      },
+      driverAnimationFrame: null,
     };
   },
   watch: {
@@ -93,6 +94,8 @@ export default {
       lat: this.driver.lat,
       lng: this.driver.lng,
       bearing: this.driver.bearing,
+      isBlink: this.driver.isBlink
+
     };
   },
   mounted() {
@@ -103,7 +106,8 @@ export default {
       this.driverLocation = {
         lat: NewLocation.lat,
         lng: NewLocation.lng,
-        bearing: NewLocation.bearing
+        bearing: NewLocation.bearing,
+        isBlink: NewLocation.isBlink
       };
     },
     loadMap() {
@@ -758,13 +762,49 @@ export default {
         }, 100);
       });
     },
+    clearDriverBlinking() {
+      if (this.driverAnimationFrame) {
+        cancelAnimationFrame(this.driverAnimationFrame);
+        this.driverAnimationFrame = null;
+        if (this.driverMarker) {
+          this.driverMarker.setOpacity(1);
+        }
+      }
+    },
+
+    startSmoothBlinking(markerInfo) {
+      const marker = markerInfo.marker;
+      const duration = 1000;
+      let startTime = null;
+
+      const animate = (timestamp) => {
+        if (!startTime) startTime = timestamp;
+        const elapsed = timestamp - startTime;
+        const progress = (elapsed % duration) / duration;
+
+        const opacity = 0.5 + 0.5 * Math.sin(progress * Math.PI * 2);
+        marker.setOpacity(opacity);
+
+        markerInfo.animationFrame = requestAnimationFrame(animate);
+      };
+
+      return requestAnimationFrame(animate);
+    },
     smoothUpdateDirections(newLocation) {
       if (this.driverMarker) {
         this.driverMarker.setPosition({ lat: newLocation.lat, lng: newLocation.lng });
         const icon = iconSelector(this.driver.status, newLocation.bearing);
         const iconUrl = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(icon);
         this.driverMarker.setIcon(iconUrl);
+        const isBlink = newLocation?.isBlink === true;
+        console.log('isBlink', isBlink);
+        if (isBlink) {
+          this.clearDriverBlinking(); // Optional: Stop previous animation
+          this.driverAnimationFrame = this.startSmoothBlinking({ marker: this.driverMarker });
+        }
+
       }
+
 
       if (this.destinations.length > 0) {
         const firstDestination = this.destinations[0];
