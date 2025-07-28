@@ -198,37 +198,37 @@ export default {
       routePath.setMap(this.map);
       this.routeOnMap.set(`delivered-path-${destination._id}`, routePath);
 
-    //   // Add destination pin-style marker for delivered destination
-    //   const deliveredMarker = new google.maps.Marker({
-    //     position: coordinates[coordinates.length - 1], // Last point in path
-    //     map: this.map,
-    //     icon: {
-    //       url: getMarkerIconByStatus(destination.status),
-    //       scaledSize: new google.maps.Size(30, 40),
-    //     },
-    //     label: {
-    //       text: `#${destination.orderId}`,
-    //       color: '#fff',
-    //       fontWeight: 'bold',
-    //       fontSize: '12px'
-    //     },
-    //     zIndex: 101
-    //   });
-    //   const infoWindow = new google.maps.InfoWindow({
-    //     content: `
-    // <div class='rounded-xl'>
-    //       <p>ETA: ${destination.ETA}</p>
-    //       <p>OrderId: #${destination.orderId}</p>
-    //       <p>Address: ${destination.name}</p>
-    //     </div>`
-    //   });
+      //   // Add destination pin-style marker for delivered destination
+      //   const deliveredMarker = new google.maps.Marker({
+      //     position: coordinates[coordinates.length - 1], // Last point in path
+      //     map: this.map,
+      //     icon: {
+      //       url: getMarkerIconByStatus(destination.status),
+      //       scaledSize: new google.maps.Size(30, 40),
+      //     },
+      //     label: {
+      //       text: `#${destination.orderId}`,
+      //       color: '#fff',
+      //       fontWeight: 'bold',
+      //       fontSize: '12px'
+      //     },
+      //     zIndex: 101
+      //   });
+      //   const infoWindow = new google.maps.InfoWindow({
+      //     content: `
+      // <div class='rounded-xl'>
+      //       <p>ETA: ${destination.ETA}</p>
+      //       <p>OrderId: #${destination.orderId}</p>
+      //       <p>Address: ${destination.name}</p>
+      //     </div>`
+      //   });
 
-    //   // Add interaction for marker
-    //   deliveredMarker.addListener("mouseover", () => {
-    //     if (this.activeInfoWindow) this.activeInfoWindow.close();
-    //     infoWindow.open(this.map, deliveredMarker);
-    //     this.activeInfoWindow = infoWindow;
-    //   });
+      //   // Add interaction for marker
+      //   deliveredMarker.addListener("mouseover", () => {
+      //     if (this.activeInfoWindow) this.activeInfoWindow.close();
+      //     infoWindow.open(this.map, deliveredMarker);
+      //     this.activeInfoWindow = infoWindow;
+      //   });
 
       // deliveredMarker.addListener("mouseout", () => {
       //   setTimeout(() => {

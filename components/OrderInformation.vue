@@ -288,6 +288,7 @@
           _id: data?.driver?._id,
           bearing: data?.driver?.bearing,
           status: data?.status,
+          isBlink: data?.driver?.isBlink || false,
         }" :destinations="otherOrders" @direction-hover="handleDirectionHover"
           @direction-hover-end="handleDirectionHoverEnd" />
         <orders v-if="data?.driver" :driver="data?.driver?._id" @update="afterFindOtherOrders" :defaultQuery="`?rollover=true&driver=${data?.driver?._id}&createdAt[gte]=${moment().startOf(
@@ -615,6 +616,7 @@ export default {
           this.previousStatus = newData.status;
           this.data.status = newData.status;
           this.data.deliveryStarted = newData.deliveryStarted;
+          this.data.driver.isBlink = newData.driver?.isBlink || false;
           this.data.ETAValue = newData.ETAValue;
           this.data.remainingMinutes = newData.remainingMinutes;
           this.data.updatedAt = newData.updatedAt;
