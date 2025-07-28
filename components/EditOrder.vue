@@ -323,8 +323,39 @@ export default {
                 }
             },
         },
+        dialog(val) {
+            if (!val) {
+                // Dialog closed → Clear form
+                this.resetForm();
+            } else {
+                // Dialog opened → Repopulate with orderData
+                this.populateForm(this.orderData);
+            }
+        }
     },
     methods: {
+        resetForm() {
+            this.client = {
+                fullName: "",
+                lastName: "",
+                phone: "",
+                address: "",
+                city: "",
+                postalCode: "",
+                province: "",
+                country: ""
+            };
+            this.driver = undefined;
+            this.unpaidCollection = 0;
+            this.payingCollection = 0;
+            this.productEntries = [{
+                product: null,
+                package: []
+            }];
+            this.list = [];
+            this.selectedProduct = [];
+            this.selectedPackage = undefined;
+        },
         findBestDriver() {
             // Use this.client.postalCode instead of this.postalCode
             if (!this.client.postalCode || this.client.postalCode.length < 3) {
