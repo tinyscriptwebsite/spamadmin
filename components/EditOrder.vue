@@ -204,7 +204,7 @@
                                                         </p>
                                                     </v-list-item-title>
                                                     <v-list-item-subtitle>Area Code : {{ data.item.area.join(", ")
-                                                        }}</v-list-item-subtitle>
+                                                    }}</v-list-item-subtitle>
                                                 </v-list-item-content>
                                             </template>
                                         </v-autocomplete>
@@ -398,7 +398,6 @@ export default {
             this.updateSelectedProducts();
         },
         updateProductEntry(index, data) {
-            console.timeLog(data)
             this.productEntries[index] = {
                 ...this.productEntries[index],
                 ...data

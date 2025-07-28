@@ -303,10 +303,10 @@
               <all-order-status-selector @update="afterSelectOrderStatus" />
             </div>
           </div>
-          <v-data-table :headers="headers" ref="dataTable" multi-sort :page.sync="page" hide-default-footer
-            :items="list" :sort-by="['updatedAt']" :sort-desc="[true]" :items-per-page="10" :mobile-breakpoint="0"
-            class="elevation-0" show-expand single-expand :search="search" :loading="loading" item-key="_id"
-            @page-count="pageCount = $event">
+          <v-data-table :custom-sort="customSort" :headers="headers" ref="dataTable" multi-sort :page.sync="page"
+            hide-default-footer :items="list" :sort-by.sync="sortBy" :sort-desc.sync="sortDesc" :items-per-page="10"
+            :mobile-breakpoint="0" class="elevation-0" show-expand single-expand :search="search" :loading="loading"
+            item-key="_id" @page-count="pageCount = $event">
             <template #[`item.status`]="{ item }" class="">
               <span :class="{
                 'badge badge-red-1': item.status.includes('CANCELLED'),
@@ -326,6 +326,9 @@
             </template>
             <template #[`item.createdAt`]="{ item }">
               {{ formatTime(item.createdAt, "HH:mm A MM/DD/YYYY") }} <br />
+            </template>
+            <template #[`item.updatedAt`]="{ item }">
+              {{ formatTime(item.updatedAt, "HH:mm A MM/DD/YYYY") }} <br />
             </template>
             <template #[`item.orderQuantity`]="{ item }">
               {{ formatWeight(item.orderQuantity) }}
@@ -357,13 +360,6 @@
                 <!-- {{ item?.client?.address }} -->
               </div>
             </template>
-            <template #[`item.creator`]="{ item }">
-              <div>
-                <a href="javascript:" class="text-black fw-medium mb-1 d-table opacity-75">{{ item?.creator?.role
-                }}</a>
-                {{ item?.creator?.fullName }}
-              </div>
-            </template>
             <template #expanded-item="{ headers, item }">
               <td :colspan="headers.length">
                 <div class="px-10 py-2 expanded-content">
@@ -376,6 +372,13 @@
                     </div>
                   </div>
 
+                  <!-- created By Column Content -->
+                  <div class="mb-2">
+                    <div>
+                      Created By:
+                      {{ item.creator?.fullName }}
+                    </div>
+                  </div>
                   <!-- Actions Column Content -->
                   <div>
                     Actions:
@@ -419,6 +422,8 @@ export default {
       formatWeight,
       formatTime,
       loading: false,
+      sortBy: ['updatedAt'],
+      sortDesc: [true],
       list: [],
       allList: [],
       page: 1,
@@ -519,8 +524,8 @@ export default {
           cellClass: ["text-no-wrap px-1"],
         },
         {
-          text: "Created By",
-          value: "creator",
+          text: "Updated Date",
+          value: "updatedAt",
           sortable: true,
           align: "start",
           sortable: true,
@@ -613,6 +618,52 @@ export default {
     },
   },
   methods: {
+    customSort(items, sortBy, sortDesc) {
+      return items.slice().sort((a, b) => {
+        for (let i = 0; i < sortBy.length; i++) {
+          const key = sortBy[i];
+          const sortDirection = sortDesc[i] ? -1 : 1;
+
+          const valA = this.getSortableValue(a, key);
+          const valB = this.getSortableValue(b, key);
+
+          // Optional debug
+          console.log(`Sorting by ${key}: ${valA} vs ${valB}, direction: ${sortDirection > 0 ? 'asc' : 'desc'}`);
+
+          if (valA < valB) return -1 * sortDirection;
+          if (valA > valB) return 1 * sortDirection;
+          // if equal, continue to next key
+        }
+        return 0; // if all keys are equal
+      });
+    },
+    getSortableValue(item, key) {
+      switch (key) {
+        case 'orderId':
+          return item.orderId ?? '';
+        case 'product':
+          return item.product?.map(p => p.name).join(', ') ?? '';
+        case 'createdAt':
+          return new Date(item.createdAt).getTime(); // numeric timestamp for consistency
+        case 'creator':
+          return item.creator?.fullName ?? '';
+        case 'customer':
+          return item.client?.fullName ?? '';
+        case 'driver.fullName':
+        case 'driver': // if your column uses `driver` as value
+          return item.driver?.fullName ?? '';
+        case 'orderAmount':
+          return item.orderAmount ?? 0;
+        case 'paidCollection':
+          return item.paidCollection ?? 0;
+        case 'unpaidCollection':
+          return item.unpaidCollection ?? 0;
+        case 'status':
+          return item.status ?? '';
+        default:
+          return item[key] ?? ''; // fallback for flat fields
+      }
+    },
     afterCreateNewOrder() {
       this.getData();
     },

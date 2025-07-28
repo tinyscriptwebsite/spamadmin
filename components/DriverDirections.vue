@@ -273,7 +273,6 @@ export default {
           },
           (response, status) => {
             if (status === "OK") {
-              console.log(response)
               this.createOrUpdateRoute(response, locationInformation);
               this.bounds.extend(destination);
             }
