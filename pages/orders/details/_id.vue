@@ -238,7 +238,7 @@
               <div class="de-h-timeline mt-2 position-relative">
                 <div class="progress-line">
                   <div class="progress-fill whitespace-nowrap"
-                    :style="{ width: progressPercentage + '%', backgroundColor: data?.status.includes('DELIVERED') ? '#4CAF50' : data?.status.includes('PROGRESS') ? '#FF9800' : '#9E9E9E' }">
+                    :style="{ width: progressPercentage + '%', backgroundColor: data?.status.includes('DELIVERED') ? '#4CAF50' : data?.status.includes('CANCELLED') ? '#F44336' : data?.status.includes('PROGRESS') ? '#FF9800' : '#9E9E9E' }">
                   </div>
                   <div v-if="data?.status.includes('PROGRESS')"
                     :style="{ position: 'absolute', whiteSpace: 'nowrap', left: 0, width: progressPercentage + '%', textAlign: 'right' }">
@@ -425,6 +425,10 @@ export default {
 
       // If delivered, show 100%
       if (order?.status?.includes("DELIVERED")) {
+        return 100;
+      }
+      // If cancelled, show 100%
+      if (order?.status?.includes("CANCELLED")) {
         return 100;
       }
 
