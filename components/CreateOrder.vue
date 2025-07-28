@@ -66,8 +66,8 @@
           <div class="col-md-6">
             <div class="form-group">
               <label class="fw-semibold" for="">Home Address</label>
-              <auto-complete-google id="address" :defaultValue="client.address" placeholder="Enter Home address"
-                @update="
+              <auto-complete-google :key="addressKey" id="address" :defaultValue="client.address"
+                placeholder="Enter Home address" @update="
                   (e) => {
                     client.address = e;
                   }
@@ -167,8 +167,9 @@
           <v-col cols="12" sm="6" v-if="this.payingCollection == 0 || this.payingCollection == undefined">
             <p class="co-title-2">Products</p>
             <div v-for="(entry, index) in productEntries" :key="index" class="mb-4">
-              <add-order-product-info :ref="`productEntry_${index}`" @update="(data) => updateProductEntry(index, data)"
-                @remove="() => removeProductEntry(index)" :showRemove="productEntries.length > 1" />
+              <add-order-product-info :ref="`productEntry_${index}`" ref="productRef"
+                @update="(data) => updateProductEntry(index, data)" @remove="() => removeProductEntry(index)"
+                :showRemove="productEntries.length > 1" />
             </div>
             <v-btn class="btn-blue-1 blue white--text" @click="addProductEntry" :loading="loading" large depressed><i
                 class="fas fa-save me-1"></i>Add Product</v-btn>
@@ -192,6 +193,7 @@ export default {
       dialog: false,
       loading: false,
       driverSuggestKey: 1,
+      addressKey: 0,
       proviances: [],
       countries: [],
       products: [],
@@ -250,36 +252,56 @@ export default {
       }
     },
     dialog(newVal) {
-      if (!newVal) { // When dialog closes
-        // Reset client data
-        this.client = {
-          fullName: undefined,
-          lastName: undefined,
-          address: undefined,
-          city: undefined,
-          province: undefined,
-          country: undefined,
-          postalCode: "",
-          phone: undefined,
-        };
-        // Reset products & driver
-        this.selectedProduct = [], // Add these if missing
-          this.productEntries = [{
-            product: "",
-            package: ""
-          }],
-          this.driver = undefined;
-
-        // Reset collections
-        this.payingCollection = 0;
-        this.unpaidCollection = 0;
-
-        // Force driver-suggest to reload
-        this.driverSuggestKey++;
+      if (!newVal) {
+        this.resetForm();
       }
     }
   },
   methods: {
+    resetForm() {
+      // Reset client data
+      this.client = {
+        fullName: "",
+        lastName: "",
+        phone: "",
+        address: "",
+        city: "",
+        postalCode: "",
+        province: "",
+        country: ""
+      };
+
+      // Reset order data
+      this.driver = undefined;
+      this.unpaidCollection = 0;
+      this.payingCollection = 0;
+
+      // Reset products
+      this.productEntries = [{
+        product: null,
+        package: null
+      }];
+      this.selectedProduct = [];
+      this.selectedPackage = undefined;
+
+      // Reset suggestions
+      this.clientSuggestions = [];
+      this.showClientSuggestions = false;
+
+      // Force re-render child components
+      this.addressKey++;
+      this.driverSuggestKey++;
+
+      // Reset all product components
+      this.$nextTick(() => {
+        if (this.$refs.productRef) {
+          const refs = Array.isArray(this.$refs.productRef)
+            ? this.$refs.productRef
+            : [this.$refs.productRef];
+          refs.forEach(ref => ref?.resetSelections());
+        }
+      });
+    },
     addProductEntry() {
       this.productEntries.push({
         product: null,
