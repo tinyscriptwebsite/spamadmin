@@ -855,7 +855,6 @@ div.dt-container .dt-paging .dt-paging-button.disabled {
 .btn-red-1 {
   padding: 10px 14px;
   border-radius: 8px;
-  opacity: 0px;
   background: #f44336;
   border: none;
   font-size: 14px;
