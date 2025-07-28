@@ -131,7 +131,7 @@
                     <a v-if="item.driver.blocked" class="badge badge-red-2 text-decoration-none mt-1 red white--text"
                       data-id="#blocked-list"><i class="fas fa-ban me-1"></i> Blocked</a>
                   </td>
-                  <td>{{ item.product?.name }}</td>
+                  <td>{{ productName(item.product) }}</td>
                   <td class="dt-type-numeric">${{ item.orderAmount }}</td>
                   <td>{{ item.orderQuantity }}gm</td>
                   <td>
@@ -153,6 +153,8 @@
                       ),
                       'badge badge-blue-1 fw-semibold': item.status?.includes(
                         'PENDING'
+                      ) || item.status?.includes(
+                        'RESCHEDULE'
                       ),
                     }">{{ item.status?.replaceAll("_", " ") }}</span>
                   </td>
@@ -214,8 +216,8 @@
               <div class="de-h-timeline-item">
                 <img v-if="item?.status.includes('DELIVERED')" src="/images/delivery-icon-1-green.svg" width="40"
                   height="40" alt="icon" class="mw-100 h-auto mb-1" />
-                <img v-else-if="item?.status.includes('PENDING')" src="/images/delivery-icon-1-blue.svg" width="40"
-                  height="40" alt="icon" class="mw-100 h-auto mb-1" />
+                <img v-else-if="item?.status.includes('PENDING') || item?.status.includes('RESCHEDULE')"
+                  src="/images/delivery-icon-1-blue.svg" width="40" height="40" alt="icon" class="mw-100 h-auto mb-1" />
                 <img v-else-if="item?.status.includes('CANCELLED')" src="/images/delivery-icon-1-red.svg" width="40"
                   height="40" alt="icon" class="mw-100 h-auto mb-1" />
 
@@ -284,7 +286,7 @@
 
 <script>
 import moment from 'moment';
-import { formatTime } from '~/utils/utils';
+import { formatTime, productName } from '~/utils/utils';
 
 export default {
   props: {

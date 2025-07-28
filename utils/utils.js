@@ -201,7 +201,13 @@ export const formatTime = (time, format) => {
 };
 
 export const getPriority = (status) => {
-  const priority = ["PROGRESS", "PENDING", "DELIVERED", "CANCELLED"];
+  const priority = [
+    "PROGRESS",
+    "PENDING",
+    "RESCHEDULE",
+    "DELIVERED",
+    "CANCELLED",
+  ];
   const upperStatus = status.toUpperCase();
   for (let i = 0; i < priority.length; i++) {
     if (upperStatus.includes(priority[i])) return i;
