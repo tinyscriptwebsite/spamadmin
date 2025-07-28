@@ -13,7 +13,7 @@
 
     <!-- Single v-for loop with blink class on the main container -->
     <div v-for="(item, index) in items" :key="item._id" class="pd-item-1 text-left"
-      :class="{ 'blink-active': hoveredOrder === item._id }">
+      :class="{ 'blink-active': hoveredOrder === item._id || (isBlink && item._id === items[0]?._id) }">
       <v-card :to="'/orders/details/' + item._id" flat class="pd-item-opener ml-4" title="Click for More Info">
         <!-- Your existing card content -->
         <div style="
@@ -89,6 +89,10 @@ export default {
     driver: {
       type: String,
       default: "",
+    },
+    isBlink: {
+      type: Boolean,
+      default: false
     },
     defaultQuery: {
       type: String,
