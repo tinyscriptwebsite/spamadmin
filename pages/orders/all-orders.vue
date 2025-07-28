@@ -627,9 +627,6 @@ export default {
           const valA = this.getSortableValue(a, key);
           const valB = this.getSortableValue(b, key);
 
-          // Optional debug
-          console.log(`Sorting by ${key}: ${valA} vs ${valB}, direction: ${sortDirection > 0 ? 'asc' : 'desc'}`);
-
           if (valA < valB) return -1 * sortDirection;
           if (valA > valB) return 1 * sortDirection;
           // if equal, continue to next key
