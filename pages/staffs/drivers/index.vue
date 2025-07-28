@@ -186,7 +186,7 @@
         <v-data-table :headers="headers" hide-default-footer :items="customerList" :items-per-page="20"
           :mobile-breakpoint="0" class="elevation-0" :search="search" :page.sync="page" :loading="loading"
           item-key="_id" @page-count="pageCount = $event">
-          <template #[`item.delivered`]="{ item }"> {{ item.delivered }} gm </template>
+          <template #[`item.delivered`]="{ item }"> {{ formatWeight(item.delivered) }} </template>
           <template #[`item.revenue`]="{ item }"> ${{ item.collected }} </template>
           <template #[`item.paidCollection`]="{ item }">
             ${{ item.paidCollection }}
