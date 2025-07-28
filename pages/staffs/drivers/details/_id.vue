@@ -88,7 +88,7 @@
                   @click="openTimeline('Total Received Amount', state.totalReceivable?.value, state.totalReceivable?.timeline)">View</a>
               </div>
               <div class="col-6 text-end">
-                <ReusableAnalytics title="Total Received Amount" :data="orderlist" calcKey="receivedAmount" />
+                <ReusableAnalytics title="Total Received Amount" :data="receivablelist" calcKey="receivedAmount" />
               </div>
             </div>
           </div>
@@ -1365,6 +1365,7 @@ export default {
           opacity: 1,
         },
       },
+      receivablelist: [],
       orderlist: [],
       orderAlllist: [],
       customerAllList: [],
@@ -1468,7 +1469,8 @@ export default {
       const { current: currentOrders, all: allOrders, prev: previousOrders } = order;
       const { current: currentHistory, all: allHistory, prev: previousHistory } = history
       this.orderlist = currentOrders
-      const ReceivableStatus = filterByStatuse([...pendingStatuses, ...inProgressStatuses], currentOrders);
+      const ReceivableStatus = filterByStatuse([...pendingStatuses, ...inProgressStatuses], currentOrders || []);
+      this.receivablelist = ReceivableStatus;
       const orderDeliverd = filterByStatuse(deliveredStatuses, currentOrders);
       const Receivable = sumByKey("receivedAmount", ReceivableStatus)
       const Deliveries = orderDeliverd.filter((order) => order.status.includes("DELIVERED")).length
@@ -1544,7 +1546,7 @@ export default {
       const orders = filterByStatuse(deliveredStatuses, currentOrders);
       const dateWiseToalOrdersDeliverd = groupArrayByDate(orders);
       const dateWiseDeliverd = groupArrayByDate(orders);
-      const dateWiseRecievbleAmount = groupArrayByDate(orders);
+      const dateWiseRecievbleAmount = groupArrayByDate(ReceivableStatus);
       const dateWiseUnpaidCollection = groupArrayByDate(orders);
       const dateWiseProductSold = groupArrayByDate(updatedOrders);
       const dateWisRecieveCollection = groupArrayByDate(updatedOrders);
