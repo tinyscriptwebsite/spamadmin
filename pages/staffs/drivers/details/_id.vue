@@ -1677,9 +1677,8 @@ export default {
             return {
               first: dateWiseOrder.date, second: `${formatWeight(dateWiseOrder.orders.reduce((total, order) => total + order.productSold, 0))}`,
               details: dateWiseOrder.orders.map((order) => {
-                console.log(order.product.reduce((total, prd) => total + prd.soldQuantity, 0))
                 return {
-                  first: `#${order.orderId} - ${productName(order.product)} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName}`, second: `${formatWeight(order.product.reduce((total, prd) => total + prd.soldQuantity || 0), 0)}`
+                  first: `#${order.orderId} - ${productName(order.product)} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName}`, second: `${formatWeight(order.product.reduce((total, prd) => total + prd.soldQuantity, 0))}`
                 }
               })
             }
