@@ -38,7 +38,6 @@ export default {
           } else if (payload.type === "process") {
             if ((this.channel = message.data.channel)) {
               const location = JSON.parse(message.data.location);
-              console.log(location)
               this.$emit("update", location);
             }
           }

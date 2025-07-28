@@ -429,7 +429,6 @@ export default {
             this.updateSelectedProducts();
         },
         updateProductEntry(index, data) {
-            console.timeLog(data)
             this.productEntries[index] = {
                 ...this.productEntries[index],
                 ...data
