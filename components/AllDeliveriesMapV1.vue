@@ -952,7 +952,6 @@ export default {
         ) {
           const totalMinutes = Math.floor(order.ETAValue / 60);
           let remainingMinutes = order.remainingMinutes;
-
           // If remainingMinutes is invalid (null, undefined, 0, or NaN), use last known value
           if (remainingMinutes === null || remainingMinutes === undefined ||
             remainingMinutes === 0 || isNaN(remainingMinutes)) {
@@ -961,7 +960,6 @@ export default {
             // Store valid remainingMinutes for future use
             this.lastRemainingMinutesMap[order.orderId] = remainingMinutes;
           }
-          console.log("Remaining Minutes:", this.lastRemainingMinutesMap[order.orderId]);
           const elapsedMinutes = totalMinutes - remainingMinutes;
           progressPercentage = totalMinutes > 0
             ? Math.min(Math.max((elapsedMinutes / totalMinutes) * 100, 0), 100)
