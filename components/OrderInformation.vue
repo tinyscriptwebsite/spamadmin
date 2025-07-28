@@ -176,6 +176,8 @@
                   height="40" alt="icon" class="mw-100 h-auto mb-1" />
                 <img v-else-if="data?.status.includes('PENDING') || data?.status?.includes('RESCHEDULE')"
                   src="/images/delivery-icon-1-blue.svg" width="40" height="40" alt="icon" class="mw-100 h-auto mb-1" />
+                <img v-else-if="data?.status.includes('CANCELLED')" src="/images/cancle-dellivery-icon.svg" width="40"
+                  height="40" alt="icon" class="mw-100 h-auto mb-1" />
                 <img v-else src="/images/delivery-icon-1.svg" width="40" height="40" alt="icon"
                   class="mw-100 h-auto mb-1" />
               </div>
@@ -211,7 +213,7 @@
                   <!-- Foreground line (green progress) -->
                   <div :style="{
                     height: `${progressPercentage}%`,
-                    backgroundColor: data?.status.includes('DELIVERED') ? '#4CAF50' :
+                    backgroundColor: data?.status.includes('DELIVERED') ? '#4CAF50' : data?.status.includes('CANCELLED') ? '#F44336' :
                       data?.status.includes('PROGRESS') ? '#FF9800' : '#9E9E9E',
                     width: '100%',
                     position: 'absolute',
@@ -384,6 +386,9 @@ export default {
       }
 
       if (order?.status?.includes("DELIVERED")) {
+        return 100;
+      }
+      if (order?.status?.includes("CANCELLED")) {
         return 100;
       }
       return 0;
