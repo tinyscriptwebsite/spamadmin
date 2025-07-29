@@ -55,7 +55,8 @@
               <!-- <OrderAnalytics :data="list" title="Orders" /> -->
               <ReusableInventoryAnalytics title="Orders" :data="list" calcKey="orderCount"
                 :headers="['Order Id', 'Quantity', '	Amount']" :keys="{
-                  idKey: 'orderId',
+                  idKey: '_id',
+                  firstKey: 'orderId',
                   secondKey: 'orderQuantity',
                   thirdKey: 'orderAmount'
                 }" />
@@ -284,8 +285,8 @@ export default {
       // Process all orders for analytics
       this.list = all?.map((item) => {
         const isCancelled = item?.status?.includes("CANCELLED");
-        const productName = Array.isArray(item?.product?.name)
-          ? item.product.name.map(value => value.name).join(", ")
+        const productName = Array.isArray(item?.product)
+          ? item.product.map(value => value.name).join(", ")
           : item?.product?.name || "N/A";
 
         return {
@@ -296,6 +297,7 @@ export default {
           totalSpending: (item.unpaidCollection || 0) + (item.paidCollection || 0),
         }
       });
+      console.log(">>", this.list);
       // Filter current delivered orders
       const Receivable = filterByStatuse(deliveredStatuses, current);
       const prevReceivable = filterByStatuse(deliveredStatuses, prev);
