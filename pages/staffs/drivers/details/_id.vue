@@ -52,7 +52,7 @@
             <div class="card-header-1 row align-items-center">
               <p class="card-header-text-1 text-dark mb-2">Total Deliveries</p>
               <div class="card-header-img-holder col-6 d-inline-flex align-items-center">
-                <p class="title-1">${{ state.totalDeliveries?.value || 0 }}</p>
+                <p class="title-1">{{ state.totalDeliveries?.value || 0 }}</p>
               </div>
               <div class="card-header-cntnt-holder col-6 text-end">
                 <p :class="`card-header-text-2 ${getGrowthColor(state.totalDeliveries?.growth)}`">
@@ -88,7 +88,7 @@
                   @click="openTimeline('Total Received Amount', state.totalReceivable?.value, state.totalReceivable?.timeline)">View</a>
               </div>
               <div class="col-6 text-end">
-                <ReusableAnalytics title="Total Received Amount" :data="receivablelist" calcKey="receivedAmount" />
+                <ReusableAnalytics title="Total Received Amount" :data="receivablelist" calcKey="orderAmount" />
               </div>
             </div>
           </div>
@@ -1472,7 +1472,7 @@ export default {
       const ReceivableStatus = filterByStatuse([...pendingStatuses, ...inProgressStatuses], currentOrders || []);
       this.receivablelist = ReceivableStatus;
       const orderDeliverd = filterByStatuse(deliveredStatuses, currentOrders);
-      const Receivable = sumByKey("receivedAmount", ReceivableStatus)
+      const Receivable = sumByKey("orderAmount", ReceivableStatus)
       const Deliveries = orderDeliverd.filter((order) => order.status.includes("DELIVERED")).length
       const unpaidCollection = sumByKey("unpaidCollection", currentOrders)
       const paidCollection = sumByKey("paidCollection", currentOrders)
@@ -1618,12 +1618,12 @@ export default {
         totalReceivable: {
           value: Receivable,
           growth: totalRecievGrowth,
-          timeline: dateWiseToalOrdersDeliverd.map(day => ({
+          timeline: dateWiseRecievbleAmount.map(day => ({
             first: day.date,
-            second: `$${day.orders.reduce((sum, order) => sum + (order.receivedAmount || 0), 0)}`,
+            second: `$${day.orders.reduce((sum, order) => sum + (order.orderAmount || 0), 0)}`,
             details: day.orders.map(order => ({
               first: `#${order.orderId} - ${order.client.fullName} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName}`,
-              second: `$${order.receivedAmount || 0}`
+              second: `$${order.orderAmount || 0}`
             }))
           }))
         },
