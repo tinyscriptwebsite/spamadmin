@@ -4,8 +4,8 @@
       <datepicker-component @update="afterUpdateDate" />
       <add-dispatcher @update="afterAddNewOne" />
     </div>
-    <!-- <div class="row gx-3">
-      <div class="col-md-3 mb-3">
+    <div class="row gx-3">
+      <!-- <div class="col-md-3 mb-3">
         <div class="card rounded-4 p-3">
           <div class="card-header-1 row align-items-center">
             <p class="card-header-text-1 text-dark mb-2">Total Salary</p>
@@ -29,26 +29,26 @@
             </div>
           </div>
         </div>
-      </div>
+      </div> -->
       <div class="col-md-3 mb-3">
         <div class="card rounded-4 p-3">
           <div class="card-header-1 row align-items-center">
-            <p class="card-header-text-1 text-dark mb-2">Total Order Delivered</p>
+            <p class="card-header-text-1 text-dark mb-2">Total Orders</p>
             <div class="card-header-img-holder col-6 d-inline-flex align-items-center">
-              <p class="title-1">{{ state.totalOrderDeliverd?.value || 0 }}</p>
+              <p class="title-1">{{ state.totalOrders?.value || 0 }}</p>
             </div>
             <div class="card-header-cntnt-holder col-6 text-end">
-              <p :class="`card-header-text-2 ${getGrowthColor(state?.totalOrderDeliverd?.growth)}`">
-                {{ state.totalOrderDeliverd?.growth }}%</p>
+              <p :class="`card-header-text-2 ${getGrowthColor(state?.totalOrders?.growth)}`">
+                {{ state.totalOrders?.growth }}%</p>
             </div>
           </div>
           <div class="card-body-1 row">
             <div class="col-6">
               <a href="javascript:" class="text-link-1 ao-analytics-opener opacity-75"
-                @click="openTimeline('Total Order Delivered', state.totalOrderDeliverd?.value, state.totalOrderDeliverd?.timeline)">View</a>
+                @click="openTimeline('Total Orders', state.totalOrders?.value, state.totalOrders?.timeline)">View</a>
             </div>
             <div class="col-6 text-end">
-              <ReusableAnalytics title="Total Order Delivered" :data="analytics" calcKey="order" />
+              <ReusableAnalytics title="Total Orders" :data="analytics" calcKey="order" />
             </div>
           </div>
         </div>
@@ -56,7 +56,7 @@
       <div class="col-md-3 mb-3">
         <div class="card rounded-4 p-3">
           <div class="card-header-1 row align-items-center">
-            <p class="card-header-text-1 text-dark mb-2">Total Received Amount</p>
+            <p class="card-header-text-1 text-dark mb-2">Total Sold Amount</p>
             <div class="card-header-img-holder col-6 d-inline-flex align-items-center">
               <p class="title-1">${{ state.totalReceivable?.value || 0 }}</p>
             </div>
@@ -68,18 +68,18 @@
           <div class="card-body-1 row">
             <div class="col-6">
               <a href="javascript:" class="text-link-1 ao-analytics-opener opacity-75"
-                @click="openTimeline('Total Received Amount', state.totalReceivable?.value, state.totalReceivable?.timeline)">View</a>
+                @click="openTimeline('Total Sold Amount', state.totalReceivable?.value, state.totalReceivable?.timeline)">View</a>
             </div>
             <div class="col-6 text-end">
-              <ReusableAnalytics title="Total Received Amount" :data="analytics" calcKey="receivedAmount" />
+              <ReusableAnalytics title="Total Sold Amount" :data="analytics" calcKey="receivedAmount" />
             </div>
           </div>
         </div>
       </div>
-      <div class="col-md-3 mb-3">
+      <!-- <div class="col-md-3 mb-3">
         <div class="card rounded-4 p-3">
           <div class="card-header-1 row align-items-center">
-            <p class="card-header-text-1 text-dark mb-2">Product Quantity</p>
+            <p class="card-header-text-1 text-dark mb-2">Product Sold Quantity</p>
             <div class="card-header-img-holder col-6 d-inline-flex align-items-center">
               <p class="title-1">{{ formatWeight(state.totalProductQuantity?.value || 0) }}</p>
             </div>
@@ -99,64 +99,30 @@
           </div>
         </div>
       </div>
-      <div class="col-4 mb-3">
-        <Timeline title="Unpaid Collection" :items="state.TotalUnpaidCollection?.timeline">
-          <template #trigger="{ openDrawer }">
-            <div @click="openDrawer" class="card rounded-4 p-4 cursor-pointer ao-analytics-opener"
-              data-id="#oq-timeline">
-              <div class="card-body-1 row align-items-center">
-                <div class="col-7 pe-0">
-                  <p class="card-header-text-2 fw-semibold text-dark text-decoration-underline">
-                    Unpaid Collection
-                  </p>
-                </div>
-                <div class="col-5 ps-2 text-end">
-                  <p class="card-header-text-2 fw-bold">${{ state.TotalUnpaidCollection?.value }}</p>
-                </div>
-              </div>
+      <div class="col-md-3 mb-3">
+        <div class="card rounded-4 p-3">
+          <div class="card-header-1 row align-items-center">
+            <p class="card-header-text-1 text-dark mb-2">Added Product</p>
+            <div class="card-header-img-holder col-6 d-inline-flex align-items-center">
+              <p class="title-1">{{ formatWeight(state.totalProductQuantity?.value || 0) }}</p>
             </div>
-          </template>
-</Timeline>
-</div>
-<div class="col-4 mb-3">
-  <Timeline title="Received Collection" :items="state.TotalReceivedCollection?.timeline">
-    <template #trigger="{ openDrawer }">
-            <div @click="openDrawer" class="card rounded-4 p-4 cursor-pointer ao-analytics-opener"
-              data-id="#oq-timeline">
-              <div class="card-body-1 row align-items-center">
-                <div class="col-7 pe-0">
-                  <p class="card-header-text-2 fw-semibold text-dark text-decoration-underline">
-                    Received Collection
-                  </p>
-                </div>
-                <div class="col-5 ps-2 text-end">
-                  <p class="card-header-text-2 fw-bold">${{ state.TotalReceivedCollection?.value }}</p>
-                </div>
-              </div>
+            <div class="card-header-cntnt-holder col-6 text-end">
+              <p :class="`card-header-text-2 ${getGrowthColor(state.totalProductQuantity?.growth)}`">
+                {{ state.totalProductQuantity?.growth }}%</p>
             </div>
-          </template>
-  </Timeline>
-</div>
-<div class="col-4 mb-3">
-  <Timeline title="Roll-Over" :items="state.TotalRollOver?.timeline">
-    <template #trigger="{ openDrawer }">
-            <div @click="openDrawer" class="card rounded-4 p-4 cursor-pointer ao-analytics-opener"
-              data-id="#oq-timeline">
-              <div class="card-body-1 row align-items-center">
-                <div class="col-7 pe-0">
-                  <p class="card-header-text-2 fw-semibold text-dark text-decoration-underline">
-                    Rollover
-                  </p>
-                </div>
-                <div class="col-5 ps-2 text-end">
-                  <p class="card-header-text-2 fw-bold">${{ state.TotalRollOver?.value }}</p>
-                </div>
-              </div>
+          </div>
+          <div class="card-body-1 row">
+            <div class="col-6">
+              <a href="javascript:" class="text-link-1 ao-analytics-opener opacity-75"
+                @click="openTimeline('Product Quantity', state.totalProductQuantity?.value, state.totalProductQuantity?.timeline)">View</a>
             </div>
-          </template>
-  </Timeline>
-</div>
-</div> -->
+            <div class="col-6 text-end">
+              <ReusableAnalytics title="Product Quantity" :data="analytics" calcKey="orderQuantity" />
+            </div>
+          </div>
+        </div>
+      </div> -->
+    </div>
     <div class="row gx-3">
       <v-card flat rounded="xl" class="pa-4 mb-10">
         <div class="cc-header-1 row align-items-center">
@@ -237,15 +203,44 @@
         </div>
       </v-card>
     </div>
+    <Timeline2 ref="timelineRef" :title="timelineTitle" :state="timelineState" :items="timelineItems" />
   </div>
 </template>
 
 <script>
+import { ref } from "vue";
 import DeleteClient from "~/components/DeleteClient.vue";
 import DeleteDispatcher from "~/components/DeleteDispatcher.vue";
-import { growthColor } from "~/utils/utils";
+import Timeline2 from "~/components/Timeline2.vue";
+import { calculateGrowth, deliveredStatuses, filterByStatuse, formatWeight, groupArrayByDate, growthColor, productName } from "~/utils/utils";
+
 export default {
-  components: { DeleteClient, DeleteDispatcher },
+  components: { DeleteClient, DeleteDispatcher, Timeline2 },
+  setup() {
+    const timelineRef = ref(null)
+    const timelineTitle = ref('')
+    const timelineState = ref('')
+    const timelineItems = ref([])
+
+    function openTimeline(title, stateValue, items) {
+
+      timelineTitle.value = title
+      timelineState.value = `$${stateValue}`
+      timelineItems.value = items
+      if (timelineRef.value?.openDrawer) {
+        timelineRef.value.openDrawer()
+      } else {
+        console.warn('timelineRef or openDrawer method not found')
+      }
+    }
+    return {
+      timelineRef,
+      timelineTitle,
+      timelineState,
+      timelineItems,
+      openTimeline,
+    }
+  },
   layout: "dashboard",
   beforeCreate() {
     this.$store.commit("page/updateTitle", "Staffs / Dispatchers");
@@ -258,6 +253,7 @@ export default {
 
   data() {
     return {
+      formatWeight,
       tabs: ["All", "Available", "unavailable", "suspended"],
       querySwitch: 0,
       query: "",
@@ -545,11 +541,58 @@ export default {
         });
 
         const sumByKey = (key, list) => list.reduce((total, date) => total + (date[key] || 0), 0);
+        const orderDeliverd = filterByStatuse(deliveredStatuses, this.orderList);
 
 
 
 
 
+
+
+
+
+        const prevOrderDeliverdList = filterByStatuse(deliveredStatuses, previousPeriodOrders);
+
+
+
+
+
+
+
+
+
+
+        const OrderDeliverdGrowth = calculateGrowth(orderDeliverd.length, prevOrderDeliverdList.length);
+
+
+
+
+
+        const dateWiseToalOrdersDeliverd = groupArrayByDate(orderDeliverd);
+        this.state = {
+          totalOrders: {
+            value: orderDeliverd.length,
+            growth: OrderDeliverdGrowth,
+            timeline: dateWiseToalOrdersDeliverd.map((dateWiseOrder) => {
+              return {
+                first: dateWiseOrder.date,
+                second: `$${dateWiseOrder.orders.reduce(
+                  (total, order) =>
+                    total +
+                    order?.product?.reduce((sum, product) => sum + (product?.soldAmount || 0), 0),
+                  0
+                )}`,
+                details: dateWiseOrder?.orders.map((order) => {
+                  const totalOrderAmount = order.product.reduce((sum, p) => sum + (p?.soldAmount || 0), 0);
+                  return {
+                    first: `New Order Product - ${productName(order.product)}  at ${moment(order.createdAt).format("hh:mma")} by ${order?.dispatcher?.name}`,
+                    second: `$${totalOrderAmount}`
+                  };
+                })
+              };
+            })
+          },
+        }
       } catch (e) {
         this.$root.Notification.error(
           e?.response?.data?.message || "Failed to load data."

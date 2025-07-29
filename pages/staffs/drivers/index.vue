@@ -585,7 +585,7 @@ export default {
 
                 // First pass: Calculate total paid per customer and collect salaries
                 dateWiseOrder.orders.forEach((order) => {
-                  const customerName = order.customer?.fullName;
+                  const customerName = order.customer?.fullName || 'N/A';
                   const salary = order.customer?.salary || 0;
                   const amount = order.amount || 0;
 
@@ -593,7 +593,7 @@ export default {
 
                   if (amount > 0) {
                     paidDetails.push({
-                      first: `${customerName} - paid by ${order?.creator?.fullName} at ${moment(order.createdAt).format("hh:mma")}`,
+                      first: `${customerName} - paid by ${order?.creator?.fullName || 'N/A'} at ${moment(order.createdAt).format("hh:mma")}`,
                       second: `$${amount}`,
                       status: 'Paid',
                     });

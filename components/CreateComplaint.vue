@@ -1,12 +1,12 @@
 <template>
   <v-dialog v-model="dialog" max-width="450">
     <template v-slot:activator="{ on, attrs }">
-      <a v-bind="attrs" v-on="on" class="btn-orange-1 me-1 white--text w-fit">Complaint</a>
+      <a v-bind="attrs" v-on="on" class="btn-orange-1 me-1 white--text w-fit">Note</a>
     </template>
     <v-card class="pa-4">
       <div class="modal-content">
         <div class="modal-header">
-          <h5 class="modal-title fw-semibold" id="modalTitleId">Complaint</h5>
+          <h5 class="modal-title fw-semibold" id="modalTitleId">Note</h5>
         </div>
         <div class="modal-body my-2">
           <p class="fw-medium mb-2">
@@ -17,7 +17,7 @@
             <span class="opacity-75 fw-medium">Driver Name:</span> {{ currentDriverName }}
           </p>
           <p class="fw-medium mb-2">
-            <span class="opacity-75 fw-medium">Complaint by:</span>
+            <span class="opacity-75 fw-medium">Note by:</span>
           </p>
           <v-radio-group v-model="body.complaintBy" row hide-details>
             <v-radio label="Dispatcher" v-if="creator" :value="creator"></v-radio>
@@ -25,8 +25,8 @@
             <v-radio label="Driver" v-if="driver" :value="driver"></v-radio>
           </v-radio-group>
 
-          <textarea name="" class="form-control shadow-none mt-2" id="" v-model="body.description"
-            placeholder="Complaint" rows="4"></textarea>
+          <textarea name="" class="form-control shadow-none mt-2" id="" v-model="body.description" placeholder="Note"
+            rows="4"></textarea>
           <div class="row mt-3 gx-2">
             <div class="col-6">
               <v-btn :loading="loading" large depressed class="green white--text rounded-lg m-0 w-100 text-center"
@@ -87,9 +87,9 @@ export default {
   },
   watch: {
     "body.complaintBy"(newVal) {
-      if (this.driver === newVal) this.body.complaintByText = "Driver Complaint";
-      if (this.client === newVal) this.body.complaintByText = "Client Complaint";
-      if (this.creator === newVal) this.body.complaintByText = "Dispatcher Complaint";
+      if (this.driver === newVal) this.body.complaintByText = "Driver Note";
+      if (this.client === newVal) this.body.complaintByText = "Client Note";
+      if (this.creator === newVal) this.body.complaintByText = "Dispatcher Note";
     },
   },
   methods: {

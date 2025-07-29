@@ -3,7 +3,7 @@
     <div class="di-quick-stat-col position-relative">
       <p class="di-qs-title-1">Order Quantity</p>
       <p class="di-qs-text-1 oi-oq-quantity">
-        {{ initValue }}<span class="oi-oq-measure">gm</span>
+        {{ initValue }}<span class="oi-oq-measure"></span>
       </p>
       <div v-if="show">
         <div class="input-group">

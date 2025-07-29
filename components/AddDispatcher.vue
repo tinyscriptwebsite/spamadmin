@@ -83,17 +83,13 @@
         <div class="col-md-6">
           <div class="form-group mb-3">
             <label class="fw-medium opacity-50 mb-1" for="">Postal Code</label>
-            <!-- <input
-              v-model="body.postalCode"
-              type="text"
-              class="form-control shadow-none"
-              placeholder="Enter your zip code"
-            /> -->
-            <auto-complete-google id="postalCode" placeholder="Enter your zip code" @update="
+            <input v-model="body.postalCode" type="text" class="form-control shadow-none"
+              placeholder="Enter your zip code" />
+            <!-- <auto-complete-google id="postalCode" placeholder="Enter your zip code" @update="
               (e) => {
                 body.postalCode = e;
               }
-            " />
+            " /> -->
           </div>
         </div>
         <div class="col-md-6">

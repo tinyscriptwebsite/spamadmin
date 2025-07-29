@@ -141,7 +141,8 @@
           <patch-order-destination :status="data.status" v-if="data" :id="data._id"
             :currentPostalCode="`${data.address} - (${data?.destination})`" @update="getData()" />
           <div class="di-quick-stats mt-2 row gx-2 text-left">
-            <edit-order-quantity v-if="data" @update="getData()" :id="data._id" :initValue="data.orderQuantity" />
+            <edit-order-quantity v-if="data" @update="getData()" :id="data._id"
+              :initValue=formatWeight(data.orderQuantity) />
             <div class="col-4">
               <div class="di-quick-stat-col">
                 <p class="di-qs-title-1">Order Amount</p>
@@ -307,7 +308,7 @@
 
 <script>
 import moment from "moment";
-import { formatTime, iconSelector } from "~/utils/utils";
+import { formatTime, formatWeight, iconSelector } from "~/utils/utils";
 import UnSuspension from "./UnSuspension.vue";
 import UserSelector from "./UserSelector.vue";
 import { EOrderStatus } from "~/utils/tyeps";
@@ -337,6 +338,7 @@ export default {
   },
   data() {
     return {
+      formatWeight,
       formatTime,
       renderMap: 1,
       progressKey: 0,

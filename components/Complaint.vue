@@ -3,19 +3,20 @@
     <a v-if="showingStyle === 'showWithText'" @click="drawer = true"
       class="btn-orange-1 me-1 d-inline-flex align-items-center justify-content-center p-2 white--text"><img
         src="/images/complaint-icon-3.svg" alt="complaint" width="24" height="24" class="mw-100 h-auto me-1" />
-      All Complaints</a>
-    <a v-if="showingStyle === 'normal'" class="btn-orange-1 me-1 d-inline-block p-2 position-relative"
-      title="Complaints" @click="drawer = true"><img src="/images/complaint-icon-3.svg" alt="complaint" width="24"
-        height="24" class="mw-100 h-auto" />
-      <div v-if="items.length" style="width: 1.5rem; height: 1.5rem; display: grid; place-items: center; margin-top: -8px;"
+      All Notes</a>
+    <a v-if="showingStyle === 'normal'" class="btn-orange-1 me-1 d-inline-block p-2 position-relative" title="Notes"
+      @click="drawer = true"><img src="/images/complaint-icon-3.svg" alt="complaint" width="24" height="24"
+        class="mw-100 h-auto" />
+      <div v-if="items.length"
+        style="width: 1.2rem; height: 1.2rem; display: grid; place-items: center; margin-top: -8px; margin-left :18px"
         class="bg-white shadow rounded-circle position-absolute  top-0">
         <p>
           {{ items.length }}
         </p>
       </div>
     </a>
-    <a v-if="showingStyle === 'icon'" class="order-id-text-1 text-decoration-none d-inline-flex mt-1"
-      title="View Complaints" @click="drawer = true">
+    <a v-if="showingStyle === 'icon'" class="order-id-text-1 text-decoration-none d-inline-flex mt-1" title="View Notes"
+      @click="drawer = true">
       <img src="/images/complaint-icon-2.svg" width="20" height="20" alt="complaint" />
     </a>
     <v-navigation-drawer :hide-overlay="false" v-model="drawer" fixed right width="450" app>
@@ -23,7 +24,7 @@
         <div class="charts-header mb-3">
           <p class="charts-title-1 d-flex align-items-center">
             <img src="/images/complaint-icon-2.svg" width="20" height="20" alt="Blocked" class="me-2" />
-            Complaints <span class="px-1">({{ items.length }})</span>
+            Notes <span class="px-1">({{ items.length }})</span>
           </p>
           <a class="slider-1-closer" title="Close" @click="drawer = false"><i class="fas fa-times"></i></a>
         </div>
@@ -48,7 +49,7 @@
           <v-divider />
         </div>
         <p class="text-left" v-if="!loading && items.length === 0">
-          No complaint here yet...
+          No Note here yet...
         </p>
       </div>
     </v-navigation-drawer>
