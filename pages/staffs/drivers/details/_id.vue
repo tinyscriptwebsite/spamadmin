@@ -891,7 +891,7 @@ export default {
             }))
         },
         totalReceivable: {
-          value: Receivable,
+          value: Receivable.toFixed(2),
           growth: totalRecievGrowth,
           timeline: dateWiseRecievbleAmount.map(day => ({
             first: day.date,
