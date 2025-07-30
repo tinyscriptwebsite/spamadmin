@@ -701,7 +701,7 @@ export default {
         }
 
         // Path drawing (unchanged)
-        if (new Date(point.createdAt).getDate() !== new Date().getDate()) {
+        if (point.status.includes("DELIVERED") && new Date(point.deliveredAt).getDate() !== new Date().getDate()) {
           this.drawPathOnMap(point._id, point.status, point.driverPointHistory);
         }
       });
