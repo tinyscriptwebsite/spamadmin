@@ -74,11 +74,12 @@ export default {
                     .then((response) => {
                         if (response.data.status && response.data.data) {
                             const { start, end } = response.data.data;
-                            this.bookedRange = {
-                                start: new Date(start).toLocaleString(), // or toLocaleString("en-IN", options)
-                                end: new Date(end).toLocaleString(),
-                            };
-                            console.log(this.bookedRange);
+                            if (start && end) {
+                                this.bookedRange = {
+                                    start: new Date(start).toLocaleString(),
+                                    end: new Date(end).toLocaleString(),
+                                };
+                            }
                         }
                     })
                     .catch((e) => {
