@@ -202,7 +202,7 @@
                   <p class="timeline-text-1">
                     {{ progressPercentage(item).toFixed(0) }}% Complete
                     <span v-if="item?.remainingMinutes !== undefined">
-                      (ETA: {{ formatTimeRemaining(item.remainingMinutes) }} remaining)
+                      (ETA: {{ formatTimeRemaining(remainingMinutesMap[item.orderId]) }} remaining)
                     </span>
                   </p>
                 </div>
@@ -322,6 +322,9 @@ export default {
       formatTime,
       productName,
       loading: false,
+      totalMinutesMap: {},
+      lastRemainingMinutesMap: {},
+      remainingMinutesMap: {},
       orderStatusQuery: "",
       list: [],
       allList: [],
@@ -352,24 +355,46 @@ export default {
       if (
         order?.status?.includes("PROGRESS") &&
         order.deliveryStarted &&
-        order.ETAValue &&
-        order.remainingMinutes !== undefined
+        order.ETAValue
       ) {
-        const totalMinutes = Math.floor(order.ETAValue / 60);
-        const remainingMinutes = order.remainingMinutes || 0;
+        const initialTotalMinutes = Math.floor(order.ETAValue / 60);
+        let totalMinutes = this.totalMinutesMap[order.orderId] || initialTotalMinutes;
+        let remainingMinutes = order.remainingMinutes;
+
+        // Fallback to last known remainingMinutes if current is invalid
+        if (
+          remainingMinutes === null ||
+          remainingMinutes === undefined ||
+          remainingMinutes <= 0 ||
+          isNaN(remainingMinutes)
+        ) {
+          remainingMinutes = this.lastRemainingMinutesMap[order.orderId] || totalMinutes;
+
+        } else {
+          this.lastRemainingMinutesMap[order.orderId] = remainingMinutes;
+        }
+
+        // If actual remaining is higher than total, update total
+        if (remainingMinutes > totalMinutes) {
+          totalMinutes = remainingMinutes;
+        }
+
+        this.totalMinutesMap[order.orderId] = totalMinutes;
+        this.remainingMinutesMap[order.orderId] = remainingMinutes;
         const elapsedMinutes = totalMinutes - remainingMinutes;
 
-        return totalMinutes > 0
-          ? Math.min(Math.max((elapsedMinutes / totalMinutes) * 100, 0), 100)
-          : 0;
+        const progress =
+          totalMinutes > 0
+            ? Math.min(Math.max((elapsedMinutes / totalMinutes) * 100, 0), 100)
+            : 0;
+
+        return progress;
       }
 
-      // If delivered, show 100%
-      if (order?.status?.includes("DELIVERED")) {
+      if (order?.status?.includes("DELIVERED") || order?.status?.includes("CANCELLED")) {
         return 100;
       }
 
-      // If pending or other status, show 0%
       return 0;
     },
     calculateDeliveryTime(item) {

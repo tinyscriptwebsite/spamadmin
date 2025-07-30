@@ -25,8 +25,8 @@
               <p class="od-driver-card-status-1 line-height-1">
                 Added by {{ data?.creator?.fullName || "-" }} on
                 {{
-                  data?.client.createdAt
-                    ? new Date(data?.client.createdAt).toISOString().split("T")[0]
+                  data?.client?.createdAt
+                    ? new Date(data?.client?.createdAt).toISOString().split("T")[0]
                     : "-"
                 }}
               </p>
@@ -245,7 +245,7 @@
                     <p class="timeline-text-1">
                       {{ progressPercentage.toFixed(0) }}% Complete
                       <span v-if="data?.remainingMinutes !== undefined">
-                        (ETA: {{ formatTimeRemaining(data.remainingMinutes) }} remaining)
+                        (ETA: {{ formatTimeRemaining(remainingMinutes) }} remaining)
                       </span>
                     </p>
                   </div>
@@ -282,7 +282,7 @@
 
                   <p class="timeline-text-2">
                     {{ data?.status.includes("PENDING") || data?.status.includes('RESCHEDULE') ? data?.createdAt ?
-                      formatTime(data.createdAt,
+                      formatTime(data?.createdAt,
                         'MM/DD/YYYY, hh:mm A') :
                       '-' : data?.deliveryStarted ? formatTime(data.deliveryStarted, 'MM/DD/YYYY, hh:mm A') :
                       '-' }}</p>
@@ -354,6 +354,8 @@ export default {
       start: null,
       end: null,
       originalStart: null,
+      lastRemainingMinutes: null,
+      remainingMinutes: null,
       originalEnd: null,
       assignForCollection: false,
       body: {
@@ -411,28 +413,41 @@ export default {
       if (
         order?.status?.includes("PROGRESS") &&
         order.deliveryStarted &&
-        order.ETAValue &&
-        order.remainingMinutes !== undefined
+        order.ETAValue
       ) {
-        const totalMinutes = Math.floor(order.ETAValue / 60);
-        const remainingMinutes = order.remainingMinutes || 0;
+        const etaInitialMinutes = Math.floor(order.ETAValue / 60);
+        let remainingMinutes = order.remainingMinutes;
+
+        // Fallback to last known remainingMinutes if current is invalid
+        if (
+          remainingMinutes === null ||
+          remainingMinutes === undefined ||
+          remainingMinutes <= 0 ||
+          isNaN(remainingMinutes)
+        ) {
+          remainingMinutes = this.lastRemainingMinutes ?? etaInitialMinutes;
+        } else {
+          this.lastRemainingMinutes = remainingMinutes;
+        }
+
+        // Determine totalMinutes based on max of initial ETA or current remaining
+        const totalMinutes = Math.max(etaInitialMinutes, remainingMinutes);
+
+        this.remainingMinutes = remainingMinutes;
+
         const elapsedMinutes = totalMinutes - remainingMinutes;
 
-        return totalMinutes > 0
-          ? Math.min(Math.max((elapsedMinutes / totalMinutes) * 100, 0), 100)
-          : 0;
+        const progress =
+          totalMinutes > 0
+            ? Math.min(Math.max((elapsedMinutes / totalMinutes) * 100, 0), 100)
+            : 0;
+
+        return progress;
       }
 
-      // If delivered, show 100%
-      if (order?.status?.includes("DELIVERED")) {
+      if (order?.status?.includes("DELIVERED") || order?.status?.includes("CANCELLED")) {
         return 100;
       }
-      // If cancelled, show 100%
-      if (order?.status?.includes("CANCELLED")) {
-        return 100;
-      }
-
-      // If pending or other status, show 0%
       return 0;
     }
   },

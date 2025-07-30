@@ -346,6 +346,7 @@ export default {
       label: "driver",
       previousStatus: null, // Added
       lastRemainingMinutes: null,
+      totalMinutes: null,
       loading: false,
       data: null,
       order: this.id,
@@ -360,39 +361,49 @@ export default {
   computed: {
     progressPercentage() {
       const order = this.data;
+
       if (
         order?.status?.includes("PROGRESS") &&
         order.deliveryStarted &&
         order.ETAValue
       ) {
-        const totalMinutes = Math.floor(order.ETAValue / 60);
+        const etaInitialMinutes = Math.floor(order.ETAValue / 60);
         let remainingMinutes = order.remainingMinutes;
 
-        // If remainingMinutes is invalid (null, undefined, 0, or NaN), use last known value
-        if (remainingMinutes === null || remainingMinutes === undefined ||
-          remainingMinutes === 0 || isNaN(remainingMinutes)) {
-          remainingMinutes = this.lastRemainingMinutes || totalMinutes;
+        // Fallback to last known remainingMinutes if current is invalid
+        if (
+          remainingMinutes === null ||
+          remainingMinutes === undefined ||
+          remainingMinutes <= 0 ||
+          isNaN(remainingMinutes)
+        ) {
+          remainingMinutes = this.lastRemainingMinutes ?? etaInitialMinutes;
         } else {
-          // Store valid remainingMinutes for future use
           this.lastRemainingMinutes = remainingMinutes;
         }
+
+        // Determine totalMinutes based on max of initial ETA or current remaining
+        const totalMinutes = Math.max(etaInitialMinutes, remainingMinutes);
 
         this.remainingMinutes = remainingMinutes;
 
         const elapsedMinutes = totalMinutes - remainingMinutes;
-        return totalMinutes > 0
-          ? Math.min(Math.max((elapsedMinutes / totalMinutes) * 100, 0), 100)
-          : 0;
+
+        const progress =
+          totalMinutes > 0
+            ? Math.min(Math.max((elapsedMinutes / totalMinutes) * 100, 0), 100)
+            : 0;
+
+        return progress;
       }
 
-      if (order?.status?.includes("DELIVERED")) {
+      if (order?.status?.includes("DELIVERED") || order?.status?.includes("CANCELLED")) {
         return 100;
       }
-      if (order?.status?.includes("CANCELLED")) {
-        return 100;
-      }
+
       return 0;
     }
+
   },
   watch: {
     drawer(newVal) {

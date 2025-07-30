@@ -33,13 +33,24 @@
             </div>
           </div>
         </div>
-        <div class="col-5 d-flex justify-end align-center">
+        <div class="col-5 d-flex justify-end align-center gap-2">
           <complaint v-if="driver" :defaultQuery="`?people=${driver._id}`" />
           <pay-salary v-if="driver" :id="driver._id" />
           <UnSuspension @update="getData" v-if="!driver.hasAccess" :id="driver?._id" />
           <suspension @update="getData" v-if="driver.hasAccess" :id="driver._id" />
           <datepicker-component @update="afterUpdateDate" />
         </div>
+      </div>
+      <div class="d-flex gap-3 justify-between align-items-center">
+        <span v-if="!driver.locationPermission"
+          class="badge badge-red-1 w-100 py-2 my-2 rounded-2 text-start fw-medium">
+          {{ driver?.fullName }} Driver has not enabled 'Allow all the time' location permission. Please notify the
+          driver
+          to
+          update their settings for proper tracking.
+        </span>
+        <NotifyDriver v-if="driver && !driver.locationPermission" type="locationPermission" :id="driver._id"
+          @update="getData" />
       </div>
       <div class="row gx-3 mt-2">
         <!-- <div class="col-md-2 mb-3">
@@ -186,9 +197,6 @@
           </div>
         </div>
       </div>
-      <!-- code -->
-      <!-- <driver-orders-status :id="$route.params.id" :defaultQuery="`&createdAt[gte]=${start}&createdAt[lte]=${end}`"
-        :start="start" :end="end" :originalStart="originalStart" :originalEnd="originalEnd" /> -->
       <div class="row gx-3 mt-2 row-cols-lg-5">
         <div class="col mb-3">
           <Timeline title="Delivery Pending" :items="state.deliverPending?.timeline">
@@ -288,10 +296,6 @@
         </div>
       </div>
 
-
-
-
-      <!-- <driver-orders-status :id=" $route.params.id" /> -->
       <div class="card rounded-4 px-3 pt-3 mb-3">
         <div class="row">
           <div class="col-md-3">
@@ -377,15 +381,7 @@
                 :driverId="$route.params.id" />
 
             </div>
-            <div class="tab-pane fade py-3" id="disd-tab-item-3" role="tabpanel" aria-labelledby="disd-tab-3"
-              tabindex="0">
-              <orders-list @order-lists="getOrdersList" :showFilter="false" v-if="driver && start && end"
-                :defaultQuery="`&driver=${$route.params.id}&createdAt[gte]=${start}&createdAt[lte]=${end}`"
-                :start="start" :end="end" :originalStart="originalStart" :originalEnd="originalEnd"
-                :driverId="$route.params.id" />
 
-
-            </div>
             <div class="tab-pane fade py-3" id="disd-tab-item-4" role="tabpanel" aria-labelledby="disd-tab-4"
               tabindex="0">
               <div class="row">
@@ -1203,6 +1199,7 @@
 <script>
 import moment from "moment";
 import { ref } from "vue";
+import NotifyDriver from "~/components/NotifyDriver.vue";
 import ReusableAnalytics from "~/components/ReusableAnalytics.vue";
 import Timeline2 from "~/components/Timeline2.vue";
 import UnSuspension from "~/components/UnSuspension.vue";

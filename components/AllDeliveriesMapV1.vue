@@ -204,6 +204,7 @@ export default {
       showMarkerInfoInDialog: undefined,
       dialogData: undefined,
       lastRemainingMinutesMap: {},
+      totalMinutesMap: {},
       dialog: false,
       mapRefreshInterval: null,
       isMapRefreshing: false,
@@ -950,21 +951,37 @@ export default {
           order.deliveryStarted &&
           order.ETAValue
         ) {
-          const totalMinutes = Math.floor(order.ETAValue / 60);
+          const initialTotalMinutes = Math.floor(order.ETAValue / 60);
+          let totalMinutes = this.totalMinutesMap[order.orderId] || initialTotalMinutes;
+
           let remainingMinutes = order.remainingMinutes;
-          // If remainingMinutes is invalid (null, undefined, 0, or NaN), use last known value
-          if (remainingMinutes === null || remainingMinutes === undefined ||
-            remainingMinutes === 0 || isNaN(remainingMinutes)) {
+
+          // Handle invalid remainingMinutes
+          if (
+            remainingMinutes === null ||
+            remainingMinutes === undefined ||
+            remainingMinutes === 0 ||
+            isNaN(remainingMinutes)
+          ) {
             remainingMinutes = this.lastRemainingMinutesMap[order.orderId] || totalMinutes;
           } else {
-            // Store valid remainingMinutes for future use
             this.lastRemainingMinutesMap[order.orderId] = remainingMinutes;
           }
+
+          // If actual remaining is higher than total, update total
+          if (remainingMinutes > totalMinutes) {
+            totalMinutes = remainingMinutes;
+          }
+
+          this.totalMinutesMap[order.orderId] = totalMinutes;
+
           const elapsedMinutes = totalMinutes - remainingMinutes;
+
           progressPercentage = totalMinutes > 0
             ? Math.min(Math.max((elapsedMinutes / totalMinutes) * 100, 0), 100)
             : 0;
         }
+
 
         if (order.status.includes("PENDING") || order.status.includes("RESCHEDULE")) {
           content = "ETA: " + this.formatTime(order.expectedDeliveryTime || order.updatedAt);
