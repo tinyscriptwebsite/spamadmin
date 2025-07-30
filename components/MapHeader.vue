@@ -67,7 +67,8 @@
 
                   </td>
                   <td class="fw-medium text-no-wrap">
-                    <v-btn v-if="item.status.includes('PENDING')" small @click="viewETA(item)" color="primary">View
+                    <v-btn v-if="item.status.includes('PENDING') || item.status.includes('RESCHEDULE')" small
+                      @click="viewETA(item)" color="primary">View
                       ETA</v-btn>
                     <P v-else>
                       -
