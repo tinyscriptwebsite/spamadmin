@@ -295,7 +295,7 @@
         }" :destinations="otherOrders" @direction-hover="handleDirectionHover"
           @direction-hover-end="handleDirectionHoverEnd" />
         <orders v-if="data?.driver" :driver="data?.driver?._id" :isBlink="data?.driver?.isBlink || false"
-          @update="afterFindOtherOrders" :defaultQuery="`?rollover=true&driver=${data?.driver?._id}&createdAt[gte]=${moment().startOf(
+          @update="afterFindOtherOrders" :defaultQuery="`?driver=${data?.driver?._id}&createdAt[gte]=${moment().startOf(
             'day'
           )}&createdAt[lte]=${moment().endOf('day')}&sort=order`" :hovered-order="hoveredOrderId"
           @open-chat="openChat" />

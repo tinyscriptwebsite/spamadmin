@@ -462,7 +462,7 @@ export default {
       if (this.loading) return;
       this.list = [];
       this.loading = true;
-      let url = `/api/v1/order?page=1&limit=${this.limit}&deleted=false${this.orderStatusQuery}&createdAt[gte]=${this.date.start}&createdAt[lte]=${this.date.end}&rollover=true`;
+      let url = `/api/v1/order?page=1&limit=${this.limit}&deleted=false${this.orderStatusQuery}&createdAt[gte]=${this.date.start}&createdAt[lte]=${this.date.end}`;
       if (this.driver) url += `&driver=${this.driver}`;
       if (this.city) url += `&city=${this.city}`;
       if (this.id) url += `&_id=${this.id}`;

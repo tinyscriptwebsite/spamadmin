@@ -6,9 +6,8 @@
     <div class="card rounded-4 overflow-hidden">
       <div id="map-holder-1" class="map-holder-1 position-relative">
         <div id="map" class="dmap-1 w-100"></div>
-        <orders-point v-if="receivePoints" :defaultQuery="dateFilter + '&rollover=true'" :driver="driver"
-          :postalCode="postalCode" :city="city" @points="afterReceiveNewPoints"
-          @complete="afterCompleteDrawMarkersInMap" />
+        <orders-point v-if="receivePoints" :defaultQuery="dateFilter" :driver="driver" :postalCode="postalCode"
+          :city="city" @points="afterReceiveNewPoints" @complete="afterCompleteDrawMarkersInMap" />
         <map-header :orders="orders" :total="total" @update="activeFocus" />
         <div class="map-holder-1-info-holder-2">
           <toggle-online-markers v-if="showDriver" :total="onlineTotal || 0" @toggle="toggleOnlineMarkers"

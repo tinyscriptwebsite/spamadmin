@@ -6,9 +6,9 @@
     <div class="card rounded-4 overflow-hidden">
       <div id="map-holder-1" class="map-holder-1 position-relative">
         <div id="map" class="dmap-1 w-100"></div>
-        <orders-point v-if="receivePoints" :id="id" :orderId="orderId" :client="client"
-          :defaultQuery="dateFilter + '&rollover=true'" :driver="driver" :postalCode="postalCode" :city="city"
-          @points="afterReceiveNewPoints" @complete="afterCompleteDrawMarkersInMap" />
+        <orders-point v-if="receivePoints" :id="id" :orderId="orderId" :client="client" :defaultQuery="dateFilter"
+          :driver="driver" :postalCode="postalCode" :city="city" @points="afterReceiveNewPoints"
+          @complete="afterCompleteDrawMarkersInMap" />
         <map-header :driversList="driversList" :orders="orders" :total="total" @update="activeFocus"
           @open-map="showRouteOnMap" />
         <div class="map-holder-1-info-holder-2">
@@ -140,7 +140,6 @@
 import { mdiCheck, mdiCircleOutline, mdiClose, mdiPlay, mdiStop } from '@mdi/js';
 import { CustomMarker, formatTime, getMarkerIconByStatus, getPriority, getStatusColor, iconSelector, redColor } from '~/utils/utils';
 import OrderInformation from './OrderInformation.vue';
-import { EOrderStatus } from '~/utils/tyeps';
 import ExternalChat from './ExternalChat.vue';
 
 
@@ -262,6 +261,7 @@ export default {
     showMarkerInfoInDialog(newVal) {
       if (newVal) {
         let x = this.markers.get(newVal);
+        console.log("showMarkerInfoInDialog", x);
         if (x) {
           this.dialogData = x.items.sort((a, b) => a.order - b.order);
           if (!this.dialogData || !Array.isArray(this.dialogData)) return [];
