@@ -120,7 +120,8 @@
                 <i @click="showOrderInfo(item)" class="fa-solid fa-up-right-from-square"></i>
               </td>
               <td class="fw-medium text-no-wrap">
-                <v-btn v-if="item.status.includes('PENDING')" small @click="showRouteOnMap(item)" color="primary">View
+                <v-btn v-if="item.status.includes('PENDING') || item.status.includes('RESCHEDULE')" small
+                  @click="showRouteOnMap(item)" color="primary">View
                   ETA</v-btn>
                 <P v-else>
                   -
@@ -815,8 +816,11 @@ export default {
       this.markers.forEach((markerInfo) => {
         if (markerInfo.type === "point") {
           markerInfo.items.map((item) => {
+            let statusCondition = target === "PENDING"
+              ? item?.status?.includes("PENDING") || item?.status?.includes("RESCHEDULE")
+              : item?.status?.includes(target);
             let containLocation = markerInfo?.marker?.getPosition()?.lat();
-            if (containLocation != undefined && item?.status?.includes(target)) {
+            if (containLocation != undefined && statusCondition) {
               bounds.extend({
                 lat: markerInfo?.marker?.getPosition()?.lat(),
                 lng: markerInfo?.marker?.getPosition()?.lng(),
