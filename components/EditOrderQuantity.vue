@@ -3,7 +3,7 @@
     <div class="di-quick-stat-col position-relative">
       <p class="di-qs-title-1">Order Quantity</p>
       <p class="di-qs-text-1 oi-oq-quantity">
-        {{ initValue }}<span class="oi-oq-measure">gm</span>
+        {{ formatWeight(initValue) }}<span class="oi-oq-measure"></span>
       </p>
       <div v-if="show">
         <div class="input-group">
@@ -26,23 +26,16 @@
         </div>
       </div>
 
-      <a v-if="!show" @click="show = !show" class="oi-oq-editor"
-        ><i class="fas fa-pencil"></i
-      ></a>
-      <v-btn
-        v-else
-        color="blue"
-        icon
-        :loading="loading"
-        @click="submit"
-        class="oi-oq-editor oi-oq-submit"
-        ><i class="fas fa-check"></i
-      ></v-btn>
+        <a v-if="!show && !dataStatus" @click=" show = !show" class="oi-oq-editor"><i class="fas fa-pencil"></i></a>
+        <v-btn v-else :disabled="dataStatus" color="blue" icon :loading="loading" @click="submit"
+          class="oi-oq-editor oi-oq-submit"><i class="fas fa-check"></i></v-btn>
+      </div>
     </div>
-  </div>
-</template>
+  </template>
 
 <script>
+import { formatWeight } from '~/utils/utils';
+
 export default {
   props: {
     initValue: {
@@ -53,9 +46,14 @@ export default {
       type: String,
       default: "",
     },
+    dataStatus: {
+      type: Boolean,
+      default: false,
+    }
   },
   data() {
     return {
+      formatWeight,
       show: false,
       loading: false,
       orderQuantityAfterEdit: 0,

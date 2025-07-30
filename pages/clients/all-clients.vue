@@ -66,15 +66,15 @@
               ${{ Number(item.totalSpending).toFixed(2) }}
             </template>
             <template #[`item.totalQuantity`]="{ item }">
-              {{ convertWeight(item.totalQuantity) }}
+              {{ formatWeight(item.totalQuantity) }}
             </template>
             <template #[`item.lastOrderQuantity`]="{ item }">
-              {{ convertWeight(item.lastOrderQuantity) }}
+              {{ formatWeight(item.lastOrderQuantity) }}
             </template>
 
             <template #[`item.fullName`]="{ item }">
               <nuxt-link :to="'/clients/details/' + item._id" class="blue--text font-weight-bold">{{ item.fullName
-                }}</nuxt-link>
+              }}</nuxt-link>
             </template>
             <template #[`item.actions`]="{ item }">
               <div class="list-actions">
@@ -94,6 +94,8 @@
   </div>
 </template>
 <script>
+import { formatWeight } from '~/utils/utils';
+
 export default {
   layout: "dashboard",
   beforeCreate() {
@@ -101,6 +103,7 @@ export default {
   },
   data() {
     return {
+      formatWeight,
       tabs: ["All", "New", "Active", "Inactive"],
       querySwitch: 0,
       pageCount: 0,
@@ -240,15 +243,6 @@ export default {
     },
   },
   methods: {
-    convertWeight(weightInGrams) {
-      if (weightInGrams < 1000) {
-        return `${weightInGrams} gm`;
-      } else {
-        const weightInKg = Math.floor(weightInGrams / 1000);
-        return `${weightInKg} kg`;
-      }
-    },
-
     afterDeleteItem(e) {
       this.getData();
     },

@@ -276,13 +276,13 @@
         </Timeline>
       </div>
       <div class="col-2 mb-3">
-        <AllComplaints title="Complaints" :items="state.complaints?.timeline || []">
+        <AllComplaints title="Notes" :items="state.complaints?.timeline || []">
           <template #trigger="{ openDrawer }">
             <div @click="openDrawer" class="card rounded-4 p-3 cursor-pointer ao-analytics-opener"
               data-id="#oq-timeline">
               <div class="card-body-1 row align-items-center">
                 <div class="col-7 pe-0">
-                  <p class="card-header-text-1 fw-medium text-dark text-decoration-underline">Complaints</p>
+                  <p class="card-header-text-1 fw-medium text-dark text-decoration-underline">Notes</p>
                 </div>
                 <div class="col-5 ps-2 text-end">
                   <p class="card-header-text-2 fw-bold">{{ state.complaints?.value }}</p>

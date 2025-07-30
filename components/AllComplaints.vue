@@ -8,7 +8,7 @@
                 <div class="charts-header mb-3">
                     <p class="charts-title-1 d-flex align-items-center">
                         <img src="/images/complaint-icon-2.svg" width="20" height="20" alt="Blocked" class="me-2" />
-                        Complaints <span class="px-1">({{ items.length }})</span>
+                        Notes <span class="px-1">({{ items.length }})</span>
                     </p>
                     <a class="slider-1-closer" title="Close" @click="drawer = false"><i class="fas fa-times"></i></a>
                 </div>

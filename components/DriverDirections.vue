@@ -797,7 +797,6 @@ export default {
         const iconUrl = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(icon);
         this.driverMarker.setIcon(iconUrl);
         const isBlink = newLocation?.isBlink === true;
-        console.log('isBlink', isBlink);
         if (isBlink) {
           this.clearDriverBlinking(); // Optional: Stop previous animation
           this.driverAnimationFrame = this.startSmoothBlinking({ marker: this.driverMarker });
