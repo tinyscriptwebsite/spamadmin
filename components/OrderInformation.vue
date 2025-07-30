@@ -62,9 +62,9 @@
             <reorder
               v-if="(data?.status.includes('DELIVERED') && data.status !== 'DELIVERED_COLLECTION') && data?.client && data?.product && data?.package"
               :payload="data" @update="afterReorder" />
-            <UnSuspension @update="afterUnsuspend" v-if="!data?.driver.hasAccess" :id="data?.driver?._id" />
+            <UnSuspension @update="afterUnsuspend" v-if="!data?.driver?.hasAccess" :id="data?.driver?._id" />
             <div>
-              <suspension @update="afterSuspend" v-if="data?.driver.hasAccess" :id="data?.driver?._id" />
+              <suspension @update="afterSuspend" v-if="data?.driver?.hasAccess" :id="data?.driver?._id" />
             </div>
           </div>
           <!-- Suspension section -->

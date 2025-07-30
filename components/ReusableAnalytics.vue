@@ -128,7 +128,7 @@ export default {
                 tooltip: {
                     y: {
                         formatter: function (val) {
-                            return `${val}`;
+                            return `${val.toFixed(2)}`;
                         },
                     },
                 },
@@ -216,7 +216,7 @@ export default {
             });
         },
         calculateTotalQuantity(data, key) {
-            return data.reduce((total, item) => total + (item[key] || 0), 0);
+            return data.reduce((total, item) => total + (item[key] || 0), 0).toFixed(2);
         },
         getComparisonLabel() {
             switch (this.activeTab) {
