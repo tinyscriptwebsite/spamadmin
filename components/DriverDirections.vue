@@ -800,6 +800,8 @@ export default {
         if (isBlink) {
           this.clearDriverBlinking(); // Optional: Stop previous animation
           this.driverAnimationFrame = this.startSmoothBlinking({ marker: this.driverMarker });
+        } else {
+          this.clearDriverBlinking();
         }
 
       }
