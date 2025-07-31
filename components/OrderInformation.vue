@@ -198,10 +198,11 @@
                   }}
                 </p>
                 <p class="timeline-text-2">
-                  {{ data?.status.includes("PENDING") ? data?.createdAt ? formatTime(data.createdAt,
-                    'MM/DD/YYYY, hh:mm A') :
+                  {{ data?.status.includes("PENDING") || data?.status.includes("RESCHEDULE") ? data?.createdAt ?
+                    formatTime(data.createdAt,
+                      'MM/DD/YYYY, hh:mm A') :
                     '-' : data?.deliveryStarted ? formatTime(data.deliveryStarted, 'MM/DD/YYYY, hh:mm A') :
-                    '-' }}</p>
+                  '-' }}</p>
               </div>
             </div>
 
