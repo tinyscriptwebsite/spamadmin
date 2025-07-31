@@ -40,11 +40,11 @@ export default {
       default: "",
     },
     originalStart: {
-      type: String,
+      type: Date,
       default: "",
     },
     originalEnd: {
-      type: String,
+      type: Date,
       default: "",
     },
   },

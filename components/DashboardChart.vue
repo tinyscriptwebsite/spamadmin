@@ -59,12 +59,10 @@ export default {
       default: false,
     },
     originalStart: {
-      type: [String, Date],
-      required: true,
+      type: Date,
     },
     originalEnd: {
-      type: [String, Date],
-      required: true,
+      type: Date,
     },
     defaultQuery: {
       type: String,
