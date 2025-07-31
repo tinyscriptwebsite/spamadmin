@@ -46,7 +46,7 @@
                   alt="Truck" class="mw-100 h-auto me-1" />
                 <img v-else-if="data?.status.includes('CANCELLED')" src="/images/truck-icon-3.webp" width="36"
                   height="36" alt="Truck" class="mw-100 h-auto me-1" />
-                <img v-else-if="data?.status.includes('PENDING')" src="/images/delivery-Bagde-1.svg" width="36"
+                <img v-else-if="data?.status.includes('PENDING') || data?.status.includes('RESCHEDULE')" src="/images/delivery-Bagde-1.svg" width="36"
                   height="36" alt="Truck" class="mw-100 h-auto me-1" />
                 <img v-else-if="data?.status.includes('DELIVERED')" src="/images/truck-icon-2.webp" width="36"
                   height="36" alt="Truck" class="mw-100 h-auto me-1" />

@@ -202,7 +202,7 @@
                     formatTime(data.createdAt,
                       'MM/DD/YYYY, hh:mm A') :
                     '-' : data?.deliveryStarted ? formatTime(data.deliveryStarted, 'MM/DD/YYYY, hh:mm A') :
-                  '-' }}</p>
+                    '-' }}</p>
               </div>
             </div>
 
@@ -228,9 +228,9 @@
 
               <div class="timeline-item-1-cntnt">
                 <p class="timeline-text-1">
-                  <span v-if="data?.status.includes('PROGRESS') && data?.remainingMinutes !== undefined"
+                  <span v-if="data?.status.includes('PROGRESS') && lastRemainingMinutes !== undefined"
                     style="font-weight: 700;">
-                    {{ formatTimeRemaining(remainingMinutes) }} remaining
+                    {{ formatTimeRemaining(lastRemainingMinutes) }} remaining
                   </span>
                   <span v-if="data?.status.includes('DELIVERED') && data?.deliveredAt && data.deliveryStarted"
                     style="font-weight: 700;">
@@ -324,6 +324,10 @@ export default {
       type: Number,
       default: 0,
     },
+    lastTotalMinutes: {
+      type: Number,
+      default: 0,
+    },
     id: {
       type: String,
       default: "",
@@ -348,7 +352,7 @@ export default {
       label: "driver",
       previousStatus: null, // Added
       lastRemainingMinutes: null,
-      totalMinutes: null,
+      totalMinutes: this.lastTotalMinutes,
       loading: false,
       data: null,
       order: this.id,
@@ -369,7 +373,8 @@ export default {
         order.deliveryStarted &&
         order.ETAValue
       ) {
-        const etaInitialMinutes = Math.floor(order.ETAValue / 60);
+        console.log("totalMinutes", this.totalMinutes, this.lastTotalMinutes);
+        let totalMinutes = this.totalMinutes || Math.floor(order.ETAValue / 60);
         let remainingMinutes = order.remainingMinutes;
 
         // Fallback to last known remainingMinutes if current is invalid
@@ -379,14 +384,15 @@ export default {
           remainingMinutes <= 0 ||
           isNaN(remainingMinutes)
         ) {
-          remainingMinutes = this.lastRemainingMinutes ?? etaInitialMinutes;
+          remainingMinutes = this.lastRemainingMinutes || totalMinutes;
         } else {
           this.lastRemainingMinutes = remainingMinutes;
         }
 
-        // Determine totalMinutes based on max of initial ETA or current remaining
-        const totalMinutes = Math.max(etaInitialMinutes, remainingMinutes);
-
+        if (remainingMinutes > totalMinutes) {
+          totalMinutes = remainingMinutes;
+        }
+        this.totalMinutes = totalMinutes;
         this.remainingMinutes = remainingMinutes;
 
         const elapsedMinutes = totalMinutes - remainingMinutes;

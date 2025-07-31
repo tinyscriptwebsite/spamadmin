@@ -151,8 +151,9 @@ LazyHydrate<template>
       </div>
     </div>
     <LazyHydrate when-idle>
-      <OrderInformation v-if="id && orderNumber" :useSingleDrawer="true" :id="id" :text="orderNumber"
-        :driversList="driversList" @update="updateMapIsRequired" @clearOrderId="
+      <OrderInformation v-if="id && orderNumber && totalMinutesMap[orderNumber]" :useSingleDrawer="true"
+        :lastTotalMinutes="totalMinutesMap[orderNumber]" :id="id" :text="orderNumber" :driversList="driversList"
+        @update="updateMapIsRequired" @clearOrderId="
           (e) => {
             id = undefined;
             orderNumber = undefined;
@@ -346,6 +347,7 @@ export default {
       isChatOpen: false,
       client: undefined,
       postalCodes: undefined,
+      totalMinutesMap: {},
       showExternalChat: false,
       currentChatOrderId: '',
       currentChatDriverName: ''
@@ -421,9 +423,9 @@ export default {
     },
     openChat(e) {
       this.isChatOpen = true;
-      this.id = e;
     },
     openOrder(e) {
+      this.totalMinutesMap[e.orderNumber] = e.lastTotalMinutes;
       if (e.driverChatId) this.driverChatId = e.driverChatId;
       if (e.orderId) this.id = e.orderId;
       if (e.orderNumber) this.orderNumber = e.orderNumber;

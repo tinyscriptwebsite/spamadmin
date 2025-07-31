@@ -83,7 +83,7 @@
     </v-dialog>
     <OrderInformation v-if="orderInfo !== null && orderInfo?._id && orderInfo?.orderId" :key="orderInfo?._id"
       :useSingleDrawer="true" :id="orderInfo?._id" :text="orderInfo.orderId" @close="clearOrderInfo"
-      :driversList="driversList" @open-chat="OpenExternalChat" />
+      :driversList="driversList" :lastTotalMinutes="totalMinutesMap[orderInfo.orderId]" @open-chat="OpenExternalChat" />
 
     <ExternalChat v-model="showExternalChat" :orderId="currentChatOrderId" :driverName="currentChatDriverName" />
   </div>
@@ -106,6 +106,10 @@ export default {
     driversList: {
       type: Array,
       default: () => [],
+    },
+    lastTotalMinutesMap: {
+      type: Object,
+      default: () => ({}),
     }
   },
   data() {
@@ -116,6 +120,7 @@ export default {
       formatTime,
       mdiClose,
       selectedStatus: null,
+      totalMinutesMap: this.lastTotalMinutesMap,
       statusMap: {
         PENDING: { title: 'Pending', color: 'blue-1', key: 'pending' },
         PROGRESS: { title: 'In-Progress', color: 'orange-1', key: 'inProgress' },
@@ -161,7 +166,7 @@ export default {
       return result.trim();
     },
     showOrderInfo(item) {
-      this.orderInfo = item
+      this.orderInfo = { ...item, lastTotalMinutes: this.lastTotalMinutesMap[item.orderId] || 0 };
       this.dialogData = null
       this.dialog = false
     },

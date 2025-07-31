@@ -27,8 +27,8 @@
                 alt="Truck" class="mw-100 h-auto me-1" />
               <img v-else-if="item.status.includes('CANCELLED')" src="/images/truck-icon-3.webp" width="36" height="36"
                 alt="Truck" class="mw-100 h-auto me-1" />
-              <img v-else-if="item.status.includes('PENDING')" src="/images/delivery-Bagde-1.svg" width="36" height="36"
-                alt="Truck" class="mw-100 h-auto me-1" />
+              <img v-else-if="item.status.includes('PENDING') || item.status.includes('RESCHEDULE')"
+                src="/images/delivery-Bagde-1.svg" width="36" height="36" alt="Truck" class="mw-100 h-auto me-1" />
               <img v-else-if="item.status.includes('DELIVERED')" src="/images/truck-icon-2.webp" width="36" height="36"
                 alt="Truck" class="mw-100 h-auto me-1" />
               {{ item.address }}
@@ -201,8 +201,8 @@
                   :style="{ position: 'absolute', whiteSpace: 'nowrap', left: 0, width: progressPercentage(item) + '%', textAlign: 'right' }">
                   <p class="timeline-text-1">
                     {{ progressPercentage(item).toFixed(0) }}% Complete
-                    <span v-if="item?.remainingMinutes !== undefined">
-                      (ETA: {{ formatTimeRemaining(remainingMinutesMap[item.orderId]) }} remaining)
+                    <span v-if="lastRemainingMinutesMap[item?.orderId] !== undefined">
+                      (ETA: {{ formatTimeRemaining(lastRemainingMinutesMap[item.orderId]) }} remaining)
                     </span>
                   </p>
                 </div>
@@ -237,8 +237,9 @@
                 </p>
 
                 <p class="timeline-text-2">
-                  {{ item?.status.includes("PENDING") ? item?.createdAt ? formatTime(item.createdAt,
-                    'MM/DD/YYYY, hh:mm A') :
+                  {{ item?.status.includes("PENDING") || item?.status.includes("RESCHEDULE") ? item?.createdAt ?
+                    formatTime(item.createdAt,
+                      'MM/DD/YYYY, hh:mm A') :
                     '-' : item?.deliveryStarted ? formatTime(item.deliveryStarted, 'MM/DD/YYYY, hh:mm A') :
                     '-' }}</p>
               </div>
@@ -246,8 +247,8 @@
               <div class="de-h-timeline-item text-end">
                 <img v-if="item?.status.includes('DELIVERED')" src="/images/delivery-icon-green.svg" width="40"
                   height="40" alt="icon" class="mw-100 h-auto mb-1" />
-                <img v-else-if="item?.status.includes('PENDING')" src="/images/delivery-icon-gray.svg" width="40"
-                  height="40" alt="icon" class="mw-100 h-auto mb-1" />
+                <img v-else-if="item?.status.includes('PENDING') || item?.status.includes('RESCHEDULE')"
+                  src="/images/delivery-icon-gray.svg" width="40" height="40" alt="icon" class="mw-100 h-auto mb-1" />
                 <img v-else-if="item?.status.includes('PROGRESS')" src="/images/delivery-icon-orange.svg" width="40"
                   height="40" alt="icon" class="mw-100 h-auto mb-1" />
                 <img v-else-if="item?.status.includes('CANCELLED')" src="/images/cancelled-icon-2.svg" width="40"
@@ -322,9 +323,8 @@ export default {
       formatTime,
       productName,
       loading: false,
-      totalMinutesMap: {},
+      lastTotalMinutesMap: {},
       lastRemainingMinutesMap: {},
-      remainingMinutesMap: {},
       orderStatusQuery: "",
       list: [],
       allList: [],
@@ -357,8 +357,7 @@ export default {
         order.deliveryStarted &&
         order.ETAValue
       ) {
-        const initialTotalMinutes = Math.floor(order.ETAValue / 60);
-        let totalMinutes = this.totalMinutesMap[order.orderId] || initialTotalMinutes;
+        let totalMinutes = this.lastTotalMinutesMap[order.orderId] || Math.floor(order.ETAValue / 60);
         let remainingMinutes = order.remainingMinutes;
 
         // Fallback to last known remainingMinutes if current is invalid
@@ -373,14 +372,15 @@ export default {
         } else {
           this.lastRemainingMinutesMap[order.orderId] = remainingMinutes;
         }
-
-        // If actual remaining is higher than total, update total
+        // If remaining minutes exceed total minutes, update total minutes
         if (remainingMinutes > totalMinutes) {
           totalMinutes = remainingMinutes;
         }
 
-        this.totalMinutesMap[order.orderId] = totalMinutes;
-        this.remainingMinutesMap[order.orderId] = remainingMinutes;
+        // Store both values in state for next iteration
+        this.lastRemainingMinutesMap[order.orderId] = remainingMinutes;
+        this.lastTotalMinutesMap[order.orderId] = totalMinutes;
+
         const elapsedMinutes = totalMinutes - remainingMinutes;
 
         const progress =
@@ -394,7 +394,6 @@ export default {
       if (order?.status?.includes("DELIVERED") || order?.status?.includes("CANCELLED")) {
         return 100;
       }
-
       return 0;
     },
     calculateDeliveryTime(item) {

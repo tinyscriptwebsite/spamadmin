@@ -182,7 +182,6 @@
             </v-card>
           </div>
         </div>
-
         <v-data-table :headers="headers" hide-default-footer :items="customerList" :items-per-page="20"
           :mobile-breakpoint="0" class="elevation-0" :search="search" :page.sync="page" :loading="loading"
           item-key="_id" @page-count="pageCount = $event">
@@ -483,7 +482,7 @@ export default {
     async getData() {
       if (process.client) {
         try {
-          // const { data } = await this.$axios.get(
+          this.loading = true;
           const [driverData, paymentData] = await Promise.all([
             this.$axios.get(`/api/v1/customer/driver?page=${this.page}&limit=${this.limit}&deleted=false${this.query}&createdAt[gte]=${this.start}&createdAt[lte]=${this.end}`),
             this.$axios.get(
@@ -714,6 +713,8 @@ export default {
           };
         } catch (error) {
           console.error('Failed to fetch finance chart data:', error);
+        } finally {
+          this.loading = false;
         }
       }
     }

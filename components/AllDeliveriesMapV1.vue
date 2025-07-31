@@ -9,7 +9,7 @@
         <orders-point v-if="receivePoints" :id="id" :orderId="orderId" :client="client" :defaultQuery="dateFilter"
           :driver="driver" :postalCode="postalCode" :city="city" @points="afterReceiveNewPoints"
           @complete="afterCompleteDrawMarkersInMap" />
-        <map-header :driversList="driversList" :orders="orders" :total="total" @update="activeFocus"
+        <map-header :driversList="driversList" :lastTotalMinutesMap="lastTotalMinutesMap" :orders="orders" :total="total" @update="activeFocus"
           @open-map="showRouteOnMap" />
         <div class="map-holder-1-info-holder-2">
           <toggle-online-markers v-if="showDriver" :total="onlineTotal || 0" @toggle="toggleOnlineMarkers"
@@ -58,8 +58,8 @@
         </div>
       </div>
       <OrderInformation v-if="orderInfo !== null && orderInfo?._id && orderInfo?.orderId" :key="orderInfo?._id"
-        :useSingleDrawer="true" :id="orderInfo?._id" :text="orderInfo.orderId" @close="clearOrderInfo"
-        :driversList="driversList" @open-chat="OpenExternalChat" />
+        :useSingleDrawer="true" :lastTotalMinutes="lastTotalMinutesMap[orderInfo.orderId]" :id="orderInfo?._id"
+        :text="orderInfo.orderId" @close="clearOrderInfo" :driversList="driversList" @open-chat="OpenExternalChat" />
 
       <ExternalChat v-model="showExternalChat" :orderId="currentChatOrderId" :driverName="currentChatDriverName" />
 
@@ -143,7 +143,6 @@ import { CustomMarker, formatTime, getMarkerIconByStatus, getPriority, getStatus
 import OrderInformation from './OrderInformation.vue';
 import ExternalChat from './ExternalChat.vue';
 
-
 export default {
   props: {
     showDriver: {
@@ -204,7 +203,7 @@ export default {
       showMarkerInfoInDialog: undefined,
       dialogData: undefined,
       lastRemainingMinutesMap: {},
-      totalMinutesMap: {},
+      lastTotalMinutesMap: {},
       dialog: false,
       mapRefreshInterval: null,
       isMapRefreshing: false,
@@ -627,6 +626,7 @@ export default {
               this.activeInfoWindow.close();
             }
             infoWindow.open(this.map, end);
+            console.log("InfoWindow opened for point:", pointKey);
             this.activeInfoWindow = infoWindow;
           });
 
@@ -753,7 +753,7 @@ export default {
       this.receivePoints = false;
     },
     showOrderInfo(item) {
-      this.orderInfo = item
+      this.orderInfo = { ...item, totalMinutes: this.lastTotalMinutesMap[item.orderId] || 0 };
       this.dialogData = null
       this.dialog = false
     },
@@ -955,37 +955,31 @@ export default {
           order.deliveryStarted &&
           order.ETAValue
         ) {
-          const initialTotalMinutes = Math.floor(order.ETAValue / 60);
-          let totalMinutes = this.totalMinutesMap[order.orderId] || initialTotalMinutes;
-
+          // Initialize or get the last known total minutes from state
+          let totalMinutes = this.lastTotalMinutesMap[order.orderId] || Math.floor(order.ETAValue / 60);
           let remainingMinutes = order.remainingMinutes;
 
-          // Handle invalid remainingMinutes
-          if (
-            remainingMinutes === null ||
-            remainingMinutes === undefined ||
-            remainingMinutes === 0 ||
-            isNaN(remainingMinutes)
-          ) {
+          // If remainingMinutes is invalid, use last known value
+          if (remainingMinutes === null || remainingMinutes === undefined ||
+            remainingMinutes === 0 || isNaN(remainingMinutes)) {
             remainingMinutes = this.lastRemainingMinutesMap[order.orderId] || totalMinutes;
           } else {
             this.lastRemainingMinutesMap[order.orderId] = remainingMinutes;
           }
 
-          // If actual remaining is higher than total, update total
+          // If remaining minutes exceed total minutes, update total minutes
           if (remainingMinutes > totalMinutes) {
             totalMinutes = remainingMinutes;
           }
 
-          this.totalMinutesMap[order.orderId] = totalMinutes;
-
+          // Store both values in state for next iteration
+          this.lastRemainingMinutesMap[order.orderId] = remainingMinutes;
+          this.lastTotalMinutesMap[order.orderId] = totalMinutes;
           const elapsedMinutes = totalMinutes - remainingMinutes;
-
           progressPercentage = totalMinutes > 0
             ? Math.min(Math.max((elapsedMinutes / totalMinutes) * 100, 0), 100)
             : 0;
         }
-
 
         if (order.status.includes("PENDING") || order.status.includes("RESCHEDULE")) {
           content = "ETA: " + this.formatTime(order.expectedDeliveryTime || order.updatedAt);
@@ -1526,35 +1520,6 @@ export default {
           this.activeInfoWindow.openedByClick = true;
         });
 
-        // marker.addListener("click", () => {
-        //   // Only open on hover if there's no click-opened info window
-        //   if (!this.activeInfoWindow || !this.activeInfoWindow.openedByClick) {
-        //     if (this.activeInfoWindow) {
-        //       this.activeInfoWindow.close();
-        //     }
-        //     markerInfo.infoWindow.open(this.map, marker);
-        //     this.activeInfoWindow = markerInfo.infoWindow;
-        //     this.activeInfoWindow.openedByClick = false; // Mark as hover-opened
-        //   }
-        // });
-
-        // marker.addListener("click", () => {
-        //   if (this.activeInfoWindow?.openedByClick) return;
-        //   setTimeout(() => {
-        //     const popupElement = document.querySelector(".gm-style-iw");
-        //     const backdropOpen = document.querySelector(".backdrop");
-
-        //     // Only close if it's a hover-opened window and not being interacted with
-        //     if (this.activeInfoWindow && !this.activeInfoWindow.openedByClick) {
-        //       if (markerInfo?.infoWindow?.getMap() &&
-        //         (!popupElement || (!popupElement.matches(":click") && !backdropOpen))) {
-        //         markerInfo.infoWindow.close();
-        //         this.activeInfoWindow = null;
-        //       }
-        //     }
-        //   }, 3000);
-        // });
-
         google.maps.event.addListener(markerInfo.infoWindow, "domready", () => {
           const popupElement = document.querySelector(".gm-style-iw");
           const viewOrder = document.getElementById("view-order");
@@ -1574,6 +1539,7 @@ export default {
                 driverChatId: item.driver._id,
                 orderId: item.order?._id,
                 orderNumber: item.order?.orderId,
+                lastTotalMinutes: this.lastTotalMinutesMap[item.order.orderId]
               };
               this.$emit("openOrder", payload);
             });
@@ -1592,13 +1558,13 @@ export default {
               }
             });
 
-            // popupElement.addEventListener("click", () => {
-            //   const backdropOpen = document.querySelector(".backdrop");
-            //   if (!backdropOpen) {
-            //     markerInfo.infoWindow.close();
-            //     this.activeInfoWindow = null;
-            //   }
-            // });
+            popupElement.addEventListener("click", () => {
+              const backdropOpen = document.querySelector(".backdrop");
+              if (!backdropOpen) {
+                markerInfo.infoWindow.close();
+                this.activeInfoWindow = null;
+              }
+            });
 
             popupElement.addEventListener("click", (e) => {
               e.stopPropagation();
