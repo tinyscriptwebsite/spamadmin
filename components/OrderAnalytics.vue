@@ -50,16 +50,20 @@
                         <table class="table table-borderless">
                             <thead>
                                 <tr>
-                                    <th class='text-start'>Order Id</th>
-                                    <th class='text-start'>{{ statusType }}</th>
-                                    <th class='text-start'>Amount</th>
+                                    <th v-for="(header, index) in headers" :key="index" class="text-start">
+                                        {{ header }}
+                                    </th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <tr v-for="(item, index) in topProducts" :key="index">
-                                    <td class='text-start'>{{ item.orderId }}</td>
-                                    <td class='text-start'>{{ item.timestamp }}</td>
-                                    <td class='text-start'>${{ item.receivedAmount }}</td>
+                                    <td class="text-start">{{ item.firstValue }}</td>
+                                    <td class="text-start">{{ item.secondValue }} {{ item.secondUnit }}</td>
+                                    <td class="text-start">
+                                        {{ item.isThirdKeyDate ? item.thirdValue : item.thirdUnit + ' ' +
+                                            item.thirdValue }}
+                                    </td>
+
                                 </tr>
                             </tbody>
                         </table>
@@ -84,14 +88,16 @@ export default {
             type: String,
             default: "Today Delivered",
         },
-        statusType: {
-            type: String,
-            default: "Delivered At",
-        },
         data: {
             type: Array,
             default: () => ([]),
-        }
+        },
+        headers: { type: Array, default: () => [], },
+        keys: {
+            type: Object,
+            required: true,
+            default: () => ({}),
+        },
     },
     data() {
         return {
@@ -291,35 +297,90 @@ export default {
         },
         updateTopProducts(data) {
             const productMap = {};
-            data.forEach(item => {
-                const productId = item._id;
+            const { idKey, firstKey, secondKey, thirdKey } = this.keys;
+
+            const secondKeyLower = secondKey?.toLowerCase();
+            const thirdKeyLower = thirdKey?.toLowerCase();
+
+            const getUnit = (key) => {
+                if (key?.includes('amount')) return '$';
+                return '';
+            };
+            const secondUnit = getUnit(secondKeyLower);
+            const thirdUnit = getUnit(thirdKeyLower);
+
+
+            data.forEach((item) => {
+                const productId = item[idKey];
+                const firstValue = item?.[firstKey];
+                const secondValue = item?.[secondKey] || 0;
+                const thirdValue = item?.[thirdKey];
+
+                const isDate = moment(secondValue, moment.ISO_8601, true).isValid();
+
                 if (!productMap[productId]) {
                     productMap[productId] = {
-                        orderId: item.orderId,
-                        receivedAmount: item.receivedAmount || 0,
-                        totalStock: 0,
-                        latestTimestamp: moment(item.updatedAt)  // Keep as moment
+                        firstValue,
+                        secondValue: isDate
+                            ? moment(secondValue).format("DD MMM YYYY [at] h:mma")
+                            : secondValue,
+                        thirdValue,
+                        secondUnit,
+                        thirdUnit,
+                        isSecondKeyDate: isDate
                     };
                 }
-
-                productMap[productId].receivedAmount = item.receivedAmount || 0;
-
-                const itemDate = moment(item.updatedAt);
-                if (itemDate.isAfter(productMap[productId].latestTimestamp)) {
-                    productMap[productId].latestTimestamp = itemDate;  // Keep as moment
+                if (
+                    isDate &&
+                    (!productMap[productId].latestTimestamp ||
+                        moment(secondValue).isAfter(productMap[productId].latestTimestamp))
+                ) {
+                    productMap[productId].latestTimestamp = moment(secondValue);
+                    productMap[productId].secondValue = moment(secondValue).format("DD MMM YYYY [at] h:mma");
                 }
             });
+
             this.topProducts = Object.values(productMap)
-                .sort((a, b) => b.receivedAmount - a.receivedAmount)
+                .sort((a, b) => b.secondValue - a.secondValue)
                 .slice(0, 5);
-            // Format only for display
-            this.topProducts.forEach(product => {
-                product.timestamp = product.latestTimestamp.format("DD MMM YYYY [at] h:mma");
-            });
-            // Update donut chart data (assuming orderQuantity is stored)
-            this.donutSeries = this.topProducts.map(p => p.receivedAmount); // probably meant receivedAmount
-            this.donutChartOptions.labels = this.topProducts.map(p => p.orderId);
+            this.donutSeries = this.topProducts.map((p) =>
+                p.isSecondKeyDate
+                    ? Number(p.thirdValue)
+                    : Number(p.secondValue)
+            );
+            this.donutChartOptions.labels = this.topProducts.map((p) => p.firstValue);
         }
+        // updateTopProducts(data) {
+        //     const productMap = {};
+        //     data.forEach(item => {
+        //         const productId = item._id;
+        //         if (!productMap[productId]) {
+        //             productMap[productId] = {
+        //                 orderId: item.orderId,
+        //                 receivedAmount: item.receivedAmount || 0,
+        //                 totalStock: 0,
+        //                 latestTimestamp: moment(item.updatedAt)  // Keep as moment
+        //             };
+        //         }
+
+        //         productMap[productId].receivedAmount = item.receivedAmount || 0;
+
+        //         const itemDate = moment(item.updatedAt);
+        //         if (itemDate.isAfter(productMap[productId].latestTimestamp)) {
+        //             productMap[productId].latestTimestamp = itemDate;  // Keep as moment
+        //         }
+        //     });
+        //     this.topProducts = Object.values(productMap)
+        //         .sort((a, b) => b.receivedAmount - a.receivedAmount)
+        //         .slice(0, 5);
+        //     // Format only for display
+        //     this.topProducts.forEach(product => {
+        //         product.timestamp = product.latestTimestamp.format("DD MMM YYYY [at] h:mma");
+        //     });
+        //     // Update donut chart data (assuming orderQuantity is stored)
+        //     this.donutSeries = this.topProducts.map(p => p.receivedAmount); // probably meant receivedAmount
+        //     this.donutChartOptions.labels = this.topProducts.map(p => p.orderId);
+        // }
 
     }
 }

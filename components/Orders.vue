@@ -34,10 +34,10 @@
           font-weight: 600;
         " :style="{
           'border-color': item.status.includes('DELIVERED') ? '#10B981' :
-            item.status.includes('PENDING') ? '#3B82F6' :
+            item.status.includes('PENDING') || item.status.includes('RESCHEDULE') ? '#3B82F6' :
               item.status.includes('PROGRESS') ? '#F59E0B' : '#9CA3AF',
           'color': item.status.includes('DELIVERED') ? '#047857' :
-            item.status.includes('PENDING') ? '#1E40AF' :
+            item.status.includes('PENDING') || item.status.includes('RESCHEDULE') ? '#1E40AF' :
               item.status.includes('PROGRESS') ? '#92400E' : '#6B7280'
         }">
           {{ item.orderSequence }}
@@ -157,7 +157,19 @@ export default {
         .then((response) => {
           this.loading = false;
           if (response.data.status) {
-            this.items = response.data.data.sort((a, b) => getPriority(a.status) - getPriority(b.status));
+            // this.items = response.data.data.sort((a, b) => getPriority(a.status) - getPriority(b.status));
+            this.items = response.data.data.sort((a, b) => {
+              const p1 = getPriority(a.status);
+              const p2 = getPriority(b.status);
+              // If both are PENDING or RESCHEDULE, sort by ETA
+              if ((a.status.includes("PENDING") || a.status.includes("RESCHEDULE")) && a.ETA && b.ETA) {
+                const eta1 = a.ETAValue
+                const eta2 = b.ETAValue
+                return eta1 - eta2;
+              }
+              return p1 - p2;
+
+            });
             this.$emit("update", this.items);
           } else if (response.data.message)
             this.$root.Notification.error(response.data.message);

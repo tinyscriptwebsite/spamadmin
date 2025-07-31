@@ -318,11 +318,11 @@ export default {
             const productMap = {};
             const { idKey, firstKey, secondKey, thirdKey } = this.keys;
 
-            const secondKeyLower = secondKey.toLowerCase();
-            const thirdKeyLower = thirdKey.toLowerCase();
+            const secondKeyLower = secondKey?.toLowerCase();
+            const thirdKeyLower = thirdKey?.toLowerCase();
 
             const getUnit = (key) => {
-                if (key.includes('amount') || key.includes('price') || key.includes('totalspending')) return '$';
+                if (key.includes('amount') || key.includes('price') || key?.includes('totalspending')) return '$';
                 if (key.includes('quantity')) return 'kg';
                 return '';
             };

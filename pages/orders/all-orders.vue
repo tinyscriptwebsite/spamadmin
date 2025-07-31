@@ -55,7 +55,13 @@
               </router-link>
             </div>
             <div class="col-6 text-end">
-              <OrderAnalytics id="ao-pending" title="Pending" :data="this.pending" statusType="Pending At" />
+              <OrderAnalytics id="ao-pending" title="Pending" :data="this.pending"
+                :headers="['Order Id', 'Pending At', '	Amount']" :keys="{
+                  idKey: '_id',
+                  firstKey: 'orderId',
+                  secondKey: 'updatedAt',
+                  thirdKey: 'orderAmount'
+                }" />
             </div>
           </div>
         </div>
@@ -99,7 +105,12 @@
             </div>
             <div class="col-6 text-end">
               <OrderAnalytics id="ao-pending" title="In Progress Delivery" :data="this.inProgress"
-                statusType="In Progress At" />
+                :headers="['Order Id', 'In Progress At', '	Amount']" :keys="{
+                  idKey: '_id',
+                  firstKey: 'orderId',
+                  secondKey: 'updatedAt',
+                  thirdKey: 'orderAmount'
+                }" />
             </div>
           </div>
         </div>
@@ -142,7 +153,13 @@
               </router-link>
             </div>
             <div class="col-6 text-end">
-              <OrderAnalytics id="ao-pending" title="Delivered" :data="delivered" statusType="Delivered At" />
+              <OrderAnalytics id="ao-pending" title="Delivered" :data="delivered"
+                :headers="['Order Id', 'Delivered At', 'Amount']" :keys="{
+                  idKey: '_id',
+                  firstKey: 'orderId',
+                  secondKey: 'updatedAt',
+                  thirdKey: 'receivedAmount'
+                }" />
             </div>
           </div>
         </div>
@@ -185,7 +202,13 @@
               </router-link>
             </div>
             <div class="col-6 text-end">
-              <OrderAnalytics id="ao-pending" title="Cancelled" :data="this.cancelled" statusType="Cancelled At" />
+              <OrderAnalytics id="ao-pending" title="Cancelled" :data="this.cancelled"
+                :headers="['Order Id', 'Cancelled At', 'Amount']" :keys="{
+                  idKey: '_id',
+                  firstKey: 'orderId',
+                  secondKey: 'updatedAt',
+                  thirdKey: 'orderAmount'
+                }" />
             </div>
           </div>
         </div>
