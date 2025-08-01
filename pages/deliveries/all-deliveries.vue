@@ -151,7 +151,7 @@ LazyHydrate<template>
       </div>
     </div>
     <LazyHydrate when-idle>
-      <OrderInformation v-if="id && orderNumber && totalMinutesMap[orderNumber]" :useSingleDrawer="true"
+      <OrderInformation v-if="id && orderNumber" :useSingleDrawer="true"
         :lastTotalMinutes="totalMinutesMap[orderNumber]" :id="id" :text="orderNumber" :driversList="driversList"
         @update="updateMapIsRequired" @clearOrderId="
           (e) => {

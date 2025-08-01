@@ -265,14 +265,7 @@
                       : 'Approximate Arrival' }}
                 </p>
                 <p class="timeline-text-2">
-                  {{
-                    data?.status?.includes('DELIVERED') || data?.status?.includes('CANCELLED')
-                      ? formatTime(data?.updatedAt || data?.expectedDeliveryTime, 'MM/DD/YYYY, hh:mm A')
-                      :
-                      data?.deliveryDate ?
-                        formatTime(data?.deliveryDate, 'MM/DD/YYYY, hh:mmA') + " (Reschedule)" :
-                        formatTime(data?.expectedDeliveryTime || data?.deliveredAt, 'MM/DD/YYYY, hh:mm A') || "-"
-                  }}
+                  {{ getFormattedDeliveryTime(data) }}
                 </p>
               </div>
             </div>
@@ -373,8 +366,8 @@ export default {
         order.deliveryStarted &&
         order.ETAValue
       ) {
-        console.log("totalMinutes", this.totalMinutes, this.lastTotalMinutes);
-        let totalMinutes = this.totalMinutes || Math.floor(order.ETAValue / 60);
+        this.totalMinutes = order.updatedTotalMinutes
+        let totalMinutes = this.totalMinutes || Math.floor(order.ETAValue);
         let remainingMinutes = order.remainingMinutes;
 
         // Fallback to last known remainingMinutes if current is invalid
@@ -389,10 +382,6 @@ export default {
           this.lastRemainingMinutes = remainingMinutes;
         }
 
-        if (remainingMinutes > totalMinutes) {
-          totalMinutes = remainingMinutes;
-        }
-        this.totalMinutes = totalMinutes;
         this.remainingMinutes = remainingMinutes;
 
         const elapsedMinutes = totalMinutes - remainingMinutes;
@@ -452,6 +441,20 @@ export default {
     this.stopAutoRefresh();
   },
   methods: {
+    getFormattedDeliveryTime(data) {
+      const format = 'MM/DD/YYYY, hh:mm A';
+
+      if (data?.status?.includes('DELIVERED') || data?.status?.includes('CANCELLED')) {
+        return formatTime(data?.deliveredAt || data?.expectedDeliveryTime, format);
+      }
+
+      if (data?.status?.includes('PROGRESS')) {
+        const minutes = data.updatedTotalMinutes || Math.floor(data.ETAValue);
+        const deliveryDate = new Date(new Date(data.deliveryStarted).getTime() + minutes * 60000);
+        return formatTime(deliveryDate, format);
+      }
+      return formatTime(data?.expectedDeliveryTime || data?.deliveredAt, format) || '-';
+    },
     openChat(payload) {
       this.$emit('open-chat', payload)
     },

@@ -264,9 +264,7 @@
                       : "Approximate Arrival" }}
                 </p>
                 <p class="timeline-text-2">
-                  {{ item?.status.includes("DELIVERED") || item?.status.includes("CANCELLED")
-                    ? formatTime(item.deliveredAt, 'MM/DD/YYYY, hh:mm A')
-                    : formatTime(item.expectedDeliveryTime || item.deliveredAt, 'MM/DD/YYYY, hh:mm A') || '-' }}
+                  {{ getFormattedDeliveryTime(item) }}
                 </p>
               </div>
             </div>
@@ -351,13 +349,28 @@ export default {
     this.getData();
   },
   methods: {
+    getFormattedDeliveryTime(data) {
+      const format = 'MM/DD/YYYY, hh:mm A';
+
+      if (data?.status?.includes('DELIVERED') || data?.status?.includes('CANCELLED')) {
+        return this.formatTime(data?.deliveredAt || data?.expectedDeliveryTime, format);
+      }
+
+      if (data?.status?.includes('PROGRESS')) {
+        const minutes = data.updatedTotalMinutes || Math.floor(data.ETAValue);
+        const deliveryDate = new Date(new Date(data.deliveryStarted).getTime() + minutes * 60000);
+        return this.formatTime(deliveryDate, format);
+      }
+      return this.formatTime(data?.expectedDeliveryTime || data?.deliveredAt, format) || '-';
+    },
     progressPercentage(order) {
       if (
         order?.status?.includes("PROGRESS") &&
         order.deliveryStarted &&
         order.ETAValue
       ) {
-        let totalMinutes = this.lastTotalMinutesMap[order.orderId] || Math.floor(order.ETAValue / 60);
+        this.lastTotalMinutesMap[order.orderId] = order.updatedTotalMinutes
+        let totalMinutes = this.lastTotalMinutesMap[order.orderId] || Math.floor(order.ETAValue);
         let remainingMinutes = order.remainingMinutes;
 
         // Fallback to last known remainingMinutes if current is invalid
@@ -379,7 +392,6 @@ export default {
 
         // Store both values in state for next iteration
         this.lastRemainingMinutesMap[order.orderId] = remainingMinutes;
-        this.lastTotalMinutesMap[order.orderId] = totalMinutes;
 
         const elapsedMinutes = totalMinutes - remainingMinutes;
 

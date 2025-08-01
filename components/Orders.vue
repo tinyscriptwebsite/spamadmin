@@ -157,19 +157,20 @@ export default {
         .then((response) => {
           this.loading = false;
           if (response.data.status) {
-            // this.items = response.data.data.sort((a, b) => getPriority(a.status) - getPriority(b.status));
-            this.items = response.data.data.sort((a, b) => {
-              const p1 = getPriority(a.status);
-              const p2 = getPriority(b.status);
-              // If both are PENDING or RESCHEDULE, sort by ETA
-              if ((a.status.includes("PENDING") || a.status.includes("RESCHEDULE")) && a.ETA && b.ETA) {
-                const eta1 = a.ETAValue
-                const eta2 = b.ETAValue
-                return eta1 - eta2;
-              }
-              return p1 - p2;
-
+            const sortedByStatus = response.data.data.sort((a, b) => {
+              return getPriority(a.status) - getPriority(b.status);
             });
+
+            const progressOrders = sortedByStatus.filter(item => item.status.includes('PROGRESS'));
+            const pendingAndRescheduleOrders = sortedByStatus.filter(item => item.status.includes('PENDING') || item.status.includes('RESCHEDULE'));
+            const deliveredAndCancelledOrders = sortedByStatus.filter(item => item.status.includes('DELIVERED') || item.status.includes('CANCELLED'));
+            const pendingAndRescheduleOrdersSortedAccordingToEta = pendingAndRescheduleOrders.sort((a, b) => a.ETAValue - b.ETAValue);
+            this.items = [
+              ...progressOrders,
+              ...pendingAndRescheduleOrdersSortedAccordingToEta,
+              ...deliveredAndCancelledOrders
+            ];
+
             this.$emit("update", this.items);
           } else if (response.data.message)
             this.$root.Notification.error(response.data.message);

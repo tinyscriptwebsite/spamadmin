@@ -46,8 +46,8 @@
                   alt="Truck" class="mw-100 h-auto me-1" />
                 <img v-else-if="data?.status.includes('CANCELLED')" src="/images/truck-icon-3.webp" width="36"
                   height="36" alt="Truck" class="mw-100 h-auto me-1" />
-                <img v-else-if="data?.status.includes('PENDING') || data?.status.includes('RESCHEDULE')" src="/images/delivery-Bagde-1.svg" width="36"
-                  height="36" alt="Truck" class="mw-100 h-auto me-1" />
+                <img v-else-if="data?.status.includes('PENDING') || data?.status.includes('RESCHEDULE')"
+                  src="/images/delivery-Bagde-1.svg" width="36" height="36" alt="Truck" class="mw-100 h-auto me-1" />
                 <img v-else-if="data?.status.includes('DELIVERED')" src="/images/truck-icon-2.webp" width="36"
                   height="36" alt="Truck" class="mw-100 h-auto me-1" />
                 {{ data?.address }}
@@ -308,9 +308,7 @@
                         : "Approximate Arrival" }}
                   </p>
                   <p class="timeline-text-2">
-                    {{ data?.status.includes("DELIVERED") || data?.status.includes("CANCELLED")
-                      ? formatTime(data?.deliveredAt, 'MM/DD/YYYY, hh:mm A')
-                      : formatTime(data.expectedDeliveryTime, 'MM/DD/YYYY, hh:mm A') || '-' }}
+                    {{ getFormattedDeliveryTime(data) }}
                   </p>
                 </div>
               </div>
@@ -415,7 +413,8 @@ export default {
         order.deliveryStarted &&
         order.ETAValue
       ) {
-        const etaInitialMinutes = Math.floor(order.ETAValue / 60);
+        this.totalMinutes = order.updatedTotalMinutes
+        let totalMinutes = this.totalMinutes || Math.floor(order.ETAValue);
         let remainingMinutes = order.remainingMinutes;
 
         // Fallback to last known remainingMinutes if current is invalid
@@ -425,14 +424,10 @@ export default {
           remainingMinutes <= 0 ||
           isNaN(remainingMinutes)
         ) {
-          remainingMinutes = this.lastRemainingMinutes ?? etaInitialMinutes;
+          remainingMinutes = this.lastRemainingMinutes ?? totalMinutes;
         } else {
           this.lastRemainingMinutes = remainingMinutes;
         }
-
-        // Determine totalMinutes based on max of initial ETA or current remaining
-        const totalMinutes = Math.max(etaInitialMinutes, remainingMinutes);
-
         this.remainingMinutes = remainingMinutes;
 
         const elapsedMinutes = totalMinutes - remainingMinutes;
@@ -452,6 +447,20 @@ export default {
     }
   },
   methods: {
+    getFormattedDeliveryTime(data) {
+      const format = 'MM/DD/YYYY, hh:mm A';
+
+      if (data?.status?.includes('DELIVERED') || data?.status?.includes('CANCELLED')) {
+        return this.formatTime(data?.deliveredAt || data?.expectedDeliveryTime, format);
+      }
+
+      if (data?.status?.includes('PROGRESS')) {
+        const minutes = data.updatedTotalMinutes || Math.floor(data.ETAValue);
+        const deliveryDate = new Date(new Date(data.deliveryStarted).getTime() + minutes * 60000);
+        return this.formatTime(deliveryDate, format);
+      }
+      return this.formatTime(data?.expectedDeliveryTime || data?.deliveredAt, format) || '-';
+    },
     getLineProgress(index) {
       const totalSteps = this.data?.timeline?.length || 1;
       return (index / totalSteps) * 100;

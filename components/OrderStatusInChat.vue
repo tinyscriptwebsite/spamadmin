@@ -4,19 +4,11 @@
     <div v-else class="chat-order-infos pb-3 mb-3 border-bottom">
       <div class="order-status-bar d-flex justify-content-between">
         <p class="order-status-text-1">ETA: {{ formatTime(data?.expectedDeliveryTime) }}</p>
-        <!-- <p :class="{
-          'order-status-text-2': true,
-          'blue--text': data?.status?.includes('PENDING'),
-          'orange--text': data?.status?.includes('PROGRESS'),
-          'green--text': data?.status?.includes('DELIVERED'),
-          'red--text': data?.status?.includes('CANCELLED'),
-        }">
-          {{ data?.status?.replaceAll("_", " ") }}
-        </p> -->
       </div>
       <div class="progress rounded-4 mt-1" role="progressbar" aria-label="Driver Name 1" aria-valuenow="25"
         aria-valuemin="0" aria-valuemax="100" style="height: 8px">
-        <div v-if="data?.status?.includes('PENDING') || data?.status?.includes('RESCHEDULE')" class="progress-bar rounded-4" style="width: 0%"></div>
+        <div v-if="data?.status?.includes('PENDING') || data?.status?.includes('RESCHEDULE')"
+          class="progress-bar rounded-4" style="width: 0%"></div>
         <div v-else-if="data?.status?.includes('PROGRESS')" :class="['progress-bar', 'rounded-4', 'bg-orange-1']"
           :style="{ width: progressPercentage }"></div>
         <div v-else-if="data?.status?.includes('DELIVERED')" class="progress-bar rounded-4 bg-green-1"
@@ -85,7 +77,7 @@ export default {
   },
   computed: {
     progressWidth() {
-      const totalMinutes = Math.floor(data.ETAValue / 60);
+      const totalMinutes = data.updatedTotalMinutes || Math.floor(data.ETAValue);
       const remainingMinutes = data.remainingMinutes || 0;
       const elapsedMinutes = totalMinutes - remainingMinutes;
       // Avoid divide-by-zero

@@ -9,8 +9,8 @@
         <orders-point v-if="receivePoints" :id="id" :orderId="orderId" :client="client" :defaultQuery="dateFilter"
           :driver="driver" :postalCode="postalCode" :city="city" @points="afterReceiveNewPoints"
           @complete="afterCompleteDrawMarkersInMap" />
-        <map-header :driversList="driversList" :lastTotalMinutesMap="lastTotalMinutesMap" :orders="orders" :total="total" @update="activeFocus"
-          @open-map="showRouteOnMap" />
+        <map-header :driversList="driversList" :lastTotalMinutesMap="lastTotalMinutesMap" :orders="orders"
+          :total="total" @update="activeFocus" @open-map="showRouteOnMap" />
         <div class="map-holder-1-info-holder-2">
           <toggle-online-markers v-if="showDriver" :total="onlineTotal || 0" @toggle="toggleOnlineMarkers"
             :key="renderMarkerControllers + 'onm'" />
@@ -956,7 +956,8 @@ export default {
           order.ETAValue
         ) {
           // Initialize or get the last known total minutes from state
-          let totalMinutes = this.lastTotalMinutesMap[order.orderId] || Math.floor(order.ETAValue / 60);
+          this.lastTotalMinutesMap[order.orderId] = order.updatedTotalMinutes
+          let totalMinutes = this.lastTotalMinutesMap[order.orderId] || Math.floor(order.ETAValue);
           let remainingMinutes = order.remainingMinutes;
 
           // If remainingMinutes is invalid, use last known value
@@ -967,14 +968,8 @@ export default {
             this.lastRemainingMinutesMap[order.orderId] = remainingMinutes;
           }
 
-          // If remaining minutes exceed total minutes, update total minutes
-          if (remainingMinutes > totalMinutes) {
-            totalMinutes = remainingMinutes;
-          }
-
           // Store both values in state for next iteration
           this.lastRemainingMinutesMap[order.orderId] = remainingMinutes;
-          this.lastTotalMinutesMap[order.orderId] = totalMinutes;
           const elapsedMinutes = totalMinutes - remainingMinutes;
           progressPercentage = totalMinutes > 0
             ? Math.min(Math.max((elapsedMinutes / totalMinutes) * 100, 0), 100)
