@@ -1,5 +1,5 @@
-const isDev = true;
-// const isDev = false;
+// const isDev = true;
+const isDev = false;
 
 export default isDev ? "http://localhost:7010" : "https://api.spamadmin.cloud";
 
