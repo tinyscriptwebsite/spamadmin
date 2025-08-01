@@ -35,7 +35,13 @@
               </Timeline>
             </div>
             <div class="col-6 text-end">
-              <OrderAnalytics id="ao-pending" title="Pending Order" :data="this.pending" statusType="Pending At" />
+              <OrderAnalytics id="ao-pending" title="Pending Order" :data="this.pending"
+                :headers="['Order Id', 'Pending At', '	Amount']" :keys="{
+                  idKey: '_id',
+                  firstKey: 'orderId',
+                  secondKey: 'updatedAt',
+                  thirdKey: 'orderAmount'
+                }" />
             </div>
           </div>
         </div>
@@ -64,7 +70,13 @@
               </Timeline>
             </div>
             <div class="col-6 text-end">
-              <OrderAnalytics id="ao-pending" title="Pending Delay" :data="this.delay" statusType="Pending At" />
+              <OrderAnalytics id="ao-pending" title="Pending Delay" :data="this.delay"
+                :headers="['Order Id', 'Pending At', '	Amount']" :keys="{
+                  idKey: '_id',
+                  firstKey: 'orderId',
+                  secondKey: 'updatedAt',
+                  thirdKey: 'orderAmount'
+                }" />
             </div>
           </div>
         </div>
@@ -94,7 +106,12 @@
             </div>
             <div class="col-6 text-end">
               <OrderAnalytics id="ao-pending" title="Pending Collection" :data="this.collection"
-                statusType="Pending At" />
+                :headers="['Order Id', 'Pending At', '	Amount']" :keys="{
+                  idKey: '_id',
+                  firstKey: 'orderId',
+                  secondKey: 'updatedAt',
+                  thirdKey: 'orderAmount'
+                }" />
             </div>
           </div>
         </div>
@@ -123,7 +140,13 @@
               </Timeline>
             </div>
             <div class="col-6 text-end">
-              <OrderAnalytics id="ao-pending" title="Pending Roll-Over" :data="this.rollOver" statusType="Pending At" />
+              <OrderAnalytics id="ao-pending" title="Pending Roll-Over" :data="this.rollOver"
+                :headers="['Order Id', 'Pending At', '	Amount']" :keys="{
+                  idKey: '_id',
+                  firstKey: 'orderId',
+                  secondKey: 'updatedAt',
+                  thirdKey: 'orderAmount'
+                }" />
             </div>
           </div>
         </div>
@@ -443,7 +466,7 @@ export default {
   },
   computed: {
     pending() {
-      return this.allList.filter(order => EOrderStatus.PENDING_ORDER === order.status);
+      return this.allList.filter(order => EOrderStatus.PENDING_ORDER === order.status || EOrderStatus.RESCHEDULE === order.status);
     },
     delay() {
       return this.allList.filter(order => EOrderStatus.PENDING_DELAY === order.status);
@@ -520,7 +543,8 @@ export default {
               return createdAt >= previousStart && createdAt <= previousEnd;
             });
 
-            const pending = filterByStatuse([EOrderStatus.PENDING_ORDER], this.list);
+            const pending = filterByStatuse([EOrderStatus.PENDING_ORDER || EOrderStatus.RESCHEDULE], this.list);
+            console.log('pending', pending)
             const delay = filterByStatuse([EOrderStatus.PENDING_DELAY], this.list);
             const collection = filterByStatuse([EOrderStatus.PENDING_COLLECTION], this.list);
             const rollOver = filterByStatuse([EOrderStatus.PENDING_ROLL_OVER], this.list);

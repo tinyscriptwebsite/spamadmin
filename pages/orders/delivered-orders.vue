@@ -35,7 +35,13 @@
               </Timeline>
             </div>
             <div class="col-6 text-end">
-              <OrderAnalytics id="ao-pending" title="Delivered On-time" :data="this.delivered" />
+              <OrderAnalytics id="ao-pending" title="Delivered On-time" :data="this.delivered"
+                :headers="['Order Id', 'Delivered At', 'Amount']" :keys="{
+                  idKey: '_id',
+                  firstKey: 'orderId',
+                  secondKey: 'updatedAt',
+                  thirdKey: 'receivedAmount'
+                }" />
             </div>
           </div>
         </div>
@@ -64,7 +70,13 @@
               </Timeline>
             </div>
             <div class="col-6 text-end">
-              <OrderAnalytics id="ao-pending" title="Delivered Delay" :data="this.delay" />
+              <OrderAnalytics id="ao-pending" title="Delivered Delay" :data="this.delay"
+                :headers="['Order Id', 'Delivered At', 'Amount']" :keys="{
+                  idKey: '_id',
+                  firstKey: 'orderId',
+                  secondKey: 'updatedAt',
+                  thirdKey: 'receivedAmount'
+                }" />
             </div>
           </div>
         </div>
@@ -93,7 +105,13 @@
               </Timeline>
             </div>
             <div class="col-6 text-end">
-              <OrderAnalytics id="ao-pending" title="Delivered Roll-Over" :data="this.rollOver" />
+              <OrderAnalytics id="ao-pending" title="Delivered Roll-Over" :data="this.rollOver"
+                :headers="['Order Id', 'Delivered At', 'Amount']" :keys="{
+                  idKey: '_id',
+                  firstKey: 'orderId',
+                  secondKey: 'updatedAt',
+                  thirdKey: 'receivedAmount'
+                }" />
             </div>
           </div>
         </div>
@@ -112,8 +130,7 @@
           </div>
           <v-data-table ref="dataTable" :headers="headers" multi-sort :page.sync="page" hide-default-footer
             :items="list" :items-per-page="10" :mobile-breakpoint="0" class="elevation-0" :search="search"
-            :loading="loading" item-key="_id" show-expand single-expand 
-            @page-count="pageCount = $event">
+            :loading="loading" item-key="_id" show-expand single-expand @page-count="pageCount = $event">
             <template #[`item.status`]="{ item }">
               <span :class="{
                 'badge badge-red-1': item.status.includes('CANCELLED'),
