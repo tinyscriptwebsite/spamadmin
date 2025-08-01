@@ -71,8 +71,18 @@
             </span>
           </p>
           <p class="pd-text-1">{{ item.address }}</p>
-          <p class="pd-text-2">ETA: {{ formatTime(item.expectedDeliveryTime || item.updatedAt, "MM/DD/YYYY, hh:mm A")
-            || "-" }}</p>
+          <p class="pd-text-2">
+            ETA:
+            {{
+              item.expectedDeliveryTime
+                ? formatTime(item.expectedDeliveryTime, "MM/DD/YYYY, hh:mm A")
+                : formatTime(item.updatedAt, "MM/DD/YYYY, hh:mm A")
+            }}
+            <span class="pd-text-2" v-if="item.status === 'RESCHEDULE' && item.deliveryDate">
+              (Rescheduled: {{ formatTime(item.deliveryDate, "hh:mm A") }})
+            </span>
+          </p>
+
         </div>
       </v-card>
       <!-- <chat-with-person :orderId="item._id" /> -->
@@ -162,15 +172,16 @@ export default {
             });
 
             const progressOrders = sortedByStatus.filter(item => item.status.includes('PROGRESS'));
-            const pendingAndRescheduleOrders = sortedByStatus.filter(item => item.status.includes('PENDING') || item.status.includes('RESCHEDULE'));
+            const pendingAndRescheduleOrders = sortedByStatus.filter(item => item.status.includes('PENDING') || item.status === "RESCHEDULE");
+            const RescheduleRequestOrders = sortedByStatus.filter(item => item.status === "RESCHEDULE_REQUEST");
             const deliveredAndCancelledOrders = sortedByStatus.filter(item => item.status.includes('DELIVERED') || item.status.includes('CANCELLED'));
             const pendingAndRescheduleOrdersSortedAccordingToEta = pendingAndRescheduleOrders.sort((a, b) => a.ETAValue - b.ETAValue);
             this.items = [
               ...progressOrders,
               ...pendingAndRescheduleOrdersSortedAccordingToEta,
+              ...RescheduleRequestOrders,
               ...deliveredAndCancelledOrders
             ];
-
             this.$emit("update", this.items);
           } else if (response.data.message)
             this.$root.Notification.error(response.data.message);
