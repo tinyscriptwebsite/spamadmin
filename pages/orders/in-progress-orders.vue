@@ -36,7 +36,12 @@
             </div>
             <div class="col-6 text-end">
               <OrderAnalytics id="ao-pending" title="Order In-Progress" :data="this.inProgress"
-                statusType="In Progress At" />
+                :headers="['Order Id', 'In Progress At', '	Amount']" :keys="{
+                  idKey: '_id',
+                  firstKey: 'orderId',
+                  secondKey: 'updatedAt',
+                  thirdKey: 'orderAmount'
+                }" />
             </div>
           </div>
         </div>
@@ -67,7 +72,12 @@
             </div>
             <div class="col-6 text-end">
               <OrderAnalytics id="ao-pending" title="In-Progress Delay" :data="this.delay"
-                statusType="In Progress At" />
+                :headers="['Order Id', 'In Progress At', '	Amount']" :keys="{
+                  idKey: '_id',
+                  firstKey: 'orderId',
+                  secondKey: 'updatedAt',
+                  thirdKey: 'orderAmount'
+                }" />
             </div>
           </div>
         </div>
@@ -97,7 +107,12 @@
             </div>
             <div class="col-6 text-end">
               <OrderAnalytics id="ao-pending" title="In-Progress Collection" :data="this.collection"
-                statusType="In Progress At" />
+                :headers="['Order Id', 'In Progress At', '	Amount']" :keys="{
+                  idKey: '_id',
+                  firstKey: 'orderId',
+                  secondKey: 'updatedAt',
+                  thirdKey: 'orderAmount'
+                }" />
             </div>
           </div>
         </div>
@@ -127,7 +142,12 @@
             </div>
             <div class="col-6 text-end">
               <OrderAnalytics id="ao-pending" title="In-Progress Roll-Over" :data="this.rollOver"
-                statusType="In Progress At" />
+                :headers="['Order Id', 'In Progress At', '	Amount']" :keys="{
+                  idKey: '_id',
+                  firstKey: 'orderId',
+                  secondKey: 'updatedAt',
+                  thirdKey: 'orderAmount'
+                }" />
             </div>
           </div>
         </div>

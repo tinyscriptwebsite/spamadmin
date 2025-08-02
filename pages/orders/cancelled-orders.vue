@@ -36,7 +36,12 @@
             </div>
             <div class="col-6 text-end">
               <OrderAnalytics id="ao-pending" title="Cancelled by Client" :data="this.client"
-                statusType="Cancelled At" />
+                :headers="['Order Id', 'Cancelled At', 'Amount']" :keys="{
+                  idKey: '_id',
+                  firstKey: 'orderId',
+                  secondKey: 'updatedAt',
+                  thirdKey: 'orderAmount'
+                }" />
             </div>
           </div>
         </div>
@@ -66,7 +71,12 @@
             </div>
             <div class="col-6 text-end">
               <OrderAnalytics id="ao-pending" title="Cancelled by Driver" :data="this.driver"
-                statusType="Cancelled At" />
+                :headers="['Order Id', 'Cancelled At', 'Amount']" :keys="{
+                  idKey: '_id',
+                  firstKey: 'orderId',
+                  secondKey: 'updatedAt',
+                  thirdKey: 'orderAmount'
+                }" />
             </div>
           </div>
         </div>
@@ -96,7 +106,12 @@
             </div>
             <div class="col-6 text-end">
               <OrderAnalytics id="ao-pending" title="Cancelled by Dispatcher" :data="this.dispatcher"
-                statusType="Cancelled At" />
+                :headers="['Order Id', 'Cancelled At', 'Amount']" :keys="{
+                  idKey: '_id',
+                  firstKey: 'orderId',
+                  secondKey: 'updatedAt',
+                  thirdKey: 'orderAmount'
+                }" />
             </div>
           </div>
         </div>
@@ -126,7 +141,12 @@
             </div>
             <div class="col-6 text-end">
               <OrderAnalytics id="ao-pending" title="Cancelled by system" :data="this.system"
-                statusType="Cancelled At" />
+                :headers="['Order Id', 'Cancelled At', 'Amount']" :keys="{
+                  idKey: '_id',
+                  firstKey: 'orderId',
+                  secondKey: 'updatedAt',
+                  thirdKey: 'orderAmount'
+                }" />
             </div>
           </div>
         </div>
