@@ -466,7 +466,7 @@ export default {
   },
   computed: {
     pending() {
-      const statuses = [EOrderStatus.PENDING_ORDER, EOrderStatus.RESCHEDULE];
+      const statuses = [EOrderStatus.PENDING_ORDER];
       return this.allList.filter(order => statuses.includes(order.status));
     },
     delay() {
@@ -476,7 +476,8 @@ export default {
       return this.allList.filter(order => EOrderStatus.PENDING_COLLECTION === order.status);
     },
     rollOver() {
-      return this.allList.filter(order => EOrderStatus.PENDING_ROLL_OVER === order.status);
+      const statuses = [EOrderStatus.PENDING_ROLL_OVER, EOrderStatus.RESCHEDULE, EOrderStatus.RESCHEDULE_REQUEST];
+      return this.allList.filter(order => statuses.includes(order.status));
     },
   },
   methods: {
@@ -530,6 +531,7 @@ export default {
               const createdAt = new Date(order.createdAt);
               return createdAt >= originalStart && createdAt <= originalEnd;
             });
+            console.log(">>", this.list);
             // Filter data for the previous same-sized range
             const previousStart = new Date(originalStart);
             previousStart.setDate(originalStart.getDate() - (originalEnd - originalStart) / (1000 * 60 * 60 * 24));
@@ -544,10 +546,10 @@ export default {
               return createdAt >= previousStart && createdAt <= previousEnd;
             });
 
-            const pending = filterByStatuse([EOrderStatus.PENDING_ORDER, EOrderStatus.RESCHEDULE], this.list);
+            const pending = filterByStatuse([EOrderStatus.PENDING_ORDER], this.list);
             const delay = filterByStatuse([EOrderStatus.PENDING_DELAY], this.list);
             const collection = filterByStatuse([EOrderStatus.PENDING_COLLECTION], this.list);
-            const rollOver = filterByStatuse([EOrderStatus.PENDING_ROLL_OVER], this.list);
+            const rollOver = filterByStatuse([EOrderStatus.PENDING_ROLL_OVER, EOrderStatus.RESCHEDULE, EOrderStatus.RESCHEDULE_REQUEST], this.list);
 
             const dateWisePending = groupArrayByDate(pending)
             const dateWiseDelay = groupArrayByDate(delay)
