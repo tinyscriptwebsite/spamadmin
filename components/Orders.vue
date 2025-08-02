@@ -78,7 +78,7 @@
                 ? formatTime(item.expectedDeliveryTime, "MM/DD/YYYY, hh:mm A")
                 : formatTime(item.updatedAt, "MM/DD/YYYY, hh:mm A")
             }}
-            <span class="pd-text-2" v-if="item.status === 'RESCHEDULE' && item.deliveryDate">
+            <span class="pd-text-2" v-if="item.isScheduled === true && item.deliveryDate">
               (Rescheduled: {{ formatTime(item.deliveryDate, "hh:mm A") }})
             </span>
           </p>
@@ -170,10 +170,10 @@ export default {
             const sortedByStatus = response.data.data.sort((a, b) => {
               return getPriority(a.status) - getPriority(b.status);
             });
-            console.log(">>", sortedByStatus)
+
             const progressOrders = sortedByStatus.filter(item => item.status.includes('PROGRESS'));
-            const pendingAndRescheduleOrders = sortedByStatus.filter(item => item.status.includes('PENDING') || item.isScheduled === true);
-            const RescheduleRequestOrders = sortedByStatus.filter(item => item.isScheduled === true);
+            const pendingAndRescheduleOrders = sortedByStatus.filter(item => item.status.includes('PENDING') || item.status === "RESCHEDULE");
+            const RescheduleRequestOrders = sortedByStatus.filter(item => item.status === "RESCHEDULE_REQUEST");
             const deliveredAndCancelledOrders = sortedByStatus.filter(item => item.status.includes('DELIVERED') || item.status.includes('CANCELLED'));
             const pendingAndRescheduleOrdersSortedAccordingToEta = pendingAndRescheduleOrders.sort((a, b) => a.ETAValue - b.ETAValue);
             this.items = [
