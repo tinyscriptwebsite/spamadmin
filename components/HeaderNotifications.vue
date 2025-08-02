@@ -34,7 +34,14 @@
               </div>
               <div class="noti-item-middle-body mt-1">
                 <p class="nimh-text-3">
-                  {{ item.description }}
+                  <v-tooltip top>
+                    <template v-slot:activator="{ on, attrs }">
+                      <span style="max-width: 100px" v-bind="attrs" v-on="on">
+                        {{ item.description }}
+                      </span>
+                    </template>
+                    <span>{{ item.description }}</span>
+                  </v-tooltip>
                 </p>
               </div>
             </div>

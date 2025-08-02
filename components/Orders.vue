@@ -66,7 +66,7 @@
             #{{ item.orderId }} {{ item.status?.replaceAll("_", " ") + " " +
               (item?.status.includes("ROLL_OVER") ?
                 "(Late Deliveries)" : "") }}
-            <span v-if="isDelayed(item.status)">
+            <span v-if="isDelayed(item.status) && formatDelay(item)">
               (Late by {{ formatDelay(item) }})
             </span>
           </p>
