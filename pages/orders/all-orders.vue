@@ -157,7 +157,7 @@
                 :headers="['Order Id', 'Delivered At', 'Amount']" :keys="{
                   idKey: '_id',
                   firstKey: 'orderId',
-                  secondKey: 'updatedAt',
+                  secondKey: 'deliveredAt',
                   thirdKey: 'receivedAmount'
                 }" />
             </div>
@@ -631,7 +631,7 @@ export default {
       return this.allList.filter(order => deliveredStatuses.includes(order.status));
     },
     pending() {
-      return this.allList.filter(order => pendingStatuses.includes(order.status));
+      return this.allList.filter(order => pendingStatuses.includes(order.status) || order.status.includes('RESCHEDULE'));
     },
     inProgress() {
       return this.allList.filter(order => inProgressStatuses.includes(order.status));
@@ -735,8 +735,8 @@ export default {
             originalStart.setHours(0, 0, 0, 0);
             originalEnd.setHours(23, 59, 59, 999);
             this.list = this.allList.filter(order => {
-              const createdAt = new Date(order.createdAt);
-              return createdAt >= originalStart && createdAt <= originalEnd;
+              const conditionDate = order.status.includes("RESCHEDULE") ? new Date(order.deliveryDate) : order.status.includes("DELIVERED") ? new Date(order.deliveredAt) : new Date(order.createdAt);
+              return conditionDate >= originalStart && conditionDate <= originalEnd;
             }).sort((a, b) => {
               return getPriority(a.status) - getPriority(b.status);
             });
@@ -751,8 +751,8 @@ export default {
             previousEnd.setHours(23, 59, 59, 999);
 
             const previousPeriodOrders = this.allList.filter(order => {
-              const createdAt = new Date(order.createdAt);
-              return createdAt >= previousStart && createdAt <= previousEnd;
+              const conditionDate = order.status.includes("RESCHEDULE") ? new Date(order.order.deliveryDate) : order.status.includes("DELIVERED") ? new Date(order.deliveredAt) : new Date(order.createdAt);
+              return conditionDate >= previousStart && conditionDate <= previousEnd;
             });
 
             const orderqty = sumByKey("orderQuantity", this.list)
@@ -812,7 +812,7 @@ export default {
                 delay: filterByStatuse([EOrderStatus.PENDING_DELAY], pendingList).length,
                 rollOver: filterByStatuse([EOrderStatus.PENDING_ROLL_OVER], pendingList).length,
                 collection: filterByStatuse([EOrderStatus.PENDING_COLLECTION], pendingList).length,
-                reschedule: filterByStatuse([EOrderStatus.RESCHEDULE], this.list).length,
+                reschedule: filterByStatuse([EOrderStatus.RESCHEDULE, EOrderStatus.RESCHEDULE_REQUEST], this.list).length,
                 growth: pendingGrowth
               },
               inProgress: {

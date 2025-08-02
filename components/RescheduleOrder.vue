@@ -95,8 +95,13 @@ export default {
             const rescheduleTime = this.orderData?.rescheduleTime;
             if (rescheduleTime) {
                 const dt = new Date(rescheduleTime);
-                this.date = dt.toISOString().slice(0, 10);
-                this.time = dt.toTimeString().slice(0, 5);
+                this.date = dt.getFullYear() + "-" +
+                    String(dt.getMonth() + 1).padStart(2, '0') + "-" +
+                    String(dt.getDate()).padStart(2, '0');
+
+                // Get time in IST (local) as HH:MM
+                this.time = String(dt.getHours()).padStart(2, '0') + ":" +
+                    String(dt.getMinutes()).padStart(2, '0');
             }
         },
         allowedHours(hour) {
