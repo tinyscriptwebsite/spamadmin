@@ -43,7 +43,7 @@
                   <a @click="openChat(data)" class="me-1 d-inline-block" title="Chat with Driver"><img
                       src="/images/chat-icon.svg" alt="complaint" width="24" height="24" class="mw-100 h-auto" /></a>
                   <complaint @update="afterEditOrder" :defaultQuery="`?order=${data?._id}`" />
-                  <div v-if="data?.status.includes('PENDING')">
+                  <div v-if="data?.status.includes('PENDING') || data?.status.includes('RESCHEDULE')">
                     <edit-order :orderData="data" @update="afterEditOrder" />
                   </div>
                 </div>
@@ -453,7 +453,7 @@ export default {
         const deliveryDate = new Date(new Date(data.deliveryStarted).getTime() + minutes * 60000);
         return formatTime(deliveryDate, format);
       }
-      return formatTime(data?.expectedDeliveryTime || data?.deliveredAt, format) || '-';
+      return `${formatTime(data?.expectedDeliveryTime || data?.updatedAt, format)} ${data?.status === "RESCHEDULE" && "(Rescheduled: " + formatTime(data?.deliveryDate) + ")" || ''}` || this.formatTime(data?.expectedDeliveryTime || data?.updatedAt, format) || '-';
     },
     openChat(payload) {
       this.$emit('open-chat', payload)

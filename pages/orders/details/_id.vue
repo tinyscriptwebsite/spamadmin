@@ -459,7 +459,7 @@ export default {
         const deliveryDate = new Date(new Date(data.deliveryStarted).getTime() + minutes * 60000);
         return this.formatTime(deliveryDate, format);
       }
-      return this.formatTime(data?.expectedDeliveryTime || data?.deliveredAt, format) || '-';
+      return `${formatTime(data?.expectedDeliveryTime || data?.updatedAt, format)} ${data?.status === "RESCHEDULE" && "(Rescheduled: " + formatTime(data?.deliveryDate) + ")" || ''}` || this.formatTime(data?.expectedDeliveryTime || data?.updatedAt, format) || '-';
     },
     getLineProgress(index) {
       const totalSteps = this.data?.timeline?.length || 1;
