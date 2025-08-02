@@ -981,7 +981,7 @@ export default {
           const remaining = this.lastRemainingMinutesMap[order.orderId] || 1;
           content = `${remaining} minutes left`;
         } else if (order.status.includes("DELIVERED")) {
-          content = this.formatTime(order.deliveryStarted);
+          content = this.formatTime(order.deliveredAt);
         }
 
         if (order?.status?.includes("DELIVERED")) {
