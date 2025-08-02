@@ -466,7 +466,8 @@ export default {
   },
   computed: {
     pending() {
-      return this.allList.filter(order => EOrderStatus.PENDING_ORDER === order.status || EOrderStatus.RESCHEDULE === order.status);
+      const statuses = [EOrderStatus.PENDING_ORDER, EOrderStatus.RESCHEDULE];
+      return this.allList.filter(order => statuses.includes(order.status));
     },
     delay() {
       return this.allList.filter(order => EOrderStatus.PENDING_DELAY === order.status);
@@ -543,8 +544,7 @@ export default {
               return createdAt >= previousStart && createdAt <= previousEnd;
             });
 
-            const pending = filterByStatuse([EOrderStatus.PENDING_ORDER || EOrderStatus.RESCHEDULE], this.list);
-            console.log('pending', pending)
+            const pending = filterByStatuse([EOrderStatus.PENDING_ORDER, EOrderStatus.RESCHEDULE], this.list);
             const delay = filterByStatuse([EOrderStatus.PENDING_DELAY], this.list);
             const collection = filterByStatuse([EOrderStatus.PENDING_COLLECTION], this.list);
             const rollOver = filterByStatuse([EOrderStatus.PENDING_ROLL_OVER], this.list);
@@ -554,7 +554,7 @@ export default {
             const dateWiseCollection = groupArrayByDate(collection)
             const dateWiseRollOver = groupArrayByDate(rollOver)
 
-            const prepending = filterByStatuse([EOrderStatus.PENDING_ORDER], previousPeriodOrders).length;
+            const prepending = filterByStatuse([EOrderStatus.PENDING_ORDER, EOrderStatus.RESCHEDULE], previousPeriodOrders).length;
             const predelay = filterByStatuse([EOrderStatus.PENDING_DELAY], previousPeriodOrders).length;
             const precollection = filterByStatuse([EOrderStatus.PENDING_COLLECTION], previousPeriodOrders).length;
             const prerollOver = filterByStatuse([EOrderStatus.PENDING_ROLL_OVER], previousPeriodOrders).length;
