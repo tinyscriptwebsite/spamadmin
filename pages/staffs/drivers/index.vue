@@ -100,7 +100,7 @@
                 @click="openTimeline('Product Quantity', state.totalProductQuantity?.value, state.totalProductQuantity?.timeline)">View</a>
             </div>
             <div class="col-6 text-end">
-              <ReusableAnalytics title="Product Quantity" :data="analytics" calcKey="orderQuantity" />
+              <ReusableAnalytics title="Product Quantity" :data="analytics" calcKey="productSold" />
             </div>
           </div>
         </div>
@@ -253,6 +253,7 @@ import ReusableAnalytics from '~/components/ReusableAnalytics.vue';
 import TabsTimeline from '~/components/TabsTimeline.vue';
 import Timeline from '~/components/Timeline.vue';
 import Timeline2 from '~/components/Timeline2.vue';
+import { EOrderStatus } from '~/utils/tyeps';
 import { calculateGrowth, deliveredStatuses, filterByStatuse, productName, groupArrayByDate, growthColor, formatWeight } from '~/utils/utils';
 
 export default {
@@ -533,17 +534,25 @@ export default {
 
           const Receivable = filterByStatuse(deliveredStatuses, orders);
           const orderDeliverd = filterByStatuse(deliveredStatuses, orders);
-          this.analytics = Receivable
+          this.analytics = orderDeliverd.map(item => {
+            return {
+              ...item,
+              productSold: item?.product.reduce((total, prd) => total + (prd?.soldQuantity || 0), 0),
+            };
+          });
           const Salary = sumByKey('salary', customers);
           const ReceivableAmount = sumByKey('receivedAmount', Receivable);
-          const ProductQuantity = sumByKey('orderQuantity', orders);
+          const ProductQuantity = orderDeliverd.reduce((total, order) => {
+            const orderTotal = order.product.reduce((ttl, prd) => ttl + (prd?.soldQuantity || 0), 0);
+            return total + orderTotal;
+          }, 0);
           const unpaidCollection = sumByKey('unpaidCollection', orders);
           const reciveCollection = sumByKey('paidCollection', orders);
           const totalRecivecollection = unpaidCollection + reciveCollection
 
           const rollOverOrders = this.orderlist.filter(
-            (order) => order.rollOver
-          )
+            (order) => order.rollOver || order.status.includes(EOrderStatus.RESCHEDULE
+            ))
 
           const rollOverAmount = rollOverOrders.reduce(
             (total, order) => total + order.orderAmount,
@@ -554,7 +563,10 @@ export default {
 
           const prevTotalSalary = sumByKey('salary', previousPeriodCustomers);
           const prevReceivable = sumByKey('receivedAmount', prevReceivableList);
-          const prevtotalProductQuantity = sumByKey('orderQuantity', previousPeriodOrders);
+          const prevtotalProductQuantity = prevOrderDeliverdList.reduce((total, order) => {
+            const orderTotal = order.product.reduce((ttl, prd) => ttl + (prd?.soldQuantity || 0), 0);
+            return total + orderTotal;
+          }, 0);
 
           const SalaryGrowth = calculateGrowth(Salary, prevTotalSalary);
           const OrderDeliverdGrowth = calculateGrowth(orderDeliverd.length, prevOrderDeliverdList.length);
@@ -565,7 +577,7 @@ export default {
           const dateWiseToalOrdersDeliverd = groupArrayByDate(orderDeliverd);
           const filterRecieveAmount = filterByStatuse(deliveredStatuses, this.orderlist);
           const dateWiseOrdersTotalRecieveAmount = groupArrayByDate(filterRecieveAmount);
-          const dateWiseOrdersProductQuantity = groupArrayByDate(this.orderlist);
+          const dateWiseOrdersProductQuantity = groupArrayByDate(this.analytics);
           const dateWiseUnpaidCollection = groupArrayByDate(this.orderlist);
           const dateWiseRecieveCollection = groupArrayByDate(this.orderlist);
           const dateWiseRollOver = groupArrayByDate(this.orderlist);
@@ -654,8 +666,8 @@ export default {
               growth: ProductQuantityGrowth,
               timeline: dateWiseOrdersProductQuantity.map((dateWiseOrder) => {
                 return {
-                  first: dateWiseOrder.date, second: `${formatWeight(dateWiseOrder.orders.reduce((total, order) => total + order.orderQuantity, 0))}`,
-                  details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${productName(order.product)} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName}`, second: `${formatWeight(order.orderQuantity)}` } })
+                  first: dateWiseOrder.date, second: `${formatWeight(dateWiseOrder.orders.reduce((total, order) => total + order.productSold, 0) || 0)}`,
+                  details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${productName(order.product)} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName}`, second: `${formatWeight(order.product.reduce((total, prd) => total + prd.soldQuantity, 0))}` } })
                 }
               }
               )
@@ -702,9 +714,9 @@ export default {
             TotalRollOver: {
               value: rollOverAmount,
               timeline: dateWiseRollOver.map((dateWiseOrder) => {
-                dateWiseOrder.orders = dateWiseOrder.orders.filter((order) => order.rollOver)
+                dateWiseOrder.orders = dateWiseOrder.orders.filter((order) => order.rollOver || order.status.includes(EOrderStatus.RESCHEDULE));
                 return {
-                  first: dateWiseOrder.date, second: `${dateWiseOrder.orders.reduce((total, order) => total + order.orderQuantity, 0)}kg`, details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${productName(order.product)} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${order.orderQuantity}kg` } })
+                  first: dateWiseOrder.date, second: `${formatWeight(dateWiseOrder.orders.reduce((total, order) => total + order.orderQuantity, 0))}`, details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${productName(order.product)} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${formatWeight(order.orderQuantity)}` } })
                 }
               }
               )

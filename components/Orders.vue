@@ -78,7 +78,7 @@
                 ? formatTime(item.expectedDeliveryTime, "MM/DD/YYYY, hh:mm A")
                 : formatTime(item.updatedAt, "MM/DD/YYYY, hh:mm A")
             }}
-            <span class="pd-text-2" v-if="item.status === 'RESCHEDULE' && item.deliveryDate">
+            <span class="pd-text-2" v-if="item.isScheduled === true && item.deliveryDate">
               (Rescheduled: {{ formatTime(item.deliveryDate, "hh:mm A") }})
             </span>
           </p>

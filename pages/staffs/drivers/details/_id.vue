@@ -191,7 +191,7 @@
                   @click="openTimeline('Product Sold', state.productSold?.value, state.productSold?.timeline)">View</a>
               </div>
               <div class="col-6 text-end">
-                <ReusableAnalytics title="Product Sold" :data="orderlist" calcKey="orderQuantity" />
+                <ReusableAnalytics title="Product Sold" :data="orderDeliverdList" calcKey="productSold" />
               </div>
             </div>
           </div>
@@ -482,6 +482,7 @@ import NotifyDriver from "~/components/NotifyDriver.vue";
 import ReusableAnalytics from "~/components/ReusableAnalytics.vue";
 import Timeline2 from "~/components/Timeline2.vue";
 import UnSuspension from "~/components/UnSuspension.vue";
+import { EOrderStatus } from "~/utils/tyeps";
 import { calculateGrowth, cancelledStatuses, deliveredStatuses, filterByStatuse, fixed4Quantity, groupArrayByDate, growthColor, inProgressStatuses, pendingStatuses, sumByKey, productName, formatWeight } from "~/utils/utils";
 
 export default {
@@ -642,6 +643,7 @@ export default {
         },
       },
       receivablelist: [],
+      orderDeliverdList: [],
       orderlist: [],
       orderAlllist: [],
       customerAllList: [],
@@ -748,6 +750,12 @@ export default {
       const ReceivableStatus = filterByStatuse([...pendingStatuses, ...inProgressStatuses], currentOrders || []);
       this.receivablelist = ReceivableStatus;
       const orderDeliverd = filterByStatuse(deliveredStatuses, currentOrders);
+      this.orderDeliverdList = orderDeliverd.map(item => {
+        return {
+          ...item,
+          productSold: item?.product.reduce((total, prd) => total + (prd?.soldQuantity || 0), 0),
+        };
+      });
       const Receivable = sumByKey("orderAmount", ReceivableStatus)
       const Deliveries = orderDeliverd.filter((order) => order.status.includes("DELIVERED")).length
       const unpaidCollection = sumByKey("unpaidCollection", currentOrders)
@@ -761,7 +769,7 @@ export default {
       const dayDifference = Math.floor((endDate - startDate) / (1000 * 60 * 60 * 24)) + 1;
       const avgDeliveriesPerDay = Deliveries / dayDifference;
 
-      const updatedOrders = currentOrders.map(item => {
+      const updatedOrders = orderDeliverd.map(item => {
         const isDelivered = item?.status?.includes("DELIVERED");
         return {
           ...item,
@@ -771,7 +779,7 @@ export default {
           AvgDeliveries: isDelivered / dayDifference
         };
       });
-      const productSold = currentOrders.reduce((total, order) => {
+      const productSold = orderDeliverd.reduce((total, order) => {
         const orderTotal = order.product.reduce((ttl, prd) => ttl + (prd?.soldQuantity || 0), 0);
         return total + orderTotal;
       }, 0);
@@ -780,7 +788,7 @@ export default {
       const inProgress = filterByStatuse(inProgressStatuses, currentOrders).length;
       const cancle = filterByStatuse(cancelledStatuses, currentOrders).length;
       const rollOverOrders = currentOrders.filter(
-        (order) => order.rollOver
+        (order) => order.rollOver || order.status.includes("RESCHEDULE")
 
       )
       const rollOverAmount = rollOverOrders.reduce(
@@ -795,7 +803,7 @@ export default {
       const preUnpaidCollection = sumByKey("unpaidCollection", previousOrders)
       const prePaidCollection = sumByKey("paidCollection", previousOrders)
       const preRecieveCollection = preUnpaidCollection + prePaidCollection
-      const preProductSold = previousOrders.reduce(
+      const preProductSold = preOrderDeliverd.reduce(
         (total, order) => total + order.product?.soldQuantity,
         0
       )
@@ -823,7 +831,7 @@ export default {
       const dateWiseDeliverd = groupArrayByDate(orders);
       const dateWiseRecievbleAmount = groupArrayByDate(ReceivableStatus);
       const dateWiseUnpaidCollection = groupArrayByDate(orders);
-      const dateWiseProductSold = groupArrayByDate(updatedOrders);
+      const dateWiseProductSold = groupArrayByDate(this.orderDeliverdList);
       const dateWisRecieveCollection = groupArrayByDate(updatedOrders);
       const dateWisePending = filterByStatuse(pendingStatuses, currentOrders);
       const dateWisePendingOrders = groupArrayByDate(dateWisePending);
@@ -831,24 +839,8 @@ export default {
       const dateWiseInProgressOrders = groupArrayByDate(dateWiseInProgress);
       const dateWiseCancle = filterByStatuse(cancelledStatuses, currentOrders);
       const dateWiseCancleOrders = groupArrayByDate(dateWiseCancle);
-      const dateWiseRollOver = groupArrayByDate(currentOrders);
+      const datewiseRollOver = groupArrayByDate(currentOrders);
 
-      function parseFormattedTime(timeStr) {
-        const regex = /(\d+)([dhm])/g;
-        let match;
-        let totalMinutes = 0;
-
-        while ((match = regex.exec(timeStr)) !== null) {
-          const value = parseInt(match[1]);
-          const unit = match[2];
-
-          if (unit === 'd') totalMinutes += value * 24 * 60;
-          if (unit === 'h') totalMinutes += value * 60;
-          if (unit === 'm') totalMinutes += value;
-        }
-
-        return totalMinutes;
-      }
       const formatTime = (totalMinutes) => {
         const days = Math.floor(totalMinutes / (24 * 60));
         const hours = Math.floor((totalMinutes % (24 * 60)) / 60);
@@ -1011,8 +1003,8 @@ export default {
         },
         rollOver: {
           value: rollOverAmount,
-          timeline: dateWiseRollOver.map((dateWiseOrder) => {
-            dateWiseOrder.orders = dateWiseOrder.orders.filter((order) => order.rollOver)
+          timeline: datewiseRollOver.map((dateWiseOrder) => {
+            dateWiseOrder.orders = dateWiseOrder.orders.filter((order) => order.rollOver || order.status.includes(EOrderStatus.RESCHEDULE));
             return {
               first: dateWiseOrder.date, second: `$${dateWiseOrder.orders.reduce((total, order) => total + order.orderAmount, 0)}`, details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${productName(order.product)} - at ${moment(order.createdAt).format("hh:mma")}`, second: `$${order.orderAmount}` } })
             }

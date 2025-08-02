@@ -361,7 +361,7 @@ export default {
         const deliveryDate = new Date(new Date(data.deliveryStarted).getTime() + minutes * 60000);
         return this.formatTime(deliveryDate, format);
       }
-      return `${formatTime(data?.expectedDeliveryTime || data?.updatedAt, format)} ${data?.status === "RESCHEDULE" && "(Rescheduled: " + formatTime(data?.deliveryDate) + ")" || ''}` || this.formatTime(data?.expectedDeliveryTime || data?.updatedAt, format) || '-';
+      return `${formatTime(data?.expectedDeliveryTime || data?.updatedAt, format)} ${data?.isScheduled === true && "(Rescheduled: " + formatTime(data?.deliveryDate) + ")" || ''}` || this.formatTime(data?.expectedDeliveryTime || data?.updatedAt, format) || '-';
     },
     progressPercentage(order) {
       if (
