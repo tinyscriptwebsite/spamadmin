@@ -170,10 +170,10 @@ export default {
             const sortedByStatus = response.data.data.sort((a, b) => {
               return getPriority(a.status) - getPriority(b.status);
             });
-
+            console.log(">>", sortedByStatus)
             const progressOrders = sortedByStatus.filter(item => item.status.includes('PROGRESS'));
-            const pendingAndRescheduleOrders = sortedByStatus.filter(item => item.status.includes('PENDING') || item.status === "RESCHEDULE");
-            const RescheduleRequestOrders = sortedByStatus.filter(item => item.status === "RESCHEDULE_REQUEST");
+            const pendingAndRescheduleOrders = sortedByStatus.filter(item => item.status.includes('PENDING') || item.isScheduled === true);
+            const RescheduleRequestOrders = sortedByStatus.filter(item => item.isScheduled === true);
             const deliveredAndCancelledOrders = sortedByStatus.filter(item => item.status.includes('DELIVERED') || item.status.includes('CANCELLED'));
             const pendingAndRescheduleOrdersSortedAccordingToEta = pendingAndRescheduleOrders.sort((a, b) => a.ETAValue - b.ETAValue);
             this.items = [
