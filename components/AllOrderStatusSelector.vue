@@ -1,20 +1,10 @@
 <template>
-  <v-autocomplete
-    v-model="selectedOrderStatus"
-    class="w-100 rounded-lg pa-0 ma-0"
-    outlined
-    hide-details
-    dense
-    background-color="white"
-    item-value="value"
-    item-text="name"
-    :items="orderStatusList"
-    :menu-props="{
+  <v-autocomplete v-model="selectedOrderStatus" class="w-100 rounded-lg pa-0 ma-0" outlined hide-details dense
+    background-color="white" item-value="value" item-text="name" :items="orderStatusList" :menu-props="{
       nudgeBottom: 10 + 'px',
       zIndex: 999,
       rounded: 'lg',
-    }"
-  >
+    }">
   </v-autocomplete>
 </template>
 <script>
@@ -58,6 +48,14 @@ export default {
         {
           name: "Pending Roll-over",
           value: "PENDING_ROLL_OVER",
+        },
+        {
+          name: "Reschedule",
+          value: "RESCHEDULE",
+        },
+        {
+          name: "Reschedule Request",
+          value: "RESCHEDULE_REQUEST",
         },
         {
           name: "Delivered On-time",

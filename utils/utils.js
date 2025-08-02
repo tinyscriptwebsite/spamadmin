@@ -105,6 +105,8 @@ export const pendingStatuses = [
   EOrderStatus.PENDING_DELAY,
   EOrderStatus.PENDING_ORDER,
   EOrderStatus.PENDING_ROLL_OVER,
+  EOrderStatus.RESCHEDULE,
+  EOrderStatus.RESCHEDULE_REQUEST,
 ];
 export const inProgressStatuses = [
   EOrderStatus.IN_PROGRESS_COLLECTION,

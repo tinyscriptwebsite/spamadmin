@@ -297,7 +297,6 @@ export default {
           totalSpending: (item.unpaidCollection || 0) + (item.paidCollection || 0),
         }
       });
-      console.log(">>", this.list);
       // Filter current delivered orders
       const Receivable = filterByStatuse(deliveredStatuses, current);
       const prevReceivable = filterByStatuse(deliveredStatuses, prev);

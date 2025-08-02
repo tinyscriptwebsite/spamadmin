@@ -244,7 +244,7 @@ export default {
         },
         filterDataByDateRange(data, startDate, endDate) {
             return data.filter(item => {
-                const createdAt = new Date(item.updatedAt);
+                const createdAt = new Date(item["updatedAt"] || item["createdAt"]);
                 return createdAt >= startDate && createdAt <= endDate;
             });
         },
@@ -350,37 +350,6 @@ export default {
             );
             this.donutChartOptions.labels = this.topProducts.map((p) => p.firstValue);
         }
-        // updateTopProducts(data) {
-        //     const productMap = {};
-        //     data.forEach(item => {
-        //         const productId = item._id;
-        //         if (!productMap[productId]) {
-        //             productMap[productId] = {
-        //                 orderId: item.orderId,
-        //                 receivedAmount: item.receivedAmount || 0,
-        //                 totalStock: 0,
-        //                 latestTimestamp: moment(item.updatedAt)  // Keep as moment
-        //             };
-        //         }
-
-        //         productMap[productId].receivedAmount = item.receivedAmount || 0;
-
-        //         const itemDate = moment(item.updatedAt);
-        //         if (itemDate.isAfter(productMap[productId].latestTimestamp)) {
-        //             productMap[productId].latestTimestamp = itemDate;  // Keep as moment
-        //         }
-        //     });
-        //     this.topProducts = Object.values(productMap)
-        //         .sort((a, b) => b.receivedAmount - a.receivedAmount)
-        //         .slice(0, 5);
-        //     // Format only for display
-        //     this.topProducts.forEach(product => {
-        //         product.timestamp = product.latestTimestamp.format("DD MMM YYYY [at] h:mma");
-        //     });
-        //     // Update donut chart data (assuming orderQuantity is stored)
-        //     this.donutSeries = this.topProducts.map(p => p.receivedAmount); // probably meant receivedAmount
-        //     this.donutChartOptions.labels = this.topProducts.map(p => p.orderId);
-        // }
 
     }
 }

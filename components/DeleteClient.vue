@@ -56,7 +56,6 @@ export default {
     };
   },
   mounted() {
-    console.log("Mounted: showAsBtn =", this.showAsBtn);
   },
 
   methods: {

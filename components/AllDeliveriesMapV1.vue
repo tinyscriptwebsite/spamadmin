@@ -261,7 +261,6 @@ export default {
     showMarkerInfoInDialog(newVal) {
       if (newVal) {
         let x = this.markers.get(newVal);
-        console.log("showMarkerInfoInDialog", x);
         if (x) {
           this.dialogData = x.items.sort((a, b) => a.order - b.order);
           if (!this.dialogData || !Array.isArray(this.dialogData)) return [];
@@ -626,7 +625,6 @@ export default {
               this.activeInfoWindow.close();
             }
             infoWindow.open(this.map, end);
-            console.log("InfoWindow opened for point:", pointKey);
             this.activeInfoWindow = infoWindow;
           });
 
