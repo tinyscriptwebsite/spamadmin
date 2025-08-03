@@ -175,7 +175,7 @@ export default {
             const pendingAndRescheduleOrders = sortedByStatus.filter(item => item.status.includes('PENDING') || item.status === "RESCHEDULE");
             const RescheduleRequestOrders = sortedByStatus.filter(item => item.status === "RESCHEDULE_REQUEST");
             const deliveredAndCancelledOrders = sortedByStatus.filter(item => item.status.includes('DELIVERED') || item.status.includes('CANCELLED'));
-            const pendingAndRescheduleOrdersSortedAccordingToEta = pendingAndRescheduleOrders.sort((a, b) => a.ETAValue - b.ETAValue);
+            const pendingAndRescheduleOrdersSortedAccordingToEta = pendingAndRescheduleOrders.sort((a, b) => a.orderSequence - b.orderSequence);
             this.items = [
               ...progressOrders,
               ...pendingAndRescheduleOrdersSortedAccordingToEta,

@@ -518,7 +518,7 @@ export default {
       this.renderTable += 1;
       this.loading = true;
       this.$axios({
-        url: `/api/v1/order/in-progress?page=${this.page}&limit=${this.limit}&deleted=false`,
+        url: `/api/v1/order/in-progress?page=${this.page}&limit=${this.limit}&deleted=false&createdAt[gte]=${this.start}&createdAt[lte]=${this.end}`,
         method: "get",
       })
         .then((response) => {

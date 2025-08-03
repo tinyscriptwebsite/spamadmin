@@ -792,6 +792,19 @@ export default {
         if (direction.marker) {
           direction.marker.setMap(null);
         }
+        // Remove driving route
+        if (direction.drivingPolyline) {
+          direction.drivingPolyline.setMap(null);
+        }
+
+        // Remove walking routes
+        if (direction.walkingPolylineStart) {
+          direction.walkingPolylineStart.setMap(null);
+        }
+
+        if (direction.walkingPolylineEnd) {
+          direction.walkingPolylineEnd.setMap(null);
+        }
         if (direction.directionsRenderer) {
           direction.directionsRenderer.setMap(null);
         }

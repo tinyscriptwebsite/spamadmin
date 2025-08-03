@@ -758,8 +758,10 @@ export default {
             const orderqty = sumByKey("orderQuantity", this.list)
             // --- Helper methods ---
             const ordersWithoutCollection = this.list.filter(order => !order.status.includes('COLLECTION'))
+            const ordersWithoutCollectionDelivered = this.list.filter(order => order.status.includes('DELIVERED') && !order.status.includes('COLLECTION'))
             const dateWiseOrders = groupArrayByDate(this.list)
             const dateWiseWithoutCollection = groupArrayByDate(ordersWithoutCollection)
+            const dateWiseWithoutCollectionDelivered = groupArrayByDate(ordersWithoutCollectionDelivered)
 
             let rollOverDateWiseOrders = groupArrayByDate(this.list)
               .map(({ date, orders }) => {
@@ -850,8 +852,8 @@ export default {
                 )
               },
               receivedAmount: {
-                value: sumByKey("receivedAmount", ordersWithoutCollection),
-                timeline: dateWiseWithoutCollection.map((dateWiseOrder) => {
+                value: sumByKey("receivedAmount", ordersWithoutCollectionDelivered),
+                timeline: dateWiseWithoutCollectionDelivered.map((dateWiseOrder) => {
                   return {
                     first: dateWiseOrder.date, second: `$${dateWiseOrder.orders.reduce((total, order) => total + order.receivedAmount, 0)}`,
                     details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.client.fullName} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName}`, second: `$${order.receivedAmount}` } })

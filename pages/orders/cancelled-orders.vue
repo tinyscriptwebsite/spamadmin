@@ -512,7 +512,7 @@ export default {
       this.list = [];
       this.loading = true;
       this.$axios({
-        url: `/api/v1/order/cancelled?page=${this.page}&limit=${this.limit}&deleted=false`,
+        url: `/api/v1/order/cancelled?page=${this.page}&limit=${this.limit}&deleted=false&createdAt[gte]=${this.start}&createdAt[lte]=${this.end}`,
         method: "get",
       })
         .then((response) => {
