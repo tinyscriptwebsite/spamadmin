@@ -531,7 +531,6 @@ export default {
               const createdAt = new Date(order.createdAt);
               return createdAt >= originalStart && createdAt <= originalEnd;
             });
-            console.log(">>", this.list);
             // Filter data for the previous same-sized range
             const previousStart = new Date(originalStart);
             previousStart.setDate(originalStart.getDate() - (originalEnd - originalStart) / (1000 * 60 * 60 * 24));
