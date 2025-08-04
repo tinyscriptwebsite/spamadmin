@@ -16,41 +16,58 @@
       :class="{ 'blink-active': hoveredOrder === item._id || (isBlink && item._id === items[0]?._id) }">
       <v-card :to="'/orders/details/' + item._id" flat class="pd-item-opener ml-4" title="Click for More Info">
         <!-- Your existing card content -->
-        <div style="
-          position: absolute;
-          left: -19px;
-          top: 10px;
-          z-index: 10;
-          width: 16px;
-          height: 16px;
-          display: flex;
-          padding: 2px;
-          align-items: center;
-          justify-content: center;
-          border-radius: 50%;
-          border-width: 1px;
-          border-style: solid;
-          font-size: 12px;
-          font-weight: 600;
-        " :style="{
-          'border-color': item.status.includes('DELIVERED') ? '#10B981' :
-            item.status.includes('PENDING') || item.status.includes('RESCHEDULE') ? '#3B82F6' :
-              item.status.includes('PROGRESS') ? '#F59E0B' : '#9CA3AF',
-          'color': item.status.includes('DELIVERED') ? '#047857' :
-            item.status.includes('PENDING') || item.status.includes('RESCHEDULE') ? '#1E40AF' :
-              item.status.includes('PROGRESS') ? '#92400E' : '#6B7280'
-        }">
+        <!-- Blue filled circle for RESCHEDULE -->
+        <div v-if="item.status.includes('RESCHEDULE')" style="
+    position: absolute;
+    left: -19px;
+    top: 10px;
+    z-index: 10;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background-color: #3B82F6;   /* fill */
+    border: 1px solid #3B82F6;   /* same colour border */
+  ">
+        </div>
+
+        <div v-else style="
+    position: absolute;
+    left: -19px;
+    top: 10px;
+    z-index: 10;
+    width: 16px;
+    height: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+    border: 1px solid;
+    border-radius: 50%;
+  " :style="{
+    borderColor: item.status.includes('DELIVERED') ? '#10B981'
+      : item.status.includes('PENDING') ? '#3B82F6'
+        : item.status.includes('PROGRESS') ? '#F59E0B'
+          : '#9CA3AF',
+    color: item.status.includes('DELIVERED') ? '#047857'
+      : item.status.includes('PENDING') ? '#1E40AF'
+        : item.status.includes('PROGRESS') ? '#92400E'
+          : '#6B7280'
+  }">
           {{ item.orderSequence }}
         </div>
+
         <div v-if="index !== items.length - 1" style="
-          position: absolute;
-          left: -12px;
-          top: 20px;
-          height: calc(100% - 9px);
-          width: 2px;
-          border: 1px dotted #e5e7eb;
-          z-index: 0;
-        "></div>
+    position: absolute;
+    left: -12px;
+    top: 20px;
+    height: calc(100% - 9px);
+    width: 2px;
+    border: 1px dotted #e5e7eb;
+    z-index: 0;
+  ">
+        </div>
+
         <div class="pd-item-icon-holder">
           <img v-if="item.status.includes('DELIVERED')" src="/images/delivery-Bagde-3.svg" width="36" height="36"
             alt="Delivery Truck Icon" />
