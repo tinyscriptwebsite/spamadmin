@@ -63,21 +63,44 @@ export default {
     watch: {
         date(newDate) {
             if (newDate) {
-                const startTime = new Date(newDate).setHours(0, 0, 0, 0);
-                const endTime = new Date(newDate).setHours(23, 59, 59, 999);
+                const selectedDate = new Date(newDate);
+
+                // Get UTC start and end of the day
+                const utcStart = new Date(Date.UTC(
+                    selectedDate.getFullYear(),
+                    selectedDate.getMonth(),
+                    selectedDate.getDate(),
+                    0, 0, 0, 0
+                )).toISOString();
+
+                const utcEnd = new Date(Date.UTC(
+                    selectedDate.getFullYear(),
+                    selectedDate.getMonth(),
+                    selectedDate.getDate(),
+                    23, 59, 59, 999
+                )).toISOString();
 
                 this.$axios({
-                    url: `/api/v1/order/slot?createdAt[gte]=${startTime}&createdAt[lte]=${endTime}`,
+                    url: `/api/v1/order/slot?createdAt[gte]=${utcStart}&createdAt[lte]=${utcEnd}`,
                     method: "post",
                     data: { driver: this.orderData?.driver?._id },
                 })
                     .then((response) => {
                         if (response.data.status && response.data.data) {
                             const { start, end } = response.data.data;
+
                             if (start && end) {
+                                // Convert backend UTC time to local Date objects
+                                const bookedStart = new Date(start);
+                                const bookedEnd = new Date(end);
+
+                                const now = new Date(); // Local current time
+                                const isToday = selectedDate.toDateString() === now.toDateString();
+
+                                // Disable times before now (if today) or based on ETA range
                                 this.bookedRange = {
-                                    start: new Date(start).toLocaleString(),
-                                    end: new Date(end).toLocaleString(),
+                                    start: isToday ? new Date(Math.max(now, bookedStart)) : bookedStart,
+                                    end: bookedEnd,
                                 };
                             }
                         }
@@ -87,7 +110,8 @@ export default {
                             this.$root.Notification.error(e.response.data.message);
                     });
             }
-        },
+        }
+
     },
     methods: {
         open() {
