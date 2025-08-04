@@ -17,7 +17,7 @@
       <v-card :to="'/orders/details/' + item._id" flat class="pd-item-opener ml-4" title="Click for More Info">
         <!-- Your existing card content -->
         <!-- Blue filled circle for RESCHEDULE -->
-        <div v-if="item.status.includes('RESCHEDULE')" style="
+        <div v-if="item.status === 'RESCHEDULE_REQUEST'" style="
     position: absolute;
     left: -19px;
     top: 10px;
