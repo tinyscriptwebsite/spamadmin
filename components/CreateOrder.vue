@@ -205,6 +205,7 @@ export default {
       showClientSuggestions: false,
       isFetchingClients: false,
       clientSearchDebounce: null,
+      gAddressPostalCode: null,
       client: {
         fullName: undefined,
         lastName: undefined, // Add this if missing
@@ -436,6 +437,7 @@ export default {
     afterUpdateT(e) {
       this.client.city = e.city;
       this.client.postalCode = e.postalCode;
+      this.gAddressPostalCode = e.postalCode;
       this.client.country = this.countries.find((country) => country.name === e.country)?.code;
       this.client.province = this.proviances.find((province) => province.name === e.province)?.state_code;
     },
@@ -448,6 +450,10 @@ export default {
     },
     submit() {
       this.loading = true;
+      if (this.gAddressPostalCode && this.gAddressPostalCode !== this.client.postalCode) {
+        this.$root.Notification.error("Please enter correct postal code according to the address.");
+        return
+      }
       const body = {
         product: this.selectedProduct,
         package: this.selectedPackage,

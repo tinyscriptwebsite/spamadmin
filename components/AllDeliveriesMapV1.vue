@@ -1420,171 +1420,173 @@ export default {
 
       // Clear all existing animations
       this.clearAllAnimations();
+      const currentDate = new Date().getDate()
+      console.log("Current Date:", currentDate, new Date(this.date.end).getDate());
+      if (new Date(this.date.end).getDate() === currentDate)
+        this.drivers.forEach((item) => {
+          const newPosition = new google.maps.LatLng(item.driver.lat, item.driver.lng);
+          const icon = iconSelector(item.order?.status, item.driver.bearing);
+          const newContent = this.createInfoWindow(item.driver, item.total, item.order);
+          const iconUrl = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(icon);
+          const isBlink = item.driver?.isBlink === true;
+          // Get or create marker info
+          let markerInfo = this.markers.get(item.driver._id);
 
-      this.drivers.forEach((item) => {
-        const newPosition = new google.maps.LatLng(item.driver.lat, item.driver.lng);
-        const icon = iconSelector(item.order?.status, item.driver.bearing);
-        const newContent = this.createInfoWindow(item.driver, item.total, item.order);
-        const iconUrl = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(icon);
-        const isBlink = item.driver?.isBlink === true;
-        // Get or create marker info
-        let markerInfo = this.markers.get(item.driver._id);
-
-        if (markerInfo) {
-          // Update existing marker
-          const marker = markerInfo.marker;
-          marker.setPosition(newPosition);
-          marker.setIcon({
-            url: iconUrl,
-            scaledSize: new google.maps.Size(50, 50),
-            anchor: new google.maps.Point(19, 19),
-            zIndex: 1000,
-          });
-
-          markerInfo.infoWindow.setContent(newContent);
-          markerInfo.isOnline = item.driver.isOnline;
-
-          // Clear any existing animation
-          this.clearMarkerAnimation(markerInfo);
-
-          // Set new animation if delayed
-          if (isBlink) {
-            this.startSmoothBlinking(markerInfo);
-          } else {
-            marker.setOpacity(1);
-            marker.setAnimation(null);
-          }
-        } else {
-          // Create new marker
-          const marker = new google.maps.Marker({
-            position: newPosition,
-            title: item.driver.name,
-            icon: {
+          if (markerInfo) {
+            // Update existing marker
+            const marker = markerInfo.marker;
+            marker.setPosition(newPosition);
+            marker.setIcon({
               url: iconUrl,
-              scaledSize: new google.maps.Size(40, 40),
+              scaledSize: new google.maps.Size(50, 50),
               anchor: new google.maps.Point(19, 19),
-            },
-            opacity: 1
+              zIndex: 1000,
+            });
+
+            markerInfo.infoWindow.setContent(newContent);
+            markerInfo.isOnline = item.driver.isOnline;
+
+            // Clear any existing animation
+            this.clearMarkerAnimation(markerInfo);
+
+            // Set new animation if delayed
+            if (isBlink) {
+              this.startSmoothBlinking(markerInfo);
+            } else {
+              marker.setOpacity(1);
+              marker.setAnimation(null);
+            }
+          } else {
+            // Create new marker
+            const marker = new google.maps.Marker({
+              position: newPosition,
+              title: item.driver.name,
+              icon: {
+                url: iconUrl,
+                scaledSize: new google.maps.Size(40, 40),
+                anchor: new google.maps.Point(19, 19),
+              },
+              opacity: 1
+            });
+
+            const infoWindow = new google.maps.InfoWindow({
+              content: newContent,
+            });
+
+            // Create new marker info
+            markerInfo = {
+              marker,
+              infoWindow,
+              isOnline: item.driver.isOnline,
+              driver: item.driver,
+              type: "driver",
+              animationFrame: null,
+              startTime: null
+            };
+
+            // Set animation if delayed
+            if (isBlink) {
+              this.startSmoothBlinking(markerInfo);
+            }
+
+            // Store in the map
+            this.markers.set(item.driver._id, markerInfo);
+          }
+          if (item.order) {
+            const todayInProgress = item.order.status.includes('PROGRESS') && new Date(item.order.updatedAt).getDate() === new Date(this.date?.end).getDate();
+            if (todayInProgress) {
+              this.calculateAndDisplayRoute(
+                {
+                  lat: item.driver.lat,
+                  lng: item.driver.lng
+                },
+                item.order ? {
+                  lat: item.order.lat,
+                  lng: item.order.lng
+                } : {
+                  // Fallback position if no order (could be driver's home or last location)
+                  lat: item.driver.lat,
+                  lng: item.driver.lng
+                },
+                item.driver
+              )
+            }
+          }
+          // ✅ Add listeners only once for new or updated markers
+          const marker = markerInfo.marker;
+
+          marker.addListener("click", () => {
+            // Close any currently open info window
+            if (this.activeInfoWindow) {
+              this.activeInfoWindow.close();
+            }
+            // Open the clicked marker's info window
+            markerInfo.infoWindow.open(this.map, marker);
+            this.activeInfoWindow = markerInfo.infoWindow;
+
+            // Add a flag to indicate this was opened by click
+            this.activeInfoWindow.openedByClick = true;
           });
 
-          const infoWindow = new google.maps.InfoWindow({
-            content: newContent,
-          });
+          google.maps.event.addListener(markerInfo.infoWindow, "domready", () => {
+            const popupElement = document.querySelector(".gm-style-iw");
+            const viewOrder = document.getElementById("view-order");
+            const viewChat = document.getElementById("view-chat");
+            const closeBtn = document.getElementById("close-info-window");
 
-          // Create new marker info
-          markerInfo = {
-            marker,
-            infoWindow,
-            isOnline: item.driver.isOnline,
-            driver: item.driver,
-            type: "driver",
-            animationFrame: null,
-            startTime: null
-          };
-
-          // Set animation if delayed
-          if (isBlink) {
-            this.startSmoothBlinking(markerInfo);
-          }
-
-          // Store in the map
-          this.markers.set(item.driver._id, markerInfo);
-        }
-        if (item.order) {
-          const todayInProgress = item.order.status.includes('PROGRESS') && new Date(item.order.updatedAt).getDate() === new Date(this.date?.end).getDate();
-          if (todayInProgress) {
-            this.calculateAndDisplayRoute(
-              {
-                lat: item.driver.lat,
-                lng: item.driver.lng
-              },
-              item.order ? {
-                lat: item.order.lat,
-                lng: item.order.lng
-              } : {
-                // Fallback position if no order (could be driver's home or last location)
-                lat: item.driver.lat,
-                lng: item.driver.lng
-              },
-              item.driver
-            )
-          }
-        }
-        // ✅ Add listeners only once for new or updated markers
-        const marker = markerInfo.marker;
-
-        marker.addListener("click", () => {
-          // Close any currently open info window
-          if (this.activeInfoWindow) {
-            this.activeInfoWindow.close();
-          }
-          // Open the clicked marker's info window
-          markerInfo.infoWindow.open(this.map, marker);
-          this.activeInfoWindow = markerInfo.infoWindow;
-
-          // Add a flag to indicate this was opened by click
-          this.activeInfoWindow.openedByClick = true;
-        });
-
-        google.maps.event.addListener(markerInfo.infoWindow, "domready", () => {
-          const popupElement = document.querySelector(".gm-style-iw");
-          const viewOrder = document.getElementById("view-order");
-          const viewChat = document.getElementById("view-chat");
-          const closeBtn = document.getElementById("close-info-window");
-
-          if (closeBtn) {
-            closeBtn.addEventListener("click", () => {
-              markerInfo.infoWindow.close();
-              this.activeInfoWindow = null;
-            });
-          }
-
-          if (viewOrder) {
-            viewOrder.addEventListener("click", () => {
-              const payload = {
-                driverChatId: item.driver._id,
-                orderId: item.order?._id,
-                orderNumber: item.order?.orderId,
-                lastTotalMinutes: this.lastTotalMinutesMap[item.order.orderId]
-              };
-              this.$emit("openOrder", payload);
-            });
-          }
-          if (viewChat) {
-            viewChat.addEventListener("click", () => {
-              this.$emit("openChat", item?.order?._id);
-            });
-          }
-
-          if (popupElement) {
-            popupElement.style.overflow = "visible";
-            popupElement.addEventListener("click", () => {
-              if (this.activeInfoWindow === markerInfo.infoWindow) {
-                markerInfo.infoWindow.open(this.map, marker);
-              }
-            });
-
-            popupElement.addEventListener("click", () => {
-              const backdropOpen = document.querySelector(".backdrop");
-              if (!backdropOpen) {
+            if (closeBtn) {
+              closeBtn.addEventListener("click", () => {
                 markerInfo.infoWindow.close();
                 this.activeInfoWindow = null;
-              }
-            });
+              });
+            }
 
-            popupElement.addEventListener("click", (e) => {
-              e.stopPropagation();
-            });
-          }
+            if (viewOrder) {
+              viewOrder.addEventListener("click", () => {
+                const payload = {
+                  driverChatId: item.driver._id,
+                  orderId: item.order?._id,
+                  orderNumber: item.order?.orderId,
+                  lastTotalMinutes: this.lastTotalMinutesMap[item.order.orderId]
+                };
+                this.$emit("openOrder", payload);
+              });
+            }
+            if (viewChat) {
+              viewChat.addEventListener("click", () => {
+                this.$emit("openChat", item?.order?._id);
+              });
+            }
+
+            if (popupElement) {
+              popupElement.style.overflow = "visible";
+              popupElement.addEventListener("click", () => {
+                if (this.activeInfoWindow === markerInfo.infoWindow) {
+                  markerInfo.infoWindow.open(this.map, marker);
+                }
+              });
+
+              popupElement.addEventListener("click", () => {
+                const backdropOpen = document.querySelector(".backdrop");
+                if (!backdropOpen) {
+                  markerInfo.infoWindow.close();
+                  this.activeInfoWindow = null;
+                }
+              });
+
+              popupElement.addEventListener("click", (e) => {
+                e.stopPropagation();
+              });
+            }
+          });
+          google.maps.event.clearListeners(this.map, "click");
+          google.maps.event.addListener(this.map, "click", () => {
+            if (this.activeInfoWindow && !this.activeInfoWindow.openedByClick) {
+              markerInfo.infoWindow.close();
+              this.activeInfoWindow = null;
+            }
+          });
         });
-        google.maps.event.clearListeners(this.map, "click");
-        google.maps.event.addListener(this.map, "click", () => {
-          if (this.activeInfoWindow && !this.activeInfoWindow.openedByClick) {
-            markerInfo.infoWindow.close();
-            this.activeInfoWindow = null;
-          }
-        });
-      });
     },
     toggleOnlineMarkers(onlineIsActive, triggeredByUser = false) {
       this.showOnlineMarkers = onlineIsActive;
