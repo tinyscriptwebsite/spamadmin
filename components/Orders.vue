@@ -46,11 +46,11 @@
     border-radius: 50%;
   " :style="{
     borderColor: item.status.includes('DELIVERED') ? '#10B981'
-      : item.status.includes('PENDING') ? '#3B82F6'
+      : item.status.includes('PENDING') || item.status.includes('RESCHEDULE') ? '#3B82F6'
         : item.status.includes('PROGRESS') ? '#F59E0B'
           : '#9CA3AF',
     color: item.status.includes('DELIVERED') ? '#047857'
-      : item.status.includes('PENDING') ? '#1E40AF'
+      : item.status.includes('PENDING') || item.status.includes('RESCHEDULE') ? '#1E40AF'
         : item.status.includes('PROGRESS') ? '#92400E'
           : '#6B7280'
   }">

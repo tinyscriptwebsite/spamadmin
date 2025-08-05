@@ -19,7 +19,7 @@
                             <v-text-field v-model="time" label="Select Time" readonly v-bind="attrs"
                                 v-on="on"></v-text-field>
                         </template>
-                        <v-time-picker v-model="time" full-width format="24hr" :allowed-minutes="() => [0, 15, 30, 45]"
+                        <v-time-picker v-model="time" full-width format="24hr" :allowed-minutes="allowedMinutes"
                             :allowed-hours="allowedHours">
                             <v-spacer></v-spacer>
                             <v-btn text color="primary" @click="timeMenu = false">OK</v-btn>
@@ -50,6 +50,7 @@ export default {
     },
     data() {
         return {
+            allBlockedTimes: [],
             dialog: false,
             date: null,
             time: null,
@@ -87,22 +88,10 @@ export default {
                 })
                     .then((response) => {
                         if (response.data.status && response.data.data) {
-                            const { start, end } = response.data.data;
-
-                            if (start && end) {
-                                // Convert backend UTC time to local Date objects
-                                const bookedStart = new Date(start);
-                                const bookedEnd = new Date(end);
-
-                                const now = new Date(); // Local current time
-                                const isToday = selectedDate.toDateString() === now.toDateString();
-
-                                // Disable times before now (if today) or based on ETA range
-                                this.bookedRange = {
-                                    start: isToday ? new Date(Math.max(now, bookedStart)) : bookedStart,
-                                    end: bookedEnd,
-                                };
-                            }
+                            this.allBlockedTimes = response.data.data.allBlockedTimes.map(range => ({
+                                start: new Date(range.startTime),
+                                end: new Date(range.endTime),
+                            }));
                         }
                     })
                     .catch((e) => {
@@ -129,12 +118,33 @@ export default {
             }
         },
         allowedHours(hour) {
-            if (!this.bookedRange.start || !this.bookedRange.end) return true;
+            if (!this.date || !this.allBlockedTimes.length) return true;
 
-            const selectedDate = new Date(`${this.date}T${String(hour).padStart(2, '0')}:00`);
-            return (
-                selectedDate < new Date(this.bookedRange.start) ||
-                selectedDate >= new Date(this.bookedRange.end)
+            const selectedDate = new Date(this.date);
+            return Array.from({ length: 24 }, (_, h) => h).filter(h => {
+                // Construct hour start and end range for this hour
+                const hourStart = new Date(selectedDate);
+                hourStart.setHours(h, 0, 0, 0);
+                const hourEnd = new Date(hourStart);
+                hourEnd.setMinutes(59, 59, 999);
+
+                // Check if this hour overlaps with any blocked time
+                return !this.allBlockedTimes.some(block => {
+                    return hourEnd >= block.start && hourStart < block.end;
+                });
+            }).includes(hour);
+        },
+        allowedMinutes(minute) {
+            if (!this.date || !this.time || !this.allBlockedTimes.length) return true;
+
+            const [hourStr] = this.time.split(":");
+            const hour = parseInt(hourStr);
+
+            const selectedDateTime = new Date(this.date);
+            selectedDateTime.setHours(hour, minute, 0, 0);
+
+            return !this.allBlockedTimes.some(block =>
+                selectedDateTime >= block.start && selectedDateTime < block.end
             );
         },
         submit() {
