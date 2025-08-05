@@ -449,11 +449,11 @@ export default {
       this.driver = event;
     },
     submit() {
-      this.loading = true;
       if (this.gAddressPostalCode && this.gAddressPostalCode !== this.client.postalCode) {
         this.$root.Notification.error("Please enter correct postal code according to the address.");
         return
       }
+      this.loading = true;
       const body = {
         product: this.selectedProduct,
         package: this.selectedPackage,
