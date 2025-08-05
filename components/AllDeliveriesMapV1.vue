@@ -1487,6 +1487,9 @@ export default {
             // Set animation if delayed
             if (isBlink) {
               this.startSmoothBlinking(markerInfo);
+            } else {
+              marker.setOpacity(1);
+              marker.setAnimation(null);
             }
 
             // Store in the map
