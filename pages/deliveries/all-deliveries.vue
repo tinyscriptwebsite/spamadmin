@@ -423,6 +423,7 @@ export default {
     },
     openChat(e) {
       this.isChatOpen = true;
+      this.id = e
     },
     openOrder(e) {
       this.totalMinutesMap[e.orderNumber] = e.lastTotalMinutes;
