@@ -56,7 +56,7 @@ LazyHydrate<template>
       <!-- MAP -->
       <all-deliveries-map-v1 :socketEvent="socketEventTimestamp" :client="client" :id="id" :orderId="orderId"
         :orders="list" v-if="date" :driver="driver" :postalCode="postalCodes" :date="date" :city="city"
-        :dateFilter="`?createdAt[gte]=${date.start}&createdAt[lte]=${date.end}`" :updateMapContent="updateMapContent"
+        :dateFilter="getDateFilterString()" :updateMapContent="updateMapContent"
         @openChat="openChat" @openOrder="openOrder" :showDriver="date.showDriver" @driversList="afterDriversList" />
       <div class="col-12">
         <div class="card rounded-4 p-3 h-100">
@@ -193,7 +193,7 @@ export default {
     ClientSelector: () => import("~/components/ClientSelector.vue"),
   },
   beforeCreate() {
-    this.$store.commit("page/updateTitle", "Monitoring / All Deliveries");
+    this.$store.commit("page/updateTitle", "Deliveries / All Deliveries");
   },
   head() {
     return {
@@ -341,12 +341,12 @@ export default {
         },
       ],
       list: [],
-      date: undefined,
-      driver: undefined,
-      city: undefined,
+      date: null,
+      driver: null,
+      city: null,
       isChatOpen: false,
-      client: undefined,
-      postalCodes: undefined,
+      client: null,
+      postalCodes: null,
       totalMinutesMap: {},
       showExternalChat: false,
       currentChatOrderId: '',
@@ -377,7 +377,7 @@ export default {
   },
   computed: {
     socketIsConnected() {
-      return this.$store.state.socket.isEnabled;
+      return this.$store.state.socket.isConnected;
     },
   },
   methods: {
@@ -386,31 +386,19 @@ export default {
       this.currentChatDriverName = payload?.driverName
       this.showExternalChat = true
     },
-    handleSocketEvent(data) {
-      if (data.type === "order") {
-        this.getData();
-        this.socketEventTimestamp = Date.now();
+    handleSocketEvent(e) {
+      if (e?.type === "City") {
+        this.city = undefined;
+        this.afterSelectCity(e.value === "" ? null : e.value);
       }
-    },
-    afterSelectDriverFilter(e) {
-      // Reset all filters first
-      // If a value is provided, set the appropriate filter
-      if (e?.value) {
-        if (e?.type === "City") {
-          this.city = undefined;
-          this.afterSelectCity(e.value === "" ? null : e.value);
-        }
-        else if (e?.type === "Postal Code") {
-          this.afterSelectPostalCode(e.value === "" ? null : e.value);
-          this.postalCodes = undefined;
-        }
-        else if (e?.type2 === "driver") {
-          this.driver = undefined;
-          this.afterSelectDriver(e.value === "" ? null : e.value);
-        }
+      else if (e?.type === "Postal Code") {
+        this.afterSelectPostalCode(e.value === "" ? null : e.value);
+        this.postalCodes = undefined;
       }
-      // Always refresh data
-      this.getData();
+      else if (e?.type2 === "driver") {
+        this.driver = undefined;
+        this.afterSelectDriver(e.value === "" ? null : e.value);
+      }
     },
     afterDriversList(drivers) {
       this.driversList = drivers;
@@ -465,7 +453,14 @@ export default {
       if (this.loading) return;
       this.list = [];
       this.loading = true;
-      let url = `/api/v1/order?page=1&limit=${this.limit}&deleted=false${this.orderStatusQuery}&createdAt[gte]=${this.date.start}&createdAt[lte]=${this.date.end}`;
+      
+      // DatePickerMap now returns UTC ISO strings directly
+      let dateFilter = "";
+      if (this.date && this.date.start && this.date.end) {
+        dateFilter = `&createdAt[gte]=${this.date.start}&createdAt[lte]=${this.date.end}`;
+      }
+      
+      let url = `/api/v1/order?page=1&limit=${this.limit}&deleted=false${this.orderStatusQuery}${dateFilter}`;
       if (this.driver) url += `&driver=${this.driver}`;
       if (this.city) url += `&city=${this.city}`;
       if (this.id) url += `&_id=${this.id}`;
@@ -496,6 +491,13 @@ export default {
         this.loading = false;
       }
     },
+    getDateFilterString() {
+      if (!this.date || !this.date.start || !this.date.end) {
+        return "";
+      }
+      // DatePickerMap now returns UTC ISO strings directly
+      return `&createdAt[gte]=${this.date.start}&createdAt[lte]=${this.date.end}`;
+    }
   },
 };
 </script>

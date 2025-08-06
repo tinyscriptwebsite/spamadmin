@@ -1095,7 +1095,7 @@ export default {
       if (this.intialLoad) this.mapLoading = true;
       this.intialLoad = false;
       try {
-        let url = `/api/v1/dashboard/all-deliveries-map${this.dateFilter}`;
+        let url = `/api/v1/dashboard/all-deliveries-map?${this.dateFilter}`;
         if (this.driver?.length > 0) url += `&driver=${this.driver}`;
         if (this.city?.length > 0) url += `&city=${this.city}`;
         if (this.postalCode?.length > 0)

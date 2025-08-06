@@ -337,10 +337,7 @@
         }" :destinations="otherOrders" @direction-hover="handleDirectionHover"
           @direction-hover-end="handleDirectionHoverEnd" />
         <orders v-if="data?.driver" :driver="data?.driver?._id" :isBlink="data?.driver?.isBlink || false"
-          @update="afterFindOtherOrders" :defaultQuery="`?driver=${data?.driver?._id
-            }&createdAt[gte]=${moment().startOf(
-              'day'
-            )}&createdAt[lte]=${moment().endOf('day')}&sort=order`" :hovered-order="hoveredOrderId"
+          @update="afterFindOtherOrders" :defaultQuery="`?driver=${data?.driver?._id}&createdAt[gte]=${getCurrentDayUtcRange().start}&createdAt[lte]=${getCurrentDayUtcRange().end}&sort=order`" :hovered-order="hoveredOrderId"
           @open-chat="openChat" />
         <create-order />
       </div>
@@ -351,7 +348,7 @@
 
 <script>
 import moment from "moment";
-import { formatTime, iconSelector } from "~/utils/utils";
+import { formatTime, iconSelector, getUtcDateRangeForLocalDate } from "~/utils/utils";
 import UnSuspension from "./UnSuspension.vue";
 import UserSelector from "./UserSelector.vue";
 import { EOrderStatus } from "~/utils/tyeps";
@@ -745,12 +742,16 @@ export default {
       }, 2000);
     },
 
-    stopAutoRefresh() {
-      if (this.refreshInterval) {
-        clearInterval(this.refreshInterval);
-        this.refreshInterval = null;
-      }
-    },
+         stopAutoRefresh() {
+       if (this.refreshInterval) {
+         clearInterval(this.refreshInterval);
+         this.refreshInterval = null;
+       }
+     },
+     getCurrentDayUtcRange() {
+       const today = new Date().toISOString().split('T')[0]; // Get today's date in YYYY-MM-DD format
+       return getUtcDateRangeForLocalDate(today);
+     },
   },
 };
 </script>

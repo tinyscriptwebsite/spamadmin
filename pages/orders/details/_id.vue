@@ -466,6 +466,7 @@ export default {
       return (index / totalSteps) * 100;
     },
     formatTime(time, format) {
+      if (!time) return "-";
       if (format) {
         return moment(time).format(format);
       }
@@ -493,6 +494,7 @@ export default {
       this.data.deliveryDate = newDate;
     },
     formatTime(time, format) {
+      if (!time) return "-";
       if (format) {
         return moment(time).format(format);
       }

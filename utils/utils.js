@@ -202,6 +202,39 @@ export const formatTime = (time, format) => {
   return moment(time).format("hh:mm:ss A");
 };
 
+// Utility function to convert UTC date to local date string (YYYY-MM-DD)
+export const utcToLocalDateString = (utcDate) => {
+  if (!utcDate) return null;
+  const localDate = new Date(utcDate);
+  return localDate.getFullYear() + "-" +
+    String(localDate.getMonth() + 1).padStart(2, '0') + "-" +
+    String(localDate.getDate()).padStart(2, '0');
+};
+
+// Utility function to convert UTC date to local time string (HH:MM)
+export const utcToLocalTimeString = (utcDate) => {
+  if (!utcDate) return null;
+  const localDate = new Date(utcDate);
+  return String(localDate.getHours()).padStart(2, '0') + ":" +
+    String(localDate.getMinutes()).padStart(2, '0');
+};
+
+// Utility function to convert local date and time to UTC ISO string
+export const localToUtcISOString = (dateString, timeString) => {
+  if (!dateString || !timeString) return null;
+  // Create a local date object
+  const localDateTime = new Date(`${dateString}T${timeString}`);
+  // Convert to UTC ISO string
+  return localDateTime.toISOString();
+};
+
+// Utility function to format UTC date for display in local timezone
+export const formatUtcToLocal = (utcDate, format = "hh:mm:ss A") => {
+  if (!utcDate) return "-";
+  const localDate = new Date(utcDate);
+  return moment(localDate).format(format);
+};
+
 export const getPriority = (status) => {
   const priority = [
     "PROGRESS",
@@ -575,4 +608,64 @@ export const formatDelay = (order) => {
   if (minutes > 0 || hours === 0) result += `${minutes} min`;
 
   return result.trim();
+};
+
+// Utility function to convert local date range to UTC for backend filtering
+export const localDateRangeToUtc = (startDate, endDate) => {
+  if (!startDate || !endDate) return { start: null, end: null };
+  
+  // Create local date objects
+  const localStart = new Date(startDate);
+  const localEnd = new Date(endDate);
+  
+  // Convert to UTC ISO strings for backend filtering
+  const utcStart = localStart.toISOString();
+  const utcEnd = localEnd.toISOString();
+  
+  return { start: utcStart, end: utcEnd };
+};
+
+// Utility function to get UTC date range for a specific local date
+export const getUtcDateRangeForLocalDate = (localDate, timezoneOffset = null) => {
+  if (!localDate) return { start: null, end: null };
+  
+  // Use provided timezone offset or get from browser
+  const offset = timezoneOffset !== null ? timezoneOffset : new Date().getTimezoneOffset();
+  
+  // Create start of day in local timezone
+  const startOfDay = new Date(localDate);
+  startOfDay.setHours(0, 0, 0, 0);
+  
+  // Create end of day in local timezone
+  const endOfDay = new Date(localDate);
+  endOfDay.setHours(23, 59, 59, 999);
+  
+  // Convert to UTC by adjusting for timezone offset
+  const utcStart = new Date(startOfDay.getTime() - (offset * 60 * 1000));
+  const utcEnd = new Date(endOfDay.getTime() - (offset * 60 * 1000));
+  
+  return {
+    start: utcStart.toISOString(),
+    end: utcEnd.toISOString()
+  };
+};
+
+// Utility function to check if a UTC date falls within a local date range
+export const isUtcDateInLocalRange = (utcDate, localStartDate, localEndDate) => {
+  if (!utcDate || !localStartDate || !localEndDate) return false;
+  
+  const utcDateTime = new Date(utcDate);
+  const localStart = new Date(localStartDate);
+  const localEnd = new Date(localEndDate);
+  
+  // Set time to start and end of day
+  localStart.setHours(0, 0, 0, 0);
+  localEnd.setHours(23, 59, 59, 999);
+  
+  // Convert local range to UTC for comparison
+  const utcRange = localDateRangeToUtc(localStart, localEnd);
+  const rangeStart = new Date(utcRange.start);
+  const rangeEnd = new Date(utcRange.end);
+  
+  return utcDateTime >= rangeStart && utcDateTime <= rangeEnd;
 };
