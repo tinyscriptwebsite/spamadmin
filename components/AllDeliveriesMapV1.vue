@@ -189,7 +189,7 @@
                     'badge badge-green-1': item.status?.includes('DELIVERED'),
                     'badge badge-blue-1':
                       item.status?.includes('PENDING') ||
-                      item.status?.includes('RESCHEDULED'),
+                      item.status?.includes('RESCHEDULE'),
                   }"
                 >
                   {{ item.status?.replaceAll("_", " ") }}
@@ -922,7 +922,7 @@ export default {
             let statusCondition =
               target === "PENDING"
                 ? item?.status?.includes("PENDING") ||
-                  item?.status?.includes("RESCHEDULED")
+                  item?.status?.includes("RESCHEDULE")
                 : item?.status?.includes(target);
             let containLocation = markerInfo?.marker?.getPosition()?.lat();
             if (containLocation != undefined && statusCondition) {
@@ -945,7 +945,7 @@ export default {
             let statusCondition =
               target === "PENDING"
                 ? driver.activeDriverOrder?.status?.includes("PENDING") ||
-                  driver.activeDriverOrder?.status?.includes("RESCHEDULED")
+                  driver.activeDriverOrder?.status?.includes("RESCHEDULE")
                 : driver.activeDriverOrder?.status?.includes(target);
 
             if (statusCondition && markerInfo.marker) {
@@ -1124,7 +1124,7 @@ export default {
 
         if (
           order.status.includes("PENDING") ||
-          order.status.includes("RESCHEDULED")
+          order.status.includes("RESCHEDULE")
         ) {
           content =
             "ETA: " +
@@ -1142,7 +1142,7 @@ export default {
           progressBarActivity = `<p class="order-status-text-2 text-green-1">${order?.status}</p>`;
         } else if (
           order?.status?.includes("PENDING") ||
-          order?.status?.includes("RESCHEDULED")
+          order?.status?.includes("RESCHEDULE")
         ) {
           progressBarContent = `<div class="progress-bar rounded-4 bg-blue-1" style="width: 0%"></div>`;
           progressBarActivity = `<p class="order-status-text-2 text-blue-1">${order?.status}</p>`;

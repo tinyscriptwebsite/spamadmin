@@ -7,7 +7,7 @@
       </div>
       <div class="progress rounded-4 mt-1" role="progressbar" aria-label="Driver Name 1" aria-valuenow="25"
         aria-valuemin="0" aria-valuemax="100" style="height: 8px">
-        <div v-if="data?.status?.includes('PENDING') || data?.status?.includes('RESCHEDULED')"
+        <div v-if="data?.status?.includes('PENDING') || data?.status?.includes('RESCHEDULE')"
           class="progress-bar rounded-4" style="width: 0%"></div>
         <div v-else-if="data?.status?.includes('PROGRESS')" :class="['progress-bar', 'rounded-4', 'bg-orange-1']"
           :style="{ width: progressPercentage }"></div>

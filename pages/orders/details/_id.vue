@@ -46,7 +46,7 @@
                   alt="Truck" class="mw-100 h-auto me-1" />
                 <img v-else-if="data?.status.includes('CANCELLED')" src="/images/truck-icon-3.webp" width="36"
                   height="36" alt="Truck" class="mw-100 h-auto me-1" />
-                <img v-else-if="data?.status.includes('PENDING') || data?.status.includes('RESCHEDULED')"
+                <img v-else-if="data?.status.includes('PENDING') || data?.status.includes('RESCHEDULE')"
                   src="/images/delivery-Bagde-1.svg" width="36" height="36" alt="Truck" class="mw-100 h-auto me-1" />
                 <img v-else-if="data?.status.includes('DELIVERED')" src="/images/truck-icon-2.webp" width="36"
                   height="36" alt="Truck" class="mw-100 h-auto me-1" />
@@ -69,7 +69,7 @@
                 !data?.status.includes('DELIVERED')
               " :id="data?._id" @update="afterCancelOrder" />
 
-              <div v-if="data?.status.includes('PENDING') || data?.status.includes('RESCHEDULED')">
+              <div v-if="data?.status.includes('PENDING') || data?.status.includes('RESCHEDULE')">
                 <EditOrder :orderData="data" @update="afterEditOrder" />
               </div>
               <reorder
@@ -198,7 +198,7 @@
                         ),
                         'badge badge-blue-1 fw-semibold': data?.status?.includes(
                           'PENDING'
-                        ) || data?.status?.includes('RESCHEDULED'),
+                        ) || data?.status?.includes('RESCHEDULE'),
                       }">{{ data?.status?.replaceAll("_", " ") }}</span>
                     </td>
                   </tr>
@@ -259,7 +259,7 @@
                 <div class="de-h-timeline-item">
                   <img v-if="data?.status.includes('DELIVERED')" src="/images/delivery-icon-1-green.svg" width="40"
                     height="40" alt="icon" class="mw-100 h-auto mb-1" />
-                  <img v-else-if="data?.status.includes('PENDING') || data?.status.includes('RESCHEDULED')"
+                  <img v-else-if="data?.status.includes('PENDING') || data?.status.includes('RESCHEDULE')"
                     src="/images/delivery-icon-1-blue.svg" width="40" height="40" alt="icon"
                     class="mw-100 h-auto mb-1" />
                   <img v-else-if="data?.status.includes('CANCELLED')" src="/images/delivery-icon-1-red.svg" width="40"
@@ -272,7 +272,7 @@
 
                   <p class="timeline-text-1">
                     {{
-                      data?.status.includes("PENDING") || data?.status.includes("RESCHEDULED") ? "Pending"
+                      data?.status.includes("PENDING") || data?.status.includes("RESCHEDULE") ? "Pending"
                         : data?.status.includes("PROGRESS") ? "Delivery Started"
                           : data?.status.includes("DELIVERED") ? "Delivery Started"
                             : data?.status.includes("CANCELLED") ? "Delivery Started"
@@ -281,7 +281,7 @@
                   </p>
 
                   <p class="timeline-text-2">
-                    {{ data?.status.includes("PENDING") || data?.status.includes('RESCHEDULED') ? data?.createdAt ?
+                    {{ data?.status.includes("PENDING") || data?.status.includes('RESCHEDULE') ? data?.createdAt ?
                       formatTime(data?.createdAt,
                         'MM/DD/YYYY, hh:mm A') :
                       '-' : data?.deliveryStarted ? formatTime(data.deliveryStarted, 'MM/DD/YYYY, hh:mm A') :
@@ -291,7 +291,7 @@
                 <div class="de-h-timeline-item text-end">
                   <img v-if="data?.status.includes('DELIVERED')" src="/images/delivery-icon-green.svg" width="40"
                     height="40" alt="icon" class="mw-100 h-auto mb-1" />
-                  <img v-else-if="data?.status.includes('PENDING') || data?.status.includes('RESCHEDULED')"
+                  <img v-else-if="data?.status.includes('PENDING') || data?.status.includes('RESCHEDULE')"
                     src="/images/delivery-icon-gray.svg" width="40" height="40" alt="icon" class="mw-100 h-auto mb-1" />
                   <img v-else-if="data?.status.includes('PROGRESS')" src="/images/delivery-icon-orange.svg" width="40"
                     height="40" alt="icon" class="mw-100 h-auto mb-1" />

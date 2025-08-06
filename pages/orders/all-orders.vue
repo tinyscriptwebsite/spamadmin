@@ -335,7 +335,7 @@
                 'badge badge-red-1': item.status.includes('CANCELLED'),
                 'badge badge-yellow-1': item.status.includes('PROGRESS'),
                 'badge badge-green-1': item.status.includes('DELIVERED'),
-                'badge badge-blue-1': item.status.includes('PENDING') || item.status.includes('RESCHEDULED'),
+                'badge badge-blue-1': item.status.includes('PENDING') || item.status.includes('RESCHEDULE'),
               }">
                 {{ item.status.replaceAll("_", " ") }}
               </span>
@@ -631,7 +631,7 @@ export default {
       return this.allList.filter(order => deliveredStatuses.includes(order.status));
     },
     pending() {
-      return this.allList.filter(order => pendingStatuses.includes(order.status) || order.status.includes('RESCHEDULED'));
+      return this.allList.filter(order => pendingStatuses.includes(order.status) || order.status.includes('RESCHEDULE'));
     },
     inProgress() {
       return this.allList.filter(order => inProgressStatuses.includes(order.status));
@@ -735,7 +735,7 @@ export default {
             originalStart.setHours(0, 0, 0, 0);
             originalEnd.setHours(23, 59, 59, 999);
             this.list = this.allList.filter(order => {
-              const conditionDate = order.status.includes("RESCHEDULED") ? new Date(order.deliveryDate) : order.status.includes("DELIVERED") ? new Date(order.deliveredAt) : new Date(order.createdAt);
+              const conditionDate = order.status.includes("RESCHEDULE") ? new Date(order.deliveryDate) : order.status.includes("DELIVERED") ? new Date(order.deliveredAt) : new Date(order.createdAt);
               return conditionDate >= originalStart && conditionDate <= originalEnd;
             }).sort((a, b) => {
               return getPriority(a.status) - getPriority(b.status);
@@ -751,7 +751,7 @@ export default {
             previousEnd.setHours(23, 59, 59, 999);
 
             const previousPeriodOrders = this.allList.filter(order => {
-              const conditionDate = order.status.includes("RESCHEDULED") ? new Date(order.order.deliveryDate) : order.status.includes("DELIVERED") ? new Date(order.deliveredAt) : new Date(order.createdAt);
+              const conditionDate = order.status.includes("RESCHEDULE") ? new Date(order.order.deliveryDate) : order.status.includes("DELIVERED") ? new Date(order.deliveredAt) : new Date(order.createdAt);
               return conditionDate >= previousStart && conditionDate <= previousEnd;
             });
 

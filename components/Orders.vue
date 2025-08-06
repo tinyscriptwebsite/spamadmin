@@ -46,11 +46,11 @@
     border-radius: 50%;
   " :style="{
     borderColor: item.status.includes('DELIVERED') ? '#10B981'
-      : item.status.includes('PENDING') || item.status.includes('RESCHEDULED') ? '#3B82F6'
+      : item.status.includes('PENDING') || item.status.includes('RESCHEDULE') ? '#3B82F6'
         : item.status.includes('PROGRESS') ? '#F59E0B'
           : '#9CA3AF',
     color: item.status.includes('DELIVERED') ? '#047857'
-      : item.status.includes('PENDING') || item.status.includes('RESCHEDULED') ? '#1E40AF'
+      : item.status.includes('PENDING') || item.status.includes('RESCHEDULE') ? '#1E40AF'
         : item.status.includes('PROGRESS') ? '#92400E'
           : '#6B7280'
   }">
@@ -71,7 +71,7 @@
         <div class="pd-item-icon-holder">
           <img v-if="item.status.includes('DELIVERED')" src="/images/delivery-Bagde-3.svg" width="36" height="36"
             alt="Delivery Truck Icon" />
-          <img v-else-if="item.status.includes('PENDING') || item.status.includes('RESCHEDULED')"
+          <img v-else-if="item.status.includes('PENDING') || item.status.includes('RESCHEDULE')"
             src="/images/delivery-Bagde-1.svg" width="36" height="36" alt="Delivery Truck Icon" />
           <img v-else-if="item.status.includes('PROGRESS')" src="/images/delivery-Bagde-2.svg" width="36" height="36"
             alt="Delivery Truck Icon" />
