@@ -348,11 +348,15 @@
               </div>
             </template>
             <template #[`item.createdAt`]="{ item }">
-              {{ formatTime(item.createdAt, "HH:mm A MM/DD/YYYY") }} <br />
+              {{ formatTime(item.createdAt, "MM/DD/YYYY") }}<br />
+              {{ formatTime(item.createdAt, "hh:mm:ss A") }}
             </template>
+
             <template #[`item.updatedAt`]="{ item }">
-              {{ formatTime(item.updatedAt, "HH:mm A MM/DD/YYYY") }} <br />
+              {{ formatTime(item.updatedAt, "MM/DD/YYYY") }} <br />
+              {{ formatTime(item.updatedAt, "hh:mm:ss A") }}
             </template>
+
             <template #[`item.orderQuantity`]="{ item }">
               {{ formatWeight(item.orderQuantity) }}
             </template>
