@@ -58,7 +58,7 @@
                       'badge badge-red-1': item.status?.includes('CANCELLED'),
                       'badge badge-yellow-1': item.status?.includes('PROGRESS'),
                       'badge badge-green-1': item.status?.includes('DELIVERED'),
-                      'badge badge-blue-1': item.status?.includes('PENDING') || item.status?.includes('RESCHEDULE'),
+                      'badge badge-blue-1': item.status?.includes('PENDING') || item.status?.includes('RESCHEDULED'),
                     }">
                       {{ item.status?.replaceAll("_", " ") }}</span>
                   </td>
@@ -67,7 +67,7 @@
 
                   </td>
                   <td class="fw-medium text-no-wrap">
-                    <v-btn v-if="item.status.includes('PENDING') || item.status.includes('RESCHEDULE')" small
+                    <v-btn v-if="item.status.includes('PENDING') || item.status.includes('RESCHEDULED')" small
                       @click="viewETA(item)" color="primary">View
                       ETA</v-btn>
                     <P v-else>
@@ -184,7 +184,7 @@ export default {
         this.$emit('update', null);
       } else {
         this.selectedStatus = status;
-        const filtered = this.orders.filter(order => status === "PENDING" ? order.status.includes("PENDING") || order.status.includes("RESCHEDULE") : order.status.includes(status));
+        const filtered = this.orders.filter(order => status === "PENDING" ? order.status.includes("PENDING") || order.status.includes("RESCHEDULED") : order.status.includes(status));
         this.dialogData = filtered;
         if (!filtered.length) return;
         this.dialog = true;

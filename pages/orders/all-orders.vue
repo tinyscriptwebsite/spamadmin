@@ -335,7 +335,7 @@
                 'badge badge-red-1': item.status.includes('CANCELLED'),
                 'badge badge-yellow-1': item.status.includes('PROGRESS'),
                 'badge badge-green-1': item.status.includes('DELIVERED'),
-                'badge badge-blue-1': item.status.includes('PENDING') || item.status.includes('RESCHEDULE'),
+                'badge badge-blue-1': item.status.includes('PENDING') || item.status.includes('RESCHEDULED'),
               }">
                 {{ item.status.replaceAll("_", " ") }}
               </span>
@@ -631,7 +631,7 @@ export default {
       return this.allList.filter(order => deliveredStatuses.includes(order.status));
     },
     pending() {
-      return this.allList.filter(order => pendingStatuses.includes(order.status) || order.status.includes('RESCHEDULE'));
+      return this.allList.filter(order => pendingStatuses.includes(order.status) || order.status.includes('RESCHEDULED'));
     },
     inProgress() {
       return this.allList.filter(order => inProgressStatuses.includes(order.status));
@@ -735,7 +735,7 @@ export default {
             originalStart.setHours(0, 0, 0, 0);
             originalEnd.setHours(23, 59, 59, 999);
             this.list = this.allList.filter(order => {
-              const conditionDate = order.status.includes("RESCHEDULE") ? new Date(order.deliveryDate) : order.status.includes("DELIVERED") ? new Date(order.deliveredAt) : new Date(order.createdAt);
+              const conditionDate = order.status.includes("RESCHEDULED") ? new Date(order.deliveryDate) : order.status.includes("DELIVERED") ? new Date(order.deliveredAt) : new Date(order.createdAt);
               return conditionDate >= originalStart && conditionDate <= originalEnd;
             }).sort((a, b) => {
               return getPriority(a.status) - getPriority(b.status);
@@ -751,7 +751,7 @@ export default {
             previousEnd.setHours(23, 59, 59, 999);
 
             const previousPeriodOrders = this.allList.filter(order => {
-              const conditionDate = order.status.includes("RESCHEDULE") ? new Date(order.order.deliveryDate) : order.status.includes("DELIVERED") ? new Date(order.deliveredAt) : new Date(order.createdAt);
+              const conditionDate = order.status.includes("RESCHEDULED") ? new Date(order.order.deliveryDate) : order.status.includes("DELIVERED") ? new Date(order.deliveredAt) : new Date(order.createdAt);
               return conditionDate >= previousStart && conditionDate <= previousEnd;
             });
 
@@ -814,7 +814,7 @@ export default {
                 delay: filterByStatuse([EOrderStatus.PENDING_DELAY], pendingList).length,
                 rollOver: filterByStatuse([EOrderStatus.PENDING_ROLL_OVER], pendingList).length,
                 collection: filterByStatuse([EOrderStatus.PENDING_COLLECTION], pendingList).length,
-                reschedule: filterByStatuse([EOrderStatus.RESCHEDULE, EOrderStatus.RESCHEDULE_REQUEST], this.list).length,
+                reschedule: filterByStatuse([EOrderStatus.RESCHEDULED, EOrderStatus.RESCHEDULE_REQUEST], this.list).length,
                 growth: pendingGrowth
               },
               inProgress: {

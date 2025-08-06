@@ -98,7 +98,7 @@
                   <div
                     v-if="
                       data?.status.includes('PENDING') ||
-                      data?.status.includes('RESCHEDULE')
+                      data?.status.includes('RESCHEDULED')
                     "
                   >
                     <edit-order :orderData="data" @update="afterEditOrder" />
@@ -328,7 +328,7 @@
                 <img
                   v-else-if="
                     data?.status.includes('PENDING') ||
-                    data?.status?.includes('RESCHEDULE')
+                    data?.status?.includes('RESCHEDULED')
                   "
                   src="/images/delivery-icon-1-blue.svg"
                   width="40"
@@ -357,7 +357,7 @@
                 <p class="timeline-text-1">
                   {{
                     data?.status.includes("PENDING") ||
-                    data?.status.includes("RESCHEDULE")
+                    data?.status.includes("RESCHEDULED")
                       ? "Pending" +
                         (data?.status.includes("ROLL_OVER")
                           ? "(Roll Over)"
@@ -383,7 +383,7 @@
                 <p class="timeline-text-2">
                   {{
                     data?.status.includes("PENDING") ||
-                    data?.status.includes("RESCHEDULE")
+                    data?.status.includes("RESCHEDULED")
                       ? data?.createdAt
                         ? formatTime(data.createdAt, "MM/DD/YYYY, hh:mm A")
                         : "-"
@@ -470,7 +470,7 @@
                 <img
                   v-else-if="
                     data?.status?.includes('PENDING') ||
-                    data?.status?.includes('RESCHEDULE')
+                    data?.status?.includes('RESCHEDULED')
                   "
                   src="/images/delivery-icon-gray.svg"
                   width="40"

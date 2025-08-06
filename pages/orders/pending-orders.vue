@@ -171,7 +171,7 @@
                 'badge badge-red-1': item.status.includes('CANCELLED'),
                 'badge badge-yellow-1': item.status.includes('PROGRESS'),
                 'badge badge-green-1': item.status.includes('DELIVERED'),
-                'badge badge-blue-1': item.status.includes('PENDING') || item.status.includes('RESCHEDULE'),
+                'badge badge-blue-1': item.status.includes('PENDING') || item.status.includes('RESCHEDULED'),
               }">
                 {{ item.status.replaceAll("_", " ") }}
               </span>
@@ -476,7 +476,7 @@ export default {
       return this.allList.filter(order => EOrderStatus.PENDING_COLLECTION === order.status);
     },
     rollOver() {
-      const statuses = [EOrderStatus.PENDING_ROLL_OVER, EOrderStatus.RESCHEDULE, EOrderStatus.RESCHEDULE_REQUEST];
+      const statuses = [EOrderStatus.PENDING_ROLL_OVER, EOrderStatus.RESCHEDULED, EOrderStatus.RESCHEDULE_REQUEST];
       return this.allList.filter(order => statuses.includes(order.status));
     },
   },
@@ -548,14 +548,14 @@ export default {
             const pending = filterByStatuse([EOrderStatus.PENDING_ORDER], this.list);
             const delay = filterByStatuse([EOrderStatus.PENDING_DELAY], this.list);
             const collection = filterByStatuse([EOrderStatus.PENDING_COLLECTION], this.list);
-            const rollOver = filterByStatuse([EOrderStatus.PENDING_ROLL_OVER, EOrderStatus.RESCHEDULE, EOrderStatus.RESCHEDULE_REQUEST], this.list);
+            const rollOver = filterByStatuse([EOrderStatus.PENDING_ROLL_OVER, EOrderStatus.RESCHEDULED, EOrderStatus.RESCHEDULE_REQUEST], this.list);
 
             const dateWisePending = groupArrayByDate(pending)
             const dateWiseDelay = groupArrayByDate(delay)
             const dateWiseCollection = groupArrayByDate(collection)
             const dateWiseRollOver = groupArrayByDate(rollOver)
 
-            const prepending = filterByStatuse([EOrderStatus.PENDING_ORDER, EOrderStatus.RESCHEDULE], previousPeriodOrders).length;
+            const prepending = filterByStatuse([EOrderStatus.PENDING_ORDER, EOrderStatus.RESCHEDULED], previousPeriodOrders).length;
             const predelay = filterByStatuse([EOrderStatus.PENDING_DELAY], previousPeriodOrders).length;
             const precollection = filterByStatuse([EOrderStatus.PENDING_COLLECTION], previousPeriodOrders).length;
             const prerollOver = filterByStatuse([EOrderStatus.PENDING_ROLL_OVER], previousPeriodOrders).length;

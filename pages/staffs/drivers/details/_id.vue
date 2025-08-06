@@ -788,7 +788,7 @@ export default {
       const inProgress = filterByStatuse(inProgressStatuses, currentOrders).length;
       const cancle = filterByStatuse(cancelledStatuses, currentOrders).length;
       const rollOverOrders = currentOrders.filter(
-        (order) => order.rollOver || order.status.includes("RESCHEDULE")
+        (order) => order.rollOver || order.status.includes("RESCHEDULED")
 
       )
       const rollOverAmount = rollOverOrders.reduce(
@@ -1004,7 +1004,7 @@ export default {
         rollOver: {
           value: rollOverAmount,
           timeline: datewiseRollOver.map((dateWiseOrder) => {
-            dateWiseOrder.orders = dateWiseOrder.orders.filter((order) => order.rollOver || order.status.includes(EOrderStatus.RESCHEDULE));
+            dateWiseOrder.orders = dateWiseOrder.orders.filter((order) => order.rollOver || order.status.includes(EOrderStatus.RESCHEDULED));
             return {
               first: dateWiseOrder.date, second: `$${dateWiseOrder.orders.reduce((total, order) => total + order.orderAmount, 0)}`, details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${productName(order.product)} - at ${moment(order.createdAt).format("hh:mma")}`, second: `$${order.orderAmount}` } })
             }

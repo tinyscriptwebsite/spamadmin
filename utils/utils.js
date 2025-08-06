@@ -105,7 +105,7 @@ export const pendingStatuses = [
   EOrderStatus.PENDING_DELAY,
   EOrderStatus.PENDING_ORDER,
   EOrderStatus.PENDING_ROLL_OVER,
-  EOrderStatus.RESCHEDULE,
+  EOrderStatus.RESCHEDULED,
   EOrderStatus.RESCHEDULE_REQUEST,
 ];
 export const inProgressStatuses = [
@@ -206,7 +206,7 @@ export const getPriority = (status) => {
   const priority = [
     "PROGRESS",
     "PENDING",
-    "RESCHEDULE",
+    "RESCHEDULED",
     "DELIVERED",
     "CANCELLED",
   ];
@@ -222,7 +222,7 @@ export const getStatusColor = (status) => {
   if (status.includes("PROGRESS")) return yellowColor;
   if (
     status.includes("PENDING") ||
-    status.includes("RESCHEDULE") ||
+    status.includes("RESCHEDULED") ||
     status.includes("QUEUE")
   )
     return blueColor;

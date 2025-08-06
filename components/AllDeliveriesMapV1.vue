@@ -189,7 +189,7 @@
                     'badge badge-green-1': item.status?.includes('DELIVERED'),
                     'badge badge-blue-1':
                       item.status?.includes('PENDING') ||
-                      item.status?.includes('RESCHEDULE'),
+                      item.status?.includes('RESCHEDULED'),
                   }"
                 >
                   {{ item.status?.replaceAll("_", " ") }}
@@ -205,7 +205,7 @@
                 <v-btn
                   v-if="
                     item.status.includes('PENDING') ||
-                    item.status.includes('RESCHEDULE')
+                    item.status.includes('RESCHEDULED')
                   "
                   small
                   @click="showRouteOnMap(item)"
@@ -926,7 +926,7 @@ export default {
             let statusCondition =
               target === "PENDING"
                 ? item?.status?.includes("PENDING") ||
-                  item?.status?.includes("RESCHEDULE")
+                  item?.status?.includes("RESCHEDULED")
                 : item?.status?.includes(target);
             let containLocation = markerInfo?.marker?.getPosition()?.lat();
             if (containLocation != undefined && statusCondition) {
@@ -1101,7 +1101,7 @@ export default {
 
         if (
           order.status.includes("PENDING") ||
-          order.status.includes("RESCHEDULE")
+          order.status.includes("RESCHEDULED")
         ) {
           content =
             "ETA: " +
@@ -1119,7 +1119,7 @@ export default {
           progressBarActivity = `<p class="order-status-text-2 text-green-1">${order?.status}</p>`;
         } else if (
           order?.status?.includes("PENDING") ||
-          order?.status?.includes("RESCHEDULE")
+          order?.status?.includes("RESCHEDULED")
         ) {
           progressBarContent = `<div class="progress-bar rounded-4 bg-blue-1" style="width: 0%"></div>`;
           progressBarActivity = `<p class="order-status-text-2 text-blue-1">${order?.status}</p>`;
