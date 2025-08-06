@@ -1,10 +1,24 @@
 <template>
-  <v-autocomplete :label="label" :placeholder="`Please select your ${label}`" outlined class="rounded-lg"
-    v-model="selected" :loading="loading" item-value="_id" clearable background-color="white" item-text="fullName" dense
-    hide-details :items="list" :menu-props="{
+  <v-autocomplete
+    :label="label"
+    :placeholder="`Please select your ${label}`"
+    outlined
+    class="rounded-lg"
+    v-model="selected"
+    :loading="loading"
+    item-value="_id"
+    clearable
+    background-color="white"
+    item-text="fullName"
+    dense
+    hide-details
+    :items="list"
+    :menu-props="{
       zIndex: 999,
       rounded: 'lg',
-    }" @change="onDriverChange">
+    }"
+    @change="onDriverChange"
+  >
     <template v-slot:item="data">
       <template>
         <v-list-item-content>
@@ -36,7 +50,7 @@ export default {
     },
     driversList: {
       type: Array,
-      default: () => ([])
+      default: () => [],
     },
   },
   mounted() {
@@ -59,12 +73,14 @@ export default {
         if (newVal.length) {
           this.list = newVal;
         }
-      }
-    }
+      },
+    },
   },
   methods: {
     onDriverChange() {
-      const selectedDriver = this.list.find(driver => driver._id === this.selected);
+      const selectedDriver = this.list.find(
+        (driver) => driver._id === this.selected
+      );
       this.$emit("update", selectedDriver);
     },
     async loadInfo() {
@@ -82,7 +98,6 @@ export default {
         });
 
         this.loading = false;
-
         if (response.data.status) {
           this.list = response.data.data;
           this.$emit("driversList", response.data.data);
@@ -94,7 +109,9 @@ export default {
         if (e?.response?.data?.message) {
           this.$root.Notification.error(e.response.data.message);
         } else {
-          this.$root.Notification.error("An unexpected error occurred in User Selector");
+          this.$root.Notification.error(
+            "An unexpected error occurred in User Selector"
+          );
         }
       }
     },

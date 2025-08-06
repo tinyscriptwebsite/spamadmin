@@ -719,7 +719,6 @@ export default {
         clientDocument: this.client,
         payingCollection: this.payingCollection,
       };
-      console.log(this.driver);
       if (this.driver) body.driver = this.driver;
       if (this.clientId) body.client = this.clientId;
       this.$axios({

@@ -34,7 +34,7 @@
                   <img v-else src="/images/user-placeholder.webp" :alt="data?.driver?.fullName" width="40" height="40"
                     class="d-block object-fit-cover rounded-circle" />
                 </div>
-                <UserSelector defaultQuery="&role=DRIVER" :driversList="driversList" label="Driver"
+                <UserSelector defaultQuery="&role=DRIVER" label="Driver"
                   @update="afterFindDriver" :value="data?.driver?._id" />
                 <!-- Right side - Actions -->
                 <div class="d-flex align-items-center gap-2 ml-auto mb-2">
@@ -45,7 +45,7 @@
                   <complaint @update="afterEditOrder" :defaultQuery="`?order=${data?._id}`" />
                   <div v-if="
                     data?.status.includes('PENDING') ||
-                    data?.status.includes('RESCHEDULED')
+                    data?.status.includes('RESCHEDULE')
                   ">
                     <edit-order :orderData="data" @update="afterEditOrder" />
                   </div>
@@ -184,7 +184,7 @@
                   height="40" alt="icon" class="mw-100 h-auto mb-1" />
                 <img v-else-if="
                   data?.status.includes('PENDING') ||
-                  data?.status?.includes('RESCHEDULED')
+                  data?.status?.includes('RESCHEDULE')
                 " src="/images/delivery-icon-1-blue.svg" width="40" height="40" alt="icon"
                   class="mw-100 h-auto mb-1" />
                 <img v-else-if="data?.status.includes('CANCELLED')" src="/images/cancle-dellivery-icon.svg" width="40"
@@ -196,7 +196,7 @@
                 <p class="timeline-text-1">
                   {{
                     data?.status.includes("PENDING") ||
-                      data?.status.includes("RESCHEDULED")
+                      data?.status.includes("RESCHEDULE")
                       ? "Pending" +
                       (data?.status.includes("ROLL_OVER")
                         ? "(Roll Over)"
@@ -222,7 +222,7 @@
                 <p class="timeline-text-2">
                   {{
                     data?.status.includes("PENDING") ||
-                      data?.status.includes("RESCHEDULED")
+                      data?.status.includes("RESCHEDULE")
                       ? data?.createdAt
                         ? formatTime(data.createdAt, "MM/DD/YYYY, hh:mm A")
                         : "-"
@@ -290,7 +290,7 @@
                   height="40" alt="Delivered Icon" class="mw-100 h-auto mb-1" />
                 <img v-else-if="
                   data?.status?.includes('PENDING') ||
-                  data?.status?.includes('RESCHEDULED')
+                    data?.status?.includes('RESCHEDULE')
                 " src="/images/delivery-icon-gray.svg" width="40" height="40" alt="Pending Icon"
                   class="mw-100 h-auto mb-1" />
                 <img v-else-if="data?.status?.includes('PROGRESS')" src="/images/delivery-icon-orange.svg" width="40"
