@@ -51,7 +51,7 @@ export default {
         },
         {
           name: "Reschedule",
-          value: "RESCHEDULE",
+          value: "RESCHEDULED",
         },
         {
           name: "Reschedule Request",

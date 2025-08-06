@@ -27,7 +27,7 @@
                 alt="Truck" class="mw-100 h-auto me-1" />
               <img v-else-if="item.status.includes('CANCELLED')" src="/images/truck-icon-3.webp" width="36" height="36"
                 alt="Truck" class="mw-100 h-auto me-1" />
-              <img v-else-if="item.status.includes('PENDING') || item.status.includes('RESCHEDULE')"
+              <img v-else-if="item.status.includes('PENDING') || item.status.includes('RESCHEDULED')"
                 src="/images/delivery-Bagde-1.svg" width="36" height="36" alt="Truck" class="mw-100 h-auto me-1" />
               <img v-else-if="item.status.includes('DELIVERED')" src="/images/truck-icon-2.webp" width="36" height="36"
                 alt="Truck" class="mw-100 h-auto me-1" />
@@ -154,7 +154,7 @@
                       'badge badge-blue-1 fw-semibold': item.status?.includes(
                         'PENDING'
                       ) || item.status?.includes(
-                        'RESCHEDULE'
+                        'RESCHEDULED'
                       ),
                     }">{{ item.status?.replaceAll("_", " ") }}</span>
                   </td>
@@ -216,7 +216,7 @@
               <div class="de-h-timeline-item">
                 <img v-if="item?.status.includes('DELIVERED')" src="/images/delivery-icon-1-green.svg" width="40"
                   height="40" alt="icon" class="mw-100 h-auto mb-1" />
-                <img v-else-if="item?.status.includes('PENDING') || item?.status.includes('RESCHEDULE')"
+                <img v-else-if="item?.status.includes('PENDING') || item?.status.includes('RESCHEDULED')"
                   src="/images/delivery-icon-1-blue.svg" width="40" height="40" alt="icon" class="mw-100 h-auto mb-1" />
                 <img v-else-if="item?.status.includes('CANCELLED')" src="/images/delivery-icon-1-red.svg" width="40"
                   height="40" alt="icon" class="mw-100 h-auto mb-1" />
@@ -228,7 +228,7 @@
 
                 <p class="timeline-text-1">
                   {{
-                    item?.status.includes("PENDING") || item?.status.includes("RESCHEDULE") ? "Pending"
+                    item?.status.includes("PENDING") || item?.status.includes("RESCHEDULED") ? "Pending"
                       : item?.status.includes("PROGRESS") ? "Delivery Started"
                         : item?.status.includes("DELIVERED") ? "Delivery Started"
                           : item?.status.includes("CANCELLED") ? "Delivery Started"
@@ -237,7 +237,7 @@
                 </p>
 
                 <p class="timeline-text-2">
-                  {{ item?.status.includes("PENDING") || item?.status.includes("RESCHEDULE") ? item?.createdAt ?
+                  {{ item?.status.includes("PENDING") || item?.status.includes("RESCHEDULED") ? item?.createdAt ?
                     formatTime(item.createdAt,
                       'MM/DD/YYYY, hh:mm A') :
                     '-' : item?.deliveryStarted ? formatTime(item.deliveryStarted, 'MM/DD/YYYY, hh:mm A') :
@@ -247,7 +247,7 @@
               <div class="de-h-timeline-item text-end">
                 <img v-if="item?.status.includes('DELIVERED')" src="/images/delivery-icon-green.svg" width="40"
                   height="40" alt="icon" class="mw-100 h-auto mb-1" />
-                <img v-else-if="item?.status.includes('PENDING') || item?.status.includes('RESCHEDULE')"
+                <img v-else-if="item?.status.includes('PENDING') || item?.status.includes('RESCHEDULED')"
                   src="/images/delivery-icon-gray.svg" width="40" height="40" alt="icon" class="mw-100 h-auto mb-1" />
                 <img v-else-if="item?.status.includes('PROGRESS')" src="/images/delivery-icon-orange.svg" width="40"
                   height="40" alt="icon" class="mw-100 h-auto mb-1" />

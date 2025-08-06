@@ -16,7 +16,7 @@
       :class="{ 'blink-active': hoveredOrder === item._id || (isBlink && item._id === items[0]?._id) }">
       <v-card :to="'/orders/details/' + item._id" flat class="pd-item-opener ml-4" title="Click for More Info">
         <!-- Your existing card content -->
-        <!-- Blue filled circle for RESCHEDULE -->
+        <!-- Blue filled circle for RESCHEDULED -->
         <div v-if="item.status === 'RESCHEDULE_REQUEST'" style="
     position: absolute;
     left: -19px;
@@ -46,11 +46,11 @@
     border-radius: 50%;
   " :style="{
     borderColor: item.status.includes('DELIVERED') ? '#10B981'
-      : item.status.includes('PENDING') || item.status.includes('RESCHEDULE') ? '#3B82F6'
+      : item.status.includes('PENDING') || item.status.includes('RESCHEDULED') ? '#3B82F6'
         : item.status.includes('PROGRESS') ? '#F59E0B'
           : '#9CA3AF',
     color: item.status.includes('DELIVERED') ? '#047857'
-      : item.status.includes('PENDING') || item.status.includes('RESCHEDULE') ? '#1E40AF'
+      : item.status.includes('PENDING') || item.status.includes('RESCHEDULED') ? '#1E40AF'
         : item.status.includes('PROGRESS') ? '#92400E'
           : '#6B7280'
   }">
@@ -71,7 +71,7 @@
         <div class="pd-item-icon-holder">
           <img v-if="item.status.includes('DELIVERED')" src="/images/delivery-Bagde-3.svg" width="36" height="36"
             alt="Delivery Truck Icon" />
-          <img v-else-if="item.status.includes('PENDING') || item.status.includes('RESCHEDULE')"
+          <img v-else-if="item.status.includes('PENDING') || item.status.includes('RESCHEDULED')"
             src="/images/delivery-Bagde-1.svg" width="36" height="36" alt="Delivery Truck Icon" />
           <img v-else-if="item.status.includes('PROGRESS')" src="/images/delivery-Bagde-2.svg" width="36" height="36"
             alt="Delivery Truck Icon" />
@@ -83,7 +83,7 @@
             #{{ item.orderId }} {{ item.status?.replaceAll("_", " ") + " " +
               (item?.status.includes("ROLL_OVER") ?
                 "(Late Deliveries)" : "") }}
-            <span v-if="isDelayed(item.status) && formatDelay(item)">
+            <span v-if="isDelayed(item) && formatDelay(item)">
               (Late by {{ formatDelay(item) }})
             </span>
           </p>
@@ -141,8 +141,8 @@ export default {
     this.getData();
   },
   methods: {
-    isDelayed(status) {
-      return status === 'IN_PROGRESS_DELAY' || status === 'DELIVERED_DELAYED';
+    isDelayed(order) {
+      return new Date(order.expectedDeliveryTime).getTime() < new Date().getTime() || order.status === "DELIVERED_DELAYED"
     },
     formatDelay(item) {
       if (!item || !item.expectedDeliveryTime) return '0 min';
@@ -189,7 +189,7 @@ export default {
             });
 
             const progressOrders = sortedByStatus.filter(item => item.status.includes('PROGRESS'));
-            const pendingAndRescheduleOrders = sortedByStatus.filter(item => item.status.includes('PENDING') || item.status === "RESCHEDULE");
+            const pendingAndRescheduleOrders = sortedByStatus.filter(item => item.status.includes('PENDING') || item.status === "RESCHEDULED");
             const RescheduleRequestOrders = sortedByStatus.filter(item => item.status === "RESCHEDULE_REQUEST");
             const deliveredAndCancelledOrders = sortedByStatus.filter(item => item.status.includes('DELIVERED') || item.status.includes('CANCELLED'));
             const pendingAndRescheduleOrdersSortedAccordingToEta = pendingAndRescheduleOrders.sort((a, b) => a.orderSequence - b.orderSequence);

@@ -551,7 +551,7 @@ export default {
           const totalRecivecollection = unpaidCollection + reciveCollection
 
           const rollOverOrders = this.orderlist.filter(
-            (order) => order.rollOver || order.status.includes(EOrderStatus.RESCHEDULE
+            (order) => order.rollOver || order.status.includes(EOrderStatus.RESCHEDULED
             ))
 
           const rollOverAmount = rollOverOrders.reduce(
@@ -714,7 +714,7 @@ export default {
             TotalRollOver: {
               value: rollOverAmount,
               timeline: dateWiseRollOver.map((dateWiseOrder) => {
-                dateWiseOrder.orders = dateWiseOrder.orders.filter((order) => order.rollOver || order.status.includes(EOrderStatus.RESCHEDULE));
+                dateWiseOrder.orders = dateWiseOrder.orders.filter((order) => order.rollOver || order.status.includes(EOrderStatus.RESCHEDULED));
                 return {
                   first: dateWiseOrder.date, second: `${formatWeight(dateWiseOrder.orders.reduce((total, order) => total + order.orderQuantity, 0))}`, details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${productName(order.product)} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${formatWeight(order.orderQuantity)}` } })
                 }

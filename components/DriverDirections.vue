@@ -178,7 +178,14 @@ export default {
         previousValidPoint = currentDest;
       }
 
-      if (this.enableBounds && this.map) {
+      // Check if any destination has PROGRESS status and zoom to it
+      const hasProgressDestination = this.destinations.some(dest => 
+        dest.status && dest.status.includes("PROGRESS")
+      );
+      
+      if (hasProgressDestination) {
+        this.zoomToProgressDestination();
+      } else if (this.enableBounds && this.map) {
         this.map.fitBounds(this.bounds);
       }
     },
@@ -588,7 +595,16 @@ export default {
         );
       }
 
-      this.updateBounds(newLocation);
+      // Check if any destination has PROGRESS status and zoom to it
+      const hasProgressDestination = this.destinations.some(dest => 
+        dest.status && dest.status.includes("PROGRESS")
+      );
+      
+      if (hasProgressDestination) {
+        this.zoomToProgressDestination();
+      } else {
+        this.updateBounds(newLocation);
+      }
     },
     updateSingleRoute(origin, destination, locationInformation) {
       this.directionsService.route(
@@ -614,6 +630,27 @@ export default {
         if (this.enableBounds && this.map) {
           this.map.fitBounds(this.bounds);
         }
+      }
+    },
+    
+    zoomToProgressDestination() {
+      if (!this.map || !this.driverLocation) return;
+      
+      // Find the first destination with PROGRESS status
+      const progressDestination = this.destinations.find(dest => 
+        dest.status && dest.status.includes("PROGRESS")
+      );
+      
+      if (progressDestination) {
+        // Create bounds to include driver and the progress destination
+        const bounds = new google.maps.LatLngBounds();
+        bounds.extend({ lat: this.driverLocation.lat, lng: this.driverLocation.lng });
+        bounds.extend({ lat: progressDestination.lat, lng: progressDestination.lng });
+        
+        // Fit bounds with some padding
+        this.map.fitBounds(bounds, {
+          padding: { top: 50, right: 50, bottom: 50, left: 50 }
+        });
       }
     },
     
