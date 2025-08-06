@@ -321,7 +321,7 @@ export default {
       mdiCircleOutline,
       mdiCheck,
       showOnlineMarkers: true,
-      showOfflineMarkers: true,
+      showOfflineMarkers: false,
       receivePoints: false,
       enableTrafficLayer: false,
       enableDirections: true,
@@ -1694,20 +1694,35 @@ export default {
               marker.setOpacity(1);
               marker.setAnimation(null);
             }
+
+            // Update visibility based on current settings
+            if (markerInfo.isOnline) {
+              if (this.showOnlineMarkers) {
+                markerInfo.marker.setMap(this.map);
+              } else {
+                markerInfo.marker.setMap(null);
+              }
+            } else {
+              if (this.showOfflineMarkers) {
+                markerInfo.marker.setMap(this.map);
+              } else {
+                markerInfo.marker.setMap(null);
+              }
+            }
           } else {
-            // Create new marker
-            const marker = new google.maps.Marker({
-              position: newPosition,
-              title: item.driver.fullName || item.driver.name,
-              icon: {
-                url: iconUrl,
-                scaledSize: new google.maps.Size(50, 50),
-                anchor: new google.maps.Point(25, 25), // Center the icon properly
-                zIndex: 1000,
-              },
-              opacity: 1,
-              map: this.map,
-            });
+                      // Create new marker
+          const marker = new google.maps.Marker({
+            position: newPosition,
+            title: item.driver.fullName || item.driver.name,
+            icon: {
+              url: iconUrl,
+              scaledSize: new google.maps.Size(50, 50),
+              anchor: new google.maps.Point(25, 25), // Center the icon properly
+              zIndex: 1000,
+            },
+            opacity: 1,
+            map: null, // Don't add to map initially, will be controlled by visibility settings
+          });
 
             const infoWindow = new google.maps.InfoWindow({
               content: newContent,
@@ -1734,6 +1749,19 @@ export default {
 
             // Store in the map
             this.markers.set(item.driver._id, markerInfo);
+          }
+
+          // Control initial visibility based on online/offline status and current settings
+          if (markerInfo.isOnline) {
+            // Online drivers should be visible if showOnlineMarkers is true
+            if (this.showOnlineMarkers) {
+              markerInfo.marker.setMap(this.map);
+            }
+          } else {
+            // Offline drivers should be visible if showOfflineMarkers is true
+            if (this.showOfflineMarkers) {
+              markerInfo.marker.setMap(this.map);
+            }
           }
 
           // Add event listeners only once for each marker
@@ -1947,7 +1975,7 @@ export default {
       if (offlineIsActive) {
         // Show offline markers and prepare list
         this.driverOnlineOfflineList = this.drivers
-          .filter((driver) => driver.driver?.isOnline === false)
+          .filter((driver) => !driver.driver?.isOnline)
           .map((driver) => {
             const markerInfo = markersArray.find(
               (m) =>
@@ -1975,7 +2003,7 @@ export default {
         this.showOnlineMarkers = true;
 
         this.drivers
-          .filter((driver) => driver.driver?.isOnline === false)
+          .filter((driver) => !driver.driver?.isOnline)
           .forEach((driver) => {
             const markerInfo = markersArray.find(
               (m) =>

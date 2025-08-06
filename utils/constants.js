@@ -1,6 +1,6 @@
 const isDev = true;
 // const isDev = false;
-1
+
 export default !isDev ? "http://localhost:7010" : "https://api.spamadmin.cloud";
 
 export const _WEBSITE_ADDRESS = isDev

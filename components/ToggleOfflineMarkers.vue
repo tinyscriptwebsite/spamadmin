@@ -35,6 +35,9 @@ export default {
       this.$emit("toggle", newVal);
     },
   },
+  mounted() {
+    this.$emit("toggle", false);
+  },
   methods: {
     toggleOfflineMarkers() {
       this.offlineIsActive = !this.offlineIsActive;
