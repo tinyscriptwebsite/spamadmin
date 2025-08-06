@@ -601,7 +601,6 @@ export default {
         await this.refreshMapData();
       }, 2000);
     },
-
     async refreshMapData() {
       // Prevent concurrent refreshes
       if (this.isMapRefreshing) return;
@@ -915,6 +914,8 @@ export default {
     activeFocus(target) {
       let bounds = new google.maps.LatLngBounds();
       let useBounds = false;
+
+      // First, handle destination markers (points)
       this.markers.forEach((markerInfo) => {
         if (markerInfo.type === "point") {
           markerInfo.items.map((item) => {
@@ -934,6 +935,33 @@ export default {
           });
         }
       });
+
+      // Then, handle driver markers (origin points)
+      this.markers.forEach((markerInfo) => {
+        if (markerInfo.type === "driver" && markerInfo.driver) {
+          // Check if driver has an active order matching the status
+          const driver = markerInfo.driver;
+          if (driver.activeDriverOrder) {
+            let statusCondition =
+              target === "PENDING"
+                ? driver.activeDriverOrder?.status?.includes("PENDING") ||
+                  driver.activeDriverOrder?.status?.includes("RESCHEDULED")
+                : driver.activeDriverOrder?.status?.includes(target);
+
+            if (statusCondition && markerInfo.marker) {
+              const position = markerInfo.marker.getPosition();
+              if (position) {
+                bounds.extend({
+                  lat: position.lat(),
+                  lng: position.lng(),
+                });
+                if (!useBounds) useBounds = true;
+              }
+            }
+          }
+        }
+      });
+
       if (useBounds) {
         this.map.fitBounds(bounds);
       }
