@@ -88,9 +88,10 @@ export default {
                 })
                     .then((response) => {
                         if (response.data.status && response.data.data) {
+                            console.log(this.orderData.ETAValue);
                             this.allBlockedTimes = response.data.data.allBlockedTimes.map(range => ({
                                 start: new Date(range.startTime),
-                                end: new Date(range.endTime),
+                                end: new Date(new Date(range.endTime).getTime() + this.orderData.ETAValue * 60 * 1000),
                             }));
                         }
                     })
@@ -118,34 +119,26 @@ export default {
             }
         },
         allowedHours(hour) {
-            if (!this.date || !this.allBlockedTimes.length) return true;
-
-            const selectedDate = new Date(this.date);
-            return Array.from({ length: 24 }, (_, h) => h).filter(h => {
-                // Construct hour start and end range for this hour
-                const hourStart = new Date(selectedDate);
-                hourStart.setHours(h, 0, 0, 0);
-                const hourEnd = new Date(hourStart);
-                hourEnd.setMinutes(59, 59, 999);
-
-                // Check if this hour overlaps with any blocked time
-                return !this.allBlockedTimes.some(block => {
-                    return hourEnd >= block.start && hourStart < block.end;
-                });
-            }).includes(hour);
-        },
+            // Allow all 24 hours so user can open any hour
+            return Array.from({ length: 24 }, (_, i) => i);
+        }
+        ,
         allowedMinutes(minute) {
-            if (!this.date || !this.time || !this.allBlockedTimes.length) return true;
+            if (!this.date || this.time === null || !this.allBlockedTimes.length) return true;
 
+            // Extract hour from current selection
             const [hourStr] = this.time.split(":");
             const hour = parseInt(hourStr);
 
             const selectedDateTime = new Date(this.date);
             selectedDateTime.setHours(hour, minute, 0, 0);
 
-            return !this.allBlockedTimes.some(block =>
-                selectedDateTime >= block.start && selectedDateTime < block.end
-            );
+            // Check if this minute is blocked in any blocked range
+            const isBlocked = this.allBlockedTimes.some(block => {
+                return selectedDateTime >= block.start && selectedDateTime < block.end;
+            });
+
+            return !isBlocked;
         },
         submit() {
             this.loading = true;
