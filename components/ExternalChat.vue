@@ -3,7 +3,7 @@
         <v-navigation-drawer v-model="drawer" fixed right :style="{ '--drawer-right': computedRight + 'px' }"
             width="390" class="external-chat-drawer" hide-overlay disable-resize-watcher disable-route-watcher
             scrim="false">
-            <div class="align-center mb-4">
+            <div class="align-center" style="height: 100%;">
                 <div v-if="chatInformation" class="chat-slider-header">
                     <div class="d-flex align-center justify-start">
                         <div class="chat-p-dp-holder">
@@ -230,6 +230,7 @@ export default {
     /* Position to the left of the order info */
     z-index: 2100 !important;
     transition: right 0.3s ease;
+
 }
 
 .chat-slider.is-outside {

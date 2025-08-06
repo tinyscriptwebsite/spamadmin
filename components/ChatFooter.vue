@@ -5,7 +5,7 @@
         ><i class="fas fa-face-laugh"></i
       ></a> -->
       <textarea v-model="text" name="" id="" class="chat-input textareaautoresize" rows="1"
-        v-on:keyup.enter="sendMessage" style="height: 40px"></textarea>
+        v-on:keyup.enter="sendMessage" style="height: 45px"></textarea>
       <!-- <a href="javascript:" class="chat-attachment-opener"
         ><i class="fas fa-paperclip"></i
       ></a> -->

@@ -142,32 +142,30 @@ export default {
   },
   methods: {
     isDelayed(order) {
-      return new Date(order.expectedDeliveryTime).getTime() < new Date().getTime() || order.status === "DELIVERED_DELAYED"
+      return order.status === "IN_PROGRESS_DELAY" || order.status === "DELIVERED_DELAYED"
     },
     formatDelay(item) {
-      if (!item || !item.expectedDeliveryTime) return '0 min';
+      if (!item) return '';
 
-      const expected = new Date(item.expectedDeliveryTime);
-      let referenceTime;
+      if (item.status === 'DELIVERED_DELAYED' && item.deliveredAt && item.expectedDeliveryTime) {
+        const diffMs = new Date(item.deliveredAt) - new Date(item.expectedDeliveryTime);
+        if (diffMs <= 0) return '0 min';
 
-      if (item.status === 'DELIVERED_DELAYED' && item.deliveredAt) {
-        referenceTime = new Date(item.deliveredAt);
-      } else {
-        referenceTime = new Date(); // current time for IN_PROGRESS_DELAY
+        const totalMinutes = Math.floor(diffMs / 60000);
+        const hours = Math.floor(totalMinutes / 60);
+        const minutes = totalMinutes % 60;
+
+        let result = '';
+        if (hours > 0) result += `${hours} hr `;
+        if (minutes > 0) result += `${minutes} min`;
+        return result.trim();
       }
 
-      const diffMs = referenceTime - expected;
-      if (diffMs <= 0) return '0 min';
+      if (item.status === 'IN_PROGRESS_DELAY' && item.ETADelay) {
+        return item.ETADelay + " min";
+      }
 
-      const totalMinutes = Math.floor(diffMs / 60000);
-      const hours = Math.floor(totalMinutes / 60);
-      const minutes = totalMinutes % 60;
-
-      let result = '';
-      if (hours > 0) result += `${hours} hr `;
-      if (minutes > 0) result += `${minutes} min`;
-
-      return result.trim();
+      return ''; // fallback
     },
     onChatClick(item) {
       this.$emit('open-chat', item)
