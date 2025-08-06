@@ -83,7 +83,7 @@
             #{{ item.orderId }} {{ item.status?.replaceAll("_", " ") + " " +
               (item?.status.includes("ROLL_OVER") ?
                 "(Late Deliveries)" : "") }}
-            <span v-if="isDelayed(item.status) && formatDelay(item)">
+            <span v-if="isDelayed(item) && formatDelay(item)">
               (Late by {{ formatDelay(item) }})
             </span>
           </p>
@@ -141,8 +141,8 @@ export default {
     this.getData();
   },
   methods: {
-    isDelayed(status) {
-      return status === 'IN_PROGRESS_DELAY' || status === 'DELIVERED_DELAYED';
+    isDelayed(order) {
+      return new Date(order.expectedDeliveryTime).getTime() < new Date().getTime() || order.status === "DELIVERED_DELAYED"
     },
     formatDelay(item) {
       if (!item || !item.expectedDeliveryTime) return '0 min';
