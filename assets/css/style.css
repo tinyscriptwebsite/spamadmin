@@ -1251,8 +1251,8 @@ div.dt-container .dt-paging .dt-paging-button.disabled {
   max-width: calc(100% - 50px);
   flex-grow: 0;
   background: #fff;
-  border-radius: 23px;
-  padding: 5px;
+  border-radius: 15px;
+  padding: 10px;
   display: inline-flex;
   align-items: flex-end;
   border: solid 1px #e4e4e4;
@@ -1294,6 +1294,7 @@ div.dt-container .dt-paging .dt-paging-button.disabled {
   padding: 16px;
   flex-basis: calc(100% - 60px - 55px);
   max-height: calc(100% - 60px - 55px);
+  height: 81%;
   flex-grow: 0;
   overflow: hidden;
   overflow-y: auto;

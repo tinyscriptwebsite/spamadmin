@@ -29,6 +29,7 @@
                   <th class="text-center font-weight-bold">Delivery Time</th>
                   <th class="text-center font-weight-bold">Driver</th>
                   <th class="text-center font-weight-bold">ETA</th>
+                  <th class="text-center font-weight-bold">Late by</th>
                   <th class="text-center font-weight-bold">Destination</th>
                   <th class="text-center font-weight-bold">Status</th>
                   <th class="text-center font-weight-bold">Details</th>
@@ -51,6 +52,12 @@
                     </nuxt-link>
                   </td>
                   <td class="fw-medium text-no-wrap">{{ formatTime(item.expectedDeliveryTime) }}</td>
+                  <td class="fw-medium text-no-wrap" v-if="isDelayed(item) && formatDelay(item)">
+                    {{ isDelayed(item) && formatDelay(item) }}
+                  </td>
+                  <td class="fw-medium text-no-wrap" v-else>
+                    -
+                  </td>
                   <!-- <td class="fw-medium text-no-wrap">{{ item.address }}</td> -->
                   <td class="fw-medium text-no-wrap">{{ item.destination }}</td>
                   <td class="fw-medium text-no-wrap">
@@ -142,6 +149,32 @@ export default {
     }
   },
   methods: {
+    isDelayed(order) {
+      return order.status === "IN_PROGRESS_DELAY" || order.status === "DELIVERED_DELAYED"
+    },
+    formatDelay(item) {
+      if (!item) return '';
+
+      if (item.status === 'DELIVERED_DELAYED' && item.deliveredAt && item.expectedDeliveryTime) {
+        const diffMs = new Date(item.deliveredAt) - new Date(item.expectedDeliveryTime);
+        if (diffMs <= 0) return '0 min';
+
+        const totalMinutes = Math.floor(diffMs / 60000);
+        const hours = Math.floor(totalMinutes / 60);
+        const minutes = totalMinutes % 60;
+
+        let result = '';
+        if (hours > 0) result += `${hours} hr `;
+        if (minutes > 0) result += `${minutes} min`;
+        return result.trim();
+      }
+
+      if (item.status === 'IN_PROGRESS_DELAY' && item.ETADelay) {
+        return item.ETADelay + " min";
+      }
+
+      return ''; // fallback
+    },
     viewETA(payload) {
       this.dialog = false
       this.$emit('open-map', payload)
