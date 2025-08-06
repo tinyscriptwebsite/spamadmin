@@ -151,7 +151,7 @@
               <th class="text-center font-weight-bold">Destination</th>
               <th class="text-center font-weight-bold">Status</th>
               <th class="text-center font-weight-bold">Details</th>
-              <th class="text-center font-weight-bold">View ETA</th>
+              <th class="text-center font-weight-bold">View Route</th>
             </tr>
           </thead>
           <tbody>
@@ -202,17 +202,12 @@
                 ></i>
               </td>
               <td class="fw-medium text-no-wrap">
-                <v-btn
-                  v-if="
-                    item.status.includes('PENDING') ||
-                    item.status.includes('RESCHEDULED')
-                  "
-                  small
-                  @click="showRouteOnMap(item)"
-                  color="primary"
-                  >View ETA</v-btn
-                >
-                <P v-else> - </P>
+                <v-btn v-if="item.status.includes('PENDING') || item.status.includes('RESCHEDULE')" small
+                  @click="showRouteOnMap(item)" color="primary">View
+                  Route</v-btn>
+                <P v-else>
+                  -
+                </P>
               </td>
             </tr>
           </tbody>

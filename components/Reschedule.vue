@@ -2,7 +2,7 @@
   <v-dialog v-model="dialog" max-width="500">
     <template v-slot:activator="{ on, attrs }">
       <v-btn v-bind="attrs" v-on="on" depressed class="rounded-lg blue white--text">
-        Reschedule</v-btn>
+        Rearrange Orders</v-btn>
     </template>
     <v-card rounded="xl" class="pa-4">
       <div class="d-flex align-center justify-space-between">
