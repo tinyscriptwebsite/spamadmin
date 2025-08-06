@@ -1268,7 +1268,7 @@ export default {
             }
           );
         });
-
+        console.log(response);
         const routeKey = `driver_${driver._id}`;
         const fullPath = response.routes[0].overview_path;
         const pathLength = fullPath.length;
@@ -1670,12 +1670,11 @@ export default {
           this.addMarkerEventListeners(markerInfo, item);
 
           // Handle route calculation for in-progress orders
-          if (item.order && item.order.destinationLocation) {
+          if (item.order && item.order.lat && item.order.lng) {
             const todayInProgress =
               item.order.status.includes("PROGRESS") &&
               new Date(item.order.updatedAt).getDate() ===
                 new Date(this.date?.end).getDate();
-
             if (todayInProgress) {
               this.calculateAndDisplayRoute(
                 {
@@ -1683,8 +1682,8 @@ export default {
                   lng: item.driver.lng,
                 },
                 {
-                  lat: item.order.destinationLocation.coordinates[1],
-                  lng: item.order.destinationLocation.coordinates[0],
+                  lat: item.order.lat,
+                  lng: item.order.lng,
                 },
                 item.driver
               );
