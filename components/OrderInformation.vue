@@ -350,7 +350,7 @@
 
 <script>
 import moment from "moment";
-import { formatTime, iconSelector, getUtcDateRangeForLocalDate } from "~/utils/utils";
+import { formatTime, iconSelector, localDateRangeToUtc, getUtcDateRangeForLocalDate } from "~/utils/utils";
 import UnSuspension from "./UnSuspension.vue";
 import UserSelector from "./UserSelector.vue";
 import { EOrderStatus } from "~/utils/tyeps";
@@ -759,10 +759,12 @@ export default {
       }
     },
     getCurrentDayUtcRange() {
-      const today = new Date().toISOString().split('T')[0]; // Get today's date in YYYY-MM-DD format
-      console.log("today", today);
-      return getUtcDateRangeForLocalDate(today);
-    },
+      const now = new Date();
+      const start = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const end = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+      return localDateRangeToUtc(start, end);
+    }
+
   },
 };
 </script>
