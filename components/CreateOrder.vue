@@ -169,7 +169,8 @@
             <div v-for="(entry, index) in productEntries" :key="index" class="mb-4">
               <add-order-product-info :dialog="dialog" :ref="`productEntry_${index}`" ref="productRef"
                 @update="(data) => updateProductEntry(index, data)" @remove="() => removeProductEntry(index)"
-                :showRemove="productEntries.length > 1" />
+                :showRemove="productEntries.length > 1"
+                :hasError="validationErrors.products || validationErrors.packages" />
             </div>
             <v-btn class="btn-blue-1 blue white--text" @click="addProductEntry" :loading="loading" large depressed><i
                 class="fas fa-save me-1"></i>Add Product</v-btn>
@@ -222,6 +223,10 @@ export default {
         package: null
       }],
       driver: undefined,
+      validationErrors: {
+        products: false,
+        packages: false
+      },
     };
   },
   created() {
@@ -302,6 +307,10 @@ export default {
           refs.forEach(ref => ref?.resetSelections());
         }
       });
+      this.validationErrors = {
+        products: false,
+        packages: false
+      };
     },
     addProductEntry() {
       this.productEntries.push({
@@ -319,6 +328,10 @@ export default {
         ...data
       };
       this.updateSelectedProducts();
+      if (data.product || data.package) {
+        this.validationErrors.products = false;
+        this.validationErrors.packages = false;
+      }
     },
 
     updateSelectedProducts() {
@@ -449,6 +462,26 @@ export default {
       this.driver = event;
     },
     submit() {
+      this.validationErrors = {
+        products: false,
+        packages: false
+      };
+
+      // Validate products and packages
+      let hasErrors = false;
+
+      // Check if any product entry has missing product or package
+      for (let i = 0; i < this.productEntries.length; i++) {
+        const entry = this.productEntries[i];
+        if (!entry.product) {
+          this.validationErrors.products = true;
+          hasErrors = true;
+        }
+        if (!entry.package || (Array.isArray(entry.package) && entry.package.length === 0)) {
+          this.validationErrors.packages = true;
+          hasErrors = true;
+        }
+      }
       if (this.gAddressPostalCode && this.gAddressPostalCode !== this.client.postalCode) {
         this.$root.Notification.error("Please enter correct postal code according to the address.");
         return

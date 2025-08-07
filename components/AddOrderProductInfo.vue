@@ -3,15 +3,20 @@
     <v-row>
       <v-col cols="12" sm="6">
         <v-select v-model="selectedProducts" label="Products" :items="products" outlined class="rounded-lg mt-3"
-          item-value="_id" item-text="name" hide-details :loading="loading" :menu-props="{
+          item-value="_id" item-text="name" :error="hasError && !selectedProducts"
+          :error-messages="hasError && !selectedProducts ? 'Product is required' : ''" :loading="loading" :menu-props="{
             nudgeBottom: 60 + 'px',
             zIndex: 999,
             rounded: 'lg',
           }"></v-select>
+
       </v-col>
       <v-col cols="12" sm="6">
         <v-select multiple v-model="selectedPackages" label="Packages" :items="packages" outlined
-          class="rounded-lg mt-3" item-value="_id" item-text="name" hide-details :loading="loading" :menu-props="{
+          class="rounded-lg mt-3" item-value="_id" item-text="name"
+          :error="hasError && (!selectedPackages || selectedPackages.length === 0)"
+          :error-messages="hasError && (!selectedPackages || selectedPackages.length === 0) ? 'Package is required' : ''"
+          :loading="loading" :menu-props="{
             nudgeBottom: 60 + 'px',
             zIndex: 999,
             rounded: 'lg',
@@ -40,6 +45,10 @@ export default {
     dialog: {
       type: Boolean,
       default: false,
+    },
+    hasError: {
+      type: Boolean,
+      default: false
     },
   },
   data() {
@@ -86,6 +95,10 @@ export default {
     }
   },
   methods: {
+    resetSelections() {
+      this.selectedProducts = null;
+      this.selectedPackages = null;
+    },
     emitUpdate() {
       const product = this.products.find(p => p._id === this.selectedProducts);
       const pkg = this.selectedPackages
