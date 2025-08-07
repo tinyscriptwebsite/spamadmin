@@ -22,31 +22,52 @@
             <span class="card-header-text-1 text-black">
               Pending
             </span>
-            <span>{{ state.pending?.value || 0 }}</span>
+            <router-link :to="`/orders/pending-orders?status=PENDING_ORDER`"
+              class="text-decoration-none fw-bold text-decoration text-black cursor-pointer">
+              {{ state.pending?.value || 0 }}
+            </router-link>
           </p>
           <p class="mt-0 d-flex justify-content-between my-1">
             <span class="card-header-text-1 text-black">
               Delay
             </span>
-            <span>{{ state.pending.delay || 0 }}</span>
+            <router-link :to="`/orders/pending-orders?status=PENDING_DELAY`"
+              class="text-decoration-none text-black fw-bold text-decoration cursor-pointer">
+              {{ state.pending.delay || 0 }}
+            </router-link>
           </p>
           <p class="mt-0 d-flex justify-content-between my-1">
             <span class="card-header-text-1 text-black">
               Collection
             </span>
-            <span>{{ state.pending.collection || 0 }}</span>
+            <router-link :to="`/orders/pending-orders?status=PENDING_COLLECTION`"
+              class="text-decoration-none text-black fw-bold text-decoration cursor-pointer">
+              {{ state.pending.collection || 0 }}
+            </router-link>
           </p>
-          <p class="mt-0 d-flex justify-content-between my-1">
+          <!-- <p class="mt-0 d-flex justify-content-between my-1">
             <span class="card-header-text-1 text-black">
               Roll-Over
             </span>
             <span>{{ state.pending.rollOver || 0 }}</span>
-          </p>
+          </p> -->
           <p class="mt-0 d-flex justify-content-between my-1">
             <span class="card-header-text-1 text-black">
               Reschedule
             </span>
-            <span>{{ state.pending.reschedule || 0 }}</span>
+            <router-link :to="`/orders/pending-orders?status=RESCHEDULED`"
+              class="text-decoration-none text-black fw-bold text-decoration cursor-pointer">
+              {{ state.pending.reschedule || 0 }}
+            </router-link>
+          </p>
+          <p class="mt-0 d-flex justify-content-between my-1">
+            <span class="card-header-text-1 text-black">
+              Reschedule Requests
+            </span>
+            <router-link :to="`/orders/rescheduling-requests`"
+              class="text-decoration-none text-black fw-bold text-decoration cursor-pointer">
+              {{ state.pending.rescheduleRequests || 0 }}
+            </router-link>
           </p>
           <div class="card-body-1 row">
             <div class="col-6">
@@ -77,26 +98,35 @@
             <span class="card-header-text-1 text-black">
               In-Progress
             </span>
-            <span>{{ state.inProgress?.value || 0 }}</span>
+            <router-link :to="`/orders/in-progress-orders?status=ORDER_IN_PROGRESS`"
+              class="text-decoration-none text-black fw-bold text-decoration cursor-pointer">
+              {{ state.inProgress?.value || 0 }}
+            </router-link>
           </p>
           <p class="mt-0 d-flex justify-content-between my-1">
             <span class="card-header-text-1 text-black">
               Delay
             </span>
-            <span>{{ state.inProgress.delay || 0 }}</span>
+            <router-link :to="`/orders/in-progress-orders?status=IN_PROGRESS_DELAY`"
+              class="text-decoration-none text-black fw-bold text-decoration cursor-pointer">
+              {{ state.inProgress.delay || 0 }}
+            </router-link>
           </p>
           <p class="mt-0 d-flex justify-content-between my-1">
             <span class="card-header-text-1 text-black">
               Collection
             </span>
-            <span>{{ state.inProgress.collection || 0 }}</span>
+            <router-link :to="`/orders/in-progress-orders?status=IN_PROGRESS_COLLECTION`"
+              class="text-decoration-none text-black fw-bold text-decoration cursor-pointer">
+              {{ state.inProgress.collection || 0 }}
+            </router-link>
           </p>
-          <p class="mt-0 d-flex justify-content-between my-1">
+          <!-- <p class="mt-0 d-flex justify-content-between my-1">
             <span class="card-header-text-1 text-black">
               Roll-Over
             </span>
             <span>{{ state.inProgress.rollOver || 0 }}</span>
-          </p>
+          </p> -->
           <div class="card-body-1 row">
             <div class="col-6">
               <router-link to="/orders/in-progress-orders" class="text-link-1 opacity-75">
@@ -126,26 +156,35 @@
             <span class="card-header-text-1 text-black">
               On Time
             </span>
-            <span>{{ state.delivered.onTime || 0 }}</span>
+            <router-link :to="`/orders/delivered-orders?status=DELIVERED_ON_TIME`"
+              class="text-decoration-none text-black fw-bold text-decoration cursor-pointer">
+              {{ state.delivered.onTime || 0 }}
+            </router-link>
           </p>
           <p class="mt-0 d-flex justify-content-between my-1">
             <span class="card-header-text-1 text-black">
               Delay
             </span>
-            <span>{{ state.delivered.delay || 0 }}</span>
+            <router-link :to="`/orders/delivered-orders?status=DELIVERED_DELAYED`"
+              class="text-decoration-none text-black fw-bold text-decoration cursor-pointer">
+              {{ state.delivered.delay || 0 }}
+            </router-link>
           </p>
           <p class="mt-0 d-flex justify-content-between my-1">
             <span class="card-header-text-1 text-black">
               Collection
             </span>
-            <span>{{ state.delivered.collection || 0 }}</span>
+            <router-link :to="`/orders/delivered-orders?status=DELIVERED_COLLECTION`"
+              class="text-decoration-none text-black fw-bold text-decoration cursor-pointer">
+              {{ state.delivered.collection || 0 }}
+            </router-link>
           </p>
-          <p class="mt-0 d-flex justify-content-between my-1">
+          <!-- <p class="mt-0 d-flex justify-content-between my-1">
             <span class="card-header-text-1 text-black">
               Roll-Over
             </span>
             <span>{{ state.delivered.rollOver || 0 }}</span>
-          </p>
+          </p> -->
           <div class="card-body-1 row">
             <div class="col-6">
               <router-link to="/orders/delivered-orders" class="text-link-1 opacity-75">
@@ -175,25 +214,37 @@
             <span class="card-header-text-1 text-black">
               By Client
             </span>
-            <span>{{ state.cancle.client || 0 }}</span>
+            <router-link :to="`/orders/cancelled-orders?cancelledBy=CLIENT`"
+              class="text-decoration-none text-black fw-bold text-decoration cursor-pointer">
+              {{ state.cancle.client || 0 }}
+            </router-link>
           </p>
           <p class="mt-0 d-flex justify-content-between my-1">
             <span class="card-header-text-1 text-black">
               By Driver
             </span>
-            <span>{{ state.cancle.driver || 0 }}</span>
+            <router-link :to="`/orders/cancelled-orders?cancelledBy=DRIVER`"
+              class="text-decoration-none text-black fw-bold text-decoration cursor-pointer">
+              {{ state.cancle.driver || 0 }}
+            </router-link>
           </p>
           <p class="mt-0 d-flex justify-content-between my-1">
             <span class="card-header-text-1 text-black">
               By Dispatcher
             </span>
-            <span>{{ state.cancle.dispatcher || 0 }}</span>
+            <router-link :to="`/orders/cancelled-orders?cancelledBy=DISPATCHER`"
+              class="text-decoration-none fw-bold text-black text-decoration cursor-pointer">
+              {{ state.cancle.dispatcher || 0 }}
+            </router-link>
           </p>
           <p class="mt-0 d-flex justify-content-between my-1">
             <span class="card-header-text-1 text-black">
               By System
             </span>
-            <span>{{ state.cancle.system || 0 }}</span>
+            <router-link :to="`/orders/cancelled-orders?cancelledBy=SYSTEM`"
+              class="text-decoration-none fw-bold text-black text-decoration cursor-pointer">
+              {{ state.cancle.system || 0 }}
+            </router-link>
           </p>
           <div class="card-body-1 row">
             <div class="col-6">
@@ -472,7 +523,7 @@ export default {
           value: 0,
           delay: 0,
           collection: 0,
-          rollOver: 0,
+          rescheduleRequests: 0,
           reschedule: 0,
           growth: "",
         },
@@ -804,7 +855,7 @@ export default {
               (total, order) => total + order.orderAmount,
               0
             )
-
+            console.log("test", this.list, filterByStatuse([EOrderStatus.RESCHEDULED, EOrderStatus.RESCHEDULE_REQUEST], this.list))
             this.state = {
               delivered: {
                 onTime: filterByStatuse([EOrderStatus.DELIVERED_ON_TIME], deliveredList).length,
@@ -818,7 +869,8 @@ export default {
                 delay: filterByStatuse([EOrderStatus.PENDING_DELAY], pendingList).length,
                 rollOver: filterByStatuse([EOrderStatus.PENDING_ROLL_OVER], pendingList).length,
                 collection: filterByStatuse([EOrderStatus.PENDING_COLLECTION], pendingList).length,
-                reschedule: filterByStatuse([EOrderStatus.RESCHEDULED, EOrderStatus.RESCHEDULE_REQUEST], this.list).length,
+                reschedule: filterByStatuse([EOrderStatus.RESCHEDULED], pendingList).length,
+                rescheduleRequests: filterByStatuse([EOrderStatus.RESCHEDULE_REQUEST], this.list).length,
                 growth: pendingGrowth
               },
               inProgress: {
@@ -909,5 +961,15 @@ export default {
 /* Optional: Add pointer cursor to rows */
 .v-data-table tbody tr {
   cursor: pointer;
+}
+
+/* Styles for clickable order numbers */
+.cursor-pointer {
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.text-decoration {
+  text-decoration: underline !important;
 }
 </style>
