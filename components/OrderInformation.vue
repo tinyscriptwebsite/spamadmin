@@ -34,8 +34,9 @@
                   <img v-else src="/images/user-placeholder.webp" :alt="data?.driver?.fullName" width="40" height="40"
                     class="d-block object-fit-cover rounded-circle" />
                 </div>
-                <UserSelector defaultQuery="&role=DRIVER" label="Driver"
-                  @update="afterFindDriver" :value="data?.driver?._id" />
+                <UserSelector defaultQuery="&role=DRIVER" label="Driver" @update="afterFindDriver"
+                  @driverChanged="afterDriverChanged" :value="data?.driver?._id" :isOrderMode="true"
+                  :postalCode="data?.destination" :orderId="data?._id" :currentDriverId="data?.driver?._id" />
                 <!-- Right side - Actions -->
                 <div class="d-flex align-items-center gap-2 ml-auto mb-2">
                   <!-- <chat-with-person v-if="data?.driver" :orderId="data?._id" :name="data?.driver.fullName"
@@ -290,7 +291,7 @@
                   height="40" alt="Delivered Icon" class="mw-100 h-auto mb-1" />
                 <img v-else-if="
                   data?.status?.includes('PENDING') ||
-                    data?.status?.includes('RESCHEDULE')
+                  data?.status?.includes('RESCHEDULE')
                 " src="/images/delivery-icon-gray.svg" width="40" height="40" alt="Pending Icon"
                   class="mw-100 h-auto mb-1" />
                 <img v-else-if="data?.status?.includes('PROGRESS')" src="/images/delivery-icon-orange.svg" width="40"
@@ -337,8 +338,9 @@
         }" :destinations="otherOrders" @direction-hover="handleDirectionHover"
           @direction-hover-end="handleDirectionHoverEnd" />
         <orders v-if="data?.driver" :driver="data?.driver?._id" :isBlink="data?.driver?.isBlink || false"
-          @update="afterFindOtherOrders" :defaultQuery="`?driver=${data?.driver?._id}&createdAt[gte]=${getCurrentDayUtcRange().start}&createdAt[lte]=${getCurrentDayUtcRange().end}&sort=order`" :hovered-order="hoveredOrderId"
-          @open-chat="openChat" />
+          @update="afterFindOtherOrders"
+          :defaultQuery="`?driver=${data?.driver?._id}&createdAt[gte]=${getCurrentDayUtcRange().start}&createdAt[lte]=${getCurrentDayUtcRange().end}&sort=order`"
+          :hovered-order="hoveredOrderId" @open-chat="openChat" />
         <create-order />
       </div>
     </v-navigation-drawer>
@@ -587,6 +589,14 @@ export default {
         this.$root.Notification.info("Selected driver has no active orders");
       }
     },
+    afterDriverChanged(newDriver) {
+      // Update the driver in the current data without closing drawer
+      if (this.data) {
+        this.data.driver = newDriver;
+      }
+      // Refresh the order data to get updated information
+      this.getData();
+    },
     afterFindOtherOrders(e) {
       let o = [];
       e.forEach((order) => {
@@ -742,16 +752,17 @@ export default {
       }, 2000);
     },
 
-         stopAutoRefresh() {
-       if (this.refreshInterval) {
-         clearInterval(this.refreshInterval);
-         this.refreshInterval = null;
-       }
-     },
-     getCurrentDayUtcRange() {
-       const today = new Date().toISOString().split('T')[0]; // Get today's date in YYYY-MM-DD format
-       return getUtcDateRangeForLocalDate(today);
-     },
+    stopAutoRefresh() {
+      if (this.refreshInterval) {
+        clearInterval(this.refreshInterval);
+        this.refreshInterval = null;
+      }
+    },
+    getCurrentDayUtcRange() {
+      const today = new Date().toISOString().split('T')[0]; // Get today's date in YYYY-MM-DD format
+      console.log("today", today);
+      return getUtcDateRangeForLocalDate(today);
+    },
   },
 };
 </script>
