@@ -788,7 +788,7 @@ export default {
       const inProgress = filterByStatuse(inProgressStatuses, currentOrders).length;
       const cancle = filterByStatuse(cancelledStatuses, currentOrders).length;
       const rollOverOrders = currentOrders.filter(
-        (order) => order.rollOver || order.status.includes("RESCHEDULED")
+        (order) => order.rollOver || order.status.includes("RESCHEDULE")
 
       )
       const rollOverAmount = rollOverOrders.reduce(

@@ -10,21 +10,53 @@
     <div class="card rounded-4 overflow-hidden">
       <div id="map-holder-1" class="map-holder-1 position-relative">
         <div id="map" class="dmap-1 w-100"></div>
-        <orders-point v-if="receivePoints" :id="id" :orderId="orderId" :client="client" :defaultQuery="dateFilter"
-          :driver="driver" :postalCode="postalCode" :city="city" @points="afterReceiveNewPoints"
-          @complete="afterCompleteDrawMarkersInMap" />
-        <map-header :driversList="driversList" :lastTotalMinutesMap="lastTotalMinutesMap" :orders="orders"
-          :total="total" @update="activeFocus" @open-map="showRouteOnMap" />
+        <orders-point
+          v-if="receivePoints"
+          :id="id"
+          :orderId="orderId"
+          :client="client"
+          :defaultQuery="dateFilter"
+          :driver="driver"
+          :postalCode="postalCode"
+          :city="city"
+          @points="afterReceiveNewPoints"
+          @complete="afterCompleteDrawMarkersInMap"
+        />
+        <map-header
+          :driversList="driversList"
+          :lastTotalMinutesMap="lastTotalMinutesMap"
+          :orders="orders"
+          :total="total"
+          @update="activeFocus"
+          @open-map="showRouteOnMap"
+        />
         <div class="map-holder-1-info-holder-2">
-          <toggle-online-markers v-if="showDriver" :total="onlineTotal || 0" @toggle="toggleOnlineMarkers"
-            :key="renderMarkerControllers + 'onm'" />
-          <toggle-offline-markers v-if="showDriver" @toggle="toggleOfflineMarkers" :total="offlineTotal || 0"
-            :key="renderMarkerControllers + 'ofm'" />
-          <DialogBox v-model="showDialog" :title="dialogTitle" :data="driverOnlineOfflineList"
-            :keys="{ idKey: 'id', firstKey: 'fullName', secondKey: 'phone' }" @select="zoomToDriver" />
+          <toggle-online-markers
+            v-if="showDriver"
+            :total="onlineTotal || 0"
+            @toggle="toggleOnlineMarkers"
+            :key="renderMarkerControllers + 'onm'"
+          />
+          <toggle-offline-markers
+            v-if="showDriver"
+            @toggle="toggleOfflineMarkers"
+            :total="offlineTotal || 0"
+            :key="renderMarkerControllers + 'ofm'"
+          />
+          <DialogBox
+            v-model="showDialog"
+            :title="dialogTitle"
+            :data="driverOnlineOfflineList"
+            :keys="{ idKey: 'id', firstKey: 'fullName', secondKey: 'phone' }"
+            @select="zoomToDriver"
+          />
           <!-- <search-address-on-map v-if="geocoder" :geocoder="geocoder" @update="afterSearchAddress" /> -->
-          <v-card class="d-flex white align-start justify-center flex-column pa-1 rounded-xl pt-2 mb-1" outlined flat
-            max-width="200">
+          <v-card
+            class="d-flex white align-start justify-center flex-column pa-1 rounded-xl pt-2 mb-1"
+            outlined
+            flat
+            max-width="200"
+          >
             <!-- <div class="d-flex align-center justify-center">
               <v-select v-model="updateMarkerEachTime" :items="[
                 {
@@ -54,23 +86,51 @@
                 <v-icon color="success" v-else>{{ mdiStop }}</v-icon>
               </v-btn> 
             </div> -->
-            <v-checkbox v-model="enableDirections" hide-details class="rounded-xl" background-color="white"
-              label="Directions" :on-icon="mdiCheck" :off-icon="mdiCircleOutline" />
-            <v-checkbox v-model="enableTrafficLayer" hide-details class="rounded-xl" background-color="white"
-              label="Traffic" :on-icon="mdiCheck" :off-icon="mdiCircleOutline" />
+            <v-checkbox
+              v-model="enableDirections"
+              hide-details
+              class="rounded-xl"
+              background-color="white"
+              label="Directions"
+              :on-icon="mdiCheck"
+              :off-icon="mdiCircleOutline"
+            />
+            <v-checkbox
+              v-model="enableTrafficLayer"
+              hide-details
+              class="rounded-xl"
+              background-color="white"
+              label="Traffic"
+              :on-icon="mdiCheck"
+              :off-icon="mdiCircleOutline"
+            />
           </v-card>
         </div>
       </div>
-      <OrderInformation v-if="orderInfo !== null && orderInfo?._id && orderInfo?.orderId" :key="orderInfo?._id"
-        :useSingleDrawer="true" :lastTotalMinutes="lastTotalMinutesMap[orderInfo.orderId]" :id="orderInfo?._id"
-        :text="orderInfo.orderId" @close="clearOrderInfo" :driversList="driversList" @open-chat="OpenExternalChat" />
+      <OrderInformation
+        v-if="orderInfo !== null && orderInfo?._id && orderInfo?.orderId"
+        :key="orderInfo?._id"
+        :useSingleDrawer="true"
+        :lastTotalMinutes="lastTotalMinutesMap[orderInfo.orderId]"
+        :id="orderInfo?._id"
+        :text="orderInfo.orderId"
+        @close="clearOrderInfo"
+        :driversList="driversList"
+        @open-chat="OpenExternalChat"
+      />
 
-      <ExternalChat v-model="showExternalChat" :orderId="currentChatOrderId" :driverName="currentChatDriverName" />
+      <ExternalChat
+        v-model="showExternalChat"
+        :orderId="currentChatOrderId"
+        :driverName="currentChatDriverName"
+      />
     </div>
     <v-dialog v-model="dialog" max-width="1100">
       <v-card>
         <div class="d-flex align-center justify-space-between">
-          <v-card-title>Destination Info ({{ dialogData?.length }})</v-card-title>
+          <v-card-title
+            >Destination Info ({{ dialogData?.length }})</v-card-title
+          >
           <v-btn icon @click="dialog = false" class="mr-2">
             <v-icon>{{ mdiClose }}</v-icon>
           </v-btn>
@@ -101,49 +161,66 @@
                 {{ item.orderSequence }}
               </td>
               <td>
-                <nuxt-link :to="`/orders/details/${item._id}`"
-                  class="text-black fw-semibold text-decoration-underline">#{{ item.orderId }}</nuxt-link>
+                <nuxt-link
+                  :to="`/orders/details/${item._id}`"
+                  class="text-black fw-semibold text-decoration-underline"
+                  >#{{ item.orderId }}</nuxt-link
+                >
               </td>
               <td class="fw-medium text-no-wrap">
                 {{ calculateDeliveryTime(item) || "-" }}
               </td>
               <td class="fw-medium text-no-wrap">
-                <nuxt-link :to="`/staffs/drivers/details/${item.driver._id}`"
-                  class="text-black fw-semibold text-decoration-underline">{{ item.driver.fullName }}</nuxt-link>
+                <nuxt-link
+                  :to="`/staffs/drivers/details/${item.driver._id}`"
+                  class="text-black fw-semibold text-decoration-underline"
+                  >{{ item.driver.fullName }}</nuxt-link
+                >
               </td>
               <td class="fw-medium text-no-wrap">{{ item.ETADuration }}</td>
               <td class="fw-medium text-no-wrap">
                 {{ formatTime(item.expectedDeliveryTime) }}
               </td>
-              <td class="fw-medium text-no-wrap" v-if="isDelayed(item) && formatDelay(item)">
+              <td
+                class="fw-medium text-no-wrap"
+                v-if="isDelayed(item) && formatDelay(item)"
+              >
                 {{ isDelayed(item) && formatDelay(item) }}
               </td>
-              <td class="fw-medium text-no-wrap" v-else>
-                -
-              </td>
+              <td class="fw-medium text-no-wrap" v-else>-</td>
               <td class="fw-medium text-no-wrap">{{ item.destination }}</td>
               <td class="!w-fit">
-                <span :class="{
-                  'badge badge-red-1': item.status?.includes('CANCELLED'),
-                  'badge badge-yellow-1': item.status?.includes('PROGRESS'),
-                  'badge badge-green-1': item.status?.includes('DELIVERED'),
-                  'badge badge-blue-1':
-                    item.status?.includes('PENDING') ||
-                    item.status?.includes('RESCHEDULED'),
-                }">
+                <span
+                  :class="{
+                    'badge badge-red-1': item.status?.includes('CANCELLED'),
+                    'badge badge-yellow-1': item.status?.includes('PROGRESS'),
+                    'badge badge-green-1': item.status?.includes('DELIVERED'),
+                    'badge badge-blue-1':
+                      item.status?.includes('PENDING') ||
+                      item.status?.includes('RESCHEDULED'),
+                  }"
+                >
                   {{ item.status?.replaceAll("_", " ") }}
                 </span>
               </td>
               <td class="pa-1">
-                <i @click="showOrderInfo(item)" class="fa-solid fa-up-right-from-square"></i>
+                <i
+                  @click="showOrderInfo(item)"
+                  class="fa-solid fa-up-right-from-square"
+                ></i>
               </td>
               <td class="fw-medium text-no-wrap">
-                <v-btn v-if="item.status.includes('PENDING') || item.status.includes('RESCHEDULE')" small
-                  @click="showRouteOnMap(item)" color="primary">View
-                  Route</v-btn>
-                <P v-else>
-                  -
-                </P>
+                <v-btn
+                  v-if="
+                    item.status.includes('PENDING') ||
+                    item.status.includes('RESCHEDULE')
+                  "
+                  small
+                  @click="showRouteOnMap(item)"
+                  color="primary"
+                  >View Route</v-btn
+                >
+                <P v-else> - </P>
               </td>
             </tr>
           </tbody>
@@ -218,7 +295,7 @@ export default {
     },
     date: {
       type: Object,
-      default: () => { },
+      default: () => {},
     },
     socketEvent: {
       type: [Boolean, Number],
@@ -244,7 +321,7 @@ export default {
       mdiCircleOutline,
       mdiCheck,
       showOnlineMarkers: true,
-      showOfflineMarkers: true,
+      showOfflineMarkers: false,
       receivePoints: false,
       enableTrafficLayer: false,
       enableDirections: true,
@@ -397,30 +474,38 @@ export default {
   },
   methods: {
     isDelayed(order) {
-      return order.status === "IN_PROGRESS_DELAY" || order.status === "DELIVERED_DELAYED"
+      return (
+        order.status === "IN_PROGRESS_DELAY" ||
+        order.status === "DELIVERED_DELAYED"
+      );
     },
     formatDelay(item) {
-      if (!item) return '';
+      if (!item) return "";
 
-      if (item.status === 'DELIVERED_DELAYED' && item.deliveredAt && item.expectedDeliveryTime) {
-        const diffMs = new Date(item.deliveredAt) - new Date(item.expectedDeliveryTime);
-        if (diffMs <= 0) return '0 min';
+      if (
+        item.status === "DELIVERED_DELAYED" &&
+        item.deliveredAt &&
+        item.expectedDeliveryTime
+      ) {
+        const diffMs =
+          new Date(item.deliveredAt) - new Date(item.expectedDeliveryTime);
+        if (diffMs <= 0) return "0 min";
 
         const totalMinutes = Math.floor(diffMs / 60000);
         const hours = Math.floor(totalMinutes / 60);
         const minutes = totalMinutes % 60;
 
-        let result = '';
+        let result = "";
         if (hours > 0) result += `${hours} hr `;
         if (minutes > 0) result += `${minutes} min`;
         return result.trim();
       }
 
-      if (item.status === 'IN_PROGRESS_DELAY' && item.ETADelay) {
+      if (item.status === "IN_PROGRESS_DELAY" && item.ETADelay) {
         return item.ETADelay + " min";
       }
 
-      return ''; // fallback
+      return ""; // fallback
     },
     async showRouteOnMap(item) {
       try {
@@ -433,9 +518,9 @@ export default {
           driverPoints.length > 0
             ? driverPoints[driverPoints.length - 1]
             : {
-              lat: item.driver.location.coordinates[1],
-              lng: item.driver.location.coordinates[0],
-            };
+                lat: item.driver.location.coordinates[1],
+                lng: item.driver.location.coordinates[0],
+              };
 
         const origin = {
           lat: lastDriverPoint.lat,
@@ -884,7 +969,7 @@ export default {
             let statusCondition =
               target === "PENDING"
                 ? item?.status?.includes("PENDING") ||
-                item?.status?.includes("RESCHEDULED")
+                  item?.status?.includes("RESCHEDULE")
                 : item?.status?.includes(target);
             let containLocation = markerInfo?.marker?.getPosition()?.lat();
             if (containLocation != undefined && statusCondition) {
@@ -907,7 +992,7 @@ export default {
             let statusCondition =
               target === "PENDING"
                 ? driver.activeDriverOrder?.status?.includes("PENDING") ||
-                driver.activeDriverOrder?.status?.includes("RESCHEDULED")
+                  driver.activeDriverOrder?.status?.includes("RESCHEDULE")
                 : driver.activeDriverOrder?.status?.includes(target);
 
             if (statusCondition && markerInfo.marker) {
@@ -1010,7 +1095,7 @@ export default {
       if (this.intialLoad) this.mapLoading = true;
       this.intialLoad = false;
       try {
-        let url = `/api/v1/dashboard/all-deliveries-map${this.dateFilter}`;
+        let url = `/api/v1/dashboard/all-deliveries-map?${this.dateFilter}`;
         if (this.driver?.length > 0) url += `&driver=${this.driver}`;
         if (this.city?.length > 0) url += `&city=${this.city}`;
         if (this.postalCode?.length > 0)
@@ -1078,15 +1163,15 @@ export default {
           progressPercentage =
             totalMinutes > 0
               ? Math.min(
-                Math.max((elapsedMinutes / totalMinutes) * 100, 0),
-                100
-              )
+                  Math.max((elapsedMinutes / totalMinutes) * 100, 0),
+                  100
+                )
               : 0;
         }
 
         if (
           order.status.includes("PENDING") ||
-          order.status.includes("RESCHEDULED")
+          order.status.includes("RESCHEDULE")
         ) {
           content =
             "ETA: " +
@@ -1104,7 +1189,7 @@ export default {
           progressBarActivity = `<p class="order-status-text-2 text-green-1">${order?.status}</p>`;
         } else if (
           order?.status?.includes("PENDING") ||
-          order?.status?.includes("RESCHEDULED")
+          order?.status?.includes("RESCHEDULE")
         ) {
           progressBarContent = `<div class="progress-bar rounded-4 bg-blue-1" style="width: 0%"></div>`;
           progressBarActivity = `<p class="order-status-text-2 text-blue-1">${order?.status}</p>`;
@@ -1131,16 +1216,19 @@ export default {
       <div class="map-pop-header">
         <div class="map-pop-header-left">
           <div class="map-pop-dp-holder">
-            <img src="${driver?.avatar
-          ? `http://api.spamadmin.cloud/files/${driver?.avatar}`
-          : "/images/user-placeholder.webp"
-        }"
-              width="40" height="40" alt="${driver?.fullName
-        }" class="object-fit-cover w-100 h-100">
+            <img src="${
+              driver?.avatar
+                ? `http://api.spamadmin.cloud/files/${driver?.avatar}`
+                : "/images/user-placeholder.webp"
+            }"
+              width="40" height="40" alt="${
+                driver?.fullName
+              }" class="object-fit-cover w-100 h-100">
           </div>
           <div class="map-pop-cntnt-holder">
-            <span class="badge badge-${driver?.isOnline ? "online-1" : "offline-1"
-        }">
+            <span class="badge badge-${
+              driver?.isOnline ? "online-1" : "offline-1"
+            }">
               ${driver?.isOnline ? "Online" : "Offline"}
             </span>
             <p class="map-pop-text-1">${driver?.fullName}</p>
@@ -1278,9 +1366,9 @@ export default {
 
         const destinationWalkPath = walkToDest
           ? [
-            lastPoint,
-            new google.maps.LatLng(destination.lat, destination.lng),
-          ]
+              lastPoint,
+              new google.maps.LatLng(destination.lat, destination.lng),
+            ]
           : [];
 
         let mapHasRoute = this.directions.get(routeKey);
@@ -1606,20 +1694,35 @@ export default {
               marker.setOpacity(1);
               marker.setAnimation(null);
             }
+
+            // Update visibility based on current settings
+            if (markerInfo.isOnline) {
+              if (this.showOnlineMarkers) {
+                markerInfo.marker.setMap(this.map);
+              } else {
+                markerInfo.marker.setMap(null);
+              }
+            } else {
+              if (this.showOfflineMarkers) {
+                markerInfo.marker.setMap(this.map);
+              } else {
+                markerInfo.marker.setMap(null);
+              }
+            }
           } else {
-            // Create new marker
-            const marker = new google.maps.Marker({
-              position: newPosition,
-              title: item.driver.fullName || item.driver.name,
-              icon: {
-                url: iconUrl,
-                scaledSize: new google.maps.Size(50, 50),
-                anchor: new google.maps.Point(25, 25), // Center the icon properly
-                zIndex: 1000,
-              },
-              opacity: 1,
-              map: this.map,
-            });
+                      // Create new marker
+          const marker = new google.maps.Marker({
+            position: newPosition,
+            title: item.driver.fullName || item.driver.name,
+            icon: {
+              url: iconUrl,
+              scaledSize: new google.maps.Size(50, 50),
+              anchor: new google.maps.Point(25, 25), // Center the icon properly
+              zIndex: 1000,
+            },
+            opacity: 1,
+            map: null, // Don't add to map initially, will be controlled by visibility settings
+          });
 
             const infoWindow = new google.maps.InfoWindow({
               content: newContent,
@@ -1648,6 +1751,19 @@ export default {
             this.markers.set(item.driver._id, markerInfo);
           }
 
+          // Control initial visibility based on online/offline status and current settings
+          if (markerInfo.isOnline) {
+            // Online drivers should be visible if showOnlineMarkers is true
+            if (this.showOnlineMarkers) {
+              markerInfo.marker.setMap(this.map);
+            }
+          } else {
+            // Offline drivers should be visible if showOfflineMarkers is true
+            if (this.showOfflineMarkers) {
+              markerInfo.marker.setMap(this.map);
+            }
+          }
+
           // Add event listeners only once for each marker
           this.addMarkerEventListeners(markerInfo, item);
 
@@ -1656,7 +1772,7 @@ export default {
             const todayInProgress =
               item.order.status.includes("PROGRESS") &&
               new Date(item.order.updatedAt).getDate() ===
-              new Date(this.date?.end).getDate();
+                new Date(this.date?.end).getDate();
             if (todayInProgress) {
               this.calculateAndDisplayRoute(
                 {
@@ -1859,7 +1975,7 @@ export default {
       if (offlineIsActive) {
         // Show offline markers and prepare list
         this.driverOnlineOfflineList = this.drivers
-          .filter((driver) => driver.driver?.isOnline === false)
+          .filter((driver) => !driver.driver?.isOnline)
           .map((driver) => {
             const markerInfo = markersArray.find(
               (m) =>
@@ -1887,7 +2003,7 @@ export default {
         this.showOnlineMarkers = true;
 
         this.drivers
-          .filter((driver) => driver.driver?.isOnline === false)
+          .filter((driver) => !driver.driver?.isOnline)
           .forEach((driver) => {
             const markerInfo = markersArray.find(
               (m) =>

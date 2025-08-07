@@ -202,6 +202,39 @@ export const formatTime = (time, format) => {
   return moment(time).format("hh:mm:ss A");
 };
 
+// Utility function to convert UTC date to local date string (YYYY-MM-DD)
+export const utcToLocalDateString = (utcDate) => {
+  if (!utcDate) return null;
+  const localDate = new Date(utcDate);
+  return localDate.getFullYear() + "-" +
+    String(localDate.getMonth() + 1).padStart(2, '0') + "-" +
+    String(localDate.getDate()).padStart(2, '0');
+};
+
+// Utility function to convert UTC date to local time string (HH:MM)
+export const utcToLocalTimeString = (utcDate) => {
+  if (!utcDate) return null;
+  const localDate = new Date(utcDate);
+  return String(localDate.getHours()).padStart(2, '0') + ":" +
+    String(localDate.getMinutes()).padStart(2, '0');
+};
+
+// Utility function to convert local date and time to UTC ISO string
+export const localToUtcISOString = (dateString, timeString) => {
+  if (!dateString || !timeString) return null;
+  // Create a local date object
+  const localDateTime = new Date(`${dateString}T${timeString}`);
+  // Convert to UTC ISO string
+  return localDateTime.toISOString();
+};
+
+// Utility function to format UTC date for display in local timezone
+export const formatUtcToLocal = (utcDate, format = "hh:mm:ss A") => {
+  if (!utcDate) return "-";
+  const localDate = new Date(utcDate);
+  return moment(localDate).format(format);
+};
+
 export const getPriority = (status) => {
   const priority = [
     "PROGRESS",
@@ -222,7 +255,7 @@ export const getStatusColor = (status) => {
   if (status.includes("PROGRESS")) return yellowColor;
   if (
     status.includes("PENDING") ||
-    status.includes("RESCHEDULED") ||
+    status.includes("RESCHEDULE") ||
     status.includes("QUEUE")
   )
     return blueColor;
@@ -283,20 +316,11 @@ export const iconSelector = (status, bearing) => {
                   d="M8.1411 28.0842C8.12542 26.5401 8.10629 24.7832 8.08458 23.1473C7.66466 22.9835 7.23549 22.833 6.80762 22.6812C6.865 24.6519 7.07152 26.5185 7.3077 28.0844H8.1411V28.0842Z"
                   fill="#45474A" />
                 <path
-                  d="M7.37988 28.5437C7.75919 30.9124 8.18255 32.4843 8.18255 32.4843C8.18255 32.4843 8.1688 30.7781 8.14645 28.5146C7.89114 28.5278 7.63562 28.5372 7.37988 28.5437Z"
-                  fill="#45474A" />
-                <path
-                  d="M8.07648 22.5001C8.04575 20.2748 8.01094 18.3723 7.97612 17.6986C7.87318 15.702 7.15239 12.188 7.15239 12.188C7.15239 12.188 6.79199 15.8988 6.79199 21.6119C6.79199 21.6199 6.79199 21.6279 6.79199 21.6359C7.20354 21.9382 7.63335 22.2254 8.07648 22.5001Z"
-                  fill="#45474A" />
-                <path
-                  d="M21.8584 28.0842C21.8741 26.5401 21.8932 24.7832 21.9149 23.1473C22.3348 22.9835 22.764 22.833 23.1919 22.6812C23.1345 24.6519 22.928 26.5185 22.6918 28.0844H21.8584V28.0842Z"
-                  fill="#45474A" />
-                <path
-                  d="M22.6201 28.5437C22.2407 30.9124 21.8174 32.4843 21.8174 32.4843C21.8174 32.4843 21.8311 30.7781 21.8537 28.5146C22.1088 28.5278 22.3643 28.5372 22.6201 28.5437Z"
-                  fill="#45474A" />
-                <path
-                  d="M21.9238 22.5001C21.9546 20.2748 21.9894 18.3723 22.0242 17.6986C22.1271 15.702 22.8479 12.188 22.8479 12.188C22.8479 12.188 23.2083 15.8988 23.2083 21.6119C23.2083 21.6199 23.2083 21.6279 23.2083 21.6359C22.7968 21.9382 22.367 22.2254 21.9238 22.5001Z"
-                  fill="#45474A" />
+                  d="M7.37988 28.5437C7.75919 30.9124 8.18255 32.4843 8.18255 32.4843C8.18255 32.4843 8.1688 30.7781 8.14645 28.5146C7.89114 28.5278 7.63562 28.5372 7.37988 28.5437Z" fill="#45474A" />
+                <path d="M8.07648 22.5001C8.04575 20.2748 8.01094 18.3723 7.97612 17.6986C7.87318 15.702 7.15239 12.188 7.15239 12.188C7.15239 12.188 6.79199 15.8988 6.79199 21.6119C6.79199 21.6199 6.79199 21.6279 6.79199 21.6359C7.20354 21.9382 7.63335 22.2254 8.07648 22.5001Z" fill="#45474A" />
+                <path d="M21.8584 28.0842C21.8741 26.5401 21.8932 24.7832 21.9149 23.1473C22.3348 22.9835 22.764 22.833 23.1919 22.6812C23.1345 24.6519 22.928 26.5185 22.6918 28.0844H21.8584V28.0842Z" fill="#45474A" />
+                <path d="M22.6201 28.5437C22.2407 30.9124 21.8174 32.4843 21.8174 32.4843C21.8174 32.4843 21.8311 30.7781 21.8537 28.5146C22.1088 28.5278 22.3643 28.5372 22.6201 28.5437Z" fill="#45474A" />
+                <path d="M21.9238 22.5001C21.9546 20.2748 21.9894 18.3723 22.0242 17.6986C22.1271 15.702 22.8479 12.188 22.8479 12.188C22.8479 12.188 23.2083 15.8988 23.2083 21.6119C23.2083 21.6199 23.2083 21.6279 23.2083 21.6359C22.7968 21.9382 22.367 22.2254 21.9238 22.5001Z" fill="#45474A" />
               </g>
 </svg>
               `;
@@ -549,3 +573,99 @@ export class CustomMarker extends google.maps.OverlayView {
     this.setMap(null); // This will trigger onRemove()
   }
 }
+
+export const calculateDelayInMinutes = (order) => {
+  if (!order || !order.expectedDeliveryTime) return 0;
+
+  const expected = new Date(order.expectedDeliveryTime);
+  let referenceTime;
+
+  // For delivered delayed orders, use deliveredAt time
+  if (order.status === 'DELIVERED_DELAYED' && order.deliveredAt) {
+    referenceTime = new Date(order.deliveredAt);
+  } else {
+    // For pending delayed orders, use current time
+    referenceTime = new Date();
+  }
+
+  const diffMs = referenceTime - expected;
+  if (diffMs <= 0) return 0;
+
+  // Return delay in minutes
+  return Math.floor(diffMs / 60000);
+};
+
+export const formatDelay = (order) => {
+  const delayMinutes = calculateDelayInMinutes(order);
+  
+  if (delayMinutes <= 0) return '0 min';
+
+  const hours = Math.floor(delayMinutes / 60);
+  const minutes = delayMinutes % 60;
+
+  let result = '';
+  if (hours > 0) result += `${hours} hr `;
+  if (minutes > 0 || hours === 0) result += `${minutes} min`;
+
+  return result.trim();
+};
+
+// Utility function to convert local date range to UTC for backend filtering
+export const localDateRangeToUtc = (startDate, endDate) => {
+  if (!startDate || !endDate) return { start: null, end: null };
+  
+  // Create local date objects
+  const localStart = new Date(startDate);
+  const localEnd = new Date(endDate);
+  
+  // Convert to UTC ISO strings for backend filtering
+  const utcStart = localStart.toISOString();
+  const utcEnd = localEnd.toISOString();
+  
+  return { start: utcStart, end: utcEnd };
+};
+
+// Utility function to get UTC date range for a specific local date
+export const getUtcDateRangeForLocalDate = (localDate, timezoneOffset = null) => {
+  if (!localDate) return { start: null, end: null };
+  
+  // Use provided timezone offset or get from browser
+  const offset = timezoneOffset !== null ? timezoneOffset : new Date().getTimezoneOffset();
+  
+  // Create start of day in local timezone
+  const startOfDay = new Date(localDate);
+  startOfDay.setHours(0, 0, 0, 0);
+  
+  // Create end of day in local timezone
+  const endOfDay = new Date(localDate);
+  endOfDay.setHours(23, 59, 59, 999);
+  
+  // Convert to UTC by adjusting for timezone offset
+  const utcStart = new Date(startOfDay.getTime() - (offset * 60 * 1000));
+  const utcEnd = new Date(endOfDay.getTime() - (offset * 60 * 1000));
+  
+  return {
+    start: utcStart.toISOString(),
+    end: utcEnd.toISOString()
+  };
+};
+
+// Utility function to check if a UTC date falls within a local date range
+export const isUtcDateInLocalRange = (utcDate, localStartDate, localEndDate) => {
+  if (!utcDate || !localStartDate || !localEndDate) return false;
+  
+  const utcDateTime = new Date(utcDate);
+  const localStart = new Date(localStartDate);
+  const localEnd = new Date(localEndDate);
+  
+  // Set time to start and end of day
+  localStart.setHours(0, 0, 0, 0);
+  localEnd.setHours(23, 59, 59, 999);
+  
+  // Convert local range to UTC for comparison
+  const utcRange = localDateRangeToUtc(localStart, localEnd);
+  const rangeStart = new Date(utcRange.start);
+  const rangeEnd = new Date(utcRange.end);
+  
+  return utcDateTime >= rangeStart && utcDateTime <= rangeEnd;
+};

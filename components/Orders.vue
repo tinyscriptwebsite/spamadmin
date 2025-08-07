@@ -8,81 +8,139 @@
         Orders
         <span class="text-subtitle-1">({{ items.length }})</span>
       </h3>
-      <reschedule :driver="driver" :defaultQuery="defaultQuery" @update="afterUpdateSchedule" />
+      <reschedule
+        :driver="driver"
+        :defaultQuery="defaultQuery"
+        @update="afterUpdateSchedule"
+      />
     </div>
 
     <!-- Single v-for loop with blink class on the main container -->
-    <div v-for="(item, index) in items" :key="item._id" class="pd-item-1 text-left"
-      :class="{ 'blink-active': hoveredOrder === item._id || (isBlink && item._id === items[0]?._id) }">
-      <v-card :to="'/orders/details/' + item._id" flat class="pd-item-opener ml-4" title="Click for More Info">
+    <div
+      v-for="(item, index) in items"
+      :key="item._id"
+      class="pd-item-1 text-left"
+      :class="{
+        'blink-active':
+          hoveredOrder === item._id || (isBlink && item._id === items[0]?._id),
+      }"
+    >
+      <v-card
+        :to="'/orders/details/' + item._id"
+        flat
+        class="pd-item-opener ml-4"
+        title="Click for More Info"
+      >
         <!-- Your existing card content -->
         <!-- Blue filled circle for RESCHEDULED -->
-        <div v-if="item.status === 'RESCHEDULE_REQUEST'" style="
-    position: absolute;
-    left: -19px;
-    top: 10px;
-    z-index: 10;
-    width: 16px;
-    height: 16px;
-    border-radius: 50%;
-    background-color: #3B82F6;   /* fill */
-    border: 1px solid #3B82F6;   /* same colour border */
-  ">
+        <div
+          v-if="item.status === 'RESCHEDULE_REQUEST'"
+          style="
+            position: absolute;
+            left: -19px;
+            top: 10px;
+            z-index: 10;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background-color: #3b82f6; /* fill */
+            border: 1px solid #3b82f6; /* same colour border */
+          "
+        ></div>
+
+        <div
+          v-else
+          style="
+            position: absolute;
+            left: -19px;
+            top: 10px;
+            z-index: 10;
+            width: 16px;
+            height: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 600;
+            border: 1px solid;
+            border-radius: 50%;
+          "
+          :style="{
+            borderColor: item.status.includes('DELIVERED')
+              ? '#10B981'
+              : item.status.includes('PENDING') ||
+                item.status.includes('RESCHEDULE')
+              ? '#3B82F6'
+              : item.status.includes('PROGRESS')
+              ? '#F59E0B'
+              : '#9CA3AF',
+            color: item.status.includes('DELIVERED')
+              ? '#047857'
+              : item.status.includes('PENDING') ||
+                item.status.includes('RESCHEDULE')
+              ? '#1E40AF'
+              : item.status.includes('PROGRESS')
+              ? '#92400E'
+              : '#6B7280',
+          }"
+        >
+          {{ !item?.status?.includes("PROGRESS") ? item.orderSequence : "" }}
         </div>
 
-        <div v-else style="
-    position: absolute;
-    left: -19px;
-    top: 10px;
-    z-index: 10;
-    width: 16px;
-    height: 16px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 12px;
-    font-weight: 600;
-    border: 1px solid;
-    border-radius: 50%;
-  " :style="{
-    borderColor: item.status.includes('DELIVERED') ? '#10B981'
-      : item.status.includes('PENDING') || item.status.includes('RESCHEDULED') ? '#3B82F6'
-        : item.status.includes('PROGRESS') ? '#F59E0B'
-          : '#9CA3AF',
-    color: item.status.includes('DELIVERED') ? '#047857'
-      : item.status.includes('PENDING') || item.status.includes('RESCHEDULED') ? '#1E40AF'
-        : item.status.includes('PROGRESS') ? '#92400E'
-          : '#6B7280'
-  }">
-          {{ item.orderSequence }}
-        </div>
-
-        <div v-if="index !== items.length - 1" style="
-    position: absolute;
-    left: -12px;
-    top: 20px;
-    height: calc(100% - 9px);
-    width: 2px;
-    border: 1px dotted #e5e7eb;
-    z-index: 0;
-  ">
-        </div>
+        <div
+          v-if="index !== items.length - 1"
+          style="
+            position: absolute;
+            left: -12px;
+            top: 20px;
+            height: calc(100% - 9px);
+            width: 2px;
+            border: 1px dotted #e5e7eb;
+            z-index: 0;
+          "
+        ></div>
 
         <div class="pd-item-icon-holder">
-          <img v-if="item.status.includes('DELIVERED')" src="/images/delivery-Bagde-3.svg" width="36" height="36"
-            alt="Delivery Truck Icon" />
-          <img v-else-if="item.status.includes('PENDING') || item.status.includes('RESCHEDULED')"
-            src="/images/delivery-Bagde-1.svg" width="36" height="36" alt="Delivery Truck Icon" />
-          <img v-else-if="item.status.includes('PROGRESS')" src="/images/delivery-Bagde-2.svg" width="36" height="36"
-            alt="Delivery Truck Icon" />
-          <img v-else="item.status.includes('CANCELLED')" src="/images/delivery-Bagde-4.svg" width="36" height="36"
-            alt="Delivery Truck Icon" />
+          <img
+            v-if="item.status.includes('DELIVERED')"
+            src="/images/delivery-Bagde-3.svg"
+            width="36"
+            height="36"
+            alt="Delivery Truck Icon"
+          />
+          <img
+            v-else-if="
+              item.status.includes('PENDING') ||
+              item.status.includes('RESCHEDULE')
+            "
+            src="/images/delivery-Bagde-1.svg"
+            width="36"
+            height="36"
+            alt="Delivery Truck Icon"
+          />
+          <img
+            v-else-if="item.status.includes('PROGRESS')"
+            src="/images/delivery-Bagde-2.svg"
+            width="36"
+            height="36"
+            alt="Delivery Truck Icon"
+          />
+          <img
+            v-else="item.status.includes('CANCELLED')"
+            src="/images/delivery-Bagde-4.svg"
+            width="36"
+            height="36"
+            alt="Delivery Truck Icon"
+          />
         </div>
         <div class="pd-item-cntnt-holder">
           <p class="pd-title-1">
-            #{{ item.orderId }} {{ item.status?.replaceAll("_", " ") + " " +
-              (item?.status.includes("ROLL_OVER") ?
-                "(Late Deliveries)" : "") }}
+            #{{ item.orderId }}
+            {{
+              item.status?.replaceAll("_", " ") +
+              " " +
+              (item?.status.includes("ROLL_OVER") ? "(Late Deliveries)" : "")
+            }}
             <span v-if="isDelayed(item) && formatDelay(item)">
               (Late by {{ formatDelay(item) }})
             </span>
@@ -95,16 +153,27 @@
                 ? formatTime(item.expectedDeliveryTime, "MM/DD/YYYY, hh:mm A")
                 : formatTime(item.updatedAt, "MM/DD/YYYY, hh:mm A")
             }}
-            <span class="pd-text-2" v-if="item.isScheduled === true && item.deliveryDate">
+            <span
+              class="pd-text-2"
+              v-if="item.isScheduled === true && item.deliveryDate"
+            >
               (Rescheduled: {{ formatTime(item.deliveryDate, "hh:mm A") }})
             </span>
           </p>
-
         </div>
       </v-card>
       <!-- <chat-with-person :orderId="item._id" /> -->
-      <a @click="onChatClick(item)" class="me-1 d-inline-block" title="Chat with Driver"><img
-          src="/images/chat-icon.svg" alt="complaint" width="24" height="24" class="mw-100 h-auto" /></a>
+      <a
+        @click="onChatClick(item)"
+        class="me-1 d-inline-block"
+        title="Chat with Driver"
+        ><img
+          src="/images/chat-icon.svg"
+          alt="complaint"
+          width="24"
+          height="24"
+          class="mw-100 h-auto"
+      /></a>
     </div>
   </div>
 </template>
@@ -119,7 +188,7 @@ export default {
     },
     isBlink: {
       type: Boolean,
-      default: false
+      default: false,
     },
     defaultQuery: {
       type: String,
@@ -127,8 +196,8 @@ export default {
     },
     hoveredOrder: {
       type: String,
-      default: null
-    }
+      default: null,
+    },
   },
   data() {
     return {
@@ -142,33 +211,41 @@ export default {
   },
   methods: {
     isDelayed(order) {
-      return order.status === "IN_PROGRESS_DELAY" || order.status === "DELIVERED_DELAYED"
+      return (
+        order.status === "IN_PROGRESS_DELAY" ||
+        order.status === "DELIVERED_DELAYED"
+      );
     },
     formatDelay(item) {
-      if (!item) return '';
+      if (!item) return "";
 
-      if (item.status === 'DELIVERED_DELAYED' && item.deliveredAt && item.expectedDeliveryTime) {
-        const diffMs = new Date(item.deliveredAt) - new Date(item.expectedDeliveryTime);
-        if (diffMs <= 0) return '0 min';
+      if (
+        item.status === "DELIVERED_DELAYED" &&
+        item.deliveredAt &&
+        item.expectedDeliveryTime
+      ) {
+        const diffMs =
+          new Date(item.deliveredAt) - new Date(item.expectedDeliveryTime);
+        if (diffMs <= 0) return "0 min";
 
         const totalMinutes = Math.floor(diffMs / 60000);
         const hours = Math.floor(totalMinutes / 60);
         const minutes = totalMinutes % 60;
 
-        let result = '';
+        let result = "";
         if (hours > 0) result += `${hours} hr `;
         if (minutes > 0) result += `${minutes} min`;
         return result.trim();
       }
 
-      if (item.status === 'IN_PROGRESS_DELAY' && item.ETADelay) {
+      if (item.status === "IN_PROGRESS_DELAY" && item.ETADelay) {
         return item.ETADelay + " min";
       }
 
-      return ''; // fallback
+      return ""; // fallback
     },
     onChatClick(item) {
-      this.$emit('open-chat', item)
+      this.$emit("open-chat", item);
     },
     afterUpdateSchedule() {
       this.getData();
@@ -186,16 +263,30 @@ export default {
               return getPriority(a.status) - getPriority(b.status);
             });
 
-            const progressOrders = sortedByStatus.filter(item => item.status.includes('PROGRESS'));
-            const pendingAndRescheduleOrders = sortedByStatus.filter(item => item.status.includes('PENDING') || item.status === "RESCHEDULED");
-            const RescheduleRequestOrders = sortedByStatus.filter(item => item.status === "RESCHEDULE_REQUEST");
-            const deliveredAndCancelledOrders = sortedByStatus.filter(item => item.status.includes('DELIVERED') || item.status.includes('CANCELLED'));
-            const pendingAndRescheduleOrdersSortedAccordingToEta = pendingAndRescheduleOrders.sort((a, b) => a.orderSequence - b.orderSequence);
+            const progressOrders = sortedByStatus.filter((item) =>
+              item.status.includes("PROGRESS")
+            );
+            const pendingAndRescheduleOrders = sortedByStatus.filter(
+              (item) =>
+                item.status.includes("PENDING") || item.status === "RESCHEDULED"
+            );
+            const RescheduleRequestOrders = sortedByStatus.filter(
+              (item) => item.status === "RESCHEDULE_REQUEST"
+            );
+            const deliveredAndCancelledOrders = sortedByStatus.filter(
+              (item) =>
+                item.status.includes("DELIVERED") ||
+                item.status.includes("CANCELLED")
+            );
+            const pendingAndRescheduleOrdersSortedAccordingToEta =
+              pendingAndRescheduleOrders.sort(
+                (a, b) => a.orderSequence - b.orderSequence
+              );
             this.items = [
               ...progressOrders,
               ...pendingAndRescheduleOrdersSortedAccordingToEta,
               ...RescheduleRequestOrders,
-              ...deliveredAndCancelledOrders
+              ...deliveredAndCancelledOrders,
             ];
             this.$emit("update", this.items);
           } else if (response.data.message)

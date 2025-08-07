@@ -65,8 +65,8 @@ export default {
           item: {
             title: "Today",
             value: {
-              start: moment().startOf("day"),
-              end: moment().endOf("day"),
+              start: moment().startOf("day").toISOString(),
+              end: moment().endOf("day").toISOString(),
             },
             Flag: "T"
           },
@@ -75,8 +75,8 @@ export default {
           item: {
             title: "Yesterday",
             value: {
-              start: moment().subtract(1, "day").startOf("day"),
-              end: moment().subtract(1, "day").endOf("day"),
+              start: moment().subtract(1, "day").startOf("day").toISOString(),
+              end: moment().subtract(1, "day").endOf("day").toISOString(),
             },
             Flag: "Y"
           },
@@ -85,8 +85,8 @@ export default {
           item: {
             title: "Last 7 Days",
             value: {
-              start: moment().subtract(6, "days").startOf("day"),
-              end: moment().endOf("day"),
+              start: moment().subtract(6, "days").startOf("day").toISOString(),
+              end: moment().endOf("day").toISOString(),
             },
             Flag: "L7"
           },
@@ -95,8 +95,8 @@ export default {
           item: {
             title: "Last 30 Days",
             value: {
-              start: moment().subtract(29, "days").startOf("day"),
-              end: moment().endOf("day"),
+              start: moment().subtract(29, "days").startOf("day").toISOString(),
+              end: moment().endOf("day").toISOString(),
             },
             Flag: "L30"
           },
@@ -105,8 +105,8 @@ export default {
           item: {
             title: "This Month",
             value: {
-              start: moment().startOf("month"),
-              end: moment().endOf("month"),
+              start: moment().startOf("month").toISOString(),
+              end: moment().endOf("month").toISOString(),
             },
             Flag: "TM"
           },
@@ -115,8 +115,8 @@ export default {
           item: {
             title: "Last Month",
             value: {
-              start: moment().subtract(1, "month").startOf("month"),
-              end: moment().subtract(1, "month").endOf("month"),
+              start: moment().subtract(1, "month").startOf("month").toISOString(),
+              end: moment().subtract(1, "month").endOf("month").toISOString(),
             },
             Flag: "LM"
           },
@@ -150,8 +150,8 @@ export default {
       this.active = newVal.title;
 
       this.$emit("update", {
-        start: newVal.value.start._d,
-        end: newVal.value.end._d,
+        start: newVal.value.start,
+        end: newVal.value.end,
         position,
         flag: newVal.Flag || null,  // <-- include Flag here
       });
@@ -160,11 +160,11 @@ export default {
   methods: {
     saveAndSubmit() {
       this.$refs.dialog.save(this.customRange);
-      let start = moment(this.customRange[0]).startOf("day");
-      let end = moment(this.customRange[1]).endOf("day");
+      let start = moment(this.customRange[0]).startOf("day").toISOString();
+      let end = moment(this.customRange[1]).endOf("day").toISOString();
       this.$emit("update", {
-        start: start._d,
-        end: end._d,
+        start: start,
+        end: end,
         flag: "",  // custom flag for custom range
       });
       this.active = "Custom Range";

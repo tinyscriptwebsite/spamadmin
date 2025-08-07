@@ -60,6 +60,12 @@
                 {{ state.delay.growth }}%</p>
             </div>
           </div>
+          <div class="card-body-1" v-if="averageDelayMinutes > 0">
+            <p class="text-muted mb-1">
+              <i class="fas fa-clock me-1"></i>
+              Average Delay: {{ averageDelayMinutes }} minutes
+            </p>
+          </div>
           <div class="card-body-1 row">
             <div class="col-6">
               <Timeline :items="state.delay.timeline" title="Pending Delay">
@@ -171,7 +177,7 @@
                 'badge badge-red-1': item.status.includes('CANCELLED'),
                 'badge badge-yellow-1': item.status.includes('PROGRESS'),
                 'badge badge-green-1': item.status.includes('DELIVERED'),
-                'badge badge-blue-1': item.status.includes('PENDING') || item.status.includes('RESCHEDULED'),
+                'badge badge-blue-1': item.status.includes('PENDING') || item.status.includes('RESCHEDULE'),
               }">
                 {{ item.status.replaceAll("_", " ") }}
               </span>
@@ -282,7 +288,7 @@
 <script>
 import moment from 'moment';
 import { EOrderStatus } from '~/utils/tyeps';
-import { calculateGrowth, filterByStatuse, formatWeight, groupArrayByDate, growthColor, productName } from '~/utils/utils';
+import { calculateGrowth, filterByStatuse, formatWeight, groupArrayByDate, growthColor, productName, calculateDelayInMinutes } from '~/utils/utils';
 
 export default {
   layout: "dashboard",
@@ -471,6 +477,16 @@ export default {
     },
     delay() {
       return this.allList.filter(order => EOrderStatus.PENDING_DELAY === order.status);
+    },
+    averageDelayMinutes() {
+      const delayOrders = this.delay;
+      if (delayOrders.length === 0) return 0;
+      
+      const totalDelayMinutes = delayOrders.reduce((total, order) => {
+        return total + calculateDelayInMinutes(order);
+      }, 0);
+      
+      return Math.round(totalDelayMinutes / delayOrders.length);
     },
     collection() {
       return this.allList.filter(order => EOrderStatus.PENDING_COLLECTION === order.status);

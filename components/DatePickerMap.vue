@@ -48,8 +48,8 @@ export default {
             title: "Today",
             showDriver: true,
             value: {
-              start: moment().startOf("day"),
-              end: moment().endOf("day"),
+              start: moment().startOf("day").toISOString(),
+              end: moment().endOf("day").toISOString(),
             },
           },
         },
@@ -58,8 +58,8 @@ export default {
             title: "Yesterday",
             showDriver: false,
             value: {
-              start: moment().subtract(1, "day").startOf("day"),
-              end: moment().subtract(1, "day").endOf("day"),
+              start: moment().subtract(1, "day").startOf("day").toISOString(),
+              end: moment().subtract(1, "day").endOf("day").toISOString(),
             },
           },
         },
@@ -67,8 +67,8 @@ export default {
           item: {
             title: "Last Week",
             value: {
-              start: moment().subtract(7, "days").startOf("day"),
-              end: moment().endOf("day"),
+              start: moment().subtract(7, "days").startOf("day").toISOString(),
+              end: moment().endOf("day").toISOString(),
             },
           },
         },
@@ -76,8 +76,8 @@ export default {
           item: {
             title: "Last 30 Days",
             value: {
-              start: moment().subtract(30, "days").startOf("day"),
-              end: moment().endOf("day"),
+              start: moment().subtract(30, "days").startOf("day").toISOString(),
+              end: moment().endOf("day").toISOString(),
             },
           },
         },
@@ -85,8 +85,8 @@ export default {
           item: {
             title: "Last Month",
             value: {
-              start: moment().subtract(1, "month").startOf("month"),
-              end: moment().subtract(1, "month").endOf("month"),
+              start: moment().subtract(1, "month").startOf("month").toISOString(),
+              end: moment().subtract(1, "month").endOf("month").toISOString(),
             },
           },
         },
@@ -94,8 +94,8 @@ export default {
           item: {
             title: "Last 3 Months",
             value: {
-              start: moment().subtract(3, "months").startOf("month"),
-              end: moment().subtract(1, "months").endOf("month"),
+              start: moment().subtract(3, "months").startOf("month").toISOString(),
+              end: moment().subtract(1, "months").endOf("month").toISOString(),
             },
           },
         },
@@ -115,8 +115,8 @@ export default {
       if (ind != undefined) localStorage.setItem(this.keyName, ind);
       this.active = newVal.title;
       this.$emit("update", {
-        start: newVal.value.start._d,
-        end: newVal.value.end._d,
+        start: newVal.value.start,
+        end: newVal.value.end,
         showDriver: newVal.showDriver,
       });
     },
@@ -124,11 +124,11 @@ export default {
   methods: {
     saveAndSubmit() {
       this.$refs.dialog.save(this.customRange);
-      let start = moment(this.customRange[0]).startOf("day");
-      let end = moment(this.customRange[1]).endOf("day");
+      let start = moment(this.customRange[0]).startOf("day").toISOString();
+      let end = moment(this.customRange[1]).endOf("day").toISOString();
       this.$emit("update", {
-        start: start._d,
-        end: end._d,
+        start: start,
+        end: end,
       });
       this.active = "Custom Range";
     },

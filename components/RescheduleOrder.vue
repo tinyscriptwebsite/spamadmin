@@ -38,6 +38,8 @@
 </template>
 
 <script>
+import { utcToLocalDateString, utcToLocalTimeString, localToUtcISOString } from '~/utils/utils.js';
+
 export default {
     props: {
         id: {
@@ -108,14 +110,9 @@ export default {
             this.dialog = true;
             const rescheduleTime = this.orderData?.rescheduleTime;
             if (rescheduleTime) {
-                const dt = new Date(rescheduleTime);
-                this.date = dt.getFullYear() + "-" +
-                    String(dt.getMonth() + 1).padStart(2, '0') + "-" +
-                    String(dt.getDate()).padStart(2, '0');
-
-                // Get time in IST (local) as HH:MM
-                this.time = String(dt.getHours()).padStart(2, '0') + ":" +
-                    String(dt.getMinutes()).padStart(2, '0');
+                // Convert UTC rescheduleTime to local date and time
+                this.date = utcToLocalDateString(rescheduleTime);
+                this.time = utcToLocalTimeString(rescheduleTime);
             }
         },
         allowedHours(hour) {
@@ -147,9 +144,8 @@ export default {
                 return;
             }
 
-            // Combine date and time to create a JS Date object
-            const localDateTime = new Date(`${this.date}T${this.time}`);
-            const deliveryDate = localDateTime.toISOString(); // Converts to UTC ISO string (e.g., 2025-06-27T08:30:00.000Z)
+            // Convert local date and time to UTC ISO string
+            const deliveryDate = localToUtcISOString(this.date, this.time);
             this.body = { createdAt: deliveryDate };
             this.$axios({
                 url: `/api/v1/order/reschedule/${this.id}`,

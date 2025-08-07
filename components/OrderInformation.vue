@@ -34,7 +34,7 @@
                   <img v-else src="/images/user-placeholder.webp" :alt="data?.driver?.fullName" width="40" height="40"
                     class="d-block object-fit-cover rounded-circle" />
                 </div>
-                <UserSelector defaultQuery="&role=DRIVER" :driversList="driversList" label="Driver"
+                <UserSelector defaultQuery="&role=DRIVER" label="Driver"
                   @update="afterFindDriver" :value="data?.driver?._id" />
                 <!-- Right side - Actions -->
                 <div class="d-flex align-items-center gap-2 ml-auto mb-2">
@@ -45,7 +45,7 @@
                   <complaint @update="afterEditOrder" :defaultQuery="`?order=${data?._id}`" />
                   <div v-if="
                     data?.status.includes('PENDING') ||
-                    data?.status.includes('RESCHEDULED')
+                    data?.status.includes('RESCHEDULE')
                   ">
                     <edit-order :orderData="data" @update="afterEditOrder" />
                   </div>
@@ -184,7 +184,7 @@
                   height="40" alt="icon" class="mw-100 h-auto mb-1" />
                 <img v-else-if="
                   data?.status.includes('PENDING') ||
-                  data?.status?.includes('RESCHEDULED')
+                  data?.status?.includes('RESCHEDULE')
                 " src="/images/delivery-icon-1-blue.svg" width="40" height="40" alt="icon"
                   class="mw-100 h-auto mb-1" />
                 <img v-else-if="data?.status.includes('CANCELLED')" src="/images/cancle-dellivery-icon.svg" width="40"
@@ -196,7 +196,7 @@
                 <p class="timeline-text-1">
                   {{
                     data?.status.includes("PENDING") ||
-                      data?.status.includes("RESCHEDULED")
+                      data?.status.includes("RESCHEDULE")
                       ? "Pending" +
                       (data?.status.includes("ROLL_OVER")
                         ? "(Roll Over)"
@@ -222,7 +222,7 @@
                 <p class="timeline-text-2">
                   {{
                     data?.status.includes("PENDING") ||
-                      data?.status.includes("RESCHEDULED")
+                      data?.status.includes("RESCHEDULE")
                       ? data?.createdAt
                         ? formatTime(data.createdAt, "MM/DD/YYYY, hh:mm A")
                         : "-"
@@ -290,7 +290,7 @@
                   height="40" alt="Delivered Icon" class="mw-100 h-auto mb-1" />
                 <img v-else-if="
                   data?.status?.includes('PENDING') ||
-                  data?.status?.includes('RESCHEDULED')
+                    data?.status?.includes('RESCHEDULE')
                 " src="/images/delivery-icon-gray.svg" width="40" height="40" alt="Pending Icon"
                   class="mw-100 h-auto mb-1" />
                 <img v-else-if="data?.status?.includes('PROGRESS')" src="/images/delivery-icon-orange.svg" width="40"
@@ -337,10 +337,7 @@
         }" :destinations="otherOrders" @direction-hover="handleDirectionHover"
           @direction-hover-end="handleDirectionHoverEnd" />
         <orders v-if="data?.driver" :driver="data?.driver?._id" :isBlink="data?.driver?.isBlink || false"
-          @update="afterFindOtherOrders" :defaultQuery="`?driver=${data?.driver?._id
-            }&createdAt[gte]=${moment().startOf(
-              'day'
-            )}&createdAt[lte]=${moment().endOf('day')}&sort=order`" :hovered-order="hoveredOrderId"
+          @update="afterFindOtherOrders" :defaultQuery="`?driver=${data?.driver?._id}&createdAt[gte]=${getCurrentDayUtcRange().start}&createdAt[lte]=${getCurrentDayUtcRange().end}&sort=order`" :hovered-order="hoveredOrderId"
           @open-chat="openChat" />
         <create-order />
       </div>
@@ -351,7 +348,7 @@
 
 <script>
 import moment from "moment";
-import { formatTime, iconSelector } from "~/utils/utils";
+import { formatTime, iconSelector, getUtcDateRangeForLocalDate } from "~/utils/utils";
 import UnSuspension from "./UnSuspension.vue";
 import UserSelector from "./UserSelector.vue";
 import { EOrderStatus } from "~/utils/tyeps";
@@ -745,12 +742,16 @@ export default {
       }, 2000);
     },
 
-    stopAutoRefresh() {
-      if (this.refreshInterval) {
-        clearInterval(this.refreshInterval);
-        this.refreshInterval = null;
-      }
-    },
+         stopAutoRefresh() {
+       if (this.refreshInterval) {
+         clearInterval(this.refreshInterval);
+         this.refreshInterval = null;
+       }
+     },
+     getCurrentDayUtcRange() {
+       const today = new Date().toISOString().split('T')[0]; // Get today's date in YYYY-MM-DD format
+       return getUtcDateRangeForLocalDate(today);
+     },
   },
 };
 </script>
