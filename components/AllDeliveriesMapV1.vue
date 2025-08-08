@@ -51,12 +51,8 @@
             @select="zoomToDriver"
           />
           <!-- <search-address-on-map v-if="geocoder" :geocoder="geocoder" @update="afterSearchAddress" /> -->
-          <v-card
-            class="d-flex white align-start justify-center flex-column pa-1 rounded-xl pt-2 mb-1"
-            outlined
-            flat
-            max-width="200"
-          >
+          <v-card class="d-flex white align-start justify-center flex-column pa-1 rounded-xl pt-2 mb-1" outlined flat
+            max-width="200">
             <!-- <div class="d-flex align-center justify-center">
               <v-select v-model="updateMarkerEachTime" :items="[
                 {
@@ -86,51 +82,23 @@
                 <v-icon color="success" v-else>{{ mdiStop }}</v-icon>
               </v-btn> 
             </div> -->
-            <v-checkbox
-              v-model="enableDirections"
-              hide-details
-              class="rounded-xl"
-              background-color="white"
-              label="Directions"
-              :on-icon="mdiCheck"
-              :off-icon="mdiCircleOutline"
-            />
-            <v-checkbox
-              v-model="enableTrafficLayer"
-              hide-details
-              class="rounded-xl"
-              background-color="white"
-              label="Traffic"
-              :on-icon="mdiCheck"
-              :off-icon="mdiCircleOutline"
-            />
+            <v-checkbox v-model="enableDirections" hide-details class="rounded-xl" background-color="white"
+              label="Directions" :on-icon="mdiCheck" :off-icon="mdiCircleOutline" />
+            <v-checkbox v-model="enableTrafficLayer" hide-details class="rounded-xl" background-color="white"
+              label="Traffic" :on-icon="mdiCheck" :off-icon="mdiCircleOutline" />
           </v-card>
         </div>
       </div>
-      <OrderInformation
-        v-if="orderInfo !== null && orderInfo?._id && orderInfo?.orderId"
-        :key="orderInfo?._id"
-        :useSingleDrawer="true"
-        :lastTotalMinutes="lastTotalMinutesMap[orderInfo.orderId]"
-        :id="orderInfo?._id"
-        :text="orderInfo.orderId"
-        @close="clearOrderInfo"
-        :driversList="driversList"
-        @open-chat="OpenExternalChat"
-      />
+      <OrderInformation v-if="orderInfo !== null && orderInfo?._id && orderInfo?.orderId" :key="orderInfo?._id"
+        :useSingleDrawer="true" :lastTotalMinutes="lastTotalMinutesMap[orderInfo.orderId]" :id="orderInfo?._id"
+        :text="orderInfo.orderId" @close="clearOrderInfo" :driversList="driversList" @open-chat="OpenExternalChat" />
 
-      <ExternalChat
-        v-model="showExternalChat"
-        :orderId="currentChatOrderId"
-        :driverName="currentChatDriverName"
-      />
+      <ExternalChat v-model="showExternalChat" :orderId="currentChatOrderId" :driverName="currentChatDriverName" />
     </div>
     <v-dialog v-model="dialog" max-width="1100">
       <v-card>
         <div class="d-flex align-center justify-space-between">
-          <v-card-title
-            >Destination Info ({{ dialogData?.length }})</v-card-title
-          >
+          <v-card-title>Destination Info ({{ dialogData?.length }})</v-card-title>
           <v-btn icon @click="dialog = false" class="mr-2">
             <v-icon>{{ mdiClose }}</v-icon>
           </v-btn>
@@ -161,65 +129,45 @@
                 {{ item.orderSequence }}
               </td>
               <td>
-                <nuxt-link
-                  :to="`/orders/details/${item._id}`"
-                  class="text-black fw-semibold text-decoration-underline"
-                  >#{{ item.orderId }}</nuxt-link
-                >
+                <nuxt-link :to="`/orders/details/${item._id}`"
+                  class="text-black fw-semibold text-decoration-underline">#{{ item.orderId }}</nuxt-link>
               </td>
               <td class="fw-medium text-no-wrap">
                 {{ calculateDeliveryTime(item) || "-" }}
               </td>
               <td class="fw-medium text-no-wrap">
-                <nuxt-link
-                  :to="`/staffs/drivers/details/${item.driver._id}`"
-                  class="text-black fw-semibold text-decoration-underline"
-                  >{{ item.driver.fullName }}</nuxt-link
-                >
+                <nuxt-link :to="`/staffs/drivers/details/${item.driver._id}`"
+                  class="text-black fw-semibold text-decoration-underline">{{ item.driver.fullName }}</nuxt-link>
               </td>
               <td class="fw-medium text-no-wrap">{{ item.ETADuration }}</td>
               <td class="fw-medium text-no-wrap">
                 {{ formatTime(item.expectedDeliveryTime) }}
               </td>
-              <td
-                class="fw-medium text-no-wrap"
-                v-if="isDelayed(item) && formatDelay(item)"
-              >
+              <td class="fw-medium text-no-wrap" v-if="isDelayed(item) && formatDelay(item)">
                 {{ isDelayed(item) && formatDelay(item) }}
               </td>
               <td class="fw-medium text-no-wrap" v-else>-</td>
               <td class="fw-medium text-no-wrap">{{ item.destination }}</td>
               <td class="!w-fit">
-                <span
-                  :class="{
-                    'badge badge-red-1': item.status?.includes('CANCELLED'),
-                    'badge badge-yellow-1': item.status?.includes('PROGRESS'),
-                    'badge badge-green-1': item.status?.includes('DELIVERED'),
-                    'badge badge-blue-1':
-                      item.status?.includes('PENDING') ||
-                      item.status?.includes('RESCHEDULED'),
-                  }"
-                >
+                <span :class="{
+                  'badge badge-red-1': item.status?.includes('CANCELLED'),
+                  'badge badge-yellow-1': item.status?.includes('PROGRESS'),
+                  'badge badge-green-1': item.status?.includes('DELIVERED'),
+                  'badge badge-blue-1':
+                    item.status?.includes('PENDING') ||
+                    item.status?.includes('RESCHEDULED'),
+                }">
                   {{ item.status?.replaceAll("_", " ") }}
                 </span>
               </td>
               <td class="pa-1">
-                <i
-                  @click="showOrderInfo(item)"
-                  class="fa-solid fa-up-right-from-square"
-                ></i>
+                <i @click="showOrderInfo(item)" class="fa-solid fa-up-right-from-square"></i>
               </td>
               <td class="fw-medium text-no-wrap">
-                <v-btn
-                  v-if="
-                    item.status.includes('PENDING') ||
-                    item.status.includes('RESCHEDULE')
-                  "
-                  small
-                  @click="showRouteOnMap(item)"
-                  color="primary"
-                  >View Route</v-btn
-                >
+                <v-btn v-if="
+                  item.status.includes('PENDING') ||
+                  item.status.includes('RESCHEDULE')
+                " small @click="showRouteOnMap(item)" color="primary">View Route</v-btn>
                 <P v-else> - </P>
               </td>
             </tr>
@@ -295,7 +243,7 @@ export default {
     },
     date: {
       type: Object,
-      default: () => {},
+      default: () => { },
     },
     socketEvent: {
       type: [Boolean, Number],
@@ -518,9 +466,9 @@ export default {
           driverPoints.length > 0
             ? driverPoints[driverPoints.length - 1]
             : {
-                lat: item.driver.location.coordinates[1],
-                lng: item.driver.location.coordinates[0],
-              };
+              lat: item.driver.location.coordinates[1],
+              lng: item.driver.location.coordinates[0],
+            };
 
         const origin = {
           lat: lastDriverPoint.lat,
@@ -969,7 +917,7 @@ export default {
             let statusCondition =
               target === "PENDING"
                 ? item?.status?.includes("PENDING") ||
-                  item?.status?.includes("RESCHEDULE")
+                item?.status?.includes("RESCHEDULE")
                 : item?.status?.includes(target);
             let containLocation = markerInfo?.marker?.getPosition()?.lat();
             if (containLocation != undefined && statusCondition) {
@@ -992,7 +940,7 @@ export default {
             let statusCondition =
               target === "PENDING"
                 ? driver.activeDriverOrder?.status?.includes("PENDING") ||
-                  driver.activeDriverOrder?.status?.includes("RESCHEDULE")
+                driver.activeDriverOrder?.status?.includes("RESCHEDULE")
                 : driver.activeDriverOrder?.status?.includes(target);
 
             if (statusCondition && markerInfo.marker) {
@@ -1163,9 +1111,9 @@ export default {
           progressPercentage =
             totalMinutes > 0
               ? Math.min(
-                  Math.max((elapsedMinutes / totalMinutes) * 100, 0),
-                  100
-                )
+                Math.max((elapsedMinutes / totalMinutes) * 100, 0),
+                100
+              )
               : 0;
         }
 
@@ -1366,9 +1314,9 @@ export default {
 
         const destinationWalkPath = walkToDest
           ? [
-              lastPoint,
-              new google.maps.LatLng(destination.lat, destination.lng),
-            ]
+            lastPoint,
+            new google.maps.LatLng(destination.lat, destination.lng),
+          ]
           : [];
 
         let mapHasRoute = this.directions.get(routeKey);
@@ -1710,19 +1658,19 @@ export default {
               }
             }
           } else {
-                      // Create new marker
-          const marker = new google.maps.Marker({
-            position: newPosition,
-            title: item.driver.fullName || item.driver.name,
-            icon: {
-              url: iconUrl,
-              scaledSize: new google.maps.Size(50, 50),
-              anchor: new google.maps.Point(25, 25), // Center the icon properly
-              zIndex: 1000,
-            },
-            opacity: 1,
-            map: null, // Don't add to map initially, will be controlled by visibility settings
-          });
+            // Create new marker
+            const marker = new google.maps.Marker({
+              position: newPosition,
+              title: item.driver.fullName || item.driver.name,
+              icon: {
+                url: iconUrl,
+                scaledSize: new google.maps.Size(50, 50),
+                anchor: new google.maps.Point(25, 25), // Center the icon properly
+                zIndex: 1000,
+              },
+              opacity: 1,
+              map: null, // Don't add to map initially, will be controlled by visibility settings
+            });
 
             const infoWindow = new google.maps.InfoWindow({
               content: newContent,
@@ -1772,7 +1720,11 @@ export default {
             const todayInProgress =
               item.order.status.includes("PROGRESS") &&
               new Date(item.order.updatedAt).getDate() ===
-                new Date(this.date?.end).getDate();
+              new Date(this.date?.end).getDate();
+            const todayInDelivered =
+              item.order.status.includes("DELIVERED") &&
+              new Date(item.order.updatedAt).getDate() ===
+              new Date(this.date?.end).getDate();
             if (todayInProgress) {
               this.calculateAndDisplayRoute(
                 {
@@ -1785,6 +1737,35 @@ export default {
                 },
                 item.driver
               );
+            } else if (todayInDelivered) {
+              const routeKey = `driver_${item.driver._id}`;
+              const directionsData = this.directions.get(routeKey);
+              if (directionsData) {
+                if (directionsData.drivingPolyline) {
+                  directionsData.drivingPolyline.setMap(null);
+                  this.$delete(directionsData, "drivingPolyline");
+                }
+                if (directionsData.walkingPolylineStart) {
+                  directionsData.walkingPolylineStart.setMap(null);
+                  this.$delete(directionsData, "walkingPolylineStart");
+                }
+                if (directionsData.walkingPolylineEnd) {
+                  directionsData.walkingPolylineEnd.setMap(null);
+                  this.$delete(directionsData, "walkingPolylineEnd");
+                }
+                if (directionsData.marker) {
+                  directionsData.marker.setMap(null);
+                  this.$delete(directionsData, "marker");
+                }
+                if (directionsData.infoWindow) {
+                  directionsData.infoWindow.close();
+                  this.$delete(directionsData, "infoWindow");
+                }
+                this.directions.delete(routeKey);
+              }
+              if (this.routeOnMap.has(item.driver._id)) {
+                this.routeOnMap.delete(item.driver._id);
+              }
             }
           }
         });
