@@ -206,17 +206,24 @@ export const formatTime = (time, format) => {
 export const utcToLocalDateString = (utcDate) => {
   if (!utcDate) return null;
   const localDate = new Date(utcDate);
-  return localDate.getFullYear() + "-" +
-    String(localDate.getMonth() + 1).padStart(2, '0') + "-" +
-    String(localDate.getDate()).padStart(2, '0');
+  return (
+    localDate.getFullYear() +
+    "-" +
+    String(localDate.getMonth() + 1).padStart(2, "0") +
+    "-" +
+    String(localDate.getDate()).padStart(2, "0")
+  );
 };
 
 // Utility function to convert UTC date to local time string (HH:MM)
 export const utcToLocalTimeString = (utcDate) => {
   if (!utcDate) return null;
   const localDate = new Date(utcDate);
-  return String(localDate.getHours()).padStart(2, '0') + ":" +
-    String(localDate.getMinutes()).padStart(2, '0');
+  return (
+    String(localDate.getHours()).padStart(2, "0") +
+    ":" +
+    String(localDate.getMinutes()).padStart(2, "0")
+  );
 };
 
 // Utility function to convert local date and time to UTC ISO string
@@ -260,7 +267,7 @@ export const getStatusColor = (status) => {
   )
     return blueColor;
   if (status.includes("CANCELLED")) return redColor;
-  return greyColor;
+  return blueColor; // Changed from greyColor to blueColor to match getMarkerIconByStatus
 };
 
 export const iconSelector = (status, bearing) => {
@@ -357,18 +364,10 @@ export const iconSelector = (status, bearing) => {
                 <path
                   d="M7.37988 28.5437C7.75919 30.9124 8.18255 32.4843 8.18255 32.4843C8.18255 32.4843 8.1688 30.7781 8.14645 28.5146C7.89114 28.5278 7.63562 28.5372 7.37988 28.5437Z"
                   fill="#45474A" />
-                <path
-                  d="M8.07648 22.5001C8.04575 20.2748 8.01094 18.3723 7.97612 17.6986C7.87318 15.702 7.15239 12.188 7.15239 12.188C7.15239 12.188 6.79199 15.8988 6.79199 21.6119C6.79199 21.6199 6.79199 21.6279 6.79199 21.6359C7.20354 21.9382 7.63335 22.2254 8.07648 22.5001Z"
-                  fill="#45474A" />
-                <path
-                  d="M21.8584 28.0842C21.8741 26.5401 21.8932 24.7832 21.9149 23.1473C22.3348 22.9835 22.764 22.833 23.1919 22.6812C23.1345 24.6519 22.928 26.5185 22.6918 28.0844H21.8584V28.0842Z"
-                  fill="#45474A" />
-                <path
-                  d="M22.6201 28.5437C22.2407 30.9124 21.8174 32.4843 21.8174 32.4843C21.8174 32.4843 21.8311 30.7781 21.8537 28.5146C22.1088 28.5278 22.3643 28.5372 22.6201 28.5437Z"
-                  fill="#45474A" />
-                <path
-                  d="M21.9238 22.5001C21.9546 20.2748 21.9894 18.3723 22.0242 17.6986C22.1271 15.702 22.8479 12.188 22.8479 12.188C22.8479 12.188 23.2083 15.8988 23.2083 21.6119C23.2083 21.6199 23.2083 21.6279 23.2083 21.6359C22.7968 21.9382 22.367 22.2254 21.9238 22.5001Z"
-                  fill="#45474A" />
+                <path d="M8.07648 22.5001C8.04575 20.2748 8.01094 18.3723 7.97612 17.6986C7.87318 15.702 7.15239 12.188 7.15239 12.188C7.15239 12.188 6.79199 15.8988 6.79199 21.6119C6.79199 21.6199 6.79199 21.6279 6.79199 21.6359C7.20354 21.9382 7.63335 22.2254 8.07648 22.5001Z" fill="#45474A" />
+                <path d="M21.8584 28.0842C21.8741 26.5401 21.8932 24.7832 21.9149 23.1473C22.3348 22.9835 22.764 22.833 23.1919 22.6812C23.1345 24.6519 22.928 26.5185 22.6918 28.0844H21.8584V28.0842Z" fill="#45474A" />
+                <path d="M22.6201 28.5437C22.2407 30.9124 21.8174 32.4843 21.8174 32.4843C21.8174 32.4843 21.8311 30.7781 21.8537 28.5146C22.1088 28.5278 22.3643 28.5372 22.6201 28.5437Z" fill="#45474A" />
+                <path d="M21.9238 22.5001C21.9546 20.2748 21.9894 18.3723 22.0242 17.6986C22.1271 15.702 22.8479 12.188 22.8479 12.188C22.8479 12.188 23.2083 15.8988 23.2083 21.6119C23.2083 21.6199 23.2083 21.6279 23.2083 21.6359C22.7968 21.9382 22.367 22.2254 21.9238 22.5001Z" fill="#45474A" />
               </g>
 </svg>
               `;
@@ -469,14 +468,28 @@ export const iconSelector = (status, bearing) => {
 };
 
 export const getMarkerIconByStatus = (status) => {
-  let fillColor = blueColor;
+  // Handle edge cases where status might be null, undefined, or empty
+  if (!status || typeof status !== "string" || status.trim() === "") {
+    status = "QUEUE"; // Default to QUEUE for invalid statuses
+  }
+
+  let fillColor = blueColor; // Default color for QUEUE, PENDING, RESCHEDULE
+
   if (status.includes("PROGRESS")) {
     fillColor = yellowColor;
   } else if (status.includes("DELIVERED")) {
     fillColor = greenColor;
   } else if (status.includes("CANCELLED")) {
     fillColor = redColor;
+  } else if (
+    status.includes("QUEUE") ||
+    status.includes("PENDING") ||
+    status.includes("RESCHEDULE")
+  ) {
+    fillColor = blueColor;
+  } else {
   }
+
   const svg = `<svg width="14" height="17" viewBox="0 0 14 17" fill="${fillColor}" xmlns="http://www.w3.org/2000/svg">
 <path d="M1.99162 1.99834C3.29342 0.716201 5.04778 -0.00170518 6.87495 3.0415e-06C8.70495 3.0415e-06 10.4616 0.717503 11.7583 1.99834C12.9325 3.15667 13.5441 4.45334 13.7058 5.8C13.8666 7.135 13.5791 8.475 13.0308 9.73167C11.9425 12.2317 9.36459 14 7.86459 16C7.69379 16.2277 7.16198 17 6.86459 17C6.56721 17 5.86459 16 5.86459 16C4.36459 14 1.80745 12.2308 0.718284 9.73167C0.170784 8.475 -0.115883 7.135 0.0441172 5.79917C0.205784 4.45334 0.817451 3.1575 1.99162 1.99834Z" fill="${fillColor}"/>
 </svg>
@@ -492,6 +505,7 @@ export class CustomMarker extends google.maps.OverlayView {
     this.items = items;
     this.map = map;
     this.div = null;
+    this.totalspan = null; // Initialize totalspan
     this.setMap(map);
   }
 
@@ -500,7 +514,7 @@ export class CustomMarker extends google.maps.OverlayView {
     this.div.className = "circular-label-cluster";
 
     // Create center circle with total count
-    const totalspan = document.createElement("div");
+    this.totalspan = document.createElement("div"); // Assign to this.totalspan
     const p = document.createElement("p");
     p.innerText = this.items.length;
     p.style.color = "white";
@@ -508,22 +522,25 @@ export class CustomMarker extends google.maps.OverlayView {
     p.style.fontWeight = "bold";
     p.style.fontSize = "1rem";
 
-    totalspan.style.display = "flex";
-    totalspan.style.justifyContent = "center";
-    totalspan.style.alignItems = "center";
-    totalspan.style.position = "absolute";
-    totalspan.style.left = "50%";
-    totalspan.style.top = "50%";
-    totalspan.style.transform = "translate(-50%, -130%)";
-    totalspan.style.borderRadius = "50%";
-    totalspan.style.width = "32px";
-    totalspan.style.height = "32px";
-    totalspan.style.backgroundColor = getStatusColor(
-      this.items.length ? this.items[0].status : this.items.status
+    this.totalspan.style.display = "flex";
+    this.totalspan.style.justifyContent = "center";
+    this.totalspan.style.alignItems = "center";
+    this.totalspan.style.position = "absolute";
+    this.totalspan.style.left = "50%";
+    this.totalspan.style.top = "50%";
+    this.totalspan.style.transform = "translate(-50%, -130%)";
+    this.totalspan.style.width = "30px";
+    this.totalspan.style.height = "32px";
+    this.totalspan.style.backgroundColor = getStatusColor(
+      this.items.length
+        ? this.items[this.items.length - 1].status
+        : this.items.status
     );
+    // Create pin shape using clip-path
+    this.totalspan.style.borderRadius = "50%";
 
-    totalspan.appendChild(p);
-    this.div.appendChild(totalspan);
+    this.totalspan.appendChild(p);
+    this.div.appendChild(this.totalspan);
     const radius = 34; // Customize as needed
     const count = this.items.length;
     const angleStep = (2 * Math.PI) / count;
@@ -534,8 +551,7 @@ export class CustomMarker extends google.maps.OverlayView {
         const y = Math.sin(angle) * radius;
         const span = document.createElement("span");
         span.className = "label-circle";
-        span.innerText =
-          i === this.items.length ? `${this.items.length}` : `#${item.orderId}`;
+        span.innerText = `#${item.orderId}`;
 
         // Absolute position from center of parent container
         span.style.position = "absolute";
@@ -548,6 +564,19 @@ export class CustomMarker extends google.maps.OverlayView {
 
       const panes = this.getPanes();
       panes.overlayMouseTarget.appendChild(this.div);
+    }
+  }
+
+  // New method to update the color
+  updateColor() {
+    if (this.totalspan && this.items) {
+      // Ensure totalspan and items exist
+      const newColor = getStatusColor(
+        this.items.length
+          ? this.items[this.items.length - 1].status
+          : this.items.status
+      );
+      this.totalspan.style.backgroundColor = newColor;
     }
   }
 
@@ -581,7 +610,7 @@ export const calculateDelayInMinutes = (order) => {
   let referenceTime;
 
   // For delivered delayed orders, use deliveredAt time
-  if (order.status === 'DELIVERED_DELAYED' && order.deliveredAt) {
+  if (order.status === "DELIVERED_DELAYED" && order.deliveredAt) {
     referenceTime = new Date(order.deliveredAt);
   } else {
     // For pending delayed orders, use current time
@@ -597,13 +626,13 @@ export const calculateDelayInMinutes = (order) => {
 
 export const formatDelay = (order) => {
   const delayMinutes = calculateDelayInMinutes(order);
-  
-  if (delayMinutes <= 0) return '0 min';
+
+  if (delayMinutes <= 0) return "0 min";
 
   const hours = Math.floor(delayMinutes / 60);
   const minutes = delayMinutes % 60;
 
-  let result = '';
+  let result = "";
   if (hours > 0) result += `${hours} hr `;
   if (minutes > 0 || hours === 0) result += `${minutes} min`;
 
@@ -613,59 +642,67 @@ export const formatDelay = (order) => {
 // Utility function to convert local date range to UTC for backend filtering
 export const localDateRangeToUtc = (startDate, endDate) => {
   if (!startDate || !endDate) return { start: null, end: null };
-  
+
   // Create local date objects
   const localStart = new Date(startDate);
   const localEnd = new Date(endDate);
-  
+
   // Convert to UTC ISO strings for backend filtering
   const utcStart = localStart.toISOString();
   const utcEnd = localEnd.toISOString();
-  
+
   return { start: utcStart, end: utcEnd };
 };
 
 // Utility function to get UTC date range for a specific local date
-export const getUtcDateRangeForLocalDate = (localDate, timezoneOffset = null) => {
+export const getUtcDateRangeForLocalDate = (
+  localDate,
+  timezoneOffset = null
+) => {
   if (!localDate) return { start: null, end: null };
-  
+
   // Use provided timezone offset or get from browser
-  const offset = timezoneOffset !== null ? timezoneOffset : new Date().getTimezoneOffset();
-  
+  const offset =
+    timezoneOffset !== null ? timezoneOffset : new Date().getTimezoneOffset();
+
   // Create start of day in local timezone
   const startOfDay = new Date(localDate);
   startOfDay.setHours(0, 0, 0, 0);
-  
+
   // Create end of day in local timezone
   const endOfDay = new Date(localDate);
   endOfDay.setHours(23, 59, 59, 999);
-  
+
   // Convert to UTC by adjusting for timezone offset
-  const utcStart = new Date(startOfDay.getTime() - (offset * 60 * 1000));
-  const utcEnd = new Date(endOfDay.getTime() - (offset * 60 * 1000));
-  
+  const utcStart = new Date(startOfDay.getTime() - offset * 60 * 1000);
+  const utcEnd = new Date(endOfDay.getTime() - offset * 60 * 1000);
+
   return {
     start: utcStart.toISOString(),
-    end: utcEnd.toISOString()
+    end: utcEnd.toISOString(),
   };
 };
 
 // Utility function to check if a UTC date falls within a local date range
-export const isUtcDateInLocalRange = (utcDate, localStartDate, localEndDate) => {
+export const isUtcDateInLocalRange = (
+  utcDate,
+  localStartDate,
+  localEndDate
+) => {
   if (!utcDate || !localStartDate || !localEndDate) return false;
-  
+
   const utcDateTime = new Date(utcDate);
   const localStart = new Date(localStartDate);
   const localEnd = new Date(localEndDate);
-  
+
   // Set time to start and end of day
   localStart.setHours(0, 0, 0, 0);
   localEnd.setHours(23, 59, 59, 999);
-  
+
   // Convert local range to UTC for comparison
   const utcRange = localDateRangeToUtc(localStart, localEnd);
   const rangeStart = new Date(utcRange.start);
   const rangeEnd = new Date(utcRange.end);
-  
+
   return utcDateTime >= rangeStart && utcDateTime <= rangeEnd;
 };

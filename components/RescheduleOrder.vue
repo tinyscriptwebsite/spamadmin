@@ -90,7 +90,6 @@ export default {
                 })
                     .then((response) => {
                         if (response.data.status && response.data.data) {
-                            console.log(this.orderData.ETAValue);
                             this.allBlockedTimes = response.data.data.allBlockedTimes.map(range => ({
                                 start: new Date(range.startTime),
                                 end: new Date(new Date(range.endTime).getTime() + this.orderData.ETAValue * 60 * 1000),

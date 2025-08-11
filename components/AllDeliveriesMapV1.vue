@@ -1,26 +1,63 @@
 <template>
   <div class="col-12 mb-4">
     <div v-if="mapLoading">
-      <v-progress-linear indeterminate height="10" class="rounded-xl"></v-progress-linear>
+      <v-progress-linear
+        indeterminate
+        height="10"
+        class="rounded-xl"
+      ></v-progress-linear>
     </div>
     <div class="card rounded-4 overflow-hidden">
       <div id="map-holder-1" class="map-holder-1 position-relative">
         <div id="map" class="dmap-1 w-100"></div>
-        <orders-point v-if="receivePoints" :id="id" :orderId="orderId" :client="client" :defaultQuery="dateFilter"
-          :driver="driver" :postalCode="postalCode" :city="city" @points="afterReceiveNewPoints"
-          @complete="afterCompleteDrawMarkersInMap" />
-        <map-header :driversList="driversList" :lastTotalMinutesMap="lastTotalMinutesMap" :orders="orders"
-          :total="total" @update="activeFocus" @open-map="showRouteOnMap" @refresh-data="handleRefreshData" />
+        <orders-point
+          v-if="receivePoints"
+          :id="id"
+          :orderId="orderId"
+          :client="client"
+          :defaultQuery="dateFilter"
+          :driver="driver"
+          :postalCode="postalCode"
+          :city="city"
+          @points="afterReceiveNewPoints"
+          @complete="afterCompleteDrawMarkersInMap"
+        />
+        <map-header
+          :driversList="driversList"
+          :lastTotalMinutesMap="lastTotalMinutesMap"
+          :orders="orders"
+          :total="total"
+          @update="activeFocus"
+          @open-map="showRouteOnMap"
+          @refresh-data="handleRefreshData"
+        />
         <div class="map-holder-1-info-holder-2">
-          <toggle-online-markers v-if="showDriver" :total="onlineTotal || 0" @toggle="toggleOnlineMarkers"
-            :key="renderMarkerControllers + 'onm'" />
-          <toggle-offline-markers v-if="showDriver" @toggle="toggleOfflineMarkers" :total="offlineTotal || 0"
-            :key="renderMarkerControllers + 'ofm'" />
-          <DialogBox v-model="showDialog" :title="dialogTitle" :data="driverOnlineOfflineList"
-            :keys="{ idKey: 'id', firstKey: 'fullName', secondKey: 'phone' }" @select="zoomToDriver" />
+          <toggle-online-markers
+            v-if="showDriver"
+            :total="onlineTotal || 0"
+            @toggle="toggleOnlineMarkers"
+            :key="renderMarkerControllers + 'onm'"
+          />
+          <toggle-offline-markers
+            v-if="showDriver"
+            @toggle="toggleOfflineMarkers"
+            :total="offlineTotal || 0"
+            :key="renderMarkerControllers + 'ofm'"
+          />
+          <DialogBox
+            v-model="showDialog"
+            :title="dialogTitle"
+            :data="driverOnlineOfflineList"
+            :keys="{ idKey: 'id', firstKey: 'fullName', secondKey: 'phone' }"
+            @select="zoomToDriver"
+          />
           <!-- <search-address-on-map v-if="geocoder" :geocoder="geocoder" @update="afterSearchAddress" /> -->
-          <v-card class="d-flex white align-start justify-center flex-column pa-1 rounded-xl pt-2 mb-1" outlined flat
-            max-width="200">
+          <v-card
+            class="d-flex white align-start justify-center flex-column pa-1 rounded-xl pt-2 mb-1"
+            outlined
+            flat
+            max-width="200"
+          >
             <!-- <div class="d-flex align-center justify-center">
               <v-select v-model="updateMarkerEachTime" :items="[
                 {
@@ -50,23 +87,51 @@
                 <v-icon color="success" v-else>{{ mdiStop }}</v-icon>
               </v-btn> 
             </div> -->
-            <v-checkbox v-model="enableDirections" hide-details class="rounded-xl" background-color="white"
-              label="Directions" :on-icon="mdiCheck" :off-icon="mdiCircleOutline" />
-            <v-checkbox v-model="enableTrafficLayer" hide-details class="rounded-xl" background-color="white"
-              label="Traffic" :on-icon="mdiCheck" :off-icon="mdiCircleOutline" />
+            <v-checkbox
+              v-model="enableDirections"
+              hide-details
+              class="rounded-xl"
+              background-color="white"
+              label="Directions"
+              :on-icon="mdiCheck"
+              :off-icon="mdiCircleOutline"
+            />
+            <v-checkbox
+              v-model="enableTrafficLayer"
+              hide-details
+              class="rounded-xl"
+              background-color="white"
+              label="Traffic"
+              :on-icon="mdiCheck"
+              :off-icon="mdiCircleOutline"
+            />
           </v-card>
         </div>
       </div>
-      <OrderInformation v-if="orderInfo !== null && orderInfo?._id && orderInfo?.orderId" :key="orderInfo?._id"
-        :useSingleDrawer="true" :lastTotalMinutes="lastTotalMinutesMap[orderInfo.orderId]" :id="orderInfo?._id"
-        :text="orderInfo.orderId" @close="clearOrderInfo" :driversList="driversList" @open-chat="OpenExternalChat" />
+      <OrderInformation
+        v-if="orderInfo !== null && orderInfo?._id && orderInfo?.orderId"
+        :key="orderInfo?._id"
+        :useSingleDrawer="true"
+        :lastTotalMinutes="lastTotalMinutesMap[orderInfo.orderId]"
+        :id="orderInfo?._id"
+        :text="orderInfo.orderId"
+        @close="clearOrderInfo"
+        :driversList="driversList"
+        @open-chat="OpenExternalChat"
+      />
 
-      <ExternalChat v-model="showExternalChat" :orderId="currentChatOrderId" :driverName="currentChatDriverName" />
+      <ExternalChat
+        v-model="showExternalChat"
+        :orderId="currentChatOrderId"
+        :driverName="currentChatDriverName"
+      />
     </div>
     <v-dialog v-model="dialog" max-width="1100">
       <v-card>
         <div class="d-flex align-center justify-space-between">
-          <v-card-title>Destination Info ({{ dialogData?.length }})</v-card-title>
+          <v-card-title
+            >Destination Info ({{ dialogData?.length }})</v-card-title
+          >
           <v-btn icon @click="dialog = false" class="mr-2">
             <v-icon>{{ mdiClose }}</v-icon>
           </v-btn>
@@ -97,45 +162,65 @@
                 {{ item.orderSequence }}
               </td>
               <td>
-                <nuxt-link :to="`/orders/details/${item._id}`"
-                  class="text-black fw-semibold text-decoration-underline">#{{ item.orderId }}</nuxt-link>
+                <nuxt-link
+                  :to="`/orders/details/${item._id}`"
+                  class="text-black fw-semibold text-decoration-underline"
+                  >#{{ item.orderId }}</nuxt-link
+                >
               </td>
               <td class="fw-medium text-no-wrap">
                 {{ calculateDeliveryTime(item) || "-" }}
               </td>
               <td class="fw-medium text-no-wrap">
-                <nuxt-link :to="`/staffs/drivers/details/${item.driver._id}`"
-                  class="text-black fw-semibold text-decoration-underline">{{ item.driver.fullName }}</nuxt-link>
+                <nuxt-link
+                  :to="`/staffs/drivers/details/${item.driver._id}`"
+                  class="text-black fw-semibold text-decoration-underline"
+                  >{{ item.driver.fullName }}</nuxt-link
+                >
               </td>
               <td class="fw-medium text-no-wrap">{{ item.ETADuration }}</td>
               <td class="fw-medium text-no-wrap">
                 {{ formatTime(item.expectedDeliveryTime) }}
               </td>
-              <td class="fw-medium text-no-wrap" v-if="isDelayed(item) && formatDelay(item)">
+              <td
+                class="fw-medium text-no-wrap"
+                v-if="isDelayed(item) && formatDelay(item)"
+              >
                 {{ isDelayed(item) && formatDelay(item) }}
               </td>
               <td class="fw-medium text-no-wrap" v-else>-</td>
               <td class="fw-medium text-no-wrap">{{ item.destination }}</td>
               <td class="!w-fit">
-                <span :class="{
-                  'badge badge-red-1': item.status?.includes('CANCELLED'),
-                  'badge badge-yellow-1': item.status?.includes('PROGRESS'),
-                  'badge badge-green-1': item.status?.includes('DELIVERED'),
-                  'badge badge-blue-1':
-                    item.status?.includes('PENDING') ||
-                    item.status?.includes('RESCHEDULED'),
-                }">
+                <span
+                  :class="{
+                    'badge badge-red-1': item.status?.includes('CANCELLED'),
+                    'badge badge-yellow-1': item.status?.includes('PROGRESS'),
+                    'badge badge-green-1': item.status?.includes('DELIVERED'),
+                    'badge badge-blue-1':
+                      item.status?.includes('PENDING') ||
+                      item.status?.includes('RESCHEDULE'),
+                  }"
+                >
                   {{ item.status?.replaceAll("_", " ") }}
                 </span>
               </td>
               <td class="pa-1">
-                <i @click="showOrderInfo(item)" class="fa-solid fa-up-right-from-square"></i>
+                <i
+                  @click="showOrderInfo(item)"
+                  class="fa-solid fa-up-right-from-square"
+                ></i>
               </td>
               <td class="fw-medium text-no-wrap">
-                <v-btn v-if="
-                  item.status.includes('PENDING') ||
-                  item.status.includes('RESCHEDULE')
-                " small @click="showRouteOnMap(item)" color="primary">View Route</v-btn>
+                <v-btn
+                  v-if="
+                    item.status.includes('PENDING') ||
+                    item.status.includes('RESCHEDULE')
+                  "
+                  small
+                  @click="showRouteOnMap(item)"
+                  color="primary"
+                  >View Route</v-btn
+                >
                 <P v-else> - </P>
               </td>
             </tr>
@@ -211,12 +296,12 @@ export default {
     },
     date: {
       type: Object,
-      default: () => { },
+      default: () => {},
     },
     socketEvent: {
       type: [Boolean, Number],
       required: false,
-      default: false,
+      default: 0,
     },
   },
   data() {
@@ -250,6 +335,7 @@ export default {
       directions: new Map(),
       previewsDirections: new Map(),
       routeOnMap: new Map(),
+      bounds: null,
       map: undefined,
       mapLoading: false,
       center: { lat: 43.8352, lng: -79.0891 },
@@ -280,6 +366,19 @@ export default {
   beforeDestroy() {
     this.clearMapRefreshInterval();
     this.cleanupMarkers(); // Call the new cleanup method
+
+    // Additional cleanup for any remaining routes
+    if (this.dialogData) {
+      this.dialogData.forEach((item) => {
+        this.removeRouteFromMap(item);
+      });
+    }
+
+    // Clear any remaining intervals
+    if (this.interval) {
+      clearInterval(this.interval);
+      this.interval = null;
+    }
   },
   watch: {
     showMarkerInfoInDialog(newVal) {
@@ -327,15 +426,21 @@ export default {
         this.showMarkerInfoInDialog = undefined;
       }, 200);
     },
-    socketEvent(newVal, oldVal) {
-      if (newVal !== oldVal) {
-        this.receivePoints = true;
-        this.clearMarkersForFilterChange();
-      }
+    socketEvent: {
+      handler(newVal, oldVal) {
+        if (newVal !== oldVal && newVal > 0) {
+          this.receivePoints = true;
+          this.clearMarkersForFilterChange().catch((err) => {
+            console.error("Error clearing markers:", err);
+          });
+        }
+      },
+      immediate: false,
+      deep: false,
     },
-    city(newVal, oldVal) {
+    async city(newVal, oldVal) {
       if (newVal !== oldVal) {
-        this.clearMarkersForFilterChange();
+        await this.clearMarkersForFilterChange();
         if (this.cityPolygon) {
           this.cityPolygon.setMap(null);
           this.cityPolygon = null;
@@ -343,9 +448,9 @@ export default {
         if (newVal && newVal?.length) this.drawCityArea(newVal);
       }
     },
-    postalCode(newVal, oldVal) {
+    async postalCode(newVal, oldVal) {
       if (newVal !== oldVal) {
-        this.clearMarkersForFilterChange();
+        await this.clearMarkersForFilterChange();
         if (this.postalCodePolygon) {
           this.postalCodePolygon.setMap(null);
           this.postalCodePolygon = null;
@@ -354,24 +459,24 @@ export default {
         if (newVal && newVal?.length) this.drawPostalCodeArea(newVal);
       }
     },
-    driver(newVal, oldVal) {
+    async driver(newVal, oldVal) {
       if (newVal !== oldVal) {
-        this.clearMarkersForFilterChange();
+        await this.clearMarkersForFilterChange();
       }
     },
-    client(newVal, oldVal) {
+    async client(newVal, oldVal) {
       if (newVal !== oldVal) {
-        this.clearMarkersForFilterChange();
+        await this.clearMarkersForFilterChange();
       }
     },
-    orderId(newVal, oldVal) {
+    async orderId(newVal, oldVal) {
       if (newVal !== oldVal) {
-        this.clearMarkersForFilterChange();
+        await this.clearMarkersForFilterChange();
       }
     },
-    dateFilter(newVal, oldVal) {
+    async dateFilter(newVal, oldVal) {
       if (newVal !== oldVal) {
-        this.clearMarkersForFilterChange();
+        await this.clearMarkersForFilterChange();
       }
     },
     enableDirections(newVal) {
@@ -434,9 +539,9 @@ export default {
           driverPoints.length > 0
             ? driverPoints[driverPoints.length - 1]
             : {
-              lat: item.driver.location.coordinates[1],
-              lng: item.driver.location.coordinates[0],
-            };
+                lat: item.driver.location.coordinates[1],
+                lng: item.driver.location.coordinates[0],
+              };
 
         const origin = {
           lat: lastDriverPoint.lat,
@@ -529,6 +634,8 @@ export default {
 
     removeRouteFromMap(item) {
       if (item._directionsRenderer) {
+        // Clear event listeners before removing
+        google.maps.event.clearInstanceListeners(item._directionsRenderer);
         item._directionsRenderer.setMap(null);
         this.$delete(item, "_directionsRenderer");
       }
@@ -673,12 +780,20 @@ export default {
         };
 
         if (!pointOnMap) {
+          // Debug: Log the status to help identify red pin issues
+          // Ensure status is properly set before creating marker
+          if (!point.status || point.status.trim() === "") {
+            point.status = "QUEUE";
+          }
+
+          const markerIcon = getMarkerIconByStatus(point.status);
+
           const end = new google.maps.Marker({
             position: latLng,
             map: this.map,
             zIndex: 999,
             icon: {
-              url: getMarkerIconByStatus(point.status),
+              url: markerIcon,
               scaledSize: new google.maps.Size(30, 40),
             },
             label: {
@@ -689,45 +804,12 @@ export default {
           });
 
           end.addListener("click", () => {
-            if (this.activeInfoWindow) {
-              this.activeInfoWindow.close();
-            }
-          });
-
-          end.addListener("click", () => {
-            this.$emit('refresh-data', pointKey);
+            this.$emit("refresh-data", pointKey);
             this.showMarkerInfoInDialog = pointKey;
           });
 
-          google.maps.event.addListener(end, "domready", () => {
-            const popupElement = document.querySelector(".gm-style-iw");
-            if (popupElement) {
-              popupElement.style.overflow = "visible";
-              popupElement.addEventListener("click", () => {
-                if (this.activeInfoWindow === infoWindow) {
-                  infoWindow.open(this.map, end);
-                }
-              });
-              popupElement.addEventListener("click", () => {
-                const backdropOpen = document.querySelector(".backdrop");
-                if (!backdropOpen) {
-                  // infoWindow.close();
-                  this.activeInfoWindow = null;
-                }
-              });
-              popupElement.addEventListener("click", (event) => {
-                event.stopPropagation();
-              });
-            }
-          });
+          const customLabelMarker = new CustomMarker(latLng, [point], this.map);
 
-          google.maps.event.addListener(this.map, "click", () => {
-            if (this.activeInfoWindow) {
-              this.activeInfoWindow.close();
-              this.activeInfoWindow = null;
-            }
-          });
-          const customLabelMarker = new CustomMarker(latLng, point, this.map);
           this.markers.set(pointKey, {
             marker: end,
             type: "point",
@@ -736,7 +818,27 @@ export default {
             customLabelMarker,
           });
         } else {
+          // Debug: Log when updating existing marker
+
+          // Check if status has changed and update marker icon if needed
+          if (pointOnMap.status !== point.status) {
+            const newMarkerIcon = getMarkerIconByStatus(point.status);
+            pointOnMap.marker.setIcon({
+              url: newMarkerIcon,
+              scaledSize: new google.maps.Size(30, 40),
+            });
+            pointOnMap.status = point.status; // Update the stored status
+          }
+
+          // Always update the items array for the CustomMarker (if it's a cluster)
+          // This ensures pointOnMap.items reflects the latest data for the cluster
           this.updateOrAddItem(pointOnMap.items, point);
+
+          if (pointOnMap.customLabelMarker) {
+            // The CustomMarker's internal 'items' array has just been updated by updateOrAddItem.
+            // Now, tell the CustomMarker to re-evaluate its color based on its updated items.
+            pointOnMap.customLabelMarker.updateColor(); 
+          }
           if (pointOnMap.customLabelMarker) {
             pointOnMap.customLabelMarker.onRemove();
             pointOnMap.customLabelMarker.remove();
@@ -814,23 +916,36 @@ export default {
       this.orderInfo = null;
       this.showExternalChat = false;
     },
-    clearMarkersForFilterChange() {
-      // Clear all markers from the map
+    async clearMarkersForFilterChange() {
+      // Clear all markers from the map with proper cleanup
       this.markers.forEach((markerData) => {
+        // Clear any ongoing animations
+        if (markerData.animationFrame) {
+          cancelAnimationFrame(markerData.animationFrame);
+          markerData.animationFrame = null;
+        }
+
         // Remove the marker from the map
         if (markerData.marker) {
+          // Clear all event listeners from the marker
+          google.maps.event.clearInstanceListeners(markerData.marker);
           markerData.marker.setMap(null);
         }
 
         // Close and remove the info window
         if (markerData.infoWindow) {
+          google.maps.event.clearInstanceListeners(markerData.infoWindow);
           markerData.infoWindow.close();
         }
 
         // Remove custom label marker if exists
         if (markerData.customLabelMarker) {
-          markerData.customLabelMarker.onRemove();
-          markerData.customLabelMarker.remove();
+          if (typeof markerData.customLabelMarker.onRemove === "function") {
+            markerData.customLabelMarker.onRemove();
+          }
+          if (typeof markerData.customLabelMarker.remove === "function") {
+            markerData.customLabelMarker.remove();
+          }
         }
       });
 
@@ -844,8 +959,10 @@ export default {
       // Clear all directions from the map
       this.directions.forEach((direction) => {
         if (direction.marker) {
+          google.maps.event.clearInstanceListeners(direction.marker);
           direction.marker.setMap(null);
         }
+
         // Remove driving route
         if (direction.drivingPolyline) {
           direction.drivingPolyline.setMap(null);
@@ -859,21 +976,41 @@ export default {
         if (direction.walkingPolylineEnd) {
           direction.walkingPolylineEnd.setMap(null);
         }
+
         if (direction.directionsRenderer) {
           direction.directionsRenderer.setMap(null);
         }
+
+        if (direction.infoWindow) {
+          google.maps.event.clearInstanceListeners(direction.infoWindow);
+          direction.infoWindow.close();
+        }
       });
+
+      // Clear previewsDirections if it exists (declared but not used in current code)
+      if (this.previewsDirections) {
+        this.previewsDirections.forEach((direction) => {
+          if (direction && typeof direction.setMap === "function") {
+            direction.setMap(null);
+          }
+        });
+        this.previewsDirections.clear();
+      }
 
       // Clear all data structures
       this.markers.clear();
       this.routeOnMap.clear();
+      this.directions.clear();
 
       // Reset bounds
       this.bounds = new google.maps.LatLngBounds();
 
+      // Reset active info window
+      this.activeInfoWindow = null;
+
       // Force re-render of points component
       this.receivePoints = true;
-      this.updateMap();
+      await this.updateMap();
     },
     activeFocus(target) {
       let bounds = new google.maps.LatLngBounds();
@@ -886,7 +1023,7 @@ export default {
             let statusCondition =
               target === "PENDING"
                 ? item?.status?.includes("PENDING") ||
-                item?.status?.includes("RESCHEDULE")
+                  item?.status?.includes("RESCHEDULE")
                 : item?.status?.includes(target);
             let containLocation = markerInfo?.marker?.getPosition()?.lat();
             if (containLocation != undefined && statusCondition) {
@@ -909,7 +1046,7 @@ export default {
             let statusCondition =
               target === "PENDING"
                 ? driver.activeDriverOrder?.status?.includes("PENDING") ||
-                driver.activeDriverOrder?.status?.includes("RESCHEDULE")
+                  driver.activeDriverOrder?.status?.includes("RESCHEDULE")
                 : driver.activeDriverOrder?.status?.includes(target);
 
             if (statusCondition && markerInfo.marker) {
@@ -1080,9 +1217,9 @@ export default {
           progressPercentage =
             totalMinutes > 0
               ? Math.min(
-                Math.max((elapsedMinutes / totalMinutes) * 100, 0),
-                100
-              )
+                  Math.max((elapsedMinutes / totalMinutes) * 100, 0),
+                  100
+                )
               : 0;
         }
 
@@ -1133,16 +1270,19 @@ export default {
       <div class="map-pop-header">
         <div class="map-pop-header-left">
           <div class="map-pop-dp-holder">
-            <img src="${driver?.avatar
-          ? `http://api.spamadmin.cloud/files/${driver?.avatar}`
-          : "/images/user-placeholder.webp"
-        }"
-              width="40" height="40" alt="${driver?.fullName
-        }" class="object-fit-cover w-100 h-100">
+            <img src="${
+              driver?.avatar
+                ? `http://api.spamadmin.cloud/files/${driver?.avatar}`
+                : "/images/user-placeholder.webp"
+            }"
+              width="40" height="40" alt="${
+                driver?.fullName
+              }" class="object-fit-cover w-100 h-100">
           </div>
           <div class="map-pop-cntnt-holder">
-            <span class="badge badge-${driver?.isOnline ? "online-1" : "offline-1"
-        }">
+            <span class="badge badge-${
+              driver?.isOnline ? "online-1" : "offline-1"
+            }">
               ${driver?.isOnline ? "Online" : "Offline"}
             </span>
             <p class="map-pop-text-1">${driver?.fullName}</p>
@@ -1252,7 +1392,6 @@ export default {
             }
           );
         });
-        console.log(response);
         const routeKey = `driver_${driver._id}`;
         const fullPath = response.routes[0].overview_path;
         const pathLength = fullPath.length;
@@ -1280,9 +1419,9 @@ export default {
 
         const destinationWalkPath = walkToDest
           ? [
-            lastPoint,
-            new google.maps.LatLng(destination.lat, destination.lng),
-          ]
+              lastPoint,
+              new google.maps.LatLng(destination.lat, destination.lng),
+            ]
           : [];
 
         let mapHasRoute = this.directions.get(routeKey);
@@ -1500,6 +1639,18 @@ export default {
       this.markers.forEach((markerInfo) => {
         this.clearMarkerAnimation(markerInfo);
       });
+
+      // Also clear any remaining animation frames that might be orphaned
+      if (window.requestAnimationFrame) {
+        // This is a fallback to ensure no orphaned animations remain
+        const markersArray = Array.from(this.markers.values());
+        markersArray.forEach((markerInfo) => {
+          if (markerInfo.animationFrame) {
+            cancelAnimationFrame(markerInfo.animationFrame);
+            markerInfo.animationFrame = null;
+          }
+        });
+      }
     },
 
     clearMarkerAnimation(markerInfo) {
@@ -1510,6 +1661,43 @@ export default {
       if (markerInfo.marker) {
         markerInfo.marker.setOpacity(1);
         markerInfo.marker.setAnimation(null);
+      }
+    },
+
+    // Helper method to clear a single marker completely
+    clearSingleMarker(markerKey) {
+      const markerData = this.markers.get(markerKey);
+      if (markerData) {
+        // Clear any ongoing animations
+        if (markerData.animationFrame) {
+          cancelAnimationFrame(markerData.animationFrame);
+          markerData.animationFrame = null;
+        }
+
+        // Remove the marker from the map
+        if (markerData.marker) {
+          google.maps.event.clearInstanceListeners(markerData.marker);
+          markerData.marker.setMap(null);
+        }
+
+        // Close and remove the info window
+        if (markerData.infoWindow) {
+          google.maps.event.clearInstanceListeners(markerData.infoWindow);
+          markerData.infoWindow.close();
+        }
+
+        // Remove custom label marker if exists
+        if (markerData.customLabelMarker) {
+          if (typeof markerData.customLabelMarker.onRemove === "function") {
+            markerData.customLabelMarker.onRemove();
+          }
+          if (typeof markerData.customLabelMarker.remove === "function") {
+            markerData.customLabelMarker.remove();
+          }
+        }
+
+        // Remove from the markers Map
+        this.markers.delete(markerKey);
       }
     },
 
@@ -1548,11 +1736,6 @@ export default {
       this.clearAllAnimations();
 
       const currentDate = new Date().getDate();
-      console.log(
-        "Current Date:",
-        currentDate,
-        new Date(this.date.end).getDate()
-      );
 
       if (new Date(this.date.end).getDate() === currentDate) {
         this.drivers.forEach((item) => {
@@ -1686,11 +1869,11 @@ export default {
             const todayInProgress =
               item.order.status.includes("PROGRESS") &&
               new Date(item.order.updatedAt).getDate() ===
-              new Date(this.date?.end).getDate();
+                new Date(this.date?.end).getDate();
             const todayInDelivered =
               item.order.status.includes("DELIVERED") &&
               new Date(item.order.updatedAt).getDate() ===
-              new Date(this.date?.end).getDate();
+                new Date(this.date?.end).getDate();
             if (todayInProgress) {
               this.calculateAndDisplayRoute(
                 {
@@ -1815,17 +1998,29 @@ export default {
     // Clean up markers when component is destroyed
     cleanupMarkers() {
       this.markers.forEach((markerInfo) => {
+        // Clear any ongoing animations
         this.clearMarkerAnimation(markerInfo);
+
         if (markerInfo.marker) {
+          // Clear all event listeners from the marker
+          google.maps.event.clearInstanceListeners(markerInfo.marker);
           markerInfo.marker.setMap(null);
         }
+
         if (markerInfo.infoWindow) {
+          // Clear all event listeners from the info window
+          google.maps.event.clearInstanceListeners(markerInfo.infoWindow);
           markerInfo.infoWindow.close();
         }
+
         // Clear custom label marker if exists
         if (markerInfo.customLabelMarker) {
-          markerInfo.customLabelMarker.onRemove();
-          markerInfo.customLabelMarker.remove();
+          if (typeof markerInfo.customLabelMarker.onRemove === "function") {
+            markerInfo.customLabelMarker.onRemove();
+          }
+          if (typeof markerInfo.customLabelMarker.remove === "function") {
+            markerInfo.customLabelMarker.remove();
+          }
         }
       });
       this.markers.clear();
@@ -1833,6 +2028,7 @@ export default {
       // Clear directions
       this.directions.forEach((direction) => {
         if (direction.marker) {
+          google.maps.event.clearInstanceListeners(direction.marker);
           direction.marker.setMap(null);
         }
         if (direction.drivingPolyline) {
@@ -1847,6 +2043,10 @@ export default {
         if (direction.directionsRenderer) {
           direction.directionsRenderer.setMap(null);
         }
+        if (direction.infoWindow) {
+          google.maps.event.clearInstanceListeners(direction.infoWindow);
+          direction.infoWindow.close();
+        }
       });
       this.directions.clear();
 
@@ -1857,6 +2057,19 @@ export default {
         }
       });
       this.routeOnMap.clear();
+
+      // Clear previewsDirections if it exists
+      if (this.previewsDirections) {
+        this.previewsDirections.forEach((direction) => {
+          if (direction && typeof direction.setMap === "function") {
+            direction.setMap(null);
+          }
+        });
+        this.previewsDirections.clear();
+      }
+
+      // Reset active info window
+      this.activeInfoWindow = null;
     },
     toggleOnlineMarkers(onlineIsActive, triggeredByUser = false) {
       this.showOnlineMarkers = onlineIsActive;
@@ -1993,7 +2206,7 @@ export default {
       });
     },
     async handleRefreshData(status) {
-      this.$emit('refresh-data', status);
+      this.$emit("refresh-data", status);
     },
   },
 };
@@ -2014,7 +2227,7 @@ export default {
 
 .circular-label-cluster {
   position: absolute;
-  transform: translate(-50%, -50%);
+  transform: translate(-50%, -48%);
   width: 120px;
   height: 120px;
   border-radius: 50%;

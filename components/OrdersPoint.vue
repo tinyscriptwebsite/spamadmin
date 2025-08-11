@@ -1,8 +1,6 @@
-<template>
-</template>
+<template></template>
 
 <script>
-
 export default {
   props: {
     defaultQuery: {
@@ -61,23 +59,25 @@ export default {
   },
   methods: {
     async getData() {
-      console.log("getData", this.defaultQuery);
       try {
         let url = `/api/v1/order?${this.defaultQuery}&deleted=false&orderSequence=true&page=${this.page}&limit=${this.limit}&sort=createdAt&fields=expectedDeliveryTime,destinationLocation,status,destination,order,orderSequence,orderId,address,ETA,ETADuration,ETAValue,createdAt,driverPointHistory,deliveredAt,deliveryStarted`;
         if (this.driver?.length > 0) url += `&driver=${this.driver}`;
         if (this.city?.length > 0) url += `&city=${this.city}`;
-        if (this.postalCode?.length > 0) url += `&destination=${this.postalCode}`;
+        if (this.postalCode?.length > 0)
+          url += `&destination=${this.postalCode}`;
         if (this.client?.length > 0) url += `&client=${this.client}`;
         if (this.orderId !== null) url += `&orderId=${this.orderId}`;
         if (this.id?.length > 0) url += `&_id=${this.id}`;
-
         const { data } = await this.$axios({
           url,
           method: "get",
           timeout: 10000,
         });
         if (data.status) {
-          this.$emit("points", data.data.sort((a, b) => b.ETAValue - a.ETAValue).map((item, i) => { return { ...item, orderSeq: i + 1 } }));
+          this.$emit(
+            "points",
+            data.data.sort((a, b) => b.ETAValue - a.ETAValue)
+          );
           if (data.data.length === this.limit)
             setTimeout(() => {
               this.nextPage();
@@ -85,10 +85,13 @@ export default {
           else this.$emit("complete", true);
         } else if (data.message) this.$root.Notification.error(data.message);
       } catch (e) {
-        if (e?.response?.data?.message)
+        if (e?.response?.data?.message) {
+          // console.log("e", e);
           this.$root.Notification.error(e?.response?.data?.message);
-        else {
-          this.$root.Notification.error("An unexpected error occurred. Orders Point");
+        } else {
+          this.$root.Notification.error(
+            "An unexpected error occurred. Orders Point"
+          );
         }
       }
     },

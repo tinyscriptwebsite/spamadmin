@@ -855,7 +855,6 @@ export default {
               (total, order) => total + order.orderAmount,
               0
             )
-            console.log("test", this.list, filterByStatuse([EOrderStatus.RESCHEDULED, EOrderStatus.RESCHEDULE_REQUEST], this.list))
             this.state = {
               delivered: {
                 onTime: filterByStatuse([EOrderStatus.DELIVERED_ON_TIME], deliveredList).length,

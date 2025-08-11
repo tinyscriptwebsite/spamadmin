@@ -1,4 +1,5 @@
-LazyHydrate<template>
+LazyHydrate
+<template>
   <div>
     <div class="row">
       <div class="col-2 mb-4">
@@ -6,7 +7,6 @@ LazyHydrate<template>
           <LazyHydrate when-idle>
             <DatePickerMap :defaultItem="0" @update="afterUpdateDate" />
           </LazyHydrate>
-
         </div>
       </div>
       <div class="col-2 mb-4">
@@ -40,7 +40,11 @@ LazyHydrate<template>
       <div class="col-2 mb-4">
         <div class="form-group h-100">
           <LazyHydrate when-idle>
-            <OrderSelector label="Order ID" @update="afterSelectOrder" :orderList="this.list" />
+            <OrderSelector
+              label="Order ID"
+              @update="afterSelectOrder"
+              :orderList="this.list"
+            />
           </LazyHydrate>
         </div>
       </div>
@@ -54,11 +58,25 @@ LazyHydrate<template>
 
       <EventCompiler v-if="socketIsConnected" @update="handleSocketEvent" />
       <!-- MAP -->
-      <all-deliveries-map-v1 :socketEvent="socketEventTimestamp" :client="client" :id="id" :orderId="orderId"
-        :orders="list" v-if="date" :driver="driver" :postalCode="postalCodes" :date="date" :city="city"
-        :dateFilter="getDateFilterString()" :updateMapContent="updateMapContent" @openChat="openChat"
-        @openOrder="openOrder" :showDriver="date.showDriver" @driversList="afterDriversList"
-        @refresh-data="handleRefreshData" />
+      <all-deliveries-map-v1
+        :socketEvent="socketEventTimestamp"
+        :client="client"
+        :id="id"
+        :orderId="orderId"
+        :orders="list"
+        v-if="date"
+        :driver="driver"
+        :postalCode="postalCodes"
+        :date="date"
+        :city="city"
+        :dateFilter="getDateFilterString()"
+        :updateMapContent="updateMapContent"
+        @openChat="openChat"
+        @openOrder="openOrder"
+        :showDriver="date.showDriver"
+        @driversList="afterDriversList"
+        @refresh-data="handleRefreshData"
+      />
       <div class="col-12">
         <div class="card rounded-4 p-3 h-100">
           <div class="cc-header-1 row align-items-center">
@@ -66,31 +84,62 @@ LazyHydrate<template>
               <p class="cc-header-title-1">Recent Orders</p>
             </div>
             <div class="cc-header-1-col col-2 mt-2">
-              <v-text-field type="text" prefix="🔍" placeholder="Search..." id="to-search" outlined hide-details dense
-                class="rounded-lg" v-model="search" />
+              <v-text-field
+                type="text"
+                prefix="🔍"
+                placeholder="Search..."
+                id="to-search"
+                outlined
+                hide-details
+                dense
+                class="rounded-lg"
+                v-model="search"
+              />
             </div>
             <div class="cc-header-1-col col-2 mt-2">
               <all-order-status-selector @update="afterSelectOrderStatus" />
             </div>
             <div class="cc-header-1-col col-5">
               <v-card outlined rounded="lg" class="pa-1">
-                <v-tabs v-model="querySwitch" hide-slider fixed-tabs height="35" :show-arrows="false"
-                  active-class="blue white--text rounded-lg" class="primary--text">
+                <v-tabs
+                  v-model="querySwitch"
+                  hide-slider
+                  fixed-tabs
+                  height="35"
+                  :show-arrows="false"
+                  active-class="blue white--text rounded-lg"
+                  class="primary--text"
+                >
                   <v-tab v-for="item in tabs" :key="item">{{ item }}</v-tab>
                 </v-tabs>
               </v-card>
             </div>
           </div>
-          <v-data-table :headers="headers" multi-sort :page.sync="page" hide-default-footer :items="list"
-            :items-per-page="10" :mobile-breakpoint="0" class="elevation-0" :search="search" :loading="loading"
-            item-key="_id" @page-count="pageCount = $event">
+          <v-data-table
+            :headers="headers"
+            multi-sort
+            :page.sync="page"
+            hide-default-footer
+            :items="list"
+            :items-per-page="10"
+            :mobile-breakpoint="0"
+            class="elevation-0"
+            :search="search"
+            :loading="loading"
+            item-key="_id"
+            @page-count="pageCount = $event"
+          >
             <template #[`item.status`]="{ item }">
-              <span :class="{
-                'badge badge-red-1': item.status.includes('CANCELLED'),
-                'badge badge-yellow-1': item.status.includes('PROGRESS'),
-                'badge badge-green-1': item.status.includes('DELIVERED'),
-                'badge badge-blue-1': item.status.includes('PENDING') || item.status.includes('RESCHEDULE'),
-              }">
+              <span
+                :class="{
+                  'badge badge-red-1': item.status.includes('CANCELLED'),
+                  'badge badge-yellow-1': item.status.includes('PROGRESS'),
+                  'badge badge-green-1': item.status.includes('DELIVERED'),
+                  'badge badge-blue-1':
+                    item.status.includes('PENDING') ||
+                    item.status.includes('RESCHEDULE'),
+                }"
+              >
                 {{ item.status.replaceAll("_", " ") }}
               </span>
             </template>
@@ -111,28 +160,49 @@ LazyHydrate<template>
             <template #[`item.ETA`]="{ item }">
               <div>
                 <p>Approximate Arrival</p>
-                {{ item.expectedDeliveryTime ? formatTime(item.expectedDeliveryTime) :
-                  "To be calculate" }}
+                {{
+                  item.expectedDeliveryTime
+                    ? formatTime(item.expectedDeliveryTime)
+                    : "To be calculate"
+                }}
               </div>
             </template>
             <template #[`item.actions`]="{ item }">
               <div class="list-actions">
-                <nuxt-link :to="'/orders/details/' + item._id" class="di-opener list-action-1" title="View"><i
-                    class="fas fa-eye"></i></nuxt-link>
-                <delete-order :id="item._id" @update="getData" :reloadRequired="false" />
+                <nuxt-link
+                  :to="'/orders/details/' + item._id"
+                  class="di-opener list-action-1"
+                  title="View"
+                  ><i class="fas fa-eye"></i
+                ></nuxt-link>
+                <delete-order
+                  :id="item._id"
+                  @update="getData"
+                  :reloadRequired="false"
+                />
               </div>
             </template>
             <template #[`item.orderInformation`]="{ item }">
               <div>
-                <nuxt-link :to="`/orders/details/${item._id}`"
-                  class="text-black fw-semibold text-decoration-underline">#{{ item.orderId }}</nuxt-link>
+                <nuxt-link
+                  :to="`/orders/details/${item._id}`"
+                  class="text-black fw-semibold text-decoration-underline"
+                  >#{{ item.orderId }}</nuxt-link
+                >
                 <br />
-                <nuxt-link :to="`/clients/details/${item?.client?._id}`"
-                  class="text-black fw-medium text-decoration-underline mb-1 d-table opacity-75">{{
-                    item?.client?.fullName }}</nuxt-link>
+                <nuxt-link
+                  :to="`/clients/details/${item?.client?._id}`"
+                  class="text-black fw-medium text-decoration-underline mb-1 d-table opacity-75"
+                  >{{ item?.client?.fullName }}</nuxt-link
+                >
                 <v-tooltip top>
                   <template v-slot:activator="{ on, attrs }">
-                    <span class="d-inline-block text-truncate" style="max-width: 100px" v-bind="attrs" v-on="on">
+                    <span
+                      class="d-inline-block text-truncate"
+                      style="max-width: 100px"
+                      v-bind="attrs"
+                      v-on="on"
+                    >
                       {{ item?.client?.address }}
                     </span>
                   </template>
@@ -145,37 +215,62 @@ LazyHydrate<template>
             </template>
           </v-data-table>
           <div class="d-flex align-center justify-end">
-            <v-pagination v-model="page" class="elevation-0" color="primary" circle total-visible="5"
-              prev-icon="mdi-menu-left" next-icon="mdi-menu-right" :length="pageCount"></v-pagination>
+            <v-pagination
+              v-model="page"
+              class="elevation-0"
+              color="primary"
+              circle
+              total-visible="5"
+              prev-icon="mdi-menu-left"
+              next-icon="mdi-menu-right"
+              :length="pageCount"
+            ></v-pagination>
           </div>
         </div>
       </div>
     </div>
     <LazyHydrate when-idle>
-      <OrderInformation v-if="id && orderNumber" :useSingleDrawer="true"
-        :lastTotalMinutes="totalMinutesMap[orderNumber]" :id="id" :text="orderNumber" :driversList="driversList"
-        @update="updateMapIsRequired" @clearOrderId="
+      <OrderInformation
+        v-if="id && orderNumber"
+        :useSingleDrawer="true"
+        :lastTotalMinutes="totalMinutesMap[orderNumber]"
+        :id="id"
+        :text="orderNumber"
+        :driversList="driversList"
+        @update="updateMapIsRequired"
+        @clearOrderId="
           (e) => {
             id = undefined;
             orderNumber = undefined;
-            showExternalChat = false
+            showExternalChat = false;
           }
-        " @open-chat="OpenExternalChat" />
+        "
+        @open-chat="OpenExternalChat"
+      />
     </LazyHydrate>
-    <ExternalChat v-model="showExternalChat" :orderId="currentChatOrderId" :driverName="currentChatDriverName" />
+    <ExternalChat
+      v-model="showExternalChat"
+      :orderId="currentChatOrderId"
+      :driverName="currentChatDriverName"
+    />
     <LazyHydrate when-idle>
-      <ChatWithPerson :useSingleDrawer="true" v-if="id && !orderNumber && isChatOpen" :orderId="id" @clearOrderId="
-        (e) => {
-          id = undefined;
-          isChatOpen = false;
-        }
-      " />
+      <ChatWithPerson
+        :useSingleDrawer="true"
+        v-if="id && !orderNumber && isChatOpen"
+        :orderId="id"
+        @clearOrderId="
+          (e) => {
+            id = undefined;
+            isChatOpen = false;
+          }
+        "
+      />
     </LazyHydrate>
   </div>
 </template>
 <script>
 import LazyHydrate from "vue-lazy-hydration";
-import moment from 'moment';
+import moment from "moment";
 import { getPriority } from "~/utils/utils";
 import EventCompiler from "~/components/EventCompiler.vue";
 
@@ -183,10 +278,12 @@ export default {
   layout: "dashboard",
   components: {
     LazyHydrate,
-    DeliveriesMapSearchbar: () => import("~/components/DeliveriesMapSearchbar.vue"),
+    DeliveriesMapSearchbar: () =>
+      import("~/components/DeliveriesMapSearchbar.vue"),
     DatePickerMap: () => import("~/components/DatePickerMap.vue"),
     CitySelector: () => import("~/components/CitySelector.vue"),
-    PostalCodeListSelector: () => import("~/components/PostalCodeListSelector.vue"),
+    PostalCodeListSelector: () =>
+      import("~/components/PostalCodeListSelector.vue"),
     UserSelector: () => import("~/components/UserSelector.vue"),
     OrderInformation: () => import("~/components/OrderInformation.vue"),
     ChatWithPerson: () => import("~/components/ChatWithPerson.vue"),
@@ -210,11 +307,7 @@ export default {
       id: undefined,
       orderNumber: undefined,
       driverChatId: undefined,
-      tabs: [
-        "All",
-        "Online",
-        "Offline",
-      ],
+      tabs: ["All", "Online", "Offline"],
       querySwitch: 0,
       driversList: [],
       socketEventTimestamp: 0,
@@ -350,8 +443,8 @@ export default {
       postalCodes: null,
       totalMinutesMap: {},
       showExternalChat: false,
-      currentChatOrderId: '',
-      currentChatDriverName: ''
+      currentChatOrderId: "",
+      currentChatDriverName: "",
     };
   },
   watch: {
@@ -378,27 +471,31 @@ export default {
   },
   computed: {
     socketIsConnected() {
-      return this.$store.state.socket.isConnected;
+      return this.$store.state.socket.isEnabled;
     },
   },
   methods: {
     OpenExternalChat(payload) {
-      this.currentChatOrderId = payload?._id
-      this.currentChatDriverName = payload?.driverName
-      this.showExternalChat = true
+      this.currentChatOrderId = payload?._id;
+      this.currentChatDriverName = payload?.driverName;
+      this.showExternalChat = true;
     },
     handleSocketEvent(e) {
       if (e?.type === "City") {
         this.city = undefined;
         this.afterSelectCity(e.value === "" ? null : e.value);
-      }
-      else if (e?.type === "Postal Code") {
+      } else if (e?.type === "Postal Code") {
         this.afterSelectPostalCode(e.value === "" ? null : e.value);
         this.postalCodes = undefined;
-      }
-      else if (e?.type2 === "driver") {
+      } else if (e?.type2 === "driver") {
         this.driver = undefined;
         this.afterSelectDriver(e.value === "" ? null : e.value);
+      } else if (e?.type === "order") {
+        this.getData();
+        // Update socket event timestamp to trigger map refresh
+        this.socketEventTimestamp = Date.now();
+        // Don't call getData() here as it might interfere with map refresh
+        // The map component will handle the refresh based on the timestamp change
       }
     },
     afterDriversList(drivers) {
@@ -412,7 +509,7 @@ export default {
     },
     openChat(e) {
       this.isChatOpen = true;
-      this.id = e
+      this.id = e;
     },
     openOrder(e) {
       this.totalMinutesMap[e.orderNumber] = e.lastTotalMinutes;
@@ -506,7 +603,7 @@ export default {
           callback();
         }
       });
-    }
+    },
   },
 };
 </script>

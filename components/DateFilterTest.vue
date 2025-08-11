@@ -59,7 +59,6 @@ export default {
   methods: {
     onDateUpdate(dateRange) {
       this.selectedDate = dateRange;
-      console.log('DatePickerMap output:', dateRange);
     }
   }
 };
