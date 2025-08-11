@@ -69,7 +69,8 @@
                 !data?.status.includes('DELIVERED')
               " :id="data?._id" @update="afterCancelOrder" />
 
-              <div v-if="data?.status.includes('PENDING') || data?.status.includes('RESCHEDULE')">
+              <div
+                v-if="data?.status.includes('PENDING') || data?.status.includes('PROGRESS') || data?.status.includes('RESCHEDULE')">
                 <EditOrder :orderData="data" @update="afterEditOrder" />
               </div>
               <reorder
