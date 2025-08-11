@@ -217,12 +217,17 @@ export default {
         this.$emit('update', null);
       } else {
         this.selectedStatus = status;
-        const filtered = this.orders.filter(order => status === "PENDING" ? order.status.includes("PENDING") || order.status.includes("RESCHEDULE") : order.status.includes(status));
-        this.dialogData = filtered;
-        if (!filtered.length) return;
-        this.dialog = true;
-        this.$emit('update', status);
+        this.$emit('refresh-data', status);
+        this.openDialogWithFilteredData(status);
       }
+    },
+    openDialogWithFilteredData(status) {
+      const filtered = this.orders.filter(order => status === "PENDING" ? order.status.includes("PENDING") || order.status.includes("RESCHEDULE") : order.status.includes(status));
+      this.dialogData = filtered;
+      if (!filtered.length) return;
+      this.dialog = true;
+      this.$emit('update', status);
+      this.dialogData = filtered;
     },
     closeDialog() {
       this.selectedStatus = null;

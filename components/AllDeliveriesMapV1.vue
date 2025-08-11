@@ -1,55 +1,23 @@
 <template>
   <div class="col-12 mb-4">
     <div v-if="mapLoading">
-      <v-progress-linear
-        indeterminate
-        height="10"
-        class="rounded-xl"
-      ></v-progress-linear>
+      <v-progress-linear indeterminate height="10" class="rounded-xl"></v-progress-linear>
     </div>
     <div class="card rounded-4 overflow-hidden">
       <div id="map-holder-1" class="map-holder-1 position-relative">
         <div id="map" class="dmap-1 w-100"></div>
-        <orders-point
-          v-if="receivePoints"
-          :id="id"
-          :orderId="orderId"
-          :client="client"
-          :defaultQuery="dateFilter"
-          :driver="driver"
-          :postalCode="postalCode"
-          :city="city"
-          @points="afterReceiveNewPoints"
-          @complete="afterCompleteDrawMarkersInMap"
-        />
-        <map-header
-          :driversList="driversList"
-          :lastTotalMinutesMap="lastTotalMinutesMap"
-          :orders="orders"
-          :total="total"
-          @update="activeFocus"
-          @open-map="showRouteOnMap"
-        />
+        <orders-point v-if="receivePoints" :id="id" :orderId="orderId" :client="client" :defaultQuery="dateFilter"
+          :driver="driver" :postalCode="postalCode" :city="city" @points="afterReceiveNewPoints"
+          @complete="afterCompleteDrawMarkersInMap" />
+        <map-header :driversList="driversList" :lastTotalMinutesMap="lastTotalMinutesMap" :orders="orders"
+          :total="total" @update="activeFocus" @open-map="showRouteOnMap" @refresh-data="handleRefreshData" />
         <div class="map-holder-1-info-holder-2">
-          <toggle-online-markers
-            v-if="showDriver"
-            :total="onlineTotal || 0"
-            @toggle="toggleOnlineMarkers"
-            :key="renderMarkerControllers + 'onm'"
-          />
-          <toggle-offline-markers
-            v-if="showDriver"
-            @toggle="toggleOfflineMarkers"
-            :total="offlineTotal || 0"
-            :key="renderMarkerControllers + 'ofm'"
-          />
-          <DialogBox
-            v-model="showDialog"
-            :title="dialogTitle"
-            :data="driverOnlineOfflineList"
-            :keys="{ idKey: 'id', firstKey: 'fullName', secondKey: 'phone' }"
-            @select="zoomToDriver"
-          />
+          <toggle-online-markers v-if="showDriver" :total="onlineTotal || 0" @toggle="toggleOnlineMarkers"
+            :key="renderMarkerControllers + 'onm'" />
+          <toggle-offline-markers v-if="showDriver" @toggle="toggleOfflineMarkers" :total="offlineTotal || 0"
+            :key="renderMarkerControllers + 'ofm'" />
+          <DialogBox v-model="showDialog" :title="dialogTitle" :data="driverOnlineOfflineList"
+            :keys="{ idKey: 'id', firstKey: 'fullName', secondKey: 'phone' }" @select="zoomToDriver" />
           <!-- <search-address-on-map v-if="geocoder" :geocoder="geocoder" @update="afterSearchAddress" /> -->
           <v-card class="d-flex white align-start justify-center flex-column pa-1 rounded-xl pt-2 mb-1" outlined flat
             max-width="200">
@@ -318,40 +286,9 @@ export default {
       if (newVal) {
         let x = this.markers.get(newVal);
         if (x) {
-          this.dialogData = x.items.sort((a, b) => a.order - b.order);
-          if (!this.dialogData || !Array.isArray(this.dialogData)) return [];
+          // Ensure we have the freshest data by refreshing from getData if needed
+          this.refreshDialogDataFromMarker(newVal);
 
-          const groups = {};
-
-          for (const item of this.dialogData) {
-            const driverName = item.driver?.fullName || "Unassigned Driver";
-
-            if (!groups[driverName]) {
-              groups[driverName] = [];
-            }
-            groups[driverName].push(item);
-          }
-          const data = Object.keys(groups).map((driverName) => {
-            return {
-              driverName,
-              orders: groups[driverName]
-                .sort((a, b) => {
-                  const timeA = a.ETAValue;
-                  const timeB = b.ETAValue;
-                  return timeA - timeB;
-                })
-                .sort((a, b) => {
-                  return getPriority(a.status) - getPriority(b.status);
-                }),
-            };
-          });
-          const list = [];
-          for (const item of data) {
-            if (item.orders.length > 0) {
-              list.push(...item.orders);
-            }
-          }
-          this.dialogData = list;
           this.dialog = true;
         }
       }
@@ -1164,19 +1101,16 @@ export default {
       <div class="map-pop-header">
         <div class="map-pop-header-left">
           <div class="map-pop-dp-holder">
-            <img src="${
-              driver?.avatar
-                ? `http://api.spamadmin.cloud/files/${driver?.avatar}`
-                : "/images/user-placeholder.webp"
-            }"
-              width="40" height="40" alt="${
-                driver?.fullName
-              }" class="object-fit-cover w-100 h-100">
+            <img src="${driver?.avatar
+          ? `http://api.spamadmin.cloud/files/${driver?.avatar}`
+          : "/images/user-placeholder.webp"
+        }"
+              width="40" height="40" alt="${driver?.fullName
+        }" class="object-fit-cover w-100 h-100">
           </div>
           <div class="map-pop-cntnt-holder">
-            <span class="badge badge-${
-              driver?.isOnline ? "online-1" : "offline-1"
-            }">
+            <span class="badge badge-${driver?.isOnline ? "online-1" : "offline-1"
+        }">
               ${driver?.isOnline ? "Online" : "Offline"}
             </span>
             <p class="map-pop-text-1">${driver?.fullName}</p>
@@ -2025,6 +1959,9 @@ export default {
         }
       });
     },
+    handleRefreshData(status) {
+      this.$emit('refresh-data', status);
+    }
   },
 };
 </script>

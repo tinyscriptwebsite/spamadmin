@@ -56,8 +56,9 @@ LazyHydrate<template>
       <!-- MAP -->
       <all-deliveries-map-v1 :socketEvent="socketEventTimestamp" :client="client" :id="id" :orderId="orderId"
         :orders="list" v-if="date" :driver="driver" :postalCode="postalCodes" :date="date" :city="city"
-        :dateFilter="getDateFilterString()" :updateMapContent="updateMapContent"
-        @openChat="openChat" @openOrder="openOrder" :showDriver="date.showDriver" @driversList="afterDriversList" />
+        :dateFilter="getDateFilterString()" :updateMapContent="updateMapContent" @openChat="openChat"
+        @openOrder="openOrder" :showDriver="date.showDriver" @driversList="afterDriversList"
+        @refresh-data="handleRefreshData" />
       <div class="col-12">
         <div class="card rounded-4 p-3 h-100">
           <div class="cc-header-1 row align-items-center">
@@ -453,13 +454,13 @@ export default {
       if (this.loading) return;
       this.list = [];
       this.loading = true;
-      
+
       // DatePickerMap now returns UTC ISO strings directly
       let dateFilter = "";
       if (this.date && this.date.start && this.date.end) {
         dateFilter = `&createdAt[gte]=${this.date.start}&createdAt[lte]=${this.date.end}`;
       }
-      
+
       let url = `/api/v1/order?page=1&limit=${this.limit}&deleted=false${this.orderStatusQuery}${dateFilter}`;
       if (this.driver) url += `&driver=${this.driver}`;
       if (this.city) url += `&city=${this.city}`;
@@ -497,6 +498,14 @@ export default {
       }
       // DatePickerMap now returns UTC ISO strings directly
       return `&createdAt[gte]=${this.date.start}&createdAt[lte]=${this.date.end}`;
+    },
+    handleRefreshData(status, callback) {
+      this.getData();
+      this.$nextTick(() => {
+        if (callback) {
+          callback();
+        }
+      });
     }
   },
 };
