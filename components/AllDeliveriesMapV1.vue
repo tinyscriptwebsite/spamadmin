@@ -1703,36 +1703,37 @@ export default {
                 },
                 item.driver
               );
-            } else if (todayInDelivered) {
-              const routeKey = `driver_${item.driver._id}`;
-              const directionsData = this.directions.get(routeKey);
-              if (directionsData) {
-                if (directionsData.drivingPolyline) {
-                  directionsData.drivingPolyline.setMap(null);
-                  this.$delete(directionsData, "drivingPolyline");
-                }
-                if (directionsData.walkingPolylineStart) {
-                  directionsData.walkingPolylineStart.setMap(null);
-                  this.$delete(directionsData, "walkingPolylineStart");
-                }
-                if (directionsData.walkingPolylineEnd) {
-                  directionsData.walkingPolylineEnd.setMap(null);
-                  this.$delete(directionsData, "walkingPolylineEnd");
-                }
-                if (directionsData.marker) {
-                  directionsData.marker.setMap(null);
-                  this.$delete(directionsData, "marker");
-                }
-                if (directionsData.infoWindow) {
-                  directionsData.infoWindow.close();
-                  this.$delete(directionsData, "infoWindow");
-                }
-                this.directions.delete(routeKey);
-              }
-              if (this.routeOnMap.has(item.driver._id)) {
-                this.routeOnMap.delete(item.driver._id);
-              }
             }
+            // else if (todayInDelivered) {
+            //   const routeKey = `driver_${item.driver._id}`;
+            //   const directionsData = this.directions.get(routeKey);
+            //   if (directionsData) {
+            //     if (directionsData.drivingPolyline) {
+            //       directionsData.drivingPolyline.setMap(null);
+            //       this.$delete(directionsData, "drivingPolyline");
+            //     }
+            //     if (directionsData.walkingPolylineStart) {
+            //       directionsData.walkingPolylineStart.setMap(null);
+            //       this.$delete(directionsData, "walkingPolylineStart");
+            //     }
+            //     if (directionsData.walkingPolylineEnd) {
+            //       directionsData.walkingPolylineEnd.setMap(null);
+            //       this.$delete(directionsData, "walkingPolylineEnd");
+            //     }
+            //     if (directionsData.marker) {
+            //       directionsData.marker.setMap(null);
+            //       this.$delete(directionsData, "marker");
+            //     }
+            //     if (directionsData.infoWindow) {
+            //       directionsData.infoWindow.close();
+            //       this.$delete(directionsData, "infoWindow");
+            //     }
+            //     this.directions.delete(routeKey);
+            //   }
+            //   if (this.routeOnMap.has(item.driver._id)) {
+            //     this.routeOnMap.delete(item.driver._id);
+            //   }
+            // }
           }
         });
       }
