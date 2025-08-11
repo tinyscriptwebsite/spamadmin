@@ -396,13 +396,22 @@ export default {
           // Filter fresh orders based on the clicked marker's location
           let ordersToUse = x.items; // Default to cached data
 
-          if (this.localOrders && this.localOrders.length > 0 && markerLocation) {
+          if (
+            this.localOrders &&
+            this.localOrders.length > 0 &&
+            markerLocation
+          ) {
             // Find orders that match this marker's location
-            const matchingOrders = this.localOrders.filter(order =>
-              order.destinationLocation &&
-              order.destinationLocation.coordinates &&
-              Math.abs(order.destinationLocation.coordinates[1] - markerLocation[1]) < 0.001 &&
-              Math.abs(order.destinationLocation.coordinates[0] - markerLocation[0]) < 0.001
+            const matchingOrders = this.localOrders.filter(
+              (order) =>
+                order.destinationLocation &&
+                order.destinationLocation.coordinates &&
+                Math.abs(
+                  order.destinationLocation.coordinates[1] - markerLocation[1]
+                ) < 0.001 &&
+                Math.abs(
+                  order.destinationLocation.coordinates[0] - markerLocation[0]
+                ) < 0.001
             );
 
             // Use fresh matching orders if found, otherwise use cached data
@@ -513,12 +522,15 @@ export default {
 
           // If dialog is open and we have a current marker, update dialog with filtered data
           if (this.dialog && this.currentMarkerKey) {
-            this.updateDialogWithFreshData(this.localOrders, this.currentMarkerKey);
+            this.updateDialogWithFreshData(
+              this.localOrders,
+              this.currentMarkerKey
+            );
           }
         }
       },
       immediate: true, // Run immediately when component is created
-      deep: true
+      deep: true,
     },
     orders: {
       handler(newOrders) {
@@ -528,12 +540,15 @@ export default {
 
           // If dialog is open and we have a current marker, update dialog with filtered data
           if (this.dialog && this.currentMarkerKey) {
-            this.updateDialogWithFreshData(this.localOrders, this.currentMarkerKey);
+            this.updateDialogWithFreshData(
+              this.localOrders,
+              this.currentMarkerKey
+            );
           }
         }
       },
       immediate: true, // Run immediately when component is created
-      deep: true
+      deep: true,
     },
     enableDirections(newVal) {
       this.updateDirectionsOnMap(newVal);
@@ -893,7 +908,7 @@ export default {
           if (pointOnMap.customLabelMarker) {
             // The CustomMarker's internal 'items' array has just been updated by updateOrAddItem.
             // Now, tell the CustomMarker to re-evaluate its color based on its updated items.
-            pointOnMap.customLabelMarker.updateColor(); 
+            pointOnMap.customLabelMarker.updateColor();
           }
           if (pointOnMap.customLabelMarker) {
             pointOnMap.customLabelMarker.onRemove();
@@ -1866,7 +1881,7 @@ export default {
             // Create new marker
             const marker = new google.maps.Marker({
               position: newPosition,
-              title: item.driver.fullName || item.driver.name,
+              title: item.driver.fullName,
               icon: {
                 url: iconUrl,
                 scaledSize: new google.maps.Size(50, 50),
@@ -1926,10 +1941,6 @@ export default {
               item.order.status.includes("PROGRESS") &&
               new Date(item.order.updatedAt).getDate() ===
                 new Date(this.date?.end).getDate();
-            const todayInDelivered =
-              item.order.status.includes("DELIVERED") &&
-              new Date(item.order.updatedAt).getDate() ===
-                new Date(this.date?.end).getDate();
             if (todayInProgress) {
               this.calculateAndDisplayRoute(
                 {
@@ -1943,36 +1954,6 @@ export default {
                 item.driver
               );
             }
-            // else if (todayInDelivered) {
-            //   const routeKey = `driver_${item.driver._id}`;
-            //   const directionsData = this.directions.get(routeKey);
-            //   if (directionsData) {
-            //     if (directionsData.drivingPolyline) {
-            //       directionsData.drivingPolyline.setMap(null);
-            //       this.$delete(directionsData, "drivingPolyline");
-            //     }
-            //     if (directionsData.walkingPolylineStart) {
-            //       directionsData.walkingPolylineStart.setMap(null);
-            //       this.$delete(directionsData, "walkingPolylineStart");
-            //     }
-            //     if (directionsData.walkingPolylineEnd) {
-            //       directionsData.walkingPolylineEnd.setMap(null);
-            //       this.$delete(directionsData, "walkingPolylineEnd");
-            //     }
-            //     if (directionsData.marker) {
-            //       directionsData.marker.setMap(null);
-            //       this.$delete(directionsData, "marker");
-            //     }
-            //     if (directionsData.infoWindow) {
-            //       directionsData.infoWindow.close();
-            //       this.$delete(directionsData, "infoWindow");
-            //     }
-            //     this.directions.delete(routeKey);
-            //   }
-            //   if (this.routeOnMap.has(item.driver._id)) {
-            //     this.routeOnMap.delete(item.driver._id);
-            //   }
-            // }
           }
         });
       }
@@ -2268,19 +2249,26 @@ export default {
       // If markerKey is provided, filter orders based on that marker's location
       if (markerKey && this.markers.has(markerKey)) {
         const markerData = this.markers.get(markerKey);
-        const markerLocation = markerData.items[0]?.destinationLocation?.coordinates;
+        const markerLocation =
+          markerData.items[0]?.destinationLocation?.coordinates;
 
         if (markerLocation) {
           // Find orders that match this marker's location
-          const matchingOrders = freshOrders.filter(order =>
-            order.destinationLocation &&
-            order.destinationLocation.coordinates &&
-            Math.abs(order.destinationLocation.coordinates[1] - markerLocation[1]) < 0.001 &&
-            Math.abs(order.destinationLocation.coordinates[0] - markerLocation[0]) < 0.001
+          const matchingOrders = freshOrders.filter(
+            (order) =>
+              order.destinationLocation &&
+              order.destinationLocation.coordinates &&
+              Math.abs(
+                order.destinationLocation.coordinates[1] - markerLocation[1]
+              ) < 0.001 &&
+              Math.abs(
+                order.destinationLocation.coordinates[0] - markerLocation[0]
+              ) < 0.001
           );
 
           // Use matching orders if found, otherwise use all fresh orders
-          ordersToUse = matchingOrders.length > 0 ? matchingOrders : freshOrders;
+          ordersToUse =
+            matchingOrders.length > 0 ? matchingOrders : freshOrders;
         }
       }
 
