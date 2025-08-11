@@ -46,6 +46,7 @@
                   <complaint @update="afterEditOrder" :defaultQuery="`?order=${data?._id}`" />
                   <div v-if="
                     data?.status.includes('PENDING') ||
+                    data?.status.includes('PROGRESS') ||
                     data?.status.includes('RESCHEDULE')
                   ">
                     <edit-order :orderData="data" @update="afterEditOrder" />

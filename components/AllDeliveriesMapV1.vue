@@ -914,7 +914,7 @@ export default {
 
       // Force re-render of points component
       this.receivePoints = true;
-      // this.updateMap();
+      this.updateMap();
     },
     activeFocus(target) {
       let bounds = new google.maps.LatLngBounds();
