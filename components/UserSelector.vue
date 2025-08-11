@@ -196,7 +196,7 @@ export default {
         // If order mode is enabled and postal code is provided, use the nearest driver API
         if (this.isOrderMode && this.postalCode) {
           const response = await this.$axios({
-            url: `/api/v1/customer?page=1&limit=500&deleted=false&fields=fullName,isOnline,isLive,activeOrder,workingArea,${this.defaultQuery}&postalCode=${this.postalCode}`,
+            url: `/api/v1/customer?page=1&limit=500&deleted=false&fields=fullName,isOnline,isLive,activeOrder,workingArea,${this.defaultQuery}&postalCode=${this.postalCode}&currentDriverId=${this.currentDriverId}`,
             method: "get",
           });
 

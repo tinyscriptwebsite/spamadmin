@@ -123,7 +123,7 @@
                   'badge badge-green-1': item.status?.includes('DELIVERED'),
                   'badge badge-blue-1':
                     item.status?.includes('PENDING') ||
-                    item.status?.includes('RESCHEDULED'),
+                    item.status?.includes('RESCHEDULE'),
                 }">
                   {{ item.status?.replaceAll("_", " ") }}
                 </span>
@@ -271,6 +271,8 @@ export default {
       showExternalChat: false,
       currentChatOrderId: "",
       currentChatDriverName: "",
+      localOrders: [], // Local copy of orders data
+      currentMarkerKey: null, // Store the current marker key for filtering
     };
   },
   mounted() {
@@ -282,11 +284,35 @@ export default {
     this.cleanupMarkers(); // Call the new cleanup method
   },
   watch: {
-    showMarkerInfoInDialog(newVal) {
+    async showMarkerInfoInDialog(newVal) {
       if (newVal) {
+        // Store the current marker key for filtering
+        this.currentMarkerKey = newVal;
+
         let x = this.markers.get(newVal);
         if (x) {
-          this.dialogData = x.items.sort((a, b) => a.order - b.order);
+          // Get the marker's location coordinates
+          const markerLocation = x.items[0]?.destinationLocation?.coordinates;
+
+          // Filter fresh orders based on the clicked marker's location
+          let ordersToUse = x.items; // Default to cached data
+
+          if (this.localOrders && this.localOrders.length > 0 && markerLocation) {
+            // Find orders that match this marker's location
+            const matchingOrders = this.localOrders.filter(order =>
+              order.destinationLocation &&
+              order.destinationLocation.coordinates &&
+              Math.abs(order.destinationLocation.coordinates[1] - markerLocation[1]) < 0.001 &&
+              Math.abs(order.destinationLocation.coordinates[0] - markerLocation[0]) < 0.001
+            );
+
+            // Use fresh matching orders if found, otherwise use cached data
+            ordersToUse = matchingOrders.length > 0 ? matchingOrders : x.items;
+            console.log("Marker location:", markerLocation);
+            console.log("Matching fresh orders:", matchingOrders);
+          }
+          console.log(">>>", ordersToUse);
+          this.dialogData = ordersToUse.sort((a, b) => a.order - b.order);
           if (!this.dialogData || !Array.isArray(this.dialogData)) return [];
 
           const groups = {};
@@ -373,6 +399,21 @@ export default {
       if (newVal !== oldVal) {
         this.clearMarkersForFilterChange();
       }
+    },
+    orders: {
+      handler(newOrders) {
+        // When orders data is updated from parent component, update local copy
+        if (newOrders && newOrders.length > 0) {
+          this.localOrders = [...newOrders]; // Create a copy of the orders
+
+          // If dialog is open and we have a current marker, update dialog with filtered data
+          if (this.dialog && this.currentMarkerKey) {
+            this.updateDialogWithFreshData(this.localOrders, this.currentMarkerKey);
+          }
+        }
+      },
+      immediate: true, // Run immediately when component is created
+      deep: true
     },
     enableDirections(newVal) {
       this.updateDirectionsOnMap(newVal);
@@ -873,7 +914,7 @@ export default {
 
       // Force re-render of points component
       this.receivePoints = true;
-      this.updateMap();
+      // this.updateMap();
     },
     activeFocus(target) {
       let bounds = new google.maps.LatLngBounds();
@@ -1991,6 +2032,64 @@ export default {
           direction.marker.setMap(newValue);
         }
       });
+    },
+    updateDialogWithFreshData(freshOrders, markerKey = null) {
+      // Update dialog data with fresh orders from parent component
+      let ordersToUse = freshOrders;
+
+      // If markerKey is provided, filter orders based on that marker's location
+      if (markerKey && this.markers.has(markerKey)) {
+        const markerData = this.markers.get(markerKey);
+        const markerLocation = markerData.items[0]?.destinationLocation?.coordinates;
+
+        if (markerLocation) {
+          // Find orders that match this marker's location
+          const matchingOrders = freshOrders.filter(order =>
+            order.destinationLocation &&
+            order.destinationLocation.coordinates &&
+            Math.abs(order.destinationLocation.coordinates[1] - markerLocation[1]) < 0.001 &&
+            Math.abs(order.destinationLocation.coordinates[0] - markerLocation[0]) < 0.001
+          );
+
+          // Use matching orders if found, otherwise use all fresh orders
+          ordersToUse = matchingOrders.length > 0 ? matchingOrders : freshOrders;
+        }
+      }
+
+      this.dialogData = ordersToUse.sort((a, b) => a.order - b.order);
+      if (!this.dialogData || !Array.isArray(this.dialogData)) return;
+
+      const groups = {};
+
+      for (const item of this.dialogData) {
+        const driverName = item.driver?.fullName || "Unassigned Driver";
+
+        if (!groups[driverName]) {
+          groups[driverName] = [];
+        }
+        groups[driverName].push(item);
+      }
+      const data = Object.keys(groups).map((driverName) => {
+        return {
+          driverName,
+          orders: groups[driverName]
+            .sort((a, b) => {
+              const timeA = a.ETAValue;
+              const timeB = b.ETAValue;
+              return timeA - timeB;
+            })
+            .sort((a, b) => {
+              return getPriority(a.status) - getPriority(b.status);
+            }),
+        };
+      });
+      const list = [];
+      for (const item of data) {
+        if (item.orders.length > 0) {
+          list.push(...item.orders);
+        }
+      }
+      this.dialogData = list;
     },
     async handleRefreshData(status) {
       this.$emit('refresh-data', status);
