@@ -8,7 +8,8 @@ export const _WEBSITE_ADDRESS = isDev
   : "https://spamadmin.cloud";
 
 export const _APP_NAME = "SPAM FOLDER";
-export const googleAPIKey = "AIzaSyBoobvW3DjKS-BszqdrBsNi3YQ2B-UMcCQ";
+export const googleAPIKey = "AIzaSyCgKObxgKUQL5c2r9397eiTglA1UMCCzZ8";
+// export const googleAPIKey = "AIzaSyBoobvW3DjKS-BszqdrBsNi3YQ2B-UMcCQ";
 
 export const server = isDev
   ? {

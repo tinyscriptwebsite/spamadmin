@@ -286,9 +286,40 @@ export default {
       if (newVal) {
         let x = this.markers.get(newVal);
         if (x) {
-          // Ensure we have the freshest data by refreshing from getData if needed
-          this.refreshDialogDataFromMarker(newVal);
+          this.dialogData = x.items.sort((a, b) => a.order - b.order);
+          if (!this.dialogData || !Array.isArray(this.dialogData)) return [];
 
+          const groups = {};
+
+          for (const item of this.dialogData) {
+            const driverName = item.driver?.fullName || "Unassigned Driver";
+
+            if (!groups[driverName]) {
+              groups[driverName] = [];
+            }
+            groups[driverName].push(item);
+          }
+          const data = Object.keys(groups).map((driverName) => {
+            return {
+              driverName,
+              orders: groups[driverName]
+                .sort((a, b) => {
+                  const timeA = a.ETAValue;
+                  const timeB = b.ETAValue;
+                  return timeA - timeB;
+                })
+                .sort((a, b) => {
+                  return getPriority(a.status) - getPriority(b.status);
+                }),
+            };
+          });
+          const list = [];
+          for (const item of data) {
+            if (item.orders.length > 0) {
+              list.push(...item.orders);
+            }
+          }
+          this.dialogData = list;
           this.dialog = true;
         }
       }
@@ -664,6 +695,7 @@ export default {
           });
 
           end.addListener("click", () => {
+            this.$emit('refresh-data', pointKey);
             this.showMarkerInfoInDialog = pointKey;
           });
 
@@ -1959,9 +1991,9 @@ export default {
         }
       });
     },
-    handleRefreshData(status) {
+    async handleRefreshData(status) {
       this.$emit('refresh-data', status);
-    }
+    },
   },
 };
 </script>
