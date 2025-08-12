@@ -7,34 +7,22 @@
       </p>
       <div v-if="show">
         <div class="input-group">
-          <input
-            v-model.number="orderQuantityAfterEdit"
-            :disabled="loading"
-            type="number"
-            class="form-control shadow-none px-1"
-            aria-label="Quantity"
-          />
-          <select
-            :disabled="loading"
-            v-model="unit"
-            class="form-select shadow-none py-1 ps-1 pe-2"
-            aria-label="Measure"
-          >
-            <option value="gm" selected="">gm</option>
-            <option value="kg">kg</option>
-          </select>
+          <v-select multiple :disabled="loading" v-model="selectedPackages" class="form-control shadow-none px-1"
+            aria-label="Select packages" @change="onPackageChange" :items="availablePackages" item-value="name"
+            item-text="displayText">
+          </v-select>
         </div>
       </div>
 
-        <a v-if="!show && !dataStatus" @click=" show = !show" class="oi-oq-editor"><i class="fas fa-pencil"></i></a>
-        <v-btn v-else :disabled="dataStatus" color="blue" icon :loading="loading" @click="submit"
-          class="oi-oq-editor oi-oq-submit"><i class="fas fa-check"></i></v-btn>
-      </div>
+      <a v-if="!show && !dataStatus" @click=" show = !show" class="oi-oq-editor"><i class="fas fa-pencil"></i></a>
+      <v-btn v-else :disabled="dataStatus" color="blue" icon :loading="loading" @click="submit"
+        class="oi-oq-editor oi-oq-submit"><i class="fas fa-check"></i></v-btn>
     </div>
-  </template>
+  </div>
+</template>
 
 <script>
-import { formatWeight } from '~/utils/utils';
+import { formatWeight, calculatePackageDistribution } from '~/utils/utils';
 
 export default {
   props: {
@@ -58,24 +46,51 @@ export default {
       loading: false,
       orderQuantityAfterEdit: 0,
       unit: "gm",
+      selectedPackages: [],
+      availablePackages: [],
     };
   },
   created() {
     this.orderQuantityAfterEdit = this.initValue;
+    this.loadAvailablePackages();
   },
   methods: {
+    loadAvailablePackages() {
+      // Generate package options based on available packages
+      const packages = [
+        { name: "$500", cost: 500, weight: 6.3 },
+        { name: "$300", cost: 300, weight: 3.2 },
+        { name: "$100", cost: 100, weight: 0.9 },
+        { name: "$50", cost: 50, weight: 0.4 },
+      ];
+
+      this.availablePackages = packages.map(pkg => ({
+        name: pkg.name,
+        value: pkg.weight,
+        cost: pkg.cost,
+        displayText: `(${pkg.weight}gm) - $${pkg.cost}`
+      }));
+    },
+
+    onPackageChange() {
+      if (this.selectedPackages && this.selectedPackages.length > 0) {
+        // Calculate total weight from all selected packages
+        this.orderQuantityAfterEdit = this.selectedPackages.reduce((total, pkgName) => {
+          const pkg = this.availablePackages.find(p => p.name === pkgName);
+          return total + (pkg ? pkg.value : 0);
+        }, 0);
+      } else {
+        this.orderQuantityAfterEdit = 0;
+      }
+    },
+
     submit() {
       this.loading = true;
-      let orderQuantity =
-        this.unit === "kg"
-          ? this.orderQuantityAfterEdit * 1000
-          : this.orderQuantityAfterEdit;
-      // this.loading = false;
       this.$axios({
         url: `/api/v1/order/quantity/${this.id}`,
         method: "patch",
         data: {
-          orderQuantity,
+          packages: this.selectedPackages, // Send selected packages as array of strings
         },
       })
         .then((response) => {

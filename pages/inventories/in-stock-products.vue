@@ -6,7 +6,7 @@
     </div>
     <ProductSummery :date="date" />
     <div class="row gx-3">
-      <div class="mb-3 col-4" v-for="item in productsList" :key="item._id">
+      <div class="mb-3 col-4" v-for="item in productsCardList" :key="item._id">
         <div class="card rounded-4 p-3 pt-1">
           <div class="card-header-1 row align-items-center">
             <div class="row gx-3 align-items-center mb-2">
@@ -62,7 +62,7 @@
             </div>
           </div>
 
-          <v-data-table :headers="headers" hide-default-footer :items="productsList" :items-per-page="20"
+          <v-data-table :headers="headers" hide-default-footer :items="productsCardList" :items-per-page="20"
             :mobile-breakpoint="0" class="elevation-0" :search="search" :page.sync="page" :loading="loading"
             item-key="_id" @page-count="pageCount = $event">
             <template #[`item.soldAmount`]="{ item }">
@@ -136,6 +136,7 @@ export default {
       inventoryAnalytics: [],
       productsList: [],
       productslistAll: [],
+      productsCardList: [],
       page: 1,
       limit: 500,
       pageCount: 0,
@@ -284,57 +285,57 @@ export default {
           return '#000'; // fallback color
       }
     },
-    getData() {
+    async getData() {
       this.loading = true;
       this.date = this.date;
-      this.$axios({
-        url: `/api/v1/product?page=${this.page}&limit=${this.limit}&deleted=false&status=IN_STOCK&createdAt[gte]=${this.start}&createdAt[lte]=${this.end}`,
-        method: "get",
-      })
-        .then((response) => {
-          this.loading = false;
-          if (response.data.status) {
-            this.productslistAll = response.data.products
-            this.inventoryAnalytics = response.data.products.map(product => {
-              return {
-                productId: product._id,
-                productName: product.name,
-                inventories: product.inventories || []
-              }
-            });
-
-            // Filter to show only orders within original selected range
-            const originalStart = new Date(this.originalStart);
-            const originalEnd = new Date(this.originalEnd);
-            originalStart.setHours(0, 0, 0, 0);
-            originalEnd.setHours(23, 59, 59, 999);
-            this.productsList = this.productslistAll.filter(product => {
-              const createdAt = new Date(product.createdAt);
-              return createdAt >= originalStart && createdAt <= originalEnd;
-            });
-            // Filter data for the previous same-sized range
-            const previousStart = new Date(originalStart);
-            previousStart.setDate(originalStart.getDate() - (originalEnd - originalStart) / (1000 * 60 * 60 * 24));
-
-            const previousEnd = new Date(originalStart);
-            previousEnd.setDate(originalStart.getDate() - 1);
-
-            previousStart.setHours(0, 0, 0, 0);
-            previousEnd.setHours(23, 59, 59, 999);
-
-            const previousPeriodProducts = this.productsAllList.filter(product => {
-              const createdAt = new Date(product.createdAt);
-              return createdAt >= previousStart && createdAt <= previousEnd;
-            });
-
-          } else if (response.data.message)
-            this.$root.Notification.error(response.data.message);
-        })
-        .catch((e) => {
-          this.loading = false;
-          if (e?.response?.data?.message)
-            this.$root.Notification.error(e.response.data.message);
+      const [productRes, productAllRes] = await Promise.all([
+        this.$axios.get(`/api/v1/product?page=${this.page}&limit=${this.limit}&deleted=false&status=IN_STOCK&createdAt[gte]=${this.start}&createdAt[lte]=${this.end}`),
+        this.$axios.get(`/api/v1/product?page=${this.page}&limit=${this.limit}&deleted=false&status=IN_STOCK`),
+      ])
+      try {
+        this.loading = false;
+        this.productslistAll = productRes.data.products
+        this.productsCardList = productAllRes.data.products
+        this.inventoryAnalytics = productRes.data.products.map(product => {
+          return {
+            productId: product._id,
+            productName: product.name,
+            inventories: product.inventories || []
+          }
         });
+
+        // Filter to show only orders within original selected range
+        const originalStart = new Date(this.originalStart);
+        const originalEnd = new Date(this.originalEnd);
+        originalStart.setHours(0, 0, 0, 0);
+        originalEnd.setHours(23, 59, 59, 999);
+        this.productsList = this.productslistAll.filter(product => {
+          const createdAt = new Date(product.createdAt);
+          return createdAt >= originalStart && createdAt <= originalEnd;
+        });
+        // Filter data for the previous same-sized range
+        const previousStart = new Date(originalStart);
+        previousStart.setDate(originalStart.getDate() - (originalEnd - originalStart) / (1000 * 60 * 60 * 24));
+
+        const previousEnd = new Date(originalStart);
+        previousEnd.setDate(originalStart.getDate() - 1);
+
+        previousStart.setHours(0, 0, 0, 0);
+        previousEnd.setHours(23, 59, 59, 999);
+
+        const previousPeriodProducts = this.productsAllList.filter(product => {
+          const createdAt = new Date(product.createdAt);
+          return createdAt >= previousStart && createdAt <= previousEnd;
+        });
+
+      } catch (e) {
+        this.loading = false;
+        if (e?.response?.data?.message)
+          this.$root.Notification.error(e.response.data.message);
+      }
+      finally {
+        this.loading = false;
+      }
     },
   },
 };
