@@ -73,6 +73,8 @@
               ? '#3B82F6'
               : item.status.includes('PROGRESS')
               ? '#F59E0B'
+              : item.status.includes('CANCELLED')
+              ? '#EF4444'
               : '#9CA3AF',
             color: item.status.includes('DELIVERED')
               ? '#047857'
@@ -81,6 +83,8 @@
               ? '#1E40AF'
               : item.status.includes('PROGRESS')
               ? '#92400E'
+              : item.status.includes('CANCELLED')
+              ? '#EF4444'
               : '#6B7280',
           }"
         >
@@ -273,11 +277,13 @@ export default {
             const RescheduleRequestOrders = sortedByStatus.filter(
               (item) => item.status === "RESCHEDULE_REQUEST"
             );
-            const deliveredAndCancelledOrders = sortedByStatus.filter(
-              (item) =>
-                item.status.includes("DELIVERED") ||
-                item.status.includes("CANCELLED")
-            );
+            const deliveredAndCancelledOrders = sortedByStatus
+              .filter(
+                (item) =>
+                  item.status.includes("DELIVERED") ||
+                  item.status.includes("CANCELLED")
+              )
+              .sort((a, b) => a.orderSequence - b.orderSequence);
             const pendingAndRescheduleOrdersSortedAccordingToEta =
               pendingAndRescheduleOrders.sort(
                 (a, b) => a.orderSequence - b.orderSequence

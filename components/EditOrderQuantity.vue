@@ -14,9 +14,9 @@
         </div>
       </div>
 
-      <a v-if="!show && !dataStatus" @click=" show = !show" class="oi-oq-editor"><i class="fas fa-pencil"></i></a>
-      <v-btn v-else :disabled="dataStatus" color="blue" icon :loading="loading" @click="submit"
-        class="oi-oq-editor oi-oq-submit"><i class="fas fa-check"></i></v-btn>
+      <!-- <a v-if="!show && !dataStatus" @click=" show = !show" class="oi-oq-editor"><i class="fas fa-pencil"></i></a> -->
+      <!-- <v-btn v-else :disabled="dataStatus" color="blue" icon :loading="loading" @click="submit"
+        class="oi-oq-editor oi-oq-submit"><i class="fas fa-check"></i></v-btn> -->
     </div>
   </div>
 </template>
