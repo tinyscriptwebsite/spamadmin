@@ -14,7 +14,7 @@
                 <p class="card-header-text-1 text-green-1 mb-2 d-block w-100">In Stock</p>
                 <img src="/images/inventory-icon-1.webp" width="40" height="40" alt="In Stock"
                   class="d-block mw-100 h-auto" />
-                <p class="title-1 ms-3 text-green-1">{{productsList.filter(item => item.status ===
+                <p class="title-1 ms-3 text-green-1">{{productsCardList.filter(item => item.status ===
                   'IN_STOCK').length}}</p>
               </div>
               <div class="card-header-cntnt-holder col-6 text-end">
@@ -41,7 +41,7 @@
                 <p class="card-header-text-1 text-orange-1 mb-2 d-block w-100">Low Stock</p>
                 <img src="/images/inventory-icon-2.webp" width="40" height="40" alt="Low Stock"
                   class="d-block mw-100 h-auto" />
-                <p class="title-1 ms-3 text-orange-1">{{productsList.filter(item => item.status ===
+                <p class="title-1 ms-3 text-orange-1">{{productsCardList.filter(item => item.status ===
                   'LOW_STOCK').length}}
                 </p>
               </div>
@@ -69,7 +69,7 @@
                 <p class="card-header-text-1 text-red-1 mb-2 d-block w-100">Out of Stock</p>
                 <img src="/images/inventory-icon-3.webp" width="40" heig ht="40" alt="Out of Stock"
                   class="d-block mw-100 h-auto" />
-                <p class="title-1 ms-3 text-red-1">{{productsList.filter(item => item.status ===
+                <p class="title-1 ms-3 text-red-1">{{productsCardList.filter(item => item.status ===
                   'OUT_OF_STOCK').length}}
                 </p>
               </div>
@@ -112,9 +112,9 @@
             </v-card>
           </div>
         </div>
-        <v-data-table :headers="headers" hide-default-footer :items="list" :items-per-page="20" :mobile-breakpoint="0"
-          class="elevation-0" :search="search" :page.sync="page" :loading="loading" item-key="_id"
-          @page-count="pageCount = $event">
+        <v-data-table :headers="headers" hide-default-footer :items="productsCardList" :items-per-page="20"
+          :mobile-breakpoint="0" class="elevation-0" :search="search" :page.sync="page" :loading="loading"
+          item-key="_id" @page-count="pageCount = $event">
           <template #[`item.soldAmount`]="{ item }"> ${{ item?.soldAmount }} </template>
           <template #[`item.soldQuantity`]="{ item }">
             {{ formatWeight(item?.soldQuantity) }}
@@ -184,6 +184,7 @@ export default {
       inventoryAnalytics: {},
       productsList: [],
       productslistAll: [],
+      productsCardList: [],
       limit: 500,
       pageCount: 0,
       headers: [
@@ -381,52 +382,51 @@ export default {
     updateList() {
       this.list = this.productsList.filter((item) => !this.query || item.status === this.query);
     },
-    getData() {
+    async getData() {
       this.loading = true;
       this.date = this.date;
-
-      this.$axios({
-        url: `/api/v1/product?page=${this.page}&limit=${this.limit}&deleted=false&createdAt[gte]=${this.start}&createdAt[lte]=${this.end}`,
-        method: "get",
-      })
-        .then((response) => {
-          this.loading = false;
-          if (response.data.status) {
-            this.productslistAll = response.data.products
-            // this.productslistAll = response.data.products.map((item, i) => {
-            //   return {
-            //     ...item,
-            //     count: 1
-            //   }
-            // })
-            // Filter to show only orders within original selected range
-            const originalStart = new Date(this.originalStart);
-            const originalEnd = new Date(this.originalEnd);
-            originalStart.setHours(0, 0, 0, 0);
-            originalEnd.setHours(23, 59, 59, 999);
-            this.productsList = this.productslistAll.filter(product => {
-              const createdAt = new Date(product.createdAt);
-              return createdAt >= originalStart && createdAt <= originalEnd;
-            });
-            this.list = this.productsList
-            // Filter data for the previous same-sized range
-            const previousStart = new Date(originalStart);
-            previousStart.setDate(originalStart.getDate() - (originalEnd - originalStart) / (1000 * 60 * 60 * 24));
-
-            const previousEnd = new Date(originalStart);
-            previousEnd.setDate(originalStart.getDate() - 1);
-
-            previousStart.setHours(0, 0, 0, 0);
-            previousEnd.setHours(23, 59, 59, 999);
-
-          } else if (response.data.message)
-            this.$root.Notification.error(response.data.message);
-        })
-        .catch((e) => {
-          this.loading = false;
-          if (e?.response?.data?.message)
-            this.$root.Notification.error(e.response.data.message);
+      const [productRes, productAllRes] = await Promise.all([
+        this.$axios.get(`/api/v1/product?page=${this.page}&limit=${this.limit}&deleted=false&createdAt[gte]=${this.start}&createdAt[lte]=${this.end}`),
+        this.$axios.get(`/api/v1/product?page=${this.page}&limit=${this.limit}&deleted=false`),
+      ])
+      try {
+        this.loading = false;
+        this.productslistAll = productRes.data.products
+        this.productsCardList = productAllRes.data.products
+        // this.productslistAll = response.data.products.map((item, i) => {
+        //   return {
+        //     ...item,
+        //     count: 1
+        //   }
+        // })
+        // Filter to show only orders within original selected range
+        const originalStart = new Date(this.originalStart);
+        const originalEnd = new Date(this.originalEnd);
+        originalStart.setHours(0, 0, 0, 0);
+        originalEnd.setHours(23, 59, 59, 999);
+        this.productsList = this.productslistAll.filter(product => {
+          const createdAt = new Date(product.createdAt);
+          return createdAt >= originalStart && createdAt <= originalEnd;
         });
+        this.list = this.productsList
+        // Filter data for the previous same-sized range
+        const previousStart = new Date(originalStart);
+        previousStart.setDate(originalStart.getDate() - (originalEnd - originalStart) / (1000 * 60 * 60 * 24));
+
+        const previousEnd = new Date(originalStart);
+        previousEnd.setDate(originalStart.getDate() - 1);
+
+        previousStart.setHours(0, 0, 0, 0);
+        previousEnd.setHours(23, 59, 59, 999);
+
+      } catch (e) {
+        this.loading = false;
+        if (e?.response?.data?.message)
+          this.$root.Notification.error(e.response.data.message);
+      }
+      finally {
+        this.loading = false;
+      }
     },
   }
 
