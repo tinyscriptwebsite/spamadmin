@@ -835,16 +835,6 @@ export default {
       newPoints.forEach((point) => {
         let pointKey = `p_${point.destinationLocation.coordinates[1]}_${point.destinationLocation.coordinates[0]}`;
         const pointOnMap = this.markers.get(pointKey);
-        const newContent = this.pointBoxInformation({
-          distance: "-",
-          driverName: point?.driver?.fullName,
-          duration: point.ETADuration,
-          orderId: point.orderId,
-          ETA: formatTime(point.expectedDeliveryTime),
-          address: point.address,
-          destination: point.destination,
-          status: point.status,
-        });
         const latLng = {
           lat: point.destinationLocation.coordinates[1],
           lng: point.destinationLocation.coordinates[0],
@@ -1498,30 +1488,30 @@ export default {
         let mapHasRoute = this.directions.get(routeKey);
         let infoContent = "";
 
-        if (driver.activeDriverOrder) {
-          const info = response.routes[0].legs[0];
-          infoContent = this.pointBoxInformation({
-            distance: info?.distance?.text,
-            duration: info?.duration?.text,
-            driverName: driver.activeDriverOrder.driverName,
-            orderId: driver?.activeDriverOrder?.orderId,
-            ETA: formatTime(driver?.activeDriverOrder?.expectedDeliveryTime),
-            address: driver?.activeDriverOrder?.address,
-            destination: driver?.activeDriverOrder?.destination,
-            status: driver?.activeDriverOrder?.status,
-          });
-        } else {
-          infoContent = `
-        <div class='rounded-xl'>
-          <p>Driver: ${driver.fullName}</p>
-          <p>Status: ${driver.isOnline ? "Online" : "Offline"}</p>
-          <p>No active order</p>
-        </div>
-      `;
-        }
+      //   if (driver.activeDriverOrder) {
+      //     const info = response.routes[0].legs[0];
+      //     infoContent = this.pointBoxInformation({
+      //       distance: info?.distance?.text,
+      //       duration: info?.duration?.text,
+      //       driverName: driver.activeDriverOrder.driverName,
+      //       orderId: driver?.activeDriverOrder?.orderId,
+      //       ETA: formatTime(driver?.activeDriverOrder?.expectedDeliveryTime),
+      //       address: driver?.activeDriverOrder?.address,
+      //       destination: driver?.activeDriverOrder?.destination,
+      //       status: driver?.activeDriverOrder?.status,
+      //     });
+      //   } else {
+      //     infoContent = `
+      //   <div class='rounded-xl'>
+      //     <p>Driver: ${driver.fullName}</p>
+      //     <p>Status: ${driver.isOnline ? "Online" : "Offline"}</p>
+      //     <p>No active order</p>
+      //   </div>
+      // `;
+      //   }
 
         if (mapHasRoute) {
-          mapHasRoute.infoWindow.setContent(infoContent);
+          // mapHasRoute.infoWindow.setContent(infoContent);
           mapHasRoute.drivingPolyline?.setMap(null);
           mapHasRoute.walkingPolylineStart?.setMap(null);
           mapHasRoute.walkingPolylineEnd?.setMap(null);
@@ -1593,10 +1583,10 @@ export default {
             });
           }
         }
-        // 📍 Marker
-        const infoWindow = new google.maps.InfoWindow({
-          content: infoContent,
-        });
+        // // 📍 Marker
+        // const infoWindow = new google.maps.InfoWindow({
+        //   content: infoContent,
+        // });
 
         let end;
         let destinationMarkerInfo = this.markers.get(
@@ -1622,7 +1612,7 @@ export default {
           walkingPolylineStart,
           walkingPolylineEnd,
           marker: end,
-          infoWindow,
+          // infoWindow,
         });
 
         // Hover window
