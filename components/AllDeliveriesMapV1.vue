@@ -359,6 +359,9 @@ export default {
       currentChatDriverName: "",
       localOrders: [], // Local copy of orders data
       currentMarkerKey: null, // Store the current marker key for filtering
+      batchUpdateFrame: null, // For batch marker updates
+      markerIconCache: new Map(), // Cache for marker icons to improve performance
+      updateTimeout: null, // For debounced updates
     };
   },
   mounted() {
@@ -380,6 +383,18 @@ export default {
     if (this.interval) {
       clearInterval(this.interval);
       this.interval = null;
+    }
+
+    // Clear batch update frame
+    if (this.batchUpdateFrame) {
+      cancelAnimationFrame(this.batchUpdateFrame);
+      this.batchUpdateFrame = null;
+    }
+
+    // Clear update timeout
+    if (this.updateTimeout) {
+      clearTimeout(this.updateTimeout);
+      this.updateTimeout = null;
     }
   },
   watch: {
@@ -416,10 +431,7 @@ export default {
 
             // Use fresh matching orders if found, otherwise use cached data
             ordersToUse = matchingOrders.length > 0 ? matchingOrders : x.items;
-            console.log("Marker location:", markerLocation);
-            console.log("Matching fresh orders:", matchingOrders);
           }
-          console.log(">>>", ordersToUse);
           this.dialogData = ordersToUse.sort((a, b) => a.order - b.order);
           if (!this.dialogData || !Array.isArray(this.dialogData)) return [];
 
@@ -513,24 +525,6 @@ export default {
       if (newVal !== oldVal) {
         await this.clearMarkersForFilterChange();
       }
-    },
-    orders: {
-      handler(newOrders) {
-        // When orders data is updated from parent component, update local copy
-        if (newOrders && newOrders.length > 0) {
-          this.localOrders = [...newOrders]; // Create a copy of the orders
-
-          // If dialog is open and we have a current marker, update dialog with filtered data
-          if (this.dialog && this.currentMarkerKey) {
-            this.updateDialogWithFreshData(
-              this.localOrders,
-              this.currentMarkerKey
-            );
-          }
-        }
-      },
-      immediate: true, // Run immediately when component is created
-      deep: true,
     },
     orders: {
       handler(newOrders) {
@@ -832,6 +826,9 @@ export default {
       await this.getData();
     },
     afterReceiveNewPoints(newPoints) {
+      // Batch marker updates for better performance
+      const markerUpdates = [];
+
       newPoints.forEach((point) => {
         let pointKey = `p_${point.destinationLocation.coordinates[1]}_${point.destinationLocation.coordinates[0]}`;
         const pointOnMap = this.markers.get(pointKey);
@@ -841,13 +838,12 @@ export default {
         };
 
         if (!pointOnMap) {
-          // Debug: Log the status to help identify red pin issues
           // Ensure status is properly set before creating marker
           if (!point.status || point.status.trim() === "") {
             point.status = "QUEUE";
           }
 
-          const markerIcon = getMarkerIconByStatus(point.status);
+          const markerIcon = this.getCachedMarkerIcon(point.status);
 
           const end = new google.maps.Marker({
             position: latLng,
@@ -878,12 +874,20 @@ export default {
             items: [point],
             customLabelMarker,
           });
-        } else {
-          // Debug: Log when updating existing marker
 
+          // Add to batch updates
+          markerUpdates.push(() => {
+            // Any additional updates can be added here
+          });
+        } else {
           // Check if status has changed and update marker icon if needed
           if (pointOnMap.status !== point.status) {
-            const newMarkerIcon = getMarkerIconByStatus(point.status);
+            // Clear the cache for the old status to ensure fresh icon
+            this.markerIconCache.delete(pointOnMap.status);
+            this.markerIconCache.delete(point.status);
+
+            const newMarkerIcon = this.getCachedMarkerIcon(point.status);
+
             pointOnMap.marker.setIcon({
               url: newMarkerIcon,
               scaledSize: new google.maps.Size(30, 40),
@@ -896,19 +900,16 @@ export default {
           this.updateOrAddItem(pointOnMap.items, point);
 
           if (pointOnMap.customLabelMarker) {
-            // The CustomMarker's internal 'items' array has just been updated by updateOrAddItem.
-            // Now, tell the CustomMarker to re-evaluate its color based on its updated items.
-            pointOnMap.customLabelMarker.updateColor();
+            // Update the existing CustomMarker instead of recreating it
+            pointOnMap.customLabelMarker.updateItems(pointOnMap.items);
+          } else {
+            // Create new CustomMarker only if it doesn't exist
+            pointOnMap.customLabelMarker = new CustomMarker(
+              latLng,
+              pointOnMap.items,
+              this.map
+            );
           }
-          if (pointOnMap.customLabelMarker) {
-            pointOnMap.customLabelMarker.onRemove();
-            pointOnMap.customLabelMarker.remove();
-          }
-          pointOnMap.customLabelMarker = new CustomMarker(
-            latLng,
-            pointOnMap.items,
-            this.map
-          );
         }
         // Path drawing
         if (
@@ -918,6 +919,12 @@ export default {
           this.drawPathOnMap(point._id, point.status, point.driverPointHistory);
         }
       });
+
+      // Execute batch updates
+      if (markerUpdates.length > 0) {
+        this.batchUpdateMarkers(markerUpdates);
+      }
+
       setTimeout(() => {
         this.toggleOnlineMarkers(true);
         this.receivePoints = false;
@@ -937,15 +944,47 @@ export default {
   `;
     },
     updateOrAddItem(array, newItem) {
-      // پیدا کردن اندیس آیتم مورد نظر در آرایه
+      // Find the index of the item in the array
       const index = array.findIndex((item) => item._id === newItem._id);
       if (index !== -1) {
-        // اگر آیتم وجود دارد، آن را آپدیت کن
+        // If item exists, update it
         array[index] = { ...array[index], ...newItem };
       } else {
-        // اگر آیتم وجود ندارد، آن را اضافه کن
+        // If item doesn't exist, add it
         array.push(newItem);
       }
+    },
+
+    // Optimized method to batch update markers
+    batchUpdateMarkers(markerUpdates) {
+      // Use requestAnimationFrame for smooth updates
+      if (this.batchUpdateFrame) {
+        cancelAnimationFrame(this.batchUpdateFrame);
+      }
+
+      this.batchUpdateFrame = requestAnimationFrame(() => {
+        markerUpdates.forEach((update) => {
+          update();
+        });
+        this.batchUpdateFrame = null;
+      });
+    },
+
+    // Get cached marker icon for better performance
+    getCachedMarkerIcon(status) {
+      if (!this.markerIconCache.has(status)) {
+        const icon = getMarkerIconByStatus(status);
+        this.markerIconCache.set(status, icon);
+      }
+      return this.markerIconCache.get(status);
+    },
+
+    // Debounced update method for better performance
+    debouncedUpdate(callback, delay = 100) {
+      if (this.updateTimeout) {
+        clearTimeout(this.updateTimeout);
+      }
+      this.updateTimeout = setTimeout(callback, delay);
     },
     drawPathOnMap(id, status, routeCoordinates) {
       let route = this.routeOnMap.get(id);
@@ -1001,12 +1040,7 @@ export default {
 
         // Remove custom label marker if exists
         if (markerData.customLabelMarker) {
-          if (typeof markerData.customLabelMarker.onRemove === "function") {
-            markerData.customLabelMarker.onRemove();
-          }
-          if (typeof markerData.customLabelMarker.remove === "function") {
-            markerData.customLabelMarker.remove();
-          }
+          markerData.customLabelMarker.remove();
         }
       });
 
@@ -1488,27 +1522,27 @@ export default {
         let mapHasRoute = this.directions.get(routeKey);
         let infoContent = "";
 
-      //   if (driver.activeDriverOrder) {
-      //     const info = response.routes[0].legs[0];
-      //     infoContent = this.pointBoxInformation({
-      //       distance: info?.distance?.text,
-      //       duration: info?.duration?.text,
-      //       driverName: driver.activeDriverOrder.driverName,
-      //       orderId: driver?.activeDriverOrder?.orderId,
-      //       ETA: formatTime(driver?.activeDriverOrder?.expectedDeliveryTime),
-      //       address: driver?.activeDriverOrder?.address,
-      //       destination: driver?.activeDriverOrder?.destination,
-      //       status: driver?.activeDriverOrder?.status,
-      //     });
-      //   } else {
-      //     infoContent = `
-      //   <div class='rounded-xl'>
-      //     <p>Driver: ${driver.fullName}</p>
-      //     <p>Status: ${driver.isOnline ? "Online" : "Offline"}</p>
-      //     <p>No active order</p>
-      //   </div>
-      // `;
-      //   }
+        //   if (driver.activeDriverOrder) {
+        //     const info = response.routes[0].legs[0];
+        //     infoContent = this.pointBoxInformation({
+        //       distance: info?.distance?.text,
+        //       duration: info?.duration?.text,
+        //       driverName: driver.activeDriverOrder.driverName,
+        //       orderId: driver?.activeDriverOrder?.orderId,
+        //       ETA: formatTime(driver?.activeDriverOrder?.expectedDeliveryTime),
+        //       address: driver?.activeDriverOrder?.address,
+        //       destination: driver?.activeDriverOrder?.destination,
+        //       status: driver?.activeDriverOrder?.status,
+        //     });
+        //   } else {
+        //     infoContent = `
+        //   <div class='rounded-xl'>
+        //     <p>Driver: ${driver.fullName}</p>
+        //     <p>Status: ${driver.isOnline ? "Online" : "Offline"}</p>
+        //     <p>No active order</p>
+        //   </div>
+        // `;
+        //   }
 
         if (mapHasRoute) {
           // mapHasRoute.infoWindow.setContent(infoContent);
@@ -2097,6 +2131,9 @@ export default {
 
       // Reset active info window
       this.activeInfoWindow = null;
+
+      // Clear icon cache
+      this.markerIconCache.clear();
     },
     toggleOnlineMarkers(onlineIsActive, triggeredByUser = false) {
       this.showOnlineMarkers = onlineIsActive;

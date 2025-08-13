@@ -6,7 +6,11 @@
     </div>
     <div class="map-holder-1 position-relative">
       <div :id="mapId" class="map-container"></div>
-      <event-stream-driver-live-location v-if="driver" :id="driver?._id" @update="onUpdateDriverLiveLocation" />
+      <event-stream-driver-live-location
+        v-if="driver"
+        :id="driver?._id"
+        @update="onUpdateDriverLiveLocation"
+      />
       <div class="map-holder-1-info-holder-1 rounded-top-4 rounded-bottom-0">
         <div class="d-flex align-center justify-end pa-0 ma-0">
           <div class="col-6">
@@ -19,8 +23,14 @@
 </template>
 
 <script>
-import { CustomMarker, getMarkerIconByStatus, getStatusColor, greenColor, iconSelector } from '~/utils/utils';
-import { throttle } from 'lodash';
+import {
+  CustomMarker,
+  getMarkerIconByStatus,
+  getStatusColor,
+  greenColor,
+  iconSelector,
+} from "~/utils/utils";
+import { throttle } from "lodash";
 
 export default {
   props: {
@@ -61,12 +71,12 @@ export default {
         strokeColor: greenColor,
         strokeOpacity: 0.7,
         strokeWeight: 5,
-        zIndex: 1
+        zIndex: 1,
       },
       activeRouteOptions: {
         strokeOpacity: 0.8,
         strokeWeight: 5,
-        zIndex: 2
+        zIndex: 2,
       },
       driverAnimationFrame: null,
     };
@@ -76,7 +86,7 @@ export default {
       handler: throttle(function (newVal) {
         this.smoothUpdateDirections(newVal);
       }, 1000),
-      deep: true
+      deep: true,
     },
     destinations: {
       handler() {
@@ -86,16 +96,15 @@ export default {
           });
         }
       },
-      deep: true
-    }
+      deep: true,
+    },
   },
   created() {
     this.driverLocation = {
       lat: this.driver.lat,
       lng: this.driver.lng,
       bearing: this.driver.bearing,
-      isBlink: this.driver.isBlink
-
+      isBlink: this.driver.isBlink,
     };
   },
   mounted() {
@@ -107,17 +116,20 @@ export default {
         lat: NewLocation.lat,
         lng: NewLocation.lng,
         bearing: NewLocation.bearing,
-        isBlink: NewLocation.isBlink
+        isBlink: NewLocation.isBlink,
       };
     },
     loadMap() {
       this.map = new google.maps.Map(document.getElementById(this.mapId), {
-        zoom: 17,
+        zoom: 16, // Zoom in on car
         center: { lat: this.driverLocation.lat, lng: this.driverLocation.lng },
         fullscreenControl: true,
         fullscreen: true,
+        minZoom: 12, // Keep closer zoom
+        maxZoom: 18,
       });
 
+      // Add zoom control listeners
       google.maps.event.addListener(this.map, "mouseout", () => {
         this.enableBounds = true;
       });
@@ -125,18 +137,35 @@ export default {
         this.enableBounds = false;
       });
 
+             // Add zoom change listener to prevent over-zooming (but don't force zoom changes)
+       google.maps.event.addListener(this.map, "zoom_changed", () => {
+         const currentZoom = this.map.getZoom();
+         if (currentZoom > 18) {
+           this.map.setZoom(18);
+         } else if (currentZoom < 12) { // Changed from 8 to 12 to keep closer zoom
+           this.map.setZoom(12);
+         }
+       });
+
       // Initialize driver marker
       let icon = iconSelector(this.driver.status, this.driver.bearing);
-      const iconUrl = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(icon);
+      const iconUrl =
+        "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(icon);
       this.driverMarker = new google.maps.Marker({
-        position: { lat: this.driverLocation.lat, lng: this.driverLocation.lng },
+        position: {
+          lat: this.driverLocation.lat,
+          lng: this.driverLocation.lng,
+        },
         map: this.map,
         icon: iconUrl,
         zIndex: 1000,
       });
 
       this.bounds = new google.maps.LatLngBounds();
-      this.bounds.extend({ lat: this.driverLocation.lat, lng: this.driverLocation.lng });
+      this.bounds.extend({
+        lat: this.driverLocation.lat,
+        lng: this.driverLocation.lng,
+      });
 
       this.directionsService = new google.maps.DirectionsService();
       this.updateAllRoutes();
@@ -145,7 +174,10 @@ export default {
     async updateAllRoutes() {
       this.clearAllPaths();
       this.bounds = new google.maps.LatLngBounds();
-      this.bounds.extend({ lat: this.driverLocation.lat, lng: this.driverLocation.lng });
+      this.bounds.extend({
+        lat: this.driverLocation.lat,
+        lng: this.driverLocation.lng,
+      });
 
       if (this.destinations.length === 0) return;
 
@@ -160,7 +192,10 @@ export default {
         }
 
         // For delivered destinations, draw only the historical path
-        if (currentDest.status.includes("DELIVERED") && currentDest.driverPointHistory) {
+        if (
+          currentDest.status.includes("DELIVERED") &&
+          currentDest.driverPointHistory
+        ) {
           this.drawDeliveredRoute(currentDest);
           previousValidPoint = currentDest; // still update previous point
           continue; // Skip drawRoute for delivered
@@ -178,23 +213,25 @@ export default {
         previousValidPoint = currentDest;
       }
 
-      // Check if any destination has PROGRESS status and zoom to it
-      const hasProgressDestination = this.destinations.some(dest => 
-        dest.status && dest.status.includes("PROGRESS")
-      );
-      
-      if (hasProgressDestination) {
-        this.zoomToProgressDestination();
-      } else if (this.enableBounds && this.map) {
-        this.map.fitBounds(this.bounds);
-      }
+             // Only center on driver location initially, don't force zoom
+       if (this.map && this.driverLocation) {
+         this.map.setCenter({ lat: this.driverLocation.lat, lng: this.driverLocation.lng });
+         // Keep current zoom level, don't force zoom
+       }
     },
     drawDeliveredRoute(destination) {
-      if (!destination.driverPointHistory || destination.driverPointHistory.length < 2) return;
+      if (
+        !destination.driverPointHistory ||
+        destination.driverPointHistory.length < 2
+      )
+        return;
 
       // Simplify the path to remove duplicate points
       const simplifiedPath = this.simplifyPath(destination.driverPointHistory);
-      const coordinates = simplifiedPath.map(p => ({ lat: p.lat, lng: p.lng }));
+      const coordinates = simplifiedPath.map((p) => ({
+        lat: p.lat,
+        lng: p.lng,
+      }));
 
       // Draw the historical path
       const routePath = new google.maps.Polyline({
@@ -203,7 +240,7 @@ export default {
         strokeColor: this.historyRouteOptions.strokeColor,
         strokeOpacity: this.historyRouteOptions.strokeOpacity,
         strokeWeight: this.historyRouteOptions.strokeWeight,
-        zIndex: this.historyRouteOptions.zIndex
+        zIndex: this.historyRouteOptions.zIndex,
       });
 
       routePath.setMap(this.map);
@@ -264,9 +301,11 @@ export default {
         const roundedLat = parseFloat(point.lat.toFixed(precision));
         const roundedLng = parseFloat(point.lng.toFixed(precision));
 
-        if (!lastPoint ||
+        if (
+          !lastPoint ||
           roundedLat !== parseFloat(lastPoint.lat.toFixed(precision)) ||
-          roundedLng !== parseFloat(lastPoint.lng.toFixed(precision))) {
+          roundedLng !== parseFloat(lastPoint.lng.toFixed(precision))
+        ) {
           simplified.push(point);
           lastPoint = point;
         }
@@ -320,36 +359,57 @@ export default {
         const pathLength = fullPath.length;
         const firstPoint = fullPath[0];
         const lastPoint = fullPath[pathLength - 1];
-        const distanceFromOrigin = google.maps.geometry.spherical.computeDistanceBetween(
-          new google.maps.LatLng(response.request.origin.location.lat(), response.request.origin.location.lng()),
-          firstPoint
-        );
+        const distanceFromOrigin =
+          google.maps.geometry.spherical.computeDistanceBetween(
+            new google.maps.LatLng(
+              response.request.origin.location.lat(),
+              response.request.origin.location.lng()
+            ),
+            firstPoint
+          );
 
-        const distanceToDest = google.maps.geometry.spherical.computeDistanceBetween(
-          lastPoint,
-          new google.maps.LatLng(response.request.destination.location.lat(), response.request.destination.location.lng())
-        );
+        const distanceToDest =
+          google.maps.geometry.spherical.computeDistanceBetween(
+            lastPoint,
+            new google.maps.LatLng(
+              response.request.destination.location.lat(),
+              response.request.destination.location.lng()
+            )
+          );
         const walkFromOrigin = distanceFromOrigin > 1;
         const walkToDest = distanceToDest > 1;
 
         const originWalkPath = walkFromOrigin
-          ? [new google.maps.LatLng(response.request.origin.location.lat(), response.request.origin.location.lng()), firstPoint]
+          ? [
+              new google.maps.LatLng(
+                response.request.origin.location.lat(),
+                response.request.origin.location.lng()
+              ),
+              firstPoint,
+            ]
           : [];
 
         const destinationWalkPath = walkToDest
-          ? [lastPoint, new google.maps.LatLng(response.request.destination.location.lat(), response.request.destination.location.lng())]
+          ? [
+              lastPoint,
+              new google.maps.LatLng(
+                response.request.destination.location.lat(),
+                response.request.destination.location.lng()
+              ),
+            ]
           : [];
 
         // Update the main route
         existingRoute.directionsRenderer.setDirections(response);
         existingRoute.infoWindow.setContent(newContent);
         existingRoute.directionsRenderer.setOptions({
+          preserveViewport: true, // Don't change viewport automatically
           polylineOptions: {
             strokeColor: statusColor,
             strokeOpacity: this.activeRouteOptions.strokeOpacity,
             strokeWeight: this.activeRouteOptions.strokeWeight,
-            zIndex: this.activeRouteOptions.zIndex
-          }
+            zIndex: this.activeRouteOptions.zIndex,
+          },
         });
 
         // Add new walking paths if needed
@@ -359,20 +419,22 @@ export default {
             geodesic: true,
             strokeOpacity: 0,
             strokeWeight: 4,
-            icons: [{
-              icon: {
-                path: google.maps.SymbolPath.CIRCLE,
-                scale: 3,
-                fillColor: statusColor,
-                fillOpacity: 1,
-                strokeColor: statusColor,
-                strokeWeight: 1,
+            icons: [
+              {
+                icon: {
+                  path: google.maps.SymbolPath.CIRCLE,
+                  scale: 3,
+                  fillColor: statusColor,
+                  fillOpacity: 1,
+                  strokeColor: statusColor,
+                  strokeWeight: 1,
+                },
+                offset: "0",
+                repeat: "10px",
               },
-              offset: "0",
-              repeat: "10px",
-            }],
+            ],
             map: this.map,
-            zIndex: this.activeRouteOptions.zIndex
+            zIndex: this.activeRouteOptions.zIndex,
           });
         }
 
@@ -382,20 +444,22 @@ export default {
             geodesic: true,
             strokeOpacity: 0,
             strokeWeight: 4,
-            icons: [{
-              icon: {
-                path: google.maps.SymbolPath.CIRCLE,
-                scale: 3,
-                fillColor: statusColor,
-                fillOpacity: 1,
-                strokeColor: statusColor,
-                strokeWeight: 1,
+            icons: [
+              {
+                icon: {
+                  path: google.maps.SymbolPath.CIRCLE,
+                  scale: 3,
+                  fillColor: statusColor,
+                  fillOpacity: 1,
+                  strokeColor: statusColor,
+                  strokeWeight: 1,
+                },
+                offset: "0",
+                repeat: "10px",
               },
-              offset: "0",
-              repeat: "10px",
-            }],
+            ],
             map: this.map,
-            zIndex: this.activeRouteOptions.zIndex
+            zIndex: this.activeRouteOptions.zIndex,
           });
         }
       } else {
@@ -421,25 +485,33 @@ export default {
       );
 
       // Calculate distances for "walking" threshold (10m)
-      const distanceFromOrigin = google.maps.geometry.spherical.computeDistanceBetween(originLatLng, firstPoint);
-      const distanceToDest = google.maps.geometry.spherical.computeDistanceBetween(lastPoint, destLatLng);
+      const distanceFromOrigin =
+        google.maps.geometry.spherical.computeDistanceBetween(
+          originLatLng,
+          firstPoint
+        );
+      const distanceToDest =
+        google.maps.geometry.spherical.computeDistanceBetween(
+          lastPoint,
+          destLatLng
+        );
 
       const walkFromOrigin = Math.round(distanceFromOrigin) > 10;
-      const walkToDest = Math.round(distanceToDest) > 10
+      const walkToDest = Math.round(distanceToDest) > 10;
       const originWalkPath = walkFromOrigin ? [originLatLng, firstPoint] : [];
       const destinationWalkPath = walkToDest ? [lastPoint, destLatLng] : [];
 
-      // Draw driving route
-      const dr = new google.maps.DirectionsRenderer({
-        map: this.map,
-        preserveViewport: true,
-        suppressMarkers: true,
+             // Draw driving route
+       const dr = new google.maps.DirectionsRenderer({
+         map: this.map,
+         preserveViewport: true, // Don't change viewport automatically
+         suppressMarkers: true,
         polylineOptions: {
           strokeColor: statusColor,
           strokeOpacity: this.activeRouteOptions.strokeOpacity,
           strokeWeight: this.activeRouteOptions.strokeWeight,
           zIndex: this.activeRouteOptions.zIndex,
-        }
+        },
       });
       dr.setDirections(response);
 
@@ -451,18 +523,20 @@ export default {
           geodesic: true,
           strokeOpacity: 0,
           strokeWeight: 4,
-          icons: [{
-            icon: {
-              path: google.maps.SymbolPath.CIRCLE,
-              scale: 3,
-              fillColor: statusColor,
-              fillOpacity: 1,
-              strokeColor: statusColor,
-              strokeWeight: 1,
+          icons: [
+            {
+              icon: {
+                path: google.maps.SymbolPath.CIRCLE,
+                scale: 3,
+                fillColor: statusColor,
+                fillOpacity: 1,
+                strokeColor: statusColor,
+                strokeWeight: 1,
+              },
+              offset: "0",
+              repeat: "10px",
             },
-            offset: "0",
-            repeat: "10px",
-          }],
+          ],
           map: this.map,
           zIndex: this.activeRouteOptions.zIndex,
         });
@@ -476,18 +550,20 @@ export default {
           geodesic: true,
           strokeOpacity: 0,
           strokeWeight: 4,
-          icons: [{
-            icon: {
-              path: google.maps.SymbolPath.CIRCLE,
-              scale: 3,
-              fillColor: statusColor,
-              fillOpacity: 1,
-              strokeColor: statusColor,
-              strokeWeight: 1,
+          icons: [
+            {
+              icon: {
+                path: google.maps.SymbolPath.CIRCLE,
+                scale: 3,
+                fillColor: statusColor,
+                fillOpacity: 1,
+                strokeColor: statusColor,
+                strokeWeight: 1,
+              },
+              offset: "0",
+              repeat: "10px",
             },
-            offset: "0",
-            repeat: "10px",
-          }],
+          ],
           map: this.map,
           zIndex: this.activeRouteOptions.zIndex,
         });
@@ -503,9 +579,9 @@ export default {
         },
         label: {
           text: `#${locationInformation.orderId}`,
-          color: '#fff',
-          fontWeight: 'bold',
-          fontSize: '12px'
+          color: "#fff",
+          fontWeight: "bold",
+          fontSize: "12px",
         },
         zIndex: 100,
       });
@@ -518,7 +594,7 @@ export default {
         directionsRenderer: dr,
         infoWindow: infoWindow,
         walkingPolylineStart: walkingPolylineStart,
-        walkingPolylineEnd: walkingPolylineEnd
+        walkingPolylineEnd: walkingPolylineEnd,
       };
 
       // Hover behavior
@@ -526,18 +602,21 @@ export default {
         if (this.activeInfoWindow) this.activeInfoWindow.close();
         infoWindow.open(this.map, endMarker);
         this.activeInfoWindow = infoWindow;
-        this.$emit('direction-hover', locationInformation._id);
+        this.$emit("direction-hover", locationInformation._id);
       });
 
       endMarker.addListener("mouseout", () => {
         setTimeout(() => {
           const popupElement = document.querySelector(".gm-style-iw");
           const backdropOpen = document.querySelector(".backdrop");
-          if (!popupElement?.matches(":hover") && !backdropOpen?.matches(":hover")) {
+          if (
+            !popupElement?.matches(":hover") &&
+            !backdropOpen?.matches(":hover")
+          ) {
             infoWindow.close();
             this.activeInfoWindow = null;
           }
-          this.$emit('direction-hover-end', locationInformation._id);
+          this.$emit("direction-hover-end", locationInformation._id);
         }, 100);
       });
     },
@@ -571,20 +650,30 @@ export default {
     },
     smoothUpdateDirections(newLocation) {
       if (this.driverMarker) {
-        this.driverMarker.setPosition({ lat: newLocation.lat, lng: newLocation.lng });
+        this.driverMarker.setPosition({
+          lat: newLocation.lat,
+          lng: newLocation.lng,
+        });
         const icon = iconSelector(this.driver.status, newLocation.bearing);
-        const iconUrl = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(icon);
+        const iconUrl =
+          "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(icon);
         this.driverMarker.setIcon(iconUrl);
         const isBlink = newLocation?.isBlink === true;
         if (isBlink) {
           this.clearDriverBlinking(); // Optional: Stop previous animation
-          this.driverAnimationFrame = this.startSmoothBlinking({ marker: this.driverMarker });
+          this.driverAnimationFrame = this.startSmoothBlinking({
+            marker: this.driverMarker,
+          });
         } else {
           this.clearDriverBlinking();
         }
-
       }
 
+             // Only center on driver location, don't change zoom
+       if (this.map && newLocation) {
+         this.map.setCenter({ lat: newLocation.lat, lng: newLocation.lng });
+         // Don't change zoom level - let user control it
+       }
 
       if (this.destinations.length > 0) {
         const firstDestination = this.destinations[0];
@@ -593,17 +682,6 @@ export default {
           { lat: firstDestination.lat, lng: firstDestination.lng },
           firstDestination
         );
-      }
-
-      // Check if any destination has PROGRESS status and zoom to it
-      const hasProgressDestination = this.destinations.some(dest => 
-        dest.status && dest.status.includes("PROGRESS")
-      );
-      
-      if (hasProgressDestination) {
-        this.zoomToProgressDestination();
-      } else {
-        this.updateBounds(newLocation);
       }
     },
     updateSingleRoute(origin, destination, locationInformation) {
@@ -624,36 +702,51 @@ export default {
       if (this.bounds) {
         this.bounds = new google.maps.LatLngBounds();
         this.bounds.extend({ lat: newLocation.lat, lng: newLocation.lng });
-        this.destinations.forEach(dest => {
+        this.destinations.forEach((dest) => {
           this.bounds.extend({ lat: dest.lat, lng: dest.lng });
         });
-        if (this.enableBounds && this.map) {
-          this.map.fitBounds(this.bounds);
-        }
+        
+                 // Don't automatically fit bounds - let user control the view
+         // if (this.enableBounds && this.map && this.bounds && !this.bounds.isEmpty()) {
+         //   this.map.fitBounds(this.bounds, {
+         //     padding: { top: 60, right: 60, bottom: 60, left: 60 },
+         //     maxZoom: 16
+         //   });
+         // }
       }
     },
-    
+
     zoomToProgressDestination() {
       if (!this.map || !this.driverLocation) return;
-      
+
       // Find the first destination with PROGRESS status
-      const progressDestination = this.destinations.find(dest => 
-        dest.status && dest.status.includes("PROGRESS")
+      const progressDestination = this.destinations.find(
+        (dest) => dest.status && dest.status.includes("PROGRESS")
       );
-      
+
       if (progressDestination) {
+        // Calculate optimal zoom based on distance
+        const optimalZoom = this.setOptimalZoom(this.driverLocation, progressDestination);
+        
         // Create bounds to include driver and the progress destination
         const bounds = new google.maps.LatLngBounds();
-        bounds.extend({ lat: this.driverLocation.lat, lng: this.driverLocation.lng });
-        bounds.extend({ lat: progressDestination.lat, lng: progressDestination.lng });
-        
-        // Fit bounds with some padding
+        bounds.extend({
+          lat: this.driverLocation.lat,
+          lng: this.driverLocation.lng,
+        });
+        bounds.extend({
+          lat: progressDestination.lat,
+          lng: progressDestination.lng,
+        });
+
+        // Fit bounds with controlled padding and optimal zoom
         this.map.fitBounds(bounds, {
-          padding: { top: 50, right: 50, bottom: 50, left: 50 }
+          padding: { top: 80, right: 80, bottom: 80, left: 80 },
+          maxZoom: optimalZoom // Use calculated optimal zoom
         });
       }
     },
-    
+
     clearAllPaths() {
       return new Promise((resolve) => {
         // Clear all polylines and markers
@@ -665,7 +758,7 @@ export default {
         this.routeOnMap.clear();
 
         // Clear directions renderers and walking paths
-        Object.values(this.routes).forEach(route => {
+        Object.values(this.routes).forEach((route) => {
           if (route.directionsRenderer) {
             route.directionsRenderer.setMap(null);
           }
@@ -682,7 +775,37 @@ export default {
         this.routes = {};
         resolve(true);
       });
-    }
-  }
+    },
+
+    // Method to set optimal zoom level based on distance
+    setOptimalZoom(origin, destination) {
+      if (!this.map || !origin || !destination) return;
+
+      const distance = google.maps.geometry.spherical.computeDistanceBetween(
+        new google.maps.LatLng(origin.lat, origin.lng),
+        new google.maps.LatLng(destination.lat, destination.lng)
+      );
+
+      // Set zoom level based on distance
+      let optimalZoom = 12; // Default zoom
+      
+      if (distance < 1000) { // Less than 1km
+        optimalZoom = 15;
+      } else if (distance < 5000) { // Less than 5km
+        optimalZoom = 14;
+      } else if (distance < 20000) { // Less than 20km
+        optimalZoom = 13;
+      } else if (distance < 50000) { // Less than 50km
+        optimalZoom = 12;
+      } else { // More than 50km
+        optimalZoom = 11;
+      }
+
+      // Ensure zoom is within bounds
+      optimalZoom = Math.max(8, Math.min(18, optimalZoom));
+      
+      return optimalZoom;
+    },
+  },
 };
 </script>

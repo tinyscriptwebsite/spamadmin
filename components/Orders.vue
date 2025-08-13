@@ -257,7 +257,7 @@ export default {
     getData() {
       this.loading = true;
       this.$axios({
-        url: `/api/v1/order${this.defaultQuery}&orderSequence=true`,
+        url: `/api/v1/order${this.defaultQuery}&orderSequence=true&deleted=false`,
         method: "get",
       })
         .then((response) => {

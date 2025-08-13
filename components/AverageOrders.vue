@@ -98,7 +98,7 @@ export default {
       this.series = [];
       this.options.xaxis.categories = [];
       this.$axios({
-        url: `/api/v1/order/average-orders?createdAt[gte]=${this.date.start}&createdAt[lte]=${this.date.end}${this.defaultQuery}`,
+        url: `/api/v1/order/average-orders?deleted=false&createdAt[gte]=${this.date.start}&createdAt[lte]=${this.date.end}${this.defaultQuery}`,
         method: "get",
       })
         .then((response) => {

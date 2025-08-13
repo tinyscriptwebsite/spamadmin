@@ -53,7 +53,7 @@ export default {
       if (!this.selectedDate.start || !this.selectedDate.end) {
         return "No date selected";
       }
-      return `/api/v1/order?createdAt[gte]=${this.selectedDate.start}&createdAt[lte]=${this.selectedDate.end}`;
+      return `/api/v1/order?deleted=false&createdAt[gte]=${this.selectedDate.start}&createdAt[lte]=${this.selectedDate.end}`;
     }
   },
   methods: {

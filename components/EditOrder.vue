@@ -530,7 +530,7 @@ export default {
         province: order?.client?.province || "",
       };
       // Set the driver object if it exists
-      this.driver = order?.driver || undefined;
+      this.driver = order?.driver?._id || undefined;
 
       this.unpaidCollection = order.unpaidCollection || 0;
       this.payingCollection = order.payingCollection || 0;

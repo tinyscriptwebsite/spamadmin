@@ -86,7 +86,6 @@ export default {
         } else if (data.message) this.$root.Notification.error(data.message);
       } catch (e) {
         if (e?.response?.data?.message) {
-          // console.log("e", e);
           this.$root.Notification.error(e?.response?.data?.message);
         } else {
           this.$root.Notification.error(

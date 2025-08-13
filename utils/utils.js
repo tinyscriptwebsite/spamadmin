@@ -323,7 +323,8 @@ export const iconSelector = (status, bearing) => {
                   d="M8.1411 28.0842C8.12542 26.5401 8.10629 24.7832 8.08458 23.1473C7.66466 22.9835 7.23549 22.833 6.80762 22.6812C6.865 24.6519 7.07152 26.5185 7.3077 28.0844H8.1411V28.0842Z"
                   fill="#45474A" />
                 <path
-                  d="M7.37988 28.5437C7.75919 30.9124 8.18255 32.4843 8.18255 32.4843C8.18255 32.4843 8.1688 30.7781 8.14645 28.5146C7.89114 28.5278 7.63562 28.5372 7.37988 28.5437Z" fill="#45474A" />
+                  d="M7.37988 28.5437C7.75919 30.9124 8.18255 32.4843 8.18255 32.4843C8.18255 32.4843 8.1688 30.7781 8.14645 28.5146C7.89114 28.5278 7.63562 28.5372 7.37988 28.5437Z"
+                  fill="#45474A" />
                 <path d="M8.07648 22.5001C8.04575 20.2748 8.01094 18.3723 7.97612 17.6986C7.87318 15.702 7.15239 12.188 7.15239 12.188C7.15239 12.188 6.79199 15.8988 6.79199 21.6119C6.79199 21.6199 6.79199 21.6279 6.79199 21.6359C7.20354 21.9382 7.63335 22.2254 8.07648 22.5001Z" fill="#45474A" />
                 <path d="M21.8584 28.0842C21.8741 26.5401 21.8932 24.7832 21.9149 23.1473C22.3348 22.9835 22.764 22.833 23.1919 22.6812C23.1345 24.6519 22.928 26.5185 22.6918 28.0844H21.8584V28.0842Z" fill="#45474A" />
                 <path d="M22.6201 28.5437C22.2407 30.9124 21.8174 32.4843 21.8174 32.4843C21.8174 32.4843 21.8311 30.7781 21.8537 28.5146C22.1088 28.5278 22.3643 28.5372 22.6201 28.5437Z" fill="#45474A" />
@@ -451,18 +452,10 @@ export const iconSelector = (status, bearing) => {
                 <path
                   d="M7.37988 28.5437C7.75919 30.9124 8.18255 32.4843 8.18255 32.4843C8.18255 32.4843 8.1688 30.7781 8.14645 28.5146C7.89114 28.5278 7.63562 28.5372 7.37988 28.5437Z"
                   fill="#45474A" />
-                <path
-                  d="M8.07648 22.5001C8.04575 20.2748 8.01094 18.3723 7.97612 17.6986C7.87318 15.702 7.15239 12.188 7.15239 12.188C7.15239 12.188 6.79199 15.8988 6.79199 21.6119C6.79199 21.6199 6.79199 21.6279 6.79199 21.6359C7.20354 21.9382 7.63335 22.2254 8.07648 22.5001Z"
-                  fill="#45474A" />
-                <path
-                  d="M21.8584 28.0842C21.8741 26.5401 21.8932 24.7832 21.9149 23.1473C22.3348 22.9835 22.764 22.833 23.1919 22.6812C23.1345 24.6519 22.928 26.5185 22.6918 28.0844H21.8584V28.0842Z"
-                  fill="#45474A" />
-                <path
-                  d="M22.6201 28.5437C22.2407 30.9124 21.8174 32.4843 21.8174 32.4843C21.8174 32.4843 21.8311 30.7781 21.8537 28.5146C22.1088 28.5278 22.3643 28.5372 22.6201 28.5437Z"
-                  fill="#45474A" />
-                <path
-                  d="M21.9238 22.5001C21.9546 20.2748 21.9894 18.3723 22.0242 17.6986C22.1271 15.702 22.8479 12.188 22.8479 12.188C22.8479 12.188 23.2083 15.8988 23.2083 21.6119C23.2083 21.6199 23.2083 21.6279 23.2083 21.6359C22.7968 21.9382 22.367 22.2254 21.9238 22.5001Z"
-                  fill="#45474A" />
+                <path d="M8.07648 22.5001C8.04575 20.2748 8.01094 18.3723 7.97612 17.6986C7.87318 15.702 7.15239 12.188 7.15239 12.188C7.15239 12.188 6.79199 15.8988 6.79199 21.6119C6.79199 21.6199 6.79199 21.6279 6.79199 21.6359C7.20354 21.9382 7.63335 22.2254 8.07648 22.5001Z" fill="#45474A" />
+                <path d="M21.8584 28.0842C21.8741 26.5401 21.8932 24.7832 21.9149 23.1473C22.3348 22.9835 22.764 22.833 23.1919 22.6812C23.1345 24.6519 22.928 26.5185 22.6918 28.0844H21.8584V28.0842Z" fill="#45474A" />
+                <path d="M22.6201 28.5437C22.2407 30.9124 21.8174 32.4843 21.8174 32.4843C21.8174 32.4843 21.8311 30.7781 21.8537 28.5146C22.1088 28.5278 22.3643 28.5372 22.6201 28.5437Z" fill="#45474A" />
+                <path d="M21.9238 22.5001C21.9546 20.2748 21.9894 18.3723 22.0242 17.6986C22.1271 15.702 22.8479 12.188 22.8479 12.188C22.8479 12.188 23.2083 15.8988 23.2083 21.6119C23.2083 21.6199 23.2083 21.6279 23.2083 21.6359C22.7968 21.9382 22.367 22.2254 21.9238 22.5001Z" fill="#45474A" />
               </g>
 </svg> `;
 };
@@ -487,15 +480,9 @@ export const getMarkerIconByStatus = (status) => {
     status.includes("RESCHEDULE")
   ) {
     fillColor = blueColor;
-  } else {
   }
-
-//   const svg = `<svg width="14" height="21" viewBox="0 0 14 21" fill="${}" xmlns="http://www.w3.org/2000/svg">
-// <path d="M6.98926 0.5C8.58906 0.5 10.1533 1.18967 11.3594 2.43555L11.5957 2.69238C12.7219 3.97528 13.303 5.40229 13.457 6.88379C13.5916 8.17365 13.4 9.48086 12.9893 10.7412L12.7998 11.2783C12.2658 12.6949 10.9757 14.9161 9.79395 16.8154C9.20777 17.7576 8.65558 18.6088 8.25 19.2246C8.04728 19.5324 7.88081 19.7815 7.76562 19.9531C7.71171 20.0335 7.66887 20.0969 7.63867 20.1416C7.62934 20.1479 7.61925 20.1548 7.6084 20.1621C7.54354 20.2055 7.45491 20.263 7.35938 20.3193C7.26243 20.3764 7.16657 20.4274 7.08496 20.4629C7.04328 20.481 7.01542 20.4903 7 20.4951C6.98458 20.4903 6.95672 20.481 6.91504 20.4629C6.83343 20.4274 6.73757 20.3764 6.64062 20.3193C6.54509 20.263 6.45646 20.2055 6.3916 20.1621C6.3753 20.1512 6.36044 20.1415 6.34766 20.1328C4.53345 17.8372 2.2772 14.1344 1.19922 11.2783C0.695713 9.94382 0.424487 8.5453 0.518555 7.16016L0.541992 6.88281C0.686406 5.49481 1.20655 4.15477 2.19922 2.93457L2.40332 2.69238C3.64422 1.28126 5.28376 0.500003 6.98926 0.5Z" fill="black" stroke="black"/>
-// </svg>
-
-// `;
-    const svg = `<svg width="14" height="21" viewBox="0 0 14 21" fill="${fillColor}" xmlns="http://www.w3.org/2000/svg">
+  // Optimized SVG generation with proper encoding
+  const svg = `<svg width="14" height="21" viewBox="0 0 14 21" xmlns="http://www.w3.org/2000/svg">
   <path d="M2.0278 2.3626C3.35325 0.855194 5.1249 -9.69174e-06 6.9893 0C8.85254 0 10.6517 0.856725 11.9719 2.3626C13.1674 3.72444 13.7902 5.24893 13.9548 6.8322C14.1185 8.40176 13.8258 9.97719 13.2675 11.4546C12.1594 14.3939 7.5 20 7.5 20C7.5 20 7.30278 20.5 7 20.5C6.69722 20.5 6.5 20 6.5 20C4.65376 17.678 1.84029 14.3929 0.731333 11.4546C0.173887 9.97719 -0.117988 8.40176 0.0449187 6.83122C0.209522 5.24893 0.832301 3.72542 2.0278 2.3626Z" fill="${fillColor}"/>
   </svg>`;
 
@@ -506,10 +493,11 @@ export class CustomMarker extends google.maps.OverlayView {
   constructor(position, items, map) {
     super();
     this.position = position;
-    this.items = items;
+    this.items = items || [];
     this.map = map;
     this.div = null;
-    this.totalspan = null; // Initialize totalspan
+    this.totalspan = null;
+    this.childSpans = []; // Track child spans for cleanup
     this.setMap(map);
   }
 
@@ -517,14 +505,22 @@ export class CustomMarker extends google.maps.OverlayView {
     this.div = document.createElement("div");
     this.div.className = "circular-label-cluster";
 
-    // Create center circle with total count
-    this.totalspan = document.createElement("div"); // Assign to this.totalspan
+    // Create center circle with total count or order ID
+    this.totalspan = document.createElement("div");
     const p = document.createElement("p");
-    p.innerText = this.items.length;
+
+    // If there's only one item, show the order ID, otherwise show the count
+    if (this.items.length === 1) {
+      const item = this.items[0];
+      const orderId = item.orderId || item._id || item.order || "1";
+      p.innerText = `#${orderId}`;
+    } else {
+      p.innerText = this.items.length;
+    }
+
     p.style.color = "white";
-    p.style.margin = "0"; // prevent default margin
-    p.style.fontWeight = "bold";
-    p.style.fontSize = "1rem";
+    p.style.margin = "0";
+    p.style.fontSize = "11px";
 
     this.totalspan.style.display = "flex";
     this.totalspan.style.justifyContent = "center";
@@ -536,74 +532,150 @@ export class CustomMarker extends google.maps.OverlayView {
     this.totalspan.style.width = "30px";
     this.totalspan.style.height = "32px";
     this.totalspan.style.backgroundColor = getStatusColor(
-      this.items.length
-        ? this.items[this.items.length - 1].status
-        : this.items.status
+      this.items.length > 0 ? this.items[this.items.length - 1].status : "QUEUE"
     );
-    // Create pin shape using clip-path
     this.totalspan.style.borderRadius = "50%";
 
     this.totalspan.appendChild(p);
     this.div.appendChild(this.totalspan);
-    const radius = 34; // Customize as needed
-    const count = this.items.length;
-    const angleStep = (2 * Math.PI) / count;
-    if (count > 1) {
+
+    // Only create child spans if there are multiple items
+    if (this.items.length > 1) {
+      const radius = 34;
+      const angleStep = (2 * Math.PI) / this.items.length;
+
       this.items.forEach((item, i) => {
         const angle = i * angleStep;
         const x = Math.cos(angle) * radius;
         const y = Math.sin(angle) * radius;
         const span = document.createElement("span");
         span.className = "label-circle";
-        span.innerText = `#${item.orderId}`;
+        span.innerText = `#${item.orderId || item._id || i + 1}`;
 
-        // Absolute position from center of parent container
         span.style.position = "absolute";
         span.style.left = `${60 + x}px`;
-        span.style.backgroundColor = getStatusColor(item.status);
+        span.style.backgroundColor = getStatusColor(item.status || "QUEUE");
         span.style.top = `${60 + y}px`;
 
         this.div.appendChild(span);
+        this.childSpans.push(span); // Track for cleanup
       });
+    }
 
-      const panes = this.getPanes();
+    const panes = this.getPanes();
+    if (panes && panes.overlayMouseTarget) {
       panes.overlayMouseTarget.appendChild(this.div);
     }
   }
 
-  // New method to update the color
+  // Optimized method to update the color
   updateColor() {
     if (this.totalspan && this.items) {
-      // Ensure totalspan and items exist
       const newColor = getStatusColor(
-        this.items.length
+        this.items.length > 0
           ? this.items[this.items.length - 1].status
-          : this.items.status
+          : "QUEUE"
       );
       this.totalspan.style.backgroundColor = newColor;
     }
   }
 
+  // Method to update items and refresh the marker
+  updateItems(newItems) {
+    this.items = newItems || [];
+
+    // Update center circle count or order ID
+    if (this.totalspan) {
+      const p = this.totalspan.querySelector("p");
+      if (p) {
+        // If there's only one item, show the order ID, otherwise show the count
+        if (this.items.length === 1) {
+          const item = this.items[0];
+          const orderId = item.orderId || item._id || item.order || "1";
+          p.innerText = `#${orderId}`;
+        } else {
+          p.innerText = this.items.length;
+        }
+      }
+    }
+
+    // Update color
+    this.updateColor();
+
+    // Update child spans if needed
+    this.updateChildSpans();
+  }
+
+  // Helper method to update child spans
+  updateChildSpans() {
+    // Remove existing child spans
+    this.childSpans.forEach((span) => {
+      if (span && span.parentNode) {
+        span.parentNode.removeChild(span);
+      }
+    });
+    this.childSpans = [];
+
+    // Create new child spans if there are multiple items
+    if (this.items.length > 1 && this.div) {
+      const radius = 34;
+      const angleStep = (2 * Math.PI) / this.items.length;
+
+      this.items.forEach((item, i) => {
+        const angle = i * angleStep;
+        const x = Math.cos(angle) * radius;
+        const y = Math.sin(angle) * radius;
+        const span = document.createElement("span");
+        span.className = "label-circle";
+        span.innerText = `#${item.orderId || item._id || i + 1}`;
+
+        span.style.position = "absolute";
+        span.style.left = `${60 + x}px`;
+        span.style.backgroundColor = getStatusColor(item.status || "QUEUE");
+        span.style.top = `${60 + y}px`;
+
+        this.div.appendChild(span);
+        this.childSpans.push(span);
+      });
+    }
+  }
+
   draw() {
+    if (!this.div) return;
+
     const projection = this.getProjection();
+    if (!projection) return;
+
     const point = projection.fromLatLngToDivPixel(
       new google.maps.LatLng(this.position.lat, this.position.lng)
     );
-    if (this.div && point) {
+
+    if (point) {
       this.div.style.left = `${point.x}px`;
       this.div.style.top = `${point.y}px`;
     }
   }
 
   onRemove() {
-    if (this.div) {
-      this.div.remove();
-      this.div = null;
-      this.setMap(null); // This will trigger onRemove()
+    // Clean up child spans
+    this.childSpans.forEach((span) => {
+      if (span && span.parentNode) {
+        span.parentNode.removeChild(span);
+      }
+    });
+    this.childSpans = [];
+
+    // Remove main div
+    if (this.div && this.div.parentNode) {
+      this.div.parentNode.removeChild(this.div);
     }
+
+    this.div = null;
+    this.totalspan = null;
   }
+
   remove() {
-    this.setMap(null); // This will trigger onRemove()
+    this.setMap(null);
   }
 }
 
