@@ -19,7 +19,6 @@
 </template>
 
 <script>
-import { mdiEyeOffOutline, mdiEyeOutline } from "@mdi/js";
 export default {
   layout: "sing",
   head: {
@@ -32,8 +31,6 @@ export default {
   },
   data() {
     return {
-      mdiEyeOffOutline,
-      mdiEyeOutline,
       valid: false,
       userName: "",
       password: "",

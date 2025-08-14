@@ -156,12 +156,12 @@
 </template>
 
 <script>
-import AddInventory from "~/components/AddInventory.vue";
-import InventoryReport from "~/components/InventoryReport.vue";
-import ProductSummery from "~/components/ProductSummery.vue";
-
 export default {
-  components: { AddInventory, InventoryReport },
+  components: {
+    AddInventory: () => import("~/components/AddInventory.vue"),
+    InventoryReport: () => import("~/components/InventoryReport.vue"),
+    ProductSummery: () => import("~/components/ProductSummery.vue")
+  },
   layout: "dashboard",
   beforeCreate() {
     this.$store.commit("page/updateTitle", "Inventory / Product Summary");

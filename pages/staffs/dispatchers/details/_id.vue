@@ -4158,9 +4158,11 @@
 </template>
 
 <script>
-import DatepickerComponent from "~/components/DatepickerComponent.vue";
 export default {
-  components: { DatepickerComponent },
+  components: {
+    DatepickerComponent: () => import("~/components/DatepickerComponent.vue")
+  },
+
   layout: "dashboard",
   beforeCreate() {
     this.$store.commit("page/updateTitle", "Staff / Dispatchers / Dispatcher Details");

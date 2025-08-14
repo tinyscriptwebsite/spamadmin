@@ -272,12 +272,11 @@ LazyHydrate
 import LazyHydrate from "vue-lazy-hydration";
 import moment from "moment";
 import { getPriority } from "~/utils/utils";
-import EventCompiler from "~/components/EventCompiler.vue";
-
 export default {
   layout: "dashboard",
   components: {
     LazyHydrate,
+    EventCompiler: () => import("~/components/EventCompiler.vue"),
     DeliveriesMapSearchbar: () =>
       import("~/components/DeliveriesMapSearchbar.vue"),
     DatePickerMap: () => import("~/components/DatePickerMap.vue"),

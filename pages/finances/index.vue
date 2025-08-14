@@ -295,11 +295,11 @@
 
 <script>
 import { ref } from 'vue';
-import Timeline2 from '~/components/Timeline2.vue';
-import { calculateGrowth, deliveredStatuses, filterByStatuse, formatWeight, groupArrayByDate, growthColor, productName } from '~/utils/utils';
-
 export default {
-  components: { Timeline2 },
+  components: {
+    Timeline2: () => import('~/components/Timeline2.vue')
+  },
+
   setup() {
     const timelineRef = ref(null)
     const timelineTitle = ref('')

@@ -20,6 +20,13 @@ export default {
     color: "blue",
     background: "#101010",
   },
+  loading: {
+    color: '#3B8070',
+    height: '2px',
+    continuous: true,
+    duration: 2000,
+    throttle: 200
+  },
   // Global page headers: https://go.nuxtjs.dev/config-head
   head: {
     titleTemplate: `${_APP_NAME} - %s`,
@@ -118,7 +125,16 @@ export default {
     "~/assets/css/style.css",
   ],
   // Auto import components: https://go.nuxtjs.dev/config-components
-  components: true,
+  components: {
+    dirs: [
+      '~/components',
+      {
+        path: '~/components',
+        pattern: '**/*.vue',
+        ignore: ['**/index.vue']
+      }
+    ]
+  },
 
   // Modules for dev and build (recommended): https://go.nuxtjs.dev/config-modules
   buildModules: [
@@ -271,5 +287,25 @@ export default {
         type: "javascript/auto",
       });
     },
+    // Lazy loading optimization
+    optimization: {
+      splitChunks: {
+        chunks: 'all',
+        cacheGroups: {
+          vendor: {
+            test: /[\\/]node_modules[\\/]/,
+            name: 'vendors',
+            chunks: 'all',
+            priority: 10
+          },
+          common: {
+            name: 'common',
+            minChunks: 2,
+            chunks: 'all',
+            priority: 5
+          }
+        }
+      }
+    }
   },
 };

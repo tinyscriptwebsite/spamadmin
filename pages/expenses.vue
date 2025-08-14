@@ -85,9 +85,10 @@
 </template>
 
 <script>
-import AddInventory from "~/components/AddInventory.vue";
 export default {
-  components: { AddInventory },
+  components: {
+    AddInventory: () => import("~/components/AddInventory.vue")
+  },
   layout: "dashboard",
   beforeCreate() {
     this.$store.commit("page/updateTitle", "Inventory / History");
