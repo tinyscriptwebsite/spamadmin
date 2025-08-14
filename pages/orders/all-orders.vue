@@ -488,9 +488,10 @@
 import { calculateGrowth, cancelledStatuses, deliveredStatuses, filterByStatuse, formatWeight, productName, groupArrayByDate, growthColor, inProgressStatuses, pendingStatuses, sumByKey, formatTime, getPriority } from '~/utils/utils';
 import { EOrderStatus } from "~/utils/tyeps";
 import moment from 'moment';
-import AllComplaints from '~/components/AllComplaints.vue';
-
 export default {
+  components: {
+    AllComplaints: () => import('~/components/AllComplaints.vue')
+  },
   layout: "dashboard",
   beforeCreate() {
     this.$store.commit("page/updateTitle", "Orders / All Orders");

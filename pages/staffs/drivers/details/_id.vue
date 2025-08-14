@@ -478,15 +478,14 @@
 <script>
 import moment from "moment";
 import { ref } from "vue";
-import NotifyDriver from "~/components/NotifyDriver.vue";
-import ReusableAnalytics from "~/components/ReusableAnalytics.vue";
-import Timeline2 from "~/components/Timeline2.vue";
-import UnSuspension from "~/components/UnSuspension.vue";
-import { EOrderStatus } from "~/utils/tyeps";
-import { calculateGrowth, cancelledStatuses, deliveredStatuses, filterByStatuse, fixed4Quantity, groupArrayByDate, growthColor, inProgressStatuses, pendingStatuses, sumByKey, productName, formatWeight } from "~/utils/utils";
-
 export default {
-  components: { Timeline2 },
+  components: {
+    NotifyDriver: () => import("~/components/NotifyDriver.vue"),
+    ReusableAnalytics: () => import("~/components/ReusableAnalytics.vue"),
+    Timeline2: () => import("~/components/Timeline2.vue"),
+    UnSuspension: () => import("~/components/UnSuspension.vue")
+  },
+
   setup() {
     const timelineRef = ref(null)
     const timelineTitle = ref('')

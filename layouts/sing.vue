@@ -9,10 +9,11 @@
 
 <script>
 import { Network } from "@capacitor/network";
-import Notification from "../components/Notification.vue";
 export default {
   name: "SingLayout",
-  components: { Notification },
+  components: {
+    Notification: () => import("~/components/Notification.vue")
+  },
   async mounted() {
     this.$root.Notification = this.$refs.Notification;
   },

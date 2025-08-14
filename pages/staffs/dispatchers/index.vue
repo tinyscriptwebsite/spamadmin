@@ -209,13 +209,13 @@
 
 <script>
 import { ref } from "vue";
-import DeleteClient from "~/components/DeleteClient.vue";
-import DeleteDispatcher from "~/components/DeleteDispatcher.vue";
-import Timeline2 from "~/components/Timeline2.vue";
-import { calculateGrowth, deliveredStatuses, filterByStatuse, formatWeight, groupArrayByDate, growthColor, productName } from "~/utils/utils";
-
 export default {
-  components: { DeleteClient, DeleteDispatcher, Timeline2 },
+  components: {
+    DeleteClient: () => import("~/components/DeleteClient.vue"),
+    DeleteDispatcher: () => import("~/components/DeleteDispatcher.vue"),
+    Timeline2: () => import("~/components/Timeline2.vue")
+  },
+
   setup() {
     const timelineRef = ref(null)
     const timelineTitle = ref('')

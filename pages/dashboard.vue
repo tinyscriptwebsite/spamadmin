@@ -92,10 +92,11 @@
 </template>
 
 <script>
-import InventoryHealth from '~/components/InventoryHealth.vue';
-
 export default {
   layout: "dashboard",
+  components: {
+    InventoryHealth: () => import('~/components/InventoryHealth.vue')
+  },
 
   beforeCreate() {
     this.$store.commit("page/updateTitle", "Dashboard");

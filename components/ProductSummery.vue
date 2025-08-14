@@ -128,12 +128,13 @@
 </template>
 
 <script>
-import InventoryReport from "~/components/InventoryReport.vue";
 import { calculateGrowth, fixed4Quantity, fixedQuantity, formatWeight, groupArrayByDate, growthColor } from "~/utils/utils";
 import moment from "moment";
 
 export default {
-    components: { InventoryReport },
+    components: {
+        InventoryReport: () => import("~/components/InventoryReport.vue")
+    },
     props: {
         date: {
             type: Object,

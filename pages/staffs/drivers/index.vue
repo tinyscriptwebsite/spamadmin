@@ -249,15 +249,14 @@
 
 <script>
 import { ref } from 'vue';
-import ReusableAnalytics from '~/components/ReusableAnalytics.vue';
-import TabsTimeline from '~/components/TabsTimeline.vue';
-import Timeline from '~/components/Timeline.vue';
-import Timeline2 from '~/components/Timeline2.vue';
-import { EOrderStatus } from '~/utils/tyeps';
-import { calculateGrowth, deliveredStatuses, filterByStatuse, productName, groupArrayByDate, growthColor, formatWeight } from '~/utils/utils';
-
 export default {
-  components: { Timeline2 },
+  components: {
+    ReusableAnalytics: () => import('~/components/ReusableAnalytics.vue'),
+    TabsTimeline: () => import('~/components/TabsTimeline.vue'),
+    Timeline: () => import('~/components/Timeline.vue'),
+    Timeline2: () => import('~/components/Timeline2.vue')
+  },
+
   setup() {
     const timelineRef = ref(null)
     const timelineTitle = ref('')

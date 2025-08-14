@@ -33,12 +33,10 @@
 </template>
 
 <script>
-import DatePickerMap from '~/components/DatePickerMap.vue';
-
 export default {
   name: 'DateFilterTest',
   components: {
-    DatePickerMap
+    DatePickerMap: () => import('~/components/DatePickerMap.vue')
   },
   data() {
     return {
