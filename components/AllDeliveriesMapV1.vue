@@ -888,11 +888,14 @@ export default {
 
             const newMarkerIcon = this.getCachedMarkerIcon(point.status);
 
-            pointOnMap.marker.setIcon({
-              url: newMarkerIcon,
-              scaledSize: new google.maps.Size(30, 40),
-            });
-            pointOnMap.status = point.status; // Update the stored status
+            // Ensure the marker has an icon to prevent default red pin
+            if (pointOnMap.marker) {
+              pointOnMap.marker.setIcon({
+                url: newMarkerIcon,
+                scaledSize: new google.maps.Size(30, 40),
+              });
+              pointOnMap.status = point.status; // Update the stored status
+            }
           }
 
           // Always update the items array for the CustomMarker (if it's a cluster)
@@ -986,6 +989,12 @@ export default {
       }
       this.updateTimeout = setTimeout(callback, delay);
     },
+
+
+
+
+
+
     drawPathOnMap(id, status, routeCoordinates) {
       let route = this.routeOnMap.get(id);
       if (route) return;
@@ -1081,6 +1090,8 @@ export default {
           direction.infoWindow.close();
         }
       });
+
+
 
       // Clear previewsDirections if it exists (declared but not used in current code)
       if (this.previewsDirections) {
@@ -1630,13 +1641,22 @@ export default {
         if (destinationMarkerInfo) {
           end = destinationMarkerInfo.marker;
         } else {
+          // Fix: Add proper icon to prevent default red pin
+          const markerIcon = this.getCachedMarkerIcon(driver.activeDriverOrder?.status || "QUEUE");
+          
           end = new google.maps.Marker({
             position: destination,
             map: this.map,
+            icon: {
+              url: markerIcon,
+              scaledSize: new google.maps.Size(30, 40),
+            },
             label: {
               text: `${driver.activeDriverOrder?.orderId} `,
               color: this.whiteColor,
+              fontSize: driver.activeDriverOrder?.orderId > 100 ? "9px" : "11px",
             },
+            zIndex: 999, // Ensure proper layering
           });
         }
 
@@ -1648,6 +1668,8 @@ export default {
           marker: end,
           // infoWindow,
         });
+
+
 
         // Hover window
         end.addListener("click", () => {

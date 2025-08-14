@@ -719,7 +719,7 @@ export default {
         clientDocument: this.client,
         payingCollection: this.payingCollection,
       };
-      if (this.driver) body.driver = this.driver;
+      if (this.driver) body.driver = this.driver._id;
       if (this.clientId) body.client = this.clientId;
       this.$axios({
         url: `/api/v1/order/${this.orderData._id}`,
