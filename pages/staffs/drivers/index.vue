@@ -249,6 +249,7 @@
 
 <script>
 import { ref } from 'vue';
+import { EOrderStatus } from '~/utils/tyeps';
 import { calculateGrowth, deliveredStatuses, filterByStatuse, formatWeight, groupArrayByDate, growthColor } from '~/utils/utils';
 export default {
   components: {

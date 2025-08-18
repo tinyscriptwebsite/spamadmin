@@ -136,7 +136,7 @@
                   </td>
                   <td>{{ productName(item.product) }}</td>
                   <td class="dt-type-numeric">${{ item.orderAmount }}</td>
-                  <td>{{ item.orderQuantity }}gm</td>
+                  <td>{{ formatWeight(item.orderQuantity) }}</td>
                   <td>
                     {{ new Date(item.createdAt).toDateString() }} <br />
                     {{ $timeAgo.format(new Date(item.createdAt)) }}
@@ -173,7 +173,7 @@
               <div class="col-3">
                 <div class="card shadow-none border-light-2 py-2 px-3">
                   <p class="card-header-text-1 fw-medium">Sold Quantity</p>
-                  <p class="card-header-text-2">{{ item.orderQuantity }}gm</p>
+                  <p class="card-header-text-2">{{ formatWeight(item.orderQuantity) }}</p>
                 </div>
               </div>
               <div class="col-3">
@@ -288,7 +288,7 @@
 
 <script>
 import moment from 'moment';
-import { formatTime, productName } from '~/utils/utils';
+import { formatTime, formatWeight, productName } from '~/utils/utils';
 
 export default {
   props: {
@@ -323,6 +323,7 @@ export default {
     return {
       formatTime,
       productName,
+      formatWeight,
       loading: false,
       lastTotalMinutesMap: {},
       lastRemainingMinutesMap: {},

@@ -63,7 +63,7 @@
 
       <ExternalChat v-model="showExternalChat" :orderId="currentChatOrderId" :driverName="currentChatDriverName" />
     </div>
-    <v-dialog v-model="dialog" max-width="1100">
+    <v-dialog v-model="dialog" max-width="1200">
       <v-card>
         <div class="d-flex align-center justify-space-between">
           <v-card-title>Destination Info ({{ dialogData?.length }})</v-card-title>
@@ -1407,6 +1407,7 @@ export default {
       // Check postal code filter
       if (this.postalCode && this.postalCode !== "" && this.postalCode !== null) {
         const itemPostalCode = item.destination;
+        console.log(itemPostalCode, this.postalCode);
         if (!itemPostalCode || itemPostalCode.toString() !== this.postalCode.toString()) {
           return false;
         }

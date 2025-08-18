@@ -8,11 +8,11 @@
         Orders
         <span class="text-subtitle-1">({{ items.length }})</span>
       </h3>
-      <reschedule
+      <!-- <reschedule
         :driver="driver"
         :defaultQuery="defaultQuery"
         @update="afterUpdateSchedule"
-      />
+      /> -->
     </div>
 
     <!-- Single v-for loop with blink class on the main container -->
