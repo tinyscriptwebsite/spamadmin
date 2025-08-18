@@ -46,10 +46,6 @@ export default {
           value: "PENDING_DELAY",
         },
         {
-          name: "Pending Roll-over",
-          value: "PENDING_ROLL_OVER",
-        },
-        {
           name: "Reschedule",
           value: "RESCHEDULED",
         },

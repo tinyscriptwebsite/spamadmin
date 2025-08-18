@@ -295,6 +295,7 @@
 
 <script>
 import { ref } from 'vue';
+import { calculateGrowth, deliveredStatuses, filterByStatuse, formatWeight, groupArrayByDate, growthColor, productName } from '~/utils/utils';
 export default {
   components: {
     Timeline2: () => import('~/components/Timeline2.vue')
@@ -616,8 +617,8 @@ export default {
           const totalDriverCost = sumByKey('amount', DriverCost);
           const purchasedCostValue = sumByKey('stockCost', Inventory);
           const purchasedQuantityValue = sumByKey('addStock', Inventory);
-          const soldCostValue = sumByKey('receivedAmount', this.orderlist);
-          const soldQuantityValue = sumByKey('orderQuantity', this.orderlist);
+          const soldCostValue = sumByKey('receivedAmount', Collection);
+          const soldQuantityValue = sumByKey('orderQuantity', Collection);
           const subscriptionCostValue = sumByKey('amount', subscriptionCostList);
           // PREVIOUS PERIOD
           const prevReceivableList = filterByStatuse(deliveredStatuses, previousPeriodOrders);
@@ -722,7 +723,7 @@ export default {
                   second: `$${dateWiseOrder.orders.reduce((sum, order) => sum + (order.stockCost || 0), 0)} (qty: ${formatWeight(dateWiseOrder.orders.reduce((sum, order) => sum + (order.addStock || 0), 0))})`,
                   details: dateWiseOrder.orders.map((order) => {
                     return {
-                      first: ` ${productName(order.product)} - at ${moment(order.createdAt).format("hh:mma")} by ${order.creator.fullName} `, second: `$${order.stockCost || 0
+                      first: ` ${order.product.name} - at ${moment(order.createdAt).format("hh:mma")} by ${order.creator.fullName} `, second: `$${order.stockCost || 0
                         } (qty: $${formatWeight(order.addStock || 0)})`
                     }
                   })
@@ -781,7 +782,7 @@ export default {
                   second: `${formatWeight(dateWiseOrder.orders.reduce((sum, order) => sum + (order.addStock || 0), 0))} (cost: $${dateWiseOrder.orders.reduce((sum, order) => sum + (order.stockCost || 0), 0).toLocaleString()})`,
                   details: dateWiseOrder.orders.map((order) => {
                     return {
-                      first: ` ${productName(order.product)} - at ${moment(order.createdAt).format("hh:mma")} by ${order.creator.fullName} `, second: `${formatWeight(order.addStock || 0)
+                      first: ` ${order.product.name} - at ${moment(order.createdAt).format("hh:mma")} by ${order.creator.fullName} `, second: `${formatWeight(order.addStock || 0)
                         }(cost: $${order.stockCost || 0})`
                     }
                   })

@@ -5,50 +5,46 @@
       <add-dispatcher @update="afterAddNewOne" />
     </div>
     <div class="row gx-3">
-      <!-- <div class="col-md-3 mb-3">
-        <div class="card rounded-4 p-3">
-          <div class="card-header-1 row align-items-center">
-            <p class="card-header-text-1 text-dark mb-2">Total Salary</p>
-            <div class="card-header-img-holder col-6 d-inline-flex align-items-center">
-              <p class="title-1">${{ state?.totalSalary?.value || 0 }}</p>
-            </div>
-            <div class="card-header-cntnt-holder col-6 text-end">
-              <p :class="`card-header-text-2 ${getGrowthColor(state?.totalSalary?.growth)}`">
-                {{ state?.totalSalary?.growth }}%</p>
-            </div>
-          </div>
-          <div class="card-body-1 row">
-            <div class="col-6">
-              <a href="javascript:" class="text-link-1 ao-analytics-opener opacity-75"
-                @click="openTabsTimeline('Total Salary', state.totalSalary?.value, state.totalSalary?.timeline)">View</a>
-
-
-            </div>
-            <div class="col-6 text-end">
-              <ReusableAnalytics title="Total Salary" :data="customerList" calcKey="salary" />
-            </div>
-          </div>
-        </div>
-      </div> -->
       <div class="col-md-3 mb-3">
         <div class="card rounded-4 p-3">
           <div class="card-header-1 row align-items-center">
             <p class="card-header-text-1 text-dark mb-2">Total Orders</p>
-            <div class="card-header-img-holder col-6 d-inline-flex align-items-center">
-              <p class="title-1">{{ state.totalOrders?.value || 0 }}</p>
+            <div
+              class="card-header-img-holder col-6 d-inline-flex align-items-center"
+            >
+              <p class="title-1">{{ state?.totalOrders?.value || 0 }}</p>
             </div>
             <div class="card-header-cntnt-holder col-6 text-end">
-              <p :class="`card-header-text-2 ${getGrowthColor(state?.totalOrders?.growth)}`">
-                {{ state.totalOrders?.growth }}%</p>
+              <p
+                :class="`card-header-text-2 ${getGrowthColor(
+                  state?.totalOrders?.growth
+                )}`"
+              >
+                {{ state?.totalOrders?.growth }}%
+              </p>
             </div>
           </div>
           <div class="card-body-1 row">
             <div class="col-6">
-              <a href="javascript:" class="text-link-1 ao-analytics-opener opacity-75"
-                @click="openTimeline('Total Orders', state.totalOrders?.value, state.totalOrders?.timeline)">View</a>
+              <a
+                href="javascript:"
+                class="text-link-1 ao-analytics-opener opacity-75"
+                @click="
+                  openTimeline(
+                    'Total Orders',
+                    state?.totalOrders?.value,
+                    state?.totalOrders?.timeline
+                  )
+                "
+                >View</a
+              >
             </div>
             <div class="col-6 text-end">
-              <ReusableAnalytics title="Total Orders" :data="analytics" calcKey="order" />
+              <ReusableAnalytics
+                title="Total Orders"
+                :data="analytics"
+                calcKey="order"
+              />
             </div>
           </div>
         </div>
@@ -57,120 +53,139 @@
         <div class="card rounded-4 p-3">
           <div class="card-header-1 row align-items-center">
             <p class="card-header-text-1 text-dark mb-2">Total Sold Amount</p>
-            <div class="card-header-img-holder col-6 d-inline-flex align-items-center">
-              <p class="title-1">${{ state.totalReceivable?.value || 0 }}</p>
+            <div
+              class="card-header-img-holder col-6 d-inline-flex align-items-center"
+            >
+              <p class="title-1">${{ state?.totalReceivable?.value || 0 }}</p>
             </div>
             <div class="card-header-cntnt-holder col-6 text-end">
-              <p :class="`card-header-text-2 ${getGrowthColor(state.totalReceivable?.growth)}`">
-                {{ state.totalReceivable?.growth }}%</p>
+              <p
+                :class="`card-header-text-2 ${getGrowthColor(
+                  state?.totalReceivable?.growth
+                )}`"
+              >
+                {{ state?.totalReceivable?.growth }}%
+              </p>
             </div>
           </div>
           <div class="card-body-1 row">
             <div class="col-6">
-              <a href="javascript:" class="text-link-1 ao-analytics-opener opacity-75"
-                @click="openTimeline('Total Sold Amount', state.totalReceivable?.value, state.totalReceivable?.timeline)">View</a>
+              <a
+                href="javascript:"
+                class="text-link-1 ao-analytics-opener opacity-75"
+                @click="
+                  openTimeline(
+                    'Total Sold Amount',
+                    state?.totalReceivable?.value,
+                    state?.totalReceivable?.timeline
+                  )
+                "
+                >View</a
+              >
             </div>
             <div class="col-6 text-end">
-              <ReusableAnalytics title="Total Sold Amount" :data="analytics" calcKey="receivedAmount" />
+              <ReusableAnalytics
+                title="Total Sold Amount"
+                :data="analytics"
+                calcKey="receivedAmount"
+              />
             </div>
           </div>
         </div>
       </div>
-      <!-- <div class="col-md-3 mb-3">
-        <div class="card rounded-4 p-3">
-          <div class="card-header-1 row align-items-center">
-            <p class="card-header-text-1 text-dark mb-2">Product Sold Quantity</p>
-            <div class="card-header-img-holder col-6 d-inline-flex align-items-center">
-              <p class="title-1">{{ formatWeight(state.totalProductQuantity?.value || 0) }}</p>
-            </div>
-            <div class="card-header-cntnt-holder col-6 text-end">
-              <p :class="`card-header-text-2 ${getGrowthColor(state.totalProductQuantity?.growth)}`">
-                {{ state.totalProductQuantity?.growth }}%</p>
-            </div>
-          </div>
-          <div class="card-body-1 row">
-            <div class="col-6">
-              <a href="javascript:" class="text-link-1 ao-analytics-opener opacity-75"
-                @click="openTimeline('Product Quantity', state.totalProductQuantity?.value, state.totalProductQuantity?.timeline)">View</a>
-            </div>
-            <div class="col-6 text-end">
-              <ReusableAnalytics title="Product Quantity" :data="analytics" calcKey="orderQuantity" />
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="col-md-3 mb-3">
-        <div class="card rounded-4 p-3">
-          <div class="card-header-1 row align-items-center">
-            <p class="card-header-text-1 text-dark mb-2">Added Product</p>
-            <div class="card-header-img-holder col-6 d-inline-flex align-items-center">
-              <p class="title-1">{{ formatWeight(state.totalProductQuantity?.value || 0) }}</p>
-            </div>
-            <div class="card-header-cntnt-holder col-6 text-end">
-              <p :class="`card-header-text-2 ${getGrowthColor(state.totalProductQuantity?.growth)}`">
-                {{ state.totalProductQuantity?.growth }}%</p>
-            </div>
-          </div>
-          <div class="card-body-1 row">
-            <div class="col-6">
-              <a href="javascript:" class="text-link-1 ao-analytics-opener opacity-75"
-                @click="openTimeline('Product Quantity', state.totalProductQuantity?.value, state.totalProductQuantity?.timeline)">View</a>
-            </div>
-            <div class="col-6 text-end">
-              <ReusableAnalytics title="Product Quantity" :data="analytics" calcKey="orderQuantity" />
-            </div>
-          </div>
-        </div>
-      </div> -->
     </div>
     <div class="row gx-3">
       <v-card flat rounded="xl" class="pa-4 mb-10">
         <div class="cc-header-1 row align-items-center">
           <div class="cc-header-1-col col-6">
             <div class="form-group position-relative search-input-group h-100">
-              <input type="text" class="form-control shadow-none search-input h-100" placeholder="Search..."
-                id="to-search" v-model="search" />
-              <img src="/images/Icon-search.svg" width="15" height="16" alt="🔍" class="search-input-icon" />
+              <input
+                type="text"
+                class="form-control shadow-none search-input h-100"
+                placeholder="Search..."
+                id="to-search"
+                v-model="search"
+              />
+              <img
+                src="/images/Icon-search.svg"
+                width="15"
+                height="16"
+                alt="🔍"
+                class="search-input-icon"
+              />
             </div>
           </div>
           <div class="cc-header-1-col col-6">
             <v-card outlined rounded="lg" class="pa-1">
-              <v-tabs v-model="querySwitch" hide-slider fixed-tabs :show-arrows="false" height="38"
-                active-class="blue white--text rounded-lg" class="primary--text">
+              <v-tabs
+                v-model="querySwitch"
+                hide-slider
+                fixed-tabs
+                :show-arrows="false"
+                height="38"
+                active-class="blue white--text rounded-lg"
+                class="primary--text"
+              >
                 <v-tab v-for="item in tabs" :key="item">{{ item }}</v-tab>
               </v-tabs>
             </v-card>
           </div>
         </div>
 
-        <v-data-table :headers="headers" hide-default-footer :items="list" :items-per-page="20" :mobile-breakpoint="0"
-          class="elevation-0" :search="search" :page.sync="page" :loading="loading" item-key="_id"
-          @page-count="pageCount = $event">
+        <v-data-table
+          :headers="headers"
+          hide-default-footer
+          :items="list"
+          :items-per-page="20"
+          :mobile-breakpoint="0"
+          class="elevation-0"
+          :search="search"
+          :page.sync="page"
+          :loading="loading"
+          item-key="_id"
+          @page-count="pageCount = $event"
+        >
           <template #[`item.workingArea`]="{ item }">
             <div>
               <span class="font-weight-bold grey--text">{{
-                item.workingArea?.length > 0 ? `${item.workingArea?.length}+` : 0
+                item.workingArea?.length > 0
+                  ? `${item.workingArea?.length}+`
+                  : 0
               }}</span>
-              <area-code-review :area="item.workingArea" :mapKey="`map${item._id}`" />
+              <area-code-review
+                :area="item.workingArea"
+                :mapKey="`map${item._id}`"
+              />
             </div>
           </template>
           <template #[`item.fullName`]="{ item }">
             <div>
-              <span class="font-weight-bold black--text">{{ item.fullName }}</span><br />
+              <span class="font-weight-bold black--text">{{
+                item.fullName
+              }}</span
+              ><br />
               {{ item.phone }}
             </div>
           </template>
           <template #[`item.status`]="{ item }">
             <div>
-              <span v-if="!item.hasAccess" :class="{
-                badge: true,
-                'badge-red-1': !item.hasAccess,
-              }">Suspended</span>
-              <span v-else :class="{
-                badge: true,
-                'badge-green-1': item.isLive,
-                'badge-red-1': !item.isLive,
-              }">{{ item.isLive ? "Available" : "Unavailable" }}</span>
+              <span
+                v-if="!item.hasAccess"
+                :class="{
+                  badge: true,
+                  'badge-red-1': !item.hasAccess,
+                }"
+                >Suspended</span
+              >
+              <span
+                v-else
+                :class="{
+                  badge: true,
+                  'badge-green-1': item.isLive,
+                  'badge-red-1': !item.isLive,
+                }"
+                >{{ item.isLive ? "Available" : "Unavailable" }}</span
+              >
             </div>
           </template>
           <template #[`item.createdAt`]="{ item }">
@@ -191,46 +206,71 @@
           </template>
           <template #[`item.actions`]="{ item }">
             <div class="list-actions">
-              <nuxt-link :to="`/staffs/drivers/details/${item._id}`" class="list-action-1" title="View"><i
-                  class="fas fa-eye"></i></nuxt-link>
+              <nuxt-link
+                :to="`/staffs/drivers/details/${item._id}`"
+                class="list-action-1"
+                title="View"
+                ><i class="fas fa-eye"></i
+              ></nuxt-link>
               <delete-dispatcher :id="item._id" @update="getData" />
             </div>
           </template>
         </v-data-table>
         <div class="d-flex align-center justify-end">
-          <v-pagination v-model="page" class="elevation-0" color="primary" circle total-visible="5"
-            prev-icon="mdi-menu-left" next-icon="mdi-menu-right" :length="pageCount"></v-pagination>
+          <v-pagination
+            v-model="page"
+            class="elevation-0"
+            color="primary"
+            circle
+            total-visible="5"
+            prev-icon="mdi-menu-left"
+            next-icon="mdi-menu-right"
+            :length="pageCount"
+          ></v-pagination>
         </div>
       </v-card>
     </div>
-    <Timeline2 ref="timelineRef" :title="timelineTitle" :state="timelineState" :items="timelineItems" />
+    <Timeline2
+      ref="timelineRef"
+      :title="timelineTitle"
+      :state="timelineState"
+      :items="timelineItems"
+    />
   </div>
 </template>
 
 <script>
 import { ref } from "vue";
+import {
+  calculateGrowth,
+  deliveredStatuses,
+  filterByStatuse,
+  formatWeight,
+  groupArrayByDate,
+  growthColor,
+  productName,
+} from "~/utils/utils";
 export default {
   components: {
     DeleteClient: () => import("~/components/DeleteClient.vue"),
     DeleteDispatcher: () => import("~/components/DeleteDispatcher.vue"),
-    Timeline2: () => import("~/components/Timeline2.vue")
+    Timeline2: () => import("~/components/Timeline2.vue"),
   },
 
   setup() {
-    const timelineRef = ref(null)
-    const timelineTitle = ref('')
-    const timelineState = ref('')
-    const timelineItems = ref([])
+    const timelineRef = ref(null);
+    const timelineTitle = ref("");
+    const timelineState = ref("");
+    const timelineItems = ref([]);
 
     function openTimeline(title, stateValue, items) {
-
-      timelineTitle.value = title
-      timelineState.value = `$${stateValue}`
-      timelineItems.value = items
+      timelineTitle.value = title;
+      timelineState.value = `$${stateValue}`;
+      timelineItems.value = items;
       if (timelineRef.value?.openDrawer) {
-        timelineRef.value.openDrawer()
+        timelineRef.value.openDrawer();
       } else {
-        console.warn('timelineRef or openDrawer method not found')
+        console.warn("timelineRef or openDrawer method not found");
       }
     }
     return {
@@ -239,7 +279,7 @@ export default {
       timelineState,
       timelineItems,
       openTimeline,
-    }
+    };
   },
   layout: "dashboard",
   beforeCreate() {
@@ -259,34 +299,35 @@ export default {
       query: "",
       search: "",
       loading: false,
+      analytics: [],
       state: {
         totalSalary: {
           value: 0,
           growth: "",
-          timeline: []
+          timeline: [],
         },
         totalOrders: {
           value: 0,
           growth: "",
-          timeline: []
+          timeline: [],
         },
         totalSoldAmount: {
           value: 0,
           growth: "",
-          timeline: []
+          timeline: [],
         },
         productSoldQty: {
           value: 0,
           growth: "",
-          timeline: []
+          timeline: [],
         },
         TotalUnpaidCollection: {
           value: 0,
-          timeline: []
+          timeline: [],
         },
         AddedProduct: {
           value: 0,
-          timeline: []
+          timeline: [],
         },
       },
       list: [],
@@ -396,9 +437,6 @@ export default {
       ],
     };
   },
-  // created() {
-  //   this.getData();
-  // },
   watch: {
     querySwitch(newVal) {
       switch (newVal) {
@@ -433,15 +471,15 @@ export default {
       const yesterday = new Date();
       yesterday.setDate(now.getDate() - 1);
 
-      const fullDate = date.toLocaleDateString('en-GB', {
-        day: '2-digit',
-        month: 'short',
-        year: 'numeric',
+      const fullDate = date.toLocaleDateString("en-GB", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
       });
 
       const time = date.toLocaleTimeString([], {
-        hour: '2-digit',
-        minute: '2-digit',
+        hour: "2-digit",
+        minute: "2-digit",
         hour12: true,
       });
 
@@ -490,13 +528,17 @@ export default {
       this.renderTable += 1;
       try {
         const [dispatcherRes, orderRes, inventoryRes] = await Promise.all([
-          this.$axios.get(`/api/v1/customer/dispatcher?page=${this.page}&limit=${this.limit}&deleted=false${this.query}&createdAt[gte]=${this.start}&createdAt[lte]=${this.end}`),
-          this.$axios.get(`/api/v1/order?page=${this.page}&limit=${this.limit}&deleted=false${this.query}&createdAt[gte]=${this.start}&createdAt[lte]=${this.end}`),
+          this.$axios.get(
+            `/api/v1/customer/dispatcher?page=${this.page}&limit=${this.limit}&deleted=false${this.query}&createdAt[gte]=${this.start}&createdAt[lte]=${this.end}`
+          ),
+          this.$axios.get(
+            `/api/v1/order?page=${this.page}&limit=${this.limit}&deleted=false${this.query}&createdAt[gte]=${this.start}&createdAt[lte]=${this.end}`
+          ),
           this.$axios.get(
             `/api/v1/inventory?page=${this.page}&limit=${this.limit}&deleted=false${this.query}&createdAt[gte]=${this.start}&createdAt[lte]=${this.end}`
           ),
         ]);
-        this.allList = dispatcherRes.data.data || []
+        this.allList = dispatcherRes.data.data || [];
         this.orderAllList = orderRes.data.data || [];
         this.inventoryAllList = inventoryRes.data.data || [];
 
@@ -505,68 +547,62 @@ export default {
         originalStart.setHours(0, 0, 0, 0);
         originalEnd.setHours(23, 59, 59, 999);
 
-        this.orderList = this.orderAllList.filter(order => {
+        this.orderList = this.orderAllList.filter((order) => {
           const createdAt = new Date(order.createdAt);
           return createdAt >= originalStart && createdAt <= originalEnd;
         });
-        this.list = this.allList.filter(order => {
+        this.list = this.allList.filter((order) => {
           const createdAt = new Date(order.createdAt);
           return createdAt >= originalStart && createdAt <= originalEnd;
-        })
-        this.inventoryList = this.inventoryAllList.filter(order => {
+        });
+        this.inventoryList = this.inventoryAllList.filter((order) => {
           const createdAt = new Date(order.createdAt);
           return createdAt >= originalStart && createdAt <= originalEnd;
-        })
+        });
         // Filter data for the previous same-sized range
         const previousStart = new Date(originalStart);
-        previousStart.setDate(originalStart.getDate() - (originalEnd - originalStart) / (1000 * 60 * 60 * 24));
+        previousStart.setDate(
+          originalStart.getDate() -
+            (originalEnd - originalStart) / (1000 * 60 * 60 * 24)
+        );
 
         const previousEnd = new Date(originalStart);
         previousEnd.setDate(originalStart.getDate() - 1);
         previousStart.setHours(0, 0, 0, 0);
         previousEnd.setHours(23, 59, 59, 999);
 
-        const previousPeriodOrders = this.orderAllList.filter(order => {
+        const previousPeriodOrders = this.orderAllList.filter((order) => {
           const createdAt = new Date(order.createdAt);
 
           return createdAt >= previousStart && createdAt <= previousEnd;
         });
-        const previousPeriodDispatchers = this.allList.filter(order => {
+        const previousPeriodDispatchers = this.allList.filter((order) => {
           const createdAt = new Date(order.createdAt);
           return createdAt >= previousStart && createdAt <= previousEnd;
         });
-        const previousPeriodInventory = this.inventoryAllList.filter(order => {
-          const createdAt = new Date(order.createdAt);
-          return createdAt >= previousStart && createdAt <= previousEnd;
-        });
+        const previousPeriodInventory = this.inventoryAllList.filter(
+          (order) => {
+            const createdAt = new Date(order.createdAt);
+            return createdAt >= previousStart && createdAt <= previousEnd;
+          }
+        );
 
-        const sumByKey = (key, list) => list.reduce((total, date) => total + (date[key] || 0), 0);
-        const orderDeliverd = filterByStatuse(deliveredStatuses, this.orderList);
+        const sumByKey = (key, list) =>
+          list.reduce((total, date) => total + (date[key] || 0), 0);
+        const orderDeliverd = filterByStatuse(
+          deliveredStatuses,
+          this.orderList
+        );
 
+        const prevOrderDeliverdList = filterByStatuse(
+          deliveredStatuses,
+          previousPeriodOrders
+        );
 
-
-
-
-
-
-
-
-        const prevOrderDeliverdList = filterByStatuse(deliveredStatuses, previousPeriodOrders);
-
-
-
-
-
-
-
-
-
-
-        const OrderDeliverdGrowth = calculateGrowth(orderDeliverd.length, prevOrderDeliverdList.length);
-
-
-
-
+        const OrderDeliverdGrowth = calculateGrowth(
+          orderDeliverd.length,
+          prevOrderDeliverdList.length
+        );
 
         const dateWiseToalOrdersDeliverd = groupArrayByDate(orderDeliverd);
         this.state = {
@@ -579,20 +615,30 @@ export default {
                 second: `$${dateWiseOrder.orders.reduce(
                   (total, order) =>
                     total +
-                    order?.product?.reduce((sum, product) => sum + (product?.soldAmount || 0), 0),
+                    order?.product?.reduce(
+                      (sum, product) => sum + (product?.soldAmount || 0),
+                      0
+                    ),
                   0
                 )}`,
                 details: dateWiseOrder?.orders.map((order) => {
-                  const totalOrderAmount = order.product.reduce((sum, p) => sum + (p?.soldAmount || 0), 0);
+                  const totalOrderAmount = order.product.reduce(
+                    (sum, p) => sum + (p?.soldAmount || 0),
+                    0
+                  );
                   return {
-                    first: `New Order Product - ${productName(order.product)}  at ${moment(order.createdAt).format("hh:mma")} by ${order?.dispatcher?.name}`,
-                    second: `$${totalOrderAmount}`
+                    first: `New Order Product - ${productName(
+                      order.product
+                    )}  at ${moment(order.createdAt).format("hh:mma")} by ${
+                      order?.dispatcher?.name
+                    }`,
+                    second: `$${totalOrderAmount}`,
                   };
-                })
+                }),
               };
-            })
+            }),
           },
-        }
+        };
       } catch (e) {
         this.$root.Notification.error(
           e?.response?.data?.message || "Failed to load data."

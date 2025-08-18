@@ -40,8 +40,8 @@
         :originalEnd="originalEnd" />
     </div>
     <div class="col-3 mb-4">
-      <dashboard-chart v-if="start && end" :defaultDatePickerItem="start.position" title="Total inventory"
-        :colors="['#841F65']" colorOffset0="#A04D87" colorOffset100="#BC8FAE"
+      <dashboard-chart v-if="start && end" :isQuantity="true" :defaultDatePickerItem="start.position"
+        title="Total inventory" :colors="['#841F65']" colorOffset0="#A04D87" colorOffset100="#BC8FAE"
         :defaultQuery="`/total-inventories?createdAt[gte]=${start}&createdAt[lte]=${end}`" :originalStart=originalStart
         :originalEnd="originalEnd" />
     </div>

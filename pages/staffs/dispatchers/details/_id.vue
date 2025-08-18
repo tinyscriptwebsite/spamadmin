@@ -283,7 +283,8 @@
                   <option value="">Pending Order</option>
                   <option value="">Pending Collection</option>
                   <option value="">Pending Delay</option>
-                  <option value="">Pending Roll-over</option>
+                  <option value="">Reschedule</option>
+                  <option value="">Reschedule Request</option>
                   <option value="">Delivered On-time</option>
                   <option value="">Delivered Delayed</option>
                   <option value="">Delivered Roll-over</option>

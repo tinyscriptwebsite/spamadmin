@@ -478,6 +478,9 @@
 <script>
 import moment from "moment";
 import { ref } from "vue";
+import { EOrderStatus } from "~/utils/tyeps";
+import { calculateGrowth, filterByStatuse, inProgressStatuses, pendingStatuses, sumByKey, deliveredStatuses, cancelledStatuses, growthColor, fixed4Quantity, groupArrayByDate, formatWeight, productName } from "~/utils/utils";
+
 export default {
   components: {
     NotifyDriver: () => import("~/components/NotifyDriver.vue"),
@@ -758,8 +761,7 @@ export default {
       const Receivable = sumByKey("orderAmount", ReceivableStatus)
       const Deliveries = orderDeliverd.filter((order) => order.status.includes("DELIVERED")).length
       const unpaidCollection = sumByKey("unpaidCollection", currentOrders)
-      const paidCollection = sumByKey("paidCollection", currentOrders)
-      const recieveCollection = unpaidCollection + paidCollection
+      const recieveCollection = sumByKey("receivedAmount", currentOrders)
       const startDate = new Date(this.originalStart);
       const endDate = new Date(this.originalEnd);
       startDate.setHours(0, 0, 0, 0);
@@ -772,16 +774,16 @@ export default {
         const isDelivered = item?.status?.includes("DELIVERED");
         return {
           ...item,
-          receivedCollection: (item.unpaidCollection || 0) + (item.paidCollection || 0),
-          productSold: item?.product.reduce((total, prd) => total + (prd?.soldQuantity || 0), 0),
+          receivedCollection: (item.receivedAmount),
+          productSold: isDelivered && item?.product.reduce((total, prd) => total + (prd?.soldQuantity || 0), 0),
           totalDeliveries: isDelivered ? 1 : 0,
           AvgDeliveries: isDelivered / dayDifference
         };
       });
-      const productSold = orderDeliverd.reduce((total, order) => {
+      const productSold = orderDeliverd.filter(item => item.status.includes("DELIVERED")).reduce((total, order) => {
         const orderTotal = order.product.reduce((ttl, prd) => ttl + (prd?.soldQuantity || 0), 0);
         return total + orderTotal;
-      }, 0);
+      }, 0)
       const delivered = filterByStatuse(deliveredStatuses, currentOrders).length;
       const pending = filterByStatuse(pendingStatuses, currentOrders).length;
       const inProgress = filterByStatuse(inProgressStatuses, currentOrders).length;
@@ -800,8 +802,7 @@ export default {
       const preReceivable = sumByKey("receivedAmount", preReceivableStatus)
       const preDeliveries = preOrderDeliverd.filter((order) => order.status.includes("DELIVERED")).length
       const preUnpaidCollection = sumByKey("unpaidCollection", previousOrders)
-      const prePaidCollection = sumByKey("paidCollection", previousOrders)
-      const preRecieveCollection = preUnpaidCollection + prePaidCollection
+      const preRecieveCollection = sumByKey("receivedAmount", previousOrders)
       const preProductSold = preOrderDeliverd.reduce(
         (total, order) => total + order.product?.soldQuantity,
         0
@@ -819,7 +820,7 @@ export default {
         const isDelivered = item?.status?.includes("DELIVERED");
         return {
           ...item,
-          RecieveCollection: (item.paidCollection || 0) + (item.unpaidCollection || 0),
+          RecieveCollection: (item.receivedAmount),
           totalDeliveries: isDelivered ? 1 : 0,
           AvgDeliveries: isDelivered / dayDifference
         };
@@ -855,11 +856,9 @@ export default {
       this.logActivitylist = currentHistory
       const totalOnlineMinutes = sumByKey("online", currentHistory);
       const totalOfflineMinutes = sumByKey("offline", currentHistory);
-      const totalCombinedMinutes = totalOnlineMinutes + totalOfflineMinutes;
 
       const totalOnlineFormatted = formatTime(totalOnlineMinutes);
       const totalOfflineFormatted = formatTime(totalOfflineMinutes);
-      const totalFormatted = formatTime(totalCombinedMinutes);
 
       this.state = {
         totoalOnline: {

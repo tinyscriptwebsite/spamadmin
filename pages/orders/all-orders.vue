@@ -22,7 +22,7 @@
             <span class="card-header-text-1 text-black">
               Pending
             </span>
-            <router-link :to="`/orders/pending-orders?status=PENDING_ORDER`"
+            <router-link :to="`/orders/pending-orders`"
               class="text-decoration-none fw-bold text-decoration text-black cursor-pointer">
               {{ state.pending?.value || 0 }}
             </router-link>
@@ -31,7 +31,7 @@
             <span class="card-header-text-1 text-black">
               Delay
             </span>
-            <router-link :to="`/orders/pending-orders?status=PENDING_DELAY`"
+            <router-link :to="`/orders/pending-orders`"
               class="text-decoration-none text-black fw-bold text-decoration cursor-pointer">
               {{ state.pending.delay || 0 }}
             </router-link>
@@ -40,22 +40,16 @@
             <span class="card-header-text-1 text-black">
               Collection
             </span>
-            <router-link :to="`/orders/pending-orders?status=PENDING_COLLECTION`"
+            <router-link :to="`/orders/pending-orders`"
               class="text-decoration-none text-black fw-bold text-decoration cursor-pointer">
               {{ state.pending.collection || 0 }}
             </router-link>
           </p>
-          <!-- <p class="mt-0 d-flex justify-content-between my-1">
-            <span class="card-header-text-1 text-black">
-              Roll-Over
-            </span>
-            <span>{{ state.pending.rollOver || 0 }}</span>
-          </p> -->
           <p class="mt-0 d-flex justify-content-between my-1">
             <span class="card-header-text-1 text-black">
               Reschedule
             </span>
-            <router-link :to="`/orders/pending-orders?status=RESCHEDULED`"
+            <router-link :to="`/orders/pending-orders`"
               class="text-decoration-none text-black fw-bold text-decoration cursor-pointer">
               {{ state.pending.reschedule || 0 }}
             </router-link>
@@ -98,7 +92,7 @@
             <span class="card-header-text-1 text-black">
               In-Progress
             </span>
-            <router-link :to="`/orders/in-progress-orders?status=ORDER_IN_PROGRESS`"
+            <router-link :to="`/orders/in-progress-orders`"
               class="text-decoration-none text-black fw-bold text-decoration cursor-pointer">
               {{ state.inProgress?.value || 0 }}
             </router-link>
@@ -107,7 +101,7 @@
             <span class="card-header-text-1 text-black">
               Delay
             </span>
-            <router-link :to="`/orders/in-progress-orders?status=IN_PROGRESS_DELAY`"
+            <router-link :to="`/orders/in-progress-orders`"
               class="text-decoration-none text-black fw-bold text-decoration cursor-pointer">
               {{ state.inProgress.delay || 0 }}
             </router-link>
@@ -116,17 +110,20 @@
             <span class="card-header-text-1 text-black">
               Collection
             </span>
-            <router-link :to="`/orders/in-progress-orders?status=IN_PROGRESS_COLLECTION`"
+            <router-link :to="`/orders/in-progress-orders`"
               class="text-decoration-none text-black fw-bold text-decoration cursor-pointer">
               {{ state.inProgress.collection || 0 }}
             </router-link>
           </p>
-          <!-- <p class="mt-0 d-flex justify-content-between my-1">
+          <p class="mt-0 d-flex justify-content-between my-1">
             <span class="card-header-text-1 text-black">
-              Roll-Over
+              Reschedule
             </span>
-            <span>{{ state.inProgress.rollOver || 0 }}</span>
-          </p> -->
+            <router-link :to="`/orders/in-progress-orders`"
+              class="text-decoration-none text-black fw-bold text-decoration cursor-pointer">
+              {{ state.inProgress.reschedule || 0 }}
+            </router-link>
+          </p>
           <div class="card-body-1 row">
             <div class="col-6">
               <router-link to="/orders/in-progress-orders" class="text-link-1 opacity-75">
@@ -156,7 +153,7 @@
             <span class="card-header-text-1 text-black">
               On Time
             </span>
-            <router-link :to="`/orders/delivered-orders?status=DELIVERED_ON_TIME`"
+            <router-link :to="`/orders/delivered-orders`"
               class="text-decoration-none text-black fw-bold text-decoration cursor-pointer">
               {{ state.delivered.onTime || 0 }}
             </router-link>
@@ -165,7 +162,7 @@
             <span class="card-header-text-1 text-black">
               Delay
             </span>
-            <router-link :to="`/orders/delivered-orders?status=DELIVERED_DELAYED`"
+            <router-link :to="`/orders/delivered-orders`"
               class="text-decoration-none text-black fw-bold text-decoration cursor-pointer">
               {{ state.delivered.delay || 0 }}
             </router-link>
@@ -174,17 +171,17 @@
             <span class="card-header-text-1 text-black">
               Collection
             </span>
-            <router-link :to="`/orders/delivered-orders?status=DELIVERED_COLLECTION`"
+            <router-link :to="`/orders/delivered-orders`"
               class="text-decoration-none text-black fw-bold text-decoration cursor-pointer">
               {{ state.delivered.collection || 0 }}
             </router-link>
           </p>
-          <!-- <p class="mt-0 d-flex justify-content-between my-1">
+          <p class="mt-0 d-flex justify-content-between my-1">
             <span class="card-header-text-1 text-black">
-              Roll-Over
+              Reschedule
             </span>
-            <span>{{ state.delivered.rollOver || 0 }}</span>
-          </p> -->
+            <span>{{ state.delivered.reschedule || 0 }}</span>
+          </p>
           <div class="card-body-1 row">
             <div class="col-6">
               <router-link to="/orders/delivered-orders" class="text-link-1 opacity-75">
@@ -214,7 +211,7 @@
             <span class="card-header-text-1 text-black">
               By Client
             </span>
-            <router-link :to="`/orders/cancelled-orders?cancelledBy=CLIENT`"
+            <router-link :to="`/orders/cancelled-orders`"
               class="text-decoration-none text-black fw-bold text-decoration cursor-pointer">
               {{ state.cancle.client || 0 }}
             </router-link>
@@ -223,7 +220,7 @@
             <span class="card-header-text-1 text-black">
               By Driver
             </span>
-            <router-link :to="`/orders/cancelled-orders?cancelledBy=DRIVER`"
+            <router-link :to="`/orders/cancelled-orders`"
               class="text-decoration-none text-black fw-bold text-decoration cursor-pointer">
               {{ state.cancle.driver || 0 }}
             </router-link>
@@ -232,7 +229,7 @@
             <span class="card-header-text-1 text-black">
               By Dispatcher
             </span>
-            <router-link :to="`/orders/cancelled-orders?cancelledBy=DISPATCHER`"
+            <router-link :to="`/orders/cancelled-orders`"
               class="text-decoration-none fw-bold text-black text-decoration cursor-pointer">
               {{ state.cancle.dispatcher || 0 }}
             </router-link>
@@ -241,7 +238,7 @@
             <span class="card-header-text-1 text-black">
               By System
             </span>
-            <router-link :to="`/orders/cancelled-orders?cancelledBy=SYSTEM`"
+            <router-link :to="`/orders/cancelled-orders`"
               class="text-decoration-none fw-bold text-black text-decoration cursor-pointer">
               {{ state.cancle.system || 0 }}
             </router-link>

@@ -730,6 +730,8 @@ export default {
         workingArea: [""],
         workingSchedule: [],
       },
+      proviances: [],
+      countries: [],
     };
   },
   mounted() { },

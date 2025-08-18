@@ -41,17 +41,17 @@
           <div class="card-header-1 row align-items-center">
             <p class="card-header-text-1 text-dark mb-2">Total Order Delivered</p>
             <div class="card-header-img-holder col-6 d-inline-flex align-items-center">
-              <p class="title-1">{{ state.totalOrderDeliverd?.value || 0 }}</p>
+              <p class="title-1">{{ state?.totalOrderDeliverd?.value || 0 }}</p>
             </div>
             <div class="card-header-cntnt-holder col-6 text-end">
               <p :class="`card-header-text-2 ${getGrowthColor(state?.totalOrderDeliverd?.growth)}`">
-                {{ state.totalOrderDeliverd?.growth }}%</p>
+                {{ state?.totalOrderDeliverd?.growth }}%</p>
             </div>
           </div>
           <div class="card-body-1 row">
             <div class="col-6">
               <a href="javascript:" class="text-link-1 ao-analytics-opener opacity-75"
-                @click="openTimeline('Total Order Delivered', state.totalOrderDeliverd?.value, state.totalOrderDeliverd?.timeline)">View</a>
+                @click="openTimeline('Total Order Delivered', state?.totalOrderDeliverd?.value, state.totalOrderDeliverd?.timeline)">View</a>
             </div>
             <div class="col-6 text-end">
               <ReusableAnalytics title="Total Order Delivered" :data="analytics" calcKey="order" />
@@ -64,17 +64,17 @@
           <div class="card-header-1 row align-items-center">
             <p class="card-header-text-1 text-dark mb-2">Total Received Amount</p>
             <div class="card-header-img-holder col-6 d-inline-flex align-items-center">
-              <p class="title-1">${{ state.totalReceivable?.value || 0 }}</p>
+              <p class="title-1">${{ state?.totalReceivable?.value || 0 }}</p>
             </div>
             <div class="card-header-cntnt-holder col-6 text-end">
-              <p :class="`card-header-text-2 ${getGrowthColor(state.totalReceivable?.growth)}`">
-                {{ state.totalReceivable?.growth }}%</p>
+              <p :class="`card-header-text-2 ${getGrowthColor(state?.totalReceivable?.growth)}`">
+                {{ state?.totalReceivable?.growth }}%</p>
             </div>
           </div>
           <div class="card-body-1 row">
             <div class="col-6">
               <a href="javascript:" class="text-link-1 ao-analytics-opener opacity-75"
-                @click="openTimeline('Total Received Amount', state.totalReceivable?.value, state.totalReceivable?.timeline)">View</a>
+                @click="openTimeline('Total Received Amount', state?.totalReceivable?.value, state?.totalReceivable?.timeline)">View</a>
             </div>
             <div class="col-6 text-end">
               <ReusableAnalytics title="Total Received Amount" :data="analytics" calcKey="receivedAmount" />
@@ -87,17 +87,17 @@
           <div class="card-header-1 row align-items-center">
             <p class="card-header-text-1 text-dark mb-2">Product Quantity</p>
             <div class="card-header-img-holder col-6 d-inline-flex align-items-center">
-              <p class="title-1">{{ formatWeight(state.totalProductQuantity?.value || 0) }}</p>
+              <p class="title-1">{{ formatWeight(state?.totalProductQuantity?.value || 0) }}</p>
             </div>
             <div class="card-header-cntnt-holder col-6 text-end">
-              <p :class="`card-header-text-2 ${getGrowthColor(state.totalProductQuantity?.growth)}`">
-                {{ state.totalProductQuantity?.growth }}%</p>
+              <p :class="`card-header-text-2 ${getGrowthColor(state?.totalProductQuantity?.growth)}`">
+                {{ state?.totalProductQuantity?.growth }}%</p>
             </div>
           </div>
           <div class="card-body-1 row">
             <div class="col-6">
               <a href="javascript:" class="text-link-1 ao-analytics-opener opacity-75"
-                @click="openTimeline('Product Quantity', state.totalProductQuantity?.value, state.totalProductQuantity?.timeline)">View</a>
+                @click="openTimeline('Product Quantity', state?.totalProductQuantity?.value, state?.totalProductQuantity?.timeline)">View</a>
             </div>
             <div class="col-6 text-end">
               <ReusableAnalytics title="Product Quantity" :data="analytics" calcKey="productSold" />
@@ -106,7 +106,7 @@
         </div>
       </div>
       <div class="col-4 mb-3">
-        <Timeline title="Unpaid Collection" :items="state.TotalUnpaidCollection?.timeline">
+        <Timeline title="Unpaid Collection" :items="state?.TotalUnpaidCollection?.timeline">
           <template #trigger="{ openDrawer }">
             <div @click="openDrawer" class="card rounded-4 p-4 cursor-pointer ao-analytics-opener"
               data-id="#oq-timeline">
@@ -117,7 +117,7 @@
                   </p>
                 </div>
                 <div class="col-5 ps-2 text-end">
-                  <p class="card-header-text-2 fw-bold">${{ state.TotalUnpaidCollection?.value }}</p>
+                  <p class="card-header-text-2 fw-bold">${{ state?.TotalUnpaidCollection?.value }}</p>
                 </div>
               </div>
             </div>
@@ -125,7 +125,7 @@
         </Timeline>
       </div>
       <div class="col-4 mb-3">
-        <Timeline title="Received Collection" :items="state.TotalReceivedCollection?.timeline">
+        <Timeline title="Received Collection" :items="state?.TotalReceivedCollection?.timeline">
           <template #trigger="{ openDrawer }">
             <div @click="openDrawer" class="card rounded-4 p-4 cursor-pointer ao-analytics-opener"
               data-id="#oq-timeline">
@@ -136,7 +136,7 @@
                   </p>
                 </div>
                 <div class="col-5 ps-2 text-end">
-                  <p class="card-header-text-2 fw-bold">${{ state.TotalReceivedCollection?.value }}</p>
+                  <p class="card-header-text-2 fw-bold">${{ state?.TotalReceivedCollection?.value }}</p>
                 </div>
               </div>
             </div>
@@ -144,7 +144,7 @@
         </Timeline>
       </div>
       <div class="col-4 mb-3">
-        <Timeline title="Roll-Over" :items="state.TotalRollOver?.timeline">
+        <Timeline title="Roll-Over" :items="state?.TotalRollOver?.timeline">
           <template #trigger="{ openDrawer }">
             <div @click="openDrawer" class="card rounded-4 p-4 cursor-pointer ao-analytics-opener"
               data-id="#oq-timeline">
@@ -155,7 +155,7 @@
                   </p>
                 </div>
                 <div class="col-5 ps-2 text-end">
-                  <p class="card-header-text-2 fw-bold">${{ state.TotalRollOver?.value }}</p>
+                  <p class="card-header-text-2 fw-bold">${{ state?.TotalRollOver?.value }}</p>
                 </div>
               </div>
             </div>
@@ -249,6 +249,7 @@
 
 <script>
 import { ref } from 'vue';
+import { calculateGrowth, deliveredStatuses, filterByStatuse, formatWeight, groupArrayByDate, growthColor } from '~/utils/utils';
 export default {
   components: {
     ReusableAnalytics: () => import('~/components/ReusableAnalytics.vue'),
@@ -720,8 +721,8 @@ export default {
               }
               )
             },
-
           };
+          console.log(this.state)
         } catch (error) {
           console.error('Failed to fetch finance chart data:', error);
         } finally {

@@ -1,7 +1,11 @@
 <template>
   <div>
+    <div v-if="loading" class="loading-overlay">
+      <v-progress-circular indeterminate color="primary" size="64"></v-progress-circular>
+      <p class="mt-3">Loading product data...</p>
+    </div>
     <div class="d-flex align-center justify-space-between">
-      <datepicker-component @update="afterUpdateDate" />
+      <datepicker-component :default-item="3" @update="afterUpdateDate" />
       <add-inventory @update="getData" />
     </div>
     <div>
@@ -112,9 +116,9 @@
             </v-card>
           </div>
         </div>
-        <v-data-table :headers="headers" hide-default-footer :items="productsCardList" :items-per-page="20"
-          :mobile-breakpoint="0" class="elevation-0" :search="search" :page.sync="page" :loading="loading"
-          item-key="_id" @page-count="pageCount = $event">
+        <v-data-table :headers="headers" hide-default-footer :items="list" :items-per-page="20" :mobile-breakpoint="0"
+          class="elevation-0" :search="search" :page.sync="page" :loading="loading" item-key="_id"
+          @page-count="pageCount = $event">
           <template #[`item.soldAmount`]="{ item }"> ${{ item?.soldAmount }} </template>
           <template #[`item.soldQuantity`]="{ item }">
             {{ formatWeight(item?.soldQuantity) }}
@@ -166,6 +170,38 @@ export default {
   beforeCreate() {
     this.$store.commit("page/updateTitle", "Inventory / Product Summary");
   },
+  mounted() {
+    // Initialize with default date range (Last 30 Days)
+    const defaultDate = {
+      start: new Date(Date.now() - 29 * 24 * 60 * 60 * 1000).toISOString(),
+      end: new Date().toISOString()
+    };
+    this.date = defaultDate;
+    
+    // Set the start and end dates for API calls
+    const end = new Date(defaultDate.end);
+    const originalStart = new Date(defaultDate.start);
+    
+    // Save original range for later filtering
+    this.originalStart = new Date(originalStart);
+    this.originalEnd = new Date(end);
+    
+    // Calculate duration (in days)
+    const durationInMs = end - originalStart;
+    const durationInDays = Math.ceil(durationInMs / (1000 * 60 * 60 * 24));
+    
+    // Set 3x range
+    const newStart = new Date(end);
+    newStart.setDate(end.getDate() - durationInDays * 3);
+    
+    newStart.setHours(0, 0, 0, 0);
+    end.setHours(23, 59, 59, 999);
+    
+    this.start = newStart;
+    this.end = end;
+    
+    this.getData();
+  },
   head() {
     return {
       title: "Drivers",
@@ -179,7 +215,14 @@ export default {
       search: "",
       query: "",
       page: 1,
-      date: {},
+      date: {
+        start: new Date(Date.now() - 29 * 24 * 60 * 60 * 1000).toISOString(),
+        end: new Date().toISOString()
+      },
+      start: new Date(Date.now() - 29 * 24 * 60 * 60 * 1000),
+      end: new Date(),
+      originalStart: new Date(Date.now() - 29 * 24 * 60 * 60 * 1000),
+      originalEnd: new Date(),
       inventory: {},
       inventoryAnalytics: {},
       productsList: [],
@@ -356,6 +399,11 @@ export default {
       }
     },
     afterUpdateDate(selectedDate) {
+      if (!selectedDate || !selectedDate.start || !selectedDate.end) {
+        console.warn('Invalid date range provided to product summary page');
+        return;
+      }
+      
       this.date = selectedDate;
       const end = new Date(selectedDate.end);
       const originalStart = new Date(selectedDate.start);
@@ -380,35 +428,35 @@ export default {
       this.getData();
     },
     updateList() {
-      this.list = this.productsList.filter((item) => !this.query || item.status === this.query);
+      this.list = this.productsCardList.filter((item) => !this.query || item.status === this.query);
     },
     async getData() {
       this.loading = true;
       this.date = this.date;
-      const [productRes, productAllRes] = await Promise.all([
-        this.$axios.get(`/api/v1/product?page=${this.page}&limit=${this.limit}&deleted=false&createdAt[gte]=${this.start}&createdAt[lte]=${this.end}`),
-        this.$axios.get(`/api/v1/product?page=${this.page}&limit=${this.limit}&deleted=false`),
-      ])
+      
       try {
+        const [productRes, productAllRes] = await Promise.all([
+          this.$axios.get(`/api/v1/product?page=${this.page}&limit=${this.limit}&deleted=false&createdAt[gte]=${this.start}&createdAt[lte]=${this.end}`),
+          this.$axios.get(`/api/v1/product?page=${this.page}&limit=${this.limit}&deleted=false`),
+        ]);
+        
         this.loading = false;
-        this.productslistAll = productRes.data.products
-        this.productsCardList = productAllRes.data.products
-        // this.productslistAll = response.data.products.map((item, i) => {
-        //   return {
-        //     ...item,
-        //     count: 1
-        //   }
-        // })
+        this.productslistAll = productRes.data.products || [];
+        this.productsCardList = productAllRes.data.products || [];
+        
         // Filter to show only orders within original selected range
         const originalStart = new Date(this.originalStart);
         const originalEnd = new Date(this.originalEnd);
         originalStart.setHours(0, 0, 0, 0);
         originalEnd.setHours(23, 59, 59, 999);
+        
         this.productsList = this.productslistAll.filter(product => {
           const createdAt = new Date(product.createdAt);
           return createdAt >= originalStart && createdAt <= originalEnd;
         });
-        this.list = this.productsList
+        
+        this.list = this.productsList;
+        
         // Filter data for the previous same-sized range
         const previousStart = new Date(originalStart);
         previousStart.setDate(originalStart.getDate() - (originalEnd - originalStart) / (1000 * 60 * 60 * 24));
@@ -421,14 +469,36 @@ export default {
 
       } catch (e) {
         this.loading = false;
-        if (e?.response?.data?.message)
+        console.error('Error fetching product data:', e);
+        if (e?.response?.data?.message) {
           this.$root.Notification.error(e.response.data.message);
-      }
-      finally {
-        this.loading = false;
+        } else {
+          this.$root.Notification.error('Failed to load product data. Please try again.');
+        }
+        // Set empty arrays to prevent template errors
+        this.productslistAll = [];
+        this.productsCardList = [];
+        this.productsList = [];
+        this.list = [];
       }
     },
   }
 
 };
 </script>
+
+<style scoped>
+.loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.9);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+</style>

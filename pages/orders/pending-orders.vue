@@ -125,7 +125,7 @@
       <div class="col-3 mb-3">
         <div class="card rounded-4 p-3">
           <div class="card-header-1 row align-items-center">
-            <p class="card-header-text-1 text-dark mb-2">Pending Roll-over</p>
+            <p class="card-header-text-1 text-dark mb-2">Rescheduled</p>
             <div class="card-header-img-holder col-6 d-inline-flex align-items-center">
               <img src="/images/drivers-icon-1.webp" width="40" height="40" alt="Pending Roll-over"
                 class="d-block mw-100 h-auto" />
@@ -138,7 +138,7 @@
           </div>
           <div class="card-body-1 row">
             <div class="col-6">
-              <Timeline :items="state.rollOver.timeline" title="Pending Roll-Over">
+              <Timeline :items="state.rollOver.timeline" title="Rescheduled">
                 <template #trigger="{ openDrawer }">
                   <a href="javascript:" @click="openDrawer" class="text-link-1 opacity-75 border-0">
                     <i class="fas fa-eye me-1"></i> View</a>
@@ -146,7 +146,7 @@
               </Timeline>
             </div>
             <div class="col-6 text-end">
-              <OrderAnalytics id="ao-pending" title="Pending Roll-Over" :data="this.rollOver"
+              <OrderAnalytics id="ao-pending" title="Rescheduled" :data="this.rollOver"
                 :headers="['Order Id', 'Pending At', '	Amount']" :keys="{
                   idKey: '_id',
                   firstKey: 'orderId',

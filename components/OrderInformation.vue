@@ -34,7 +34,12 @@
                   <img v-else src="/images/user-placeholder.webp" :alt="data?.driver?.fullName" width="40" height="40"
                     class="d-block object-fit-cover rounded-circle" />
                 </div>
-                <UserSelector defaultQuery="&role=DRIVER" label="Driver" @update="afterFindDriver"
+                <p v-if="data?.status.includes('DELIVERED') && !data?.status.includes('CANCELLED')"
+                  class="timeline-text-1 w-full">
+                  {{ data?.driver?.fullName }}
+                </p>
+                <UserSelector v-if="!data?.status.includes('DELIVERED') && !data?.status.includes('CANCELLED')"
+                  defaultQuery="&role=DRIVER" label="Driver" @update="afterFindDriver"
                   @driverChanged="afterDriverChanged" :value="data?.driver?._id" :isOrderMode="true"
                   :postalCode="data?.destination" :orderId="data?._id" :currentDriverId="data?.driver?._id" />
                 <!-- Right side - Actions -->

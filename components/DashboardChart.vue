@@ -24,7 +24,7 @@
       <div class="card-body-1 row">
         <div class="col-8 py-2 px-4">
           <p class="card-header-text-1">{{ title }}</p>
-          <p class="title-1">{{ isCurrency ? `$${total}` : total }}</p>
+          <p class="title-1">{{ isCurrency ? `$${total}` : isQuantity ? formatWeight(total) : total }}</p>
 
         </div>
         <div class="col-4 py-2 px-4 text-end">
@@ -42,7 +42,7 @@
 </template>
 
 <script>
-import { calculateGrowth, growthColor } from '~/utils/utils';
+import { calculateGrowth, formatWeight, growthColor } from '~/utils/utils';
 
 export default {
   props: {
@@ -55,6 +55,10 @@ export default {
       default: "Total Clients",
     },
     isCurrency: {
+      type: Boolean,
+      default: false,
+    },
+    isQuantity: {
       type: Boolean,
       default: false,
     },
@@ -85,6 +89,7 @@ export default {
   },
   data() {
     return {
+      formatWeight,
       dialog: false,
       loading: false,
       loadingLargeOptions: false,

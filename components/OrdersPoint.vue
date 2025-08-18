@@ -45,22 +45,34 @@ export default {
   },
   watch: {
     defaultQuery(newVal) {
+      this.page = 1;
       this.getData();
     },
     driver(newVal) {
+      this.page = 1;
       this.getData();
     },
     city(newVal) {
+      this.page = 1;
       this.getData();
     },
     postalCode(newVal) {
+      this.page = 1;
+      this.getData();
+    },
+    client(newVal) {
+      this.page = 1;
+      this.getData();
+    },
+    orderId(newVal) {
+      this.page = 1;
       this.getData();
     },
   },
   methods: {
     async getData() {
       try {
-        let url = `/api/v1/order?${this.defaultQuery}&deleted=false&orderSequence=true&page=${this.page}&limit=${this.limit}&sort=createdAt&fields=expectedDeliveryTime,destinationLocation,status,destination,order,orderSequence,orderId,address,ETA,ETADuration,ETAValue,createdAt,driverPointHistory,deliveredAt,deliveryStarted`;
+        let url = `/api/v1/order?${this.defaultQuery}&deleted=false&orderSequence=true&page=${this.page}&limit=${this.limit}&sort=createdAt&fields=expectedDeliveryTime,destinationLocation,status,destination,order,orderSequence,orderId,address,ETA,ETADuration,ETAValue,createdAt,driverPointHistory,deliveredAt,deliveryStarted,city`;
         if (this.driver?.length > 0) url += `&driver=${this.driver}`;
         if (this.city?.length > 0) url += `&city=${this.city}`;
         if (this.postalCode?.length > 0)
@@ -68,6 +80,7 @@ export default {
         if (this.client?.length > 0) url += `&client=${this.client}`;
         if (this.orderId !== null) url += `&orderId=${this.orderId}`;
         if (this.id?.length > 0) url += `&_id=${this.id}`;
+
         const { data } = await this.$axios({
           url,
           method: "get",
@@ -86,11 +99,9 @@ export default {
         } else if (data.message) this.$root.Notification.error(data.message);
       } catch (e) {
         if (e?.response?.data?.message) {
-          this.$root.Notification.error(e?.response?.data?.message);
+          console.log(e?.response?.data?.message);
         } else {
-          this.$root.Notification.error(
-            "An unexpected error occurred. Orders Point"
-          );
+          console.log(e);
         }
       }
     },

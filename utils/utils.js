@@ -559,7 +559,6 @@ export class CustomMarker extends google.maps.OverlayView {
         this.childSpans.push(span); // Track for cleanup
       });
     }
-
     const panes = this.getPanes();
     if (panes && panes.overlayMouseTarget) {
       panes.overlayMouseTarget.appendChild(this.div);
@@ -581,6 +580,12 @@ export class CustomMarker extends google.maps.OverlayView {
   // Method to update items and refresh the marker
   updateItems(newItems) {
     this.items = newItems || [];
+
+    // If there are no items left, remove the marker completely
+    if (this.items.length === 0) {
+      this.remove();
+      return;
+    }
 
     // Update center circle count or order ID
     if (this.totalspan) {
@@ -658,14 +663,42 @@ export class CustomMarker extends google.maps.OverlayView {
     // Clean up child spans
     this.childSpans.forEach((span) => {
       if (span && span.parentNode) {
-        span.parentNode.removeChild(span);
+        try {
+          span.parentNode.removeChild(span);
+        } catch (e) {
+          console.warn("CustomMarker: Error removing child span:", e);
+        }
       }
     });
     this.childSpans = [];
 
-    // Remove main div
-    if (this.div && this.div.parentNode) {
-      this.div.parentNode.removeChild(this.div);
+    // Remove main div with multiple fallback methods
+    if (this.div) {
+      try {
+        // Method 1: Standard removal
+        if (this.div.parentNode) {
+          this.div.parentNode.removeChild(this.div);
+        }
+        // Method 2: Force removal by setting innerHTML
+        else if (this.div.innerHTML) {
+          this.div.innerHTML = "";
+        }
+        // Method 3: Hide the element
+        else {
+          this.div.style.display = "none";
+          this.div.style.visibility = "hidden";
+        }
+      } catch (e) {
+        console.warn("CustomMarker: Error removing main div:", e);
+        // Final fallback: try to hide it
+        try {
+          this.div.style.display = "none";
+          this.div.style.visibility = "hidden";
+          this.div.style.opacity = "0";
+        } catch (e2) {
+          console.error("CustomMarker: Failed to hide main div:", e2);
+        }
+      }
     }
 
     this.div = null;
@@ -673,7 +706,75 @@ export class CustomMarker extends google.maps.OverlayView {
   }
 
   remove() {
-    this.setMap(null);
+    try {
+      // Call onRemove to properly clean up DOM elements
+      this.onRemove();
+
+      // Then remove from map
+      this.setMap(null);
+    } catch (e) {
+      console.error("CustomMarker: Error during removal:", e);
+
+      // Emergency cleanup
+      try {
+        this.setMap(null);
+        if (this.div) {
+          this.div.style.display = "none";
+          this.div.style.visibility = "hidden";
+        }
+      } catch (e2) {
+        console.error("CustomMarker: Emergency cleanup also failed:", e2);
+      }
+    }
+  }
+
+  // Method to hide the marker without removing it completely
+  hide() {
+    if (this.div) {
+      this.div.style.display = "none";
+    }
+  }
+
+  // Method to show the marker
+  show() {
+    if (this.div) {
+      this.div.style.display = "block";
+    }
+  }
+
+  // Emergency cleanup method to force remove DOM elements
+  forceCleanup() {
+    // Force remove from map
+    try {
+      this.setMap(null);
+    } catch (e) {
+      console.warn("CustomMarker: Error in force cleanup setMap:", e);
+    }
+
+    // Force hide all elements
+    if (this.div) {
+      try {
+        this.div.style.display = "none";
+        this.div.style.visibility = "hidden";
+        this.div.style.opacity = "0";
+        this.div.style.pointerEvents = "none";
+      } catch (e) {
+        console.warn("CustomMarker: Error hiding main div:", e);
+      }
+    }
+
+    // Force hide child spans
+    this.childSpans.forEach((span) => {
+      if (span) {
+        try {
+          span.style.display = "none";
+          span.style.visibility = "hidden";
+          span.style.opacity = "0";
+        } catch (e) {
+          console.warn("CustomMarker: Error hiding child span:", e);
+        }
+      }
+    });
   }
 }
 
