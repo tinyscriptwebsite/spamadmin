@@ -32,8 +32,9 @@
                                 Collection:</span>
 
                             <span class="input-group-text rounded fw-medium">$</span>
-                            <input type="text" class="form-control rounded fw-medium" v-model="body.payingCollection" />
+                            <input type="number" step="0.01" min="0" :max="order.unpaidCollection" class="form-control rounded fw-medium" v-model="body.payingCollection" />
                         </div>
+                        <small class="text-muted">Maximum amount: ${{ order.unpaidCollection }}</small>
                     </div>
                     <div class="row mt-3 gx-2">
                         <div class="col-6">
@@ -77,14 +78,47 @@ export default {
         };
     },
     mounted() {
+        // Set initial paying collection to unpaid collection amount
+        this.body.payingCollection = this.order?.unpaidCollection || 0;
     },
     watch: {
         order(newValue) {
-
+            // Update paying collection when order changes
+            if (newValue && newValue.unpaidCollection) {
+                this.body.payingCollection = newValue.unpaidCollection;
+            }
         },
+        'body.payingCollection': {
+            handler(newValue) {
+                // Convert to number and validate
+                const amount = parseFloat(newValue) || 0;
+                const unpaidCollection = parseFloat(this.order?.unpaidCollection) || 0;
+                
+                // If amount exceeds unpaid collection, set it to unpaid collection
+                if (amount > unpaidCollection) {
+                    this.body.payingCollection = unpaidCollection;
+                    this.$root.Notification.error(`Amount cannot exceed unpaid collection of $${unpaidCollection}`);
+                }
+            },
+            immediate: false
+        }
     },
     methods: {
         submit() {
+            // Validate amount before submitting
+            const amount = parseFloat(this.body.payingCollection) || 0;
+            const unpaidCollection = parseFloat(this.order?.unpaidCollection) || 0;
+            
+            if (amount > unpaidCollection) {
+                this.$root.Notification.error(`Amount cannot exceed unpaid collection of $${unpaidCollection}`);
+                return;
+            }
+            
+            if (amount <= 0) {
+                this.$root.Notification.error('Amount must be greater than 0');
+                return;
+            }
+            
             this.loading = true;
             this.body.client = this.order?.client?._id;
             this.body.driver = this.order?.driver?._id;
@@ -98,9 +132,9 @@ export default {
                 country: this.order?.client?.country,
                 postalCode: this.order?.client?.postalCode,
                 phone: this.order?.client?.phone,
-                lastName: this.order?.client?.fullName
+                lastName: this.order?.client?.lastName
             };
-
+            
 
             this.$axios({
                 url: `/api/v1/order`,

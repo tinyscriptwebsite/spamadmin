@@ -96,10 +96,10 @@
             <div class="card-body-1 row">
               <div class="col-6">
                 <a href="javascript:" class="text-link-1 ao-analytics-opener opacity-75"
-                  @click="openTimeline('Total Received Amount', state.totalReceivable?.value, state.totalReceivable?.timeline)">View</a>
+                  @click="openTimeline('Total Receivable Amount', state.totalReceivable?.value, state.totalReceivable?.timeline)">View</a>
               </div>
               <div class="col-6 text-end">
-                <ReusableAnalytics title="Total Received Amount" :data="receivablelist" calcKey="orderAmount" />
+                <ReusableAnalytics title="Total Receivable Amount" :data="receivablelist" calcKey="orderAmount" />
               </div>
             </div>
           </div>
@@ -155,7 +155,7 @@
             <div class="card-header-1 row align-items-center">
               <p class="card-header-text-1 text-dark mb-2">Average Deliveries/Day</p>
               <div class="card-header-img-holder col-6 d-inline-flex align-items-center">
-                <p class="title-1">${{ state.averageDeliveriesDay?.value || 0 }}</p>
+                <p class="title-1">{{ state.averageDeliveriesDay?.value || 0 }}</p>
               </div>
               <div class="card-header-cntnt-holder col-6 text-end">
                 <p :class="`card-header-text-2 ${getGrowthColor(state.averageDeliveriesDay?.growth)}`">
@@ -478,7 +478,6 @@
 <script>
 import moment from "moment";
 import { ref } from "vue";
-import { EOrderStatus } from "~/utils/tyeps";
 import { calculateGrowth, filterByStatuse, inProgressStatuses, pendingStatuses, sumByKey, deliveredStatuses, cancelledStatuses, growthColor, fixed4Quantity, groupArrayByDate, formatWeight, productName } from "~/utils/utils";
 
 export default {
@@ -748,18 +747,35 @@ export default {
     getOrdersList({ order, history }) {
       const { current: currentOrders, all: allOrders, prev: previousOrders } = order;
       const { current: currentHistory, all: allHistory, prev: previousHistory } = history
+      
+      // Helper function to check if order is delivered (including collection orders with quantity > 0)
+      const isOrderDelivered = (order) => {
+        return deliveredStatuses.includes(order.status) || 
+               (order.status.toLowerCase().includes('collection') && (order.orderQuantity || 0) > 0);
+      };
+      
       this.orderlist = currentOrders
       const ReceivableStatus = filterByStatuse([...pendingStatuses, ...inProgressStatuses], currentOrders || []);
       this.receivablelist = ReceivableStatus;
-      const orderDeliverd = filterByStatuse(deliveredStatuses, currentOrders);
+      // Custom filter to include orders with collection status and order quantity > 0
+      const orderDeliverd = currentOrders.filter(isOrderDelivered);
       this.orderDeliverdList = orderDeliverd.map(item => {
         return {
           ...item,
-          productSold: item?.product.reduce((total, prd) => total + (prd?.soldQuantity || 0), 0),
+          productSold: item.orderQuantity,
         };
       });
-      const Receivable = sumByKey("orderAmount", ReceivableStatus)
-      const Deliveries = orderDeliverd.filter((order) => order.status.includes("DELIVERED")).length
+      
+      // Calculate receivable with special logic for collection orders
+      const Receivable = ReceivableStatus.reduce((total, order) => {
+        // If status includes collection and order quantity > 0, use unpaidCollection as receivable
+        if (order.status.toLowerCase().includes('collection') && (order.orderQuantity || 0) > 0) {
+          return total + (order.unpaidCollection || 0);
+        }
+        // Otherwise use orderAmount
+        return total + (order.orderAmount || 0);
+      }, 0);
+      const Deliveries = orderDeliverd.filter(isOrderDelivered).length
       const unpaidCollection = sumByKey("unpaidCollection", currentOrders)
       const recieveCollection = sumByKey("receivedAmount", currentOrders)
       const startDate = new Date(this.originalStart);
@@ -771,25 +787,22 @@ export default {
       const avgDeliveriesPerDay = Deliveries / dayDifference;
 
       const updatedOrders = orderDeliverd.map(item => {
-        const isDelivered = item?.status?.includes("DELIVERED");
+        const isDelivered = isOrderDelivered(item);
         return {
           ...item,
-          receivedCollection: (item.receivedAmount),
-          productSold: isDelivered && item?.product.reduce((total, prd) => total + (prd?.soldQuantity || 0), 0),
+          receivedCollection: (item.receivedAmount || 0),
+          productSold: isDelivered ? (item.orderQuantity || 0) : 0,
           totalDeliveries: isDelivered ? 1 : 0,
           AvgDeliveries: isDelivered / dayDifference
         };
       });
-      const productSold = orderDeliverd.filter(item => item.status.includes("DELIVERED")).reduce((total, order) => {
-        const orderTotal = order.product.reduce((ttl, prd) => ttl + (prd?.soldQuantity || 0), 0);
-        return total + orderTotal;
-      }, 0)
-      const delivered = filterByStatuse(deliveredStatuses, currentOrders).length;
+      const productSold = sumByKey("orderQuantity", orderDeliverd)
+      const delivered = currentOrders.filter(isOrderDelivered).length;
       const pending = filterByStatuse(pendingStatuses, currentOrders).length;
       const inProgress = filterByStatuse(inProgressStatuses, currentOrders).length;
       const cancle = filterByStatuse(cancelledStatuses, currentOrders).length;
       const rollOverOrders = currentOrders.filter(
-        (order) => order.rollOver || order.status.includes("RESCHEDULE")
+        (order) => order.isSchedule || order.status.includes("RESCHEDULED")
 
       )
       const rollOverAmount = rollOverOrders.reduce(
@@ -798,15 +811,15 @@ export default {
       )
 
       const preReceivableStatus = filterByStatuse([...pendingStatuses, ...inProgressStatuses], previousOrders);
-      const preOrderDeliverd = filterByStatuse(deliveredStatuses, previousOrders);
+             const preOrderDeliverd = previousOrders.filter(order => 
+         deliveredStatuses.includes(order.status) || 
+         (order.status.toLowerCase().includes('collection') && (order.orderQuantity || 0) > 0)
+       );
       const preReceivable = sumByKey("receivedAmount", preReceivableStatus)
-      const preDeliveries = preOrderDeliverd.filter((order) => order.status.includes("DELIVERED")).length
+      const preDeliveries = preOrderDeliverd.filter(isOrderDelivered).length
       const preUnpaidCollection = sumByKey("unpaidCollection", previousOrders)
       const preRecieveCollection = sumByKey("receivedAmount", previousOrders)
-      const preProductSold = preOrderDeliverd.reduce(
-        (total, order) => total + order.product?.soldQuantity,
-        0
-      )
+      const preProductSold = sumByKey("orderQuantity", preOrderDeliverd)
       const preAvgDeliveriesPerDay = preDeliveries / dayDifference;
 
       const totalRecievGrowth = calculateGrowth(Receivable, preReceivable);
@@ -817,16 +830,19 @@ export default {
       const avgDeliveriesPerDayGrowth = calculateGrowth(avgDeliveriesPerDay, preAvgDeliveriesPerDay)
 
       this.orderlist = allOrders.map(item => {
-        const isDelivered = item?.status?.includes("DELIVERED");
+        const isDelivered = isOrderDelivered(item);
         return {
           ...item,
-          RecieveCollection: (item.receivedAmount),
+          RecieveCollection: (item.receivedAmount || 0),
           totalDeliveries: isDelivered ? 1 : 0,
           AvgDeliveries: isDelivered / dayDifference
         };
       });
 
-      const orders = filterByStatuse(deliveredStatuses, currentOrders);
+      const orders = currentOrders.filter(order => 
+        deliveredStatuses.includes(order.status) || 
+        (order.status.toLowerCase().includes('collection') && (order.orderQuantity || 0) > 0)
+      );
       const dateWiseToalOrdersDeliverd = groupArrayByDate(orders);
       const dateWiseDeliverd = groupArrayByDate(orders);
       const dateWiseRecievbleAmount = groupArrayByDate(ReceivableStatus);
@@ -873,9 +889,9 @@ export default {
           timeline: dateWiseToalOrdersDeliverd.map(day => (
             {
               first: day.date,
-              second: `$${day.orders.reduce((sum, order) => sum + (order.receivedAmount || 0), 0)}`,
+              second: `${day.orders.length} deliveries`,
               details: day.orders.map(order => ({
-                first: `#${order.orderId} - ${productName(order.product) || "NA"} deliverd to ${order.client.fullName}- at ${moment(order.createdAt).format("hh:mma")}`,
+                first: `#${order.orderId} - ${productName(order.product) || "NA"} delivered to ${order.client.fullName} - at ${moment(order.createdAt).format("hh:mma")}`,
                 second: `$${order.receivedAmount || 0}`
               }))
             }))
@@ -885,10 +901,17 @@ export default {
           growth: totalRecievGrowth,
           timeline: dateWiseRecievbleAmount.map(day => ({
             first: day.date,
-            second: `$${day.orders.reduce((sum, order) => sum + (order.orderAmount || 0), 0)}`,
+            second: `$${day.orders.reduce((sum, order) => {
+              // If status includes collection and order quantity > 0, use unpaidCollection as receivable
+              if (order.status.toLowerCase().includes('collection') && (order.orderQuantity || 0) > 0) {
+                return sum + (order.unpaidCollection || 0);
+              }
+              // Otherwise use orderAmount
+              return sum + (order.orderAmount || 0);
+            }, 0)}`,
             details: day.orders.map(order => ({
               first: `#${order.orderId} - ${order.client.fullName} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName}`,
-              second: `$${order.orderAmount || 0}`
+              second: `$${order.status.toLowerCase().includes('collection') && (order.orderQuantity || 0) > 0 ? (order.unpaidCollection || 0) : (order.orderAmount || 0)}`
             }))
           }))
         },
@@ -899,8 +922,7 @@ export default {
             first: day.date,
             second: `$${day.orders.reduce((sum, order) => sum + (order.unpaidCollection || 0), 0)}`,
             details: day.orders.map(order => ({
-              first: `Payment pending for #${order.orderId} - ${order.client.fullName}`,
-              //  ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName}`,
+              first: `Payment pending for #${order.orderId} - ${order.client.fullName} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName}`,
               second: `$${order.unpaidCollection || 0}`
             }))
           }))
@@ -918,7 +940,7 @@ export default {
               details: dateWiseOrder.orders.map((order) => {
                 return {
                   first: `Payment received for #${order.orderId} - ${order.client.fullName} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName}`,
-                  second: `$${order.unpaidCollection + order.paidCollection}`
+                  second: `$${order.receivedAmount || 0}`
                 }
               })
             }
@@ -926,14 +948,14 @@ export default {
           )
         },
         averageDeliveriesDay: {
-          value: formatWeight(avgDeliveriesPerDay),
+          value: avgDeliveriesPerDay.toFixed(2),
           growth: avgDeliveriesPerDayGrowth,
           timeline: dateWisRecieveCollection?.map(day => ({
             first: day.date,
-            second: `${formatWeight(day.orders.reduce((sum, order) => sum + (order.totalDeliveries || 0), 0) / dayDifference)}`,
+            second: `${(day.orders.reduce((sum, order) => sum + (order.totalDeliveries || 0), 0) / dayDifference).toFixed(2)}`,
             details: day.orders.map(order => ({
-              first: `${order.orderId}. Deliverd by ${order.driver.fullName}, at ${moment(order.createdAt).format("hh:mma")}`,
-              second: `${formatWeight(order.totalDeliveries / dayDifference) || 0}`
+              first: `${order.orderId}. Delivered by ${order.driver.fullName}, at ${moment(order.createdAt).format("hh:mma")}`,
+              second: `${(order.totalDeliveries / dayDifference).toFixed(2) || 0}`
             }))
           }))
         },
@@ -942,21 +964,22 @@ export default {
           growth: ProductSoldGrowth,
           timeline: dateWiseProductSold.map((dateWiseOrder) => {
             return {
-              first: dateWiseOrder.date, second: `${formatWeight(dateWiseOrder.orders.reduce((total, order) => total + order.productSold, 0))}`,
+              first: dateWiseOrder.date,
+              second: `${formatWeight(dateWiseOrder.orders.reduce((total, order) => total + (order.productSold || 0), 0))}`,
               details: dateWiseOrder.orders.map((order) => {
                 return {
-                  first: `#${order.orderId} - ${productName(order.product)} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName}`, second: `${formatWeight(order.product.reduce((total, prd) => total + prd.soldQuantity, 0))}`
+                  first: `#${order.orderId} - ${productName(order.product)} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName}`,
+                  second: `${formatWeight(order.orderQuantity)}`
                 }
               })
             }
-          }
-          )
+          })
         },
         delivered: {
           value: delivered,
           timeline: dateWiseDeliverd?.map(day => ({
             first: day.date,
-            second: `$${day.orders.reduce((sum, order) => sum + (order.receivedAmount || 0), 0)}`,
+            second: `${day.orders.length} delivered`,
             details: day.orders.map(order => ({
               first: `#${order.orderId} - ${order.client.fullName} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName}`,
               second: `$${order.receivedAmount || 0}`
@@ -968,10 +991,10 @@ export default {
           timeline: dateWisePendingOrders.map((day) => {
             return {
               first: day.date,
-              second: `${formatWeight(day.orders.reduce((total, order) => total + order.orderQuantity, 0))}`,
+              second: `${day.orders.length} pending`,
               details: day.orders.map((order) => ({
                 first: `#${order.orderId} - ${productName(order.product)} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName}`,
-                second: `${order.orderQuantity}`
+                second: `${formatWeight(order.orderQuantity || 0)}`
               }))
             };
           })
@@ -981,7 +1004,7 @@ export default {
           value: inProgress,
           timeline: dateWiseInProgressOrders.map(day => ({
             first: day.date,
-            second: `$${day.orders.reduce((sum, order) => sum + (order.receivedAmount || 0), 0)}`,
+            second: `${day.orders.length} in progress`,
             details: day.orders.map(order => ({
               first: `#${order.orderId} - ${order.client.fullName} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName}`,
               second: `$${order.receivedAmount || 0}`
@@ -992,7 +1015,7 @@ export default {
           value: cancle,
           timeline: dateWiseCancleOrders.map(day => ({
             first: day.date,
-            second: `$${day.orders.reduce((sum, order) => sum + (order.receivedAmount || 0), 0)}`,
+            second: `${day.orders.length} cancelled`,
             details: day.orders.map(order => ({
               first: `#${order.orderId} - ${order.client.fullName} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName}`,
               second: `$${order.receivedAmount || 0}`
@@ -1002,12 +1025,18 @@ export default {
         rollOver: {
           value: rollOverAmount,
           timeline: datewiseRollOver.map((dateWiseOrder) => {
-            dateWiseOrder.orders = dateWiseOrder.orders.filter((order) => order.rollOver || order.status.includes(EOrderStatus.RESCHEDULED));
+            const filteredOrders = dateWiseOrder.orders.filter((order) => order.rollOver || order.status.includes("RESCHEDULED"));
             return {
-              first: dateWiseOrder.date, second: `$${dateWiseOrder.orders.reduce((total, order) => total + order.orderAmount, 0)}`, details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${productName(order.product)} - at ${moment(order.createdAt).format("hh:mma")}`, second: `$${order.orderAmount}` } })
+              first: dateWiseOrder.date,
+              second: `$${filteredOrders.reduce((total, order) => total + (order.orderAmount || 0), 0)}`,
+              details: filteredOrders.map((order) => {
+                return {
+                  first: `#${order.orderId} - ${productName(order.product)} - at ${moment(order.createdAt).format("hh:mma")}`,
+                  second: `$${order.orderAmount || 0}`
+                }
+              })
             }
-          }
-          )
+          })
         }
       }
       function getDatesBetween(startDate, endDate) {
@@ -1039,12 +1068,37 @@ export default {
 
         return chartData;
       }
+      
+      // Custom function for receivable calculation with collection logic
+      function getReceivableChartData(dates, dataList) {
+        const dataMap = {};
+
+        dataList.forEach(entry => {
+          const dateKey = moment(entry.date, 'DD MMM YYYY').date(); // numeric day
+          let totalAmount = 0;
+
+          entry.orders.forEach(order => {
+            // If status includes collection and order quantity > 0, use unpaidCollection as receivable
+            if (order.status.toLowerCase().includes('collection') && (order.orderQuantity || 0) > 0) {
+              totalAmount += order.unpaidCollection || 0;
+            } else {
+              // Otherwise use orderAmount
+              totalAmount += order.orderAmount || 0;
+            }
+          });
+
+          dataMap[dateKey] = (dataMap[dateKey] || 0) + totalAmount;
+        });
+        const chartData = dates.map(day => dataMap[day] || 0);
+
+        return chartData;
+      }
       const categories = getDatesBetween(this.originalStart, this.originalEnd)
 
-      const dateWiseReceivableChart = getChartSeriesData(categories, dateWiseRecievbleAmount, "receivedAmount")
+      const dateWiseReceivableChart = getReceivableChartData(categories, dateWiseRecievbleAmount)
       const dateWiseUnpaidCollectionChart = getChartSeriesData(categories, dateWiseUnpaidCollection, "unpaidCollection")
-      const dateWiseRecieveCollectionChart = getChartSeriesData(categories, dateWiseProductSold, "receivedCollection")
-      const dateWiseProductChart = getChartSeriesData(categories, dateWisRecieveCollection, "productSold")
+      const dateWiseRecieveCollectionChart = getChartSeriesData(categories, dateWisRecieveCollection, "receivedAmount")
+      const dateWiseProductChart = getChartSeriesData(categories, dateWiseProductSold, "productSold")
       const dateWiseDelieveriesChart = getChartSeriesData(categories, dateWisRecieveCollection, "totalDeliveries")
 
       const dateWiseAvgDeliverDay = getChartSeriesData(categories, dateWisRecieveCollection, "AvgDeliveries")
