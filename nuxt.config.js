@@ -4,7 +4,7 @@ import _API_ADDRESS, {
   _WEBSITE_ADDRESS,
   googleAPIKey,
   server,
-} from "./utils/constants";
+} from "./config";
 
 const packageJson = JSON.parse(readFileSync("./package.json", "utf-8"));
 

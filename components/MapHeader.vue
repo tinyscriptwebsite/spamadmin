@@ -74,12 +74,8 @@
 
                   </td>
                   <td class="fw-medium text-no-wrap">
-                    <v-btn v-if="item.status.includes('PENDING') || item.status.includes('RESCHEDULE')" small
-                      @click="viewETA(item)" color="primary">View
+                    <v-btn small @click="viewETA(item)" color="primary">View
                       Route</v-btn>
-                    <P v-else>
-                      -
-                    </P>
                   </td>
                 </tr>
               </tbody>

@@ -63,14 +63,14 @@
 
       <ExternalChat v-model="showExternalChat" :orderId="currentChatOrderId" :driverName="currentChatDriverName" />
     </div>
-    <v-dialog v-model="dialog" max-width="1200">
-      <v-card>
-        <div class="d-flex align-center justify-space-between">
-          <v-card-title>Destination Info ({{ dialogData?.length }})</v-card-title>
-          <v-btn icon @click="dialog = false" class="mr-2">
-            <v-icon>{{ mdiClose }}</v-icon>
-          </v-btn>
-        </div>
+         <v-dialog v-model="dialog" max-width="1200" persistent @click:outside="closeDialog" @keydown.esc="closeDialog">
+       <v-card>
+         <div class="d-flex align-center justify-space-between">
+           <v-card-title>Destination Info ({{ dialogData?.length }})</v-card-title>
+           <v-btn icon @click="closeDialog" class="mr-2">
+             <v-icon>{{ mdiClose }}</v-icon>
+           </v-btn>
+         </div>
         <v-simple-table dense class="p-0">
           <thead>
             <tr>
@@ -131,13 +131,10 @@
               <td class="pa-1">
                 <i @click="showOrderInfo(item)" class="fa-solid fa-up-right-from-square"></i>
               </td>
-              <td class="fw-medium text-no-wrap">
-                <v-btn v-if="
-                  item.status.includes('PENDING') ||
-                  item.status.includes('RESCHEDULE')
-                " small @click="showRouteOnMap(item)" color="primary">View Route</v-btn>
-                <P v-else> - </P>
-              </td>
+                             <td class="fw-medium text-no-wrap">
+                 <v-btn v-if="!item._isShowingRoute" small @click="showRouteOnMap(item)" color="primary">View Route</v-btn>
+                 <v-btn v-else small @click="removeRouteFromMap(item)" color="error">Clear Route</v-btn>
+               </td>
             </tr>
           </tbody>
         </v-simple-table>
@@ -278,6 +275,7 @@ export default {
       markerIconCache: new Map(), // Cache for marker icons to improve performance
       updateTimeout: null, // For debounced updates
       isFiltering: false, // Flag to track when filters are being applied
+      _mapClickListener: null, // Store map click listener reference
     };
   },
   mounted() {
@@ -288,12 +286,8 @@ export default {
     this.clearMapRefreshInterval();
     this.cleanupMarkers(); // Call the new cleanup method
 
-    // Additional cleanup for any remaining routes
-    if (this.dialogData) {
-      this.dialogData.forEach((item) => {
-        this.removeRouteFromMap(item);
-      });
-    }
+    // Clear all routes from the map
+    this.clearAllRoutes();
 
     // Clear any remaining intervals
     if (this.interval) {
@@ -311,6 +305,12 @@ export default {
     if (this.updateTimeout) {
       clearTimeout(this.updateTimeout);
       this.updateTimeout = null;
+    }
+
+    // Clear map click listener
+    if (this._mapClickListener) {
+      google.maps.event.removeListener(this._mapClickListener);
+      this._mapClickListener = null;
     }
   },
   watch: {
@@ -458,7 +458,7 @@ export default {
         }
       },
       immediate: true, // Run immediately when component is created
-      deep: true,
+      deep: false, // Changed from true to false to prevent recursive calls
     },
     enableDirections(newVal) {
       this.updateDirectionsOnMap(newVal);
@@ -509,11 +509,59 @@ export default {
 
       return ""; // fallback
     },
-    async showRouteOnMap(item) {
-      try {
-        // Set loading state
-        this.$set(item, "_isShowingRoute", true);
-        this.dialog = false;
+         // Method to properly close dialog and clean up routes
+     closeDialog() {
+       // Reset the showing route state for all items
+       if (this.dialogData) {
+         this.dialogData.forEach((item) => {
+           this.$delete(item, "_isShowingRoute");
+         });
+       }
+       
+       // Close the dialog
+       this.dialog = false;
+       
+       // Clear dialog data to free memory
+       this.dialogData = null;
+       this.currentMarkerKey = null;
+       this.showMarkerInfoInDialog = undefined;
+     },
+
+     // Method to clear all routes from the map
+     clearAllRoutes() {
+       if (this.dialogData) {
+         this.dialogData.forEach((item) => {
+           this.removeRouteFromMap(item);
+         });
+       }
+       
+       // Also clear any routes that might be stored on items not in dialogData
+       this.markers.forEach((markerInfo) => {
+         if (markerInfo.items) {
+           markerInfo.items.forEach((item) => {
+             if (item._directionsRenderer || item._actualPathRenderer) {
+               this.removeRouteFromMap(item);
+             }
+           });
+         }
+       });
+     },
+
+     async showRouteOnMap(item) {
+       try {
+         // Set loading state
+         this.$set(item, "_isShowingRoute", true);
+         
+         // Close dialog directly without calling closeDialog to avoid circular dependency
+         if (this.dialogData) {
+           this.dialogData.forEach((dialogItem) => {
+             this.$delete(dialogItem, "_isShowingRoute");
+           });
+         }
+         this.dialog = false;
+         this.dialogData = null;
+         this.currentMarkerKey = null;
+         this.showMarkerInfoInDialog = undefined;
         // Get driver's current location (last point in history)
         const driverPoints = item.driverPointHistory || [];
         const lastDriverPoint =
@@ -542,75 +590,91 @@ export default {
           item._actualPathRenderer.setMap(null);
         }
 
-        // 1. Draw the actual path taken by driver (from driverPointHistory)
-        if (driverPoints.length > 1) {
+        // Check if we have driver point history
+        const hasDriverHistory = driverPoints.length > 1;
+
+        if (hasDriverHistory) {
+          // Only show actual path when driver history exists
           const actualPath = new google.maps.Polyline({
             path: driverPoints.map((p) => ({ lat: p.lat, lng: p.lng })),
             geodesic: true,
-            strokeColor: "#FF0000", // Red for actual path
+            strokeColor: "#008000", // green for actual path
             strokeOpacity: 0.8,
             strokeWeight: 4,
             zIndex: 1000,
+            clickable: false, // Prevent interference with map clicks
           });
           actualPath.setMap(this.map);
           this.$set(item, "_actualPathRenderer", actualPath);
+
+          // Fit bounds to show actual path
+          const bounds = new google.maps.LatLngBounds();
+          
+          // Include all driver points in bounds
+          driverPoints.forEach((point) => {
+            bounds.extend(new google.maps.LatLng(point.lat, point.lng));
+          });
+          
+          // Also include destination
+          bounds.extend(destination);
+
+          this.map.fitBounds(bounds);
+        } else {
+          // Show planned route only when no driver history exists
+          const directionsRenderer = new google.maps.DirectionsRenderer({
+            map: this.map,
+            suppressMarkers: true,
+            polylineOptions: {
+              strokeColor: "#0000FF", // app Blue for planned route
+              strokeOpacity: 1.0,
+              strokeWeight: 5,
+              zIndex: 999,
+              clickable: false, // Prevent interference with map clicks
+            },
+          });
+
+          // Calculate and display route
+          const response = await new Promise((resolve, reject) => {
+            this.directionsService.route(
+              {
+                origin: origin,
+                destination: destination,
+                travelMode: google.maps.TravelMode.DRIVING,
+              },
+              (result, status) => {
+                if (status === "OK") resolve(result);
+                else reject(status);
+              }
+            );
+          });
+
+          // Display the route
+          directionsRenderer.setDirections(response);
+
+          // Fit bounds to show planned route
+          const bounds = new google.maps.LatLngBounds();
+          bounds.extend(origin);
+          bounds.extend(destination);
+
+          this.map.fitBounds(bounds);
+
+          // Store the renderer reference on the item
+          this.$set(item, "_directionsRenderer", directionsRenderer);
         }
 
-        // 2. Draw the route from last position to destination
-        const directionsRenderer = new google.maps.DirectionsRenderer({
-          map: this.map,
-          suppressMarkers: true,
-          polylineOptions: {
-            strokeColor: "#4285F4", // Blue for planned route
-            strokeOpacity: 1.0,
-            strokeWeight: 5,
-            zIndex: 999,
-          },
-        });
+        // Ensure map click events are properly set up after showing route
+        this.ensureMapClickEvents();
 
-        // Calculate and display route
-        const response = await new Promise((resolve, reject) => {
-          this.directionsService.route(
-            {
-              origin: origin,
-              destination: destination,
-              travelMode: google.maps.TravelMode.DRIVING,
-            },
-            (result, status) => {
-              if (status === "OK") resolve(result);
-              else reject(status);
-            }
-          );
-        });
-
-        // Display the route
-        directionsRenderer.setDirections(response);
-
-        // Fit bounds to show entire route and actual path
-        const bounds = new google.maps.LatLngBounds();
-        bounds.extend(origin);
-        bounds.extend(destination);
-
-        // Include all driver points in bounds
-        driverPoints.forEach((point) => {
-          bounds.extend(new google.maps.LatLng(point.lat, point.lng));
-        });
-
-        this.map.fitBounds(bounds);
-
-        // Store the renderer reference on the item
-        this.$set(item, "_directionsRenderer", directionsRenderer);
-
-        // Automatically remove after 20 seconds
+        // Automatically remove after 10 seconds
         setTimeout(() => {
           this.removeRouteFromMap(item);
         }, 10000);
-      } catch (error) {
-        console.error("Error showing route:", error);
-        this.$root.Notification.error("Could not display route");
-      } finally {
-        this.$set(item, "_isShowingRoute", false);
-      }
+             } catch (error) {
+         console.error("Error showing route:", error);
+         this.$root.Notification.error("Could not display route");
+       } finally {
+         this.$set(item, "_isShowingRoute", false);
+       }
     },
 
     removeRouteFromMap(item) {
@@ -621,20 +685,36 @@ export default {
         this.$delete(item, "_directionsRenderer");
       }
       if (item._actualPathRenderer) {
+        // Clear event listeners before removing
+        google.maps.event.clearInstanceListeners(item._actualPathRenderer);
         item._actualPathRenderer.setMap(null);
         this.$delete(item, "_actualPathRenderer");
       }
+      
+      // Reset the showing route state
+      this.$delete(item, "_isShowingRoute");
+      
+      // Ensure map click events are restored
+      this.ensureMapClickEvents();
     },
 
-    // Add this to your beforeDestroy hook
-    beforeDestroy() {
-      // Clean up any remaining routes
-      if (this.dialogData) {
-        this.dialogData.forEach((item) => {
-          this.removeRouteFromMap(item);
-        });
+    // Method to ensure map click events are properly set up
+    ensureMapClickEvents() {
+      // Remove any existing map click listener to prevent duplicates
+      if (this._mapClickListener) {
+        google.maps.event.removeListener(this._mapClickListener);
       }
+      
+      // Add a new map click listener
+      this._mapClickListener = google.maps.event.addListener(this.map, "click", () => {
+        if (this.activeInfoWindow) {
+          this.activeInfoWindow.close();
+          this.activeInfoWindow = null;
+        }
+      });
     },
+
+         // Remove the duplicate beforeDestroy method since it's already defined above
     OpenExternalChat(payload) {
       this.currentChatOrderId = payload?._id;
       this.currentChatDriverName = payload?.driverName;
@@ -739,6 +819,10 @@ export default {
       this.bounds = new google.maps.LatLngBounds();
       this.directionsService = new google.maps.DirectionsService();
       this.receivePoints = true;
+      
+      // Ensure map click events are properly set up
+      this.ensureMapClickEvents();
+      
       await this.getData();
     },
     afterReceiveNewPoints(newPoints) {
@@ -793,7 +877,6 @@ export default {
           });
 
           end.addListener("click", () => {
-            this.$emit("refresh-data", pointKey);
             this.showMarkerInfoInDialog = pointKey;
           });
 
@@ -997,14 +1080,23 @@ export default {
     async afterCompleteDrawMarkersInMap(e) {
       this.receivePoints = false;
     },
-    showOrderInfo(item) {
-      this.orderInfo = {
-        ...item,
-        totalMinutes: this.lastTotalMinutesMap[item.orderId] || 0,
-      };
-      this.dialogData = null;
-      this.dialog = false;
-    },
+         showOrderInfo(item) {
+       this.orderInfo = {
+         ...item,
+         totalMinutes: this.lastTotalMinutesMap[item.orderId] || 0,
+       };
+       
+       // Close dialog directly to avoid circular dependency
+       if (this.dialogData) {
+         this.dialogData.forEach((dialogItem) => {
+           this.$delete(dialogItem, "_isShowingRoute");
+         });
+       }
+       this.dialog = false;
+       this.dialogData = null;
+       this.currentMarkerKey = null;
+       this.showMarkerInfoInDialog = undefined;
+     },
     clearOrderInfo() {
       this.orderInfo = null;
       this.showExternalChat = false;

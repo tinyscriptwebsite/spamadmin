@@ -3,11 +3,12 @@
   "version": "1.0.78",
   "private": true,
   "scripts": {
-    "dev": "nuxt",
-    "build": "nuxt build",
-    "start": "nuxt start",
-    "generate": "nuxt generate",
-    "export": "nuxt build && nuxt generate"
+    "dev": "nuxt dev",
+    "staging": "nuxt dev --dotenv .env.staging",
+    "build": "nuxt build --dotenv .env.production",
+    "start": "nuxt start --dotenv .env.production",
+    "generate": "nuxt generate --dotenv .env.production",
+    "export": "nuxt build --dotenv .env.production && nuxt generate --dotenv .env.production"
   },
   "dependencies": {
     "@capacitor/core": "^7.1.0",
