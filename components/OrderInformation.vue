@@ -278,14 +278,16 @@
                     data?.status.includes('PROGRESS') &&
                     lastRemainingMinutes !== undefined
                   " style="font-weight: 700">
-                    {{ formatTimeRemaining(lastRemainingMinutes) }} remaining
+                    {{ formatTimeRemaining(lastRemainingMinutes) }} remaining {{ data.ETADelay ? "(Late by " +
+                      data.ETADelay + " min)" : "" }}
                   </span>
                   <span v-if="
                     data?.status.includes('DELIVERED') &&
                     data?.deliveredAt &&
                     data.deliveryStarted
                   " style="font-weight: 700">
-                    Delivered in {{ calculateDeliveryTime(data) }}
+                    Delivered in {{ calculateDeliveryTime(data) }} {{ data.ETADelay ? "(Late by " +
+                      calculateLateTime(data.ETADelay) + ")" : "" }}
                   </span>
                 </p>
               </div>
@@ -539,6 +541,17 @@ export default {
       const totalMinutes = Math.floor(deliveredAt - deliveryTime);
       const hours = Math.floor(totalMinutes / 60);
       const minutes = totalMinutes % 60;
+
+      let result = "";
+      if (hours > 0) result += `${hours}h `;
+      if (minutes > 0 || hours === 0)
+        result += `${minutes === 0 ? 1 : minutes} min`;
+
+      return result.trim();
+    },
+    calculateLateTime(minute) {
+      const hours = Math.floor(minute / 60);
+      const minutes = minute % 60;
 
       let result = "";
       if (hours > 0) result += `${hours}h `;

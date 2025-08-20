@@ -842,7 +842,6 @@ export default {
       newPoints.forEach((point) => {
         // Double-check if this point should be visible based on current filters
         if (!this.matchesCurrentFilters(point)) {
-          console.log(point);
           return; // Skip this point entirely
         }
 
@@ -1459,7 +1458,6 @@ export default {
 
     // Method to check if an item matches current filters
     matchesCurrentFilters(item) {
-      console.log(item);
       if (!item) {
         return false;
       }
@@ -1501,7 +1499,6 @@ export default {
       // Check postal code filter
       if (this.postalCode && this.postalCode !== "" && this.postalCode !== null) {
         const itemPostalCode = item.destination;
-        console.log(itemPostalCode, this.postalCode);
         if (!itemPostalCode || itemPostalCode.toString() !== this.postalCode.toString()) {
           return false;
         }

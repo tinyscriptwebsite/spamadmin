@@ -287,7 +287,8 @@
                       {{ progressPercentage.toFixed(0) }}% Complete
                       <span v-if="data?.remainingMinutes !== undefined">
                         (ETA:
-                        {{ formatTimeRemaining(remainingMinutes) }} remaining)
+                        {{ formatTimeRemaining(remainingMinutes) }} remaining) {{ data.ETADelay ? "(Late by " +
+                          data.ETADelay + " min)" : "" }}
                       </span>
                     </p>
                   </div>
@@ -300,7 +301,8 @@
                     top: '23px',
                   }">
                     <p class="timeline-text-1">
-                      Delivered in {{ deliveryTime }}
+                      Delivered in {{ deliveryTime }} {{ data.ETADelay ? "(Late by " +
+                        calculateLateTime(data.ETADelay) + ")" : "" }}
                     </p>
                   </div>
                 </div>
@@ -570,6 +572,17 @@ export default {
         "-"
       );
     },
+    calculateLateTime(minute) {
+      const hours = Math.floor(minute / 60);
+      const minutes = minute % 60;
+
+      let result = "";
+      if (hours > 0) result += `${hours}h `;
+      if (minutes > 0 || hours === 0)
+        result += `${minutes === 0 ? 1 : minutes} min`;
+
+      return result.trim();
+    },
     getLineProgress(index) {
       const totalSteps = this.data?.timeline?.length || 1;
       return (index / totalSteps) * 100;
@@ -728,7 +741,6 @@ export default {
           this.loading = false;
           if (response.data.status) {
             this.data = response.data.data;
-            console.log(this.data?.status)
           } else if (response.data.message)
             this.$root.Notification.error(response.data.message);
         })

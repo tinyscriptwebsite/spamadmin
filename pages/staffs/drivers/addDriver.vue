@@ -1354,7 +1354,6 @@ export default {
     // Time validation method
     validateTime(timeString, dayName, field) {
       if (!timeString) return true;
-      console.log(timeString,dayName,field);
       const [hours, minutes] = timeString.split(":").map(Number);
 
       // Check if time format is valid (hours: 0-23, minutes: 0-59)

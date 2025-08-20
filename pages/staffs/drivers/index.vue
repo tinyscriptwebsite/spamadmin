@@ -724,7 +724,6 @@ export default {
               )
             },
           };
-          console.log(this.state)
         } catch (error) {
           console.error('Failed to fetch finance chart data:', error);
         } finally {

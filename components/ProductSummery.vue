@@ -182,7 +182,6 @@ export default {
   },
   watch: {
     date(newVal) {
-      console.log(newVal);
       if (newVal && newVal.start && newVal.end) {
         this.afterUpdateDate(newVal);
       }

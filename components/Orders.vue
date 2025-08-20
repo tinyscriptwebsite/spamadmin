@@ -8,11 +8,6 @@
         Orders
         <span class="text-subtitle-1">({{ items.length }})</span>
       </h3>
-      <!-- <reschedule
-        :driver="driver"
-        :defaultQuery="defaultQuery"
-        @update="afterUpdateSchedule"
-      /> -->
     </div>
 
     <!-- Single v-for loop with blink class on the main container -->
@@ -168,7 +163,7 @@ export default {
     isDelayed(order) {
       return (
         order.status === "IN_PROGRESS_DELAY" ||
-        order.status === "DELIVERED_DELAYED"
+        order.status === "DELIVERED_DELAYED" || order.ETADelay > 0
       );
     },
     formatDelay(item) {

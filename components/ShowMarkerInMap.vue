@@ -91,7 +91,6 @@ export default {
         zoom: 17,
         center: { lat: 43.6532, lng: -79.3832 }, // Default center (example)
       });
-      console.log(this.driverLocation);
       // Initialize Directions service and renderer
       this.directionsService = new google.maps.DirectionsService();
               this.directionsRenderer = new google.maps.DirectionsRenderer({
