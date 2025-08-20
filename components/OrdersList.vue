@@ -63,7 +63,7 @@
               <img
                 v-else-if="
                   item.status.includes('PENDING') ||
-                  item.status.includes('RESCHEDULED')
+                  item.status.includes('RESCHEDULE')
                 "
                 src="/images/delivery-Bagde-1.svg"
                 width="36"
