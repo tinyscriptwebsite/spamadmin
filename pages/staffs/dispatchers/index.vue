@@ -240,6 +240,7 @@
 </template>
 
 <script>
+import moment from "moment";
 import { ref } from "vue";
 import {
   calculateGrowth,

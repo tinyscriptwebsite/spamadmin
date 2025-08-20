@@ -248,6 +248,7 @@
 </template>
 
 <script>
+import moment from 'moment';
 import { ref } from 'vue';
 import { EOrderStatus } from '~/utils/tyeps';
 import { calculateGrowth, deliveredStatuses, filterByStatuse, formatWeight, groupArrayByDate, growthColor, productName } from '~/utils/utils';
