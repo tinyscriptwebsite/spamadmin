@@ -21,11 +21,11 @@ export default {
     background: "#101010",
   },
   loading: {
-    color: '#3B8070',
-    height: '2px',
+    color: "#3B8070",
+    height: "2px",
     continuous: true,
     duration: 2000,
-    throttle: 200
+    throttle: 200,
   },
   // Global page headers: https://go.nuxtjs.dev/config-head
   head: {
@@ -64,46 +64,6 @@ export default {
         loading: "lazy",
         defer: true,
       },
-      {
-        src: `${_WEBSITE_ADDRESS}/js/jquery-3.7.0.min.js`,
-        type: "text/javascript",
-        defer: true,
-      },
-      {
-        src: `${_WEBSITE_ADDRESS}/js/bootstrap.bundle.min.js`,
-        type: "text/javascript",
-        defer: true,
-      },
-      // {
-      //   src: `${_WEBSITE_ADDRESS}/js/custom.js`,
-      //   type: "text/javascript",
-      //   defer: true,
-      // },
-      {
-        src: `${_WEBSITE_ADDRESS}/js/moment.min.js`,
-        type: "text/javascript",
-        defer: true,
-      },
-      // {
-      //   src: `${_WEBSITE_ADDRESS}/js/daterangepicker.js`,
-      //   type: "text/javascript",
-      //   defer: true,
-      // },
-      // {
-      //   src: `${_WEBSITE_ADDRESS}/js/apexcharts.min.js`,
-      //   type: "text/javascript",
-      //   defer: true,
-      // },
-      // {
-      //   src: `${_WEBSITE_ADDRESS}/js/select2.min.js`,
-      //   type: "text/javascript",
-      //   defer: true,
-      // },
-      // {
-      //   src: `${_WEBSITE_ADDRESS}/js/smooth-scrollbar.js`,
-      //   type: "text/javascript",
-      //   defer: true,
-      // },
     ],
   },
   // Global CSS: https://go.nuxtjs.dev/config-css
@@ -115,10 +75,8 @@ export default {
     "~/plugins/main",
     "~/plugins/google-maps.js",
     "~/plugins/lodash.js",
-    // { src: "@/plugins/jquery-daterangepicker.js", mode: "client" },
   ],
   css: [
-    // "~/assets/css/select2.min.css",
     "~/assets/css/font-awesome.min.css",
     "~/assets/css/page.css",
     "~/assets/css/bootstrap.min.css",
@@ -127,13 +85,13 @@ export default {
   // Auto import components: https://go.nuxtjs.dev/config-components
   components: {
     dirs: [
-      '~/components',
+      "~/components",
       {
-        path: '~/components',
-        pattern: '**/*.vue',
-        ignore: ['**/index.vue']
-      }
-    ]
+        path: "~/components",
+        pattern: "**/*.vue",
+        ignore: ["**/index.vue"],
+      },
+    ],
   },
 
   // Modules for dev and build (recommended): https://go.nuxtjs.dev/config-modules
@@ -290,22 +248,22 @@ export default {
     // Lazy loading optimization
     optimization: {
       splitChunks: {
-        chunks: 'all',
+        chunks: "all",
         cacheGroups: {
           vendor: {
             test: /[\\/]node_modules[\\/]/,
-            name: 'vendors',
-            chunks: 'all',
-            priority: 10
+            name: "vendors",
+            chunks: "all",
+            priority: 10,
           },
           common: {
-            name: 'common',
+            name: "common",
             minChunks: 2,
-            chunks: 'all',
-            priority: 5
-          }
-        }
-      }
-    }
+            chunks: "all",
+            priority: 5,
+          },
+        },
+      },
+    },
   },
 };

@@ -1,8 +1,7 @@
 import Vue from "vue";
 import VueApexCharts from "vue-apexcharts";
 import io from "socket.io-client"; // Import socket.io-client
-import _API_ADDRESS from "~/config";
-
+import _API_ADDRESS from "../config";
 // Register ApexCharts component globally
 Vue.use(VueApexCharts);
 Vue.component("apexchart", VueApexCharts);

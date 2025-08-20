@@ -35,17 +35,21 @@
               >UpdatedAt:
               {{ new Date(data?.updatedAt).toLocaleDateString() }}</v-card-title
             >
-            <v-card-title class="py-0 my-0">Device: {{ data?.device }}</v-card-title>
+            <v-card-title class="py-0 my-0"
+              >Device: {{ data?.device }}</v-card-title
+            >
             <v-subheader>Creator</v-subheader>
             <v-card-title class="py-0 my-0"
               >FullName : {{ data?.creator?.fullName }}</v-card-title
             >
             <v-divider />
-            <v-card-subtitle class="my-0 py-0"
-              >
+            <v-card-subtitle class="my-0 py-0">
               <v-icon small>mdi-clock-outline</v-icon>
               Last Update Of Document
-              <span class="font-weight-bold">{{ $timeAgo.format(new Date(data.updatedAt)) }}</span> {{new Date(data?.updatedAt).toTimeString()}}</v-card-subtitle
+              <span class="font-weight-bold">{{
+                $timeAgo.format(new Date(data.updatedAt))
+              }}</span>
+              {{ new Date(data?.updatedAt).toTimeString() }}</v-card-subtitle
             >
           </div>
           <driver-license
@@ -62,7 +66,10 @@
                 <p class="co-title-1">Driver</p>
               </div>
               <div class="col-md-6 text-end">
-                <a class="btn-bordered-1 me-2 d-inline-block" @click="$router.go(-1)">
+                <a
+                  class="btn-bordered-1 me-2 d-inline-block"
+                  @click="$router.go(-1)"
+                >
                   Back</a
                 >
                 <v-btn
@@ -91,7 +98,9 @@
         </div>
         <div class="col-md-6">
           <div class="form-group">
-            <label class="fw-medium opacity-50 mb-1" for="">Date of Birth</label>
+            <label class="fw-medium opacity-50 mb-1" for=""
+              >Date of Birth</label
+            >
             <input
               required
               v-model="body.dob"
@@ -117,7 +126,9 @@
         </div>
         <div class="col-md-6">
           <div class="form-group">
-            <label class="fw-medium opacity-50 mb-1" for="">Email Address</label>
+            <label class="fw-medium opacity-50 mb-1" for=""
+              >Email Address</label
+            >
             <input
               type="email"
               required
@@ -143,27 +154,24 @@
         <div class="col-md-6">
           <div class="form-group">
             <label class="fw-medium opacity-50 mb-1" for="">Home Address</label>
-            <!-- <input
-                v-model="body.address"
-                type="text"
-                class="form-control shadow-none"
-                placeholder="Enter your address"
-              /> -->
             <auto-complete-google
               id="address"
-              :defaultValue="body.address"
               placeholder="Enter your address"
+              :defaultValue="body.address"
               @update="
                 (e) => {
                   body.address = e;
                 }
               "
+              @updateT="afterUpdateT"
             />
           </div>
         </div>
         <div class="col-md-12">
           <div class="form-group">
-            <label class="fw-medium opacity-50 mb-1" for="">Driver License Number</label>
+            <label class="fw-medium opacity-50 mb-1" for=""
+              >Driver License Number</label
+            >
             <input
               v-model="body.driverLicenseNumber"
               type="text"
@@ -208,206 +216,19 @@
           <div class="form-group">
             <label class="fw-medium opacity-50 mb-1" for="">Country</label>
             <select
-              class="form-select shadow-none head-dr-dropdown"
-              id="discountry"
               v-model="body.country"
+              class="form-control select-control-1 shadow-none"
+              name="country"
+              id="countries"
             >
               <option value="">Select Country</option>
-              <option value="AF">Afghanistan</option>
-              <option value="AL">Albania</option>
-              <option value="DZ">Algeria</option>
-              <option value="AS">American Samoa</option>
-              <option value="AD">Andorra</option>
-              <option value="AO">Angola</option>
-              <option value="AI">Anguilla</option>
-              <option value="AQ">Antarctica</option>
-              <option value="AG">Antigua and Barbuda</option>
-              <option value="AR">Argentina</option>
-              <option value="AM">Armenia</option>
-              <option value="AW">Aruba</option>
-              <option value="AU">Australia</option>
-              <option value="AT">Austria</option>
-              <option value="AZ">Azerbaijan</option>
-              <option value="BS">Bahamas</option>
-              <option value="BH">Bahrain</option>
-              <option value="BD">Bangladesh</option>
-              <option value="BB">Barbados</option>
-              <option value="BY">Belarus</option>
-              <option value="BE">Belgium</option>
-              <option value="BZ">Belize</option>
-              <option value="BJ">Benin</option>
-              <option value="BM">Bermuda</option>
-              <option value="BT">Bhutan</option>
-              <option value="BO">Bolivia</option>
-              <option value="BA">Bosnia and Herzegovina</option>
-              <option value="BW">Botswana</option>
-              <option value="BR">Brazil</option>
-              <option value="BN">Brunei</option>
-              <option value="BG">Bulgaria</option>
-              <option value="BF">Burkina Faso</option>
-              <option value="BI">Burundi</option>
-              <option value="CV">Cabo Verde</option>
-              <option value="KH">Cambodia</option>
-              <option value="CM">Cameroon</option>
-              <option value="CA">Canada</option>
-              <option value="KY">Cayman Islands</option>
-              <option value="CF">Central African Republic</option>
-              <option value="TD">Chad</option>
-              <option value="CL">Chile</option>
-              <option value="CN">China</option>
-              <option value="CO">Colombia</option>
-              <option value="KM">Comoros</option>
-              <option value="CG">Congo</option>
-              <option value="CR">Costa Rica</option>
-              <option value="HR">Croatia</option>
-              <option value="CU">Cuba</option>
-              <option value="CY">Cyprus</option>
-              <option value="CZ">Czechia</option>
-              <option value="DK">Denmark</option>
-              <option value="DJ">Djibouti</option>
-              <option value="DM">Dominica</option>
-              <option value="DO">Dominican Republic</option>
-              <option value="EC">Ecuador</option>
-              <option value="EG">Egypt</option>
-              <option value="SV">El Salvador</option>
-              <option value="GQ">Equatorial Guinea</option>
-              <option value="ER">Eritrea</option>
-              <option value="EE">Estonia</option>
-              <option value="SZ">Eswatini</option>
-              <option value="ET">Ethiopia</option>
-              <option value="FJ">Fiji</option>
-              <option value="FI">Finland</option>
-              <option value="FR">France</option>
-              <option value="GA">Gabon</option>
-              <option value="GM">Gambia</option>
-              <option value="GE">Georgia</option>
-              <option value="DE">Germany</option>
-              <option value="GH">Ghana</option>
-              <option value="GR">Greece</option>
-              <option value="GD">Grenada</option>
-              <option value="GT">Guatemala</option>
-              <option value="GN">Guinea</option>
-              <option value="GW">Guinea-Bissau</option>
-              <option value="GY">Guyana</option>
-              <option value="HT">Haiti</option>
-              <option value="HN">Honduras</option>
-              <option value="HU">Hungary</option>
-              <option value="IS">Iceland</option>
-              <option value="IN">India</option>
-              <option value="ID">Indonesia</option>
-              <option value="IR">Iran</option>
-              <option value="IQ">Iraq</option>
-              <option value="IE">Ireland</option>
-              <option value="IL">Israel</option>
-              <option value="IT">Italy</option>
-              <option value="JM">Jamaica</option>
-              <option value="JP">Japan</option>
-              <option value="JO">Jordan</option>
-              <option value="KZ">Kazakhstan</option>
-              <option value="KE">Kenya</option>
-              <option value="KI">Kiribati</option>
-              <option value="KP">Korea (North)</option>
-              <option value="KR">Korea (South)</option>
-              <option value="KW">Kuwait</option>
-              <option value="KG">Kyrgyzstan</option>
-              <option value="LA">Laos</option>
-              <option value="LV">Latvia</option>
-              <option value="LB">Lebanon</option>
-              <option value="LS">Lesotho</option>
-              <option value="LR">Liberia</option>
-              <option value="LY">Libya</option>
-              <option value="LI">Liechtenstein</option>
-              <option value="LT">Lithuania</option>
-              <option value="LU">Luxembourg</option>
-              <option value="MG">Madagascar</option>
-              <option value="MW">Malawi</option>
-              <option value="MY">Malaysia</option>
-              <option value="MV">Maldives</option>
-              <option value="ML">Mali</option>
-              <option value="MT">Malta</option>
-              <option value="MH">Marshall Islands</option>
-              <option value="MR">Mauritania</option>
-              <option value="MU">Mauritius</option>
-              <option value="MX">Mexico</option>
-              <option value="FM">Micronesia</option>
-              <option value="MD">Moldova</option>
-              <option value="MC">Monaco</option>
-              <option value="MN">Mongolia</option>
-              <option value="ME">Montenegro</option>
-              <option value="MA">Morocco</option>
-              <option value="MZ">Mozambique</option>
-              <option value="MM">Myanmar</option>
-              <option value="NA">Namibia</option>
-              <option value="NR">Nauru</option>
-              <option value="NP">Nepal</option>
-              <option value="NL">Netherlands</option>
-              <option value="NZ">New Zealand</option>
-              <option value="NI">Nicaragua</option>
-              <option value="NE">Niger</option>
-              <option value="NG">Nigeria</option>
-              <option value="MK">North Macedonia</option>
-              <option value="NO">Norway</option>
-              <option value="OM">Oman</option>
-              <option value="PK">Pakistan</option>
-              <option value="PW">Palau</option>
-              <option value="PS">Palestine</option>
-              <option value="PA">Panama</option>
-              <option value="PG">Papua New Guinea</option>
-              <option value="PY">Paraguay</option>
-              <option value="PE">Peru</option>
-              <option value="PH">Philippines</option>
-              <option value="PL">Poland</option>
-              <option value="PT">Portugal</option>
-              <option value="QA">Qatar</option>
-              <option value="RO">Romania</option>
-              <option value="RU">Russia</option>
-              <option value="RW">Rwanda</option>
-              <option value="WS">Samoa</option>
-              <option value="SM">San Marino</option>
-              <option value="ST">Sao Tome and Principe</option>
-              <option value="SA">Saudi Arabia</option>
-              <option value="SN">Senegal</option>
-              <option value="RS">Serbia</option>
-              <option value="SC">Seychelles</option>
-              <option value="SL">Sierra Leone</option>
-              <option value="SG">Singapore</option>
-              <option value="SK">Slovakia</option>
-              <option value="SI">Slovenia</option>
-              <option value="SB">Solomon Islands</option>
-              <option value="SO">Somalia</option>
-              <option value="ZA">South Africa</option>
-              <option value="ES">Spain</option>
-              <option value="LK">Sri Lanka</option>
-              <option value="SD">Sudan</option>
-              <option value="SR">Suriname</option>
-              <option value="SE">Sweden</option>
-              <option value="CH">Switzerland</option>
-              <option value="SY">Syria</option>
-              <option value="TW">Taiwan</option>
-              <option value="TJ">Tajikistan</option>
-              <option value="TZ">Tanzania</option>
-              <option value="TH">Thailand</option>
-              <option value="TL">Timor-Leste</option>
-              <option value="TG">Togo</option>
-              <option value="TO">Tonga</option>
-              <option value="TT">Trinidad and Tobago</option>
-              <option value="TN">Tunisia</option>
-              <option value="TR">Turkey</option>
-              <option value="TM">Turkmenistan</option>
-              <option value="TV">Tuvalu</option>
-              <option value="UG">Uganda</option>
-              <option value="UA">Ukraine</option>
-              <option value="AE">United Arab Emirates</option>
-              <option value="GB">United Kingdom</option>
-              <option value="US">United States</option>
-              <option value="UY">Uruguay</option>
-              <option value="UZ">Uzbekistan</option>
-              <option value="VU">Vanuatu</option>
-              <option value="VE">Venezuela</option>
-              <option value="VN">Vietnam</option>
-              <option value="YE">Yemen</option>
-              <option value="ZM">Zambia</option>
-              <option value="ZW">Zimbabwe</option>
+              <option
+                v-for="country in countries"
+                :key="country.code"
+                :value="country.code"
+              >
+                {{ country.name }}
+              </option>
             </select>
           </div>
         </div>
@@ -416,23 +237,17 @@
             <label class="fw-medium opacity-50 mb-1" for="">Province</label>
             <select
               v-model="body.province"
-              class="form-select shadow-none head-dr-dropdown"
-              id="disprovince"
+              class="form-control select-control-1 shadow-none"
+              name="province"
+              id="province1"
             >
-              <option value="">Select Province</option>
-              <option value="AB">Alberta</option>
-              <option value="BC">British Columbia</option>
-              <option value="MB">Manitoba</option>
-              <option value="NB">New Brunswick</option>
-              <option value="NL">Newfoundland and Labrador</option>
-              <option value="NS">Nova Scotia</option>
-              <option value="NT">Northwest Territories</option>
-              <option value="NU">Nunavut</option>
-              <option value="ON">Ontario</option>
-              <option value="PE">Prince Edward Island</option>
-              <option value="QC">Quebec</option>
-              <option value="SK">Saskatchewan</option>
-              <option value="YT">Yukon</option>
+              <option
+                v-for="province in proviances"
+                :key="province.state_code"
+                :value="province.state_code"
+              >
+                {{ province.name }}
+              </option>
             </select>
           </div>
         </div>
@@ -450,7 +265,8 @@
           <working-area
             :mapKey="`map_working_area_${index}`"
             :showRemove="
-              body.workingArea.length > 1 && body.workingArea.length == index + 1
+              body.workingArea.length > 1 &&
+              body.workingArea.length == index + 1
             "
             :initValue="item"
             @remove="
@@ -479,7 +295,9 @@
       <div class="row">
         <div class="col-md-12">
           <div class="form-group">
-            <label class="fw-medium opacity-50 mb-1" for="">Select Working Days</label>
+            <label class="fw-medium opacity-50 mb-1" for=""
+              >Select Working Days</label
+            >
             <div class="row g-3">
               <div class="col-md-4 flex-grow-1">
                 <label class="swd-item" for="swdSunday">
@@ -591,7 +409,9 @@
         </div>
         <div v-if="sunday" class="col-md-6 py-0 my-0">
           <div class="form-group">
-            <label class="fw-medium opacity-50">Working Hours (Sunday) Start</label>
+            <label class="fw-medium opacity-50"
+              >Working Hours (Sunday) Start</label
+            >
             <v-menu
               ref="sundayMenuStart"
               :close-on-content-click="false"
@@ -609,12 +429,18 @@
                   outlined
                   class="rounded-lg mt-2"
                   dense
-                  hide-details
                   placeholder="Please select"
                   persistent-placeholder
                   readonly
                   v-bind="attrs"
                   v-on="on"
+                  :error="isTimeFieldError('Sunday', 'start')"
+                  :error-messages="
+                    isTimeFieldError('Sunday', 'start')
+                      ? 'Invalid time format (must be 00:00 to 23:59)'
+                      : ''
+                  "
+                  @input="validateTime(sundayPayload.start, 'Sunday', 'start')"
                 ></v-text-field>
               </template>
               <v-time-picker
@@ -651,6 +477,13 @@
                   persistent-placeholder
                   v-bind="attrs"
                   v-on="on"
+                  :error="isTimeFieldError('Sunday', 'end')"
+                  :error-messages="
+                    isTimeFieldError('Sunday', 'end')
+                      ? 'End time must be after start time (cross-midnight not allowed)'
+                      : ''
+                  "
+                  @input="validateTime(sundayPayload.end, 'Sunday', 'end')"
                 ></v-text-field>
               </template>
               <v-time-picker
@@ -689,13 +522,22 @@
                   readonly
                   v-bind="attrs"
                   v-on="on"
+                  :error="isTimeFieldError('Thursday', 'start')"
+                  :error-messages="
+                    isTimeFieldError('Thursday', 'start')
+                      ? 'Invalid time format (must be 00:00 to 23:59)'
+                      : ''
+                  "
+                  @input="validateTime(thursdayPayload.start, 'Thursday', 'start')"
                 ></v-text-field>
               </template>
               <v-time-picker
                 v-model="thursdayPayload.start"
                 full-width
                 format="24hr"
-                @click:minute="$refs.thursdayMenuStart.save(thursdayPayload.start)"
+                @click:minute="
+                  $refs.thursdayMenuStart.save(thursdayPayload.start)
+                "
               ></v-time-picker>
             </v-menu>
           </div>
@@ -725,6 +567,13 @@
                   persistent-placeholder
                   v-bind="attrs"
                   v-on="on"
+                  :error="isTimeFieldError('Thursday', 'end')"
+                  :error-messages="
+                    isTimeFieldError('Thursday', 'end')
+                      ? 'End time must be after start time (cross-midnight not allowed)'
+                      : ''
+                  "
+                  @input="validateTime(thursdayPayload.end, 'Thursday', 'end')"
                 ></v-text-field>
               </template>
               <v-time-picker
@@ -763,6 +612,13 @@
                   readonly
                   v-bind="attrs"
                   v-on="on"
+                  :error="isTimeFieldError('Friday', 'start')"
+                  :error-messages="
+                    isTimeFieldError('Friday', 'start')
+                      ? 'Invalid time format (must be 00:00 to 23:59)'
+                      : ''
+                  "
+                  @input="validateTime(fridayPayload.start, 'Friday', 'start')"
                 ></v-text-field>
               </template>
               <v-time-picker
@@ -799,6 +655,13 @@
                   persistent-placeholder
                   v-bind="attrs"
                   v-on="on"
+                  :error="isTimeFieldError('Friday', 'end')"
+                  :error-messages="
+                    isTimeFieldError('Friday', 'end')
+                      ? 'End time must be after start time (cross-midnight not allowed)'
+                      : ''
+                  "
+                  @input="validateTime(fridayPayload.end, 'Friday', 'end')"
                 ></v-text-field>
               </template>
               <v-time-picker
@@ -837,6 +700,13 @@
                   readonly
                   v-bind="attrs"
                   v-on="on"
+                  :error="isTimeFieldError('Monday', 'start')"
+                  :error-messages="
+                    isTimeFieldError('Monday', 'start')
+                      ? 'Invalid time format (must be 00:00 to 23:59)'
+                      : ''
+                  "
+                  @input="validateTime(mondayPayload.start, 'Monday', 'start')"
                 ></v-text-field>
               </template>
               <v-time-picker
@@ -873,6 +743,13 @@
                   persistent-placeholder
                   v-bind="attrs"
                   v-on="on"
+                  :error="isTimeFieldError('Monday', 'end')"
+                  :error-messages="
+                    isTimeFieldError('Monday', 'end')
+                      ? 'End time must be after start time (cross-midnight not allowed)'
+                      : ''
+                  "
+                  @input="validateTime(mondayPayload.end, 'Monday', 'end')"
                 ></v-text-field>
               </template>
               <v-time-picker
@@ -911,13 +788,22 @@
                   readonly
                   v-bind="attrs"
                   v-on="on"
+                  :error="isTimeFieldError('Tuesday', 'start')"
+                  :error-messages="
+                    isTimeFieldError('Tuesday', 'start')
+                      ? 'Invalid time format (must be 00:00 to 23:59)'
+                      : ''
+                  "
+                  @input="validateTime(tuesdayPayload.start, 'Tuesday', 'start')"
                 ></v-text-field>
               </template>
               <v-time-picker
                 v-model="tuesdayPayload.start"
                 full-width
                 format="24hr"
-                @click:minute="$refs.tuesdayMenuStart.save(tuesdayPayload.start)"
+                @click:minute="
+                  $refs.tuesdayMenuStart.save(tuesdayPayload.start)
+                "
               ></v-time-picker>
             </v-menu>
           </div>
@@ -947,6 +833,13 @@
                   persistent-placeholder
                   v-bind="attrs"
                   v-on="on"
+                  :error="isTimeFieldError('Tuesday', 'end')"
+                  :error-messages="
+                    isTimeFieldError('Tuesday', 'end')
+                      ? 'End time must be after start time (cross-midnight not allowed)'
+                      : ''
+                  "
+                  @input="validateTime(tuesdayPayload.end, 'Tuesday', 'end')"
                 ></v-text-field>
               </template>
               <v-time-picker
@@ -985,13 +878,22 @@
                   readonly
                   v-bind="attrs"
                   v-on="on"
+                  :error="isTimeFieldError('Wednesday', 'start')"
+                  :error-messages="
+                    isTimeFieldError('Wednesday', 'start')
+                      ? 'Invalid time format (must be 00:00 to 23:59)'
+                      : ''
+                  "
+                  @input="validateTime(wednesdayPayload.start, 'Wednesday', 'start')"
                 ></v-text-field>
               </template>
               <v-time-picker
                 v-model="wednesdayPayload.start"
                 full-width
                 format="24hr"
-                @click:minute="$refs.wednesdayMenuStart.save(wednesdayPayload.start)"
+                @click:minute="
+                  $refs.wednesdayMenuStart.save(wednesdayPayload.start)
+                "
               ></v-time-picker>
             </v-menu>
           </div>
@@ -1017,6 +919,13 @@
                   class="rounded-lg mt-2"
                   dense
                   readonly
+                  :error="isTimeFieldError('Wednesday', 'end')"
+                  :error-messages="
+                    isTimeFieldError('Wednesday', 'end')
+                      ? 'End time must be after start time (cross-midnight not allowed)'
+                      : ''
+                  "
+                  @input="validateTime(wednesdayPayload.end, 'Wednesday', 'end')"
                   placeholder="Please select"
                   persistent-placeholder
                   v-bind="attrs"
@@ -1027,7 +936,9 @@
                 v-model="wednesdayPayload.end"
                 full-width
                 format="24hr"
-                @click:minute="$refs.wednesdayMenuEnd.save(wednesdayPayload.end)"
+                @click:minute="
+                  $refs.wednesdayMenuEnd.save(wednesdayPayload.end)
+                "
               ></v-time-picker>
             </v-menu>
           </div>
@@ -1059,13 +970,22 @@
                   readonly
                   v-bind="attrs"
                   v-on="on"
+                  :error="isTimeFieldError('Saturday', 'start')"
+                  :error-messages="
+                    isTimeFieldError('Saturday', 'start')
+                      ? 'Invalid time format (must be 00:00 to 23:59)'
+                      : ''
+                  "
+                  @input="validateTime(saturdayPayload.start, 'Saturday', 'start')"
                 ></v-text-field>
               </template>
               <v-time-picker
                 v-model="saturdayPayload.start"
                 full-width
                 format="24hr"
-                @click:minute="$refs.saturdayMenuStart.save(saturdayPayload.start)"
+                @click:minute="
+                  $refs.saturdayMenuStart.save(saturdayPayload.start)
+                "
               ></v-time-picker>
             </v-menu>
           </div>
@@ -1095,6 +1015,13 @@
                   persistent-placeholder
                   v-bind="attrs"
                   v-on="on"
+                  :error="isTimeFieldError('Saturday', 'end')"
+                  :error-messages="
+                    isTimeFieldError('Saturday', 'end')
+                      ? 'End time must be after start time (cross-midnight not allowed)'
+                      : ''
+                  "
+                  @input="validateTime(saturdayPayload.end, 'Saturday', 'end')"
                 ></v-text-field>
               </template>
               <v-time-picker
@@ -1110,7 +1037,10 @@
           <div class="co-header mb-3 pb-3">
             <div class="row align-items-center">
               <div class="col-md-12 text-end">
-                <a class="btn-bordered-1 me-2 d-inline-block" @click="$router.go(-1)">
+                <a
+                  class="btn-bordered-1 me-2 d-inline-block"
+                  @click="$router.go(-1)"
+                >
                   Back</a
                 >
                 <v-btn
@@ -1131,6 +1061,9 @@
 </template>
 
 <script>
+import _ from "lodash";
+import { countriesList, orderProvinces } from "~/utils/tyeps";
+
 export default {
   layout: "dashboard",
   beforeCreate() {
@@ -1194,12 +1127,190 @@ export default {
         workingArea: [""],
         workingSchedule: [],
       },
+      isFetchingPostalData: false,
+      postalCodeDebounce: null, // Add this line
+      timeValidationErrors: {}, // Add validation errors tracking
+      proviances: [],
+      countries: [],
     };
   },
   created() {
     this.getData();
+    this.countries = countriesList;
+  },
+  watch: {
+    "body.country"(newVal) {
+      this.proviances = orderProvinces.filter(
+        (province) => province.country_code === newVal
+      );
+    },
+    "body.postalCode": {
+      handler(newVal, oldVal) {
+        if (newVal === oldVal) return;
+        // Only trigger if:
+        // 1. Not a collection order
+        // 2. Postal code has changed
+        // 3. Postal code meets minimum length for the country
+        if (newVal && this.shouldFetchPostalCode(newVal)) {
+          this.debouncedFetchPostalData(newVal);
+        }
+      },
+      immediate: false,
+    },
+    // Watch for time changes to trigger validation
+    "sundayPayload.start"() {
+      this.validateTime(this.sundayPayload.start, "Sunday", "start");
+    },
+    "sundayPayload.end"() {
+      this.validateTime(this.sundayPayload.end, "Sunday", "end");
+    },
+    "mondayPayload.start"() {
+      this.validateTime(this.mondayPayload.start, "Monday", "start");
+    },
+    "mondayPayload.end"() {
+      this.validateTime(this.mondayPayload.end, "Monday", "end");
+    },
+    "tuesdayPayload.start"() {
+      this.validateTime(this.tuesdayPayload.start, "Tuesday", "start");
+    },
+    "tuesdayPayload.end"() {
+      this.validateTime(this.tuesdayPayload.end, "Tuesday", "end");
+    },
+    "wednesdayPayload.start"() {
+      this.validateTime(this.wednesdayPayload.start, "Wednesday", "start");
+    },
+    "wednesdayPayload.end"() {
+      this.validateTime(this.wednesdayPayload.end, "Wednesday", "end");
+    },
+    "thursdayPayload.start"() {
+      this.validateTime(this.thursdayPayload.start, "Thursday", "start");
+    },
+    "thursdayPayload.end"() {
+      this.validateTime(this.thursdayPayload.end, "Thursday", "end");
+    },
+    "fridayPayload.start"() {
+      this.validateTime(this.fridayPayload.start, "Friday", "start");
+    },
+    "fridayPayload.end"() {
+      this.validateTime(this.fridayPayload.end, "Friday", "end");
+    },
+    "saturdayPayload.start"() {
+      this.validateTime(this.saturdayPayload.start, "Saturday", "start");
+    },
+    "saturdayPayload.end"() {
+      this.validateTime(this.saturdayPayload.end, "Saturday", "end");
+    },
   },
   methods: {
+    debouncedFetchPostalData: _.debounce(function (postalCode) {
+      this.fetchPostalCodeData(postalCode);
+    }, 500),
+    shouldFetchPostalCode(postalCode) {
+      // Basic length checks for different countries
+      if (!postalCode) return false;
+
+      // Canada postal codes are 6 characters (A1A 1A1 format)
+      if (/^[A-Za-z]\d[A-Za-z][ -]?\d[A-Za-z]\d$/.test(postalCode)) return true;
+
+      // US ZIP codes are 5 or 5+4 digits
+      if (/^\d{5}(-\d{4})?$/.test(postalCode)) return true;
+
+      // UK postcodes have variable formats
+      if (/^[A-Z]{1,2}\d[A-Z\d]? \d[A-Z]{2}$/i.test(postalCode)) return true;
+
+      // For other countries, at least 3 characters
+      return postalCode.length >= 3;
+    },
+    // Debounced version of the fetch function
+    debouncedFetchPostalData: _.debounce(function (postalCode) {
+      this.fetchPostalCodeData(postalCode);
+    }, 500),
+
+    async fetchPostalCodeData(postalCode) {
+      if (!postalCode) return;
+
+      this.isFetchingPostalData = true;
+
+      try {
+        const geocoder = new google.maps.Geocoder();
+        const response = await new Promise((resolve, reject) => {
+          geocoder.geocode({ address: postalCode }, (results, status) => {
+            if (status === "OK") resolve(results);
+            else reject(status);
+          });
+        });
+
+        if (response && response.length > 0) {
+          this.processGeocodeResponse(response[0]);
+        }
+      } catch (error) {
+        console.error("Geocoding error:", error);
+      } finally {
+        this.isFetchingPostalData = false;
+      }
+    },
+
+    processGeocodeResponse(result) {
+      const addressComponents = result.address_components;
+
+      // Helper function to find address component
+      const getComponent = (types) => {
+        const component = addressComponents.find((comp) =>
+          types.some((type) => comp.types.includes(type))
+        );
+        return component ? component.long_name : "";
+      };
+
+      // Set city
+      this.body.city = getComponent([
+        "locality",
+        "sublocality",
+        "administrative_area_level_2",
+        "postal_town",
+      ]);
+
+      // Set postal code (in case the API corrected it)
+      this.body.postalCode = getComponent(["postal_code"]);
+
+      // Set country
+      const countryName = getComponent(["country"]);
+      if (countryName) {
+        const country = this.countries.find(
+          (c) => c.name.toLowerCase() === countryName.toLowerCase()
+        );
+        if (country) {
+          this.body.country = country.code;
+
+          // Update provinces list for the selected country
+          this.proviances = orderProvinces.filter(
+            (province) => province.country_code === country.code
+          );
+        }
+      }
+
+      // Set province/state based on country
+      if (this.body.country) {
+        const provinceName = getComponent([
+          "administrative_area_level_1",
+          "administrative_area_level_2",
+        ]);
+
+        if (this.body.country === "CA") {
+          // For Canada, find by state code (e.g., "ON")
+          const province = this.proviances.find(
+            (p) => p.state_code === provinceName || p.name === provinceName
+          );
+          if (province) this.body.province = province.state_code;
+        } else {
+          // For other countries, use the name
+          const province = this.proviances.find(
+            (p) => p.name === provinceName || p.state_code === provinceName
+          );
+          if (province)
+            this.body.province = province.state_code || province.name;
+        }
+      }
+    },
     convertTimeStringToNumber(timeString) {
       if (typeof timeString !== "string") {
         throw new Error("Input must be a string");
@@ -1208,7 +1319,11 @@ export default {
       return numericTime;
     },
     convertNumberToTimeString(numericTime) {
-      if (typeof numericTime !== "number" || numericTime < 0 || numericTime > 2359) {
+      if (
+        typeof numericTime !== "number" ||
+        numericTime < 0 ||
+        numericTime > 2359
+      ) {
         throw new Error("Input must be a valid numeric time");
       }
 
@@ -1218,7 +1333,129 @@ export default {
 
       return `${hours}:${minutes}`;
     },
+    afterUpdateT(e) {
+      this.body.city = e.city;
+      this.body.postalCode = e.name;
+    },
+
+    // Time validation method
+    validateTime(timeString, dayName, field) {
+      if (!timeString) return true;
+
+      const [hours, minutes] = timeString.split(":").map(Number);
+
+      // Check if time format is valid (hours: 0-23, minutes: 0-59)
+      if (hours < 0 || hours > 23 || minutes < 0 || minutes > 59) {
+        const errorKey = `${dayName}_${field}`;
+        this.$set(this.timeValidationErrors, errorKey, true);
+        this.$root.Notification.error(
+          `${dayName} ${field} time format is invalid (must be 00:00 to 23:59)`
+        );
+        return false;
+      }
+
+      // For end time, check if it's less than start time (cross-midnight not allowed)
+      if (field === 'end') {
+        const startTime = this.getTimeInMinutes(dayName, 'start');
+        const endTime = hours * 60 + minutes;
+        
+        if (endTime <= startTime) {
+          const errorKey = `${dayName}_${field}`;
+          this.$set(this.timeValidationErrors, errorKey, true);
+          this.$root.Notification.error(
+            `${dayName} end time cannot be earlier than or equal to start time (cross-midnight not allowed)`
+          );
+          return false;
+        }
+      }
+
+      const errorKey = `${dayName}_${field}`;
+      this.$set(this.timeValidationErrors, errorKey, false);
+      return true;
+    },
+
+    getTimeInMinutes(dayName, field) {
+      let payload;
+      switch(dayName) {
+        case 'Sunday': payload = this.sundayPayload; break;
+        case 'Monday': payload = this.mondayPayload; break;
+        case 'Tuesday': payload = this.tuesdayPayload; break;
+        case 'Wednesday': payload = this.wednesdayPayload; break;
+        case 'Thursday': payload = this.thursdayPayload; break;
+        case 'Friday': payload = this.fridayPayload; break;
+        case 'Saturday': payload = this.saturdayPayload; break;
+        default: return 0;
+      }
+      
+      if (!payload[field]) return 0;
+      const [hours, minutes] = payload[field].split(':').map(Number);
+      return hours * 60 + minutes;
+    },
+
+    validateAllTimes() {
+      let isValid = true;
+
+      // Validate all selected days
+      if (this.sunday) {
+        if (!this.validateTime(this.sundayPayload.start, "Sunday", "start"))
+          isValid = false;
+        if (!this.validateTime(this.sundayPayload.end, "Sunday", "end"))
+          isValid = false;
+      }
+      if (this.monday) {
+        if (!this.validateTime(this.mondayPayload.start, "Monday", "start"))
+          isValid = false;
+        if (!this.validateTime(this.mondayPayload.end, "Monday", "end"))
+          isValid = false;
+      }
+      if (this.tuesday) {
+        if (!this.validateTime(this.tuesdayPayload.start, "Tuesday", "start"))
+          isValid = false;
+        if (!this.validateTime(this.tuesdayPayload.end, "Tuesday", "end"))
+          isValid = false;
+      }
+      if (this.wednesday) {
+        if (
+          !this.validateTime(this.wednesdayPayload.start, "Wednesday", "start")
+        )
+          isValid = false;
+        if (!this.validateTime(this.wednesdayPayload.end, "Wednesday", "end"))
+          isValid = false;
+      }
+      if (this.thursday) {
+        if (!this.validateTime(this.thursdayPayload.start, "Thursday", "start"))
+          isValid = false;
+        if (!this.validateTime(this.thursdayPayload.end, "Thursday", "end"))
+          isValid = false;
+      }
+      if (this.friday) {
+        if (!this.validateTime(this.fridayPayload.start, "Friday", "start"))
+          isValid = false;
+        if (!this.validateTime(this.fridayPayload.end, "Friday", "end"))
+          isValid = false;
+      }
+      if (this.saturday) {
+        if (!this.validateTime(this.saturdayPayload.start, "Saturday", "start"))
+          isValid = false;
+        if (!this.validateTime(this.saturdayPayload.end, "Saturday", "end"))
+          isValid = false;
+      }
+
+      return isValid;
+    },
+
+    isTimeFieldError(dayName, field) {
+      return this.timeValidationErrors[`${dayName}_${field}`] || false;
+    },
+
     submit() {
+      // Validate all times before submission
+      if (!this.validateAllTimes()) {
+        this.$root.Notification.error(
+          "Please fix the time validation errors before submitting"
+        );
+        return;
+      }
       this.loadingButton = true;
       this.body.workingSchedule = [];
       if (this.sunday)
@@ -1303,7 +1540,8 @@ export default {
             this.body.email = response.data.data.email;
             this.body.salary = response.data.data.salary;
             this.body.dob = response.data.data.dob?.split("T")[0];
-            this.body.driverLicenseNumber = response.data.data.driverLicenseNumber;
+            this.body.driverLicenseNumber =
+              response.data.data.driverLicenseNumber;
             this.body.workingArea = response.data.data.workingArea;
 
             this.avatar = response.data.data.avatar;

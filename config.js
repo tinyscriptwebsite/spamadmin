@@ -1,5 +1,4 @@
-const APP_ENV = process.env.APP_ENV || "dev";
-
+const APP_ENV = process.env.APP_ENV;
 export default APP_ENV === "dev"
   ? "http://localhost:7010"
   : APP_ENV === "staging"

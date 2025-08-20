@@ -94,7 +94,7 @@ export default {
             // تطبیق نقشه برای نمایش کامل پالیگان
             this.map.fitBounds(bounds);
           }
-        } else this.$root.Notification.error(`No results found for this key '${newVal}'`);
+        } else console.error(`No results found for this key '${newVal}'`);
       });
     },
   },

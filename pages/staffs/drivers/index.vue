@@ -250,7 +250,7 @@
 <script>
 import { ref } from 'vue';
 import { EOrderStatus } from '~/utils/tyeps';
-import { calculateGrowth, deliveredStatuses, filterByStatuse, formatWeight, groupArrayByDate, growthColor } from '~/utils/utils';
+import { calculateGrowth, deliveredStatuses, filterByStatuse, formatWeight, groupArrayByDate, growthColor, productName } from '~/utils/utils';
 export default {
   components: {
     ReusableAnalytics: () => import('~/components/ReusableAnalytics.vue'),
