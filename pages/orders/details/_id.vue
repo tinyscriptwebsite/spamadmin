@@ -4,15 +4,29 @@
     <div v-else-if="data">
       <div class="row gx-3 align-items-center">
         <div class="col-5 mb-2 d-inline-flex align-items-center">
-          <a @click="$router.go(-1)" class="text-decoration-none me-3 text-dark opacity-75 title-1"><i
-              class="fas fa-long-arrow-left"></i></a>
+          <a
+            @click="$router.go(-1)"
+            class="text-decoration-none me-3 text-dark opacity-75 title-1"
+            ><i class="fas fa-long-arrow-left"></i
+          ></a>
           <div class="od-driver-card">
             <div class="od-driver-card-dp-holder">
-              <img v-if="data?.client && data?.client?.avatar"
-                :src="`http://api.spamadmin.cloud/files/${data?.client?.avatar}`" alt="Driver Name" width="54"
-                height="54" class="object-fit-cover w-100 h-100" />
-              <img v-else src="/images/user-placeholder.webp" alt="Driver Name" width="54" height="54"
-                class="object-fit-cover w-100 h-100" />
+              <img
+                v-if="data?.client && data?.client?.avatar"
+                :src="`http://api.spamadmin.cloud/files/${data?.client?.avatar}`"
+                alt="Driver Name"
+                width="54"
+                height="54"
+                class="object-fit-cover w-100 h-100"
+              />
+              <img
+                v-else
+                src="/images/user-placeholder.webp"
+                alt="Driver Name"
+                width="54"
+                height="54"
+                class="object-fit-cover w-100 h-100"
+              />
             </div>
 
             <div class="od-driver-card-cntnt-holder">
@@ -26,7 +40,9 @@
                 Added by {{ data?.creator?.fullName || "-" }} on
                 {{
                   data?.client?.createdAt
-                    ? new Date(data?.client?.createdAt).toISOString().split("T")[0]
+                    ? new Date(data?.client?.createdAt)
+                        .toISOString()
+                        .split("T")[0]
                     : "-"
                 }}
               </p>
@@ -35,49 +51,115 @@
         </div>
       </div>
       <v-scale-transition hide-on-leave>
-        <average-orders v-if="showAverage" :defaultQuery="`&client=${data?.client._id}`" />
+        <average-orders
+          v-if="showAverage"
+          :defaultQuery="`&client=${data?.client._id}`"
+        />
       </v-scale-transition>
       <div class="col-12 row">
         <div class="card rounded-4 p-4 mb-4 shadow-sm">
           <div class="row">
             <div class="col-md-5">
               <p class="cc-header-title-1">
-                <img v-if="data?.status.includes('PROGRESS')" src="/images/truck-icon-1.webp" width="36" height="36"
-                  alt="Truck" class="mw-100 h-auto me-1" />
-                <img v-else-if="data?.status.includes('CANCELLED')" src="/images/truck-icon-3.webp" width="36"
-                  height="36" alt="Truck" class="mw-100 h-auto me-1" />
-                <img v-else-if="data?.status.includes('PENDING') || data?.status.includes('RESCHEDULE')"
-                  src="/images/delivery-Bagde-1.svg" width="36" height="36" alt="Truck" class="mw-100 h-auto me-1" />
-                <img v-else-if="data?.status.includes('DELIVERED')" src="/images/truck-icon-2.webp" width="36"
-                  height="36" alt="Truck" class="mw-100 h-auto me-1" />
+                <img
+                  v-if="data?.status.includes('PROGRESS')"
+                  src="/images/truck-icon-1.webp"
+                  width="36"
+                  height="36"
+                  alt="Truck"
+                  class="mw-100 h-auto me-1"
+                />
+                <img
+                  v-else-if="data?.status.includes('CANCELLED')"
+                  src="/images/truck-icon-3.webp"
+                  width="36"
+                  height="36"
+                  alt="Truck"
+                  class="mw-100 h-auto me-1"
+                />
+                <img
+                  v-else-if="
+                    data?.status.includes('PENDING') ||
+                    data?.status.includes('RESCHEDULE')
+                  "
+                  src="/images/delivery-Bagde-1.svg"
+                  width="36"
+                  height="36"
+                  alt="Truck"
+                  class="mw-100 h-auto me-1"
+                />
+                <img
+                  v-else-if="data?.status.includes('DELIVERED')"
+                  src="/images/truck-icon-2.webp"
+                  width="36"
+                  height="36"
+                  alt="Truck"
+                  class="mw-100 h-auto me-1"
+                />
                 {{ data?.address }}
               </p>
             </div>
             <div class="col-md-7 text-end d-flex align-center justify-end">
-              <chat-with-person v-if="data?.driver" :orderId="data?._id" :name="data?.driver.fullName" />
-              <complaint @update="afterEditOrder" :defaultQuery="`?order=${data?._id}`" />
-              <RescheduleOrder @update="afterEditOrder" :id="data?._id" :orderData="data"
-                @rescheduleDate="onRescheduleDate" />
-              <assign-for-collection v-if="data.unpaidCollection > 0" @update="afterEditOrder" :orderId="data?.orderId"
-                :order="data" />
-              <create-complaint @update="afterEditOrder" :driver="data?.driver?._id" :creator="data?.creator?._id"
-                :client="data?.client?._id" :currentDriverName="data?.driver?.fullName" :orderId="data?.orderId"
-                :order="data?._id" />
+              <chat-with-person
+                v-if="data?.driver"
+                :orderId="data?._id"
+                :name="data?.driver.fullName"
+              />
+              <complaint
+                @update="afterEditOrder"
+                :defaultQuery="`?order=${data?._id}`"
+              />
+              <RescheduleOrder
+                @update="afterEditOrder"
+                :id="data?._id"
+                :orderData="data"
+                @rescheduleDate="onRescheduleDate"
+              />
+              <assign-for-collection
+                v-if="data.unpaidCollection > 0"
+                @update="afterEditOrder"
+                :orderId="data?.orderId"
+                :order="data"
+              />
+              <create-complaint
+                @update="afterEditOrder"
+                :driver="data?.driver?._id"
+                :creator="data?.creator?._id"
+                :client="data?.client?._id"
+                :currentDriverName="data?.driver?.fullName"
+                :orderId="data?.orderId"
+                :order="data?._id"
+              />
 
-              <cancel-order v-if="
-                !data?.status.includes('CANCELLED') &&
-                !data?.status.includes('DELIVERED')
-              " :id="data?._id" @update="afterCancelOrder" />
+              <cancel-order
+                v-if="
+                  !data?.status.includes('CANCELLED') &&
+                  !data?.status.includes('DELIVERED')
+                "
+                :id="data?._id"
+                @update="afterCancelOrder"
+              />
 
               <div
-                v-if="data?.status.includes('PENDING') || data?.status.includes('PROGRESS') || data?.status.includes('RESCHEDULE')">
+                v-if="
+                  data?.status.includes('PENDING') ||
+                  data?.status.includes('PROGRESS') ||
+                  data?.status.includes('RESCHEDULE')
+                "
+              >
                 <EditOrder :orderData="data" @update="afterEditOrder" />
               </div>
               <reorder
-                v-if="(data?.status.includes('DELIVERED') && data.status !== 'DELIVERED_COLLECTION') && data?.client && data?.product && data?.package"
-                :payload="data
-                  " @update="afterReorder" />
-
+                v-if="
+                  data?.status.includes('DELIVERED') &&
+                  data.status !== 'DELIVERED_COLLECTION' &&
+                  data?.client &&
+                  data?.product &&
+                  data?.package
+                "
+                :payload="data"
+                @update="afterReorder"
+              />
             </div>
           </div>
 
@@ -97,16 +179,24 @@
             <!-- <nuxt-link v-if="data?.client" :to="`/clients/edit/${data?.client?._id}`" class=" col-md-3 text-blue-1"
               title="Edit Client"><i class="fas fa-pencil"></i></nuxt-link> -->
           </div>
-          <p v-if="data.isScheduled" class="line-height-1 text-start mt-4 badge badge-blue-1">Reason: {{
-            data.rescheduleReason }}</p>
-          <span v-if="data?.status.includes('CANCELLED')"
-            class="badge badge-red-1 w-100 py-2 my-2 rounded-2 text-start fw-medium">This order has been cancelled, {{
-              data?.cancelReason }}
+          <p
+            v-if="data.isScheduled"
+            class="line-height-1 text-start mt-4 badge badge-blue-1"
+          >
+            Reason: {{ data.rescheduleReason }}
+          </p>
+          <span
+            v-if="data?.status.includes('CANCELLED')"
+            class="badge badge-red-1 w-100 py-2 my-2 rounded-2 text-start fw-medium"
+            >This order has been cancelled, {{ data?.cancelReason }}
           </span>
           <div class="dt-layout-row dt-layout-table my-5">
             <div class="dt-layout-cell dt-layout-full">
-              <table class="display nowrap orders-table cuotable dataTable dtr-inline" id="DataTables_Table_0"
-                style="width: 100%">
+              <table
+                class="display nowrap orders-table cuotable dataTable dtr-inline"
+                id="DataTables_Table_0"
+                style="width: 100%"
+              >
                 <colgroup>
                   <col data-dt-column="0" style="width: 149.461px" />
                   <col data-dt-column="1" style="width: 285px" />
@@ -119,62 +209,134 @@
                 </colgroup>
                 <thead>
                   <tr role="row">
-                    <th data-dt-column="0" rowspan="1" colspan="1"
-                      class="dt-type-numeric dt-orderable-asc dt-orderable-desc" aria-label="Order ID: Activate to sort"
-                      tabindex="0">
-                      <span class="dt-column-title" role="button">Order ID</span><span class="dt-column-order"></span>
-                    </th>
-                    <th data-dt-column="1" rowspan="1" colspan="1" class="dt-orderable-asc dt-orderable-desc"
-                      aria-label="Driver: Activate to sort" tabindex="0">
-                      <span class="dt-column-title" role="button">Driver</span><span class="dt-column-order"></span>
-                    </th>
-                    <th data-dt-column="2" rowspan="1" colspan="1" class="dt-orderable-asc dt-orderable-desc"
-                      aria-label="Product: Activate to sort" tabindex="0">
-                      <span class="dt-column-title" role="button">Product</span><span class="dt-column-order"></span>
-                    </th>
-                    <th data-dt-column="3" rowspan="1" colspan="1"
+                    <th
+                      data-dt-column="0"
+                      rowspan="1"
+                      colspan="1"
                       class="dt-type-numeric dt-orderable-asc dt-orderable-desc"
-                      aria-label="Order Amount: Activate to sort" tabindex="0">
-                      <span class="dt-column-title" role="button">Order Amount</span><span
-                        class="dt-column-order"></span>
+                      aria-label="Order ID: Activate to sort"
+                      tabindex="0"
+                    >
+                      <span class="dt-column-title" role="button">Order ID</span
+                      ><span class="dt-column-order"></span>
                     </th>
-                    <th data-dt-column="4" rowspan="1" colspan="1" class="dt-orderable-asc dt-orderable-desc"
-                      aria-label="Order Quantity: Activate to sort" tabindex="0">
-                      <span class="dt-column-title" role="button">Order Quantity</span><span
-                        class="dt-column-order"></span>
+                    <th
+                      data-dt-column="1"
+                      rowspan="1"
+                      colspan="1"
+                      class="dt-orderable-asc dt-orderable-desc"
+                      aria-label="Driver: Activate to sort"
+                      tabindex="0"
+                    >
+                      <span class="dt-column-title" role="button">Driver</span
+                      ><span class="dt-column-order"></span>
                     </th>
-                    <th data-dt-column="5" rowspan="1" colspan="1" class="dt-orderable-asc dt-orderable-desc"
-                      aria-label="Order Created: Activate to sort" tabindex="0">
-                      <span class="dt-column-title" role="button">Order Created</span><span
-                        class="dt-column-order"></span>
+                    <th
+                      data-dt-column="2"
+                      rowspan="1"
+                      colspan="1"
+                      class="dt-orderable-asc dt-orderable-desc"
+                      aria-label="Product: Activate to sort"
+                      tabindex="0"
+                    >
+                      <span class="dt-column-title" role="button">Product</span
+                      ><span class="dt-column-order"></span>
                     </th>
-                    <th v-if="data?.deliveryDate" data-dt-column="5" rowspan="1" colspan="1"
-                      class="dt-orderable-asc dt-orderable-desc" aria-label="Reschedule Order: Activate to sort"
-                      tabindex="0">
-                      <span class="dt-column-title" role="button">Reschedule Order</span><span
-                        class="dt-column-order"></span>
+                    <th
+                      data-dt-column="3"
+                      rowspan="1"
+                      colspan="1"
+                      class="dt-type-numeric dt-orderable-asc dt-orderable-desc"
+                      aria-label="Order Amount: Activate to sort"
+                      tabindex="0"
+                    >
+                      <span class="dt-column-title" role="button"
+                        >Order Amount</span
+                      ><span class="dt-column-order"></span>
+                    </th>
+                    <th
+                      data-dt-column="4"
+                      rowspan="1"
+                      colspan="1"
+                      class="dt-orderable-asc dt-orderable-desc"
+                      aria-label="Order Quantity: Activate to sort"
+                      tabindex="0"
+                    >
+                      <span class="dt-column-title" role="button"
+                        >Order Quantity</span
+                      ><span class="dt-column-order"></span>
+                    </th>
+                    <th
+                      data-dt-column="5"
+                      rowspan="1"
+                      colspan="1"
+                      class="dt-orderable-asc dt-orderable-desc"
+                      aria-label="Order Created: Activate to sort"
+                      tabindex="0"
+                    >
+                      <span class="dt-column-title" role="button"
+                        >Order Created</span
+                      ><span class="dt-column-order"></span>
+                    </th>
+                    <th
+                      v-if="data?.deliveryDate"
+                      data-dt-column="5"
+                      rowspan="1"
+                      colspan="1"
+                      class="dt-orderable-asc dt-orderable-desc"
+                      aria-label="Reschedule Order: Activate to sort"
+                      tabindex="0"
+                    >
+                      <span class="dt-column-title" role="button"
+                        >Reschedule Order</span
+                      ><span class="dt-column-order"></span>
                     </th>
 
-                    <th data-dt-column="6" rowspan="1" colspan="1" class="dt-orderable-asc dt-orderable-desc"
-                      aria-label="ETA: Activate to sort" tabindex="0">
-                      <span class="dt-column-title" role="button">ETA</span><span class="dt-column-order"></span>
+                    <th
+                      data-dt-column="6"
+                      rowspan="1"
+                      colspan="1"
+                      class="dt-orderable-asc dt-orderable-desc"
+                      aria-label="ETA: Activate to sort"
+                      tabindex="0"
+                    >
+                      <span class="dt-column-title" role="button">ETA</span
+                      ><span class="dt-column-order"></span>
                     </th>
-                    <th data-dt-column="7" rowspan="1" colspan="1" class="dt-orderable-none" aria-label="Order Status">
-                      <span class="dt-column-title">Order Status</span><span class="dt-column-order"></span>
+                    <th
+                      data-dt-column="7"
+                      rowspan="1"
+                      colspan="1"
+                      class="dt-orderable-none"
+                      aria-label="Order Status"
+                    >
+                      <span class="dt-column-title">Order Status</span
+                      ><span class="dt-column-order"></span>
                     </th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
                     <td class="dt-type-numeric dtr-control">
-                      <order-information :value="data.driver._id" :driversList="[data.driver]" :id="data?._id"
-                        :text="data?.orderId" @update="updateListIsRequired" />
+                      <order-information
+                        :value="data.driver._id"
+                        :driversList="[data.driver]"
+                        :id="data?._id"
+                        :text="data?.orderId"
+                        @update="updateListIsRequired"
+                      />
                     </td>
                     <td>
-                      <nuxt-link v-if="data?.driver" :to="'/staffs/drivers/details/' + data?.driver?._id"
-                        class="text-decoration-none order-id-text-1 d-block">{{ data?.driver?.fullName }}</nuxt-link>
+                      <nuxt-link
+                        v-if="data?.driver"
+                        :to="'/staffs/drivers/details/' + data?.driver?._id"
+                        class="text-decoration-none order-id-text-1 d-block"
+                        >{{ data?.driver?.fullName }}</nuxt-link
+                      >
                     </td>
-                    <td>{{data?.product?.map((item) => item.name).join(", ")}}</td>
+                    <td>
+                      {{ data?.product?.map((item) => item.name).join(", ") }}
+                    </td>
                     <td class="dt-type-numeric">${{ data?.orderAmount }}</td>
                     <td>{{ formatWeight(data?.orderQuantity) }}</td>
                     <td>
@@ -182,25 +344,31 @@
                       {{ $timeAgo.format(new Date(data?.createdAt)) }}
                     </td>
                     <td v-if="data?.deliveryDate">
-                      {{ new Date(data?.deliveryDate).toDateString("ca") }} <br />
+                      {{ new Date(data?.deliveryDate).toDateString("ca") }}
+                      <br />
                     </td>
-                    <td>Approximate Arrival<br />{{ data.expectedDeliveryTime ? formatTime(data.expectedDeliveryTime)
-                      : "To be calculate" }}</td>
+                    <td>
+                      Approximate Arrival<br />{{
+                        data.expectedDeliveryTime
+                          ? formatTime(data.expectedDeliveryTime)
+                          : "To be calculate"
+                      }}
+                    </td>
                     <td class="">
-                      <span :class="{
-                        'badge badge-red-1 fw-semibold': data?.status?.includes(
-                          'CANCELLED'
-                        ),
-                        'badge badge-yellow-1 fw-semibold': data?.status?.includes(
-                          'PROGRESS'
-                        ),
-                        'badge badge-green-1 fw-semibold': data?.status?.includes(
-                          'DELIVERED'
-                        ),
-                        'badge badge-blue-1 fw-semibold': data?.status?.includes(
-                          'PENDING'
-                        ) || data?.status?.includes('RESCHEDULE'),
-                      }">{{ data?.status?.replaceAll("_", " ") }}</span>
+                      <span
+                        :class="{
+                          'badge badge-red-1 fw-semibold':
+                            data?.status?.includes('CANCELLED'),
+                          'badge badge-yellow-1 fw-semibold':
+                            data?.status?.includes('PROGRESS'),
+                          'badge badge-green-1 fw-semibold':
+                            data?.status?.includes('DELIVERED'),
+                          'badge badge-blue-1 fw-semibold':
+                            data?.status?.includes('PENDING') ||
+                            data?.status?.includes('RESCHEDULE'),
+                        }"
+                        >{{ data?.status?.replaceAll("_", " ") }}</span
+                      >
                     </td>
                   </tr>
                 </tbody>
@@ -214,7 +382,9 @@
                 <div class="col-3">
                   <div class="card shadow-none border-light-2 py-2 px-3">
                     <p class="card-header-text-1 fw-medium">Order Quantity</p>
-                    <p class="card-header-text-2">{{ formatWeight(data.orderQuantity) }}</p>
+                    <p class="card-header-text-2">
+                      {{ formatWeight(data.orderQuantity) }}
+                    </p>
                   </div>
                 </div>
                 <div class="col-3">
@@ -225,8 +395,12 @@
                 </div>
                 <div class="col-3">
                   <div class="card shadow-none border-light-2 py-2 px-3">
-                    <p class="card-header-text-1 fw-medium">Unpaid Collection</p>
-                    <p class="card-header-text-2">${{ data.unpaidCollection }}</p>
+                    <p class="card-header-text-1 fw-medium">
+                      Unpaid Collection
+                    </p>
+                    <p class="card-header-text-2">
+                      ${{ data.unpaidCollection }}
+                    </p>
                   </div>
                 </div>
                 <div class="col-3">
@@ -238,88 +412,210 @@
               </div>
               <div class="de-h-timeline mt-2 position-relative">
                 <div class="progress-line">
-                  <div class="progress-fill whitespace-nowrap"
-                    :style="{ width: progressPercentage + '%', backgroundColor: data?.status.includes('DELIVERED') ? '#4CAF50' : data?.status.includes('CANCELLED') ? '#F44336' : data?.status.includes('PROGRESS') ? '#FF9800' : '#9E9E9E' }">
-                  </div>
-                  <div v-if="data?.status.includes('PROGRESS')"
-                    :style="{ position: 'absolute', whiteSpace: 'nowrap', left: '10px', width: progressPercentage + '%', textAlign: 'right' }">
+                  <div
+                    class="progress-fill whitespace-nowrap"
+                    :style="{
+                      width: progressPercentage + '%',
+                      backgroundColor: data?.status.includes('DELIVERED')
+                        ? '#4CAF50'
+                        : data?.status.includes('CANCELLED')
+                        ? '#F44336'
+                        : data?.status.includes('PROGRESS')
+                        ? '#FF9800'
+                        : '#9E9E9E',
+                    }"
+                  ></div>
+                  <div
+                    v-if="data?.status.includes('PROGRESS')"
+                    :style="{
+                      position: 'absolute',
+                      whiteSpace: 'nowrap',
+                      left: '10px',
+                      width: progressPercentage + '%',
+                      textAlign: 'right',
+                    }"
+                  >
                     <p class="timeline-text-1">
                       {{ progressPercentage.toFixed(0) }}% Complete
                       <span v-if="data?.remainingMinutes !== undefined">
-                        (ETA: {{ formatTimeRemaining(remainingMinutes) }} remaining)
+                        (ETA:
+                        {{ formatTimeRemaining(remainingMinutes) }} remaining)
                       </span>
                     </p>
                   </div>
-                  <div v-else-if="data?.status.includes('DELIVERED')"
-                    :style="{ position: 'absolute', whiteSpace: 'nowrap', left: 0, width: 100 + '%', textAlign: 'center', top: '23px', }">
+                  <div
+                    v-else-if="data?.status.includes('DELIVERED')"
+                    :style="{
+                      position: 'absolute',
+                      whiteSpace: 'nowrap',
+                      left: 0,
+                      width: 100 + '%',
+                      textAlign: 'center',
+                      top: '23px',
+                    }"
+                  >
                     <p class="timeline-text-1">
                       Delivered in {{ deliveryTime }}
                     </p>
                   </div>
                 </div>
                 <div class="de-h-timeline-item">
-                  <img v-if="data?.status.includes('DELIVERED')" src="/images/delivery-icon-1-green.svg" width="40"
-                    height="40" alt="icon" class="mw-100 h-auto mb-1" />
-                  <img v-else-if="data?.status.includes('PENDING') || data?.status.includes('RESCHEDULE')"
-                    src="/images/delivery-icon-1-blue.svg" width="40" height="40" alt="icon"
-                    class="mw-100 h-auto mb-1" />
-                  <img v-else-if="data?.status.includes('CANCELLED')" src="/images/delivery-icon-1-red.svg" width="40"
-                    height="40" alt="icon" class="mw-100 h-auto mb-1" />
+                  <img
+                    v-if="data?.status.includes('DELIVERED')"
+                    src="/images/delivery-icon-1-green.svg"
+                    width="40"
+                    height="40"
+                    alt="icon"
+                    class="mw-100 h-auto mb-1"
+                  />
+                  <img
+                    v-else-if="
+                      data?.status.includes('PENDING') ||
+                      data?.status.includes('RESCHEDULE')
+                    "
+                    src="/images/delivery-icon-1-blue.svg"
+                    width="40"
+                    height="40"
+                    alt="icon"
+                    class="mw-100 h-auto mb-1"
+                  />
+                  <img
+                    v-else-if="data?.status.includes('CANCELLED')"
+                    src="/images/delivery-icon-1-red.svg"
+                    width="40"
+                    height="40"
+                    alt="icon"
+                    class="mw-100 h-auto mb-1"
+                  />
 
-                  <img v-else src="/images/delivery-icon-1.svg" width="40" height="40" alt="icon"
-                    class="mw-100 h-auto mb-1" />
-
-
+                  <img
+                    v-else
+                    src="/images/delivery-icon-1.svg"
+                    width="40"
+                    height="40"
+                    alt="icon"
+                    class="mw-100 h-auto mb-1"
+                  />
 
                   <p class="timeline-text-1">
                     {{
-                      data?.status.includes("PENDING") || data?.status.includes("RESCHEDULE") ? "Pending"
-                        : data?.status.includes("PROGRESS") ? "Delivery Started"
-                          : data?.status.includes("DELIVERED") ? "Delivery Started"
-                            : data?.status.includes("CANCELLED") ? "Delivery Started"
-                              : "Unknown Status"
+                      data?.status.includes("PENDING") ||
+                      data?.status.includes("RESCHEDULE")
+                        ? "Pending"
+                        : data?.status.includes("PROGRESS")
+                        ? "Delivery Started"
+                        : data?.status.includes("DELIVERED")
+                        ? "Delivery Started"
+                        : data?.status.includes("CANCELLED")
+                        ? "Delivery Started"
+                        : "Unknown Status"
                     }}
                   </p>
 
                   <p class="timeline-text-2">
-                    {{ data?.status.includes("PENDING") || data?.status.includes('RESCHEDULE') ? data?.createdAt ?
-                      formatTime(data?.createdAt,
-                        'MM/DD/YYYY, hh:mm A') :
-                      '-' : data?.deliveryStarted ? formatTime(data.deliveryStarted, 'MM/DD/YYYY, hh:mm A') :
-                      '-' }}</p>
+                    {{
+                      data?.status.includes("PENDING") ||
+                      data?.status.includes("RESCHEDULE")
+                        ? data?.createdAt
+                          ? formatTime(data?.createdAt, "MM/DD/YYYY, hh:mm A")
+                          : "-"
+                        : data?.deliveryStarted
+                        ? formatTime(
+                            data.deliveryStarted,
+                            "MM/DD/YYYY, hh:mm A"
+                          )
+                        : "-"
+                    }}
+                  </p>
                 </div>
 
                 <div class="de-h-timeline-item text-end">
-                  <img v-if="data?.status.includes('DELIVERED')" src="/images/delivery-icon-green.svg" width="40"
-                    height="40" alt="icon" class="mw-100 h-auto mb-1" />
-                  <img v-else-if="data?.status.includes('PENDING') || data?.status.includes('RESCHEDULE')"
-                    src="/images/delivery-icon-gray.svg" width="40" height="40" alt="icon" class="mw-100 h-auto mb-1" />
-                  <img v-else-if="data?.status.includes('PROGRESS')" src="/images/delivery-icon-orange.svg" width="40"
-                    height="40" alt="icon" class="mw-100 h-auto mb-1" />
-                  <img v-else-if="data?.status.includes('CANCELLED')" src="/images/cancelled-icon-2.svg" width="40"
-                    height="40" alt="icon" class="mw-100 h-auto mb-1" />
-                  <img v-else src="/images/delivery-icon-gray.svg" width="40" height="40" alt="icon"
-                    class="mw-100 h-auto mb-1" />
+                  <img
+                    v-if="data?.status.includes('DELIVERED')"
+                    src="/images/delivery-icon-green.svg"
+                    width="40"
+                    height="40"
+                    alt="icon"
+                    class="mw-100 h-auto mb-1"
+                  />
+                  <img
+                    v-else-if="
+                      data?.status.includes('PENDING') ||
+                      data?.status.includes('RESCHEDULE')
+                    "
+                    src="/images/delivery-icon-gray.svg"
+                    width="40"
+                    height="40"
+                    alt="icon"
+                    class="mw-100 h-auto mb-1"
+                  />
+                  <img
+                    v-else-if="data?.status.includes('PROGRESS')"
+                    src="/images/delivery-icon-orange.svg"
+                    width="40"
+                    height="40"
+                    alt="icon"
+                    class="mw-100 h-auto mb-1"
+                  />
+                  <img
+                    v-else-if="data?.status.includes('CANCELLED')"
+                    src="/images/cancelled-icon-2.svg"
+                    width="40"
+                    height="40"
+                    alt="icon"
+                    class="mw-100 h-auto mb-1"
+                  />
+                  <img
+                    v-else
+                    src="/images/delivery-icon-gray.svg"
+                    width="40"
+                    height="40"
+                    alt="icon"
+                    class="mw-100 h-auto mb-1"
+                  />
 
                   <p class="timeline-text-1">
-                    {{ data?.status.includes("CANCELLED")
-                      ? data?.status?.replaceAll("_", " ")
-                      : data?.status.includes("DELIVERED")
+                    {{
+                      data?.status.includes("CANCELLED")
+                        ? data?.status?.replaceAll("_", " ")
+                        : data?.status.includes("DELIVERED")
                         ? "Delivered"
-                        : "Approximate Arrival" }}
+                        : "Approximate Arrival"
+                    }}
                   </p>
                   <p class="timeline-text-2">
                     {{ getFormattedDeliveryTime(data) }}
                   </p>
                 </div>
               </div>
-              <show-marker-in-map v-if="data.destinationLocation.coordinates.length" :locations="[
-                {
-                  lat: data.destinationLocation.coordinates[1],
-                  lng: data.destinationLocation.coordinates[0],
-                  name: data.address,
-                },
-              ]" />
+              <show-marker-in-map
+                v-if="data.destinationLocation.coordinates.length"
+                :locations="[
+                  {
+                    lat: data.destinationLocation.coordinates[1],
+                    lng: data.destinationLocation.coordinates[0],
+                    name: data.address,
+                  },
+                ]"
+                :driverLocation="
+                  data?.status.includes('DELIVERED')
+                    ? data?.driverPointHistory &&
+                      data?.driverPointHistory.length > 0
+                      ? data?.driverPointHistory
+                      : [
+                          {
+                            lat: data?.driver?.location?.coordinates[1],
+                            lng: data?.driver?.location?.coordinates[0],
+                          },
+                        ]
+                    : [
+                        {
+                          lat: data?.driver?.location?.coordinates[1],
+                          lng: data?.driver?.location?.coordinates[0],
+                        },
+                      ]
+                "
+              />
             </div>
           </div>
         </div>
@@ -334,8 +630,8 @@
 </template>
 
 <script>
-import moment from 'moment';
-import { calculateGrowth, growthColor, sumByKey } from '~/utils/utils';
+import moment from "moment";
+import { calculateGrowth, growthColor, sumByKey } from "~/utils/utils";
 
 export default {
   layout: "dashboard",
@@ -358,34 +654,34 @@ export default {
       originalEnd: null,
       assignForCollection: false,
       body: {
-        payingCollection: 0
+        payingCollection: 0,
       },
       state: {
         totalOrders: {
           value: 0,
-          growth: ""
+          growth: "",
         },
         totalSpending: {
           value: 0,
-          growth: ""
+          growth: "",
         },
         totalQuantity: {
           value: 0,
-          growth: ""
+          growth: "",
         },
         unpaidCollection: {
           value: 0,
-          growth: ""
+          growth: "",
         },
         paidCollection: {
           value: 0,
-          growth: ""
+          growth: "",
         },
         cancelOrders: {
           value: 0,
-          growth: ""
-        }
-      }
+          growth: "",
+        },
+      },
     };
   },
   created() {
@@ -393,7 +689,8 @@ export default {
   },
   computed: {
     deliveryTime() {
-      const deliveryTime = new Date(this.data.deliveryStarted).getTime() / 60000;
+      const deliveryTime =
+        new Date(this.data.deliveryStarted).getTime() / 60000;
       const deliveredAt = new Date(this.data.deliveredAt).getTime() / 60000;
 
       const totalMinutes = Math.floor(deliveredAt - deliveryTime);
@@ -402,7 +699,8 @@ export default {
 
       let result = "";
       if (hours > 0) result += `${hours}h `;
-      if (minutes > 0 || hours === 0) result += `${minutes === 0 ? 1 : minutes} min`;
+      if (minutes > 0 || hours === 0)
+        result += `${minutes === 0 ? 1 : minutes} min`;
 
       return result.trim();
     },
@@ -414,7 +712,7 @@ export default {
         order.deliveryStarted &&
         order.ETAValue
       ) {
-        this.totalMinutes = order.updatedTotalMinutes
+        this.totalMinutes = order.updatedTotalMinutes;
         let totalMinutes = this.totalMinutes || Math.floor(order.ETAValue);
         let remainingMinutes = order.remainingMinutes;
 
@@ -441,26 +739,51 @@ export default {
         return progress;
       }
 
-      if (order?.status?.includes("DELIVERED") || order?.status?.includes("CANCELLED")) {
+      if (
+        order?.status?.includes("DELIVERED") ||
+        order?.status?.includes("CANCELLED")
+      ) {
         return 100;
       }
       return 0;
-    }
+    },
   },
   methods: {
     getFormattedDeliveryTime(data) {
-      const format = 'MM/DD/YYYY, hh:mm A';
+      const format = "MM/DD/YYYY, hh:mm A";
 
-      if (data?.status?.includes('DELIVERED') || data?.status?.includes('CANCELLED')) {
-        return this.formatTime(data?.deliveredAt || data?.expectedDeliveryTime, format);
+      if (
+        data?.status?.includes("DELIVERED") ||
+        data?.status?.includes("CANCELLED")
+      ) {
+        return this.formatTime(
+          data?.deliveredAt || data?.expectedDeliveryTime,
+          format
+        );
       }
 
-      if (data?.status?.includes('PROGRESS')) {
+      if (data?.status?.includes("PROGRESS")) {
         const minutes = data.updatedTotalMinutes || Math.floor(data.ETAValue);
-        const deliveryDate = new Date(new Date(data.deliveryStarted).getTime() + minutes * 60000);
+        const deliveryDate = new Date(
+          new Date(data.deliveryStarted).getTime() + minutes * 60000
+        );
         return this.formatTime(deliveryDate, format);
       }
-      return `${this.formatTime(data?.expectedDeliveryTime || data?.updatedAt, format)} ${data?.isScheduled === true && "(Rescheduled: " + this.formatTime(data?.deliveryDate) + ")" || ''}` || this.formatTime(data?.expectedDeliveryTime || data?.updatedAt, format) || '-';
+      return (
+        `${this.formatTime(
+          data?.expectedDeliveryTime || data?.updatedAt,
+          format
+        )} ${
+          (data?.isScheduled === true &&
+            "(Rescheduled: " + this.formatTime(data?.deliveryDate) + ")") ||
+          ""
+        }` ||
+        this.formatTime(
+          data?.expectedDeliveryTime || data?.updatedAt,
+          format
+        ) ||
+        "-"
+      );
     },
     getLineProgress(index) {
       const totalSteps = this.data?.timeline?.length || 1;
@@ -474,7 +797,7 @@ export default {
       return moment(time).format("hh:mm:ss A");
     },
     formatTimeRemaining(minutes) {
-      if (minutes <= 0) return '0m';
+      if (minutes <= 0) return "0m";
 
       const hours = Math.floor(minutes / 60);
       const mins = minutes % 60;
@@ -536,58 +859,73 @@ export default {
         const isCancelled = item?.status?.includes("CANCELLED");
         return {
           ...item,
-          name: item?.product.name.map(value => value.name).join(", "),
-          cancelledCount: isCancelled ? 1 : 0
-        }
-      })
-      const totalOrders = current.length
-      const totalSpending = sumByKey("orderAmount", current)
-      const totalQuantity = sumByKey("orderQuantity", current)
-      const unpaidCollection = sumByKey("unpaidCollection", current)
-      const paidCollection = sumByKey("paidCollection", current)
-      const cancelOrders = current.filter((order) => order.status.includes("CANCELLED")).length
+          name: item?.product.name.map((value) => value.name).join(", "),
+          cancelledCount: isCancelled ? 1 : 0,
+        };
+      });
+      const totalOrders = current.length;
+      const totalSpending = sumByKey("orderAmount", current);
+      const totalQuantity = sumByKey("orderQuantity", current);
+      const unpaidCollection = sumByKey("unpaidCollection", current);
+      const paidCollection = sumByKey("paidCollection", current);
+      const cancelOrders = current.filter((order) =>
+        order.status.includes("CANCELLED")
+      ).length;
 
-      const preTotalOrders = prev.length
-      const preTotalSpending = sumByKey("orderAmount", prev)
-      const preTotalQuantity = sumByKey("orderQuantity", prev)
-      const preUnpaidCollection = sumByKey("unpaidCollection", prev)
-      const prePaidCollection = sumByKey("paidCollection", prev)
-      const preCancelOrders = prev.filter((order) => order.status.includes("CANCELLED")).length
-
+      const preTotalOrders = prev.length;
+      const preTotalSpending = sumByKey("orderAmount", prev);
+      const preTotalQuantity = sumByKey("orderQuantity", prev);
+      const preUnpaidCollection = sumByKey("unpaidCollection", prev);
+      const prePaidCollection = sumByKey("paidCollection", prev);
+      const preCancelOrders = prev.filter((order) =>
+        order.status.includes("CANCELLED")
+      ).length;
 
       const totalOrdersGrowth = calculateGrowth(totalOrders, preTotalOrders);
-      const totalSpendingGrowth = calculateGrowth(totalSpending, preTotalSpending);
-      const totalQuantityGrowth = calculateGrowth(totalQuantity, preTotalQuantity);
-      const unpaidCollectionGrowth = calculateGrowth(unpaidCollection, preUnpaidCollection);
-      const paidCollectionGrowth = calculateGrowth(paidCollection, prePaidCollection);
+      const totalSpendingGrowth = calculateGrowth(
+        totalSpending,
+        preTotalSpending
+      );
+      const totalQuantityGrowth = calculateGrowth(
+        totalQuantity,
+        preTotalQuantity
+      );
+      const unpaidCollectionGrowth = calculateGrowth(
+        unpaidCollection,
+        preUnpaidCollection
+      );
+      const paidCollectionGrowth = calculateGrowth(
+        paidCollection,
+        prePaidCollection
+      );
       const cancelOrdersGrowth = calculateGrowth(cancelOrders, preCancelOrders);
 
       this.state = {
         totalOrders: {
           value: totalOrders,
-          growth: totalOrdersGrowth
+          growth: totalOrdersGrowth,
         },
         totalSpending: {
           value: totalSpending,
-          growth: totalSpendingGrowth
+          growth: totalSpendingGrowth,
         },
         totalQuantity: {
           value: totalQuantity,
-          growth: totalQuantityGrowth
+          growth: totalQuantityGrowth,
         },
         unpaidCollection: {
           value: unpaidCollection,
-          growth: unpaidCollectionGrowth
+          growth: unpaidCollectionGrowth,
         },
         paidCollection: {
           value: paidCollection,
-          growth: paidCollectionGrowth
+          growth: paidCollectionGrowth,
         },
         cancelOrders: {
           value: cancelOrders,
-          growth: cancelOrdersGrowth
-        }
-      }
+          growth: cancelOrdersGrowth,
+        },
+      };
     },
     afterCancelOrder() {
       this.loadData();
