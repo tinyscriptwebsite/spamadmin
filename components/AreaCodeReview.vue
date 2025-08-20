@@ -41,55 +41,110 @@ export default {
   },
   watch: {
     dialog(newVal) {
-      if (newVal)
+      if (newVal) {
         setTimeout(() => {
-          if (!this.map) {
-            const mapElement = document.querySelector(`#${this.mapKey}`);
-            this.map = new google.maps.Map(mapElement, {
-              // zoom: 16,
-              fullscreen: true,
-              center: { lat: 43.6532, lng: -79.3832 }, // Default center (Canada example)
-            });
-            const geocoder = new google.maps.Geocoder();
-            const bounds = new google.maps.LatLngBounds();
-            this.area.map((a) => {
-              geocoder.geocode({ address: a }, (results, status) => {
-                if (status === "OK" && results.length > 0) {
-                  const result = results[0];
-                  this.map.setCenter(result.geometry.location);
-                  // Handle boundary coordinates for accurate highlight
-                  if (result.geometry.bounds) {
-                    const ne = result.geometry.bounds.getNorthEast();
-                    const sw = result.geometry.bounds.getSouthWest();
-                    // Request exact geometry boundaries for more accuracy
-                    const coords = [
-                      { lat: ne.lat(), lng: ne.lng() },
-                      { lat: ne.lat(), lng: sw.lng() },
-                      { lat: sw.lat(), lng: sw.lng() },
-                      { lat: sw.lat(), lng: ne.lng() },
-                    ];
-                    coords.forEach((coord) => {
-                      bounds.extend(coord);
-                    });
-                    const polygon = new google.maps.Polygon({
-                      paths: coords,
-                      strokeColor: "#FF0000",
-                      strokeOpacity: 0.8,
-                      strokeWeight: 2,
-                      fillColor: "#FF0000",
-                      fillOpacity: 0.2,
-                    });
-                    polygon.setMap(this.map);
-                  }
-                }
-              });
-            });
-            this.map.fitBounds(bounds);
-            setTimeout(() => {
-              this.map.setZoom(10);
-            }, 1000);
-          }
+          this.initMap();
         }, 500);
+      }
+    },
+  },
+  methods: {
+    initMap() {
+      if (this.map) {
+        // Clear existing map
+        this.map = null;
+      }
+
+      const mapElement = document.querySelector(`#${this.mapKey}`);
+      if (!mapElement) {
+        console.error("Map container not found");
+        return;
+      }
+
+      this.map = new google.maps.Map(mapElement, {
+        zoom: 10,
+        fullscreen: true,
+        center: { lat: 23.0225, lng: 72.5714 }, // Default center (Ahmedabad)
+        minZoom: 6,
+      });
+
+      const geocoder = new google.maps.Geocoder();
+      const bounds = new google.maps.LatLngBounds();
+      const polygons = [];
+      let geocodeCount = 0;
+      const totalAreas = this.area.length;
+
+      this.area.forEach((areaName, index) => {
+        geocoder.geocode({ address: areaName }, (results, status) => {
+          geocodeCount++;
+          
+          if (status === "OK" && results.length > 0) {
+            const result = results[0];
+            
+            // Add center point to bounds
+            bounds.extend(result.geometry.location);
+            
+            // Create polygon for area boundaries
+            if (result.geometry.bounds) {
+              const ne = result.geometry.bounds.getNorthEast();
+              const sw = result.geometry.bounds.getSouthWest();
+              
+              // Create rectangle polygon for the area
+              const coords = [
+                { lat: ne.lat(), lng: ne.lng() },
+                { lat: ne.lat(), lng: sw.lng() },
+                { lat: sw.lat(), lng: sw.lng() },
+                { lat: sw.lat(), lng: ne.lng() },
+              ];
+              
+              // Add all coordinates to bounds
+              coords.forEach((coord) => {
+                bounds.extend(coord);
+              });
+              
+              // Create polygon
+              const polygon = new google.maps.Polygon({
+                paths: coords,
+                strokeColor: "#4285F4",
+                strokeOpacity: 0.8,
+                strokeWeight: 2,
+                fillColor: "#4285F4",
+                fillOpacity: 0.2,
+                title: areaName,
+              });
+              
+              polygon.setMap(this.map);
+              polygons.push(polygon);
+              
+
+            }
+          }
+          
+          // When all geocoding is complete, fit bounds
+          if (geocodeCount === totalAreas) {
+            this.fitMapToBounds(bounds);
+          }
+        });
+      });
+    },
+
+    fitMapToBounds(bounds) {
+      if (!bounds.isEmpty()) {
+        // Add padding to bounds for better visibility
+        const padding = { top: 50, right: 50, bottom: 50, left: 50 };
+        
+        this.map.fitBounds(bounds, padding);
+        
+        // Set minimum zoom level to ensure areas are visible
+        google.maps.event.addListenerOnce(this.map, 'bounds_changed', () => {
+          const currentZoom = this.map.getZoom();
+          if (currentZoom > 18) {
+            this.map.setZoom(18);
+          } else if (currentZoom < 6) {
+            this.map.setZoom(6);
+          }
+        });
+      }
     },
   },
 };
