@@ -3,7 +3,7 @@
         <!-- Custom button slot or default button -->
         <slot name="trigger" :open="open" :orderData="orderData">
             <a @click="open"
-                v-if="showDefaultButton && (!orderData?.status?.includes('CANCELLED') || !orderData?.status?.includes('DELIVERED'))"
+                v-if="showDefaultButton && orderData && (!orderData?.status?.includes('CANCELLED') || !orderData?.status?.includes('DELIVERED'))"
                 class="btn-blue-1 d-inline-block me-1 white--text !w-fit">Reschedule</a>
         </slot>
         <v-dialog v-model="dialog" max-width="500">

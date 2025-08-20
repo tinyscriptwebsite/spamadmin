@@ -88,7 +88,8 @@ LazyHydrate
               <span :class="{
                 'badge badge-red-1': item.status.includes('CANCELLED'),
                 'badge badge-yellow-1': item.status.includes('PROGRESS'),
-                'badge badge-purple-1': item.status.includes('RESCHEDULE_REQUEST'),
+                'badge badge-purple-1':
+                  item.status.includes('RESCHEDULE_REQUEST'),
                 'badge badge-green-1': item.status.includes('DELIVERED'),
                 'badge badge-blue-1':
                   item.status.includes('PENDING') ||
@@ -158,7 +159,7 @@ LazyHydrate
       </div>
     </div>
     <LazyHydrate when-idle>
-      <OrderInformation v-if="id && orderNumber" :useSingleDrawer="true"
+      <OrderInformation v-if="id" :driverId="driverChatId" :useSingleDrawer="true"
         :lastTotalMinutes="totalMinutesMap[orderNumber]" :id="id" :text="orderNumber" :driversList="driversList"
         @update="updateMapIsRequired" @clearOrderId="
           (e) => {
@@ -168,7 +169,7 @@ LazyHydrate
           }
         " @open-chat="OpenExternalChat" />
     </LazyHydrate>
-    <ExternalChat v-model="showExternalChat" :orderId="currentChatOrderId" :driverName="currentChatDriverName" />
+    <ExternalChat v-model="showExternalChat" :orderId="currentChatOrderId" />
     <LazyHydrate when-idle>
       <ChatWithPerson :useSingleDrawer="true" v-if="id && !orderNumber && isChatOpen" :orderId="id" @clearOrderId="
         (e) => {
@@ -388,7 +389,6 @@ export default {
   methods: {
     OpenExternalChat(payload) {
       this.currentChatOrderId = payload?._id;
-      this.currentChatDriverName = payload?.driverName;
       this.showExternalChat = true;
     },
     handleSocketEvent(e) {
@@ -424,8 +424,8 @@ export default {
     },
     openOrder(e) {
       this.totalMinutesMap[e.orderNumber] = e.lastTotalMinutes;
+      this.id = e?.orderId || "-";
       if (e.driverChatId) this.driverChatId = e.driverChatId;
-      if (e.orderId) this.id = e.orderId;
       if (e.orderNumber) this.orderNumber = e.orderNumber;
     },
     afterSelectOrderStatus(newVal) {

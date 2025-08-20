@@ -6,14 +6,14 @@
       <loading-card v-if="loading" />
       <div v-else class="pa-4">
         <div class="di-header mb-3 justify-content-start">
-          <p title="View All Orders" class="di-title-1 blue--text line-height-1">
+          <p v-if="data" title="View All Orders" class="di-title-1 blue--text line-height-1">
             #{{ data?.orderId }}
           </p>
-          <nuxt-link :to="'/orders/details/' + data?._id" title="View Order Details"
+          <nuxt-link v-if="data" :to="'/orders/details/' + data?._id" title="View Order Details"
             class="map-pop-link-1 ms-2 line-height-1 blue--text"><i
               class="fa-solid fa-up-right-from-square"></i></nuxt-link>
 
-          <a @click="refreshData" title="Refresh Data" class="blue--text ms-4">
+          <a v-if="data" @click="refreshData" title="Refresh Data" class="blue--text ms-4">
             <i class="fas fa-sync-alt" :class="{ 'fa-spin': loading }"></i>
           </a>
 
@@ -28,10 +28,9 @@
               <!-- profile -->
               <div class="d-flex align-items-center gap-2">
                 <div class="di-dr-dp-holder flex-shrink-0 mb-2">
-                  <img v-if="data?.driver?.avatar" :src="`http://api.spamadmin.cloud/files/${data?.driver?.avatar}`"
-                    :alt="data?.driver?.fullName" width="40" height="40"
-                    class="d-block object-fit-cover rounded-circle" />
-                  <img v-else src="/images/user-placeholder.webp" :alt="data?.driver?.fullName" width="40" height="40"
+                  <img v-if="driver?.avatar" :src="`http://api.spamadmin.cloud/files/${driver?.avatar}`"
+                    :alt="driver?.fullName" width="40" height="40" class="d-block object-fit-cover rounded-circle" />
+                  <img v-else src="/images/user-placeholder.webp" :alt="driver?.fullName" width="40" height="40"
                     class="d-block object-fit-cover rounded-circle" />
                 </div>
                 <p v-if="data?.status.includes('DELIVERED') && !data?.status.includes('CANCELLED')"
@@ -40,15 +39,14 @@
                 </p>
                 <UserSelector v-if="!data?.status.includes('DELIVERED') && !data?.status.includes('CANCELLED')"
                   defaultQuery="&role=DRIVER" label="Driver" @update="afterFindDriver"
-                  @driverChanged="afterDriverChanged" :value="data?.driver?._id" :isOrderMode="true"
-                  :postalCode="data?.destination" :orderId="data?._id" :currentDriverId="data?.driver?._id" />
+                  @driverChanged="afterDriverChanged" :value="data?.driver?._id || driverId" :isOrderMode="true"
+                  :postalCode="data?.destination" :orderId="data?._id"
+                  :currentDriverId="data?.driver?._id || driverId" />
                 <!-- Right side - Actions -->
-                <div class="d-flex align-items-center gap-2 ml-auto mb-2">
-                  <!-- <chat-with-person v-if="data?.driver" :orderId="data?._id" :name="data?.driver.fullName"
-                    :orderInformation="true" :orderDrawerWidth="600" /> -->
+                <div v-if="data" class="d-flex align-items-center gap-2 ml-auto mb-2">
                   <a @click="openChat(data)" class="me-1 d-inline-block" title="Chat with Driver"><img
                       src="/images/chat-icon.svg" alt="complaint" width="24" height="24" class="mw-100 h-auto" /></a>
-                  <complaint @update="afterEditOrder" :defaultQuery="`?order=${data?._id}`" />
+                  <complaint v-if="data" @update="afterEditOrder" :defaultQuery="`?order=${data?._id}`" />
                   <div v-if="
                     data?.status.includes('PENDING') ||
                     data?.status.includes('PROGRESS') ||
@@ -62,23 +60,24 @@
           </div>
           <!-- Action buttons row -->
           <div class="d-flex mb-3 flex-md-wrap ga-6 p-2">
-            <reschedule-order v-if="!data?.status?.includes('DELIVERED') || !data?.status?.includes('CANCELLED')"
+            <reschedule-order
+              v-if="data && data._id && !data?.status?.includes('DELIVERED') || !data?.status?.includes('CANCELLED')"
               @update="afterEditOrder" :id="data?._id" :orderData="data" @rescheduleDate="onRescheduleDate" />
-            <assign-for-collection v-if="data?.unpaidCollection > 0" @update="afterEditOrder" :orderId="data?.orderId"
-              :order="data" />
-            <create-complaint @update="afterEditOrder" :driver="data?.driver?._id" :creator="data?.creator?._id"
-              :client="data?.client?._id" :currentDriverName="data?.driver?.fullName" :orderId="data?.orderId"
-              :order="data?._id" />
-            <reorder v-if="
+            <assign-for-collection v-if="data && data?.unpaidCollection > 0" @update="afterEditOrder"
+              :orderId="data?.orderId" :order="data" />
+            <create-complaint v-if="data" @update="afterEditOrder" :driver="data?.driver?._id"
+              :creator="data?.creator?._id" :client="data?.client?._id" :currentDriverName="data?.driver?.fullName"
+              :orderId="data?.orderId" :order="data?._id" />
+            <reorder v-if="data &&
               data?.status.includes('DELIVERED') &&
               data.status !== 'DELIVERED_COLLECTION' &&
               data?.client &&
               data?.product &&
               data?.package
             " :payload="data" @update="afterReorder" />
-            <UnSuspension @update="afterUnsuspend" v-if="!data?.driver?.hasAccess" :id="data?.driver?._id" />
+            <UnSuspension @update="afterUnsuspend" v-if="!driver?.hasAccess" :id="driver?._id" />
             <div>
-              <suspension @update="afterSuspend" v-if="data?.driver?.hasAccess" :id="data?.driver?._id" />
+              <suspension @update="afterSuspend" v-if="driver?.hasAccess" :id="driver?._id" />
             </div>
           </div>
           <!-- Suspension section -->
@@ -95,7 +94,7 @@
           </div>
 
           <!-- Suspension alert -->
-          <div v-if="!data?.driver?.hasAccess" class="alert alert-danger p-2 my-2">
+          <div v-if="!driver?.hasAccess" class="alert alert-danger p-2 my-2">
             <p class="m-0 small">
               This driver is currently suspended due to policy violation.
             </p>
@@ -105,19 +104,19 @@
           <div class="d-flex flex-wrap align-items-center gap-4">
             <p class="m-0 text-muted small">
               <i class="fas fa-mobile-alt me-1"></i>
-              {{ data?.driver?.device || "-" }}
+              {{ driver?.device || "-" }}
             </p>
             <!-- online status -->
             <span :class="{
               badge: true,
-              'bg-danger': data?.driver?.isOnline === false,
-              'bg-success': data?.driver?.isOnline === true,
+              'bg-danger': driver?.isOnline === false,
+              'bg-success': driver?.isOnline === true,
             }">
-              {{ data?.driver?.isOnline ? "Online" : "Offline" }}
+              {{ driver?.isOnline ? "Online" : "Offline" }}
             </span>
 
             <!-- view profile -->
-            <nuxt-link v-if="data?.driver" :to="`/staffs/drivers/details/${data?.driver?._id}`"
+            <nuxt-link v-if="driver" :to="`/staffs/drivers/details/${driver?._id}`"
               class="text-primary text-decoration-none d-flex align-items-center">
               <svg width="14" height="10" viewBox="0 0 14 10" fill="none" xmlns="http://www.w3.org/2000/svg"
                 class="me-1">
@@ -132,7 +131,7 @@
             </nuxt-link>
           </div>
         </div>
-        <div class="di-card-2 mb-3">
+        <div v-if="data" class="di-card-2 mb-3">
           <div class="di-card-2-header d-flex flex-wrap w-100 mb-1">
             <div class="di-card-2-header-left">
               <nuxt-link v-if="data?.client" :to="`/clients/details/${data?.client?._id}`"
@@ -183,7 +182,7 @@
             </div>
           </div>
         </div>
-        <div class="di-card-2 mb-3 p-3 text-left">
+        <div v-if="data" class="di-card-2 mb-3 p-3 text-left">
           <div class="timeline-holder-1 w-100">
             <div class="timeline-item-1">
               <div class="timeline-item-1-thumb">
@@ -345,9 +344,8 @@
           isBlink: data?.driver?.isBlink || false,
         }" :destinations="otherOrders" @direction-hover="handleDirectionHover"
           @direction-hover-end="handleDirectionHoverEnd" />
-        <orders v-if="data?.driver" :driver="data?.driver?._id" :isBlink="data?.driver?.isBlink || false"
-          @update="afterFindOtherOrders"
-          :defaultQuery="`?driver=${data?.driver?._id}&createdAt[gte]=${getCurrentDayUtcRange().start}&createdAt[lte]=${getCurrentDayUtcRange().end}&sort=order`"
+        <orders v-if="driver" :driver="driver?._id" :isBlink="driver?.isBlink || false" @update="afterFindOtherOrders"
+          :defaultQuery="`?driver=${driver?._id}&createdAt[gte]=${getCurrentDayUtcRange().start}&createdAt[lte]=${getCurrentDayUtcRange().end}&sort=order`"
           :hovered-order="hoveredOrderId" @open-chat="openChat" />
         <create-order />
       </div>
@@ -362,6 +360,7 @@ import { formatTime, iconSelector, localDateRangeToUtc, getUtcDateRangeForLocalD
 import UnSuspension from "./UnSuspension.vue";
 import UserSelector from "./UserSelector.vue";
 import { EOrderStatus } from "~/utils/tyeps";
+import { mdiDataMatrixPlus } from "@mdi/js";
 
 export default {
   components: {
@@ -389,6 +388,10 @@ export default {
       type: Array,
       default: () => [],
     },
+    driverId: {
+      type: String,
+      default: "",
+    }
   },
   data() {
     return {
@@ -403,6 +406,7 @@ export default {
       lastRemainingMinutes: null,
       totalMinutes: this.lastTotalMinutes,
       loading: false,
+      driver: null,
       data: null,
       order: this.id,
       drivers: [],
@@ -474,6 +478,10 @@ export default {
         }
       }
     },
+    driverId(newVal) {
+      console.log(newVal)
+      this.fetchDriver(newVal)
+    },
     id(newVal) {
       if (newVal && newVal !== this.order) {
         this.order = newVal;
@@ -494,11 +502,33 @@ export default {
     if (this.useSingleDrawer) {
       this.drawer = true;
     }
+    this.fetchDriver(this.driverId)
   },
   beforeDestroy() {
     this.stopAutoRefresh();
   },
   methods: {
+    fetchDriver(driverId) {
+      this.loading = true;
+      this.$axios({
+        url: `/api/v1/customer/${driverId}`,
+        method: "get",
+      })
+        .then((response) => {
+          this.loading = false;
+          if (response.data.data) {
+            this.driver = response.data.data;
+            console.log(response.data.data, this.data)
+          } else if (response.data.message) {
+            this.$root.Notification.error(response.data.message);
+          }
+        })
+        .catch((e) => {
+          this.loading = false;
+          if (e?.response?.data?.message)
+            this.$root.Notification.error(e.response.data.message);
+        });
+    },
     getFormattedDeliveryTime(data) {
       const format = "MM/DD/YYYY, hh:mm A";
 
@@ -600,7 +630,7 @@ export default {
       if (!driver) return;
 
       this.resetState();
-
+      console.log(driver);
       if (driver.activeDriverOrder?._id) {
         this.order = driver.activeDriverOrder._id;
         this.getData();
@@ -674,8 +704,7 @@ export default {
       this.getData();
     },
     async getData() {
-      if (!this.order) return;
-
+      if (!this.order || this.order === "-") return;
       this.loading = true;
       this.data = null;
 

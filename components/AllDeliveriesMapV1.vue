@@ -58,7 +58,7 @@
         </div>
       </div>
       <OrderInformation v-if="orderInfo !== null && orderInfo?._id && orderInfo?.orderId" :key="orderInfo?._id"
-        :useSingleDrawer="true" :lastTotalMinutes="lastTotalMinutesMap[orderInfo.orderId]" :id="orderInfo?._id"
+        :useSingleDrawer="true" :driverId="orderInfo?.driver?._id" :lastTotalMinutes="lastTotalMinutesMap[orderInfo.orderId]" :id="orderInfo?._id"
         :text="orderInfo.orderId" @close="clearOrderInfo" :driversList="driversList" @open-chat="OpenExternalChat" />
 
       <ExternalChat v-model="showExternalChat" :orderId="currentChatOrderId" :driverName="currentChatDriverName" />
@@ -130,7 +130,10 @@
                 </span>
               </td>
               <td class="pa-1">
-                <i @click="showOrderInfo(item)" class="fa-solid fa-up-right-from-square"></i>
+                <i v-if="item.status !== 'RESCHEDULE_REQUEST'" @click="showOrderInfo(item)"
+                  class="fa-solid fa-up-right-from-square"></i>
+                <nuxt-link v-else to="/orders/rescheduling-requests"><i
+                    class="fa-solid fa-up-right-from-square"></i></nuxt-link>
               </td>
               <td class="fw-medium text-no-wrap">
                 <v-btn v-if="!item._isShowingRoute" small @click="showRouteOnMap(item)" color="primary">View
@@ -1892,8 +1895,7 @@ export default {
           </div>
         </div>`;
 
-      if (order) {
-        infoContent += `
+      infoContent += `
         <div class="map-pop-header-right">
           <a class="map-pop-link-1" id="view-order" title="View Order Details">
             <i class="fa-solid fa-up-right-from-square"></i>
@@ -1902,7 +1904,6 @@ export default {
             <img src="/images/chat-icon.png" width="18" height="18" alt="Chat" class="object-fit-cover w-100 h-100">
           </a>
         </div>`;
-      }
 
       infoContent += `</div > `; // Close map-pop-header
       if (order) {
@@ -2448,19 +2449,19 @@ export default {
           });
         }
 
-        if (viewOrder && item.order) {
+        if (viewOrder) {
           viewOrder.addEventListener("click", () => {
             const payload = {
               driverChatId: item.driver._id,
-              orderId: item.order?._id,
-              orderNumber: item.order?.orderId,
-              lastTotalMinutes: this.lastTotalMinutesMap[item.order.orderId],
+              orderId: item?.order?._id,
+              orderNumber: item?.order?.orderId,
+              lastTotalMinutes: this.lastTotalMinutesMap[item?.order?.orderId],
             };
             this.$emit("openOrder", payload);
           });
         }
 
-        if (viewChat && item.order) {
+        if (viewChat) {
           viewChat.addEventListener("click", () => {
             this.$emit("openChat", item?.order?._id);
           });

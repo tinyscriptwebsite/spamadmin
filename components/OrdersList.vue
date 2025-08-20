@@ -151,7 +151,7 @@
               <tbody>
                 <tr>
                   <td class="dt-type-numeric dtr-control">
-                    <order-information :value="item.driver._id" :driversList="[item.driver]" :id="item._id"
+                    <order-information :driverId="item.driver._id" :value="item.driver._id" :driversList="[item.driver]" :id="item._id"
                       :text="item.orderId" @update="updateListIsRequired" />
                   </td>
                   <td>

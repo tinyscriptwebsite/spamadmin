@@ -3,7 +3,7 @@
     <v-progress-circular v-if="loading" indeterminate />
     <div v-else-if="data" class="mcph-right">
       <p class="mcph-right-text-1">
-        <order-information :value="data.driver._id" :driversList="[data.driver]" :id="data._id" :text="data.orderId"
+        <order-information :driverId="data.driver._id" :value="data.driver._id" :driversList="[data.driver]" :id="data._id" :text="data.orderId"
           @update="afterUpdate" />
         <span class="text-orange-1 ms-1">{{ data?.status?.replaceAll("_", " ") }}</span>
       </p>

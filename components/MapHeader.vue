@@ -71,8 +71,10 @@
                       {{ item.status?.replaceAll("_", " ") }}</span>
                   </td>
                   <td class="fw-medium text-no-wrap">
-                    <i @click="showOrderInfo(item)" class="fa-solid fa-up-right-from-square"></i>
-
+                    <i v-if="item.status !== 'RESCHEDULE_REQUEST'" @click="showOrderInfo(item)"
+                      class="fa-solid fa-up-right-from-square"></i>
+                    <nuxt-link v-else to="/orders/rescheduling-requests"><i
+                        class="fa-solid fa-up-right-from-square"></i></nuxt-link>
                   </td>
                   <td class="fw-medium text-no-wrap">
                     <v-btn small @click="viewETA(item)" color="primary">View
@@ -87,7 +89,7 @@
     </v-dialog>
     <OrderInformation v-if="orderInfo !== null && orderInfo?._id && orderInfo?.orderId" :key="orderInfo?._id"
       :useSingleDrawer="true" :id="orderInfo?._id" :text="orderInfo.orderId" @close="clearOrderInfo"
-      :driversList="driversList" :lastTotalMinutes="totalMinutesMap[orderInfo.orderId]" @open-chat="OpenExternalChat" />
+      :driversList="driversList" :driverId="orderInfo?.driver?._id" :lastTotalMinutes="totalMinutesMap[orderInfo.orderId]" @open-chat="OpenExternalChat" />
 
     <ExternalChat v-model="showExternalChat" :orderId="currentChatOrderId" :driverName="currentChatDriverName" />
   </div>

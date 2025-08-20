@@ -27,7 +27,7 @@
 
                 <loading-card v-if="loading" />
                 <div v-else class="chat-slider-body" ref="chatBody">
-                    <order-status-in-chat v-if="drawer" :orderId="orderId" />
+                    <order-status-in-chat v-if="drawer && orderId" :orderId="orderId" />
                     <div v-for="item in items" :key="item._id">
                         <div :class="{
                             'chat-conv-item': true,
