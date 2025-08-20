@@ -63,14 +63,14 @@
 
       <ExternalChat v-model="showExternalChat" :orderId="currentChatOrderId" :driverName="currentChatDriverName" />
     </div>
-         <v-dialog v-model="dialog" max-width="1200" persistent @click:outside="closeDialog" @keydown.esc="closeDialog">
-       <v-card>
-         <div class="d-flex align-center justify-space-between">
-           <v-card-title>Destination Info ({{ dialogData?.length }})</v-card-title>
-           <v-btn icon @click="closeDialog" class="mr-2">
-             <v-icon>{{ mdiClose }}</v-icon>
-           </v-btn>
-         </div>
+    <v-dialog v-model="dialog" max-width="1200" persistent @click:outside="closeDialog" @keydown.esc="closeDialog">
+      <v-card>
+        <div class="d-flex align-center justify-space-between">
+          <v-card-title>Destination Info ({{ dialogData?.length }})</v-card-title>
+          <v-btn icon @click="closeDialog" class="mr-2">
+            <v-icon>{{ mdiClose }}</v-icon>
+          </v-btn>
+        </div>
         <v-simple-table dense class="p-0">
           <thead>
             <tr>
@@ -120,10 +120,11 @@
                 <span :class="{
                   'badge badge-red-1': item.status?.includes('CANCELLED'),
                   'badge badge-yellow-1': item.status?.includes('PROGRESS'),
+                  'badge badge-purple-1': item.status?.includes('RESCHEDULE_REQUEST'),
                   'badge badge-green-1': item.status?.includes('DELIVERED'),
                   'badge badge-blue-1':
                     item.status?.includes('PENDING') ||
-                    item.status?.includes('RESCHEDULE'),
+                    item.status?.includes('RESCHEDULED'),
                 }">
                   {{ item.status?.replaceAll("_", " ") }}
                 </span>
@@ -131,10 +132,11 @@
               <td class="pa-1">
                 <i @click="showOrderInfo(item)" class="fa-solid fa-up-right-from-square"></i>
               </td>
-                             <td class="fw-medium text-no-wrap">
-                 <v-btn v-if="!item._isShowingRoute" small @click="showRouteOnMap(item)" color="primary">View Route</v-btn>
-                 <v-btn v-else small @click="removeRouteFromMap(item)" color="error">Clear Route</v-btn>
-               </td>
+              <td class="fw-medium text-no-wrap">
+                <v-btn v-if="!item._isShowingRoute" small @click="showRouteOnMap(item)" color="primary">View
+                  Route</v-btn>
+                <v-btn v-else small @click="removeRouteFromMap(item)" color="error">Clear Route</v-btn>
+              </td>
             </tr>
           </tbody>
         </v-simple-table>
@@ -509,59 +511,59 @@ export default {
 
       return ""; // fallback
     },
-         // Method to properly close dialog and clean up routes
-     closeDialog() {
-       // Reset the showing route state for all items
-       if (this.dialogData) {
-         this.dialogData.forEach((item) => {
-           this.$delete(item, "_isShowingRoute");
-         });
-       }
-       
-       // Close the dialog
-       this.dialog = false;
-       
-       // Clear dialog data to free memory
-       this.dialogData = null;
-       this.currentMarkerKey = null;
-       this.showMarkerInfoInDialog = undefined;
-     },
+    // Method to properly close dialog and clean up routes
+    closeDialog() {
+      // Reset the showing route state for all items
+      if (this.dialogData) {
+        this.dialogData.forEach((item) => {
+          this.$delete(item, "_isShowingRoute");
+        });
+      }
 
-     // Method to clear all routes from the map
-     clearAllRoutes() {
-       if (this.dialogData) {
-         this.dialogData.forEach((item) => {
-           this.removeRouteFromMap(item);
-         });
-       }
-       
-       // Also clear any routes that might be stored on items not in dialogData
-       this.markers.forEach((markerInfo) => {
-         if (markerInfo.items) {
-           markerInfo.items.forEach((item) => {
-             if (item._directionsRenderer || item._actualPathRenderer) {
-               this.removeRouteFromMap(item);
-             }
-           });
-         }
-       });
-     },
+      // Close the dialog
+      this.dialog = false;
 
-     async showRouteOnMap(item) {
-       try {
-         // Set loading state
-         this.$set(item, "_isShowingRoute", true);
-         
-         // Close dialog directly without calling closeDialog to avoid circular dependency
-         if (this.dialogData) {
-           this.dialogData.forEach((dialogItem) => {
-             this.$delete(dialogItem, "_isShowingRoute");
-           });
-         }
-         this.dialog = false;
-         this.dialogData = null;
-         this.currentMarkerKey = null;
-         this.showMarkerInfoInDialog = undefined;
+      // Clear dialog data to free memory
+      this.dialogData = null;
+      this.currentMarkerKey = null;
+      this.showMarkerInfoInDialog = undefined;
+    },
+
+    // Method to clear all routes from the map
+    clearAllRoutes() {
+      if (this.dialogData) {
+        this.dialogData.forEach((item) => {
+          this.removeRouteFromMap(item);
+        });
+      }
+
+      // Also clear any routes that might be stored on items not in dialogData
+      this.markers.forEach((markerInfo) => {
+        if (markerInfo.items) {
+          markerInfo.items.forEach((item) => {
+            if (item._directionsRenderer || item._actualPathRenderer) {
+              this.removeRouteFromMap(item);
+            }
+          });
+        }
+      });
+    },
+
+    async showRouteOnMap(item) {
+      try {
+        // Set loading state
+        this.$set(item, "_isShowingRoute", true);
+
+        // Close dialog directly without calling closeDialog to avoid circular dependency
+        if (this.dialogData) {
+          this.dialogData.forEach((dialogItem) => {
+            this.$delete(dialogItem, "_isShowingRoute");
+          });
+        }
+        this.dialog = false;
+        this.dialogData = null;
+        this.currentMarkerKey = null;
+        this.showMarkerInfoInDialog = undefined;
         // Get driver's current location (last point in history)
         const driverPoints = item.driverPointHistory || [];
         const lastDriverPoint =
@@ -609,12 +611,12 @@ export default {
 
           // Fit bounds to show actual path
           const bounds = new google.maps.LatLngBounds();
-          
+
           // Include all driver points in bounds
           driverPoints.forEach((point) => {
             bounds.extend(new google.maps.LatLng(point.lat, point.lng));
           });
-          
+
           // Also include destination
           bounds.extend(destination);
 
@@ -669,12 +671,12 @@ export default {
         setTimeout(() => {
           this.removeRouteFromMap(item);
         }, 10000);
-             } catch (error) {
-         console.error("Error showing route:", error);
-         this.$root.Notification.error("Could not display route");
-       } finally {
-         this.$set(item, "_isShowingRoute", false);
-       }
+      } catch (error) {
+        console.error("Error showing route:", error);
+        this.$root.Notification.error("Could not display route");
+      } finally {
+        this.$set(item, "_isShowingRoute", false);
+      }
     },
 
     removeRouteFromMap(item) {
@@ -690,10 +692,10 @@ export default {
         item._actualPathRenderer.setMap(null);
         this.$delete(item, "_actualPathRenderer");
       }
-      
+
       // Reset the showing route state
       this.$delete(item, "_isShowingRoute");
-      
+
       // Ensure map click events are restored
       this.ensureMapClickEvents();
     },
@@ -704,7 +706,7 @@ export default {
       if (this._mapClickListener) {
         google.maps.event.removeListener(this._mapClickListener);
       }
-      
+
       // Add a new map click listener
       this._mapClickListener = google.maps.event.addListener(this.map, "click", () => {
         if (this.activeInfoWindow) {
@@ -714,7 +716,7 @@ export default {
       });
     },
 
-         // Remove the duplicate beforeDestroy method since it's already defined above
+    // Remove the duplicate beforeDestroy method since it's already defined above
     OpenExternalChat(payload) {
       this.currentChatOrderId = payload?._id;
       this.currentChatDriverName = payload?.driverName;
@@ -819,10 +821,10 @@ export default {
       this.bounds = new google.maps.LatLngBounds();
       this.directionsService = new google.maps.DirectionsService();
       this.receivePoints = true;
-      
+
       // Ensure map click events are properly set up
       this.ensureMapClickEvents();
-      
+
       await this.getData();
     },
     afterReceiveNewPoints(newPoints) {
@@ -1080,23 +1082,23 @@ export default {
     async afterCompleteDrawMarkersInMap(e) {
       this.receivePoints = false;
     },
-         showOrderInfo(item) {
-       this.orderInfo = {
-         ...item,
-         totalMinutes: this.lastTotalMinutesMap[item.orderId] || 0,
-       };
-       
-       // Close dialog directly to avoid circular dependency
-       if (this.dialogData) {
-         this.dialogData.forEach((dialogItem) => {
-           this.$delete(dialogItem, "_isShowingRoute");
-         });
-       }
-       this.dialog = false;
-       this.dialogData = null;
-       this.currentMarkerKey = null;
-       this.showMarkerInfoInDialog = undefined;
-     },
+    showOrderInfo(item) {
+      this.orderInfo = {
+        ...item,
+        totalMinutes: this.lastTotalMinutesMap[item.orderId] || 0,
+      };
+
+      // Close dialog directly to avoid circular dependency
+      if (this.dialogData) {
+        this.dialogData.forEach((dialogItem) => {
+          this.$delete(dialogItem, "_isShowingRoute");
+        });
+      }
+      this.dialog = false;
+      this.dialogData = null;
+      this.currentMarkerKey = null;
+      this.showMarkerInfoInDialog = undefined;
+    },
     clearOrderInfo() {
       this.orderInfo = null;
       this.showExternalChat = false;
@@ -1611,7 +1613,7 @@ export default {
             let statusCondition =
               target === "PENDING"
                 ? item?.status?.includes("PENDING") ||
-                item?.status?.includes("RESCHEDULE")
+                item?.status?.includes("RESCHEDULED")
                 : item?.status?.includes(target);
             let containLocation = markerInfo?.marker?.getPosition()?.lat();
             if (containLocation != undefined && statusCondition) {
@@ -1634,7 +1636,7 @@ export default {
             let statusCondition =
               target === "PENDING"
                 ? driver.activeDriverOrder?.status?.includes("PENDING") ||
-                driver.activeDriverOrder?.status?.includes("RESCHEDULE")
+                driver.activeDriverOrder?.status?.includes("RESCHEDULED")
                 : driver.activeDriverOrder?.status?.includes(target);
 
             if (statusCondition && markerInfo.marker) {
@@ -1813,7 +1815,7 @@ export default {
 
         if (
           order.status.includes("PENDING") ||
-          order.status.includes("RESCHEDULE")
+          order.status.includes("RESCHEDULED")
         ) {
           content =
             "ETA: " +
@@ -1831,7 +1833,7 @@ export default {
           progressBarActivity = `<p class="order-status-text-2 text-green-1">${order?.status}</p>`;
         } else if (
           order?.status?.includes("PENDING") ||
-          order?.status?.includes("RESCHEDULE")
+          order?.status?.includes("RESCHEDULED")
         ) {
           progressBarContent = `<div class="progress-bar rounded-4 bg-blue-1" style="width: 0%"></div>`;
           progressBarActivity = `<p class="order-status-text-2 text-blue-1">${order?.status}</p>`;

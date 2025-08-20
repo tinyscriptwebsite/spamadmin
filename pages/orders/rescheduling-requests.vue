@@ -42,14 +42,7 @@
           >
             <template #[`item.status`]="{ item }">
               <span
-                :class="{
-                  'badge badge-red-1': item.status.includes('CANCELLED'),
-                  'badge badge-yellow-1': item.status.includes('PROGRESS'),
-                  'badge badge-green-1': item.status.includes('DELIVERED'),
-                  'badge badge-blue-1':
-                    item.status.includes('PENDING') ||
-                    item.status.includes('RESCHEDULE'),
-                }"
+                class="badge badge-purple-1"
               >
                 {{ item.status.replaceAll("_", " ") }}
               </span>
@@ -200,32 +193,9 @@ export default {
       page: 1,
       limit: 500,
       pageCount: 0,
-
       date: undefined,
       orderStatusQuery: "",
       search: "",
-      state: {
-        pending: {
-          value: 0,
-          growth: "",
-          timeline: [],
-        },
-        delay: {
-          value: 0,
-          growth: "",
-          timeline: [],
-        },
-        collection: {
-          value: 0,
-          growth: "",
-          timeline: [],
-        },
-        rollOver: {
-          value: 0,
-          growth: "",
-          timeline: [],
-        },
-      },
       headers: [
         {
           text: "Order No.",
@@ -320,39 +290,12 @@ export default {
       ],
     };
   },
-  computed: {
-    pending() {
-      const statuses = [EOrderStatus.PENDING_ORDER];
-      return this.allList.filter((order) => statuses.includes(order.status));
-    },
-    delay() {
-      return this.allList.filter(
-        (order) => EOrderStatus.PENDING_DELAY === order.status
-      );
-    },
-    collection() {
-      return this.allList.filter(
-        (order) => EOrderStatus.PENDING_COLLECTION === order.status
-      );
-    },
-    rollOver() {
-      const statuses = [
-        EOrderStatus.PENDING_ROLL_OVER,
-        EOrderStatus.RESCHEDULED,
-        EOrderStatus.RESCHEDULE_REQUEST,
-      ];
-      return this.allList.filter((order) => statuses.includes(order.status));
-    },
-  },
   methods: {
     onRescheduleDate(newDate) {
       this.getData();
     },
     formatTime(time) {
       return moment(time).format("hh:mm:ss A");
-    },
-    getGrowthColor(value) {
-      return growthColor(value);
     },
     afterUpdateDate(selectedDate) {
       const end = new Date(selectedDate.end);
@@ -398,171 +341,6 @@ export default {
               const createdAt = new Date(order.createdAt);
               return createdAt >= originalStart && createdAt <= originalEnd;
             });
-            // Filter data for the previous same-sized range
-            const previousStart = new Date(originalStart);
-            previousStart.setDate(
-              originalStart.getDate() -
-                (originalEnd - originalStart) / (1000 * 60 * 60 * 24)
-            );
-
-            const previousEnd = new Date(originalStart);
-            previousEnd.setDate(originalStart.getDate() - 1);
-
-            previousStart.setHours(0, 0, 0, 0);
-            previousEnd.setHours(23, 59, 59, 999);
-            const previousPeriodOrders = this.allList.filter((order) => {
-              const createdAt = new Date(order.createdAt);
-              return createdAt >= previousStart && createdAt <= previousEnd;
-            });
-
-            const pending = filterByStatuse(
-              [EOrderStatus.PENDING_ORDER],
-              this.list
-            );
-            const delay = filterByStatuse(
-              [EOrderStatus.PENDING_DELAY],
-              this.list
-            );
-            const collection = filterByStatuse(
-              [EOrderStatus.PENDING_COLLECTION],
-              this.list
-            );
-            const rollOver = filterByStatuse(
-              [
-                EOrderStatus.PENDING_ROLL_OVER,
-                EOrderStatus.RESCHEDULED,
-                EOrderStatus.RESCHEDULE_REQUEST,
-              ],
-              this.list
-            );
-
-            const dateWisePending = groupArrayByDate(pending);
-            const dateWiseDelay = groupArrayByDate(delay);
-            const dateWiseCollection = groupArrayByDate(collection);
-            const dateWiseRollOver = groupArrayByDate(rollOver);
-
-            const prepending = filterByStatuse(
-              [EOrderStatus.PENDING_ORDER, EOrderStatus.RESCHEDULED],
-              previousPeriodOrders
-            ).length;
-            const predelay = filterByStatuse(
-              [EOrderStatus.PENDING_DELAY],
-              previousPeriodOrders
-            ).length;
-            const precollection = filterByStatuse(
-              [EOrderStatus.PENDING_COLLECTION],
-              previousPeriodOrders
-            ).length;
-            const prerollOver = filterByStatuse(
-              [EOrderStatus.PENDING_ROLL_OVER],
-              previousPeriodOrders
-            ).length;
-
-            const pendingGrowth = calculateGrowth(pending.length, prepending);
-            const deleyGrowth = calculateGrowth(delay.length, predelay);
-            const collectionGrowth = calculateGrowth(
-              collection.length,
-              precollection
-            );
-            const rollOverGrowth = calculateGrowth(
-              rollOver.length,
-              prerollOver
-            );
-
-            this.state = {
-              pending: {
-                value: pending.length,
-                growth: pendingGrowth,
-                timeline: dateWisePending.map((pendingOrder) => {
-                  return {
-                    first: pendingOrder.date,
-                    second: `${formatWeight(
-                      pendingOrder.orders.reduce(
-                        (total, order) => total + order.orderQuantity,
-                        0
-                      )
-                    )}`,
-                    details: pendingOrder.orders.map((order) => {
-                      return {
-                        first: `#${order.orderId} - ${productName(
-                          order.product
-                        )} - at ${moment(order.createdAt).format("hh:mma")}`,
-                        second: `${formatWeight(order.orderQuantity)}`,
-                      };
-                    }),
-                  };
-                }),
-              },
-              delay: {
-                value: delay.length,
-                growth: deleyGrowth,
-                timeline: dateWiseDelay.map((pendingOrder) => {
-                  return {
-                    first: pendingOrder.date,
-                    second: `${formatWeight(
-                      pendingOrder.orders.reduce(
-                        (total, order) => total + order.orderQuantity,
-                        0
-                      )
-                    )}`,
-                    details: pendingOrder.orders.map((order) => {
-                      return {
-                        first: `#${order.orderId} - ${productName(
-                          order.product
-                        )} - at ${moment(order.createdAt).format("hh:mma")}`,
-                        second: `${formatWeight(order.orderQuantity)}`,
-                      };
-                    }),
-                  };
-                }),
-              },
-              collection: {
-                value: collection.length,
-                growth: collectionGrowth,
-                timeline: dateWiseCollection.map((pendingOrder) => {
-                  return {
-                    first: pendingOrder.date,
-                    second: `${formatWeight(
-                      pendingOrder.orders.reduce(
-                        (total, order) => total + order.orderQuantity,
-                        0
-                      )
-                    )}`,
-                    details: pendingOrder.orders.map((order) => {
-                      return {
-                        first: `#${order.orderId} - ${productName(
-                          order.product
-                        )} - at ${moment(order.createdAt).format("hh:mma")}`,
-                        second: `${formatWeight(order.orderQuantity)}`,
-                      };
-                    }),
-                  };
-                }),
-              },
-              rollOver: {
-                value: rollOver.length,
-                growth: rollOverGrowth,
-                timeline: dateWiseRollOver.map((pendingOrder) => {
-                  return {
-                    first: pendingOrder.date,
-                    second: `${formatWeight(
-                      pendingOrder.orders.reduce(
-                        (total, order) => total + order.orderQuantity,
-                        0
-                      )
-                    )}`,
-                    details: pendingOrder.orders.map((order) => {
-                      return {
-                        first: `#${order.orderId} - ${productName(
-                          order.product
-                        )} - at ${moment(order.createdAt).format("hh:mma")}`,
-                        second: `${formatWeight(order.orderQuantity)}`,
-                      };
-                    }),
-                  };
-                }),
-              },
-            };
           } else if (response.data.message)
             this.$root.Notification.error(response.data.message);
         })

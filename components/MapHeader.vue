@@ -63,9 +63,10 @@
                   <td class="fw-medium text-no-wrap">
                     <span :class="{
                       'badge badge-red-1': item.status?.includes('CANCELLED'),
+                      'badge badge-purple-1': item.status?.includes('RESCHEDULE_REQUEST'),
                       'badge badge-yellow-1': item.status?.includes('PROGRESS'),
                       'badge badge-green-1': item.status?.includes('DELIVERED'),
-                      'badge badge-blue-1': item.status?.includes('PENDING') || item.status?.includes('RESCHEDULE'),
+                      'badge badge-blue-1': item.status?.includes('PENDING') || item.status?.includes('RESCHEDULED'),
                     }">
                       {{ item.status?.replaceAll("_", " ") }}</span>
                   </td>
@@ -125,6 +126,7 @@ export default {
       selectedStatus: null,
       totalMinutesMap: this.lastTotalMinutesMap,
       statusMap: {
+        RESCHEDULE_REQUEST: { title: 'Request', color: 'purple-1', key: 'rescheduleRequest' },
         PENDING: { title: 'Pending', color: 'blue-1', key: 'pending' },
         PROGRESS: { title: 'In-Progress', color: 'orange-1', key: 'inProgress' },
         DELIVERED: { title: 'Delivered', color: 'green-1', key: 'delivered' },
@@ -218,7 +220,7 @@ export default {
       }
     },
     openDialogWithFilteredData(status) {
-      const filtered = this.orders.filter(order => status === "PENDING" ? order.status.includes("PENDING") || order.status.includes("RESCHEDULE") : order.status.includes(status));
+      const filtered = this.orders.filter(order => status === "PENDING" ? order.status.includes("PENDING") || order.status.includes("RESCHEDULED") : order.status.includes(status));
       this.dialogData = filtered;
       if (!filtered.length) return;
       this.dialog = true;

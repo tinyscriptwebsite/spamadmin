@@ -342,6 +342,9 @@ body {
 .text-blue-1 {
   color: #0066ff !important;
 }
+.text-purple-1 {
+  color: #9c27b0 !important;
+}
 .text-orange-1 {
   color: #ff9800 !important;
 }
@@ -551,7 +554,6 @@ body {
   background: #fff5e5;
   color: #ff9800;
 }
-
 .badge-purple-1 {
   background: #f9dffe;
   color: #9c27b0;

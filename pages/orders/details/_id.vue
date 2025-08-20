@@ -80,9 +80,19 @@
                 <img
                   v-else-if="
                     data?.status.includes('PENDING') ||
-                    data?.status.includes('RESCHEDULE')
+                    data?.status.includes('RESCHEDULED')
                   "
                   src="/images/delivery-Bagde-1.svg"
+                  width="36"
+                  height="36"
+                  alt="Truck"
+                  class="mw-100 h-auto me-1"
+                />
+                <img
+                  v-else-if="
+                    data?.status.includes('RESCHEDULE_REQUEST')
+                  "
+                  src="/images/delivery-Bagde-5.svg"
                   width="36"
                   height="36"
                   alt="Truck"
@@ -180,7 +190,7 @@
               title="Edit Client"><i class="fas fa-pencil"></i></nuxt-link> -->
           </div>
           <p
-            v-if="data.isScheduled"
+            v-if="data.status.includes('RESCHEDULE')"
             class="line-height-1 text-start mt-4 badge badge-blue-1"
           >
             Reason: {{ data.rescheduleReason }}
@@ -359,13 +369,15 @@
                         :class="{
                           'badge badge-red-1 fw-semibold':
                             data?.status?.includes('CANCELLED'),
+                          'badge badge-purple-1 fw-semibold':
+                            data?.status?.includes('RESCHEDULE_REQUEST'),
                           'badge badge-yellow-1 fw-semibold':
                             data?.status?.includes('PROGRESS'),
                           'badge badge-green-1 fw-semibold':
                             data?.status?.includes('DELIVERED'),
                           'badge badge-blue-1 fw-semibold':
                             data?.status?.includes('PENDING') ||
-                            data?.status?.includes('RESCHEDULE'),
+                            data?.status?.includes('RESCHEDULED'),
                         }"
                         >{{ data?.status?.replaceAll("_", " ") }}</span
                       >

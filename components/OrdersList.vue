@@ -63,9 +63,17 @@
               <img
                 v-else-if="
                   item.status.includes('PENDING') ||
-                  item.status.includes('RESCHEDULE')
+                  item.status.includes('RESCHEDULED')
                 "
                 src="/images/delivery-Bagde-1.svg"
+                width="36"
+                height="36"
+                alt="Truck"
+                class="mw-100 h-auto me-1"
+              />
+              <img
+                v-else-if="item.status.includes('RESCHEDULE_REQUEST')"
+                src="/images/delivery-Bagde-5.svg"
                 width="36"
                 height="36"
                 alt="Truck"
@@ -118,7 +126,10 @@
               @update="afterCancelOrder"
             />
             <EditOrder
-              v-if="item.status.includes('PENDING_ORDER')"
+              v-if="
+                item.status.includes('PENDING_ORDER') ||
+                item.status.includes('RESCHEDULE')
+              "
               :id="item._id"
             >
               <template #trigger="{ openDrawer }">
@@ -126,7 +137,10 @@
                   @click="openDrawer"
                   outlined
                   large
-                  v-if="item.status.includes('PENDING_ORDER')"
+                  v-if="
+                    item.status.includes('PENDING_ORDER') ||
+                    item.status.includes('RESCHEDULE')
+                  "
                   class="btn-blue-bordered-1 d-inline-block co-slider-opener mx-1"
                   >Edit Order</v-btn
                 >
@@ -158,6 +172,12 @@
             />
           </div>
         </div>
+        <p
+          v-if="item.status.includes('RESCHEDULE')"
+          class="line-height-1 text-start mt-4 badge badge-blue-1"
+        >
+          Reason: {{ item.rescheduleReason }}
+        </p>
         <span
           v-if="item.status.includes('CANCELLED')"
           class="badge badge-red-1 w-100 py-2 my-2 rounded-2 text-start fw-medium"
@@ -317,7 +337,9 @@
                     <span
                       :class="{
                         'badge badge-red-1 fw-semibold':
-                          item.status?.includes('CANCELLED'),
+                        item.status?.includes('CANCELLED'),
+                        'badge badge-purple-1 fw-semibold':
+                        item.status?.includes('RESCHEDULE_REQUEST'),
                         'badge badge-yellow-1 fw-semibold':
                           item.status?.includes('PROGRESS'),
                         'badge badge-green-1 fw-semibold':

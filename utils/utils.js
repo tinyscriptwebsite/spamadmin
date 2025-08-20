@@ -11,6 +11,7 @@ export const redColor = "#FF0000";
 export const blueColor = "#0000ff";
 export const greenColor = "#008000";
 export const yellowColor = "#FFA500";
+export const purpleColor = "#800080";
 export const greyColor = "#787878";
 
 export function groupArrayByDate(array) {
@@ -107,8 +108,10 @@ export const pendingStatuses = [
   EOrderStatus.PENDING_ORDER,
   EOrderStatus.PENDING_ROLL_OVER,
   EOrderStatus.RESCHEDULED,
-  EOrderStatus.RESCHEDULE_REQUEST,
 ];
+
+export const requestsStatuses = [EOrderStatus.RESCHEDULE_REQUEST];
+
 export const inProgressStatuses = [
   EOrderStatus.IN_PROGRESS_COLLECTION,
   EOrderStatus.IN_PROGRESS_DELAY,
@@ -263,11 +266,12 @@ export const getStatusColor = (status) => {
   if (status.includes("PROGRESS")) return yellowColor;
   if (
     status.includes("PENDING") ||
-    status.includes("RESCHEDULE") ||
+    status.includes("RESCHEDULED") ||
     status.includes("QUEUE")
   )
     return blueColor;
   if (status.includes("CANCELLED")) return redColor;
+  if (status.includes("RESCHEDULE_REQUEST")) return purpleColor;
   return blueColor; // Changed from greyColor to blueColor to match getMarkerIconByStatus
 };
 
@@ -478,9 +482,11 @@ export const getMarkerIconByStatus = (status) => {
   } else if (
     status.includes("QUEUE") ||
     status.includes("PENDING") ||
-    status.includes("RESCHEDULE")
+    status.includes("RESCHEDULED")
   ) {
     fillColor = blueColor;
+  } else if (status.includes("RESCHEDULE_REQUEST")) {
+    fillColor = purpleColor;
   }
   const svg = `<svg width="24" height="32" viewBox="0 0 24 32" xmlns="http://www.w3.org/2000/svg">
 <path d="M11.9814 0.5C15.0394 0.5 17.9961 1.75026 20.167 3.95117H20.168C22.1424 5.95052 23.1571 8.1719 23.4258 10.4688V10.4697C23.6937 12.7533 23.2167 15.0651 22.2842 17.2588V17.2598C21.3581 19.4431 19.1318 22.8471 17.1074 25.7393C16.1007 27.1776 15.1524 28.4772 14.4561 29.417C14.1081 29.8866 13.8228 30.2663 13.625 30.5283C13.5261 30.6593 13.4488 30.7613 13.3965 30.8301C13.3878 30.8415 13.3794 30.8517 13.3721 30.8613C13.3431 30.8791 13.3065 30.9023 13.2637 30.9277C13.1487 30.9961 12.9908 31.086 12.8193 31.1758C12.6463 31.2664 12.467 31.3522 12.3066 31.4141C12.132 31.4815 12.0325 31.5 12 31.5C11.9675 31.5 11.868 31.4815 11.6934 31.4141C11.533 31.3522 11.3537 31.2664 11.1807 31.1758C11.0092 31.086 10.8513 30.9961 10.7363 30.9277C10.6862 30.8979 10.644 30.8725 10.6133 30.8535C7.48244 27.3407 3.57931 21.653 1.71387 17.2598C0.78272 15.0661 0.306604 12.7534 0.573242 10.4678C0.841857 8.17255 1.8565 5.95217 3.83105 3.95117L3.83203 3.95215C6.0135 1.74689 8.92347 0.500043 11.9814 0.5Z" fill="${fillColor}" stroke="none"/>
