@@ -62,8 +62,8 @@
           </div>
           <!-- Action buttons row -->
           <div class="d-flex mb-3 flex-md-wrap ga-6 p-2">
-            <reschedule-order @update="afterEditOrder" :id="data?._id" :orderData="data"
-              @rescheduleDate="onRescheduleDate" />
+            <reschedule-order v-if="!data?.status?.includes('DELIVERED') || !data?.status?.includes('CANCELLED')"
+              @update="afterEditOrder" :id="data?._id" :orderData="data" @rescheduleDate="onRescheduleDate" />
             <assign-for-collection v-if="data?.unpaidCollection > 0" @update="afterEditOrder" :orderId="data?.orderId"
               :order="data" />
             <create-complaint @update="afterEditOrder" :driver="data?.driver?._id" :creator="data?.creator?._id"
