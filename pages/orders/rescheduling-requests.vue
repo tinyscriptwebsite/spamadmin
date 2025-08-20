@@ -12,69 +12,100 @@
         <div class="card rounded-4 p-3 h-100">
           <div class="cc-header-1 row align-items-center">
             <div class="cc-header-1-col col-3">
-              <v-text-field type="text" prefix="🔍" placeholder="Search..." id="to-search" outlined hide-details dense
-                class="rounded-lg" v-model="search" />
+              <v-text-field
+                type="text"
+                prefix="🔍"
+                placeholder="Search..."
+                id="to-search"
+                outlined
+                hide-details
+                dense
+                class="rounded-lg"
+                v-model="search"
+              />
             </div>
-            <!-- <div class="cc-header-1-col col-3">
-              <all-order-status-selector @update="afterSelectOrderStatus" />
-            </div> -->
           </div>
-          <v-data-table ref="dataTable" :headers="headers" show-expand single-expand multi-sort :page.sync="page"
-            hide-default-footer :items="list" :items-per-page="10" :mobile-breakpoint="0" class="elevation-0"
-            :search="search" :loading="loading" item-key="_id" @page-count="pageCount = $event">
+          <v-data-table
+            ref="dataTable"
+            :headers="headers"
+            multi-sort
+            :page.sync="page"
+            hide-default-footer
+            :items="list"
+            :items-per-page="10"
+            :mobile-breakpoint="0"
+            class="elevation-0"
+            :search="search"
+            :loading="loading"
+            item-key="_id"
+            @page-count="pageCount = $event"
+          >
             <template #[`item.status`]="{ item }">
-              <span :class="{
-                'badge badge-red-1': item.status.includes('CANCELLED'),
-                'badge badge-yellow-1': item.status.includes('PROGRESS'),
-                'badge badge-green-1': item.status.includes('DELIVERED'),
-                'badge badge-blue-1': item.status.includes('PENDING') || item.status.includes('RESCHEDULE'),
-              }">
+              <span
+                :class="{
+                  'badge badge-red-1': item.status.includes('CANCELLED'),
+                  'badge badge-yellow-1': item.status.includes('PROGRESS'),
+                  'badge badge-green-1': item.status.includes('DELIVERED'),
+                  'badge badge-blue-1':
+                    item.status.includes('PENDING') ||
+                    item.status.includes('RESCHEDULE'),
+                }"
+              >
                 {{ item.status.replaceAll("_", " ") }}
               </span>
             </template>
             <template #[`item.product`]="{ item }">
               <div>
-                {{item.product?.map((p) => p.name).join(", ")}}
+                {{ item.product?.map((p) => p.name).join(", ") }}
                 <br />
                 {{ formatWeight(item.orderQuantity) }}
               </div>
             </template>
             <template #[`item.createdAt`]="{ item }">
               {{ new Date(item.createdAt).toDateString("ca") }} <br />
-              <!-- {{ $timeAgo.format(new Date(item.updatedAt)) }} -->
             </template>
             <template #[`item.orderQuantity`]="{ item }">
               {{ formatWeight(item.orderQuantity) }}
             </template>
             <template #[`item.orderId`]="{ item }">
               <div class="dt-type-numeric dtr-control">
-                <nuxt-link :to="`/orders/details/${item._id}`" class="order-id-text-1 text-decoration-none d-block">{{
-                  item.orderId }}</nuxt-link>
+                <nuxt-link
+                  :to="`/orders/details/${item._id}`"
+                  class="order-id-text-1 text-decoration-none d-block"
+                  >{{ item.orderId }}</nuxt-link
+                >
                 <div class="d-flex align-center justify-start pa-1">
-                  <blocked-history v-if="item.driver && item.driver?.blocked" :items="item.driver.blockHistory" />
+                  <blocked-history
+                    v-if="item.driver && item.driver?.blocked"
+                    :items="item.driver.blockHistory"
+                  />
 
-                  <complaint v-if="item.hasComplaint" showingStyle="icon" :defaultQuery="`?order=${item._id}`" />
+                  <complaint
+                    v-if="item.hasComplaint"
+                    showingStyle="icon"
+                    :defaultQuery="`?order=${item._id}`"
+                  />
                 </div>
               </div>
             </template>
             <template #[`item.orderAmount`]="{ item }">
               ${{ item.orderAmount }}
             </template>
-            <!-- <template #[`item.ETA`]="{ item }">
-              <div>
-                <p>Approximate Arrival</p>
-                {{ item.expectedDeliveryTime ? formatTime(item.expectedDeliveryTime) : "To be calculate" }}
-              </div>
-            </template> -->
-
             <template #[`item.customer`]="{ item }">
               <div>
-                <nuxt-link :to="`/clients/details/${item?.client?._id}`"
-                  class="text-black fw-medium text-decoration-underline mb-1 d-table opacity-75">{{
-                    item?.client?.fullName }}</nuxt-link>
+                <nuxt-link
+                  :to="`/clients/details/${item?.client?._id}`"
+                  class="text-black fw-medium text-decoration-underline mb-1 d-table opacity-75"
+                  >{{ item?.client?.fullName }}</nuxt-link
+                >
                 <v-tooltip top>
                   <template v-slot:activator="{ on, attrs }">
-                    <span class="d-inline-block text-truncate" style="max-width: 100px" v-bind="attrs" v-on="on">
+                    <span
+                      class="d-inline-block text-truncate"
+                      style="max-width: 100px"
+                      v-bind="attrs"
+                      v-on="on"
+                    >
                       {{ item?.client?.address }}
                     </span>
                   </template>
@@ -85,49 +116,52 @@
             </template>
             <template #[`item.creator`]="{ item }">
               <div>
-                <a href="javascript:" class="text-black fw-medium mb-1 d-table opacity-75">{{ item?.creator?.role }}</a>
+                <a
+                  href="javascript:"
+                  class="text-black fw-medium mb-1 d-table opacity-75"
+                  >{{ item?.creator?.role }}</a
+                >
                 {{ item?.creator?.fullName }}
               </div>
             </template>
-            <!-- <template #[`item.actions`]="{ item }">
-              <div class="d-flex align-center justify-space-between">
-                <chat-with-person v-if="item.driver" :orderId="item._id" :name="item.driver.fullName" />
-                <nuxt-link :to="'/orders/details/' + item._id" class="list-action-1 mx-1" title="View"><i
-                    class="fas fa-eye"></i></nuxt-link>
-                <delete-order :id="item._id" :reloadRequired="false" @update="getData" />
+            <template #[`item.confirm`]="{ item }">
+              <div>
+                <reschedule-order
+                  @update="afterEditOrder"
+                  :id="item?._id"
+                  :orderData="item"
+                  @rescheduleDate="onRescheduleDate"
+                  :showDefaultButton="false"
+                >
+                  <template #trigger="{ open, orderData }">
+                    <v-btn
+                      @click="open"
+                      color="primary"
+                      small
+                      v-if="
+                        !orderData?.isScheduled ||
+                        orderData?.status?.includes('RESCHEDULE_REQUEST')
+                      "
+                    >
+                      <i class="fas fa-clock me-1"></i>
+                      Confirm
+                    </v-btn>
+                  </template>
+                </reschedule-order>
               </div>
-            </template> -->
-            <template #expanded-item="{ headers, item }">
-              <td :colspan="headers.length">
-                <div class="px-10 py-2 expanded-content">
-                  <!-- ETA Column Content -->
-                  <div class="mb-2">
-                    <div>
-                      ETA:
-                      <p>Approximate Arrival</p>
-                      {{ item.expectedDeliveryTime ? formatTime(item.expectedDeliveryTime) : "To be calculated" }}
-                    </div>
-                  </div>
-
-                  <!-- Actions Column Content -->
-                  <div>
-                    Actions:
-                    <div class="d-flex align-center">
-                      <chat-with-person v-if="item.driver" :orderId="item._id" :name="item.driver.fullName"
-                        class="mr-2" />
-                      <nuxt-link :to="'/orders/details/' + item._id" class="list-action-1 mx-1" title="View">
-                        <i class="fas fa-eye"></i>
-                      </nuxt-link>
-                      <delete-order :id="item._id" :reloadRequired="false" @update="getData" class="ml-2" />
-                    </div>
-                  </div>
-                </div>
-              </td>
             </template>
           </v-data-table>
           <div class="d-flex align-center justify-end">
-            <v-pagination v-model="page" class="elevation-0" color="primary" circle total-visible="5"
-              prev-icon="mdi-menu-left" next-icon="mdi-menu-right" :length="pageCount"></v-pagination>
+            <v-pagination
+              v-model="page"
+              class="elevation-0"
+              color="primary"
+              circle
+              total-visible="5"
+              prev-icon="mdi-menu-left"
+              next-icon="mdi-menu-right"
+              :length="pageCount"
+            ></v-pagination>
           </div>
         </div>
       </div>
@@ -136,9 +170,16 @@
 </template>
 
 <script>
-import moment from 'moment';
-import { EOrderStatus } from '~/utils/tyeps';
-import { calculateGrowth, filterByStatuse, formatWeight, groupArrayByDate, growthColor, productName } from '~/utils/utils';
+import moment from "moment";
+import { EOrderStatus } from "~/utils/tyeps";
+import {
+  calculateGrowth,
+  filterByStatuse,
+  formatWeight,
+  groupArrayByDate,
+  growthColor,
+  productName,
+} from "~/utils/utils";
 
 export default {
   layout: "dashboard",
@@ -167,22 +208,22 @@ export default {
         pending: {
           value: 0,
           growth: "",
-          timeline: []
+          timeline: [],
         },
         delay: {
           value: 0,
           growth: "",
-          timeline: []
+          timeline: [],
         },
         collection: {
           value: 0,
           growth: "",
-          timeline: []
+          timeline: [],
         },
         rollOver: {
           value: 0,
           growth: "",
-          timeline: []
+          timeline: [],
         },
       },
       headers: [
@@ -191,7 +232,6 @@ export default {
           value: "orderId",
           sortable: true,
           align: "start",
-          sortable: true,
           class: "text-no-wrap subtitle-1 px-0",
           groupable: true,
           filterable: true,
@@ -202,7 +242,6 @@ export default {
           value: "product",
           sortable: true,
           align: "start",
-          sortable: true,
           class: "text-no-wrap subtitle-1 px-0",
           groupable: true,
           filterable: true,
@@ -213,7 +252,6 @@ export default {
           value: "createdAt",
           sortable: true,
           align: "start",
-          sortable: true,
           class: "text-no-wrap subtitle-1 px-0",
           groupable: true,
           filterable: true,
@@ -224,7 +262,6 @@ export default {
           value: "creator",
           sortable: true,
           align: "start",
-          sortable: true,
           class: "text-no-wrap subtitle-1 px-0",
           groupable: true,
           filterable: true,
@@ -235,7 +272,6 @@ export default {
           value: "customer",
           sortable: true,
           align: "start",
-          sortable: true,
           class: "text-no-wrap subtitle-1 px-0",
           groupable: true,
           filterable: true,
@@ -246,7 +282,6 @@ export default {
           value: "driver.fullName",
           sortable: true,
           align: "start",
-          sortable: true,
           class: "text-no-wrap subtitle-1 px-0",
           groupable: true,
           filterable: true,
@@ -257,29 +292,6 @@ export default {
           value: "orderAmount",
           sortable: true,
           align: "start",
-          sortable: true,
-          class: "text-no-wrap subtitle-1 px-0",
-          groupable: true,
-          filterable: true,
-          cellClass: ["text-no-wrap px-1"],
-        },
-        {
-          text: "Received",
-          value: "paidCollection",
-          sortable: true,
-          align: "start",
-          sortable: true,
-          class: "text-no-wrap subtitle-1 px-0",
-          groupable: true,
-          filterable: true,
-          cellClass: ["text-no-wrap px-1"],
-        },
-        {
-          text: "Collection",
-          value: "unpaidCollection",
-          sortable: true,
-          align: "start",
-          sortable: true,
           class: "text-no-wrap subtitle-1 px-0",
           groupable: true,
           filterable: true,
@@ -290,53 +302,52 @@ export default {
           value: "status",
           sortable: true,
           align: "start",
-          sortable: true,
           class: "text-no-wrap subtitle-1 mx-0 px-0",
           groupable: true,
           filterable: true,
           cellClass: ["text-no-wrap px-0"],
         },
-        // {
-        //   text: "ETA",
-        //   value: "ETA",
-        //   sortable: true,
-        //   align: "start",
-        //   sortable: true,
-        //   class: "text-no-wrap subtitle-1 px-0",
-        //   groupable: true,
-        //   filterable: true,
-        //   cellClass: ["text-no-wrap px-1"],
-        // },
-        // {
-        //   text: "Actions",
-        //   value: "actions",
-        //   sortable: false,
-        //   sortable: false,
-        //   class: "text-no-wrap subtitle-1 px-0",
-        //   groupable: false,
-        //   filterable: false,
-        //   cellClass: ["text-no-wrap px-1"],
-        // },
+        {
+          text: "Confirm",
+          value: "confirm",
+          sortable: false,
+          align: "start",
+          class: "text-no-wrap subtitle-1 mx-0 px-0",
+          groupable: false,
+          filterable: false,
+          cellClass: ["text-no-wrap px-0"],
+        },
       ],
     };
   },
   computed: {
     pending() {
       const statuses = [EOrderStatus.PENDING_ORDER];
-      return this.allList.filter(order => statuses.includes(order.status));
+      return this.allList.filter((order) => statuses.includes(order.status));
     },
     delay() {
-      return this.allList.filter(order => EOrderStatus.PENDING_DELAY === order.status);
+      return this.allList.filter(
+        (order) => EOrderStatus.PENDING_DELAY === order.status
+      );
     },
     collection() {
-      return this.allList.filter(order => EOrderStatus.PENDING_COLLECTION === order.status);
+      return this.allList.filter(
+        (order) => EOrderStatus.PENDING_COLLECTION === order.status
+      );
     },
     rollOver() {
-      const statuses = [EOrderStatus.PENDING_ROLL_OVER, EOrderStatus.RESCHEDULED, EOrderStatus.RESCHEDULE_REQUEST];
-      return this.allList.filter(order => statuses.includes(order.status));
+      const statuses = [
+        EOrderStatus.PENDING_ROLL_OVER,
+        EOrderStatus.RESCHEDULED,
+        EOrderStatus.RESCHEDULE_REQUEST,
+      ];
+      return this.allList.filter((order) => statuses.includes(order.status));
     },
   },
   methods: {
+    onRescheduleDate(newDate) {
+      this.getData();
+    },
     formatTime(time) {
       return moment(time).format("hh:mm:ss A");
     },
@@ -383,43 +394,80 @@ export default {
             originalStart.setHours(0, 0, 0, 0);
             originalEnd.setHours(23, 59, 59, 999);
 
-            this.list = this.allList.filter(order => {
+            this.list = this.allList.filter((order) => {
               const createdAt = new Date(order.createdAt);
               return createdAt >= originalStart && createdAt <= originalEnd;
             });
             // Filter data for the previous same-sized range
             const previousStart = new Date(originalStart);
-            previousStart.setDate(originalStart.getDate() - (originalEnd - originalStart) / (1000 * 60 * 60 * 24));
+            previousStart.setDate(
+              originalStart.getDate() -
+                (originalEnd - originalStart) / (1000 * 60 * 60 * 24)
+            );
 
             const previousEnd = new Date(originalStart);
             previousEnd.setDate(originalStart.getDate() - 1);
 
             previousStart.setHours(0, 0, 0, 0);
             previousEnd.setHours(23, 59, 59, 999);
-            const previousPeriodOrders = this.allList.filter(order => {
+            const previousPeriodOrders = this.allList.filter((order) => {
               const createdAt = new Date(order.createdAt);
               return createdAt >= previousStart && createdAt <= previousEnd;
             });
 
-            const pending = filterByStatuse([EOrderStatus.PENDING_ORDER], this.list);
-            const delay = filterByStatuse([EOrderStatus.PENDING_DELAY], this.list);
-            const collection = filterByStatuse([EOrderStatus.PENDING_COLLECTION], this.list);
-            const rollOver = filterByStatuse([EOrderStatus.PENDING_ROLL_OVER, EOrderStatus.RESCHEDULED, EOrderStatus.RESCHEDULE_REQUEST], this.list);
+            const pending = filterByStatuse(
+              [EOrderStatus.PENDING_ORDER],
+              this.list
+            );
+            const delay = filterByStatuse(
+              [EOrderStatus.PENDING_DELAY],
+              this.list
+            );
+            const collection = filterByStatuse(
+              [EOrderStatus.PENDING_COLLECTION],
+              this.list
+            );
+            const rollOver = filterByStatuse(
+              [
+                EOrderStatus.PENDING_ROLL_OVER,
+                EOrderStatus.RESCHEDULED,
+                EOrderStatus.RESCHEDULE_REQUEST,
+              ],
+              this.list
+            );
 
-            const dateWisePending = groupArrayByDate(pending)
-            const dateWiseDelay = groupArrayByDate(delay)
-            const dateWiseCollection = groupArrayByDate(collection)
-            const dateWiseRollOver = groupArrayByDate(rollOver)
+            const dateWisePending = groupArrayByDate(pending);
+            const dateWiseDelay = groupArrayByDate(delay);
+            const dateWiseCollection = groupArrayByDate(collection);
+            const dateWiseRollOver = groupArrayByDate(rollOver);
 
-            const prepending = filterByStatuse([EOrderStatus.PENDING_ORDER, EOrderStatus.RESCHEDULED], previousPeriodOrders).length;
-            const predelay = filterByStatuse([EOrderStatus.PENDING_DELAY], previousPeriodOrders).length;
-            const precollection = filterByStatuse([EOrderStatus.PENDING_COLLECTION], previousPeriodOrders).length;
-            const prerollOver = filterByStatuse([EOrderStatus.PENDING_ROLL_OVER], previousPeriodOrders).length;
+            const prepending = filterByStatuse(
+              [EOrderStatus.PENDING_ORDER, EOrderStatus.RESCHEDULED],
+              previousPeriodOrders
+            ).length;
+            const predelay = filterByStatuse(
+              [EOrderStatus.PENDING_DELAY],
+              previousPeriodOrders
+            ).length;
+            const precollection = filterByStatuse(
+              [EOrderStatus.PENDING_COLLECTION],
+              previousPeriodOrders
+            ).length;
+            const prerollOver = filterByStatuse(
+              [EOrderStatus.PENDING_ROLL_OVER],
+              previousPeriodOrders
+            ).length;
 
             const pendingGrowth = calculateGrowth(pending.length, prepending);
             const deleyGrowth = calculateGrowth(delay.length, predelay);
-            const collectionGrowth = calculateGrowth(collection.length, precollection);
-            const rollOverGrowth = calculateGrowth(rollOver.length, prerollOver);
+            const collectionGrowth = calculateGrowth(
+              collection.length,
+              precollection
+            );
+            const rollOverGrowth = calculateGrowth(
+              rollOver.length,
+              prerollOver
+            );
 
             this.state = {
               pending: {
@@ -427,64 +475,108 @@ export default {
                 growth: pendingGrowth,
                 timeline: dateWisePending.map((pendingOrder) => {
                   return {
-                    first: pendingOrder.date, second: `${formatWeight(pendingOrder.orders.reduce((total, order) => total + order.orderQuantity, 0))}`,
-                    details: pendingOrder.orders.map((order) => { return { first: `#${order.orderId} - ${productName(order.product)} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${formatWeight(order.orderQuantity)}` } })
-                  }
-                }
-                )
+                    first: pendingOrder.date,
+                    second: `${formatWeight(
+                      pendingOrder.orders.reduce(
+                        (total, order) => total + order.orderQuantity,
+                        0
+                      )
+                    )}`,
+                    details: pendingOrder.orders.map((order) => {
+                      return {
+                        first: `#${order.orderId} - ${productName(
+                          order.product
+                        )} - at ${moment(order.createdAt).format("hh:mma")}`,
+                        second: `${formatWeight(order.orderQuantity)}`,
+                      };
+                    }),
+                  };
+                }),
               },
               delay: {
                 value: delay.length,
                 growth: deleyGrowth,
                 timeline: dateWiseDelay.map((pendingOrder) => {
                   return {
-                    first: pendingOrder.date, second: `${formatWeight(pendingOrder.orders.reduce((total, order) => total + order.orderQuantity, 0))}`,
-                    details: pendingOrder.orders.map((order) => { return { first: `#${order.orderId} - ${productName(order.product)} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${formatWeight(order.orderQuantity)}` } })
-                  }
-                }
-                )
-
+                    first: pendingOrder.date,
+                    second: `${formatWeight(
+                      pendingOrder.orders.reduce(
+                        (total, order) => total + order.orderQuantity,
+                        0
+                      )
+                    )}`,
+                    details: pendingOrder.orders.map((order) => {
+                      return {
+                        first: `#${order.orderId} - ${productName(
+                          order.product
+                        )} - at ${moment(order.createdAt).format("hh:mma")}`,
+                        second: `${formatWeight(order.orderQuantity)}`,
+                      };
+                    }),
+                  };
+                }),
               },
               collection: {
                 value: collection.length,
                 growth: collectionGrowth,
                 timeline: dateWiseCollection.map((pendingOrder) => {
                   return {
-                    first: pendingOrder.date, second: `${formatWeight(pendingOrder.orders.reduce((total, order) => total + order.orderQuantity, 0))}`,
-                    details: pendingOrder.orders.map((order) => { return { first: `#${order.orderId} - ${productName(order.product)} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${formatWeight(order.orderQuantity)}` } })
-                  }
-                }
-                )
-
+                    first: pendingOrder.date,
+                    second: `${formatWeight(
+                      pendingOrder.orders.reduce(
+                        (total, order) => total + order.orderQuantity,
+                        0
+                      )
+                    )}`,
+                    details: pendingOrder.orders.map((order) => {
+                      return {
+                        first: `#${order.orderId} - ${productName(
+                          order.product
+                        )} - at ${moment(order.createdAt).format("hh:mma")}`,
+                        second: `${formatWeight(order.orderQuantity)}`,
+                      };
+                    }),
+                  };
+                }),
               },
               rollOver: {
                 value: rollOver.length,
                 growth: rollOverGrowth,
                 timeline: dateWiseRollOver.map((pendingOrder) => {
                   return {
-                    first: pendingOrder.date, second: `${formatWeight(pendingOrder.orders.reduce((total, order) => total + order.orderQuantity, 0))}`,
-                    details: pendingOrder.orders.map((order) => { return { first: `#${order.orderId} - ${productName(order.product)} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${formatWeight(order.orderQuantity)}` } })
-                  }
-                }
-                )
-
-              }
-            }
-
+                    first: pendingOrder.date,
+                    second: `${formatWeight(
+                      pendingOrder.orders.reduce(
+                        (total, order) => total + order.orderQuantity,
+                        0
+                      )
+                    )}`,
+                    details: pendingOrder.orders.map((order) => {
+                      return {
+                        first: `#${order.orderId} - ${productName(
+                          order.product
+                        )} - at ${moment(order.createdAt).format("hh:mma")}`,
+                        second: `${formatWeight(order.orderQuantity)}`,
+                      };
+                    }),
+                  };
+                }),
+              },
+            };
           } else if (response.data.message)
             this.$root.Notification.error(response.data.message);
         })
         .catch((e) => {
           if (e?.response?.data?.message)
             this.$root.Notification.error(e.response.data.message);
-        }).finally(() => {
-          this.loading = false
+        })
+        .finally(() => {
+          this.loading = false;
         });
     },
   },
 };
 </script>
-
 
 <style scoped>
 /* Optional: Add pointer cursor to rows */

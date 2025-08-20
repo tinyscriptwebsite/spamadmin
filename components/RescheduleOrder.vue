@@ -1,7 +1,10 @@
 <template>
     <div>
-        <a @click="open" v-if="!orderData?.isScheduled || orderData?.status?.includes('RESCHEDULE_REQUEST')"
-            class="btn-blue-1 d-inline-block me-1 white--text !w-fit">Reschedule</a>
+        <!-- Custom button slot or default button -->
+        <slot name="trigger" :open="open" :orderData="orderData">
+            <a @click="open" v-if="showDefaultButton && (!orderData?.isScheduled || orderData?.status?.includes('RESCHEDULE_REQUEST'))"
+                class="btn-blue-1 d-inline-block me-1 white--text !w-fit">Reschedule</a>
+        </slot>
         <v-dialog v-model="dialog" max-width="500">
             <v-card>
                 <div class="d-flex align-center justify-space-between">
@@ -48,6 +51,10 @@ export default {
         },
         orderData: {
             type: Object,
+        },
+        showDefaultButton: {
+            type: Boolean,
+            default: true,
         },
     },
     data() {
