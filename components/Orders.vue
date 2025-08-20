@@ -170,7 +170,7 @@ export default {
       if (!item) return "";
 
       if (
-        item.status === "DELIVERED_DELAYED" &&
+        (item.status === "DELIVERED_DELAYED" || item.ETADelay > 0) &&
         item.deliveredAt &&
         item.expectedDeliveryTime
       ) {
