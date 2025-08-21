@@ -1,26 +1,63 @@
 <template>
   <div class="col-12 mb-4">
     <div v-if="mapLoading">
-      <v-progress-linear indeterminate height="10" class="rounded-xl"></v-progress-linear>
+      <v-progress-linear
+        indeterminate
+        height="10"
+        class="rounded-xl"
+      ></v-progress-linear>
     </div>
     <div class="card rounded-4 overflow-hidden">
       <div id="map-holder-1" class="map-holder-1 position-relative">
         <div id="map" class="dmap-1 w-100"></div>
-        <orders-point v-if="receivePoints" :id="id" :orderId="orderId" :client="client" :defaultQuery="dateFilter"
-          :driver="driver" :postalCode="postalCode" :city="city" @points="afterReceiveNewPoints"
-          @complete="afterCompleteDrawMarkersInMap" />
-        <map-header :driversList="driversList" :lastTotalMinutesMap="lastTotalMinutesMap" :orders="orders"
-          :total="total" @update="activeFocus" @open-map="showRouteOnMap" @refresh-data="handleRefreshData" />
+        <orders-point
+          v-if="receivePoints"
+          :id="id"
+          :orderId="orderId"
+          :client="client"
+          :defaultQuery="dateFilter"
+          :driver="driver"
+          :postalCode="postalCode"
+          :city="city"
+          @points="afterReceiveNewPoints"
+          @complete="afterCompleteDrawMarkersInMap"
+        />
+        <map-header
+          :driversList="driversList"
+          :lastTotalMinutesMap="lastTotalMinutesMap"
+          :orders="orders"
+          :total="total"
+          @update="activeFocus"
+          @open-map="showRouteOnMap"
+          @refresh-data="handleRefreshData"
+        />
         <div class="map-holder-1-info-holder-2">
-          <toggle-online-markers v-if="showDriver" :total="onlineTotal || 0" @toggle="toggleOnlineMarkers"
-            :key="renderMarkerControllers + 'onm'" />
-          <toggle-offline-markers v-if="showDriver" @toggle="toggleOfflineMarkers" :total="offlineTotal || 0"
-            :key="renderMarkerControllers + 'ofm'" />
-          <DialogBox v-model="showDialog" :title="dialogTitle" :data="driverOnlineOfflineList"
-            :keys="{ idKey: 'id', firstKey: 'fullName', secondKey: 'phone' }" @select="zoomToDriver" />
+          <toggle-online-markers
+            v-if="showDriver"
+            :total="onlineTotal || 0"
+            @toggle="toggleOnlineMarkers"
+            :key="renderMarkerControllers + 'onm'"
+          />
+          <toggle-offline-markers
+            v-if="showDriver"
+            @toggle="toggleOfflineMarkers"
+            :total="offlineTotal || 0"
+            :key="renderMarkerControllers + 'ofm'"
+          />
+          <DialogBox
+            v-model="showDialog"
+            :title="dialogTitle"
+            :data="driverOnlineOfflineList"
+            :keys="{ idKey: 'id', firstKey: 'fullName', secondKey: 'phone' }"
+            @select="zoomToDriver"
+          />
           <!-- <search-address-on-map v-if="geocoder" :geocoder="geocoder" @update="afterSearchAddress" /> -->
-          <v-card class="d-flex white align-start justify-center flex-column pa-1 rounded-xl pt-2 mb-1" outlined flat
-            max-width="200">
+          <v-card
+            class="d-flex white align-start justify-center flex-column pa-1 rounded-xl pt-2 mb-1"
+            outlined
+            flat
+            max-width="200"
+          >
             <!-- <div class="d-flex align-center justify-center">
               <v-select v-model="updateMarkerEachTime" :items="[
                 {
@@ -50,23 +87,58 @@
                 <v-icon color="success" v-else>{{ mdiStop }}</v-icon>
               </v-btn> 
             </div> -->
-            <v-checkbox v-model="enableDirections" hide-details class="rounded-xl" background-color="white"
-              label="Directions" :on-icon="mdiCheck" :off-icon="mdiCircleOutline" />
-            <v-checkbox v-model="enableTrafficLayer" hide-details class="rounded-xl" background-color="white"
-              label="Traffic" :on-icon="mdiCheck" :off-icon="mdiCircleOutline" />
+            <v-checkbox
+              v-model="enableDirections"
+              hide-details
+              class="rounded-xl"
+              background-color="white"
+              label="Directions"
+              :on-icon="mdiCheck"
+              :off-icon="mdiCircleOutline"
+            />
+            <v-checkbox
+              v-model="enableTrafficLayer"
+              hide-details
+              class="rounded-xl"
+              background-color="white"
+              label="Traffic"
+              :on-icon="mdiCheck"
+              :off-icon="mdiCircleOutline"
+            />
           </v-card>
         </div>
       </div>
-      <OrderInformation v-if="orderInfo !== null && orderInfo?._id && orderInfo?.orderId" :key="orderInfo?._id"
-        :useSingleDrawer="true" :driverId="orderInfo?.driver?._id" :lastTotalMinutes="lastTotalMinutesMap[orderInfo.orderId]" :id="orderInfo?._id"
-        :text="orderInfo.orderId" @close="clearOrderInfo" :driversList="driversList" @open-chat="OpenExternalChat" />
+      <OrderInformation
+        v-if="orderInfo !== null && orderInfo?._id && orderInfo?.orderId"
+        :key="orderInfo?._id"
+        :useSingleDrawer="true"
+        :driverId="orderInfo?.driver?._id"
+        :lastTotalMinutes="lastTotalMinutesMap[orderInfo.orderId]"
+        :id="orderInfo?._id"
+        :text="orderInfo.orderId"
+        @close="clearOrderInfo"
+        :driversList="driversList"
+        @open-chat="OpenExternalChat"
+      />
 
-      <ExternalChat v-model="showExternalChat" :orderId="currentChatOrderId" :driverName="currentChatDriverName" />
+      <ExternalChat
+        v-model="showExternalChat"
+        :orderId="currentChatOrderId"
+        :driverName="currentChatDriverName"
+      />
     </div>
-    <v-dialog v-model="dialog" max-width="1200" persistent @click:outside="closeDialog" @keydown.esc="closeDialog">
+    <v-dialog
+      v-model="dialog"
+      max-width="1200"
+      persistent
+      @click:outside="closeDialog"
+      @keydown.esc="closeDialog"
+    >
       <v-card>
         <div class="d-flex align-center justify-space-between">
-          <v-card-title>Destination Info ({{ dialogData?.length }})</v-card-title>
+          <v-card-title
+            >Destination Info ({{ dialogData?.length }})</v-card-title
+          >
           <v-btn icon @click="closeDialog" class="mr-2">
             <v-icon>{{ mdiClose }}</v-icon>
           </v-btn>
@@ -97,48 +169,75 @@
                 {{ item.orderSequence }}
               </td>
               <td>
-                <nuxt-link :to="`/orders/details/${item._id}`"
-                  class="text-black fw-semibold text-decoration-underline">#{{ item.orderId }}</nuxt-link>
+                <nuxt-link
+                  :to="`/orders/details/${item._id}`"
+                  class="text-black fw-semibold text-decoration-underline"
+                  >#{{ item.orderId }}</nuxt-link
+                >
               </td>
               <td class="fw-medium text-no-wrap">
                 {{ calculateDeliveryTime(item) || "-" }}
               </td>
               <td class="fw-medium text-no-wrap">
-                <nuxt-link :to="`/staffs/drivers/details/${item.driver._id}`"
-                  class="text-black fw-semibold text-decoration-underline">{{ item.driver.fullName }}</nuxt-link>
+                <nuxt-link
+                  :to="`/staffs/drivers/details/${item.driver._id}`"
+                  class="text-black fw-semibold text-decoration-underline"
+                  >{{ item.driver.fullName }}</nuxt-link
+                >
               </td>
               <td class="fw-medium text-no-wrap">{{ item.ETADuration }}</td>
               <td class="fw-medium text-no-wrap">
                 {{ formatTime(item.expectedDeliveryTime) }}
               </td>
-              <td class="fw-medium text-no-wrap" v-if="isDelayed(item) && formatDelay(item)">
+              <td
+                class="fw-medium text-no-wrap"
+                v-if="isDelayed(item) && formatDelay(item)"
+              >
                 {{ isDelayed(item) && formatDelay(item) }}
               </td>
               <td class="fw-medium text-no-wrap" v-else>-</td>
               <td class="fw-medium text-no-wrap">{{ item.destination }}</td>
               <td class="!w-fit">
-                <span :class="{
-                  'badge badge-red-1': item.status?.includes('CANCELLED'),
-                  'badge badge-yellow-1': item.status?.includes('PROGRESS'),
-                  'badge badge-purple-1': item.status?.includes('RESCHEDULE_REQUEST'),
-                  'badge badge-green-1': item.status?.includes('DELIVERED'),
-                  'badge badge-blue-1':
-                    item.status?.includes('PENDING') ||
-                    item.status?.includes('RESCHEDULED'),
-                }">
+                <span
+                  :class="{
+                    'badge badge-red-1': item.status?.includes('CANCELLED'),
+                    'badge badge-yellow-1': item.status?.includes('PROGRESS'),
+                    'badge badge-purple-1':
+                      item.status?.includes('RESCHEDULE_REQUEST'),
+                    'badge badge-green-1': item.status?.includes('DELIVERED'),
+                    'badge badge-blue-1':
+                      item.status?.includes('PENDING') ||
+                      item.status?.includes('RESCHEDULED'),
+                  }"
+                >
                   {{ item.status?.replaceAll("_", " ") }}
                 </span>
               </td>
               <td class="pa-1">
-                <i v-if="item.status !== 'RESCHEDULE_REQUEST'" @click="showOrderInfo(item)"
-                  class="fa-solid fa-up-right-from-square"></i>
-                <nuxt-link v-else to="/orders/rescheduling-requests"><i
-                    class="fa-solid fa-up-right-from-square"></i></nuxt-link>
+                <i
+                  v-if="item.status !== 'RESCHEDULE_REQUEST'"
+                  @click="showOrderInfo(item)"
+                  class="fa-solid fa-up-right-from-square"
+                ></i>
+                <nuxt-link v-else to="/orders/rescheduling-requests"
+                  ><i class="fa-solid fa-up-right-from-square"></i
+                ></nuxt-link>
               </td>
               <td class="fw-medium text-no-wrap">
-                <v-btn v-if="!item._isShowingRoute" small @click="showRouteOnMap(item)" color="primary">View
-                  Route</v-btn>
-                <v-btn v-else small @click="removeRouteFromMap(item)" color="error">Clear Route</v-btn>
+                <v-btn
+                  v-if="!item._isShowingRoute"
+                  small
+                  @click="showRouteOnMap(item)"
+                  color="primary"
+                  >View Route</v-btn
+                >
+                <v-btn
+                  v-else
+                  small
+                  @click="removeRouteFromMap(item)"
+                  color="error"
+                  >Clear Route</v-btn
+                >
               </td>
             </tr>
           </tbody>
@@ -213,7 +312,7 @@ export default {
     },
     date: {
       type: Object,
-      default: () => { },
+      default: () => {},
     },
     socketEvent: {
       type: [Boolean, Number],
@@ -573,9 +672,9 @@ export default {
           driverPoints.length > 0
             ? driverPoints[driverPoints.length - 1]
             : {
-              lat: item.driver.location.coordinates[1],
-              lng: item.driver.location.coordinates[0],
-            };
+                lat: item.driver.location.coordinates[1],
+                lng: item.driver.location.coordinates[0],
+              };
 
         const origin = {
           lat: lastDriverPoint.lat,
@@ -711,12 +810,16 @@ export default {
       }
 
       // Add a new map click listener
-      this._mapClickListener = google.maps.event.addListener(this.map, "click", () => {
-        if (this.activeInfoWindow) {
-          this.activeInfoWindow.close();
-          this.activeInfoWindow = null;
+      this._mapClickListener = google.maps.event.addListener(
+        this.map,
+        "click",
+        () => {
+          if (this.activeInfoWindow) {
+            this.activeInfoWindow.close();
+            this.activeInfoWindow = null;
+          }
         }
-      });
+      );
     },
 
     // Remove the duplicate beforeDestroy method since it's already defined above
@@ -833,8 +936,7 @@ export default {
     afterReceiveNewPoints(newPoints) {
       // If we're currently filtering, be extra aggressive about filtering out points
       if (this.isFiltering) {
-
-        newPoints = newPoints.filter(point => {
+        newPoints = newPoints.filter((point) => {
           const matches = this.matchesCurrentFilters(point);
           return matches;
         });
@@ -856,8 +958,6 @@ export default {
         };
 
         if (!pointOnMap) {
-
-
           // Ensure status is properly set before creating marker
           if (!point.status || point.status.trim() === "") {
             point.status = "QUEUE";
@@ -894,8 +994,6 @@ export default {
             customLabelMarker,
           };
 
-
-
           this.markers.set(pointKey, markerInfo);
 
           // Add to batch updates
@@ -903,11 +1001,8 @@ export default {
             // Any additional updates can be added here
           });
         } else {
-
-
           // Check if status has changed and update marker icon if needed
           if (pointOnMap.status !== point.status) {
-
             // Clear the cache for the old status to ensure fresh icon
             this.markerIconCache.delete(pointOnMap.status);
             this.markerIconCache.delete(point.status);
@@ -929,7 +1024,8 @@ export default {
           this.updateOrAddItem(pointOnMap.items, point);
 
           // Remove filtered items from the marker and check if it should be kept
-          const shouldKeepMarker = this.removeFilteredItemsFromMarker(pointOnMap);
+          const shouldKeepMarker =
+            this.removeFilteredItemsFromMarker(pointOnMap);
           if (!shouldKeepMarker) {
             this.removeMarker(pointKey);
             return; // Skip further processing for this marker
@@ -977,11 +1073,14 @@ export default {
       if (this.isFiltering) {
         const markersToRemove = [];
         this.markers.forEach((markerInfo, markerKey) => {
-          if (markerInfo.type === "point" && (!markerInfo.items || markerInfo.items.length === 0)) {
+          if (
+            markerInfo.type === "point" &&
+            (!markerInfo.items || markerInfo.items.length === 0)
+          ) {
             markersToRemove.push(markerKey);
           }
         });
-        markersToRemove.forEach(markerKey => {
+        markersToRemove.forEach((markerKey) => {
           this.removeMarker(markerKey);
         });
       }
@@ -1022,10 +1121,11 @@ export default {
 
       // Filter out items that don't match current filters
       const originalLength = markerInfo.items.length;
-      markerInfo.items = markerInfo.items.filter(item => this.matchesCurrentFilters(item));
+      markerInfo.items = markerInfo.items.filter((item) =>
+        this.matchesCurrentFilters(item)
+      );
 
       if (markerInfo.items.length !== originalLength) {
-
         // If no items left, the marker should be removed
         if (markerInfo.items.length === 0) {
           return false; // Signal that marker should be removed
@@ -1178,8 +1278,6 @@ export default {
         }
       });
 
-
-
       // Clear previewsDirections if it exists (declared but not used in current code)
       if (this.previewsDirections) {
         this.previewsDirections.forEach((direction) => {
@@ -1217,7 +1315,6 @@ export default {
 
     // Method to update map with filter-aware data fetching and marker creation
     async updateMapWithFilters() {
-
       // Fetch data
       await this.getData();
 
@@ -1237,7 +1334,6 @@ export default {
 
           // Check if driver should be visible based on current filters
           if (!this.matchesCurrentFilters(item.driver)) {
-
             return;
           }
 
@@ -1369,7 +1465,8 @@ export default {
       // Final check: ensure no markers exist that don't match current filters
       this.markers.forEach((markerInfo, markerKey) => {
         if (markerInfo.type === "point") {
-          const shouldKeepMarker = this.removeFilteredItemsFromMarker(markerInfo);
+          const shouldKeepMarker =
+            this.removeFilteredItemsFromMarker(markerInfo);
           if (!shouldKeepMarker) {
             this.removeMarker(markerKey);
           }
@@ -1391,22 +1488,25 @@ export default {
 
     // Method to clean up orphaned DOM elements from CustomMarkers
     cleanupOrphanedDOMElements() {
-
       // Find all circular-label-cluster elements that might be orphaned
-      const orphanedElements = document.querySelectorAll('.circular-label-cluster');
+      const orphanedElements = document.querySelectorAll(
+        ".circular-label-cluster"
+      );
 
       orphanedElements.forEach((element, index) => {
         try {
           // Check if this element is actually orphaned (not in our markers collection)
-          const isOrphaned = !Array.from(this.markers.values()).some(markerInfo =>
-            markerInfo.customLabelMarker && markerInfo.customLabelMarker.div === element
+          const isOrphaned = !Array.from(this.markers.values()).some(
+            (markerInfo) =>
+              markerInfo.customLabelMarker &&
+              markerInfo.customLabelMarker.div === element
           );
 
           if (isOrphaned) {
-            element.style.display = 'none';
-            element.style.visibility = 'hidden';
-            element.style.opacity = '0';
-            element.style.pointerEvents = 'none';
+            element.style.display = "none";
+            element.style.visibility = "hidden";
+            element.style.opacity = "0";
+            element.style.pointerEvents = "none";
 
             // Try to remove from parent
             if (element.parentNode) {
@@ -1414,7 +1514,7 @@ export default {
             }
           }
         } catch (e) {
-          console.warn('Error cleaning up orphaned element:', e);
+          console.warn("Error cleaning up orphaned element:", e);
         }
       });
     },
@@ -1430,7 +1530,8 @@ export default {
       // Double-check our markers collection
       this.markers.forEach((markerInfo, markerKey) => {
         if (markerInfo.type === "point") {
-          const shouldKeepMarker = this.removeFilteredItemsFromMarker(markerInfo);
+          const shouldKeepMarker =
+            this.removeFilteredItemsFromMarker(markerInfo);
           if (!shouldKeepMarker) {
             this.removeMarker(markerKey);
           }
@@ -1447,7 +1548,9 @@ export default {
     shouldMarkerBeVisible(markerInfo) {
       // If it's a point marker, check if any of its items match current filters
       if (markerInfo.type === "point") {
-        const shouldBeVisible = markerInfo.items.some(item => this.matchesCurrentFilters(item));
+        const shouldBeVisible = markerInfo.items.some((item) =>
+          this.matchesCurrentFilters(item)
+        );
         return shouldBeVisible;
       }
 
@@ -1486,7 +1589,10 @@ export default {
 
       // Check order ID filter
       if (this.orderId && this.orderId !== "" && this.orderId !== null) {
-        if (!item.orderId || !item.orderId.toString().includes(this.orderId.toString())) {
+        if (
+          !item.orderId ||
+          !item.orderId.toString().includes(this.orderId.toString())
+        ) {
           return false;
         }
       }
@@ -1500,9 +1606,16 @@ export default {
       }
 
       // Check postal code filter
-      if (this.postalCode && this.postalCode !== "" && this.postalCode !== null) {
+      if (
+        this.postalCode &&
+        this.postalCode !== "" &&
+        this.postalCode !== null
+      ) {
         const itemPostalCode = item.destination;
-        if (!itemPostalCode || itemPostalCode.toString() !== this.postalCode.toString()) {
+        if (
+          !itemPostalCode ||
+          itemPostalCode.toString() !== this.postalCode.toString()
+        ) {
           return false;
         }
       }
@@ -1528,7 +1641,8 @@ export default {
       this.markers.forEach((markerInfo, markerKey) => {
         // For point markers, check if any items match current filters
         if (markerInfo.type === "point") {
-          const shouldKeepMarker = this.removeFilteredItemsFromMarker(markerInfo);
+          const shouldKeepMarker =
+            this.removeFilteredItemsFromMarker(markerInfo);
           if (!shouldKeepMarker) {
             markersToRemove.push(markerKey);
             return;
@@ -1552,7 +1666,7 @@ export default {
       });
 
       // Remove markers that don't match current filters
-      markersToRemove.forEach(markerKey => {
+      markersToRemove.forEach((markerKey) => {
         this.removeMarker(markerKey);
       });
     },
@@ -1613,7 +1727,7 @@ export default {
             let statusCondition =
               target === "PENDING"
                 ? item?.status?.includes("PENDING") ||
-                item?.status?.includes("RESCHEDULED")
+                  item?.status?.includes("RESCHEDULED")
                 : item?.status?.includes(target);
             let containLocation = markerInfo?.marker?.getPosition()?.lat();
             if (containLocation != undefined && statusCondition) {
@@ -1636,7 +1750,7 @@ export default {
             let statusCondition =
               target === "PENDING"
                 ? driver.activeDriverOrder?.status?.includes("PENDING") ||
-                driver.activeDriverOrder?.status?.includes("RESCHEDULED")
+                  driver.activeDriverOrder?.status?.includes("RESCHEDULED")
                 : driver.activeDriverOrder?.status?.includes(target);
 
             if (statusCondition && markerInfo.marker) {
@@ -1807,9 +1921,9 @@ export default {
           progressPercentage =
             totalMinutes > 0
               ? Math.min(
-                Math.max((elapsedMinutes / totalMinutes) * 100, 0),
-                100
-              )
+                  Math.max((elapsedMinutes / totalMinutes) * 100, 0),
+                  100
+                )
               : 0;
         }
 
@@ -1860,16 +1974,19 @@ export default {
       <div class="map-pop-header">
         <div class="map-pop-header-left">
           <div class="map-pop-dp-holder">
-            <img src="${driver?.avatar
-          ? `http://api.spamadmin.cloud/files/${driver?.avatar}`
-          : "/images/user-placeholder.webp"
-        }"
-              width="40" height="40" alt="${driver?.fullName
-        }" class="object-fit-cover w-100 h-100">
+            <img src="${
+              driver?.avatar
+                ? `http://api.spamadmin.cloud/files/${driver?.avatar}`
+                : "/images/user-placeholder.webp"
+            }"
+              width="40" height="40" alt="${
+                driver?.fullName
+              }" class="object-fit-cover w-100 h-100">
           </div>
           <div class="map-pop-cntnt-holder">
-            <span class="badge badge-${driver?.isOnline ? "online-1" : "offline-1"
-        }">
+            <span class="badge badge-${
+              driver?.isOnline ? "online-1" : "offline-1"
+            }">
               ${driver?.isOnline ? "Online" : "Offline"}
             </span>
             <p class="map-pop-text-1">${driver?.fullName}</p>
@@ -1900,9 +2017,12 @@ export default {
           <a class="map-pop-link-1" id="view-order" title="View Order Details">
             <i class="fa-solid fa-up-right-from-square"></i>
           </a>
-          <a class="text-link-2" title="Chat with Driver" id="view-chat">
+          ${
+            order ?
+            `<a class="text-link-2" title="Chat with Driver" id="view-chat">
             <img src="/images/chat-icon.png" width="18" height="18" alt="Chat" class="object-fit-cover w-100 h-100">
-          </a>
+          </a>` : ""
+          }
         </div>`;
 
       infoContent += `</div > `; // Close map-pop-header
@@ -2003,9 +2123,9 @@ export default {
 
         const destinationWalkPath = walkToDest
           ? [
-            lastPoint,
-            new google.maps.LatLng(destination.lat, destination.lng),
-          ]
+              lastPoint,
+              new google.maps.LatLng(destination.lat, destination.lng),
+            ]
           : [];
 
         let mapHasRoute = this.directions.get(routeKey);
@@ -2092,7 +2212,9 @@ export default {
           end = destinationMarkerInfo.marker;
         } else {
           // Fix: Add proper icon to prevent default red pin
-          const markerIcon = this.getCachedMarkerIcon(driver.activeDriverOrder?.status || "QUEUE");
+          const markerIcon = this.getCachedMarkerIcon(
+            driver.activeDriverOrder?.status || "QUEUE"
+          );
 
           end = new google.maps.Marker({
             position: destination,
@@ -2104,7 +2226,8 @@ export default {
             label: {
               text: `${driver.activeDriverOrder?.orderId} `,
               color: this.whiteColor,
-              fontSize: driver.activeDriverOrder?.orderId > 100 ? "9px" : "11px",
+              fontSize:
+                driver.activeDriverOrder?.orderId > 100 ? "9px" : "11px",
             },
             zIndex: 999, // Ensure proper layering
           });
@@ -2398,8 +2521,10 @@ export default {
             const todayInProgress =
               item.order.status.includes("PROGRESS") &&
               new Date(item.order.updatedAt).getDate() ===
-              new Date(this.date?.end).getDate();
-            const exist = this.orders.find(order => order.orderId === item.order.orderId);
+                new Date(this.date?.end).getDate();
+            const exist = this.orders.find(
+              (order) => order.orderId === item.order.orderId
+            );
             if (todayInProgress && exist) {
               this.calculateAndDisplayRoute(
                 {

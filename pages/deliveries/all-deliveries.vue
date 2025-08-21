@@ -159,7 +159,7 @@ LazyHydrate
       </div>
     </div>
     <LazyHydrate when-idle>
-      <OrderInformation v-if="id" :driverId="driverChatId" :useSingleDrawer="true"
+      <OrderInformation v-if="id && !isChatOpen" :driverId="driverChatId" :useSingleDrawer="true"
         :lastTotalMinutes="totalMinutesMap[orderNumber]" :id="id" :text="orderNumber" :driversList="driversList"
         @update="updateMapIsRequired" @clearOrderId="
           (e) => {
