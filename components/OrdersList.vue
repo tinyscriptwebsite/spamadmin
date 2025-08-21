@@ -428,7 +428,7 @@
                       remaining)
                       {{
                         item.ETADelay
-                          ? "(Late by " + item.ETADelay + " min)"
+                          ? "(Late by " + calculateLateTime(item.ETADelay) + ")"
                           : ""
                       }}
                     </span>
