@@ -199,19 +199,37 @@
               <td class="fw-medium text-no-wrap">{{ item.destination }}</td>
               <td class="!w-fit">
                 <span
+                  v-if="item.status !== 'RESCHEDULE_REQUEST'"
                   :class="{
                     'badge badge-red-1': item.status?.includes('CANCELLED'),
-                    'badge badge-yellow-1': item.status?.includes('PROGRESS'),
                     'badge badge-purple-1':
                       item.status?.includes('RESCHEDULE_REQUEST'),
+                    'badge badge-yellow-1': item.status?.includes('PROGRESS'),
                     'badge badge-green-1': item.status?.includes('DELIVERED'),
                     'badge badge-blue-1':
                       item.status?.includes('PENDING') ||
                       item.status?.includes('RESCHEDULED'),
                   }"
                 >
-                  {{ item.status?.replaceAll("_", " ") }}
-                </span>
+                  {{ item.status?.replaceAll("_", " ") }}</span
+                >
+                <v-tooltip v-if="item.status === 'RESCHEDULE_REQUEST'" top>
+                  <template v-slot:activator="{ on, attrs }">
+                    <span
+                      style="max-width: 100%"
+                      v-bind="attrs"
+                      v-on="on"
+                      :class="{
+                        'badge badge-purple-1':
+                          item.status?.includes('RESCHEDULE_REQUEST'),
+                      }"
+                      >{{ item?.status?.replaceAll("_", " ") }}
+                    </span>
+                  </template>
+                  <span class="d-inline-block text-truncate">
+                    {{ item?.rescheduleReason }}
+                  </span>
+                </v-tooltip>
               </td>
               <td class="pa-1">
                 <i
@@ -219,7 +237,10 @@
                   @click="showOrderInfo(item)"
                   class="fa-solid fa-up-right-from-square"
                 ></i>
-                <nuxt-link v-else to="/orders/rescheduling-requests"
+                <nuxt-link
+                  v-else
+                  to="/orders/rescheduling-requests"
+                  class="text-black"
                   ><i class="fa-solid fa-up-right-from-square"></i
                 ></nuxt-link>
               </td>
@@ -2018,10 +2039,11 @@ export default {
             <i class="fa-solid fa-up-right-from-square"></i>
           </a>
           ${
-            order ?
-            `<a class="text-link-2" title="Chat with Driver" id="view-chat">
+            order
+              ? `<a class="text-link-2" title="Chat with Driver" id="view-chat">
             <img src="/images/chat-icon.png" width="18" height="18" alt="Chat" class="object-fit-cover w-100 h-100">
-          </a>` : ""
+          </a>`
+              : ""
           }
         </div>`;
 
@@ -2241,22 +2263,22 @@ export default {
           marker: end,
         });
 
-        end.addListener("click", () => {
-          setTimeout(() => {
-            if (infoWindow.getMap()) {
-              const popupElement = document.querySelector(".gm-style-iw");
-              const backdropOpen = document.querySelector(".backdrop");
-              if (
-                !popupElement ||
-                (!popupElement.matches(":clicked") && !backdropOpen)
-              ) {
-                popupElement.style.overflow = "visible";
-                infoWindow.close();
-                this.activeInfoWindow = null;
-              }
-            }
-          }, 3000);
-        });
+        // end.addListener("click", () => {
+        //   setTimeout(() => {
+        //     if (end.getMap()) {
+        //       const popupElement = document.querySelector(".gm-style-iw");
+        //       const backdropOpen = document.querySelector(".backdrop");
+        //       if (
+        //         !popupElement ||
+        //         (!popupElement.matches(":clicked") && !backdropOpen)
+        //       ) {
+        //         popupElement.style.overflow = "visible";
+        //         end.close();
+        //         this.activeInfoWindow = null;
+        //       }
+        //     }
+        //   }, 3000);
+        // });
         google.maps.event.addListener(this.map, "click", () => {
           if (this.activeInfoWindow) {
             this.activeInfoWindow = null;
