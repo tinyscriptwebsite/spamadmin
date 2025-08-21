@@ -7,6 +7,17 @@ function formatDate(dateStr) {
   return date.toLocaleDateString("en-GB", options); // "16 May 2025"
 }
 
+export const calculateLateTime = (minute) => {
+  const hours = Math.floor(minute / 60);
+  const minutes = minute % 60;
+
+  let result = "";
+  if (hours > 0) result += `${hours}h `;
+  if (minutes > 0 || hours === 0)
+    result += `${minutes === 0 ? 1 : minutes} min`;
+  return result.trim();
+};
+
 export const redColor = "#FF0000";
 export const blueColor = "#0000ff";
 export const greenColor = "#008000";

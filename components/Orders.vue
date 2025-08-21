@@ -11,14 +11,26 @@
     </div>
 
     <!-- Single v-for loop with blink class on the main container -->
-    <div v-for="(item, index) in items" :key="item._id" class="pd-item-1 text-left" :class="{
-      'blink-active':
-        hoveredOrder === item._id || (isBlink && item._id === items[0]?._id),
-    }">
-      <v-card :to="'/orders/details/' + item._id" flat class="pd-item-opener ml-4" title="Click for More Info">
+    <div
+      v-for="(item, index) in items"
+      :key="item._id"
+      class="pd-item-1 text-left"
+      :class="{
+        'blink-active':
+          hoveredOrder === item._id || (isBlink && item._id === items[0]?._id),
+      }"
+    >
+      <v-card
+        :to="'/orders/details/' + item._id"
+        flat
+        class="pd-item-opener ml-4"
+        title="Click for More Info"
+      >
         <!-- Your existing card content -->
         <!-- Blue filled circle for RESCHEDULED -->
-        <div v-if="item.status === 'RESCHEDULE_REQUEST'" style="
+        <div
+          v-if="item.status === 'RESCHEDULE_REQUEST'"
+          style="
             position: absolute;
             left: -19px;
             top: 10px;
@@ -28,9 +40,12 @@
             border-radius: 50%;
             background-color: #3b82f6; /* fill */
             border: 1px solid #3b82f6; /* same colour border */
-          "></div>
+          "
+        ></div>
 
-        <div v-else style="
+        <div
+          v-else
+          style="
             position: absolute;
             left: -19px;
             top: 10px;
@@ -44,36 +59,40 @@
             font-weight: 600;
             border: 1px solid;
             border-radius: 50%;
-          " :style="{
+          "
+          :style="{
             borderColor: item.status.includes('DELIVERED')
               ? '#10B981'
               : item.status.includes('PENDING') ||
                 item.status.includes('RESCHEDULED')
-                ? '#3B82F6'
-                : item.status.includes('PROGRESS')
-                  ? '#F59E0B'
-                  : item.status.includes('CANCELLED')
-                    ? '#EF4444'
-                    : item.status.includes('RESCHEDULE_REQUEST')
-                      ? '#EF4444'
-                      : '#9CA3AF',
+              ? '#3B82F6'
+              : item.status.includes('PROGRESS')
+              ? '#F59E0B'
+              : item.status.includes('CANCELLED')
+              ? '#EF4444'
+              : item.status.includes('RESCHEDULE_REQUEST')
+              ? '#EF4444'
+              : '#9CA3AF',
             color: item.status.includes('DELIVERED')
               ? '#047857'
               : item.status.includes('PENDING') ||
                 item.status.includes('RESCHEDULED')
-                ? '#1E40AF'
-                : item.status.includes('PROGRESS')
-                  ? '#92400E'
-                  : item.status.includes('CANCELLED')
-                    ? '#EF4444'
-                    : item.status.includes('RESCHEDULE_REQUEST')
-                      ? purpleColor
-                      : '#6B7280',
-          }">
+              ? '#1E40AF'
+              : item.status.includes('PROGRESS')
+              ? '#92400E'
+              : item.status.includes('CANCELLED')
+              ? '#EF4444'
+              : item.status.includes('RESCHEDULE_REQUEST')
+              ? purpleColor
+              : '#6B7280',
+          }"
+        >
           {{ !item?.status?.includes("PROGRESS") ? item.orderSequence : "" }}
         </div>
 
-        <div v-if="index !== items.length - 1" style="
+        <div
+          v-if="index !== items.length - 1"
+          style="
             position: absolute;
             left: -12px;
             top: 20px;
@@ -81,19 +100,41 @@
             width: 2px;
             border: 1px dotted #e5e7eb;
             z-index: 0;
-          "></div>
+          "
+        ></div>
 
         <div class="pd-item-icon-holder">
-          <img v-if="item.status.includes('DELIVERED')" src="/images/delivery-Bagde-3.svg" width="36" height="36"
-            alt="Delivery Truck Icon" />
-          <img v-else-if="
-            item.status.includes('PENDING') ||
-            item.status.includes('RESCHEDULE')
-          " src="/images/delivery-Bagde-1.svg" width="36" height="36" alt="Delivery Truck Icon" />
-          <img v-else-if="item.status.includes('PROGRESS')" src="/images/delivery-Bagde-2.svg" width="36" height="36"
-            alt="Delivery Truck Icon" />
-          <img v-else="item.status.includes('CANCELLED')" src="/images/delivery-Bagde-4.svg" width="36" height="36"
-            alt="Delivery Truck Icon" />
+          <img
+            v-if="item.status.includes('DELIVERED')"
+            src="/images/delivery-Bagde-3.svg"
+            width="36"
+            height="36"
+            alt="Delivery Truck Icon"
+          />
+          <img
+            v-else-if="
+              item.status.includes('PENDING') ||
+              item.status.includes('RESCHEDULE')
+            "
+            src="/images/delivery-Bagde-1.svg"
+            width="36"
+            height="36"
+            alt="Delivery Truck Icon"
+          />
+          <img
+            v-else-if="item.status.includes('PROGRESS')"
+            src="/images/delivery-Bagde-2.svg"
+            width="36"
+            height="36"
+            alt="Delivery Truck Icon"
+          />
+          <img
+            v-else="item.status.includes('CANCELLED')"
+            src="/images/delivery-Bagde-4.svg"
+            width="36"
+            height="36"
+            alt="Delivery Truck Icon"
+          />
         </div>
         <div class="pd-item-cntnt-holder">
           <p class="pd-title-1">
@@ -115,20 +156,32 @@
                 ? formatTime(item.expectedDeliveryTime, "MM/DD/YYYY, hh:mm A")
                 : formatTime(item.updatedAt, "MM/DD/YYYY, hh:mm A")
             }}
-            <span class="pd-text-2" v-if="item.isScheduled === true && item.deliveryDate">
+            <span
+              class="pd-text-2"
+              v-if="item.isScheduled === true && item.deliveryDate"
+            >
               (Rescheduled: {{ formatTime(item.deliveryDate, "hh:mm A") }})
             </span>
           </p>
         </div>
       </v-card>
       <!-- <chat-with-person :orderId="item._id" /> -->
-      <a @click="onChatClick(item)" class="me-1 d-inline-block" title="Chat with Driver"><img
-          src="/images/chat-icon.svg" alt="complaint" width="24" height="24" class="mw-100 h-auto" /></a>
+      <a
+        @click="onChatClick(item)"
+        class="me-1 d-inline-block"
+        title="Chat with Driver"
+        ><img
+          src="/images/chat-icon.svg"
+          alt="complaint"
+          width="24"
+          height="24"
+          class="mw-100 h-auto"
+      /></a>
     </div>
   </div>
 </template>
 <script>
-import { formatTime, getPriority } from "~/utils/utils";
+import { formatTime, getPriority, calculateLateTime } from "~/utils/utils";
 
 export default {
   props: {
@@ -152,6 +205,7 @@ export default {
   data() {
     return {
       formatTime,
+      calculateLateTime,
       loading: false,
       items: [],
     };
@@ -163,7 +217,8 @@ export default {
     isDelayed(order) {
       return (
         order.status === "IN_PROGRESS_DELAY" ||
-        order.status === "DELIVERED_DELAYED" || order.ETADelay > 0
+        order.status === "DELIVERED_DELAYED" ||
+        order.ETADelay > 0
       );
     },
     formatDelay(item) {
@@ -188,8 +243,8 @@ export default {
         return result.trim();
       }
 
-      if (item.status === "IN_PROGRESS_DELAY" && item.ETADelay) {
-        return item.ETADelay + " min";
+      if (item.status === "IN_PROGRESS_DELAY" || item.ETADelay) {
+        return this.calculateLateTime(item.ETADelay) + " min";
       }
 
       return ""; // fallback
