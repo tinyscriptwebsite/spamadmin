@@ -689,17 +689,16 @@ export default {
         this.showMarkerInfoInDialog = undefined;
         // Get driver's current location (last point in history)
         const driverPoints = item.driverPointHistory || [];
-        const lastDriverPoint =
-          driverPoints.length > 0
-            ? driverPoints[driverPoints.length - 1]
-            : {
-                lat: item.driver.location.coordinates[1],
-                lng: item.driver.location.coordinates[0],
-              };
 
         const origin = {
-          lat: lastDriverPoint.lat,
-          lng: lastDriverPoint.lng,
+          lat:
+            driverPoints.length > 0
+              ? driverPoints[0].lat
+              : item.driver.location.coordinates[1],
+          lng:
+            driverPoints.length > 0
+              ? driverPoints[0].lng
+              : item.driver.location.coordinates[0],
         };
 
         const destination = {
@@ -714,6 +713,27 @@ export default {
         if (item._actualPathRenderer) {
           item._actualPathRenderer.setMap(null);
         }
+        // Clear any existing origin marker for this item
+        if (item._originMarker) {
+          item._originMarker.setMap(null);
+        }
+
+        // Add origin marker if order status includes "DELIVERED"
+        if (item.status && item.status.includes("DELIVERED")) {
+          const originMarker = new google.maps.Marker({
+            position: origin,
+            map: this.map,
+            title: "Driver Origin",
+            icon: "/images/driver-online.png",
+            zIndex: 1001,
+            clickable: false, // Prevent interference with map clicks
+          });
+
+          // Store the marker reference on the item
+          this.$set(item, "_originMarker", originMarker);
+        } else {
+         
+        }
 
         // Check if we have driver point history
         const hasDriverHistory = driverPoints.length > 1;
@@ -723,7 +743,7 @@ export default {
           const actualPath = new google.maps.Polyline({
             path: driverPoints.map((p) => ({ lat: p.lat, lng: p.lng })),
             geodesic: true,
-            strokeColor: "#008000", // green for actual path
+            strokeColor: getStatusColor(item.status), // green for actual path
             strokeOpacity: 0.8,
             strokeWeight: 4,
             zIndex: 1000,
@@ -731,6 +751,82 @@ export default {
           });
           actualPath.setMap(this.map);
           this.$set(item, "_actualPathRenderer", actualPath);
+
+          // Add walking paths for better visualization
+          const firstPoint = driverPoints[0];
+          const lastPoint = driverPoints[driverPoints.length - 1];
+          
+          // Walking path from origin to first driver point (if they're different)
+          const distanceFromOrigin = google.maps.geometry.spherical.computeDistanceBetween(
+            new google.maps.LatLng(origin.lat, origin.lng),
+            new google.maps.LatLng(firstPoint.lat, firstPoint.lng)
+          );
+          
+          if (distanceFromOrigin > 10) { // Only show if distance is more than 10 meters
+            const originWalkPath = new google.maps.Polyline({
+              path: [
+                { lat: origin.lat, lng: origin.lng },
+                { lat: firstPoint.lat, lng: firstPoint.lng }
+              ],
+              geodesic: true,
+              strokeOpacity: 0,
+              strokeWeight: 4,
+              icons: [
+                {
+                  icon: {
+                    path: google.maps.SymbolPath.CIRCLE,
+                    scale: 3,
+                    fillColor: getStatusColor(item.status),
+                    fillOpacity: 1,
+                    strokeColor: getStatusColor(item.status),
+                    strokeWeight: 1,
+                  },
+                  offset: "0",
+                  repeat: "10px",
+                },
+              ],
+              zIndex: 999,
+              clickable: false,
+            });
+            originWalkPath.setMap(this.map);
+            this.$set(item, "_originWalkPath", originWalkPath);
+          }
+
+          // Walking path from last driver point to destination (if they're different)
+          const distanceToDest = google.maps.geometry.spherical.computeDistanceBetween(
+            new google.maps.LatLng(lastPoint.lat, lastPoint.lng),
+            new google.maps.LatLng(destination.lat, destination.lng)
+          );
+          
+          if (distanceToDest > 10) { // Only show if distance is more than 10 meters
+            const destWalkPath = new google.maps.Polyline({
+              path: [
+                { lat: lastPoint.lat, lng: lastPoint.lng },
+                { lat: destination.lat, lng: destination.lng }
+              ],
+              geodesic: true,
+              strokeOpacity: 0,
+              strokeWeight: 4,
+              icons: [
+                {
+                  icon: {
+                    path: google.maps.SymbolPath.CIRCLE,
+                    scale: 3,
+                    fillColor: getStatusColor(item.status),
+                    fillOpacity: 1,
+                    strokeColor: getStatusColor(item.status),
+                    strokeWeight: 1,
+                  },
+                  offset: "0",
+                  repeat: "10px",
+                },
+              ],
+              zIndex: 999,
+              clickable: false,
+            });
+            destWalkPath.setMap(this.map);
+            this.$set(item, "_destWalkPath", destWalkPath);
+          }
 
           // Fit bounds to show actual path
           const bounds = new google.maps.LatLngBounds();
@@ -740,8 +836,9 @@ export default {
             bounds.extend(new google.maps.LatLng(point.lat, point.lng));
           });
 
-          // Also include destination
+          // Also include destination and origin
           bounds.extend(destination);
+          bounds.extend(origin);
 
           this.map.fitBounds(bounds);
         } else {
@@ -750,7 +847,7 @@ export default {
             map: this.map,
             suppressMarkers: true,
             polylineOptions: {
-              strokeColor: "#0000FF", // app Blue for planned route
+              strokeColor: getStatusColor(item.status), // app Blue for planned route
               strokeOpacity: 1.0,
               strokeWeight: 5,
               zIndex: 999,
@@ -775,6 +872,85 @@ export default {
 
           // Display the route
           directionsRenderer.setDirections(response);
+
+          // Add walking paths for planned route visualization
+          const route = response.routes[0];
+          if (route && route.overview_path && route.overview_path.length > 0) {
+            const firstPoint = route.overview_path[0];
+            const lastPoint = route.overview_path[route.overview_path.length - 1];
+            
+            // Walking path from origin to first route point (if they're different)
+            const distanceFromOrigin = google.maps.geometry.spherical.computeDistanceBetween(
+              new google.maps.LatLng(origin.lat, origin.lng),
+              firstPoint
+            );
+            
+            if (distanceFromOrigin > 10) { // Only show if distance is more than 10 meters
+              const originWalkPath = new google.maps.Polyline({
+                path: [
+                  { lat: origin.lat, lng: origin.lng },
+                  { lat: firstPoint.lat(), lng: firstPoint.lng() }
+                ],
+                geodesic: true,
+                strokeOpacity: 0,
+                strokeWeight: 4,
+                icons: [
+                  {
+                    icon: {
+                      path: google.maps.SymbolPath.CIRCLE,
+                      scale: 3,
+                      fillColor: getStatusColor(item.status),
+                      fillOpacity: 1,
+                      strokeColor: getStatusColor(item.status),
+                      strokeWeight: 1,
+                    },
+                    offset: "0",
+                    repeat: "10px",
+                  },
+                ],
+                zIndex: 999,
+                clickable: false,
+              });
+              originWalkPath.setMap(this.map);
+              this.$set(item, "_originWalkPath", originWalkPath);
+            }
+
+            // Walking path from last route point to destination (if they're different)
+            const distanceToDest = google.maps.geometry.spherical.computeDistanceBetween(
+              lastPoint,
+              new google.maps.LatLng(destination.lat, destination.lng)
+            );
+            
+            if (distanceToDest > 10) { // Only show if distance is more than 10 meters
+              const destWalkPath = new google.maps.Polyline({
+                path: [
+                  { lat: lastPoint.lat(), lng: lastPoint.lng() },
+                  { lat: destination.lat, lng: destination.lng }
+                ],
+                geodesic: true,
+                strokeOpacity: 0,
+                strokeWeight: 4,
+                icons: [
+                  {
+                    icon: {
+                      path: google.maps.SymbolPath.CIRCLE,
+                      scale: 3,
+                      fillColor: getStatusColor(item.status),
+                      fillOpacity: 1,
+                      strokeColor: getStatusColor(item.status),
+                      strokeWeight: 1,
+                    },
+                    offset: "0",
+                    repeat: "10px",
+                  },
+                ],
+                zIndex: 999,
+                clickable: false,
+              });
+              destWalkPath.setMap(this.map);
+              this.$set(item, "_destWalkPath", destWalkPath);
+            }
+          }
 
           // Fit bounds to show planned route
           const bounds = new google.maps.LatLngBounds();
@@ -814,6 +990,24 @@ export default {
         google.maps.event.clearInstanceListeners(item._actualPathRenderer);
         item._actualPathRenderer.setMap(null);
         this.$delete(item, "_actualPathRenderer");
+      }
+      if (item._originWalkPath) {
+        // Clear event listeners before removing
+        google.maps.event.clearInstanceListeners(item._originWalkPath);
+        item._originWalkPath.setMap(null);
+        this.$delete(item, "_originWalkPath");
+      }
+      if (item._destWalkPath) {
+        // Clear event listeners before removing
+        google.maps.event.clearInstanceListeners(item._destWalkPath);
+        item._destWalkPath.setMap(null);
+        this.$delete(item, "_destWalkPath");
+      }
+      if (item._originMarker) {
+        // Clear event listeners before removing
+        google.maps.event.clearInstanceListeners(item._originMarker);
+        item._originMarker.setMap(null);
+        this.$delete(item, "_originMarker");
       }
 
       // Reset the showing route state
