@@ -1022,43 +1022,43 @@ export default {
       thursdayPayload: {
         dayOfWeek: 1,
         start: "12:00",
-        end: "07:00",
+        end: "19:00",
       },
       friday: false,
       fridayPayload: {
         dayOfWeek: 1,
         start: "12:00",
-        end: "07:00",
+        end: "19:00",
       },
       sunday: false,
       sundayPayload: {
         dayOfWeek: 1,
         start: "12:00",
-        end: "07:00",
+        end: "19:00",
       },
       monday: false,
       mondayPayload: {
         dayOfWeek: 1,
         start: "14:00",
-        end: "02:00",
+        end: "20:00",
       },
       tuesday: false,
       tuesdayPayload: {
         dayOfWeek: 1,
         start: "12:00",
-        end: "07:00",
+        end: "19:00",
       },
       wednesday: false,
       wednesdayPayload: {
         dayOfWeek: 1,
         start: "12:00",
-        end: "07:00",
+        end: "19:00",
       },
       saturday: false,
       saturdayPayload: {
         dayOfWeek: 1,
         start: "12:00",
-        end: "07:00",
+        end: "19:00",
       },
       provinces: [],
       countries: [],
@@ -1265,8 +1265,29 @@ export default {
       if (typeof timeString !== "string") {
         throw new Error("Input must be a string");
       }
-      const numericTime = parseInt(timeString.replace(":", ""), 10);
+      
+      // Convert local time to UTC
+      const utcTimeString = this.convertLocalTimeToUTC(timeString);
+      const numericTime = parseInt(utcTimeString.replace(":", ""), 10);
       return numericTime;
+    },
+
+    convertLocalTimeToUTC(timeString) {
+      if (!timeString) return timeString;
+      
+      // Create a date object for today with the local time
+      const today = new Date();
+      const [hours, minutes] = timeString.split(":").map(Number);
+      
+      // Set the local time
+      today.setHours(hours, minutes, 0, 0);
+      
+      // Convert to UTC
+      const utcHours = today.getUTCHours();
+      const utcMinutes = today.getUTCMinutes();
+      
+      // Format as HH:MM
+      return `${utcHours.toString().padStart(2, '0')}:${utcMinutes.toString().padStart(2, '0')}`;
     },
     submit() {
       // Validate all times before submission

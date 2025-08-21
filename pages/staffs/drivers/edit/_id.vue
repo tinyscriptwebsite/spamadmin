@@ -1315,8 +1315,29 @@ export default {
       if (typeof timeString !== "string") {
         throw new Error("Input must be a string");
       }
-      const numericTime = parseInt(timeString.replace(":", ""), 10);
+      
+      // Convert local time to UTC
+      const utcTimeString = this.convertLocalTimeToUTC(timeString);
+      const numericTime = parseInt(utcTimeString.replace(":", ""), 10);
       return numericTime;
+    },
+
+    convertLocalTimeToUTC(timeString) {
+      if (!timeString) return timeString;
+      
+      // Create a date object for today with the local time
+      const today = new Date();
+      const [hours, minutes] = timeString.split(":").map(Number);
+      
+      // Set the local time
+      today.setHours(hours, minutes, 0, 0);
+      
+      // Convert to UTC
+      const utcHours = today.getUTCHours();
+      const utcMinutes = today.getUTCMinutes();
+      
+      // Format as HH:MM
+      return `${utcHours.toString().padStart(2, '0')}:${utcMinutes.toString().padStart(2, '0')}`;
     },
     convertNumberToTimeString(numericTime) {
       if (
