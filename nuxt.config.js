@@ -64,6 +64,16 @@ export default {
         loading: "lazy",
         defer: true,
       },
+      {
+        src: `${_WEBSITE_ADDRESS}/js/jquery-3.7.0.min.js`,
+        type: "text/javascript",
+        defer: true,
+      },
+      {
+        src: `${_WEBSITE_ADDRESS}/js/bootstrap.bundle.min.js`,
+        type: "text/javascript",
+        defer: true,
+      },
     ],
   },
   // Global CSS: https://go.nuxtjs.dev/config-css
