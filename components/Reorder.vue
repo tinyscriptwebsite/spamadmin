@@ -21,8 +21,8 @@ export default {
   methods: {
     submit() {
       this.loading = true;
-      delete this.payload.client._id
-      delete this.payload.client.createdAt
+      delete this.payload.client?._id
+      delete this.payload.client?.createdAt
       delete this.payload?.client?.creator
       const product = this.payload.product.map(p => {
         return {
@@ -40,8 +40,8 @@ export default {
         method: "post",
         data: {
           product,
-          clientDocument: this.payload.client,
-          driver: this.payload.driver._id,
+          clientDocument: this.payload?.client,
+          driver: this.payload.driver?._id,
           payingCollection: 0
         },
       })

@@ -154,19 +154,10 @@
                 item.package
               "
               :payload="{
-                clientDocument: {
-                  fullName: client?.fullName,
-                  lastName: client?.lastName,
-                  phone: client?.phone,
-                  address: client?.address,
-                  city: client?.city,
-                  postalCode: client?.postalCode,
-                  country: client?.country,
-                  province: client?.province,
-                },
-                product: item.product._id,
-                package: item.package.map((value) => value.name),
-                driver: item.driver._id,
+                client: item.client,
+                product: item.product,
+                package: item.package,
+                driver: item.driver,
               }"
               @update="afterReorder"
             />
