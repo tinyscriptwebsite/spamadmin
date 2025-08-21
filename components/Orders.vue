@@ -218,13 +218,14 @@ export default {
       return (
         order.status === "IN_PROGRESS_DELAY" ||
         order.status === "DELIVERED_DELAYED" ||
-        order.ETADelay > 0
+        order.ETADelay > 0 ||
+        new Date(order.driver.blinkingDate).getTime() + 5 * 60 * 1000 <
+          new Date().getTime()
       );
     },
     formatDelay(item) {
       if (!item) return "";
-
-      if (
+      else if (
         (item.status === "DELIVERED_DELAYED" || item.ETADelay > 0) &&
         item.deliveredAt &&
         item.expectedDeliveryTime
@@ -241,10 +242,27 @@ export default {
         if (hours > 0) result += `${hours} hr `;
         if (minutes > 0) result += `${minutes} min`;
         return result.trim();
-      }
-
-      if (item.status === "IN_PROGRESS_DELAY" || item.ETADelay) {
+      } else if (item.status === "IN_PROGRESS_DELAY" || item.ETADelay) {
         return this.calculateLateTime(item.ETADelay) + " min";
+      } else if (
+        item.status.includes("PENDING") ||
+        item.status === "RESCHEDULED"
+      ) {
+        if (item?.driver?.blinkingDate) {
+          const diffMs =
+            new Date().getTime() -
+            new Date(item.driver.blinkingDate).getTime() +
+            5 * 60 * 1000;
+          if (diffMs <= 0) return "";
+          const totalMinutes = Math.floor(diffMs / 60000);
+          const hours = Math.floor(totalMinutes / 60);
+          const minutes = totalMinutes % 60;
+          let result = "";
+          if (hours > 0) result += `${hours} hr `;
+          if (minutes > 0) result += `${minutes} min`;
+          return result.trim();
+        }
+        return "";
       }
 
       return ""; // fallback
