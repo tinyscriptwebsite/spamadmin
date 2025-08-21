@@ -26,8 +26,9 @@
         <form action="" class="row g-3">
           <div class="col-md-6">
             <div class="form-group" style="position: relative;">
-              <label class="fw-semibold" for="">First Name</label>
+              <label class="fw-semibold" for="">First Name <span class="text-danger">*</span></label>
               <input v-model="client.fullName" type="text" class="form-control shadow-none"
+                :class="{ 'field-error': validationErrors.fullName }"
                 placeholder="Enter Full Name" @focus="showClientSuggestions = clientSuggestions.length > 0"
                 @blur="hideSuggestionsWithDelay()" />
 
@@ -49,24 +50,27 @@
           </div>
           <div class="col-md-6">
             <div class="form-group">
-              <label class="fw-semibold" for="">Last Name</label>
+              <label class="fw-semibold" for="">Last Name <span class="text-danger">*</span></label>
               <input v-model="client.lastName" type="text" class="form-control shadow-none"
+                :class="{ 'field-error': validationErrors.lastName }"
                 placeholder="Enter Last Name" />
             </div>
           </div>
           <div class="col-md-6">
             <div class="form-group">
-              <label class="fw-semibold" for="">Phone Number</label>
+              <label class="fw-semibold" for="">Phone Number <span class="text-danger">*</span></label>
               <div class="input-group ao-input-group">
                 <input v-model="client.phone" type="text" class="form-control shadow-none"
+                  :class="{ 'field-error': validationErrors.phone }"
                   placeholder="Enter Phone Number" />
               </div>
             </div>
           </div>
           <div class="col-md-6">
             <div class="form-group">
-              <label class="fw-semibold" for="">Home Address</label>
+              <label class="fw-semibold" for="">Home Address <span class="text-danger">*</span></label>
               <auto-complete-google :key="addressKey" id="address" :defaultValue="client.address"
+                :class="{ 'field-error': validationErrors.address }"
                 placeholder="Enter Home address" @update="
                   (e) => {
                     client.address = e;
@@ -77,22 +81,26 @@
 
           <div class="col-md-6">
             <div class="form-group">
-              <label class="fw-semibold" for="">City</label>
-              <input type="text" v-model="client.city" class="form-control shadow-none" placeholder="Enter City" />
+              <label class="fw-semibold" for="">City <span class="text-danger">*</span></label>
+              <input type="text" v-model="client.city" class="form-control shadow-none" 
+                :class="{ 'field-error': validationErrors.city }"
+                placeholder="Enter City" />
             </div>
           </div>
           <div class="col-md-6">
             <div class="form-group">
-              <label class="fw-semibold" for="">Postal Code</label>
+              <label class="fw-semibold" for="">Postal Code <span class="text-danger">*</span></label>
               <input type="text" v-model="client.postalCode" class="form-control shadow-none"
+                :class="{ 'field-error': validationErrors.postalCode }"
                 placeholder="Enter Postal Code" />
             </div>
           </div>
           <div class="col-md-6">
             <div class="form-group">
-              <label class="fw-semibold" for="">Country</label>
-              <select v-model="client.country" class="form-control select-control-1 shadow-none" name="country"
-                id="countries">
+              <label class="fw-semibold" for="">Country <span class="text-danger">*</span></label>
+              <select v-model="client.country" class="form-control select-control-1 shadow-none" 
+                :class="{ 'field-error': validationErrors.country }"
+                name="country" id="countries">
                 <option value="">Select Country</option>
                 <option v-for="country in countries" :key="country.code" :value="country.code">
                   {{ country.name }}
@@ -103,9 +111,10 @@
 
           <div class="col-md-6">
             <div class="form-group">
-              <label class="fw-semibold" for="">Province</label>
-              <select v-model="client.province" class="form-control select-control-1 shadow-none" name="province"
-                id="province1">
+              <label class="fw-semibold" for="">Province <span class="text-danger">*</span></label>
+              <select v-model="client.province" class="form-control select-control-1 shadow-none" 
+                :class="{ 'field-error': validationErrors.province }"
+                name="province" id="province1">
                 <option value="">Select Province</option>
                 <option v-for="province in proviances" :key="province.state_code" :value="province.state_code">
                   {{ province.name }}
@@ -165,7 +174,7 @@
         </form>
         <v-row>
           <v-col cols="12" sm="6" v-if="this.payingCollection == 0 || this.payingCollection == undefined">
-            <p class="co-title-2">Products</p>
+            <p class="co-title-2">Products <span class="text-danger">*</span></p>
             <div v-for="(entry, index) in productEntries" :key="index" class="mb-4">
               <add-order-product-info :dialog="dialog" :ref="`productEntry_${index}`" ref="productRef"
                 @update="(data) => updateProductEntry(index, data)" @remove="() => removeProductEntry(index)"
@@ -224,6 +233,14 @@ export default {
       }],
       driver: undefined,
       validationErrors: {
+        fullName: false,
+        lastName: false,
+        phone: false,
+        address: false,
+        city: false,
+        postalCode: false,
+        country: false,
+        province: false,
         products: false,
         packages: false
       },
@@ -308,6 +325,14 @@ export default {
         }
       });
       this.validationErrors = {
+        fullName: false,
+        lastName: false,
+        phone: false,
+        address: false,
+        city: false,
+        postalCode: false,
+        country: false,
+        province: false,
         products: false,
         packages: false
       };
@@ -462,14 +487,64 @@ export default {
       this.driver = event;
     },
     submit() {
+      // Reset validation errors
       this.validationErrors = {
+        fullName: false,
+        lastName: false,
+        phone: false,
+        address: false,
+        city: false,
+        postalCode: false,
+        country: false,
+        province: false,
         products: false,
         packages: false
       };
 
-      // Validate products and packages
       let hasErrors = false;
 
+      // Validate client fields
+      if (!this.client.fullName || this.client.fullName.trim() === '') {
+        this.validationErrors.fullName = true;
+        hasErrors = true;
+      }
+      
+      if (!this.client.lastName || this.client.lastName.trim() === '') {
+        this.validationErrors.lastName = true;
+        hasErrors = true;
+      }
+      
+      if (!this.client.phone || this.client.phone.trim() === '') {
+        this.validationErrors.phone = true;
+        hasErrors = true;
+      }
+      
+      if (!this.client.address || this.client.address.trim() === '') {
+        this.validationErrors.address = true;
+        hasErrors = true;
+      }
+      
+      if (!this.client.city || this.client.city.trim() === '') {
+        this.validationErrors.city = true;
+        hasErrors = true;
+      }
+      
+      if (!this.client.postalCode || this.client.postalCode.trim() === '') {
+        this.validationErrors.postalCode = true;
+        hasErrors = true;
+      }
+      
+      if (!this.client.country || this.client.country.trim() === '') {
+        this.validationErrors.country = true;
+        hasErrors = true;
+      }
+      
+      if (!this.client.province || this.client.province.trim() === '') {
+        this.validationErrors.province = true;
+        hasErrors = true;
+      }
+
+      // Validate products and packages
       // Check if any product entry has missing product or package
       for (let i = 0; i < this.productEntries.length; i++) {
         const entry = this.productEntries[i];
@@ -482,6 +557,7 @@ export default {
           hasErrors = true;
         }
       }
+
       if (this.gAddressPostalCode && this.gAddressPostalCode !== this.client.postalCode) {
         this.$root.Notification.error("Please enter correct postal code according to the address.");
         return
@@ -633,5 +709,19 @@ export default {
 
 .form-group {
   position: relative;
+}
+
+.field-error {
+  border-color: #dc3545 !important;
+  box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25) !important;
+}
+
+.field-error:focus {
+  border-color: #dc3545 !important;
+  box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25) !important;
+}
+
+.text-danger {
+  color: #dc3545 !important;
 }
 </style>

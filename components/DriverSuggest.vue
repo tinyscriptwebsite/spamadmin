@@ -11,6 +11,7 @@
       <v-row>
         <v-col cols="12">
           <v-autocomplete v-model="selected" :items="list" outlined class="rounded-lg mt-3" color="blue-grey lighten-2"
+            :class="{ 'field-error': hasError }"
             placeholder="Please select the driver" item-text="fullName" item-value="_id" counter clearable
             :clear-icon="mdiClose" :menu-props="{
               nudgeBottom: 20 + 'px',
@@ -56,6 +57,10 @@ export default {
     postalCode: {
       type: String,
       default: "",
+    },
+    hasError: {
+      type: Boolean,
+      default: false,
     },
   },
   data() {
@@ -118,3 +123,15 @@ export default {
   },
 };
 </script>
+
+<style scoped>
+.field-error {
+  border-color: #dc3545 !important;
+  box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25) !important;
+}
+
+.field-error:focus {
+  border-color: #dc3545 !important;
+  box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25) !important;
+}
+</style>
