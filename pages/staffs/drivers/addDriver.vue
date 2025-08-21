@@ -1060,7 +1060,7 @@ export default {
         start: "12:00",
         end: "19:00",
       },
-      provinces: [],
+      proviances: [],
       countries: [],
       isFetchingPostalData: false,
       postalCodeDebounce: null, // Add this line
