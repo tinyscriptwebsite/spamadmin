@@ -74,9 +74,9 @@
                   </td>
                   <td
                     class="fw-medium text-no-wrap"
-                    v-if="isDelayed(item) && formatDelay(item)"
+                    v-if="isDelayed(item) && formatDelay(item, orders)"
                   >
-                    {{ isDelayed(item) && formatDelay(item) }}
+                    {{ isDelayed(item) && formatDelay(item, orders) }}
                   </td>
                   <td class="fw-medium text-no-wrap" v-else>-</td>
                   <!-- <td class="fw-medium text-no-wrap">{{ item.address }}</td> -->
@@ -165,7 +165,7 @@
 
 <script>
 import { mdiClose } from "@mdi/js";
-import { formatTime } from "~/utils/utils";
+import { formatDelay, formatTime, isDelayed } from "~/utils/utils";
 
 export default {
   props: {
@@ -192,6 +192,8 @@ export default {
       dialogData: [],
       orderInfo: null,
       formatTime,
+      formatDelay,
+      isDelayed,
       mdiClose,
       selectedStatus: null,
       totalMinutesMap: this.lastTotalMinutesMap,
@@ -225,40 +227,6 @@ export default {
     },
   },
   methods: {
-    isDelayed(order) {
-      return (
-        order.status === "IN_PROGRESS_DELAY" ||
-        order.status === "DELIVERED_DELAYED"
-      );
-    },
-    formatDelay(item) {
-      if (!item) return "";
-
-      if (
-        item.status === "DELIVERED_DELAYED" &&
-        item.deliveredAt &&
-        item.expectedDeliveryTime
-      ) {
-        const diffMs =
-          new Date(item.deliveredAt) - new Date(item.expectedDeliveryTime);
-        if (diffMs <= 0) return "0 min";
-
-        const totalMinutes = Math.floor(diffMs / 60000);
-        const hours = Math.floor(totalMinutes / 60);
-        const minutes = totalMinutes % 60;
-
-        let result = "";
-        if (hours > 0) result += `${hours} hr `;
-        if (minutes > 0) result += `${minutes} min`;
-        return result.trim();
-      }
-
-      if (item.status === "IN_PROGRESS_DELAY" && item.ETADelay) {
-        return item.ETADelay + " min";
-      }
-
-      return ""; // fallback
-    },
     viewETA(payload) {
       this.dialog = false;
       this.$emit("open-map", payload);

@@ -104,10 +104,6 @@
               :orderId="item?.orderId"
               :order="item"
             />
-            <!-- <v-btn v-if="item.unpaidCollection > 0"  depressed large
-              class="blue white--text rounded-lg font-weight-bold mr-1">Assign for
-              Collection</v-btn> -->
-
             <create-complaint
               :driver="item.driver?._id"
               :creator="item.creator?._id"
@@ -418,8 +414,12 @@
                       }}
                       remaining)
                       {{
-                        item.ETADelay
-                          ? "(Late by " + calculateLateTime(item.ETADelay) + ")"
+                        item.ETADelay + item.startingDelay > 0
+                          ? "(Late by " +
+                            calculateLateTime(
+                              item.ETADelay + item.startingDelay
+                            ) +
+                            ")"
                           : ""
                       }}
                     </span>
@@ -439,8 +439,12 @@
                   <p class="timeline-text-1">
                     Delivered in {{ calculateDeliveryTime(item) || "-" }}
                     {{
-                      item.ETADelay
-                        ? "(Late by " + calculateLateTime(item.ETADelay) + ")"
+                      item.ETADelay + item.startingDelay > 0
+                        ? "(Late by " +
+                          calculateLateTime(
+                            item.ETADelay + item.startingDelay
+                          ) +
+                          ")"
                         : ""
                     }}
                   </p>

@@ -457,9 +457,9 @@
                         (ETA:
                         {{ formatTimeRemaining(remainingMinutes) }} remaining)
                         {{
-                          data.ETADelay
+                          data.ETADelay + data.startingDelay > 0
                             ? "(Late by " +
-                              calculateLateTime(data.ETADelay) +
+                              calculateLateTime(data.ETADelay + data.startingDelay) +
                               ")"
                             : ""
                         }}
@@ -480,8 +480,12 @@
                     <p class="timeline-text-1">
                       Delivered in {{ deliveryTime }}
                       {{
-                        data.ETADelay
-                          ? "(Late by " + calculateLateTime(data.ETADelay) + ")"
+                        data.ETADelay + data.startingDelay > 0
+                          ? "(Late by " +
+                            calculateLateTime(
+                              data.ETADelay + data.startingDelay
+                            ) +
+                            ")"
                           : ""
                       }}
                     </p>

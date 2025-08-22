@@ -421,10 +421,7 @@
                       ? formatTime(
                           data.deliveryStarted,
                           "MM/DD/YYYY, hh:mm A"
-                        ) +
-                        (data?.ETADelay
-                          ? " (Late by " + data?.ETADelay + " min)"
-                          : "")
+                        ) 
                       : "-"
                   }}
                 </p>
@@ -479,13 +476,17 @@
                   >
                     {{ formatTimeRemaining(lastRemainingMinutes) }} remaining
                     {{
-                      data.ETADelay
-                        ? "(Late by " + calculateLateTime(data.ETADelay) + ")"
+                      data.ETADelay + data.startingDelay > 0
+                        ? "(Late by " +
+                          calculateLateTime(
+                            data.ETADelay + data.startingDelay
+                          ) +
+                          ")"
                         : ""
                     }}
                   </span>
                   <span
-                    v-if="
+                    v-else-if="
                       data?.status.includes('DELIVERED') &&
                       data?.deliveredAt &&
                       data.deliveryStarted
@@ -495,7 +496,22 @@
                     Delivered in {{ calculateDeliveryTime(data) }}
                     {{
                       data.ETADelay
-                        ? "(Late by " + calculateLateTime(data.ETADelay) + ")"
+                        ? "(Late by " +
+                          calculateLateTime(
+                            data.ETADelay + data.startingDelay
+                          ) +
+                          ")"
+                        : ""
+                    }}
+                  </span>
+                  <span v-else-if="isDelayed(data)" style="font-weight: 700">
+                    {{
+                      data.ETADelay
+                        ? "(Late by " +
+                          calculateLateTime(
+                            data.ETADelay + data.startingDelay
+                          ) +
+                          ")"
                         : ""
                     }}
                   </span>
@@ -621,6 +637,7 @@ import {
   iconSelector,
   localDateRangeToUtc,
   calculateLateTime,
+  isDelayed,
 } from "~/utils/utils";
 import UnSuspension from "./UnSuspension.vue";
 import UserSelector from "./UserSelector.vue";
@@ -660,6 +677,7 @@ export default {
   data() {
     return {
       formatTime,
+      isDelayed,
       calculateLateTime,
       renderMap: 1,
       progressKey: 0,
@@ -758,8 +776,6 @@ export default {
     data(newVal) {
       if (newVal) {
         this.renderMap += 1;
-        // this.text = newVal.orderId;
-        // this.orderId
       }
     },
   },
@@ -768,6 +784,7 @@ export default {
       this.drawer = true;
     }
     this.fetchDriver(this.driverId);
+    console.log(this.isDelayed(this.data));
   },
   beforeDestroy() {
     this.stopAutoRefresh();
@@ -783,7 +800,6 @@ export default {
           this.loading = false;
           if (response.data.data) {
             this.driver = response.data.data;
-            console.log(response.data.data, this.data);
           } else if (response.data.message) {
             this.$root.Notification.error(response.data.message);
           }
@@ -993,7 +1009,7 @@ export default {
           method: "get",
           params: {
             fields:
-              "status,deliveryStarted,ETAValue,remainingMinutes,updatedAt,expectedDeliveryTime,deliveryDate,deliveredAt", // Only request needed fields
+              "status,deliveryStarted,ETAValue,ETADelay,startingDelay,remainingMinutes,updatedAt,expectedDeliveryTime,deliveryDate,deliveredAt", // Only request needed fields
           },
         });
 
@@ -1031,6 +1047,9 @@ export default {
           this.data.deliveryStarted = newData.deliveryStarted;
           this.data.driver.isBlink = newData.driver?.isBlink || false;
           this.data.ETAValue = newData.ETAValue;
+          this.data.ETADelay = newData.ETADelay;
+          this.data.startingDelay = newData.startingDelay;
+          this.data.blinkingDate = newData.blinkingDate;
           this.data.remainingMinutes = newData.remainingMinutes;
           this.data.updatedAt = newData.updatedAt;
           this.data.expectedDeliveryTime = newData.expectedDeliveryTime;

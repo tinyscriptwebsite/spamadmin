@@ -18,6 +18,56 @@ export const calculateLateTime = (minute) => {
   return result.trim();
 };
 
+export const isDelayed = (order) => {
+  if (order?.startingDelay + order?.ETADelay > 0) {
+    if (order.status.includes("DELIVERED") || order.status.includes("PROGRESS"))
+      return true;
+  } else if (
+    order?.status?.includes("PENDING") ||
+    order?.status === "RESCHEDULED"
+  ) {
+    if (order?.driver?.blinkingDate) {
+      const diffMs =
+        new Date().getTime() - new Date(order.driver.blinkingDate).getTime();
+      if (diffMs <= 0 || diffMs === 0) return false;
+      return true;
+    }
+    return false;
+  }
+  return false;
+};
+
+export const formatDelay = (item, items) => {
+  if (!item) return "";
+  console.log(item);
+  if (item.startingDelay + item.ETADelay > 0) {
+    if (item.status.includes("DELIVERED") || item.status.includes("PROGRESS")) {
+      return calculateLateTime(item.ETADelay + item.startingDelay);
+    }
+  } else if (item.status.includes("PENDING") || item.status === "RESCHEDULED") {
+    const inProgress = items.find((order) => order.status.includes("PROGRESS"));
+    console.log(inProgress);
+    if (inProgress) {
+      return calculateLateTime(
+        inProgress?.ETADelay + inProgress?.startingDelay
+      );
+    } else if (item?.driver?.blinkingDate) {
+      const diffMs =
+        new Date().getTime() - new Date(item?.driver?.blinkingDate).getTime();
+      if (diffMs <= 0) return "";
+      const totalMinutes = Math.floor(diffMs / 60000);
+      const hours = Math.floor(totalMinutes / 60);
+      const minutes = totalMinutes % 60;
+      let result = "";
+      if (hours > 0) result += `${hours} hr `;
+      if (minutes > 0) result += `${minutes} min`;
+      return result.trim();
+    }
+    return "";
+  }
+  return ""; // fallback
+};
+
 export const redColor = "#FF0000";
 export const blueColor = "#0000ff";
 export const greenColor = "#008000";
@@ -815,21 +865,6 @@ export const calculateDelayInMinutes = (order) => {
 
   // Return delay in minutes
   return Math.floor(diffMs / 60000);
-};
-
-export const formatDelay = (order) => {
-  const delayMinutes = calculateDelayInMinutes(order);
-
-  if (delayMinutes <= 0) return "0 min";
-
-  const hours = Math.floor(delayMinutes / 60);
-  const minutes = delayMinutes % 60;
-
-  let result = "";
-  if (hours > 0) result += `${hours} hr `;
-  if (minutes > 0 || hours === 0) result += `${minutes} min`;
-
-  return result.trim();
 };
 
 // Utility function to convert local date range to UTC for backend filtering

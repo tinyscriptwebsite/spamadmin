@@ -41,9 +41,7 @@
             @page-count="pageCount = $event"
           >
             <template #[`item.status`]="{ item }">
-              <span
-                class="badge badge-purple-1"
-              >
+              <span class="badge badge-purple-1">
                 {{ item.status.replaceAll("_", " ") }}
               </span>
             </template>
@@ -120,7 +118,7 @@
             <template #[`item.confirm`]="{ item }">
               <div>
                 <reschedule-order
-                  @update="afterEditOrder"
+                  @update="getData"
                   :id="item?._id"
                   :orderData="item"
                   @rescheduleDate="onRescheduleDate"
@@ -164,15 +162,7 @@
 
 <script>
 import moment from "moment";
-import { EOrderStatus } from "~/utils/tyeps";
-import {
-  calculateGrowth,
-  filterByStatuse,
-  formatWeight,
-  groupArrayByDate,
-  growthColor,
-  productName,
-} from "~/utils/utils";
+import { formatWeight } from "~/utils/utils";
 
 export default {
   layout: "dashboard",

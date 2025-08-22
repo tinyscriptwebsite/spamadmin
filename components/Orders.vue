@@ -144,8 +144,8 @@
               " " +
               (item?.status.includes("ROLL_OVER") ? "(Late Deliveries)" : "")
             }}
-            <span v-if="isDelayed(item) && formatDelay(item)">
-              (Late by {{ formatDelay(item) }})
+            <span v-if="isDelayed(item) && formatDelay(item, items)">
+              (Late by {{ formatDelay(item, items) }})
             </span>
           </p>
           <p class="pd-text-1">{{ item.address }}</p>
@@ -181,7 +181,13 @@
   </div>
 </template>
 <script>
-import { formatTime, getPriority, calculateLateTime } from "~/utils/utils";
+import {
+  formatTime,
+  getPriority,
+  calculateLateTime,
+  isDelayed,
+  formatDelay,
+} from "~/utils/utils";
 
 export default {
   props: {
@@ -206,6 +212,8 @@ export default {
     return {
       formatTime,
       calculateLateTime,
+      formatDelay,
+      isDelayed,
       loading: false,
       items: [],
     };
@@ -214,59 +222,6 @@ export default {
     this.getData();
   },
   methods: {
-    isDelayed(order) {
-      return (
-        order.status === "IN_PROGRESS_DELAY" ||
-        order.status === "DELIVERED_DELAYED" ||
-        order.ETADelay > 0 ||
-        new Date(order.driver.blinkingDate).getTime() + 5 * 60 * 1000 <
-          new Date().getTime()
-      );
-    },
-    formatDelay(item) {
-      if (!item) return "";
-      else if (
-        (item.status === "DELIVERED_DELAYED" || item.ETADelay > 0) &&
-        item.deliveredAt &&
-        item.expectedDeliveryTime
-      ) {
-        const diffMs =
-          new Date(item.deliveredAt) - new Date(item.expectedDeliveryTime);
-        if (diffMs <= 0) return "0 min";
-
-        const totalMinutes = Math.floor(diffMs / 60000);
-        const hours = Math.floor(totalMinutes / 60);
-        const minutes = totalMinutes % 60;
-
-        let result = "";
-        if (hours > 0) result += `${hours} hr `;
-        if (minutes > 0) result += `${minutes} min`;
-        return result.trim();
-      } else if (item.status === "IN_PROGRESS_DELAY" || item.ETADelay) {
-        return this.calculateLateTime(item.ETADelay) + " min";
-      } else if (
-        item.status.includes("PENDING") ||
-        item.status === "RESCHEDULED"
-      ) {
-        if (item?.driver?.blinkingDate) {
-          const diffMs =
-            new Date().getTime() -
-            new Date(item.driver.blinkingDate).getTime() +
-            5 * 60 * 1000;
-          if (diffMs <= 0) return "";
-          const totalMinutes = Math.floor(diffMs / 60000);
-          const hours = Math.floor(totalMinutes / 60);
-          const minutes = totalMinutes % 60;
-          let result = "";
-          if (hours > 0) result += `${hours} hr `;
-          if (minutes > 0) result += `${minutes} min`;
-          return result.trim();
-        }
-        return "";
-      }
-
-      return ""; // fallback
-    },
     onChatClick(item) {
       this.$emit("open-chat", item);
     },

@@ -191,9 +191,9 @@
               </td>
               <td
                 class="fw-medium text-no-wrap"
-                v-if="isDelayed(item) && formatDelay(item)"
+                v-if="isDelayed(item) && formatDelay(item, orders)"
               >
-                {{ isDelayed(item) && formatDelay(item) }}
+                {{ isDelayed(item) && formatDelay(item, orders) }}
               </td>
               <td class="fw-medium text-no-wrap" v-else>-</td>
               <td class="fw-medium text-no-wrap">{{ item.destination }}</td>
@@ -279,11 +279,13 @@ import {
 } from "@mdi/js";
 import {
   CustomMarker,
+  formatDelay,
   formatTime,
   getMarkerIconByStatus,
   getPriority,
   getStatusColor,
   iconSelector,
+  isDelayed,
   redColor,
 } from "~/utils/utils";
 import OrderInformation from "./OrderInformation.vue";
@@ -345,6 +347,8 @@ export default {
     return {
       mdiClose,
       formatTime,
+      formatDelay,
+      isDelayed,
       intialLoad: true,
       showMarkerInfoInDialog: undefined,
       dialogData: undefined,
@@ -600,40 +604,6 @@ export default {
     },
   },
   methods: {
-    isDelayed(order) {
-      return (
-        order.status === "IN_PROGRESS_DELAY" ||
-        order.status === "DELIVERED_DELAYED"
-      );
-    },
-    formatDelay(item) {
-      if (!item) return "";
-
-      if (
-        item.status === "DELIVERED_DELAYED" &&
-        item.deliveredAt &&
-        item.expectedDeliveryTime
-      ) {
-        const diffMs =
-          new Date(item.deliveredAt) - new Date(item.expectedDeliveryTime);
-        if (diffMs <= 0) return "0 min";
-
-        const totalMinutes = Math.floor(diffMs / 60000);
-        const hours = Math.floor(totalMinutes / 60);
-        const minutes = totalMinutes % 60;
-
-        let result = "";
-        if (hours > 0) result += `${hours} hr `;
-        if (minutes > 0) result += `${minutes} min`;
-        return result.trim();
-      }
-
-      if (item.status === "IN_PROGRESS_DELAY" && item.ETADelay) {
-        return item.ETADelay + " min";
-      }
-
-      return ""; // fallback
-    },
     // Method to properly close dialog and clean up routes
     closeDialog() {
       // Reset the showing route state for all items
@@ -732,7 +702,6 @@ export default {
           // Store the marker reference on the item
           this.$set(item, "_originMarker", originMarker);
         } else {
-         
         }
 
         // Check if we have driver point history
@@ -755,18 +724,20 @@ export default {
           // Add walking paths for better visualization
           const firstPoint = driverPoints[0];
           const lastPoint = driverPoints[driverPoints.length - 1];
-          
+
           // Walking path from origin to first driver point (if they're different)
-          const distanceFromOrigin = google.maps.geometry.spherical.computeDistanceBetween(
-            new google.maps.LatLng(origin.lat, origin.lng),
-            new google.maps.LatLng(firstPoint.lat, firstPoint.lng)
-          );
-          
-          if (distanceFromOrigin > 10) { // Only show if distance is more than 10 meters
+          const distanceFromOrigin =
+            google.maps.geometry.spherical.computeDistanceBetween(
+              new google.maps.LatLng(origin.lat, origin.lng),
+              new google.maps.LatLng(firstPoint.lat, firstPoint.lng)
+            );
+
+          if (distanceFromOrigin > 10) {
+            // Only show if distance is more than 10 meters
             const originWalkPath = new google.maps.Polyline({
               path: [
                 { lat: origin.lat, lng: origin.lng },
-                { lat: firstPoint.lat, lng: firstPoint.lng }
+                { lat: firstPoint.lat, lng: firstPoint.lng },
               ],
               geodesic: true,
               strokeOpacity: 0,
@@ -793,16 +764,18 @@ export default {
           }
 
           // Walking path from last driver point to destination (if they're different)
-          const distanceToDest = google.maps.geometry.spherical.computeDistanceBetween(
-            new google.maps.LatLng(lastPoint.lat, lastPoint.lng),
-            new google.maps.LatLng(destination.lat, destination.lng)
-          );
-          
-          if (distanceToDest > 10) { // Only show if distance is more than 10 meters
+          const distanceToDest =
+            google.maps.geometry.spherical.computeDistanceBetween(
+              new google.maps.LatLng(lastPoint.lat, lastPoint.lng),
+              new google.maps.LatLng(destination.lat, destination.lng)
+            );
+
+          if (distanceToDest > 10) {
+            // Only show if distance is more than 10 meters
             const destWalkPath = new google.maps.Polyline({
               path: [
                 { lat: lastPoint.lat, lng: lastPoint.lng },
-                { lat: destination.lat, lng: destination.lng }
+                { lat: destination.lat, lng: destination.lng },
               ],
               geodesic: true,
               strokeOpacity: 0,
@@ -877,19 +850,22 @@ export default {
           const route = response.routes[0];
           if (route && route.overview_path && route.overview_path.length > 0) {
             const firstPoint = route.overview_path[0];
-            const lastPoint = route.overview_path[route.overview_path.length - 1];
-            
+            const lastPoint =
+              route.overview_path[route.overview_path.length - 1];
+
             // Walking path from origin to first route point (if they're different)
-            const distanceFromOrigin = google.maps.geometry.spherical.computeDistanceBetween(
-              new google.maps.LatLng(origin.lat, origin.lng),
-              firstPoint
-            );
-            
-            if (distanceFromOrigin > 10) { // Only show if distance is more than 10 meters
+            const distanceFromOrigin =
+              google.maps.geometry.spherical.computeDistanceBetween(
+                new google.maps.LatLng(origin.lat, origin.lng),
+                firstPoint
+              );
+
+            if (distanceFromOrigin > 10) {
+              // Only show if distance is more than 10 meters
               const originWalkPath = new google.maps.Polyline({
                 path: [
                   { lat: origin.lat, lng: origin.lng },
-                  { lat: firstPoint.lat(), lng: firstPoint.lng() }
+                  { lat: firstPoint.lat(), lng: firstPoint.lng() },
                 ],
                 geodesic: true,
                 strokeOpacity: 0,
@@ -916,16 +892,18 @@ export default {
             }
 
             // Walking path from last route point to destination (if they're different)
-            const distanceToDest = google.maps.geometry.spherical.computeDistanceBetween(
-              lastPoint,
-              new google.maps.LatLng(destination.lat, destination.lng)
-            );
-            
-            if (distanceToDest > 10) { // Only show if distance is more than 10 meters
+            const distanceToDest =
+              google.maps.geometry.spherical.computeDistanceBetween(
+                lastPoint,
+                new google.maps.LatLng(destination.lat, destination.lng)
+              );
+
+            if (distanceToDest > 10) {
+              // Only show if distance is more than 10 meters
               const destWalkPath = new google.maps.Polyline({
                 path: [
                   { lat: lastPoint.lat(), lng: lastPoint.lng() },
-                  { lat: destination.lat, lng: destination.lng }
+                  { lat: destination.lat, lng: destination.lng },
                 ],
                 geodesic: true,
                 strokeOpacity: 0,
