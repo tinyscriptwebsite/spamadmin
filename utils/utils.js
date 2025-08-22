@@ -27,12 +27,13 @@ export const isDelayed = (order) => {
     order?.status === "RESCHEDULED"
   ) {
     if (order?.driver?.blinkingDate) {
-      const diffMs =
-        new Date().getTime() - new Date(order.driver.blinkingDate).getTime();
-      if (diffMs <= 0 || diffMs === 0) return false;
+      const diffInMinutes = Math.floor(
+        (new Date().getTime() - new Date(order.driver.blinkingDate).getTime()) /
+          60000
+      );
+      if (diffInMinutes <= 0 || diffInMinutes === 0) return false;
       return true;
     }
-    return false;
   }
   return false;
 };
@@ -42,15 +43,16 @@ export const formatDelay = (item, items) => {
   console.log(item);
   if (item.startingDelay + item.ETADelay > 0) {
     if (item.status.includes("DELIVERED") || item.status.includes("PROGRESS")) {
-      return calculateLateTime(item.ETADelay + item.startingDelay);
+      return calculateLateTime(item.ETADelay);
     }
   } else if (item.status.includes("PENDING") || item.status === "RESCHEDULED") {
-    const inProgress = items.find((order) => order.status.includes("PROGRESS"));
-    console.log(inProgress);
+    const inProgress = items.find(
+      (order) =>
+        order.status.includes("PROGRESS") &&
+        order.driver._id === item.driver._id
+    );
     if (inProgress) {
-      return calculateLateTime(
-        inProgress?.ETADelay + inProgress?.startingDelay
-      );
+      return calculateLateTime(inProgress?.ETADelay);
     } else if (item?.driver?.blinkingDate) {
       const diffMs =
         new Date().getTime() - new Date(item?.driver?.blinkingDate).getTime();

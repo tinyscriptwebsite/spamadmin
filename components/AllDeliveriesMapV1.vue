@@ -191,9 +191,9 @@
               </td>
               <td
                 class="fw-medium text-no-wrap"
-                v-if="isDelayed(item) && formatDelay(item, orders)"
+                v-if="isDelayed(item)"
               >
-                {{ isDelayed(item) && formatDelay(item, orders) }}
+                {{ formatDelay(item, orders) }}
               </td>
               <td class="fw-medium text-no-wrap" v-else>-</td>
               <td class="fw-medium text-no-wrap">{{ item.destination }}</td>

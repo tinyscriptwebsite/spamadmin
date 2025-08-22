@@ -418,10 +418,7 @@
                         ? formatTime(data.createdAt, "MM/DD/YYYY, hh:mm A")
                         : "-"
                       : data?.deliveryStarted
-                      ? formatTime(
-                          data.deliveryStarted,
-                          "MM/DD/YYYY, hh:mm A"
-                        ) 
+                      ? formatTime(data.deliveryStarted, "MM/DD/YYYY, hh:mm A")
                       : "-"
                   }}
                 </p>
@@ -469,52 +466,40 @@
                 <p class="timeline-text-1">
                   <span
                     v-if="
-                      data?.status.includes('PROGRESS') &&
+                      data.status.includes('PROGRESS') &&
                       lastRemainingMinutes !== undefined
                     "
                     style="font-weight: 700"
                   >
                     {{ formatTimeRemaining(lastRemainingMinutes) }} remaining
                     {{
-                      data.ETADelay + data.startingDelay > 0
-                        ? "(Late by " +
-                          calculateLateTime(
-                            data.ETADelay + data.startingDelay
-                          ) +
-                          ")"
+                      isDelayed(data) && data.ETADelay > 0
+                        ? "(Late by " + calculateLateTime(data.ETADelay) + ")"
                         : ""
                     }}
                   </span>
                   <span
                     v-else-if="
-                      data?.status.includes('DELIVERED') &&
-                      data?.deliveredAt &&
-                      data.deliveryStarted
+                      isDelayed(data) && data.status.includes('DELIVERED')
                     "
                     style="font-weight: 700"
                   >
                     Delivered in {{ calculateDeliveryTime(data) }}
                     {{
                       data.ETADelay
-                        ? "(Late by " +
-                          calculateLateTime(
-                            data.ETADelay + data.startingDelay
-                          ) +
-                          ")"
+                        ? "(Late by " + calculateLateTime(data.ETADelay) + ")"
                         : ""
                     }}
                   </span>
-                  <span v-else-if="isDelayed(data)" style="font-weight: 700">
-                    {{
-                      data.ETADelay
-                        ? "(Late by " +
-                          calculateLateTime(
-                            data.ETADelay + data.startingDelay
-                          ) +
-                          ")"
-                        : ""
-                    }}
-                  </span>
+                  <!-- <span
+                    v-else-if="
+                      (isDelayed(data) && data.status.includes('PENDING')) ||
+                      data.status.includes('RESCHEDULE')
+                    "
+                    style="font-weight: 700"
+                  >
+                    {{ formatDelay(data, otherOrders) }}
+                  </span> -->
                 </p>
               </div>
             </div>
@@ -762,7 +747,6 @@ export default {
       }
     },
     driverId(newVal) {
-      console.log(newVal);
       this.fetchDriver(newVal);
     },
     id(newVal) {
@@ -784,7 +768,6 @@ export default {
       this.drawer = true;
     }
     this.fetchDriver(this.driverId);
-    console.log(this.isDelayed(this.data));
   },
   beforeDestroy() {
     this.stopAutoRefresh();
@@ -901,7 +884,6 @@ export default {
       if (!driver) return;
 
       this.resetState();
-      console.log(driver);
       if (driver.activeDriverOrder?._id) {
         this.order = driver.activeDriverOrder._id;
         this.getData();
@@ -938,6 +920,7 @@ export default {
               _id: order.driver._id,
               bearing: order.driver.bearing,
               isBlink: order.driver?.isBlink || false,
+              blinkingDate: order.driver?.blinkingDate,
             },
           });
         }
@@ -1049,7 +1032,7 @@ export default {
           this.data.ETAValue = newData.ETAValue;
           this.data.ETADelay = newData.ETADelay;
           this.data.startingDelay = newData.startingDelay;
-          this.data.blinkingDate = newData.blinkingDate;
+          this.data.driver.blinkingDate = newData?.driver?.blinkingDate;
           this.data.remainingMinutes = newData.remainingMinutes;
           this.data.updatedAt = newData.updatedAt;
           this.data.expectedDeliveryTime = newData.expectedDeliveryTime;

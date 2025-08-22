@@ -144,7 +144,7 @@
               " " +
               (item?.status.includes("ROLL_OVER") ? "(Late Deliveries)" : "")
             }}
-            <span v-if="isDelayed(item) && formatDelay(item, items)">
+            <span v-if="isDelayed(item)">
               (Late by {{ formatDelay(item, items) }})
             </span>
           </p>
@@ -268,6 +268,7 @@ export default {
               ...RescheduleRequestOrders,
               ...deliveredAndCancelledOrders,
             ];
+            
             this.$emit("update", this.items);
           } else if (response.data.message)
             this.$root.Notification.error(response.data.message);

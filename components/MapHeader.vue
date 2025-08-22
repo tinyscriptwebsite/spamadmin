@@ -72,11 +72,8 @@
                   <td class="fw-medium text-no-wrap">
                     {{ formatTime(item.expectedDeliveryTime) }}
                   </td>
-                  <td
-                    class="fw-medium text-no-wrap"
-                    v-if="isDelayed(item) && formatDelay(item, orders)"
-                  >
-                    {{ isDelayed(item) && formatDelay(item, orders) }}
+                  <td class="fw-medium text-no-wrap" v-if="isDelayed(item)">
+                    {{ formatDelay(item, orders) }}
                   </td>
                   <td class="fw-medium text-no-wrap" v-else>-</td>
                   <!-- <td class="fw-medium text-no-wrap">{{ item.address }}</td> -->

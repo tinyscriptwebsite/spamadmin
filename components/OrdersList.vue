@@ -414,12 +414,8 @@
                       }}
                       remaining)
                       {{
-                        item.ETADelay + item.startingDelay > 0
-                          ? "(Late by " +
-                            calculateLateTime(
-                              item.ETADelay + item.startingDelay
-                            ) +
-                            ")"
+                        item.ETADelay > 0
+                          ? "(Late by " + calculateLateTime(item.ETADelay) + ")"
                           : ""
                       }}
                     </span>
@@ -439,11 +435,9 @@
                   <p class="timeline-text-1">
                     Delivered in {{ calculateDeliveryTime(item) || "-" }}
                     {{
-                      item.ETADelay + item.startingDelay > 0
+                      item.ETADelay > 0
                         ? "(Late by " +
-                          calculateLateTime(
-                            item.ETADelay + item.startingDelay
-                          ) +
+                          calculateLateTime(item.ETADelay) +
                           ")"
                         : ""
                     }}
