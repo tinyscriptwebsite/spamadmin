@@ -72,6 +72,7 @@
 </template>
 
 <script>
+import moment from 'moment';
 import VueApexCharts from 'vue-apexcharts';
 import { getDateRange } from '~/utils/utils';
 

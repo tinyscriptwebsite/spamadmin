@@ -16,6 +16,8 @@
 </template>
 
 <script>
+import moment from 'moment';
+
 const daysOfWeek = [
   "Sunday",
   "Monday",

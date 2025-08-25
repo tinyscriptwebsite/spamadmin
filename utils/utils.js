@@ -40,7 +40,6 @@ export const isDelayed = (order) => {
 
 export const formatDelay = (item, items) => {
   if (!item) return "";
-  console.log(item);
   if (item.startingDelay + item.ETADelay > 0) {
     if (item.status.includes("DELIVERED") || item.status.includes("PROGRESS")) {
       return calculateLateTime(item.ETADelay);

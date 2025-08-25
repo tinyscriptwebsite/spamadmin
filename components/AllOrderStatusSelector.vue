@@ -30,8 +30,8 @@ export default {
           value: "IN_PROGRESS_DELAY",
         },
         {
-          name: "In-progress Roll-over",
-          value: "IN_PROGRESS_ROLL_OVER",
+          name: "In-progress Reschedule",
+          value: "IN_PROGRESS_RESCHEDULE",
         },
         {
           name: "Pending Order",
@@ -62,8 +62,12 @@ export default {
           value: "DELIVERED_DELAYED",
         },
         {
-          name: "Delivered Roll-over",
-          value: "DELIVERED_ROLL_OVER",
+          name: "Delivered Collection",
+          value: "DELIVERED_COLLECTION",
+        },
+        {
+          name: "Delivered Reschedule",
+          value: "DELIVERED_RESCHEDULE",
         },
         {
           name: "Cancelled by Driver",
