@@ -52,11 +52,6 @@
               {{ new Date(data?.updatedAt).toTimeString() }}</v-card-subtitle
             >
           </div>
-          <driver-license
-            :driver="$route.params.id"
-            :currentFrontSide="driverLicenseFront"
-            :currentBackSide="driverLicenseBack"
-          />
         </div>
 
         <div class="col-md-12">
@@ -93,21 +88,6 @@
               type="text"
               class="form-control shadow-none"
               placeholder="Enter full name"
-            />
-          </div>
-        </div>
-        <div class="col-md-6">
-          <div class="form-group">
-            <label class="fw-medium opacity-50 mb-1" for=""
-              >Date of Birth</label
-            >
-            <input
-              required
-              v-model="body.dob"
-              type="text"
-              class="form-control shadow-none"
-              placeholder="DD/MM/YYYY"
-              id="dob1"
             />
           </div>
         </div>
@@ -164,19 +144,6 @@
                 }
               "
               @updateT="afterUpdateT"
-            />
-          </div>
-        </div>
-        <div class="col-md-12">
-          <div class="form-group">
-            <label class="fw-medium opacity-50 mb-1" for=""
-              >Driver License Number</label
-            >
-            <input
-              v-model="body.driverLicenseNumber"
-              type="text"
-              class="form-control shadow-none"
-              placeholder="Enter your Driver License Number"
             />
           </div>
         </div>
@@ -528,7 +495,9 @@
                       ? 'Invalid time format (must be 00:00 to 23:59)'
                       : ''
                   "
-                  @input="validateTime(thursdayPayload.start, 'Thursday', 'start')"
+                  @input="
+                    validateTime(thursdayPayload.start, 'Thursday', 'start')
+                  "
                 ></v-text-field>
               </template>
               <v-time-picker
@@ -794,7 +763,9 @@
                       ? 'Invalid time format (must be 00:00 to 23:59)'
                       : ''
                   "
-                  @input="validateTime(tuesdayPayload.start, 'Tuesday', 'start')"
+                  @input="
+                    validateTime(tuesdayPayload.start, 'Tuesday', 'start')
+                  "
                 ></v-text-field>
               </template>
               <v-time-picker
@@ -884,7 +855,9 @@
                       ? 'Invalid time format (must be 00:00 to 23:59)'
                       : ''
                   "
-                  @input="validateTime(wednesdayPayload.start, 'Wednesday', 'start')"
+                  @input="
+                    validateTime(wednesdayPayload.start, 'Wednesday', 'start')
+                  "
                 ></v-text-field>
               </template>
               <v-time-picker
@@ -925,7 +898,9 @@
                       ? 'End time must be after start time (cross-midnight not allowed)'
                       : ''
                   "
-                  @input="validateTime(wednesdayPayload.end, 'Wednesday', 'end')"
+                  @input="
+                    validateTime(wednesdayPayload.end, 'Wednesday', 'end')
+                  "
                   placeholder="Please select"
                   persistent-placeholder
                   v-bind="attrs"
@@ -976,7 +951,9 @@
                       ? 'Invalid time format (must be 00:00 to 23:59)'
                       : ''
                   "
-                  @input="validateTime(saturdayPayload.start, 'Saturday', 'start')"
+                  @input="
+                    validateTime(saturdayPayload.start, 'Saturday', 'start')
+                  "
                 ></v-text-field>
               </template>
               <v-time-picker
@@ -1315,7 +1292,7 @@ export default {
       if (typeof timeString !== "string") {
         throw new Error("Input must be a string");
       }
-      
+
       // Convert local time to UTC
       const utcTimeString = this.convertLocalTimeToUTC(timeString);
       const numericTime = parseInt(utcTimeString.replace(":", ""), 10);
@@ -1324,20 +1301,22 @@ export default {
 
     convertLocalTimeToUTC(timeString) {
       if (!timeString) return timeString;
-      
+
       // Create a date object for today with the local time
       const today = new Date();
       const [hours, minutes] = timeString.split(":").map(Number);
-      
+
       // Set the local time
       today.setHours(hours, minutes, 0, 0);
-      
+
       // Convert to UTC
       const utcHours = today.getUTCHours();
       const utcMinutes = today.getUTCMinutes();
-      
+
       // Format as HH:MM
-      return `${utcHours.toString().padStart(2, '0')}:${utcMinutes.toString().padStart(2, '0')}`;
+      return `${utcHours.toString().padStart(2, "0")}:${utcMinutes
+        .toString()
+        .padStart(2, "0")}`;
     },
     convertNumberToTimeString(numericTime) {
       if (
@@ -1376,10 +1355,10 @@ export default {
       }
 
       // For end time, check if it's less than start time (cross-midnight not allowed)
-      if (field === 'end') {
-        const startTime = this.getTimeInMinutes(dayName, 'start');
+      if (field === "end") {
+        const startTime = this.getTimeInMinutes(dayName, "start");
         const endTime = hours * 60 + minutes;
-        
+
         if (endTime <= startTime) {
           const errorKey = `${dayName}_${field}`;
           this.$set(this.timeValidationErrors, errorKey, true);
@@ -1397,19 +1376,34 @@ export default {
 
     getTimeInMinutes(dayName, field) {
       let payload;
-      switch(dayName) {
-        case 'Sunday': payload = this.sundayPayload; break;
-        case 'Monday': payload = this.mondayPayload; break;
-        case 'Tuesday': payload = this.tuesdayPayload; break;
-        case 'Wednesday': payload = this.wednesdayPayload; break;
-        case 'Thursday': payload = this.thursdayPayload; break;
-        case 'Friday': payload = this.fridayPayload; break;
-        case 'Saturday': payload = this.saturdayPayload; break;
-        default: return 0;
+      switch (dayName) {
+        case "Sunday":
+          payload = this.sundayPayload;
+          break;
+        case "Monday":
+          payload = this.mondayPayload;
+          break;
+        case "Tuesday":
+          payload = this.tuesdayPayload;
+          break;
+        case "Wednesday":
+          payload = this.wednesdayPayload;
+          break;
+        case "Thursday":
+          payload = this.thursdayPayload;
+          break;
+        case "Friday":
+          payload = this.fridayPayload;
+          break;
+        case "Saturday":
+          payload = this.saturdayPayload;
+          break;
+        default:
+          return 0;
       }
-      
+
       if (!payload[field]) return 0;
-      const [hours, minutes] = payload[field].split(':').map(Number);
+      const [hours, minutes] = payload[field].split(":").map(Number);
       return hours * 60 + minutes;
     },
 
