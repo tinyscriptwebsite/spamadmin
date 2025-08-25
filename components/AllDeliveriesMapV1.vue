@@ -189,10 +189,7 @@
               <td class="fw-medium text-no-wrap">
                 {{ formatTime(item.expectedDeliveryTime) }}
               </td>
-              <td
-                class="fw-medium text-no-wrap"
-                v-if="isDelayed(item)"
-              >
+              <td class="fw-medium text-no-wrap" v-if="isDelayed(item)">
                 {{ formatDelay(item, orders) }}
               </td>
               <td class="fw-medium text-no-wrap" v-else>-</td>
@@ -371,7 +368,7 @@ export default {
       interval: null,
       total: undefined,
       directionsService: undefined,
-      activeInfoWindow: null,
+      activeInfoWindows: [], // Array to track multiple open info windows
       markers: new Map(),
       directions: new Map(),
       previewsDirections: new Map(),
@@ -1002,17 +999,74 @@ export default {
         google.maps.event.removeListener(this._mapClickListener);
       }
 
-      // Add a new map click listener
-      this._mapClickListener = google.maps.event.addListener(
-        this.map,
-        "click",
-        () => {
-          if (this.activeInfoWindow) {
-            this.activeInfoWindow.close();
-            this.activeInfoWindow = null;
+              // Add a map click listener for debugging to understand what's happening
+        this._mapClickListener = google.maps.event.addListener(
+          this.map,
+          "click",
+          (e) => {
+            console.log("Map clicked at:", e.latLng);
+            console.log("Active info windows count:", this.activeInfoWindows.length);
+            // Don't close info windows on map click - let them stay open
+            // Info windows will only close when their specific close button is clicked
+          }
+        );
+    },
+
+    // Method to close all open info windows
+    closeAllInfoWindows() {
+      this.activeInfoWindows.forEach(infoWindow => {
+        if (infoWindow && infoWindow.close) {
+          infoWindow.close();
+        }
+      });
+      this.activeInfoWindows = [];
+    },
+
+    // Method to add an info window to the active list
+    addActiveInfoWindow(infoWindow) {
+      if (!this.activeInfoWindows.includes(infoWindow)) {
+        // Optional: Limit the number of open info windows (e.g., max 5)
+        const maxInfoWindows = 5;
+        if (this.activeInfoWindows.length >= maxInfoWindows) {
+          // Close the oldest info window
+          const oldestInfoWindow = this.activeInfoWindows.shift();
+          if (oldestInfoWindow && oldestInfoWindow.close) {
+            oldestInfoWindow.close();
           }
         }
-      );
+        
+        this.activeInfoWindows.push(infoWindow);
+        // Add close event listener
+        this.addInfoWindowCloseListener(infoWindow);
+      }
+    },
+
+    // Method to remove an info window from the active list
+    removeActiveInfoWindow(infoWindow) {
+      const index = this.activeInfoWindows.indexOf(infoWindow);
+      if (index > -1) {
+        this.activeInfoWindows.splice(index, 1);
+      }
+    },
+
+    // Method to add close event listener to an info window
+    addInfoWindowCloseListener(infoWindow) {
+      google.maps.event.addListener(infoWindow, 'closeclick', () => {
+        this.removeActiveInfoWindow(infoWindow);
+      });
+    },
+
+    // Method to get count of open info windows (for debugging)
+    getOpenInfoWindowsCount() {
+      return this.activeInfoWindows.length;
+    },
+
+    // Method to log open info windows (for debugging)
+    logOpenInfoWindows() {
+      console.log(`Currently open info windows: ${this.activeInfoWindows.length}`);
+      this.activeInfoWindows.forEach((infoWindow, index) => {
+        console.log(`Info window ${index + 1}:`, infoWindow);
+      });
     },
 
     // Remove the duplicate beforeDestroy method since it's already defined above
@@ -1492,8 +1546,8 @@ export default {
       // Reset bounds
       this.bounds = new google.maps.LatLngBounds();
 
-      // Reset active info window
-      this.activeInfoWindow = null;
+      // Reset active info windows
+      this.closeAllInfoWindows();
 
       // Force re-render of points component - this will trigger orders-point to refetch data
       this.receivePoints = false;
@@ -1535,7 +1589,7 @@ export default {
             item.driver.lng
           );
           const icon = iconSelector(item.order?.status, item.driver.bearing);
-          const newContent = this.createInfoWindow(
+          const { infoContent: newContent, uniqueId } = this.createInfoWindow(
             item.driver,
             item.total,
             item.order
@@ -1591,6 +1645,12 @@ export default {
                 markerInfo.marker.setMap(null);
               }
             }
+
+            // Add event listeners only once for each marker
+            this.addMarkerEventListeners(markerInfo, item, uniqueId);
+
+            // Check if info window should be automatically shown (remaining minutes < 7)
+            this.checkAndShowInfoWindow(markerInfo, item.order);
           } else {
             // Create new marker
             const marker = new google.maps.Marker({
@@ -1617,30 +1677,62 @@ export default {
               isOnline: item.driver.isOnline,
               driver: item.driver,
               type: "driver",
+              animationFrame: null,
+              startTime: null,
             };
 
-            // Add to markers map
-            this.markers.set(item.driver._id, markerInfo);
-
-            // Set up event listeners
-            marker.addListener("click", () => {
-              this.showDriverInfo(item.driver);
-            });
-
-            // Update visibility based on current settings
-            if (markerInfo.isOnline) {
-              if (this.showOnlineMarkers) {
-                markerInfo.marker.setMap(this.map);
-              }
-            } else {
-              if (this.showOfflineMarkers) {
-                markerInfo.marker.setMap(this.map);
-              }
-            }
-
-            // Set animation if needed
+            // Set animation if delayed
             if (isBlink) {
               this.startSmoothBlinking(markerInfo);
+            } else {
+              marker.setOpacity(1);
+              marker.setAnimation(null);
+            }
+
+            // Store in the map
+            this.markers.set(item.driver._id, markerInfo);
+          }
+
+          // Control initial visibility based on online/offline status and current settings
+          if (markerInfo.isOnline) {
+            // Online drivers should be visible if showOnlineMarkers is true
+            if (this.showOnlineMarkers) {
+              markerInfo.marker.setMap(this.map);
+            }
+          } else {
+            // Offline drivers should be visible if showOfflineMarkers is true
+            if (this.showOfflineMarkers) {
+              markerInfo.marker.setMap(this.map);
+            }
+          }
+
+          // Add event listeners only once for each marker
+          this.addMarkerEventListeners(markerInfo, item, uniqueId);
+
+          // Check if info window should be automatically shown (remaining minutes < 7)
+          this.checkAndShowInfoWindow(markerInfo, item.order);
+
+          // Handle route calculation for in-progress orders
+          if (item.order && item.order.lat && item.order.lng) {
+            const todayInProgress =
+              item.order.status.includes("PROGRESS") &&
+              new Date(item.order.updatedAt).getDate() ===
+                new Date(this.date?.end).getDate();
+            const exist = this.orders.find(
+              (order) => order.orderId === item.order.orderId
+            );
+            if (todayInProgress && exist) {
+              this.calculateAndDisplayRoute(
+                {
+                  lat: item.driver.lat,
+                  lng: item.driver.lng,
+                },
+                {
+                  lat: item.order.lat,
+                  lng: item.order.lng,
+                },
+                item.driver
+              );
             }
           }
         });
@@ -2082,6 +2174,12 @@ export default {
       let progressBarContent = "";
       let progressBarActivity = "";
       let content = "";
+      let shouldBlink = false;
+      let shouldAlwaysShow = false;
+      
+      // Generate unique ID for this info window
+      const uniqueId = `close-info-window-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
+
       if (order) {
         if (
           order?.status?.includes("PROGRESS") &&
@@ -2118,6 +2216,15 @@ export default {
                   100
                 )
               : 0;
+
+          // Check if remaining minutes is less than 7 minutes
+          if (remainingMinutes < 7 && remainingMinutes > 0) {
+            shouldAlwaysShow = true;
+            // Only blink if not delivered
+            if (!order.status.includes("DELIVERED")) {
+              shouldBlink = true;
+            }
+          }
         }
 
         if (
@@ -2162,8 +2269,9 @@ export default {
       ]);
 
       // Constructing infoContent
+      let blinkClass = shouldBlink ? "blinking-info-window" : "";
       let infoContent = `
-    <div class="map-popup" style="overflow: visible;">
+    <div class="map-popup ${blinkClass}" style="overflow: visible;">
       <div class="map-pop-header">
         <div class="map-pop-header-left">
           <div class="map-pop-dp-holder">
@@ -2183,25 +2291,28 @@ export default {
               ${driver?.isOnline ? "Online" : "Offline"}
             </span>
             <p class="map-pop-text-1">${driver?.fullName}</p>
-        <button id="close-info-window"
+        <button id="${uniqueId}"
   style="
     position: absolute;
-    top: -0.5rem;
-    right: -0.5rem;
-    width: 21px;
-    height: 21px;
-    background: white;
-    border: 1px solid #ccc;
+    top: 8px;
+    right: 8px;
+    width: 24px;
+    height: 24px;
+    background: #ffffff;
+    border: 1px solid #e0e0e0;
     border-radius: 50%;
-    font-size: 16px;
+    font-size: 14px;
     font-weight: bold;
     cursor: pointer;
-    z-index: 999;
-    line-height: 22px;
+    z-index: 1000;
+    line-height: 1;
     text-align: center;
-    box-shadow: 0 1px 4px rgba(0,0,0,0.3);
-    display: block;
-  ">✕</button>
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #666;
+    transition: all 0.2s ease;
+  ">×</button>
           </div>
         </div>`;
 
@@ -2219,10 +2330,10 @@ export default {
           }
         </div>`;
 
-      infoContent += `</div > `; // Close map-pop-header
+      infoContent += `</div> `; // Close map-pop-header
       if (order) {
         infoContent += `
-          <div div class="map-pop-body my-2" >
+          <div class="map-pop-body my-2" >
         <div class="order-status-bar d-flex justify-content-between">
           <p class="order-status-text-1">${content}</p>
           ${progressBarActivity}
@@ -2259,7 +2370,7 @@ export default {
       </div>
     </div >
   </div> `;
-      return infoContent;
+      return { infoContent, uniqueId };
     },
     createProgressBar(data) {
       let progressBarHTML = "";
@@ -2435,27 +2546,8 @@ export default {
           marker: end,
         });
 
-        // end.addListener("click", () => {
-        //   setTimeout(() => {
-        //     if (end.getMap()) {
-        //       const popupElement = document.querySelector(".gm-style-iw");
-        //       const backdropOpen = document.querySelector(".backdrop");
-        //       if (
-        //         !popupElement ||
-        //         (!popupElement.matches(":clicked") && !backdropOpen)
-        //       ) {
-        //         popupElement.style.overflow = "visible";
-        //         end.close();
-        //         this.activeInfoWindow = null;
-        //       }
-        //     }
-        //   }, 3000);
-        // });
-        google.maps.event.addListener(this.map, "click", () => {
-          if (this.activeInfoWindow) {
-            this.activeInfoWindow = null;
-          }
-        });
+        // Note: Map click listener removed as per user request
+        // Info windows will only close when their specific close button is clicked
 
         this.updatePointStatus(
           driver?.activeDriverOrder?._id,
@@ -2596,7 +2688,7 @@ export default {
             item.driver.lng
           );
           const icon = iconSelector(item.order?.status, item.driver.bearing);
-          const newContent = this.createInfoWindow(
+          const { infoContent: newContent, uniqueId } = this.createInfoWindow(
             item.driver,
             item.total,
             item.order
@@ -2652,6 +2744,12 @@ export default {
                 markerInfo.marker.setMap(null);
               }
             }
+
+            // Add event listeners only once for each marker
+            this.addMarkerEventListeners(markerInfo, item, uniqueId);
+
+            // Check if info window should be automatically shown (remaining minutes < 7)
+            this.checkAndShowInfoWindow(markerInfo, item.order);
           } else {
             // Create new marker
             const marker = new google.maps.Marker({
@@ -2708,7 +2806,10 @@ export default {
           }
 
           // Add event listeners only once for each marker
-          this.addMarkerEventListeners(markerInfo, item);
+          this.addMarkerEventListeners(markerInfo, item, uniqueId);
+
+          // Check if info window should be automatically shown (remaining minutes < 7)
+          this.checkAndShowInfoWindow(markerInfo, item.order);
 
           // Handle route calculation for in-progress orders
           if (item.order && item.order.lat && item.order.lng) {
@@ -2737,76 +2838,143 @@ export default {
       }
     },
 
+    // Method to check and automatically show info window for orders with less than 7 minutes remaining
+    checkAndShowInfoWindow(markerInfo, order) {
+      if (!order || !markerInfo) return;
+
+      // Check if order is in progress and has remaining minutes
+      if (
+        order.status.includes("PROGRESS") &&
+        order.deliveryStarted &&
+        order.ETAValue
+      ) {
+        let remainingMinutes = order.remainingMinutes;
+
+        // If remainingMinutes is invalid, use last known value
+        if (
+          remainingMinutes === null ||
+          remainingMinutes === undefined ||
+          remainingMinutes === 0 ||
+          isNaN(remainingMinutes)
+        ) {
+          remainingMinutes = this.lastRemainingMinutesMap[order.orderId] || 0;
+        }
+
+        // If remaining minutes is less than 7 and greater than 0, show info window
+        if (remainingMinutes < 7 && remainingMinutes > 0) {
+          // Check if this info window is already open
+          const isAlreadyOpen = this.activeInfoWindows.includes(markerInfo.infoWindow);
+          
+          if (!isAlreadyOpen) {
+            // Open the info window
+            markerInfo.infoWindow.open(this.map, markerInfo.marker);
+            this.addActiveInfoWindow(markerInfo.infoWindow);
+            markerInfo.infoWindow.openedByClick = false; // Mark as auto-opened
+          }
+        }
+      }
+    },
+
     // New method to add event listeners cleanly
-    addMarkerEventListeners(markerInfo, item) {
+    addMarkerEventListeners(markerInfo, item, uniqueId) {
       const marker = markerInfo.marker;
 
       // Click event for marker
       marker.addListener("click", () => {
-        // Close any currently open info window
-        if (this.activeInfoWindow) {
-          this.activeInfoWindow.close();
+        // Check if this info window is already open
+        const isAlreadyOpen = this.activeInfoWindows.includes(markerInfo.infoWindow);
+        
+        if (!isAlreadyOpen) {
+          // Open the clicked marker's info window (don't close others)
+          markerInfo.infoWindow.open(this.map, marker);
+          this.addActiveInfoWindow(markerInfo.infoWindow);
+          markerInfo.infoWindow.openedByClick = true;
         }
-
-        // Open the clicked marker's info window
-        markerInfo.infoWindow.open(this.map, marker);
-        this.activeInfoWindow = markerInfo.infoWindow;
-        this.activeInfoWindow.openedByClick = true;
       });
 
       // Info window ready event
       google.maps.event.addListener(markerInfo.infoWindow, "domready", () => {
-        const popupElement = document.querySelector(".gm-style-iw");
-        const viewOrder = document.getElementById("view-order");
-        const viewChat = document.getElementById("view-chat");
-        const closeBtn = document.getElementById("close-info-window");
+        // Small delay to ensure DOM is fully ready
+        setTimeout(() => {
+          const popupElement = document.querySelector(".gm-style-iw");
+          const popupContent = document.querySelector(".gm-style-iw-d");
+          if (popupContent) {
+            popupContent.style.padding = "0px";
+          }
+          const viewOrder = document.getElementById("view-order");
+          const viewChat = document.getElementById("view-chat");
+          const closeBtn = document.getElementById(uniqueId);
 
-        if (closeBtn) {
-          closeBtn.addEventListener("click", () => {
-            markerInfo.infoWindow.close();
-            this.activeInfoWindow = null;
-          });
-        }
-
-        if (viewOrder) {
-          viewOrder.addEventListener("click", () => {
-            const payload = {
-              driverChatId: item.driver._id,
-              orderId: item?.order?._id,
-              orderNumber: item?.order?.orderId,
-              lastTotalMinutes: this.lastTotalMinutesMap[item?.order?.orderId],
-            };
-            this.$emit("openOrder", payload);
-          });
-        }
-
-        if (viewChat) {
-          viewChat.addEventListener("click", () => {
-            this.$emit("openChat", item?.order?._id);
-          });
-        }
-
-        if (popupElement) {
-          popupElement.style.overflow = "visible";
-
-          popupElement.addEventListener("click", () => {
-            if (this.activeInfoWindow === markerInfo.infoWindow) {
-              markerInfo.infoWindow.open(this.map, marker);
-            }
-          });
-
-          popupElement.addEventListener("click", () => {
-            const backdropOpen = document.querySelector(".backdrop");
-            if (!backdropOpen) {
+          if (closeBtn) {
+            // Remove any existing event listeners to prevent duplicates
+            closeBtn.removeEventListener("click", closeBtn._closeHandler);
+            
+            // Create a new handler function
+            closeBtn._closeHandler = (e) => {
+              e.preventDefault();
+              e.stopPropagation();
               markerInfo.infoWindow.close();
-              this.activeInfoWindow = null;
-            }
-          });
+              this.removeActiveInfoWindow(markerInfo.infoWindow);
+            };
+            
+            // Add the event listener
+            closeBtn.addEventListener("click", closeBtn._closeHandler);
+            
+            // Also add a mousedown event as a fallback
+            closeBtn.addEventListener("mousedown", (e) => {
+              e.preventDefault();
+              e.stopPropagation();
+            });
+          }
 
-          popupElement.addEventListener("click", (e) => {
-            e.stopPropagation();
-          });
-        }
+          if (viewOrder) {
+            viewOrder.addEventListener("click", () => {
+              const payload = {
+                driverChatId: item.driver._id,
+                orderId: item?.order?._id,
+                orderNumber: item?.order?.orderId,
+                lastTotalMinutes: this.lastTotalMinutesMap[item?.order?.orderId],
+              };
+              this.$emit("openOrder", payload);
+            });
+          }
+
+          if (viewChat) {
+            viewChat.addEventListener("click", () => {
+              this.$emit("openChat", item?.order?._id);
+            });
+          }
+
+          if (popupElement) {
+            // Ensure the popup container allows overflow for the close button
+            popupElement.style.overflow = "visible";
+            
+            // Also ensure the content container allows overflow
+            if (popupContent) {
+              popupContent.style.overflow = "visible";
+            }
+
+            // Single click handler for popup element
+            popupElement.addEventListener("click", (e) => {
+              // Don't handle clicks on the close button
+              if (e.target && e.target.id === uniqueId) {
+                return;
+              }
+              
+              // Don't handle clicks on view-order or view-chat buttons
+              if (e.target && (e.target.id === "view-order" || e.target.id === "view-chat")) {
+                return;
+              }
+
+              e.stopPropagation();
+              
+              // Keep the info window open when clicking inside it
+              if (this.activeInfoWindows.includes(markerInfo.infoWindow)) {
+                markerInfo.infoWindow.open(this.map, marker);
+              }
+            });
+          }
+        }, 100);
       });
     },
 
@@ -2885,8 +3053,8 @@ export default {
         this.previewsDirections.clear();
       }
 
-      // Reset active info window
-      this.activeInfoWindow = null;
+      // Reset active info windows
+      this.closeAllInfoWindows();
 
       // Clear icon cache
       this.markerIconCache.clear();
@@ -3161,5 +3329,65 @@ export default {
   align-items: center;
   justify-content: center;
   transform: translate(-50%, -50%);
+}
+
+/* Blinking animation for info windows with less than 7 minutes remaining */
+@keyframes blink {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.blinking-info-window {
+  animation: blink 1.5s ease-in-out infinite;
+}
+
+/* Ensure info window close button is always visible and properly styled */
+[id^="close-info-window-"], #close-info-window {
+  position: absolute !important;
+  top: -10px !important;
+  right: -10px !important;
+  width: 24px !important;
+  height: 24px !important;
+  background: #ffffff !important;
+  border: 1px solid #e0e0e0 !important;
+  border-radius: 50% !important;
+  font-size: 14px !important;
+  font-weight: bold !important;
+  cursor: pointer !important;
+  z-index: 1000 !important;
+  line-height: 1 !important;
+  text-align: center !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: #666 !important;
+  transition: all 0.2s ease !important;
+}
+
+[id^="close-info-window-"]:hover, #close-info-window:hover {
+  background: #f8f9fa !important;
+  border-color: #adb5bd !important;
+  color: #495057 !important;
+  transform: scale(1.05) !important;
+}
+
+/* Ensure Google Maps info window containers allow overflow */
+.gm-style-iw {
+  overflow: visible !important;
+}
+
+.gm-style-iw-d {
+  overflow: visible !important;
+}
+
+.gm-style-iw-c {
+  overflow: visible !important;
 }
 </style>
