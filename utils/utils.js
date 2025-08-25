@@ -557,7 +557,7 @@ export const getMarkerIconByStatus = (status) => {
 };
 
 export class CustomMarker extends google.maps.OverlayView {
-  constructor(position, items, map) {
+  constructor(position, items, map, onClickCallback = null) {
     super();
     this.position = position;
     this.items = items || [];
@@ -565,6 +565,7 @@ export class CustomMarker extends google.maps.OverlayView {
     this.div = null;
     this.totalspan = null;
     this.childSpans = []; // Track child spans for cleanup
+    this.onClickCallback = onClickCallback; // Store the click callback
     this.setMap(map);
   }
 
@@ -602,9 +603,34 @@ export class CustomMarker extends google.maps.OverlayView {
       this.items.length > 0 ? this.items[this.items.length - 1].status : "QUEUE"
     );
     this.totalspan.style.borderRadius = "50%";
+    this.totalspan.style.cursor = "pointer"; // Add cursor pointer for clickable indication
+    this.totalspan.style.transition = "all 0.2s ease";
+    this.totalspan.style.boxShadow = "0 2px 4px rgba(0, 0, 0, 0.2)";
+
+    // Add hover effects
+    this.totalspan.addEventListener("mouseenter", () => {
+      this.totalspan.style.transform = "translate(-50%, -130%) scale(1.1)";
+      this.totalspan.style.boxShadow = "0 4px 8px rgba(0, 0, 0, 0.3)";
+      this.totalspan.style.zIndex = "1000";
+    });
+
+    this.totalspan.addEventListener("mouseleave", () => {
+      this.totalspan.style.transform = "translate(-50%, -130%) scale(1)";
+      this.totalspan.style.boxShadow = "0 2px 4px rgba(0, 0, 0, 0.2)";
+      this.totalspan.style.zIndex = "auto";
+    });
 
     this.totalspan.appendChild(p);
     this.div.appendChild(this.totalspan);
+
+    // Add click event listener to the center circle
+    if (this.onClickCallback) {
+      this.totalspan.addEventListener("click", (e) => {
+        e.stopPropagation();
+        console.log("Center circle clicked with items:", this.items);
+        this.onClickCallback(this.items, null); // null indicates center circle click (no specific item)
+      });
+    }
 
     // Only create child spans if there are multiple items
     if (this.items.length > 1) {
@@ -623,6 +649,31 @@ export class CustomMarker extends google.maps.OverlayView {
         span.style.left = `${60 + x}px`;
         span.style.backgroundColor = getStatusColor(item.status || "QUEUE");
         span.style.top = `${60 + y}px`;
+        span.style.cursor = "pointer"; // Add cursor pointer for clickable indication
+        span.style.transition = "all 0.2s ease";
+        span.style.boxShadow = "0 2px 4px rgba(0, 0, 0, 0.2)";
+
+        // Add hover effects for child circles
+        span.addEventListener("mouseenter", () => {
+          span.style.transform = "translate(-50%, -135%) scale(1.1)";
+          span.style.boxShadow = "0 4px 8px rgba(0, 0, 0, 0.3)";
+          span.style.zIndex = "1000";
+        });
+
+        span.addEventListener("mouseleave", () => {
+          span.style.transform = "translate(-50%, -135%) scale(1)";
+          span.style.boxShadow = "0 2px 4px rgba(0, 0, 0, 0.2)";
+          span.style.zIndex = "auto";
+        });
+
+        // Add click event listener to child circles
+        if (this.onClickCallback) {
+          span.addEventListener("click", (e) => {
+            e.stopPropagation();
+            console.log("Child circle clicked with item:", item);
+            this.onClickCallback(this.items, item._id); // Pass items array and specific item ID
+          });
+        }
 
         this.div.appendChild(span);
         this.childSpans.push(span); // Track for cleanup
@@ -705,6 +756,31 @@ export class CustomMarker extends google.maps.OverlayView {
         span.style.left = `${60 + x}px`;
         span.style.backgroundColor = getStatusColor(item.status || "QUEUE");
         span.style.top = `${60 + y}px`;
+        span.style.cursor = "pointer"; // Add cursor pointer for clickable indication
+        span.style.transition = "all 0.2s ease";
+        span.style.boxShadow = "0 2px 4px rgba(0, 0, 0, 0.2)";
+
+        // Add hover effects for child circles
+        span.addEventListener("mouseenter", () => {
+          span.style.transform = "translate(-50%, -135%) scale(1.1)";
+          span.style.boxShadow = "0 4px 8px rgba(0, 0, 0, 0.3)";
+          span.style.zIndex = "1000";
+        });
+
+        span.addEventListener("mouseleave", () => {
+          span.style.transform = "translate(-50%, -135%) scale(1)";
+          span.style.boxShadow = "0 2px 4px rgba(0, 0, 0, 0.2)";
+          span.style.zIndex = "auto";
+        });
+
+        // Add click event listener to child circles
+        if (this.onClickCallback) {
+          span.addEventListener("click", (e) => {
+            e.stopPropagation();
+            console.log("Child circle clicked with item:", item);
+            this.onClickCallback(this.items, item._id); // Pass items array and specific item ID
+          });
+        }
 
         this.div.appendChild(span);
         this.childSpans.push(span);

@@ -442,10 +442,25 @@ export default {
   watch: {
     async showMarkerInfoInDialog(newVal) {
       if (newVal) {
-        // Store the current marker key for filtering
-        this.currentMarkerKey = newVal;
+        console.log("showMarkerInfoInDialog triggered with newVal:", newVal);
+        console.log("Markers map keys:", Array.from(this.markers.keys()));
 
-        let x = this.markers.get(newVal);
+        // Handle both string (legacy) and object (new) formats
+        let pointKey, itemId;
+        if (typeof newVal === "string") {
+          pointKey = newVal;
+          itemId = null;
+        } else if (newVal && typeof newVal === "object") {
+          pointKey = newVal.pointKey;
+          itemId = newVal.itemId;
+        } else {
+          return;
+        }
+
+        // Store the current marker key for filtering
+        this.currentMarkerKey = pointKey;
+
+        let x = this.markers.get(pointKey);
         if (x) {
           // Get the marker's location coordinates
           const markerLocation = x.items[0]?.destinationLocation?.coordinates;
@@ -474,6 +489,18 @@ export default {
             // Use fresh matching orders if found, otherwise use cached data
             ordersToUse = matchingOrders.length > 0 ? matchingOrders : x.items;
           }
+
+          // If a specific itemId was clicked, filter to show only that item
+          if (itemId) {
+            ordersToUse = ordersToUse.filter((item) => item._id === itemId);
+            console.log(
+              "Filtered to specific item:",
+              itemId,
+              "Found items:",
+              ordersToUse.length
+            );
+          }
+
           this.dialogData = ordersToUse.sort((a, b) => a.order - b.order);
           if (!this.dialogData || !Array.isArray(this.dialogData)) return [];
 
@@ -999,22 +1026,25 @@ export default {
         google.maps.event.removeListener(this._mapClickListener);
       }
 
-              // Add a map click listener for debugging to understand what's happening
-        this._mapClickListener = google.maps.event.addListener(
-          this.map,
-          "click",
-          (e) => {
-            console.log("Map clicked at:", e.latLng);
-            console.log("Active info windows count:", this.activeInfoWindows.length);
-            // Don't close info windows on map click - let them stay open
-            // Info windows will only close when their specific close button is clicked
-          }
-        );
+      // Add a map click listener for debugging to understand what's happening
+      this._mapClickListener = google.maps.event.addListener(
+        this.map,
+        "click",
+        (e) => {
+          console.log("Map clicked at:", e.latLng);
+          console.log(
+            "Active info windows count:",
+            this.activeInfoWindows.length
+          );
+          // Don't close info windows on map click - let them stay open
+          // Info windows will only close when their specific close button is clicked
+        }
+      );
     },
 
     // Method to close all open info windows
     closeAllInfoWindows() {
-      this.activeInfoWindows.forEach(infoWindow => {
+      this.activeInfoWindows.forEach((infoWindow) => {
         if (infoWindow && infoWindow.close) {
           infoWindow.close();
         }
@@ -1034,7 +1064,7 @@ export default {
             oldestInfoWindow.close();
           }
         }
-        
+
         this.activeInfoWindows.push(infoWindow);
         // Add close event listener
         this.addInfoWindowCloseListener(infoWindow);
@@ -1051,7 +1081,7 @@ export default {
 
     // Method to add close event listener to an info window
     addInfoWindowCloseListener(infoWindow) {
-      google.maps.event.addListener(infoWindow, 'closeclick', () => {
+      google.maps.event.addListener(infoWindow, "closeclick", () => {
         this.removeActiveInfoWindow(infoWindow);
       });
     },
@@ -1063,7 +1093,9 @@ export default {
 
     // Method to log open info windows (for debugging)
     logOpenInfoWindows() {
-      console.log(`Currently open info windows: ${this.activeInfoWindows.length}`);
+      console.log(
+        `Currently open info windows: ${this.activeInfoWindows.length}`
+      );
       this.activeInfoWindows.forEach((infoWindow, index) => {
         console.log(`Info window ${index + 1}:`, infoWindow);
       });
@@ -1231,7 +1263,14 @@ export default {
             this.showMarkerInfoInDialog = pointKey;
           });
 
-          const customLabelMarker = new CustomMarker(latLng, [point], this.map);
+          const customLabelMarker = new CustomMarker(
+            latLng,
+            [point],
+            this.map,
+            (items, clickedItemId) => {
+              this.showMarkerInfoInDialog = { pointKey, itemId: clickedItemId };
+            }
+          );
 
           const markerInfo = {
             marker: end,
@@ -1298,7 +1337,13 @@ export default {
             pointOnMap.customLabelMarker = new CustomMarker(
               latLng,
               pointOnMap.items,
-              this.map
+              this.map,
+              (items, clickedItemId) => {
+                this.showMarkerInfoInDialog = {
+                  pointKey,
+                  itemId: clickedItemId,
+                };
+              }
             );
           }
         }
@@ -2176,9 +2221,11 @@ export default {
       let content = "";
       let shouldBlink = false;
       let shouldAlwaysShow = false;
-      
+
       // Generate unique ID for this info window
-      const uniqueId = `close-info-window-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
+      const uniqueId = `close-info-window-${Date.now()}-${Math.random()
+        .toString(36)
+        .substr(2, 9)}`;
 
       if (order) {
         if (
@@ -2270,8 +2317,9 @@ export default {
 
       // Constructing infoContent
       let blinkClass = shouldBlink ? "blinking-info-window" : "";
+      let urgencyClass = shouldBlink ? "urgent-delivery" : "";
       let infoContent = `
-    <div class="map-popup ${blinkClass}" style="overflow: visible;">
+    <div class="map-popup ${blinkClass} ${urgencyClass} bg-white" style="overflow: visible; box-shadow: none !important;">
       <div class="map-pop-header">
         <div class="map-pop-header-left">
           <div class="map-pop-dp-holder">
@@ -2311,7 +2359,7 @@ export default {
     align-items: center;
     justify-content: center;
     color: #666;
-    transition: all 0.2s ease;
+    transition: all 0.1s ease;
   ">×</button>
           </div>
         </div>`;
@@ -2863,8 +2911,10 @@ export default {
         // If remaining minutes is less than 7 and greater than 0, show info window
         if (remainingMinutes < 7 && remainingMinutes > 0) {
           // Check if this info window is already open
-          const isAlreadyOpen = this.activeInfoWindows.includes(markerInfo.infoWindow);
-          
+          const isAlreadyOpen = this.activeInfoWindows.includes(
+            markerInfo.infoWindow
+          );
+
           if (!isAlreadyOpen) {
             // Open the info window
             markerInfo.infoWindow.open(this.map, markerInfo.marker);
@@ -2882,8 +2932,10 @@ export default {
       // Click event for marker
       marker.addListener("click", () => {
         // Check if this info window is already open
-        const isAlreadyOpen = this.activeInfoWindows.includes(markerInfo.infoWindow);
-        
+        const isAlreadyOpen = this.activeInfoWindows.includes(
+          markerInfo.infoWindow
+        );
+
         if (!isAlreadyOpen) {
           // Open the clicked marker's info window (don't close others)
           markerInfo.infoWindow.open(this.map, marker);
@@ -2900,6 +2952,7 @@ export default {
           const popupContent = document.querySelector(".gm-style-iw-d");
           if (popupContent) {
             popupContent.style.padding = "0px";
+            popupContent.style.boxShadow = "none";
           }
           const viewOrder = document.getElementById("view-order");
           const viewChat = document.getElementById("view-chat");
@@ -2908,7 +2961,7 @@ export default {
           if (closeBtn) {
             // Remove any existing event listeners to prevent duplicates
             closeBtn.removeEventListener("click", closeBtn._closeHandler);
-            
+
             // Create a new handler function
             closeBtn._closeHandler = (e) => {
               e.preventDefault();
@@ -2916,10 +2969,10 @@ export default {
               markerInfo.infoWindow.close();
               this.removeActiveInfoWindow(markerInfo.infoWindow);
             };
-            
+
             // Add the event listener
             closeBtn.addEventListener("click", closeBtn._closeHandler);
-            
+
             // Also add a mousedown event as a fallback
             closeBtn.addEventListener("mousedown", (e) => {
               e.preventDefault();
@@ -2933,7 +2986,8 @@ export default {
                 driverChatId: item.driver._id,
                 orderId: item?.order?._id,
                 orderNumber: item?.order?.orderId,
-                lastTotalMinutes: this.lastTotalMinutesMap[item?.order?.orderId],
+                lastTotalMinutes:
+                  this.lastTotalMinutesMap[item?.order?.orderId],
               };
               this.$emit("openOrder", payload);
             });
@@ -2948,7 +3002,7 @@ export default {
           if (popupElement) {
             // Ensure the popup container allows overflow for the close button
             popupElement.style.overflow = "visible";
-            
+
             // Also ensure the content container allows overflow
             if (popupContent) {
               popupContent.style.overflow = "visible";
@@ -2960,14 +3014,17 @@ export default {
               if (e.target && e.target.id === uniqueId) {
                 return;
               }
-              
+
               // Don't handle clicks on view-order or view-chat buttons
-              if (e.target && (e.target.id === "view-order" || e.target.id === "view-chat")) {
+              if (
+                e.target &&
+                (e.target.id === "view-order" || e.target.id === "view-chat")
+              ) {
                 return;
               }
 
               e.stopPropagation();
-              
+
               // Keep the info window open when clicking inside it
               if (this.activeInfoWindows.includes(markerInfo.infoWindow)) {
                 markerInfo.infoWindow.open(this.map, marker);
@@ -3284,7 +3341,7 @@ export default {
   width: 120px;
   height: 120px;
   border-radius: 50%;
-  pointer-events: none;
+  pointer-events: auto; /* Enable pointer events for clicking */
 }
 
 .label-circle {
@@ -3299,7 +3356,10 @@ export default {
   justify-content: center;
   position: absolute;
   transform: translate(-50%, -135%);
+  /* Transitions and shadows are handled in JavaScript for better control */
 }
+
+/* Hover effects are now handled in JavaScript for better control */
 
 .center-label {
   background: orange;
@@ -3331,25 +3391,21 @@ export default {
   transform: translate(-50%, -50%);
 }
 
-/* Blinking animation for info windows with less than 7 minutes remaining */
+/* Simple smooth blinking animation for info windows with less than 7 minutes remaining */
 @keyframes blink {
-  0% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.3;
-  }
-  100% {
-    opacity: 1;
-  }
+  0% { opacity: 1; }
+  50% { opacity: 0.2; }
+  100% { opacity: 1; }
 }
 
 .blinking-info-window {
-  animation: blink 1.5s ease-in-out infinite;
+  animation: blink 2s ease-in-out infinite;
+  background: white;
 }
 
 /* Ensure info window close button is always visible and properly styled */
-[id^="close-info-window-"], #close-info-window {
+[id^="close-info-window-"],
+#close-info-window {
   position: absolute !important;
   top: -10px !important;
   right: -10px !important;
@@ -3369,9 +3425,11 @@ export default {
   justify-content: center !important;
   color: #666 !important;
   transition: all 0.2s ease !important;
+  box-shadow: none !important;
 }
 
-[id^="close-info-window-"]:hover, #close-info-window:hover {
+[id^="close-info-window-"]:hover,
+#close-info-window:hover {
   background: #f8f9fa !important;
   border-color: #adb5bd !important;
   color: #495057 !important;
@@ -3381,13 +3439,18 @@ export default {
 /* Ensure Google Maps info window containers allow overflow */
 .gm-style-iw {
   overflow: visible !important;
+  /* background: transparent !important; */
+  padding: 0 !important;
 }
 
 .gm-style-iw-d {
   overflow: visible !important;
+  padding: 0 !important;
 }
 
 .gm-style-iw-c {
   overflow: visible !important;
+  box-shadow: none !important;
+  padding: 0 !important;
 }
 </style>
