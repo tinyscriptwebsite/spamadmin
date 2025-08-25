@@ -40,7 +40,11 @@ LazyHydrate
       <div class="col-2 mb-4">
         <div class="form-group h-100">
           <LazyHydrate when-idle>
-            <OrderSelector label="Order ID" @update="afterSelectOrder" :orderList="this.list" />
+            <OrderSelector
+              label="Order ID"
+              @update="afterSelectOrder"
+              :orderList="this.list"
+            />
           </LazyHydrate>
         </div>
       </div>
@@ -54,11 +58,25 @@ LazyHydrate
 
       <EventCompiler v-if="socketIsConnected" @update="handleSocketEvent" />
       <!-- MAP -->
-      <all-deliveries-map-v1 :socketEvent="socketEventTimestamp" :client="client" :id="id" :orderId="orderId"
-        :orders="list" v-if="date" :driver="driver" :postalCode="postalCodes" :date="date" :city="city"
-        :dateFilter="getDateFilterString()" :updateMapContent="updateMapContent" @openChat="openChat"
-        @openOrder="openOrder" :showDriver="date.showDriver" @driversList="afterDriversList"
-        @refresh-data="handleRefreshData" />
+      <all-deliveries-map-v1
+        :socketEvent="socketEventTimestamp"
+        :client="client"
+        :id="id"
+        :orderId="orderId"
+        :orders="list"
+        v-if="date"
+        :driver="driver"
+        :postalCode="postalCodes"
+        :date="date"
+        :city="city"
+        :dateFilter="getDateFilterString()"
+        :updateMapContent="updateMapContent"
+        @openChat="openChat"
+        @openOrder="openOrder"
+        :showDriver="date.showDriver"
+        @driversList="afterDriversList"
+        @refresh-data="handleRefreshData"
+      />
       <div class="col-12">
         <div class="card rounded-4 p-3 h-100">
           <div class="cc-header-1 row align-items-center">
@@ -66,124 +84,227 @@ LazyHydrate
               <p class="cc-header-title-1">Recent Orders</p>
             </div>
             <div class="cc-header-1-col col-2 mt-2">
-              <v-text-field type="text" prefix="🔍" placeholder="Search..." id="to-search" outlined hide-details dense
-                class="rounded-lg" v-model="search" />
+              <v-text-field
+                type="text"
+                prefix="🔍"
+                placeholder="Search..."
+                id="to-search"
+                outlined
+                hide-details
+                dense
+                class="rounded-lg"
+                v-model="search"
+              />
             </div>
             <div class="cc-header-1-col col-2 mt-2">
               <all-order-status-selector @update="afterSelectOrderStatus" />
             </div>
             <div class="cc-header-1-col col-5">
               <v-card outlined rounded="lg" class="pa-1">
-                <v-tabs v-model="querySwitch" hide-slider fixed-tabs height="35" :show-arrows="false"
-                  active-class="blue white--text rounded-lg" class="primary--text">
+                <v-tabs
+                  v-model="querySwitch"
+                  hide-slider
+                  fixed-tabs
+                  height="35"
+                  :show-arrows="false"
+                  active-class="blue white--text rounded-lg"
+                  class="primary--text"
+                >
                   <v-tab v-for="item in tabs" :key="item">{{ item }}</v-tab>
                 </v-tabs>
               </v-card>
             </div>
           </div>
-          <v-data-table :headers="headers" multi-sort :page.sync="page" hide-default-footer :items="list"
-            :items-per-page="10" :mobile-breakpoint="0" class="elevation-0" :search="search" :loading="loading"
-            item-key="_id" @page-count="pageCount = $event">
-            <template #[`item.status`]="{ item }">
-              <span :class="{
-                'badge badge-red-1': item.status.includes('CANCELLED'),
-                'badge badge-yellow-1': item.status.includes('PROGRESS'),
-                'badge badge-purple-1':
-                  item.status.includes('RESCHEDULE_REQUEST'),
-                'badge badge-green-1': item.status.includes('DELIVERED'),
-                'badge badge-blue-1':
-                  item.status.includes('PENDING') ||
-                  item.status.includes('RESCHEDULED'),
-              }">
-                {{ item.status.replaceAll("_", " ") }}
-              </span>
-            </template>
-            <template #[`item.driver.isOnline`]="{ item }">
-              <span v-if="item.driver?.isOnline" class="badge badge-green-1">{{
-                item?.driver?.isOnline ? "Online" : "Offline"
-              }}</span>
-              <span v-else class="badge badge-red-1">{{
-                item?.driver?.isOnline ? "Online" : "Offline"
-              }}</span>
-            </template>
-            <template #[`item.orderQuantity`]="{ item }">
-              {{ formatWeight(item.orderQuantity) }}
-            </template>
-            <template #[`item.orderAmount`]="{ item }">
-              ${{ item.orderAmount }}
-            </template>
-            <template #[`item.ETA`]="{ item }">
-              <div>
-                <p>Approximate Arrival</p>
-                {{
-                  item.expectedDeliveryTime
-                    ? formatTime(item.expectedDeliveryTime)
-                    : "To be calculate"
-                }}
-              </div>
-            </template>
-            <template #[`item.actions`]="{ item }">
-              <div class="list-actions">
-                <nuxt-link :to="'/orders/details/' + item._id" class="di-opener list-action-1" title="View"><i
-                    class="fas fa-eye"></i></nuxt-link>
-                <delete-order :id="item._id" @update="getData" :reloadRequired="false" />
-              </div>
-            </template>
-            <template #[`item.orderInformation`]="{ item }">
-              <div>
-                <nuxt-link :to="`/orders/details/${item._id}`"
-                  class="text-black fw-semibold text-decoration-underline">#{{ item.orderId }}</nuxt-link>
-                <br />
-                <nuxt-link :to="`/clients/details/${item?.client?._id}`"
-                  class="text-black fw-medium text-decoration-underline mb-1 d-table opacity-75">{{
-                    item?.client?.fullName }}</nuxt-link>
-                <v-tooltip top>
-                  <template v-slot:activator="{ on, attrs }">
-                    <span class="d-inline-block text-truncate" style="max-width: 100px" v-bind="attrs" v-on="on">
-                      {{ item?.client?.address }}
-                    </span>
-                  </template>
-                  <span> Address :{{ item?.client?.address }} </span>
-                </v-tooltip>
-                <br />
-                {{ new Date(item.createdAt).toDateString("ca") }} <br />
-                {{ $timeAgo.format(new Date(item.createdAt)) }}
-              </div>
-            </template>
-          </v-data-table>
+          <div class="table-responsive">
+            <v-data-table
+              :headers="headers"
+              multi-sort
+              :page.sync="page"
+              hide-default-footer
+              :items="list"
+              :items-per-page="10"
+              :mobile-breakpoint="0"
+              class="elevation-0"
+              :search="search"
+              :loading="loading"
+              item-key="_id"
+              @page-count="pageCount = $event"
+            >
+              <template #[`item.status`]="{ item }">
+                <span
+                  :class="{
+                    'badge badge-red-1': item.status.includes('CANCELLED'),
+                    'badge badge-yellow-1': item.status.includes('PROGRESS'),
+                    'badge badge-purple-1':
+                      item.status.includes('RESCHEDULE_REQUEST'),
+                    'badge badge-green-1': item.status.includes('DELIVERED'),
+                    'badge badge-blue-1':
+                      item.status.includes('PENDING') ||
+                      item.status.includes('RESCHEDULED'),
+                  }"
+                >
+                  {{ item.status.replaceAll("_", " ") }}
+                </span>
+              </template>
+              <template #[`item.driver.isOnline`]="{ item }">
+                <span
+                  v-if="item.driver?.isOnline"
+                  class="badge badge-green-1"
+                  >{{ item?.driver?.isOnline ? "Online" : "Offline" }}</span
+                >
+                <span v-else class="badge badge-red-1">{{
+                  item?.driver?.isOnline ? "Online" : "Offline"
+                }}</span>
+              </template>
+              <template #[`item.orderQuantity`]="{ item }">
+                {{ formatWeight(item.orderQuantity) }}
+              </template>
+              <template #[`item.orderAmount`]="{ item }">
+                ${{ item.orderAmount }}
+              </template>
+              <template #[`item.expectedDeliveryTime`]="{ item }">
+                <div>
+                  <p>Approximate Arrival</p>
+                  {{
+                    item.expectedDeliveryTime
+                      ? formatTime(item.expectedDeliveryTime)
+                      : "To be calculate"
+                  }}
+                </div>
+              </template>
+              <template #[`item.ETADelay`]="{ item }">
+                <span
+                  v-if="
+                    item.ETADelay &&
+                    (item.status.includes('DELIVERED') ||
+                      item.status.includes('PROGRESS'))
+                  "
+                >
+                  {{
+                    item.ETADelay > 0
+                      ? `Late by ${calculateLateTime(item.ETADelay)}`
+                      : "On time"
+                  }}
+                </span>
+                <span
+                  v-else-if="
+                    item.status.includes('PENDING') ||
+                    item.status === 'RESCHEDULED'
+                  "
+                  >{{ formatDelay(item, list) }}</span
+                >
+                <span v-else>-</span>
+              </template>
+              <template #[`item.actions`]="{ item }">
+                <div class="list-actions">
+                  <nuxt-link
+                    :to="'/orders/details/' + item._id"
+                    class="di-opener list-action-1"
+                    title="View"
+                    ><i class="fas fa-eye"></i
+                  ></nuxt-link>
+                  <delete-order
+                    :id="item._id"
+                    @update="getData"
+                    :reloadRequired="false"
+                  />
+                </div>
+              </template>
+              <template #[`item.orderInformation`]="{ item }">
+                <div>
+                  <nuxt-link
+                    :to="`/orders/details/${item._id}`"
+                    class="text-black fw-semibold text-decoration-underline"
+                    >#{{ item.orderId }}</nuxt-link
+                  >
+                  <br />
+                  <nuxt-link
+                    :to="`/clients/details/${item?.client?._id}`"
+                    class="text-black fw-medium text-decoration-underline mb-1 d-block text-center opacity-75"
+                    >{{ item?.client?.fullName }}</nuxt-link
+                  >
+                  <v-tooltip top>
+                    <template v-slot:activator="{ on, attrs }">
+                      <span
+                        class="d-inline-block text-truncate"
+                        style="max-width: 100px"
+                        v-bind="attrs"
+                        v-on="on"
+                      >
+                        {{ item?.client?.address }}
+                      </span>
+                    </template>
+                    <span> Address :{{ item?.client?.address }} </span>
+                  </v-tooltip>
+                  <br />
+                  {{ new Date(item.createdAt).toDateString("ca") }} <br />
+                  {{ $timeAgo.format(new Date(item.createdAt)) }}
+                </div>
+              </template>
+            </v-data-table>
+          </div>
+
           <div class="d-flex align-center justify-end">
-            <v-pagination v-model="page" class="elevation-0" color="primary" circle total-visible="5"
-              prev-icon="mdi-menu-left" next-icon="mdi-menu-right" :length="pageCount"></v-pagination>
+            <v-pagination
+              v-model="page"
+              class="elevation-0"
+              color="primary"
+              circle
+              total-visible="5"
+              prev-icon="mdi-menu-left"
+              next-icon="mdi-menu-right"
+              :length="pageCount"
+            ></v-pagination>
           </div>
         </div>
       </div>
     </div>
     <LazyHydrate when-idle>
-      <OrderInformation v-if="id && !isChatOpen" :driverId="driverChatId" :useSingleDrawer="true"
-        :lastTotalMinutes="totalMinutesMap[orderNumber]" :id="id" :text="orderNumber" :driversList="driversList"
-        @update="updateMapIsRequired" @clearOrderId="
+      <OrderInformation
+        v-if="id && !isChatOpen"
+        :driverId="driverChatId"
+        :useSingleDrawer="true"
+        :lastTotalMinutes="totalMinutesMap[orderNumber]"
+        :id="id"
+        :text="orderNumber"
+        :driversList="driversList"
+        @update="updateMapIsRequired"
+        @clearOrderId="
           (e) => {
             id = undefined;
             orderNumber = undefined;
             showExternalChat = false;
           }
-        " @open-chat="OpenExternalChat" />
+        "
+        @open-chat="OpenExternalChat"
+      />
     </LazyHydrate>
     <ExternalChat v-model="showExternalChat" :orderId="currentChatOrderId" />
     <LazyHydrate when-idle>
-      <ChatWithPerson :useSingleDrawer="true" v-if="id && !orderNumber && isChatOpen" :orderId="id" @clearOrderId="
-        (e) => {
-          id = undefined;
-          isChatOpen = false;
-        }
-      " />
+      <ChatWithPerson
+        :useSingleDrawer="true"
+        v-if="id && !orderNumber && isChatOpen"
+        :orderId="id"
+        @clearOrderId="
+          (e) => {
+            id = undefined;
+            isChatOpen = false;
+          }
+        "
+      />
     </LazyHydrate>
   </div>
 </template>
 <script>
 import LazyHydrate from "vue-lazy-hydration";
 import moment from "moment";
-import { formatWeight, getPriority } from "~/utils/utils";
+import {
+  calculateLateTime,
+  formatDelay,
+  formatTime,
+  formatWeight,
+  getPriority,
+} from "~/utils/utils";
 export default {
   layout: "dashboard",
   components: {
@@ -214,6 +335,9 @@ export default {
   data() {
     return {
       updateMapContent: 1,
+      calculateLateTime,
+      formatDelay,
+      formatTime,
       formatWeight,
       orderId: undefined,
       id: undefined,
@@ -234,77 +358,67 @@ export default {
       headers: [
         {
           text: "Driver",
-          align: "start",
-          sortable: true,
           value: "driver.fullName",
+          align: "center",
           sortable: true,
-          class: "text-no-wrap subtitle-1",
+          class: "text-no-wrap subtitle-1 px-0",
           groupable: true,
           filterable: true,
-          cellClass: ["text-no-wrap"],
+          cellClass: ["text-no-wrap px-1"],
         },
         {
           text: "Device",
-          align: "start",
-          sortable: true,
           value: "driver.device",
           sortable: true,
-          class: "text-no-wrap subtitle-1",
+          align: "center",
+          class: "text-no-wrap subtitle-1 px-0",
           groupable: true,
           filterable: true,
-          cellClass: ["text-no-wrap"],
+          cellClass: ["text-no-wrap px-1"],
         },
         {
           text: "Order",
-          align: "start",
-          sortable: true,
           value: "orderInformation",
           sortable: true,
-          class: "text-no-wrap subtitle-1",
+          align: "center",
+          class: "text-no-wrap subtitle-1 px-0",
           groupable: true,
           filterable: true,
-          cellClass: ["text-no-wrap"],
+          cellClass: ["text-no-wrap px-1"],
         },
         {
           text: "Quantity",
-          align: "start",
-          sortable: true,
           value: "orderQuantity",
+          align: "center",
           sortable: true,
-          class: "text-no-wrap subtitle-1",
+          class: "text-no-wrap subtitle-1 px-0",
           groupable: true,
           filterable: true,
-          cellClass: ["text-no-wrap"],
+          cellClass: ["text-no-wrap px-1"],
         },
         {
           text: "Price",
-          align: "start",
-          sortable: true,
           value: "orderAmount",
+          align: "center",
           sortable: true,
-          class: "text-no-wrap subtitle-1",
+          class: "text-no-wrap subtitle-1 px-0",
           groupable: true,
           filterable: true,
-          cellClass: ["text-no-wrap"],
+          cellClass: ["text-no-wrap px-1"],
         },
         {
           text: "Order Status",
-          align: "start",
-          sortable: true,
           value: "status",
-
+          align: "center",
           sortable: true,
-          class: "text-no-wrap subtitle-1",
+          class: "text-no-wrap subtitle-1 px-0",
           groupable: true,
           filterable: true,
-          cellClass: ["text-no-wrap"],
+          cellClass: ["text-no-wrap px-1"],
         },
         {
           text: "Driver Status",
           value: "driver.isOnline",
-          align: "start",
-          sortable: true,
-          sortable: true,
           filter: (value) => {
             if (this.querySwitch === 0) {
               // نمایش همه
@@ -318,32 +432,41 @@ export default {
             }
             return true;
           },
-          class: "text-no-wrap subtitle-1",
+          sortable: true,
+          align: "center",
+          class: "text-no-wrap subtitle-1 mx-0 px-0",
           groupable: true,
           filterable: true,
-          cellClass: ["text-no-wrap"],
+          cellClass: ["text-no-wrap px-0"],
         },
         {
           text: "ETA",
-          value: "ETA",
-          align: "start",
+          value: "expectedDeliveryTime",
           sortable: true,
-          sortable: true,
-          class: "text-no-wrap subtitle-1",
+          align: "center",
+          class: "text-no-wrap subtitle-1 px-0",
           groupable: true,
           filterable: true,
-          cellClass: ["text-no-wrap"],
+          cellClass: ["text-no-wrap px-1"],
+        },
+        {
+          text: "Late by",
+          value: "ETADelay",
+          sortable: true,
+          align: "center",
+          class: "text-no-wrap subtitle-1 px-0",
+          groupable: true,
+          filterable: true,
+          cellClass: ["text-no-wrap px-1"],
         },
         {
           text: "Actions",
           value: "actions",
-          align: "start",
-          sortable: false,
-          sortable: false,
-          class: "text-no-wrap subtitle-1",
+          align: "center",
+          class: "text-no-wrap subtitle-1 px-0",
           groupable: false,
           filterable: false,
-          cellClass: ["text-no-wrap"],
+          cellClass: ["text-no-wrap px-1"],
         },
       ],
       list: [],
@@ -411,9 +534,6 @@ export default {
     },
     afterDriversList(drivers) {
       this.driversList = drivers;
-    },
-    formatTime(time) {
-      return moment(time).format("hh:mm:ss A");
     },
     updateMapIsRequired() {
       this.updateMapContent += 1;
@@ -518,3 +638,52 @@ export default {
   },
 };
 </script>
+
+<style scoped>
+/* Optional: Add pointer cursor to rows */
+.v-data-table tbody tr {
+  cursor: pointer;
+}
+
+/* Styles for clickable order numbers */
+.cursor-pointer {
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.text-decoration {
+  text-decoration: underline !important;
+}
+
+/* Table responsive styles to prevent horizontal scrolling */
+.table-responsive {
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.table-responsive .v-data-table {
+  min-width: 100%;
+}
+
+/* Ensure table cells don't wrap unnecessarily */
+.v-data-table th,
+.v-data-table td {
+  white-space: nowrap;
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center !important;
+}
+
+/* Center table headers */
+.v-data-table th {
+  text-align: center !important;
+  justify-content: center !important;
+}
+
+/* Center table cells */
+.v-data-table td {
+  text-align: center !important;
+  justify-content: center !important;
+}
+</style>
