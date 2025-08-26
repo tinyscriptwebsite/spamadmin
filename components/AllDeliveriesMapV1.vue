@@ -2231,7 +2231,7 @@ export default {
         if (
           order?.status?.includes("PROGRESS") &&
           order.deliveryStarted &&
-          order.ETAValue
+          (order.ETAValue || order.updatedTotalMinutes)
         ) {
           // Initialize or get the last known total minutes from state
           this.lastTotalMinutesMap[order.orderId] = order.updatedTotalMinutes;
@@ -2893,11 +2893,7 @@ export default {
       if (!order || !markerInfo) return;
 
       // Check if order is in progress and has remaining minutes
-      if (
-        order.status.includes("PROGRESS") &&
-        order.deliveryStarted &&
-        order.ETAValue
-      ) {
+      if (order.status.includes("PROGRESS") && order.deliveryStarted) {
         let remainingMinutes = order.remainingMinutes;
 
         // If remainingMinutes is invalid, use last known value
@@ -3399,7 +3395,7 @@ export default {
     opacity: 1;
   }
   50% {
-    opacity: 0.05;
+    opacity: 0.1;
   }
   100% {
     opacity: 1;

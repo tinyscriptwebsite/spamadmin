@@ -720,7 +720,7 @@ export default {
       if (
         order?.status?.includes("PROGRESS") &&
         order.deliveryStarted &&
-        order.ETAValue
+        (order.ETAValue || order.updatedTotalMinutes)
       ) {
         this.lastTotalMinutesMap[order.orderId] = order.updatedTotalMinutes;
         let totalMinutes =

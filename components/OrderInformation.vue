@@ -493,15 +493,6 @@
                         : ""
                     }}
                   </span>
-                  <!-- <span
-                    v-else-if="
-                      (isDelayed(data) && data.status.includes('PENDING')) ||
-                      data.status.includes('RESCHEDULE')
-                    "
-                    style="font-weight: 700"
-                  >
-                    {{ formatDelay(data, otherOrders) }}
-                  </span> -->
                 </p>
               </div>
             </div>
@@ -694,7 +685,7 @@ export default {
       if (
         order?.status?.includes("PROGRESS") &&
         order.deliveryStarted &&
-        order.ETAValue
+        (order.ETAValue || order.updatedTotalMinutes)
       ) {
         this.totalMinutes = order.updatedTotalMinutes;
         let totalMinutes = this.totalMinutes || Math.floor(order.ETAValue);

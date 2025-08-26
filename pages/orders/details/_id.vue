@@ -743,7 +743,7 @@ export default {
       if (
         order?.status?.includes("PROGRESS") &&
         order.deliveryStarted &&
-        order.ETAValue
+        (order.ETAValue || order.updatedTotalMinutes)
       ) {
         this.totalMinutes = order.updatedTotalMinutes;
         let totalMinutes = this.totalMinutes || Math.floor(order.ETAValue);
