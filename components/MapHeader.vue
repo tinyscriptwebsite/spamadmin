@@ -115,15 +115,19 @@
                     </v-tooltip>
                   </td>
                   <td class="fw-medium text-no-wrap">
-                    <i
+                    <v-btn
+                      icon
+                      style="cursor: pointer"
                       v-if="item.status !== 'RESCHEDULE_REQUEST'"
                       @click="showOrderInfo(item)"
-                      class="fa-solid fa-up-right-from-square"
-                    ></i>
+                    >
+                      <i class="fa-solid fa-up-right-from-square"></i>
+                    </v-btn>
                     <nuxt-link
                       v-else
                       to="/orders/rescheduling-requests"
                       class="text-black"
+                      style="cursor: pointer"
                       ><i class="fa-solid fa-up-right-from-square"></i
                     ></nuxt-link>
                   </td>

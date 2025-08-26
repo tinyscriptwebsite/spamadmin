@@ -114,9 +114,18 @@
           <img
             v-else-if="
               item.status.includes('PENDING') ||
-              item.status.includes('RESCHEDULE')
+              item.status.includes('RESCHEDULED')
             "
             src="/images/delivery-Bagde-1.svg"
+            width="36"
+            height="36"
+            alt="Delivery Truck Icon"
+          />
+          <img
+            v-else-if="
+              item.status.includes('RESCHEDULE_REQUEST')
+            "
+            src="/images/delivery-Bagde-5.svg"
             width="36"
             height="36"
             alt="Delivery Truck Icon"

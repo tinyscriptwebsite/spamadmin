@@ -229,15 +229,19 @@
                 </v-tooltip>
               </td>
               <td class="pa-1">
-                <i
+                <v-btn
+                  icon
+                  style="cursor: pointer"
                   v-if="item.status !== 'RESCHEDULE_REQUEST'"
                   @click="showOrderInfo(item)"
-                  class="fa-solid fa-up-right-from-square"
-                ></i>
+                >
+                  <i class="fa-solid fa-up-right-from-square"></i>
+                </v-btn>
                 <nuxt-link
                   v-else
                   to="/orders/rescheduling-requests"
                   class="text-black"
+                  style="cursor: pointer"
                   ><i class="fa-solid fa-up-right-from-square"></i
                 ></nuxt-link>
               </td>
@@ -442,9 +446,6 @@ export default {
   watch: {
     async showMarkerInfoInDialog(newVal) {
       if (newVal) {
-        console.log("showMarkerInfoInDialog triggered with newVal:", newVal);
-        console.log("Markers map keys:", Array.from(this.markers.keys()));
-
         // Handle both string (legacy) and object (new) formats
         let pointKey, itemId;
         if (typeof newVal === "string") {
@@ -1068,6 +1069,17 @@ export default {
         this.activeInfoWindows.push(infoWindow);
         // Add close event listener
         this.addInfoWindowCloseListener(infoWindow);
+
+        // Ensure the info window is properly positioned and doesn't interfere with others
+        setTimeout(() => {
+          if (infoWindow && infoWindow.getMap()) {
+            // Force a small position adjustment to ensure proper rendering
+            const currentPosition = infoWindow.getPosition();
+            if (currentPosition) {
+              infoWindow.setPosition(currentPosition);
+            }
+          }
+        }, 50);
       }
     },
 
@@ -1082,6 +1094,11 @@ export default {
     // Method to add close event listener to an info window
     addInfoWindowCloseListener(infoWindow) {
       google.maps.event.addListener(infoWindow, "closeclick", () => {
+        this.removeActiveInfoWindow(infoWindow);
+      });
+
+      // Also listen for the close event to ensure proper cleanup
+      google.maps.event.addListener(infoWindow, "close", () => {
         this.removeActiveInfoWindow(infoWindow);
       });
     },
@@ -1634,11 +1651,12 @@ export default {
             item.driver.lng
           );
           const icon = iconSelector(item.order?.status, item.driver.bearing);
-          const { infoContent: newContent, uniqueId } = this.createInfoWindow(
-            item.driver,
-            item.total,
-            item.order
-          );
+          const {
+            infoContent: newContent,
+            uniqueId,
+            viewOrderId,
+            viewChatId,
+          } = this.createInfoWindow(item.driver, item.total, item.order);
           const iconUrl =
             "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(icon);
           const isBlink = item.driver?.isBlink === true;
@@ -1692,7 +1710,13 @@ export default {
             }
 
             // Add event listeners only once for each marker
-            this.addMarkerEventListeners(markerInfo, item, uniqueId);
+            this.addMarkerEventListeners(
+              markerInfo,
+              item,
+              uniqueId,
+              viewOrderId,
+              viewChatId
+            );
 
             // Check if info window should be automatically shown (remaining minutes < 7)
             this.checkAndShowInfoWindow(markerInfo, item.order);
@@ -1752,7 +1776,13 @@ export default {
           }
 
           // Add event listeners only once for each marker
-          this.addMarkerEventListeners(markerInfo, item, uniqueId);
+          this.addMarkerEventListeners(
+            markerInfo,
+            item,
+            uniqueId,
+            viewOrderId,
+            viewChatId
+          );
 
           // Check if info window should be automatically shown (remaining minutes < 7)
           this.checkAndShowInfoWindow(markerInfo, item.order);
@@ -2222,8 +2252,14 @@ export default {
       let shouldBlink = false;
       let shouldAlwaysShow = false;
 
-      // Generate unique ID for this info window
+      // Generate unique IDs for all elements in this info window
       const uniqueId = `close-info-window-${Date.now()}-${Math.random()
+        .toString(36)
+        .substr(2, 9)}`;
+      const viewOrderId = `view-order-${Date.now()}-${Math.random()
+        .toString(36)
+        .substr(2, 9)}`;
+      const viewChatId = `view-chat-${Date.now()}-${Math.random()
         .toString(36)
         .substr(2, 9)}`;
 
@@ -2365,12 +2401,12 @@ export default {
 
       infoContent += `
         <div class="map-pop-header-right">
-          <a class="map-pop-link-1" id="view-order" title="View Order Details">
+          <a class="map-pop-link-1" id="${viewOrderId}" title="View Order Details">
             <i class="fa-solid fa-up-right-from-square"></i>
           </a>
           ${
             order
-              ? `<a class="text-link-2" title="Chat with Driver" id="view-chat">
+              ? `<a class="text-link-2" title="Chat with Driver" id="${viewChatId}">
             <img src="/images/chat-icon.png" width="18" height="18" alt="Chat" class="object-fit-cover w-100 h-100">
           </a>`
               : ""
@@ -2420,7 +2456,7 @@ export default {
       </div>
     </div >
   </div> `;
-      return { infoContent, uniqueId };
+      return { infoContent, uniqueId, viewOrderId, viewChatId };
     },
     createProgressBar(data) {
       let progressBarHTML = "";
@@ -2738,11 +2774,12 @@ export default {
             item.driver.lng
           );
           const icon = iconSelector(item.order?.status, item.driver.bearing);
-          const { infoContent: newContent, uniqueId } = this.createInfoWindow(
-            item.driver,
-            item.total,
-            item.order
-          );
+          const {
+            infoContent: newContent,
+            uniqueId,
+            viewOrderId,
+            viewChatId,
+          } = this.createInfoWindow(item.driver, item.total, item.order);
           const iconUrl =
             "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(icon);
           const isBlink = item.driver?.isBlink === true;
@@ -2796,7 +2833,13 @@ export default {
             }
 
             // Add event listeners only once for each marker
-            this.addMarkerEventListeners(markerInfo, item, uniqueId);
+            this.addMarkerEventListeners(
+              markerInfo,
+              item,
+              uniqueId,
+              viewOrderId,
+              viewChatId
+            );
 
             // Check if info window should be automatically shown (remaining minutes < 7)
             this.checkAndShowInfoWindow(markerInfo, item.order);
@@ -2856,7 +2899,13 @@ export default {
           }
 
           // Add event listeners only once for each marker
-          this.addMarkerEventListeners(markerInfo, item, uniqueId);
+          this.addMarkerEventListeners(
+            markerInfo,
+            item,
+            uniqueId,
+            viewOrderId,
+            viewChatId
+          );
 
           // Check if info window should be automatically shown (remaining minutes < 7)
           this.checkAndShowInfoWindow(markerInfo, item.order);
@@ -2924,7 +2973,13 @@ export default {
     },
 
     // New method to add event listeners cleanly
-    addMarkerEventListeners(markerInfo, item, uniqueId) {
+    addMarkerEventListeners(
+      markerInfo,
+      item,
+      uniqueId,
+      viewOrderId,
+      viewChatId
+    ) {
       const marker = markerInfo.marker;
 
       // Click event for marker
@@ -2946,15 +3001,37 @@ export default {
       google.maps.event.addListener(markerInfo.infoWindow, "domready", () => {
         // Small delay to ensure DOM is fully ready
         setTimeout(() => {
-          const popupElement = document.querySelector(".gm-style-iw");
-          const popupContent = document.querySelector(".gm-style-iw-d");
+          // Find the specific info window container for this marker
+          const infoWindowContainers =
+            document.querySelectorAll(".gm-style-iw");
+          let popupElement = null;
+          let popupContent = null;
+
+          // Find the correct info window container by checking if it contains our unique elements
+          for (const container of infoWindowContainers) {
+            const closeBtn = container.querySelector(`#${uniqueId}`);
+            if (closeBtn) {
+              popupElement = container;
+              popupContent = container.querySelector(".gm-style-iw-d");
+              break;
+            }
+          }
+
           if (popupContent) {
             popupContent.style.padding = "0px";
             popupContent.style.boxShadow = "none";
           }
-          const viewOrder = document.getElementById("view-order");
-          const viewChat = document.getElementById("view-chat");
-          const closeBtn = document.getElementById(uniqueId);
+
+          // Use the unique IDs to find elements within this specific info window
+          const viewOrder = popupElement
+            ? popupElement.querySelector(`#${viewOrderId}`)
+            : null;
+          const viewChat = popupElement
+            ? popupElement.querySelector(`#${viewChatId}`)
+            : null;
+          const closeBtn = popupElement
+            ? popupElement.querySelector(`#${uniqueId}`)
+            : null;
 
           if (closeBtn) {
             // Remove any existing event listeners to prevent duplicates
@@ -2979,7 +3056,13 @@ export default {
           }
 
           if (viewOrder) {
-            viewOrder.addEventListener("click", () => {
+            // Remove any existing event listeners to prevent duplicates
+            viewOrder.removeEventListener("click", viewOrder._viewOrderHandler);
+
+            // Create a new handler function
+            viewOrder._viewOrderHandler = (e) => {
+              e.preventDefault();
+              e.stopPropagation();
               const payload = {
                 driverChatId: item.driver._id,
                 orderId: item?.order?._id,
@@ -2988,13 +3071,25 @@ export default {
                   this.lastTotalMinutesMap[item?.order?.orderId],
               };
               this.$emit("openOrder", payload);
-            });
+            };
+
+            // Add the event listener
+            viewOrder.addEventListener("click", viewOrder._viewOrderHandler);
           }
 
           if (viewChat) {
-            viewChat.addEventListener("click", () => {
+            // Remove any existing event listeners to prevent duplicates
+            viewChat.removeEventListener("click", viewChat._viewChatHandler);
+
+            // Create a new handler function
+            viewChat._viewChatHandler = (e) => {
+              e.preventDefault();
+              e.stopPropagation();
               this.$emit("openChat", item?.order?._id);
-            });
+            };
+
+            // Add the event listener
+            viewChat.addEventListener("click", viewChat._viewChatHandler);
           }
 
           if (popupElement) {
@@ -3016,7 +3111,7 @@ export default {
               // Don't handle clicks on view-order or view-chat buttons
               if (
                 e.target &&
-                (e.target.id === "view-order" || e.target.id === "view-chat")
+                (e.target.id === viewOrderId || e.target.id === viewChatId)
               ) {
                 return;
               }
@@ -3027,6 +3122,15 @@ export default {
               if (this.activeInfoWindows.includes(markerInfo.infoWindow)) {
                 markerInfo.infoWindow.open(this.map, marker);
               }
+            });
+
+            // Add a specific handler to prevent event bubbling from this info window
+            popupElement.addEventListener("mousedown", (e) => {
+              e.stopPropagation();
+            });
+
+            popupElement.addEventListener("mouseup", (e) => {
+              e.stopPropagation();
             });
           }
         }, 100);
