@@ -597,8 +597,17 @@ export class CustomMarker extends google.maps.OverlayView {
     this.totalspan.style.left = "50%";
     this.totalspan.style.top = "46%";
     this.totalspan.style.transform = "translate(-50%, -130%)";
-    this.totalspan.style.width = "22px";
-    this.totalspan.style.height = "22px";
+    
+    // Make the marker bigger if there's only one item
+    if (this.items.length === 1) {
+      this.totalspan.style.width = "32px";
+      this.totalspan.style.height = "32px";
+      p.style.fontSize = "12px";
+    } else {
+      this.totalspan.style.width = "22px";
+      this.totalspan.style.height = "22px";
+      p.style.fontSize = "9px";
+    }
     this.totalspan.style.backgroundColor = getStatusColor(
       this.items.length > 0 ? this.items[this.items.length - 1].status : "QUEUE"
     );
@@ -707,7 +716,7 @@ export class CustomMarker extends google.maps.OverlayView {
       return;
     }
 
-    // Update center circle count or order ID
+    // Update center circle count or order ID and size
     if (this.totalspan) {
       const p = this.totalspan.querySelector("p");
       if (p) {
@@ -716,8 +725,16 @@ export class CustomMarker extends google.maps.OverlayView {
           const item = this.items[0];
           const orderId = item.orderId || item._id || item.order || "1";
           p.innerText = `#${orderId}`;
+          // Make the marker bigger for single item
+          this.totalspan.style.width = "32px";
+          this.totalspan.style.height = "32px";
+          p.style.fontSize = "12px";
         } else {
           p.innerText = this.items.length;
+          // Normal size for multiple items
+          this.totalspan.style.width = "22px";
+          this.totalspan.style.height = "22px";
+          p.style.fontSize = "9px";
         }
       }
     }
