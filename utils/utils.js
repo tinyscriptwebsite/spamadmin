@@ -597,8 +597,8 @@ export class CustomMarker extends google.maps.OverlayView {
     this.totalspan.style.left = "50%";
     this.totalspan.style.top = "46%";
     this.totalspan.style.transform = "translate(-50%, -130%)";
-    this.totalspan.style.width = "20px";
-    this.totalspan.style.height = "20px";
+    this.totalspan.style.width = "22px";
+    this.totalspan.style.height = "22px";
     this.totalspan.style.backgroundColor = getStatusColor(
       this.items.length > 0 ? this.items[this.items.length - 1].status : "QUEUE"
     );

@@ -135,7 +135,7 @@
             </div>
           </div>
           <!-- Action buttons row -->
-          <div class="d-flex mb-3 flex-md-wrap ga-6 p-2">
+          <div class="d-flex mb-3 flex-md-wrap gap-1 p-2">
             <reschedule-order
               v-if="
                 (data && data._id && !data?.status?.includes('DELIVERED')) ||
@@ -162,18 +162,20 @@
               :orderId="data?.orderId"
               :order="data?._id"
             />
-            <reorder
-              v-if="
-                data &&
-                data?.status.includes('DELIVERED') &&
-                data.status !== 'DELIVERED_COLLECTION' &&
-                data?.client &&
-                data?.product &&
-                data?.package
-              "
-              :payload="data"
-              @update="afterReorder"
-            />
+            <div class="mr-1">
+              <reorder
+                v-if="
+                  data &&
+                  data?.status.includes('DELIVERED') &&
+                  data.status !== 'DELIVERED_COLLECTION' &&
+                  data?.client &&
+                  data?.product &&
+                  data?.package
+                "
+                :payload="data"
+                @update="afterReorder"
+              />
+            </div>
             <UnSuspension
               @update="afterUnsuspend"
               v-if="!driver?.hasAccess"

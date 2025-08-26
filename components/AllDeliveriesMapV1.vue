@@ -2391,7 +2391,7 @@ export default {
         </div>
          <div class="order-status-bar d-flex justify-content-between">
         <p class="order-status-text-1 opacity-75 mt-1">${order?.destination} - #${order?.orderId}</p>
-        <p class="order-status-text-1 opacity-75 mt-1">Client Mo. ${order?.client?.phone}</p>
+        <p class="order-status-text-1 opacity-75 mt-1">Client Mobile: (905) 558-9596</p>
         </div>
       </div > `;
       }
@@ -3340,7 +3340,7 @@ export default {
 
 .circular-label-cluster {
   position: absolute;
-  transform: translate(-50%, -47%);
+  transform: translate(-50%, -45%);
   width: 120px;
   height: 120px;
   border-radius: 50%;
@@ -3400,7 +3400,7 @@ export default {
     opacity: 1;
   }
   50% {
-    opacity: 0.2;
+    opacity: 0.1;
   }
   100% {
     opacity: 1;
@@ -3448,8 +3448,8 @@ export default {
 /* Ensure Google Maps info window containers allow overflow */
 .gm-style-iw {
   overflow: visible !important;
-  /* background: transparent !important; */
-  padding: 0 !important;
+  padding: 2rem !important;
+  box-shadow: 2px 2px 10px 5px rgba(0, 0, 0, 0.1) !important;
 }
 
 .gm-style-iw-d {
