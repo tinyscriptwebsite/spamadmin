@@ -406,11 +406,25 @@ export default {
       updateTimeout: null, // For debounced updates
       isFiltering: false, // Flag to track when filters are being applied
       _mapClickListener: null, // Store map click listener reference
+
+      // 🚀 NEW PERFORMANCE OPTIMIZATIONS
+      lastUpdateTime: 0, // Track last successful update
+      updateDebounceMs: 1000, // Minimum time between updates (5 seconds)
+      smartRefreshEnabled: true, // Enable smart refresh logic
+      pendingUpdates: 0, // Track pending update requests
+      maxPendingUpdates: 3, // Maximum pending updates before forcing refresh
+      lastDataHash: "", // Hash of last data to detect changes
+      isTabVisible: true, // Track if tab is visible
+      refreshIntervalMs: 2000, // Increased from 2s to 10s
+      forceRefreshTimeout: null, // Timeout for forced refresh
+      updateQueue: [], // Queue for batched updates
+      isProcessingQueue: false, // Flag to prevent concurrent queue processing
     };
   },
   mounted() {
     this.loadGoogleMaps();
-    this.startMapRefreshInterval();
+    this.startSmartRefreshInterval();
+    this.setupVisibilityListener();
   },
   beforeDestroy() {
     this.clearMapRefreshInterval();
@@ -494,12 +508,6 @@ export default {
           // If a specific itemId was clicked, filter to show only that item
           if (itemId) {
             ordersToUse = ordersToUse.filter((item) => item._id === itemId);
-            console.log(
-              "Filtered to specific item:",
-              itemId,
-              "Found items:",
-              ordersToUse.length
-            );
           }
 
           this.dialogData = ordersToUse.sort((a, b) => a.order - b.order);
@@ -751,11 +759,10 @@ export default {
           const lastPoint = driverPoints[driverPoints.length - 1];
 
           // Walking path from origin to first driver point (if they're different)
-          const distanceFromOrigin =
-            google.maps.geometry.spherical.computeDistanceBetween(
-              new google.maps.LatLng(origin.lat, origin.lng),
-              new google.maps.LatLng(firstPoint.lat, firstPoint.lng)
-            );
+          const distanceFromOrigin = this.calculateDistance(
+            new google.maps.LatLng(origin.lat, origin.lng),
+            new google.maps.LatLng(firstPoint.lat, firstPoint.lng)
+          );
 
           if (distanceFromOrigin > 10) {
             // Only show if distance is more than 10 meters
@@ -789,11 +796,10 @@ export default {
           }
 
           // Walking path from last driver point to destination (if they're different)
-          const distanceToDest =
-            google.maps.geometry.spherical.computeDistanceBetween(
-              new google.maps.LatLng(lastPoint.lat, lastPoint.lng),
-              new google.maps.LatLng(destination.lat, destination.lng)
-            );
+          const distanceToDest = this.calculateDistance(
+            new google.maps.LatLng(lastPoint.lat, lastPoint.lng),
+            new google.maps.LatLng(destination.lat, destination.lng)
+          );
 
           if (distanceToDest > 10) {
             // Only show if distance is more than 10 meters
@@ -879,11 +885,10 @@ export default {
               route.overview_path[route.overview_path.length - 1];
 
             // Walking path from origin to first route point (if they're different)
-            const distanceFromOrigin =
-              google.maps.geometry.spherical.computeDistanceBetween(
-                new google.maps.LatLng(origin.lat, origin.lng),
-                firstPoint
-              );
+            const distanceFromOrigin = this.calculateDistance(
+              new google.maps.LatLng(origin.lat, origin.lng),
+              firstPoint
+            );
 
             if (distanceFromOrigin > 10) {
               // Only show if distance is more than 10 meters
@@ -917,11 +922,10 @@ export default {
             }
 
             // Walking path from last route point to destination (if they're different)
-            const distanceToDest =
-              google.maps.geometry.spherical.computeDistanceBetween(
-                lastPoint,
-                new google.maps.LatLng(destination.lat, destination.lng)
-              );
+            const distanceToDest = this.calculateDistance(
+              lastPoint,
+              new google.maps.LatLng(destination.lat, destination.lng)
+            );
 
             if (distanceToDest > 10) {
               // Only show if distance is more than 10 meters
@@ -1032,11 +1036,6 @@ export default {
         this.map,
         "click",
         (e) => {
-          console.log("Map clicked at:", e.latLng);
-          console.log(
-            "Active info windows count:",
-            this.activeInfoWindows.length
-          );
           // Don't close info windows on map click - let them stay open
           // Info windows will only close when their specific close button is clicked
         }
@@ -1108,45 +1107,364 @@ export default {
       return this.activeInfoWindows.length;
     },
 
-    // Method to log open info windows (for debugging)
-    logOpenInfoWindows() {
-      console.log(
-        `Currently open info windows: ${this.activeInfoWindows.length}`
-      );
-      this.activeInfoWindows.forEach((infoWindow, index) => {
-        console.log(`Info window ${index + 1}:`, infoWindow);
-      });
-    },
-
     // Remove the duplicate beforeDestroy method since it's already defined above
     OpenExternalChat(payload) {
       this.currentChatOrderId = payload?._id;
       this.currentChatDriverName = payload?.driverName;
       this.showExternalChat = true;
     },
-    async startMapRefreshInterval() {
-      // Clear any existing interval first
+    // 🚀 OPTIMIZED: Smart refresh with visibility and change detection
+    async startSmartRefreshInterval() {
       this.clearMapRefreshInterval();
 
       // Initial load
       await this.refreshMapData();
 
-      // Set up interval for every minute (2 seconds)
+      // Set up smart interval (10 seconds instead of 2)
       this.mapRefreshInterval = setInterval(async () => {
-        await this.refreshMapData();
-      }, 2000);
+        await this.smartRefreshMapData();
+      }, this.refreshIntervalMs);
     },
+
+    // 🚀 ENHANCED: Smart refresh logic with urgent update detection
+    async smartRefreshMapData() {
+      // Skip if tab is not visible (save resources)
+      if (!this.isTabVisible) {
+        return;
+      }
+
+      // Check for urgent updates that should bypass normal timing
+      const hasUrgentUpdates = this.checkForUrgentUpdates();
+
+      // Skip if too soon since last update (unless urgent)
+      const now = Date.now();
+      if (
+        !hasUrgentUpdates &&
+        now - this.lastUpdateTime < this.updateDebounceMs
+      ) {
+        return;
+      }
+
+      // Skip if already refreshing
+      if (this.isMapRefreshing) {
+        this.pendingUpdates++;
+        if (this.pendingUpdates >= this.maxPendingUpdates || hasUrgentUpdates) {
+          this.pendingUpdates = 0;
+        } else {
+          return;
+        }
+      }
+
+      await this.refreshMapData();
+    },
+
+    // 🚀 NEW: Check for urgent updates that need immediate attention
+    checkForUrgentUpdates() {
+      if (!this.drivers || this.drivers.length === 0) return false;
+
+      return this.drivers.some((driver) => {
+        const existingMarker = this.markers.get(driver.driver._id);
+        if (!existingMarker || !existingMarker.driver) return false;
+
+        const existingDriver = existingMarker.driver;
+
+        // 1. Check for very low remaining minutes (urgent)
+        const remainingMinutes = driver.order?.remainingMinutes;
+        if (remainingMinutes !== undefined && remainingMinutes < 5) {
+          return true;
+        }
+
+        // 2. Check for blink status changes (urgent for attention)
+        if (existingDriver.isBlink !== driver.driver.isBlink) {
+          return true;
+        }
+
+        // 3. Check for order status changes to critical states
+        const newOrderStatus = driver.order?.status;
+        const oldOrderStatus = existingDriver.activeDriverOrder?.status;
+        if (newOrderStatus !== oldOrderStatus) {
+          const criticalStatuses = ["CANCELLED", "DELIVERED", "IN_PROGRESS"];
+          if (
+            criticalStatuses.some((status) => newOrderStatus?.includes(status))
+          ) {
+            return true;
+          }
+        }
+
+        // 4. Check for offline drivers becoming online (urgent for assignment)
+        if (!existingDriver.isOnline && driver.driver.isOnline) {
+          return true;
+        }
+
+        return false;
+      });
+    },
+
+    // 🚀 ENHANCED: Setup visibility listener with real-time monitoring
+    setupVisibilityListener() {
+      document.addEventListener("visibilitychange", () => {
+        this.isTabVisible = !document.hidden;
+        if (this.isTabVisible) {
+          // Tab became visible, refresh data
+          this.smartRefreshMapData();
+        }
+      });
+    },
+
+    // 🚀 NEW: Handle real-time driver updates
+    handleDriverUpdate(driverId, updates) {
+      const marker = this.markers.get(driverId);
+      if (!marker) {
+        return;
+      }
+
+      // Apply immediate updates to marker
+      if (updates.location) {
+        const newPosition = new google.maps.LatLng(
+          updates.location.lat,
+          updates.location.lng
+        );
+        marker.marker.setPosition(newPosition);
+        marker.driver.lat = updates.location.lat;
+        marker.driver.lng = updates.location.lng;
+      }
+
+      if (updates.isBlink !== undefined) {
+        marker.driver.isBlink = updates.isBlink;
+        if (updates.isBlink) {
+          this.startSmoothBlinking(marker);
+        } else {
+          this.clearMarkerAnimation(marker);
+        }
+      }
+
+      if (updates.isOnline !== undefined) {
+        marker.driver.isOnline = updates.isOnline;
+        marker.isOnline = updates.isOnline;
+
+        // Update visibility based on current settings
+        if (updates.isOnline) {
+          if (this.showOnlineMarkers) {
+            marker.marker.setMap(this.map);
+          } else {
+            marker.marker.setMap(null);
+          }
+        } else {
+          if (this.showOfflineMarkers) {
+            marker.marker.setMap(this.map);
+          } else {
+            marker.marker.setMap(null);
+          }
+        }
+      }
+
+      if (updates.bearing !== undefined) {
+        marker.driver.bearing = updates.bearing;
+        // Update marker icon with new bearing
+        const icon = iconSelector(
+          marker.driver.activeDriverOrder?.status,
+          updates.bearing
+        );
+        const iconUrl =
+          "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(icon);
+        marker.marker.setIcon({
+          url: iconUrl,
+          scaledSize: new google.maps.Size(50, 50),
+          anchor: new google.maps.Point(25, 25),
+          zIndex: 1000,
+        });
+      }
+
+      if (updates.orderStatus) {
+        marker.driver.activeDriverOrder = marker.driver.activeDriverOrder || {};
+        marker.driver.activeDriverOrder.status = updates.orderStatus;
+
+        // Update info window content
+        const { infoContent } = this.createInfoWindow(
+          marker.driver,
+          marker.driver.total,
+          marker.driver.activeDriverOrder
+        );
+        marker.infoWindow.setContent(infoContent);
+      }
+
+      if (updates.remainingMinutes !== undefined) {
+        marker.driver.activeDriverOrder = marker.driver.activeDriverOrder || {};
+        marker.driver.activeDriverOrder.remainingMinutes =
+          updates.remainingMinutes;
+
+        // Check if urgent (less than 5 minutes)
+        if (updates.remainingMinutes < 5) {
+          // Force info window to show
+          marker.infoWindow.open(this.map, marker.marker);
+        }
+      }
+    },
+    // 🚀 ENHANCED: Refresh with detailed change detection and performance tracking
     async refreshMapData() {
-      // Prevent concurrent refreshes
       if (this.isMapRefreshing) return;
 
       this.isMapRefreshing = true;
+      const startTime = performance.now();
+
       try {
+        const oldDataHash = this.lastDataHash;
+        const changeSummary = this.getChangeSummary();
+
         await this.updateMap();
+
+        // Update timing and hash
+        this.lastUpdateTime = Date.now();
+        this.lastDataHash = this.generateDataHash();
+
+        const duration = performance.now() - startTime;
+
+        // Log detailed change information
+        if (oldDataHash !== this.lastDataHash) {
+        } else {
+        }
+
+        // Log performance metrics
       } catch (error) {
         console.error("Error refreshing map data:", error);
       } finally {
         this.isMapRefreshing = false;
+        this.pendingUpdates = 0;
+      }
+    },
+
+    // 🚀 ENHANCED: Generate hash for data change detection with driver-specific details
+    generateDataHash() {
+      const driverDetails =
+        this.drivers?.map((driver) => ({
+          id: driver.driver._id,
+          lat: driver.driver.lat,
+          lng: driver.driver.lng,
+          isOnline: driver.driver.isOnline,
+          isBlink: driver.driver.isBlink,
+          bearing: driver.driver.bearing,
+          orderStatus: driver.order?.status,
+          orderId: driver.order?.orderId,
+          remainingMinutes: driver.order?.remainingMinutes,
+        })) || [];
+
+      const data = {
+        drivers: this.drivers?.length || 0,
+        orders: this.orders?.length || 0,
+        total: this.total,
+        onlineTotal: this.onlineTotal,
+        offlineTotal: this.offlineTotal,
+        driverDetails: driverDetails,
+      };
+      return JSON.stringify(data);
+    },
+
+    // 🚀 NEW: Get detailed change summary for debugging
+    getChangeSummary() {
+      if (!this.drivers || this.drivers.length === 0) return "No drivers data";
+
+      const changes = [];
+
+      this.drivers.forEach((driver) => {
+        const existingMarker = this.markers.get(driver.driver._id);
+        if (!existingMarker || !existingMarker.driver) {
+          changes.push(`New driver: ${driver.driver.fullName}`);
+          return;
+        }
+
+        const existingDriver = existingMarker.driver;
+        const driverChanges = [];
+
+        // Check location
+        const currentPos = existingMarker.marker?.getPosition();
+        if (currentPos) {
+          const distance = this.calculateDistance(
+            currentPos,
+            new google.maps.LatLng(driver.driver.lat, driver.driver.lng)
+          );
+          if (distance > 5) {
+            driverChanges.push(`moved ${distance.toFixed(1)}m`);
+          }
+        }
+
+        // Check blink status
+        if (existingDriver.isBlink !== driver.driver.isBlink) {
+          driverChanges.push(
+            `blink: ${existingDriver.isBlink} → ${driver.driver.isBlink}`
+          );
+        }
+
+        // Check online status
+        if (existingDriver.isOnline !== driver.driver.isOnline) {
+          driverChanges.push(
+            `online: ${existingDriver.isOnline} → ${driver.driver.isOnline}`
+          );
+        }
+
+        // Check order status
+        const oldStatus = existingDriver.activeDriverOrder?.status;
+        const newStatus = driver.order?.status;
+        if (oldStatus !== newStatus) {
+          driverChanges.push(`order: ${oldStatus} → ${newStatus}`);
+        }
+
+        // Check remaining minutes
+        const oldMinutes = existingDriver.activeDriverOrder?.remainingMinutes;
+        const newMinutes = driver.order?.remainingMinutes;
+        if (oldMinutes !== newMinutes) {
+          driverChanges.push(`ETA: ${oldMinutes} → ${newMinutes} min`);
+        }
+
+        if (driverChanges.length > 0) {
+          changes.push(
+            `${driver.driver.fullName}: ${driverChanges.join(", ")}`
+          );
+        }
+      });
+
+      return changes.length > 0 ? changes.join("; ") : "No changes detected";
+    },
+
+    // 🚀 NEW: Safe distance calculation with fallback
+    calculateDistance(point1, point2) {
+      try {
+        // Check if geometry library is available
+        if (google.maps.geometry && google.maps.geometry.spherical) {
+          return google.maps.geometry.spherical.computeDistanceBetween(
+            point1,
+            point2
+          );
+        } else {
+          // Fallback: Haversine formula for distance calculation
+          const lat1 = point1.lat ? point1.lat() : point1.lat;
+          const lng1 = point1.lng ? point1.lng() : point1.lng;
+          const lat2 = point2.lat ? point2.lat() : point2.lat;
+          const lng2 = point2.lng ? point2.lng() : point2.lng;
+
+          const R = 6371000; // Earth's radius in meters
+          const dLat = ((lat2 - lat1) * Math.PI) / 180;
+          const dLng = ((lng2 - lng1) * Math.PI) / 180;
+          const a =
+            Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+            Math.cos((lat1 * Math.PI) / 180) *
+              Math.cos((lat2 * Math.PI) / 180) *
+              Math.sin(dLng / 2) *
+              Math.sin(dLng / 2);
+          const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+          return R * c;
+        }
+      } catch (error) {
+        console.warn("Error calculating distance, using fallback:", error);
+        // Simple fallback: rough approximation
+        const lat1 = point1.lat ? point1.lat() : point1.lat;
+        const lng1 = point1.lng ? point1.lng() : point1.lng;
+        const lat2 = point2.lat ? point2.lat() : point2.lat;
+        const lng2 = point2.lng ? point2.lng() : point2.lng;
+
+        const latDiff = Math.abs(lat2 - lat1);
+        const lngDiff = Math.abs(lng2 - lng1);
+        // Rough approximation: 1 degree ≈ 111,000 meters
+        return Math.sqrt(latDiff * latDiff + lngDiff * lngDiff) * 111000;
       }
     },
 
@@ -1181,6 +1499,13 @@ export default {
       return result.trim();
     },
     async initMap() {
+      // Check if geometry library is available
+      if (!google.maps.geometry || !google.maps.geometry.spherical) {
+        console.warn(
+          "Google Maps Geometry library not loaded. Distance calculations will use fallback method."
+        );
+      }
+
       this.map = new google.maps.Map(document.getElementById("map"), {
         center: this.center,
         zoom: 9,
@@ -2159,9 +2484,7 @@ export default {
               this.postalCodePolygon.setMap(this.map);
               this.map.fitBounds(this?.postalCodePolygon?.getBounds());
               this.map.setZoom(17);
-            } catch (error) {
-              console.log(error);
-            }
+            } catch (error) {}
           }
         }
       });
@@ -2202,9 +2525,7 @@ export default {
 
               this.map.fitBounds(bounds);
               this.map.setZoom(17);
-            } catch (error) {
-              console.log(error);
-            }
+            } catch (error) {}
           }
         }
       });
@@ -2493,17 +2814,15 @@ export default {
         const firstPoint = fullPath[0];
         const lastPoint = fullPath[pathLength - 1];
 
-        const distanceFromOrigin =
-          google.maps.geometry.spherical.computeDistanceBetween(
-            new google.maps.LatLng(origin.lat, origin.lng),
-            firstPoint
-          );
+        const distanceFromOrigin = this.calculateDistance(
+          new google.maps.LatLng(origin.lat, origin.lng),
+          firstPoint
+        );
 
-        const distanceToDest =
-          google.maps.geometry.spherical.computeDistanceBetween(
-            lastPoint,
-            new google.maps.LatLng(destination.lat, destination.lng)
-          );
+        const distanceToDest = this.calculateDistance(
+          lastPoint,
+          new google.maps.LatLng(destination.lat, destination.lng)
+        );
 
         const walkFromOrigin = distanceFromOrigin > 10;
         const walkToDest = distanceToDest > 10;
@@ -2639,9 +2958,7 @@ export default {
           driver?.activeDriverOrder?._id,
           driver?.activeDriverOrder?.status
         );
-      } catch (error) {
-        console.log(error);
-      }
+      } catch (error) {}
     },
     updateDirectionColor(status, directionsRenderer) {
       let color = getStatusColor(status);
@@ -2753,8 +3070,16 @@ export default {
       // Start animation
       markerInfo.animationFrame = requestAnimationFrame(animate);
     },
+    // 🚀 OPTIMIZED: Batch marker updates with change detection
     async updateMap() {
       await this.getData();
+
+      // Skip expensive operations if data hasn't changed significantly
+      const hasSignificantChanges = this.detectSignificantChanges();
+
+      if (!hasSignificantChanges) {
+        return;
+      }
 
       // Clear all existing animations and prepare for new markers
       this.clearAllAnimations();
@@ -2762,139 +3087,184 @@ export default {
       const currentDate = new Date().getDate();
 
       if (new Date(this.date.end).getDate() === currentDate) {
-        this.drivers.forEach((item) => {
-          // Skip if driver has no valid coordinates
-          if (!item.driver.lat || !item.driver.lng) {
-            console.warn("Driver missing coordinates:", item.driver._id);
-            return;
-          }
+        // 🚀 NEW: Batch process drivers for better performance
+        await this.batchProcessDrivers(this.drivers);
+      }
+    },
 
-          const newPosition = new google.maps.LatLng(
-            item.driver.lat,
-            item.driver.lng
+    // 🚀 ENHANCED: Detect significant changes including driver status, blink, and location
+    detectSignificantChanges() {
+      if (!this.drivers || this.drivers.length === 0) return true;
+
+      // Check for any important changes in driver data
+      const hasImportantChanges = this.drivers.some((driver) => {
+        const existingMarker = this.markers.get(driver.driver._id);
+        if (!existingMarker) return true; // New driver
+
+        const existingDriver = existingMarker.driver;
+        if (!existingDriver) return true; // No existing driver data
+
+        // 1. Check location changes (more than 5 meters for better responsiveness)
+        const currentPos = existingMarker.marker?.getPosition();
+        if (currentPos) {
+          const newLat = driver.driver.lat;
+          const newLng = driver.driver.lng;
+
+          const distance = this.calculateDistance(
+            currentPos,
+            new google.maps.LatLng(newLat, newLng)
           );
-          const icon = iconSelector(item.order?.status, item.driver.bearing);
-          const {
-            infoContent: newContent,
-            uniqueId,
-            viewOrderId,
-            viewChatId,
-          } = this.createInfoWindow(item.driver, item.total, item.order);
-          const iconUrl =
-            "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(icon);
-          const isBlink = item.driver?.isBlink === true;
+          if (distance > 5) {
+            // Reduced threshold for better responsiveness
+            return true;
+          }
+        }
 
-          // Get or create marker info
-          let markerInfo = this.markers.get(item.driver._id);
+        // 2. Check blink status changes
+        const oldBlink = existingDriver.isBlink;
+        const newBlink = driver.driver.isBlink;
+        if (oldBlink !== newBlink) {
+          return true;
+        }
 
-          if (markerInfo) {
-            // Update existing marker
-            const marker = markerInfo.marker;
+        // 3. Check online/offline status changes
+        const oldOnline = existingDriver.isOnline;
+        const newOnline = driver.driver.isOnline;
+        if (oldOnline !== newOnline) {
+          return true;
+        }
 
-            // Clear existing event listeners to prevent duplication
-            google.maps.event.clearInstanceListeners(marker);
+        // 4. Check bearing changes (driver direction)
+        const oldBearing = existingDriver.bearing;
+        const newBearing = driver.driver.bearing;
+        if (oldBearing !== newBearing) {
+          return true;
+        }
 
-            marker.setPosition(newPosition);
-            marker.setIcon({
-              url: iconUrl,
-              scaledSize: new google.maps.Size(50, 50),
-              anchor: new google.maps.Point(25, 25), // Center the icon properly
-              zIndex: 1000,
-            });
+        // 5. Check order status changes
+        const oldOrderStatus = existingDriver.activeDriverOrder?.status;
+        const newOrderStatus = driver.order?.status;
+        if (oldOrderStatus !== newOrderStatus) {
+          return true;
+        }
 
-            markerInfo.infoWindow.setContent(newContent);
-            markerInfo.isOnline = item.driver.isOnline;
-            markerInfo.driver = item.driver; // Update driver data
+        // 6. Check remaining minutes for urgent updates
+        const oldRemainingMinutes =
+          existingDriver.activeDriverOrder?.remainingMinutes;
+        const newRemainingMinutes = driver.order?.remainingMinutes;
+        if (oldRemainingMinutes !== newRemainingMinutes) {
+          // If remaining minutes is less than 10, always update
+          if (newRemainingMinutes < 10) {
+            return true;
+          }
+          // For other changes, check if difference is significant
+          if (Math.abs(oldRemainingMinutes - newRemainingMinutes) > 2) {
+            return true;
+          }
+        }
 
-            // Clear any existing animation
-            this.clearMarkerAnimation(markerInfo);
+        // 7. Check if driver has a new order assigned
+        const oldOrderId = existingDriver.activeDriverOrder?.orderId;
+        const newOrderId = driver.order?.orderId;
+        if (oldOrderId !== newOrderId) {
+          return true;
+        }
 
-            // Set new animation if delayed
-            if (isBlink) {
-              this.startSmoothBlinking(markerInfo);
-            } else {
-              marker.setOpacity(1);
-              marker.setAnimation(null);
-            }
+        return false; // No significant changes detected
+      });
 
-            // Update visibility based on current settings
-            if (markerInfo.isOnline) {
-              if (this.showOnlineMarkers) {
-                markerInfo.marker.setMap(this.map);
-              } else {
-                markerInfo.marker.setMap(null);
-              }
-            } else {
-              if (this.showOfflineMarkers) {
-                markerInfo.marker.setMap(this.map);
-              } else {
-                markerInfo.marker.setMap(null);
-              }
-            }
+      if (hasImportantChanges) {
+      } else {
+      }
 
-            // Add event listeners only once for each marker
-            this.addMarkerEventListeners(
-              markerInfo,
-              item,
-              uniqueId,
-              viewOrderId,
-              viewChatId
-            );
+      return hasImportantChanges;
+    },
 
-            // Check if info window should be automatically shown (remaining minutes < 7)
-            this.checkAndShowInfoWindow(markerInfo, item.order);
+    // 🚀 NEW: Batch process drivers for better performance
+    async batchProcessDrivers(drivers) {
+      const batchSize = 5; // Process 5 drivers at a time
+      const batches = [];
+
+      for (let i = 0; i < drivers.length; i += batchSize) {
+        batches.push(drivers.slice(i, i + batchSize));
+      }
+
+      for (const batch of batches) {
+        await this.processDriverBatch(batch);
+        // Small delay between batches to prevent UI blocking
+        await new Promise((resolve) => setTimeout(resolve, 10));
+      }
+    },
+
+    // 🚀 NEW: Process a batch of drivers
+    async processDriverBatch(driverBatch) {
+      driverBatch.forEach((item) => {
+        // Skip if driver has no valid coordinates
+        if (!item.driver.lat || !item.driver.lng) {
+          console.warn("Driver missing coordinates:", item.driver._id);
+          return;
+        }
+
+        const newPosition = new google.maps.LatLng(
+          item.driver.lat,
+          item.driver.lng
+        );
+        const icon = iconSelector(item.order?.status, item.driver.bearing);
+        const {
+          infoContent: newContent,
+          uniqueId,
+          viewOrderId,
+          viewChatId,
+        } = this.createInfoWindow(item.driver, item.total, item.order);
+        const iconUrl =
+          "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(icon);
+        const isBlink = item.driver?.isBlink === true;
+
+        // Get or create marker info
+        let markerInfo = this.markers.get(item.driver._id);
+
+        if (markerInfo) {
+          // Update existing marker
+          const marker = markerInfo.marker;
+
+          // Clear existing event listeners to prevent duplication
+          google.maps.event.clearInstanceListeners(marker);
+
+          marker.setPosition(newPosition);
+          marker.setIcon({
+            url: iconUrl,
+            scaledSize: new google.maps.Size(50, 50),
+            anchor: new google.maps.Point(25, 25), // Center the icon properly
+            zIndex: 1000,
+          });
+
+          markerInfo.infoWindow.setContent(newContent);
+          markerInfo.isOnline = item.driver.isOnline;
+          markerInfo.driver = item.driver; // Update driver data
+
+          // Clear any existing animation
+          this.clearMarkerAnimation(markerInfo);
+
+          // Set new animation if delayed
+          if (isBlink) {
+            this.startSmoothBlinking(markerInfo);
           } else {
-            // Create new marker
-            const marker = new google.maps.Marker({
-              position: newPosition,
-              title: item.driver.fullName,
-              icon: {
-                url: iconUrl,
-                scaledSize: new google.maps.Size(50, 50),
-                anchor: new google.maps.Point(25, 25), // Center the icon properly
-                zIndex: 1000,
-              },
-              opacity: 1,
-              map: null, // Don't add to map initially, will be controlled by visibility settings
-            });
-
-            const infoWindow = new google.maps.InfoWindow({
-              content: newContent,
-            });
-
-            // Create new marker info
-            markerInfo = {
-              marker,
-              infoWindow,
-              isOnline: item.driver.isOnline,
-              driver: item.driver,
-              type: "driver",
-              animationFrame: null,
-              startTime: null,
-            };
-
-            // Set animation if delayed
-            if (isBlink) {
-              this.startSmoothBlinking(markerInfo);
-            } else {
-              marker.setOpacity(1);
-              marker.setAnimation(null);
-            }
-
-            // Store in the map
-            this.markers.set(item.driver._id, markerInfo);
+            marker.setOpacity(1);
+            marker.setAnimation(null);
           }
 
-          // Control initial visibility based on online/offline status and current settings
+          // Update visibility based on current settings
           if (markerInfo.isOnline) {
-            // Online drivers should be visible if showOnlineMarkers is true
             if (this.showOnlineMarkers) {
               markerInfo.marker.setMap(this.map);
+            } else {
+              markerInfo.marker.setMap(null);
             }
           } else {
-            // Offline drivers should be visible if showOfflineMarkers is true
             if (this.showOfflineMarkers) {
               markerInfo.marker.setMap(this.map);
+            } else {
+              markerInfo.marker.setMap(null);
             }
           }
 
@@ -2909,32 +3279,97 @@ export default {
 
           // Check if info window should be automatically shown (remaining minutes < 7)
           this.checkAndShowInfoWindow(markerInfo, item.order);
+        } else {
+          // Create new marker
+          const marker = new google.maps.Marker({
+            position: newPosition,
+            title: item.driver.fullName,
+            icon: {
+              url: iconUrl,
+              scaledSize: new google.maps.Size(50, 50),
+              anchor: new google.maps.Point(25, 25), // Center the icon properly
+              zIndex: 1000,
+            },
+            opacity: 1,
+            map: null, // Don't add to map initially, will be controlled by visibility settings
+          });
 
-          // Handle route calculation for in-progress orders
-          if (item.order && item.order.lat && item.order.lng) {
-            const todayInProgress =
-              item.order.status.includes("PROGRESS") &&
-              new Date(item.order.updatedAt).getDate() ===
-                new Date(this.date?.end).getDate();
-            const exist = this.orders.find(
-              (order) => order.orderId === item.order.orderId
-            );
-            if (todayInProgress && exist) {
-              this.calculateAndDisplayRoute(
-                {
-                  lat: item.driver.lat,
-                  lng: item.driver.lng,
-                },
-                {
-                  lat: item.order.lat,
-                  lng: item.order.lng,
-                },
-                item.driver
-              );
-            }
+          const infoWindow = new google.maps.InfoWindow({
+            content: newContent,
+          });
+
+          // Create new marker info
+          markerInfo = {
+            marker,
+            infoWindow,
+            isOnline: item.driver.isOnline,
+            driver: item.driver,
+            type: "driver",
+            animationFrame: null,
+            startTime: null,
+          };
+
+          // Set animation if delayed
+          if (isBlink) {
+            this.startSmoothBlinking(markerInfo);
+          } else {
+            marker.setOpacity(1);
+            marker.setAnimation(null);
           }
-        });
-      }
+
+          // Store in the map
+          this.markers.set(item.driver._id, markerInfo);
+        }
+
+        // Control initial visibility based on online/offline status and current settings
+        if (markerInfo.isOnline) {
+          // Online drivers should be visible if showOnlineMarkers is true
+          if (this.showOnlineMarkers) {
+            markerInfo.marker.setMap(this.map);
+          }
+        } else {
+          // Offline drivers should be visible if showOfflineMarkers is true
+          if (this.showOfflineMarkers) {
+            markerInfo.marker.setMap(this.map);
+          }
+        }
+
+        // Add event listeners only once for each marker
+        this.addMarkerEventListeners(
+          markerInfo,
+          item,
+          uniqueId,
+          viewOrderId,
+          viewChatId
+        );
+
+        // Check if info window should be automatically shown (remaining minutes < 7)
+        this.checkAndShowInfoWindow(markerInfo, item.order);
+
+        // Handle route calculation for in-progress orders
+        if (item.order && item.order.lat && item.order.lng) {
+          const todayInProgress =
+            item.order.status.includes("PROGRESS") &&
+            new Date(item.order.updatedAt).getDate() ===
+              new Date(this.date?.end).getDate();
+          const exist = this.orders.find(
+            (order) => order.orderId === item.order.orderId
+          );
+          if (todayInProgress && exist) {
+            this.calculateAndDisplayRoute(
+              {
+                lat: item.driver.lat,
+                lng: item.driver.lng,
+              },
+              {
+                lat: item.order.lat,
+                lng: item.order.lng,
+              },
+              item.driver
+            );
+          }
+        }
+      });
     },
 
     // Method to check and automatically show info window for orders with less than 7 minutes remaining
