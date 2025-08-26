@@ -525,8 +525,8 @@
               :items-per-page="10"
               :mobile-breakpoint="0"
               class="elevation-0"
-              show-expand
               single-expand
+              show-expand
               :search="search"
               :loading="loading"
               item-key="_id"
@@ -558,7 +558,7 @@
                 >
                   {{
                     item.ETADelay > 0
-                      ? `Late by ${calculateLateTime(item.ETADelay)}`
+                      ? `${calculateLateTime(item.ETADelay)}`
                       : "On time"
                   }}
                 </span>
@@ -567,8 +567,15 @@
                     item.status.includes('PENDING') ||
                     item.status === 'RESCHEDULED'
                   "
-                  >{{ formatDelay(item, list) }}</span
                 >
+                  {{ formatDelay(item, list) }}</span
+                >
+                <span v-else>-</span>
+              </template>
+              <template #[`item.expectedDeliveryTime`]="{ item }">
+                <span v-if="item.expectedDeliveryTime">{{
+                  formatTime(item.expectedDeliveryTime)
+                }}</span>
                 <span v-else>-</span>
               </template>
               <template #[`item.product`]="{ item }">
@@ -634,30 +641,19 @@
               </template>
               <template #expanded-item="{ headers, item }">
                 <td :colspan="headers.length">
-                  <div class="px-10 py-2 expanded-content">
-                    <!-- ETA Column Content -->
-                    <div class="mb-2">
-                      <div>
-                        ETA:
-                        <p>Approximate Arrival</p>
-                        {{
-                          item.expectedDeliveryTime
-                            ? formatTime(item.expectedDeliveryTime)
-                            : "To be calculated"
-                        }}
-                      </div>
-                    </div>
-
+                  <div
+                    class="px-10 py-2 expanded-content d-flex justify-start align-start flex-column"
+                  >
                     <!-- created By Column Content -->
                     <div class="mb-2">
-                      <div>
-                        Created By:
+                      <div class="d-flex align-center ga-8">
+                        <span class="font-weight-medium"> Created By: </span>
                         {{ item.creator?.fullName }}
                       </div>
                     </div>
                     <!-- Actions Column Content -->
-                    <div>
-                      Actions:
+                    <div class="d-flex align-center ga-8">
+                      <span class="font-weight-medium"> Actions: </span>
                       <div class="d-flex align-center">
                         <chat-with-person
                           v-if="item.driver"
@@ -808,7 +804,6 @@ export default {
         {
           text: "Order No.",
           value: "orderId",
-          sortable: true,
           align: "center",
           sortable: true,
           class: "text-no-wrap subtitle-1 px-0",
@@ -819,10 +814,9 @@ export default {
         {
           text: "Product",
           value: "product",
-          sortable: true,
           align: "center",
           sortable: true,
-          class: "text-no-wrap subtitle-1 px-0",
+          class: " subtitle-1 px-0",
           groupable: true,
           filterable: true,
           cellClass: ["text-no-wrap px-1"],
@@ -830,7 +824,6 @@ export default {
         {
           text: "Order Date",
           value: "createdAt",
-          sortable: true,
           align: "center",
           sortable: true,
           class: "text-no-wrap subtitle-1 px-0",
@@ -841,7 +834,6 @@ export default {
         {
           text: "Updated Date",
           value: "updatedAt",
-          sortable: true,
           align: "center",
           sortable: true,
           class: "text-no-wrap subtitle-1 px-0",
@@ -852,7 +844,6 @@ export default {
         {
           text: "Customer",
           value: "customer",
-          sortable: true,
           align: "center",
           sortable: true,
           class: "text-no-wrap subtitle-1 px-0",
@@ -863,7 +854,6 @@ export default {
         {
           text: "Driver",
           value: "driver.fullName",
-          sortable: true,
           align: "center",
           sortable: true,
           class: "text-no-wrap subtitle-1 px-0",
@@ -876,7 +866,6 @@ export default {
           value: "orderAmount",
           sortable: true,
           align: "center",
-          sortable: true,
           class: "text-no-wrap subtitle-1 px-0",
           groupable: true,
           filterable: true,
@@ -887,7 +876,6 @@ export default {
           value: "paidCollection",
           sortable: true,
           align: "center",
-          sortable: true,
           class: "text-no-wrap subtitle-1 px-0",
           groupable: true,
           filterable: true,
@@ -897,6 +885,15 @@ export default {
           text: "Collection",
           value: "unpaidCollection",
           sortable: true,
+          align: "center",
+          class: "text-no-wrap subtitle-1 px-0",
+          groupable: true,
+          filterable: true,
+          cellClass: ["text-no-wrap px-1"],
+        },
+        {
+          text: "ETA",
+          value: "expectedDeliveryTime",
           align: "center",
           sortable: true,
           class: "text-no-wrap subtitle-1 px-0",

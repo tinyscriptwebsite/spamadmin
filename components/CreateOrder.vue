@@ -684,9 +684,9 @@ export default {
         if (input.length <= 3) {
           output = '(' + input;
         } else if (input.length <= 6) {
-          output = '(' + input.substring(0, 3) + ') ' + input.substring(3);
+          output = '(' + input.substring(0, 3) + ')\n' + input.substring(3);
         } else {
-          output = '(' + input.substring(0, 3) + ') ' + input.substring(3, 6) + '-' + input.substring(6);
+          output = '(' + input.substring(0, 3) + ')\n' + input.substring(3, 6) + '-' + input.substring(6);
         }
       }
       

@@ -182,7 +182,7 @@ LazyHydrate
                 >
                   {{
                     item.ETADelay > 0
-                      ? `Late by ${calculateLateTime(item.ETADelay)}`
+                      ? `${calculateLateTime(item.ETADelay)}`
                       : "On time"
                   }}
                 </span>
