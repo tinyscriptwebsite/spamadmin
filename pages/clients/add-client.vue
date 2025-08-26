@@ -23,8 +23,19 @@
               <div class="form-group">
                 <label class="fw-medium opacity-50 mb-1" for="">Phone Number</label>
                 <div class="input-group ao-input-group">
-                  <input v-model="body.phone" type="text" class="form-control shadow-none"
-                    placeholder="Enter Phone Number" />
+                  <input 
+                    v-model="body.phone" 
+                    type="tel" 
+                    class="form-control shadow-none"
+                    :class="{ 'field-error': validationErrors.phone }"
+                    placeholder="(555) 123-4567" 
+                    @input="formatPhoneNumber"
+                    @blur="validatePhoneNumber"
+                    maxlength="14"
+                  />
+                  <div v-if="validationErrors.phone" class="invalid-feedback d-block">
+                    Please enter a valid Canadian phone number
+                  </div>
                 </div>
               </div>
             </div>
@@ -328,6 +339,9 @@ export default {
         province: "",
       },
       loading: false,
+      validationErrors: {
+        phone: false,
+      },
     };
   },
   watch: {
@@ -340,7 +354,71 @@ export default {
       this.body.city = e.city;
       // this.body.postalCode = e.name;
     },
+    formatPhoneNumber(event) {
+      let input = event.target.value.replace(/\D/g, ''); // Remove non-digits
+      let output = '';
+
+      // Limit to 10 digits for Canadian phone numbers
+      if (input.length > 10) {
+        input = input.substring(0, 10);
+      }
+
+      if (input.length > 0) {
+        if (input.length <= 3) {
+          output = '(' + input;
+        } else if (input.length <= 6) {
+          output = '(' + input.substring(0, 3) + ') ' + input.substring(3);
+        } else {
+          output = '(' + input.substring(0, 3) + ') ' + input.substring(3, 6) + '-' + input.substring(6);
+        }
+      }
+      
+      this.body.phone = output;
+    },
+    validatePhoneNumber() {
+      const phone = this.body.phone.replace(/\D/g, ''); // Remove all non-digits
+      
+      // Canadian phone number validation: exactly 10 digits
+      if (phone.length !== 10) {
+        this.validationErrors.phone = true;
+        return;
+      }
+      
+      // Check if it's a valid Canadian area code (starts with 2-9, not 0 or 1)
+      const areaCode = phone.substring(0, 3);
+      if (areaCode.startsWith('0') || areaCode.startsWith('1')) {
+        this.validationErrors.phone = true;
+        return;
+      }
+      
+      this.validationErrors.phone = false;
+    },
     submit() {
+      // Reset validation errors
+      this.validationErrors = {
+        phone: false,
+      };
+
+      let hasErrors = false;
+
+      // Validate phone number
+      const phone = this.body.phone.replace(/\D/g, ''); // Remove all non-digits
+      if (!this.body.phone || this.body.phone.trim() === '' || phone.length !== 10) {
+        this.validationErrors.phone = true;
+        hasErrors = true;
+      } else {
+        // Check if it's a valid Canadian area code (starts with 2-9, not 0 or 1)
+        const areaCode = phone.substring(0, 3);
+        if (areaCode.startsWith('0') || areaCode.startsWith('1')) {
+          this.validationErrors.phone = true;
+          hasErrors = true;
+        }
+      }
+
+      if (hasErrors) {
+        return;
+      }
+
       this.loading = true;
       this.$axios({
         url: `/api/v1/customer/client`,
@@ -363,3 +441,28 @@ export default {
   },
 };
 </script>
+
+<style scoped>
+.field-error {
+  border-color: #dc3545 !important;
+  box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25) !important;
+}
+
+.field-error:focus {
+  border-color: #dc3545 !important;
+  box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25) !important;
+}
+
+.invalid-feedback {
+  display: block;
+  width: 100%;
+  margin-top: 0.25rem;
+  font-size: 0.875em;
+  color: #dc3545;
+}
+
+input[type="tel"] {
+  font-family: monospace;
+  letter-spacing: 0.5px;
+}
+</style>
