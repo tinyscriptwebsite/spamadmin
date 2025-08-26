@@ -1250,12 +1250,12 @@ export default {
             zIndex: 999,
             icon: {
               url: markerIcon,
-              scaledSize: new google.maps.Size(30, 40),
+              scaledSize: new google.maps.Size(25, 35),
             },
             label: {
               text: `#${point?.orderId}`,
               color: this.whiteColor,
-              fontSize: point.orderId > 100 ? "9px" : "11px",
+              fontSize: "9px",
             },
           });
 
@@ -1299,7 +1299,7 @@ export default {
             if (pointOnMap.marker) {
               pointOnMap.marker.setIcon({
                 url: newMarkerIcon,
-                scaledSize: new google.maps.Size(30, 40),
+                scaledSize: new google.maps.Size(20, 25),
               });
               pointOnMap.status = point.status; // Update the stored status
             }
@@ -3340,7 +3340,7 @@ export default {
 
 .circular-label-cluster {
   position: absolute;
-  transform: translate(-50%, -48%);
+  transform: translate(-50%, -47%);
   width: 120px;
   height: 120px;
   border-radius: 50%;
@@ -3396,9 +3396,15 @@ export default {
 
 /* Simple smooth blinking animation for info windows with less than 7 minutes remaining */
 @keyframes blink {
-  0% { opacity: 1; }
-  50% { opacity: 0.2; }
-  100% { opacity: 1; }
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.2;
+  }
+  100% {
+    opacity: 1;
+  }
 }
 
 .blinking-info-window {

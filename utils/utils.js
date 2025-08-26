@@ -588,17 +588,17 @@ export class CustomMarker extends google.maps.OverlayView {
 
     p.style.color = "white";
     p.style.margin = "0";
-    p.style.fontSize = "11px";
+    p.style.fontSize = "9px";
 
     this.totalspan.style.display = "flex";
     this.totalspan.style.justifyContent = "center";
     this.totalspan.style.alignItems = "center";
     this.totalspan.style.position = "absolute";
     this.totalspan.style.left = "50%";
-    this.totalspan.style.top = "50%";
+    this.totalspan.style.top = "46%";
     this.totalspan.style.transform = "translate(-50%, -130%)";
-    this.totalspan.style.width = "30px";
-    this.totalspan.style.height = "32px";
+    this.totalspan.style.width = "20px";
+    this.totalspan.style.height = "20px";
     this.totalspan.style.backgroundColor = getStatusColor(
       this.items.length > 0 ? this.items[this.items.length - 1].status : "QUEUE"
     );
@@ -634,7 +634,7 @@ export class CustomMarker extends google.maps.OverlayView {
 
     // Only create child spans if there are multiple items
     if (this.items.length > 1) {
-      const radius = 34;
+      const radius = 28;
       const angleStep = (2 * Math.PI) / this.items.length;
 
       this.items.forEach((item, i) => {
