@@ -2389,7 +2389,10 @@ export default {
         <div class="progress rounded-4 mt-1" role="progressbar" aria-label="Delivery Progress" style="height: 8px">
           ${progressBarContent}
         </div>
+         <div class="order-status-bar d-flex justify-content-between">
         <p class="order-status-text-1 opacity-75 mt-1">${order?.destination} - #${order?.orderId}</p>
+        <p class="order-status-text-1 opacity-75 mt-1">Client Mo. ${order?.client?.phone}</p>
+        </div>
       </div > `;
       }
 
