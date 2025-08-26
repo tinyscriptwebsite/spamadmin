@@ -2284,7 +2284,7 @@ export default {
         } else if (order.status.includes("PROGRESS")) {
           // Use the calculated remainingMinutes (which now has fallback logic)
           const remaining = this.lastRemainingMinutesMap[order.orderId] || 1;
-          content = `${remaining} minutes left`;
+          content = `ETA: ${remaining} Minutes`;
         } else if (order.status.includes("DELIVERED")) {
           content = this.formatTime(order.deliveredAt);
         }
@@ -2317,9 +2317,8 @@ export default {
 
       // Constructing infoContent
       let blinkClass = shouldBlink ? "blinking-info-window" : "";
-      let urgencyClass = shouldBlink ? "urgent-delivery" : "";
       let infoContent = `
-    <div class="map-popup ${blinkClass} ${urgencyClass} bg-white" style="overflow: visible; box-shadow: none !important;">
+    <div class="map-popup ${blinkClass}" style="overflow: visible; box-shadow: none !important;">
       <div class="map-pop-header">
         <div class="map-pop-header-left">
           <div class="map-pop-dp-holder">
@@ -2391,7 +2390,7 @@ export default {
         </div>
          <div class="order-status-bar d-flex justify-content-between">
         <p class="order-status-text-1 opacity-75 mt-1">${order?.destination} - #${order?.orderId}</p>
-        <p class="order-status-text-1 opacity-75 mt-1">Client Mobile: (905) 558-9596</p>
+        <p class="order-status-text-1 opacity-75 mt-1">Client Mobile: ${order?.client?.phone}</p>
         </div>
       </div > `;
       }
@@ -3400,16 +3399,17 @@ export default {
     opacity: 1;
   }
   50% {
-    opacity: 0.1;
+    opacity: 0.05;
   }
   100% {
     opacity: 1;
   }
 }
 
-.blinking-info-window {
-  animation: blink 2s ease-in-out infinite;
-  background: white;
+.blinking-info-window * {
+  animation: blink 1.5s ease-in-out infinite;
+  /* Ensure the entire infowindow including background blinks together */
+  background: inherit;
 }
 
 /* Ensure info window close button is always visible and properly styled */
@@ -3449,7 +3449,7 @@ export default {
 .gm-style-iw {
   overflow: visible !important;
   padding: 2rem !important;
-  box-shadow: 2px 2px 10px 5px rgba(0, 0, 0, 0.1) !important;
+  box-shadow: none !important;
 }
 
 .gm-style-iw-d {
@@ -3461,5 +3461,23 @@ export default {
   overflow: visible !important;
   box-shadow: none !important;
   padding: 0 !important;
+}
+
+/* Remove any Google Maps default yellow shadows or borders */
+.gm-style-iw,
+.gm-style-iw-c,
+.gm-style-iw-d,
+.gm-style-iw-t {
+  box-shadow: none !important;
+  border: none !important;
+  background: white !important;
+}
+
+/* Remove any yellow tint from Google Maps elements */
+.gm-style-iw *,
+.gm-style-iw-c *,
+.gm-style-iw-d * {
+  box-shadow: none !important;
+  border-color: transparent !important;
 }
 </style>
