@@ -636,7 +636,6 @@
                     </template>
                     <span> Address :{{ item?.client?.address }} </span>
                   </v-tooltip>
-                  <!-- {{ item?.client?.address }} -->
                 </div>
               </template>
               <template #expanded-item="{ headers, item }">
@@ -648,19 +647,23 @@
                     <div class="mb-2">
                       <div class="d-flex align-center ga-8">
                         <span class="font-weight-medium"> Created By: </span>
-                        {{ item.creator?.fullName }}
+                        <span class="ml-2">
+                          {{ item.creator?.fullName }}
+                        </span>
                       </div>
                     </div>
                     <!-- Actions Column Content -->
                     <div class="d-flex align-center ga-8">
                       <span class="font-weight-medium"> Actions: </span>
                       <div class="d-flex align-center">
-                        <chat-with-person
-                          v-if="item.driver"
-                          :orderId="item._id"
-                          :name="item.driver.fullName"
-                          class="mr-2"
-                        />
+                        <div style="width: 26px; height: 20px">
+                          <chat-with-person
+                            v-if="item.driver"
+                            :orderId="item._id"
+                            :name="item.driver.fullName"
+                            class="ml-2"
+                          />
+                        </div>
                         <nuxt-link
                           :to="'/orders/details/' + item._id"
                           class="list-action-1 mx-1"
@@ -802,7 +805,7 @@ export default {
       },
       headers: [
         {
-          text: "Order No.",
+          text: "Order No",
           value: "orderId",
           align: "center",
           sortable: true,
@@ -832,7 +835,7 @@ export default {
           cellClass: ["text-no-wrap px-1"],
         },
         {
-          text: "Updated Date",
+          text: "Update Date",
           value: "updatedAt",
           align: "center",
           sortable: true,
@@ -842,7 +845,7 @@ export default {
           cellClass: ["text-no-wrap px-1"],
         },
         {
-          text: "Customer",
+          text: "Client",
           value: "customer",
           align: "center",
           sortable: true,
@@ -1104,7 +1107,9 @@ export default {
               ordersWithoutCollection
             );
             const dateWiseWithoutCollectionDelivered = groupArrayByDate(
-              ordersWithoutCollectionDelivered
+              ordersWithoutCollectionDelivered.filter(
+                (order) => order.receivedAmount > 0
+              )
             );
 
             let rollOverDateWiseOrders = groupArrayByDate(this.list)
@@ -1123,7 +1128,9 @@ export default {
 
             // --- Stats ---
             const deliveredList = filterByStatuse(deliveredStatuses, this.list);
-            const dateWiseDeliveredList = groupArrayByDate(deliveredList);
+            const dateWiseDeliveredList = groupArrayByDate(
+              deliveredList.filter((order) => order.unpaidCollection > 0)
+            );
 
             const pendingList = filterByStatuse(pendingStatuses, this.list);
             const inProgressList = filterByStatuse(
