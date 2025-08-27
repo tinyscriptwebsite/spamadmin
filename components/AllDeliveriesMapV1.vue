@@ -421,6 +421,19 @@ export default {
       isProcessingQueue: false, // Flag to prevent concurrent queue processing
     };
   },
+  computed: {
+    // Computed property to track active filters for debugging
+    activeFilters() {
+      const filters = {};
+      if (this.driver) filters.driver = this.driver;
+      if (this.client) filters.client = this.client;
+      if (this.orderId) filters.orderId = this.orderId;
+      if (this.city) filters.city = this.city;
+      if (this.postalCode) filters.postalCode = this.postalCode;
+      if (this.dateFilter) filters.dateFilter = this.dateFilter;
+      return filters;
+    },
+  },
   mounted() {
     this.loadGoogleMaps();
     this.startSmartRefreshInterval();
@@ -565,44 +578,62 @@ export default {
     },
     async city(newVal, oldVal) {
       if (newVal !== oldVal) {
-        await this.clearMarkersForFilterChange();
+        // Handle city polygon
         if (this.cityPolygon) {
           this.cityPolygon.setMap(null);
           this.cityPolygon = null;
         }
-        if (newVal && newVal?.length) this.drawCityArea(newVal);
+        if (newVal && newVal?.length) {
+          this.drawCityArea(newVal);
+        }
+        // Handle filter change
+        await this.handleFilterChange();
       }
     },
     async postalCode(newVal, oldVal) {
       if (newVal !== oldVal) {
-        await this.clearMarkersForFilterChange();
+        // Handle postal code polygon
         if (this.postalCodePolygon) {
           this.postalCodePolygon.setMap(null);
           this.postalCodePolygon = null;
           this.map.setZoom(14);
         }
-        if (newVal && newVal?.length) this.drawPostalCodeArea(newVal);
+        if (newVal && newVal?.length) {
+          this.drawPostalCodeArea(newVal);
+        }
+        // Handle filter change
+        await this.handleFilterChange();
       }
     },
     async driver(newVal, oldVal) {
       if (newVal !== oldVal) {
-        await this.clearMarkersForFilterChange();
+        await this.handleFilterChange();
       }
     },
     async client(newVal, oldVal) {
       if (newVal !== oldVal) {
-        await this.clearMarkersForFilterChange();
+        await this.handleFilterChange();
       }
     },
     async orderId(newVal, oldVal) {
       if (newVal !== oldVal) {
-        await this.clearMarkersForFilterChange();
+        await this.handleFilterChange();
       }
     },
     async dateFilter(newVal, oldVal) {
       if (newVal !== oldVal) {
-        await this.clearMarkersForFilterChange();
+        await this.handleFilterChange();
       }
+    },
+    // Watcher for active filters to help with debugging
+    activeFilters: {
+      handler(newFilters, oldFilters) {
+        // Log filter changes for debugging
+        if (JSON.stringify(newFilters) !== JSON.stringify(oldFilters)) {
+          console.log('Filters changed:', newFilters);
+        }
+      },
+      deep: true,
     },
     orders: {
       handler(newOrders) {
@@ -1555,21 +1586,15 @@ export default {
       await this.getData();
     },
     afterReceiveNewPoints(newPoints) {
-      // If we're currently filtering, be extra aggressive about filtering out points
-      if (this.isFiltering) {
-        newPoints = newPoints.filter((point) => {
-          const matches = this.matchesCurrentFilters(point);
-          return matches;
-        });
-      }
+      // Always filter points based on current filters
+      const filteredPoints = newPoints.filter((point) => {
+        return this.matchesCurrentFilters(point);
+      });
+
       // Batch marker updates for better performance
       const markerUpdates = [];
 
-      newPoints.forEach((point) => {
-        // Double-check if this point should be visible based on current filters
-        if (!this.matchesCurrentFilters(point)) {
-          return; // Skip this point entirely
-        }
+      filteredPoints.forEach((point) => {
 
         let pointKey = `p_${point.destinationLocation.coordinates[1]}_${point.destinationLocation.coordinates[0]}`;
         const pointOnMap = this.markers.get(pointKey);
@@ -1704,20 +1729,18 @@ export default {
       }
 
       // Final cleanup: remove any markers that have no items
-      if (this.isFiltering) {
-        const markersToRemove = [];
-        this.markers.forEach((markerInfo, markerKey) => {
-          if (
-            markerInfo.type === "point" &&
-            (!markerInfo.items || markerInfo.items.length === 0)
-          ) {
-            markersToRemove.push(markerKey);
-          }
-        });
-        markersToRemove.forEach((markerKey) => {
-          this.removeMarker(markerKey);
-        });
-      }
+      const markersToRemove = [];
+      this.markers.forEach((markerInfo, markerKey) => {
+        if (
+          markerInfo.type === "point" &&
+          (!markerInfo.items || markerInfo.items.length === 0)
+        ) {
+          markersToRemove.push(markerKey);
+        }
+      });
+      markersToRemove.forEach((markerKey) => {
+        this.removeMarker(markerKey);
+      });
 
       setTimeout(() => {
         this.toggleOnlineMarkers(true);
@@ -1840,8 +1863,6 @@ export default {
       this.showExternalChat = false;
     },
     async clearMarkersForFilterChange() {
-      this.isFiltering = true; // Set filtering flag
-
       // Clear all markers from the map with proper cleanup
       this.markers.forEach((markerData) => {
         // Clear any ongoing animations
@@ -1940,15 +1961,13 @@ export default {
       this.receivePoints = false;
       await this.$nextTick();
       this.receivePoints = true;
-
-      // Clear filtering flag after a short delay to allow orders-point to process
-      setTimeout(() => {
-        this.isFiltering = false;
-      }, 1000);
     },
 
     // Method to update map with filter-aware data fetching and marker creation
     async updateMapWithFilters() {
+      // Set filtering flag
+      this.isFiltering = true;
+      
       // Fetch data
       await this.getData();
 
@@ -2164,11 +2183,6 @@ export default {
       });
 
       this.isFiltering = false; // Clear filtering flag
-
-      // Set a timeout to ensure the flag is cleared even if there are errors
-      setTimeout(() => {
-        this.isFiltering = false;
-      }, 5000);
     },
 
     // Method to clean up orphaned DOM elements from CustomMarkers
@@ -2251,11 +2265,6 @@ export default {
     matchesCurrentFilters(item) {
       if (!item) {
         return false;
-      }
-
-      // Log the actual comparison for city filter
-      if (this.city && this.city !== "" && this.city !== null) {
-        const itemCity = item?.city;
       }
 
       // Check driver filter
@@ -2542,6 +2551,12 @@ export default {
         if (this.client?.length > 0) url += `&client=${this.client}`;
         if (this.id?.length && this.orderId !== null) url += `&_id=${this.id}`;
         if (this.orderId !== null) url += `&orderId=${this.orderId}`;
+        
+        // Log the URL for debugging
+        if (this.hasActiveFilters()) {
+          console.log('Fetching data with filters:', url);
+        }
+        
         const { data } = await this.$axios({
           url,
           method: "get",
@@ -2556,6 +2571,16 @@ export default {
             .filter((driver) => driver.order !== null)
             .map((driver) => driver.driver);
           this.$emit("driversList", this.driversList);
+          
+          // Log the results for debugging
+          if (this.hasActiveFilters()) {
+            console.log('Filtered results:', {
+              total: this.total,
+              drivers: this.drivers.length,
+              online: this.onlineTotal,
+              offline: this.offlineTotal
+            });
+          }
         } else if (data.message) this.$root.Notification.error(data.message);
       } catch (e) {
         if (e?.response?.data?.message)
@@ -3854,6 +3879,33 @@ export default {
     },
     async handleRefreshData(status) {
       this.$emit("refresh-data", status);
+    },
+
+    // Method to handle filter changes and update map accordingly
+    async handleFilterChange() {
+      // Set filtering flag
+      this.isFiltering = true;
+      
+      // Clear existing markers
+      await this.clearMarkersForFilterChange();
+      
+      // Fetch fresh data with current filters
+      await this.getData();
+      
+      // Clear filtering flag
+      this.isFiltering = false;
+    },
+
+    // Method to check if any filters are active
+    hasActiveFilters() {
+      return (
+        (this.driver && this.driver !== "" && this.driver !== null) ||
+        (this.client && this.client !== "" && this.client !== null) ||
+        (this.orderId && this.orderId !== "" && this.orderId !== null) ||
+        (this.city && this.city !== "" && this.city !== null) ||
+        (this.postalCode && this.postalCode !== "" && this.postalCode !== null) ||
+        (this.dateFilter && this.dateFilter.start && this.dateFilter.end)
+      );
     },
   },
 };
