@@ -2658,7 +2658,7 @@ export default {
 
         if (
           order.status.includes("PENDING") ||
-          order.status.includes("RESCHEDULED")
+          order.status === "RESCHEDULED"
         ) {
           content =
             "ETA: " +
@@ -2676,7 +2676,7 @@ export default {
           progressBarActivity = `<p class="order-status-text-2 text-green-1">${order?.status}</p>`;
         } else if (
           order?.status?.includes("PENDING") ||
-          order?.status?.includes("RESCHEDULED")
+          order?.status === "RESCHEDULED"
         ) {
           progressBarContent = `<div class="progress-bar rounded-4 bg-blue-1" style="width: 0%"></div>`;
           progressBarActivity = `<p class="order-status-text-2 text-blue-1">${order?.status}</p>`;
