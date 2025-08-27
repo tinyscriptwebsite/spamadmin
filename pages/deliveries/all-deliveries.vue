@@ -170,6 +170,9 @@ LazyHydrate
                       ? formatTime(item.expectedDeliveryTime)
                       : "To be calculate"
                   }}
+                  <p v-if="item.status.includes('PROGRESS')">
+                    {{ calculateLateTime(item.remainingMinutes) + " remaining" }}
+                  </p>
                 </div>
               </template>
               <template #[`item.ETADelay`]="{ item }">

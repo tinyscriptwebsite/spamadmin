@@ -281,7 +281,7 @@ export default {
       const filtered = this.orders.filter((order) =>
         status === "PENDING"
           ? order.status.includes("PENDING") ||
-            order.status.includes("RESCHEDULED")
+            order.status === "RESCHEDULED"
           : order.status.includes(status)
       );
       this.dialogData = filtered;
