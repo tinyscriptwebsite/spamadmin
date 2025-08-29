@@ -380,7 +380,7 @@ export default {
       bounds: null,
       map: undefined,
       mapLoading: false,
-      center: { lat: 43.8352, lng: -79.0891 },
+      center: { lat: 23.0225, lng: 72.5714 }, // Default center (Ahmedabad, India)
       postalCodePolygon: null,
       cityPolygon: null,
       geocoder: null,
@@ -584,10 +584,14 @@ export default {
           this.cityPolygon = null;
         }
         if (newVal && newVal?.length) {
+          // Draw city area and let it handle the zoom
           this.drawCityArea(newVal);
+          // Then handle filter change for data filtering (without zooming)
+          await this.handleFilterChange();
+        } else {
+          // If city filter is cleared, handle filter change to reset view
+          await this.handleFilterChange();
         }
-        // Handle filter change
-        await this.handleFilterChange();
       }
     },
     async postalCode(newVal, oldVal) {
@@ -596,13 +600,16 @@ export default {
         if (this.postalCodePolygon) {
           this.postalCodePolygon.setMap(null);
           this.postalCodePolygon = null;
-          this.map.setZoom(14);
         }
         if (newVal && newVal?.length) {
+          // Draw postal code area and let it handle the zoom
           this.drawPostalCodeArea(newVal);
+          // Then handle filter change for data filtering (without zooming)
+          await this.handleFilterChange();
+        } else {
+          // If postal code filter is cleared, handle filter change to reset view
+          await this.handleFilterChange();
         }
-        // Handle filter change
-        await this.handleFilterChange();
       }
     },
     async driver(newVal, oldVal) {
@@ -617,6 +624,7 @@ export default {
     },
     async orderId(newVal, oldVal) {
       if (newVal !== oldVal) {
+        console.log('Order ID filter changed:', { oldVal, newVal });
         await this.handleFilterChange();
       }
     },
@@ -1742,9 +1750,14 @@ export default {
         this.removeMarker(markerKey);
       });
 
-      setTimeout(() => {
+      setTimeout(async () => {
         this.toggleOnlineMarkers(true);
         this.receivePoints = false;
+        
+        // If we're filtering, zoom to the filtered results
+        if (this.isFiltering || this.hasActiveFilters()) {
+          await this.zoomToFilteredResults();
+        }
       }, 1000);
     },
     pointBoxInformation(body) {
@@ -2182,6 +2195,9 @@ export default {
         }
       });
 
+      // Zoom to filtered results after all markers are processed
+      await this.zoomToFilteredResults();
+
       this.isFiltering = false; // Clear filtering flag
     },
 
@@ -2466,9 +2482,11 @@ export default {
       }
     },
     drawPostalCodeArea(areaCode) {
+      console.log('Drawing postal code area for:', areaCode);
       this.geocoder.geocode({ address: areaCode }, (results, status) => {
         if (status === "OK" && results.length > 0) {
           const result = results[0];
+          console.log('Postal code geocoding successful:', result.geometry.location.toString());
           this.map.setCenter(result.geometry.location);
           // Handle boundary coordinates for accurate highlight
           if (result.geometry.bounds) {
@@ -2491,17 +2509,35 @@ export default {
                 fillOpacity: 0.3,
               });
               this.postalCodePolygon.setMap(this.map);
-              this.map.fitBounds(this?.postalCodePolygon?.getBounds());
-              this.map.setZoom(17);
-            } catch (error) {}
+              
+              // Fit bounds to the polygon
+              const bounds = new google.maps.LatLngBounds();
+              coords.forEach(coord => bounds.extend(new google.maps.LatLng(coord.lat, coord.lng)));
+              this.map.fitBounds(bounds);
+              
+              // Set appropriate zoom level
+              this.map.setZoom(Math.min(17, this.map.getZoom()));
+              console.log('Postal code area zoomed to bounds with zoom level:', this.map.getZoom());
+            } catch (error) {
+              console.warn("Error creating postal code polygon:", error);
+            }
+          } else {
+            // If no bounds, just center and zoom
+            this.map.setCenter(result.geometry.location);
+            this.map.setZoom(15);
+            console.log('Postal code area centered without bounds, zoom level:', this.map.getZoom());
           }
+        } else {
+          console.warn('Postal code geocoding failed:', status);
         }
       });
     },
     drawCityArea(city) {
+      console.log('Drawing city area for:', city);
       this.geocoder.geocode({ address: city }, (results, status) => {
         if (status === "OK" && results.length > 0) {
           const result = results[0];
+          console.log('City geocoding successful:', result.geometry.location.toString());
           this.map.setCenter(result.geometry.location);
 
           if (result.geometry.bounds) {
@@ -2533,9 +2569,20 @@ export default {
               });
 
               this.map.fitBounds(bounds);
-              this.map.setZoom(17);
-            } catch (error) {}
+              // Set appropriate zoom level
+              this.map.setZoom(Math.min(17, this.map.getZoom()));
+              console.log('City area zoomed to bounds with zoom level:', this.map.getZoom());
+            } catch (error) {
+              console.warn("Error creating city polygon:", error);
+            }
+          } else {
+            // If no bounds, just center and zoom
+            this.map.setCenter(result.geometry.location);
+            this.map.setZoom(12);
+            console.log('City area centered without bounds, zoom level:', this.map.getZoom());
           }
+        } else {
+          console.warn('City geocoding failed:', status);
         }
       });
     },
@@ -3883,6 +3930,24 @@ export default {
 
     // Method to handle filter changes and update map accordingly
     async handleFilterChange() {
+      console.log('handleFilterChange called with filters:', {
+        driver: this.driver,
+        client: this.client,
+        orderId: this.orderId,
+        city: this.city,
+        postalCode: this.postalCode,
+        dateFilter: this.dateFilter
+      });
+      
+      // Additional debugging for client filter
+      if (this.client) {
+        console.log('Client filter details:', {
+          clientId: this.client,
+          ordersCount: this.orders?.length || 0,
+          ordersWithClient: this.orders?.filter(o => o.client)?.length || 0
+        });
+      }
+      
       // Set filtering flag
       this.isFiltering = true;
       
@@ -3891,6 +3956,18 @@ export default {
       
       // Fetch fresh data with current filters
       await this.getData();
+      
+      // Handle zooming based on filter type
+      if (this.city || this.postalCode) {
+        console.log('Using updateMapWithFilters for city/postal code filters');
+        // For city and postal code filters, the zoom is handled by their respective watchers
+        // We just need to ensure the filtered data is displayed
+        await this.updateMapWithFilters();
+      } else {
+        console.log('Using zoomToFilteredResults for other filters');
+        // For other filters, use the standard zoom logic
+        await this.zoomToFilteredResults();
+      }
       
       // Clear filtering flag
       this.isFiltering = false;
@@ -3906,6 +3983,138 @@ export default {
         (this.postalCode && this.postalCode !== "" && this.postalCode !== null) ||
         (this.dateFilter && this.dateFilter.start && this.dateFilter.end)
       );
+    },
+
+    // Method to zoom to filtered results based on active filters
+    async zoomToFilteredResults() {
+      // Wait for markers to be processed
+      await this.$nextTick();
+      
+      // Add a small delay to ensure all markers are properly rendered
+      await new Promise(resolve => setTimeout(resolve, 500));
+      
+      // If no filters are active, reset to default view
+      if (!this.hasActiveFilters()) {
+        console.log('No active filters, resetting to default view');
+        this.resetToDefaultView();
+        return;
+      }
+      
+      // For city and postal code filters, don't zoom here as they handle their own zoom
+      if (this.city || this.postalCode) {
+        console.log('City or postal code filter active, skipping zoom (handled by watchers)');
+        return;
+      }
+      
+      // Handle driver filter - zoom to the specific driver's location
+      if (this.driver && this.driver !== "" && this.driver !== null) {
+        console.log('Handling driver filter:', this.driver);
+        const driverData = this.drivers.find(d => d.driver._id === this.driver);
+        if (driverData && driverData.driver.lat && driverData.driver.lng) {
+          const position = new google.maps.LatLng(
+            driverData.driver.lat,
+            driverData.driver.lng
+          );
+          this.map.setCenter(position);
+          this.map.setZoom(14);
+          console.log('Driver filter zoomed to:', position.toString());
+          return;
+        } else {
+          console.warn('Driver filter: Driver not found or missing coordinates');
+        }
+      }
+      
+      // For other filters (client, order ID), zoom to order points bounds
+      const bounds = new google.maps.LatLngBounds();
+      let hasValidOrders = false;
+
+      // Add all order locations from filtered data
+      this.orders.forEach(order => {
+        if (order.destinationLocation && order.destinationLocation.coordinates) {
+          bounds.extend(new google.maps.LatLng(
+            order.destinationLocation.coordinates[1],
+            order.destinationLocation.coordinates[0]
+          ));
+          hasValidOrders = true;
+        }
+      });
+
+      // If we have valid order points, zoom to them
+      if (hasValidOrders && !bounds.isEmpty()) {
+        console.log('Zooming to filtered order points bounds');
+        this.map.fitBounds(bounds);
+        
+        // Add some padding to the bounds for better visibility
+        const listener = google.maps.event.addListenerOnce(this.map, 'bounds_changed', () => {
+          // Ensure we don't zoom too far out
+          if (this.map.getZoom() > 15) {
+            this.map.setZoom(15);
+          }
+          // Ensure we don't zoom too far in
+          if (this.map.getZoom() < 10) {
+            this.map.setZoom(10);
+          }
+        });
+        
+        // Set a timeout to remove the listener if it doesn't fire
+        setTimeout(() => {
+          google.maps.event.removeListener(listener);
+        }, 1000);
+      } else {
+        console.warn('No valid order points found for zooming');
+        // Use default center if no valid points
+        this.map.setCenter(this.center);
+        this.map.setZoom(9);
+      }
+    },
+
+
+
+    // Method to reset map to default view when no filters are active
+    resetToDefaultView() {
+      console.log('resetToDefaultView called - resetting map to default view');
+      console.log('Available data - Orders:', this.orders.length);
+      
+      // Create bounds for all order points only (not drivers)
+      const bounds = new google.maps.LatLngBounds();
+      let hasData = false;
+
+      // Add all order locations
+      this.orders.forEach(order => {
+        if (order.destinationLocation && order.destinationLocation.coordinates) {
+          console.log('Adding order location:', order.destinationLocation.coordinates[1], order.destinationLocation.coordinates[0]);
+          bounds.extend(new google.maps.LatLng(
+            order.destinationLocation.coordinates[1],
+            order.destinationLocation.coordinates[0]
+          ));
+          hasData = true;
+        }
+      });
+
+      // If we have data, fit bounds; otherwise use default center
+      if (hasData && !bounds.isEmpty()) {
+        console.log('Fitting bounds to all order points');
+        this.map.fitBounds(bounds);
+        
+        // Add some padding and ensure reasonable zoom levels
+        const listener = google.maps.event.addListenerOnce(this.map, 'bounds_changed', () => {
+          if (this.map.getZoom() > 12) {
+            this.map.setZoom(12);
+          }
+          if (this.map.getZoom() < 8) {
+            this.map.setZoom(8);
+          }
+        });
+        
+        setTimeout(() => {
+          google.maps.event.removeListener(listener);
+        }, 1000);
+      } else {
+        // Use default center and zoom
+        console.log('No order data available, using default center:', this.center);
+        this.map.setCenter(this.center);
+        this.map.setZoom(9);
+      }
     },
   },
 };
