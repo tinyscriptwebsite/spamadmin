@@ -74,7 +74,7 @@ export default {
   },
   methods: {
     requestTotalUnreadCount() {
-      if (this.$root.socket && this.$root.socket.connected) {
+      if (this.$root.socket && this.$root.socket.isEnabled) {
         console.log('Requesting total unread count...');
         this.$root.socket.emit('unread_count');
       } else {
@@ -83,7 +83,7 @@ export default {
     },
     
     requestChatUnreadCount() {
-      if (this.$root.socket && this.$root.socket.connected) {
+      if (this.$root.socket && this.$root.socket.isEnabled) {
         const chatId = this.demoChats[0].id;
         console.log(`Requesting unread count for chat: ${chatId}`);
         this.$root.socket.emit('chat_unread_count', JSON.stringify({ chatId }));

@@ -58,7 +58,7 @@ export default {
         },
     },
     watch: {
-        "socket.connected"(newVal) {
+        "socket.isEnabled"(newVal) {
             this.$store.commit("socket/setSocket", newVal);
         },
         $route(to, from) {

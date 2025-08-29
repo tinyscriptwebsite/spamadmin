@@ -12,10 +12,24 @@ export default {
       socket: null,
       notificationTimeout: 5000, // Default timeout for notifications
       isConnected: false,
+      reconnectAttempts: 0,
+      maxReconnectAttempts: 5,
+      reconnectDelay: 1000,
+      eventHandlers: new Map(), // Store event handlers for cleanup
+      retryCount: 0,
+      maxRetryAttempts: 10, // Limit retry attempts
     };
   },
   mounted() {
     this.initializeSocketListeners();
+  },
+
+  watch: {
+    "socket.connected"(newVal) {
+      if (newVal) {
+        this.requestInitialUnreadCount();
+      }
+    },
   },
   beforeDestroy() {
     this.cleanupSocketListeners();
@@ -35,12 +49,20 @@ export default {
     },
 
     waitForSocket() {
+      let attempts = 0;
+      const maxAttempts = 30; // Wait up to 30 seconds
+
       const checkSocket = () => {
+        attempts++;
         if (this.$root.socket) {
           this.socket = this.$root.socket;
           this.setupSocketListeners();
-        } else {
+        } else if (attempts < maxAttempts) {
           setTimeout(checkSocket, 1000);
+        } else {
+          console.warn(
+            "[SideNotification] Socket not available after 30 seconds"
+          );
         }
       };
       checkSocket();
@@ -49,45 +71,54 @@ export default {
     setupSocketListeners() {
       if (!this.socket) return;
 
-      // Listen for general notification events
-      this.socket.on("side_notification", (data) => {
-        this.handleNotification(data);
-      });
+      // Store handlers for cleanup
+      const handlers = {
+        side_notification: this.handleNotification.bind(this),
+        unread_count_response: this.handleUnreadCountResponse.bind(this),
+        unread_count_error: this.handleUnreadCountError.bind(this),
+        chat_unread_count_response:
+          this.handleChatUnreadCountResponse.bind(this),
+        chat_unread_count_error: this.handleChatUnreadCountError.bind(this),
+        message: this.handleNewMessage.bind(this),
+        connect: this.handleSocketConnect.bind(this),
+        disconnect: this.handleSocketDisconnect.bind(this),
+        reconnect: this.handleSocketReconnect.bind(this),
+      };
 
-      // Listen for unread count events
-      this.socket.on("unread_count_response", (data) => {
-        this.handleUnreadCountResponse(data);
-      });
-
-      this.socket.on("unread_count_error", (data) => {
-        this.handleUnreadCountError(data);
-      });
-
-      this.socket.on("chat_unread_count_response", (data) => {
-        this.handleChatUnreadCountResponse(data);
-      });
-
-      this.socket.on("chat_unread_count_error", (data) => {
-        this.handleChatUnreadCountError(data);
-      });
-
-      // Listen for new message events to automatically increment unread counts
-      this.socket.on("message", (data) => {
-        this.handleNewMessage(data);
+      // Register all handlers
+      Object.entries(handlers).forEach(([event, handler]) => {
+        this.socket.on(event, handler);
+        this.eventHandlers.set(event, handler);
       });
 
       // Request initial unread count when socket is ready
       this.requestInitialUnreadCount();
     },
+
     cleanupSocketListeners() {
       if (!this.socket) return;
-      // Remove all listeners to prevent memory leaks
-      this.socket.off("side_notification");
-      this.socket.off("unread_count_response");
-      this.socket.off("unread_count_error");
-      this.socket.off("chat_unread_count_response");
-      this.socket.off("chat_unread_count_error");
-      this.socket.off("message");
+
+      // Remove all registered handlers
+      this.eventHandlers.forEach((handler, event) => {
+        this.socket.off(event, handler);
+      });
+      this.eventHandlers.clear();
+    },
+
+    handleSocketConnect() {
+      this.isConnected = true;
+      this.reconnectAttempts = 0;
+      this.requestInitialUnreadCount();
+    },
+
+    handleSocketDisconnect() {
+      this.isConnected = false;
+    },
+
+    handleSocketReconnect() {
+      this.isConnected = true;
+      this.reconnectAttempts = 0;
+      this.requestInitialUnreadCount();
     },
 
     handleNotification(data) {
@@ -99,56 +130,84 @@ export default {
 
     // Unread count handlers
     handleUnreadCountResponse(data) {
-      const { userId, unreadCount, timestamp } = data;
-      console.log(
-        `[SideNotification] Unread count for user ${userId}: ${unreadCount}`
-      );
+      try {
+        // Parse data if it's a string, otherwise use as is
+        const parsedData = typeof data === "string" ? JSON.parse(data) : data;
+        const { userId, unreadCount, timestamp } = parsedData;
 
-      // Store the unread count in Vuex store or emit event for other components
-      this.$store.commit("chat/setUnreadCount", unreadCount);
+        // Validate data
+        if (typeof unreadCount !== "number" || unreadCount < 0) {
+          console.warn(
+            "[SideNotification] Invalid unread count received:",
+            parsedData
+          );
+          return;
+        }
 
-      // Optionally show notification if there are unread messages
-      if (unreadCount > 0) {
-        this.showNotification(
-          "info",
-          `You have ${unreadCount} unread message${unreadCount > 1 ? "s" : ""}`
+        // Store the unread count in Vuex store
+        this.$store.commit("chat/setUnreadCount", unreadCount);
+      } catch (error) {
+        console.error(
+          "[SideNotification] Error handling unread count response:",
+          error
         );
       }
     },
 
     handleUnreadCountError(data) {
-      const { error, timestamp } = data;
-      console.error(`[SideNotification] Unread count error: ${error}`);
-      this.showNotification("error", `Failed to fetch unread count: ${error}`);
+      try {
+        // Parse data if it's a string, otherwise use as is
+        const parsedData = typeof data === "string" ? JSON.parse(data) : data;
+        const { error, timestamp } = parsedData;
+        console.error(`[SideNotification] Unread count error: ${error}`);
+        // Retry after a delay
+        setTimeout(() => {
+          this.requestInitialUnreadCount();
+        }, 5000);
+      } catch (error) {
+        console.error(
+          "[SideNotification] Error handling unread count error:",
+          error
+        );
+      }
     },
 
     handleChatUnreadCountResponse(data) {
-      const { chatId, userId, unreadCount, timestamp } = data;
-      console.log(
-        `[SideNotification] Chat ${chatId} unread count for user ${userId}: ${unreadCount}`
-      );
+      try {
+        // Parse data if it's a string, otherwise use as is
+        const parsedData = typeof data === "string" ? JSON.parse(data) : data;
+        const { chatId, userId, unreadCount, timestamp } = parsedData;
+        // Validate data
+        if (!chatId || typeof unreadCount !== "number" || unreadCount < 0) {
+          console.warn(
+            "[SideNotification] Invalid chat unread count received:",
+            parsedData
+          );
+          return;
+        }
 
-      // Store the chat-specific unread count
-      this.$store.commit("chat/setChatUnreadCount", { chatId, unreadCount });
-
-      // Optionally show notification for new messages in specific chat
-      if (unreadCount > 0) {
-        this.showNotification(
-          "info",
-          `You have ${unreadCount} unread message${
-            unreadCount > 1 ? "s" : ""
-          } in this chat`
+        // Store the chat-specific unread count
+        this.$store.commit("chat/setChatUnreadCount", { chatId, unreadCount });
+      } catch (error) {
+        console.error(
+          "[SideNotification] Error handling chat unread count response:",
+          error
         );
       }
     },
 
     handleChatUnreadCountError(data) {
-      const { error, timestamp } = data;
-      console.error(`[SideNotification] Chat unread count error: ${error}`);
-      this.showNotification(
-        "error",
-        `Failed to fetch chat unread count: ${error}`
-      );
+      try {
+        // Parse data if it's a string, otherwise use as is
+        const parsedData = typeof data === "string" ? JSON.parse(data) : data;
+        const { error, timestamp } = parsedData;
+        console.error(`[SideNotification] Chat unread count error: ${error}`);
+      } catch (error) {
+        console.error(
+          "[SideNotification] Error handling chat unread count error:",
+          error
+        );
+      }
     },
 
     handleNewMessage(data) {
@@ -156,10 +215,17 @@ export default {
         const parsedData = typeof data === "string" ? JSON.parse(data) : data;
         const { chat, text, sender } = parsedData;
 
-        // Increment unread count for the chat
-        if (chat) {
-          this.$store.dispatch("chat/incrementUnreadCount", chat);
+        // Validate required fields
+        if (!chat) {
+          console.warn(
+            "[SideNotification] New message received without chat ID:",
+            data
+          );
+          return;
         }
+
+        // Increment unread count for the chat
+        this.$store.dispatch("chat/incrementUnreadCount", chat);
 
         // Show notification for new message
         const senderName = sender || "Someone";
@@ -176,36 +242,68 @@ export default {
     },
 
     requestInitialUnreadCount() {
-      // Request total unread count when component mounts
+      // Request total unread count when socket is ready
       if (this.socket && this.socket.connected) {
-        console.log("[SideNotification] Requesting initial unread count");
         this.socket.emit("unread_count");
+        this.retryCount = 0; // Reset retry count on success
+      } else {
+        this.retryCount++;
+        if (this.retryCount < this.maxRetryAttempts) {
+          console.warn(
+            `[SideNotification] Socket not connected, cannot request unread count (attempt ${this.retryCount}/${this.maxRetryAttempts})`
+          );
+          // Retry after a delay if socket is not ready
+          setTimeout(() => {
+            this.requestInitialUnreadCount();
+          }, 2000);
+        } else {
+          console.warn(
+            "[SideNotification] Max retry attempts reached, stopping retries"
+          );
+        }
       }
     },
+
     showNotification(type, message) {
       if (!this.$root.Notification) {
         console.warn("Notification system not available");
         return;
       }
-      // Map notification types to the existing notification methods
-      switch (type) {
-        case "success":
-          this.$root.SmallNotification.success(message);
-          break;
-        case "error":
-          this.$root.SmallNotification.error(message);
-          break;
-        case "warning":
-          this.$root.SmallNotification.info(message); // Using info for warning since there's no warning method
-          break;
-        case "info":
-        default:
-          this.$root.Notification.info(message);
-          break;
-      }
 
-      // Log the notification for debugging
-      console.log(`[SideNotification] ${type.toUpperCase()}: ${message}`);
+      try {
+        // Map notification types to the existing notification methods
+        switch (type) {
+          case "success":
+            this.$root.SmallNotification.success(message);
+            break;
+          case "error":
+            this.$root.SmallNotification.error(message);
+            break;
+          case "warning":
+            this.$root.SmallNotification.info(message); // Using info for warning since there's no warning method
+            break;
+          case "info":
+          default:
+            this.$root.Notification.info(message);
+            break;
+        }
+
+        // Log the notification for debugging
+      } catch (error) {
+        console.error("[SideNotification] Error showing notification:", error);
+      }
+    },
+
+    // Public method to manually request unread count
+    refreshUnreadCount() {
+      this.requestInitialUnreadCount();
+    },
+
+    // Public method to request chat-specific unread count
+    requestChatUnreadCount(chatId) {
+      if (this.socket && this.socket.connected && chatId) {
+        this.socket.emit("chat_unread_count", JSON.stringify({ chatId }));
+      }
     },
   },
 };

@@ -2,7 +2,7 @@
   <div>
     <a class="header-link-1" @click="drawer = true">
       <img src="/images/bell-icon-1.webp" width="20" height="21" alt="🔔" class="d-block mw-100 h-auto" />
-      <span v-if="counter > 0" class="header-noti-counter">{{ counter }}</span>
+      <span v-if="totalCounter > 0" class="header-noti-counter">{{ totalCounter }}</span>
     </a>
     <v-navigation-drawer v-model="drawer" fixed right width="450" app>
       <div class="text-start pa-4">
@@ -13,8 +13,17 @@
             <a href="javascript:" @click="drawer = false" title="Close"><i class="fas fa-times"></i></a>
           </div>
         </div>
+        
+        <!-- Tabs for different notification types -->
+        <v-tabs v-model="activeTab" background-color="transparent" color="primary" grow>
+          <v-tab>General</v-tab>
+          <v-tab>Messages</v-tab>
+        </v-tabs>
+        
         <loading-card v-if="loading" />
-        <div v-else class="my-5">
+        
+        <!-- General Notifications Tab -->
+        <div v-else-if="activeTab === 0" class="my-5">
           <a v-for="item in items" :key="item._id" :class="{
             'noti-item': true,
             'grey lighten-4 rounded-lg py-4': item.hasRead,
@@ -51,6 +60,35 @@
           </a>
           <v-divider />
         </div>
+        
+        <!-- Messages Tab -->
+        <div v-else-if="activeTab === 1" class="my-5">
+          <div v-if="chatUnreadCounts && Object.keys(chatUnreadCounts).length > 0">
+            <div v-for="(count, chatId) in chatUnreadCounts" :key="chatId" 
+                 class="chat-notification-item d-flex align-center justify-space-between pa-3 mb-2 rounded-lg"
+                 :class="{ 'grey lighten-4': count === 0 }">
+              <div class="d-flex align-center">
+                <div class="chat-icon mr-3">
+                  <i class="fas fa-comments text-primary"></i>
+                </div>
+                <div>
+                  <p class="font-weight-medium mb-1">Chat #{{ chatId.slice(-6) }}</p>
+                  <p class="text-caption text-muted">{{ count }} unread message{{ count !== 1 ? 's' : '' }}</p>
+                </div>
+              </div>
+              <div class="d-flex align-center">
+                <UnreadCountBadge :chatId="chatId" class="mr-2" />
+                <v-btn small color="primary" @click="goToChat(chatId)">
+                  View
+                </v-btn>
+              </div>
+            </div>
+          </div>
+          <div v-else class="text-center pa-4">
+            <i class="fas fa-inbox fa-2x text-muted mb-2"></i>
+            <p class="text-muted">No unread messages</p>
+          </div>
+        </div>
       </div>
     </v-navigation-drawer>
     <div v-if="drawer" @click="drawer = false" class="backdrop"></div>
@@ -58,7 +96,13 @@
 </template>
 
 <script>
+import { mapGetters } from 'vuex';
+import UnreadCountBadge from './UnreadCountBadge.vue';
+
 export default {
+  components: {
+    UnreadCountBadge
+  },
   data() {
     return {
       drawer: false,
@@ -66,7 +110,26 @@ export default {
       items: [],
       counter: 0,
       selectedType: "",
+      activeTab: 0,
     };
+  },
+  computed: {
+    ...mapGetters('chat', [
+      'getTotalUnreadCount',
+      'getChatUnreadCounts'
+    ]),
+    
+    chatUnreadCounts() {
+      return this.getChatUnreadCounts;
+    },
+    
+    chatCounter() {
+      return this.getTotalUnreadCount;
+    },
+    
+    totalCounter() {
+      return this.counter + this.chatCounter;
+    }
   },
   created() {
     this.getData();
@@ -77,11 +140,15 @@ export default {
         this.getData();
       });
     }, 3000);
+    
+    // Request initial unread count when component mounts
+    this.requestUnreadCount();
   },
   watch: {
     drawer(newVal) {
       if (newVal) {
         this.getData();
+        this.requestUnreadCount();
       }
     },
     selectedType(newVal) {
@@ -89,6 +156,18 @@ export default {
     },
   },
   methods: {
+    requestUnreadCount() {
+      // Request total unread count
+              if (this.$root.socket && this.$root.socket.connected) {
+          this.$root.socket.emit('unread_count');
+        }
+    },
+    
+    goToChat(chatId) {
+      this.$router.push(`/messages?chat=${chatId}`);
+      this.drawer = false;
+    },
+    
     updateHasReadProperty(item) {
       this.$axios({
         url: `/api/v1/panel-notification/${item._id}`,
@@ -155,3 +234,25 @@ export default {
   },
 };
 </script>
+
+<style scoped>
+.chat-notification-item {
+  border: 1px solid #e0e0e0;
+  transition: all 0.3s ease;
+}
+
+.chat-notification-item:hover {
+  background-color: #f5f5f5;
+  border-color: #d0d0d0;
+}
+
+.chat-icon {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f0f0f0;
+  border-radius: 50%;
+}
+</style>

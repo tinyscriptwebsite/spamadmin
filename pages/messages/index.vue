@@ -1,261 +1,343 @@
 <template>
-  <v-container fluid class="pa-0 ma-0">
-    <v-row class="pa-0 ma-0">
-      <v-col cols="4" class="grey lighten-5">
-        <v-text-field
-          v-model="search"
-          outlined
-          label="search"
-          background-color="white"
-          class="rounded-lg mt-5"
-          dense
-        />
-        <loading-card v-if="loading" />
-        <div v-else style="min-height: 75vh !important; overflow: auto">
-          <v-card-subtitle v-if="myChatsList.length === 0"
-            >There is no item to show</v-card-subtitle
-          >
-          <a
-            v-for="(item, index) in myChatsList"
-            :key="`item_${item._id}_${index}`"
-            :class="{
-              'mls-item grey lighten-3 rounded-xl my-2': true,
-              online: item.participants?.isLive ? true : false,
-              offline: !item.participants?.isLive ? true : false,
-            }"
-            @click="
-              activeChat = { ...item, isTyping: false };
-              renderChatHeader += 1;
-              getMessages();
-            "
-          >
-            <div class="mls-item-dp-holder">
-              <img
-                :src="
-                  item.participants?.avatar
-                    ? `http://api.spamadmin.cloud/files/${item.participants?.avatar}`
-                    : '/images/user-placeholder.webp'
-                "
-                width="48"
-                height="48"
-                :alt="item.participants?.fullName"
-                class="object-fit-cover w-100 h-100 rounded-circle overflow-hidden"
-              />
-            </div>
-            <div class="mls-item-cntnt-holder">
-              <div class="mls-item-cntnt-header">
-                <div class="mlsich-left">
-                  <p class="mls-username">
-                    {{ item.participants?.fullName }}
-                    {{ item.isTyping ? "typing..." : "" }}
-                  </p>
-                </div>
-                <div class="mlsich-right">
-                  <p class="mls-datetime">
-                    {{ $timeAgo.format(new Date(item.updatedAt)) }}
-                  </p>
-                </div>
-              </div>
-              <div class="mls-item-cntnt-footer mt-2">
-                <div class="mlsicf-left">
-                  <p class="mls-text-1">
-                    {{ item.message?.text }}
-                  </p>
-                </div>
-
-                <div
-                  class="mlsicf-right"
-                  v-if="
-                    item.message?.creator?._id === $auth?.user?.data?.uniqueId
-                  "
-                >
-                  <svg
-                    width="20"
-                    height="13"
-                    viewBox="0 0 20 13"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                    class="d-table ms-auto"
-                  >
-                    <path
-                      fill-rule="evenodd"
-                      clip-rule="evenodd"
-                      d="M14.6371 0.697923C15.0628 1.04974 15.1228 1.68006 14.7709 2.10579L6.7309 11.835L6.72848 11.8379C6.5456 12.0575 6.31608 12.2336 6.05661 12.3533C5.79713 12.4731 5.51423 12.5335 5.22848 12.5302C4.93805 12.5266 4.65131 12.4572 4.39152 12.3273C4.21436 12.2388 4 11.9995 3.72937 11.7825L0.210694 8.54425C-0.128376 8.10831 -0.0498421 7.48003 0.386105 7.14096C0.822053 6.80189 1.45033 6.88043 1.7894 7.31637L5.25297 10.4838L13.2292 0.831763C13.581 0.406034 14.2114 0.346113 14.6371 0.697923Z"
-                      fill="#0066FF"
-                    />
-                    <path
-                      v-if="item.message?.hasRead"
-                      fill-rule="evenodd"
-                      clip-rule="evenodd"
-                      d="M19.6371 0.697923C20.0628 1.04974 20.1228 1.68006 19.7709 2.10579L11.7309 11.835L11.7285 11.8379C11.5456 12.0575 11.3161 12.2336 11.0566 12.3533C10.7971 12.4731 10.5142 12.5335 10.2285 12.5302C9.93805 12.5266 9.65131 12.4572 9.39152 12.3273C9.21436 12.2388 9 11.9995 8.72937 11.7825L5.21069 8.54425C4.87162 8.10831 4.95016 7.48003 5.3861 7.14096C5.82205 6.80189 6.45033 6.88043 6.7894 7.31637L10.253 10.4838L18.2292 0.831763C18.581 0.406034 19.2114 0.346113 19.6371 0.697923Z"
-                      fill="#0066FF"
-                    />
-                  </svg>
-                </div>
-                <div v-else>
-                  {{ item.unRead }}
-                </div>
-              </div>
-            </div>
-          </a>
-        </div>
-        <contact-list @update="afterSelectContact" />
-      </v-col>
-      <v-col cols="8" v-if="activeChat" class="pa-0 ma-0">
-        <div class="d-flex align-center justify-space-between pa-2">
-          <div class="mcph-left">
-            <div class="mcph-dp-holder">
-              <img
-                :src="
-                  activeChat?.participants?.avatar
-                    ? `http://api.spamadmin.cloud/files/${activeChat?.participants?.avatar}`
-                    : '/images/user-placeholder.webp'
-                "
-                :alt="activeChat?.participants?.fullName"
-                width="40"
-                height="40"
-                class="object-fit-cover w-100 h-100"
-              />
-            </div>
-            <div class="mcph-userinfo-holder">
-              <p class="mcph-username">
-                {{ activeChat?.participants?.fullName }}
-              </p>
-              <p class="mcph-userstatus">
-                {{
-                  activeChat.isTyping
-                    ? "typing ..."
-                    : activeChat?.participants?.isLive
-                    ? "Online"
-                    : "Offline"
-                }}
-              </p>
-            </div>
+  <div class="messages-page">
+    <v-container fluid class="pa-0 ma-0 h-100">
+      <v-row class="pa-0 ma-0 h-100">
+        <!-- Chat List Sidebar -->
+        <v-col cols="4" class="chat-sidebar pa-0">
+          <div class="chat-sidebar-header pa-4">
+            <v-text-field
+              v-model="search"
+              outlined
+              dense
+              label="Search conversations"
+              prepend-inner-icon="mdi-magnify"
+              background-color="white"
+              class="rounded-lg"
+              hide-details
+            />
           </div>
-          <chat-header-order-status
-            :key="renderChatHeader"
-            v-if="activeChat?.participants?.activeOrder"
-            :orderId="activeChat?.participants?.activeOrder"
-          />
-        </div>
 
-        <div
-          style="
-            max-height: 75vh !important;
-            min-height: 75vh !important;
-            overflow: auto;
-          "
-          v-if="messagesLoading"
-        >
-          <loading-card />
-        </div>
-
-        <div
-          v-else
-          class="messages-chat-popup-body px-5 py-2"
-          style="
-            max-height: 75vh !important;
-            min-height: 75vh !important;
-            overflow: auto;
-          "
-          ref="chatBody"
-        >
-          <v-card-subtitle v-if="getMessagesList.length === 0"
-            >There is no item to show</v-card-subtitle
-          >
-          <div
-            v-for="(group, groupIndex) in getMessagesList"
-            :key="`group_${group}_${groupIndex}`"
-          >
-            <span
-              class="badge text-bg-light fw-semibold mx-auto my-2 d-table"
-              >{{ groupIndex }}</span
-            >
+          <!-- Chat List -->
+          <div class="chat-list-container">
+            <loading-card v-if="loading" />
             <div
-              v-for="(message, messageIndex) in group"
-              :key="`message_${message._id}_${messageIndex}`"
+              v-else-if="myChatsList.length === 0"
+              class="empty-state pa-4 text-center"
             >
-              <!-- {{ !message.hasRead && message.creator !== $auth?.user?.data?.uniqueId }} -->
-              <!-- <make-message-as-read
-                v-if="!message.hasRead && message.creator !== $auth?.user?.data?.uniqueId"
-                :id="message.creator"
-              /> -->
+              <i class="fas fa-comments fa-3x text-muted mb-3"></i>
+              <h4 class="text-muted">No conversations yet</h4>
+              <p class="text-muted">
+                Start a conversation to see messages here
+              </p>
+            </div>
+            <div v-else class="chat-list">
               <div
+                v-for="(item, index) in myChatsList"
+                :key="`chat_${item._id}_${index}`"
                 :class="{
-                  'chat-conv-item': true,
-                  'chat-conv-item-sent':
-                    message.creator === $auth?.user?.data?.uniqueId,
+                  'chat-item': true,
+                  'chat-item-active': activeChat?._id === item._id,
+                  'chat-item-unread': item.unRead > 0,
                 }"
+                @click="selectChat(item)"
               >
-                <p
-                  v-html="convertText(message.text)"
-                  class="text-break"
-                  style="max-width: 20rem"
-                ></p>
-                <p class="chat-conv-datetime">
-                  {{
-                    new Date(message.createdAt).toLocaleTimeString("ca", {
-                      hour: "2-digit",
-                      minute: "2-digit",
-                      hourCycle: "h24",
-                    })
-                  }}
-                  <svg
-                    width="20"
-                    height="13"
-                    v-if="message.creator === $auth?.user?.data?.uniqueId"
-                    viewBox="0 0 20 13"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                    class="ms-1"
-                  >
-                    <path
-                      fill-rule="evenodd"
-                      clip-rule="evenodd"
-                      d="M14.6371 0.697923C15.0628 1.04974 15.1228 1.68006 14.7709 2.10579L6.7309 11.835L6.72848 11.8379C6.5456 12.0575 6.31608 12.2336 6.05661 12.3533C5.79713 12.4731 5.51423 12.5335 5.22848 12.5302C4.93805 12.5266 4.65131 12.4572 4.39152 12.3273C4.21436 12.2388 4 11.9995 3.72937 11.7825L0.210694 8.54425C-0.128376 8.10831 -0.0498421 7.48003 0.386105 7.14096C0.822053 6.80189 1.45033 6.88043 1.7894 7.31637L5.25297 10.4838L13.2292 0.831763C13.581 0.406034 14.2114 0.346113 14.6371 0.697923Z"
-                      fill="#0066FF"
-                    />
-                    <path
-                      v-if="message.hasRead"
-                      fill-rule="evenodd"
-                      clip-rule="evenodd"
-                      d="M19.6371 0.697923C20.0628 1.04974 20.1228 1.68006 19.7709 2.10579L11.7309 11.835L11.7285 11.8379C11.5456 12.0575 11.3161 12.2336 11.0566 12.3533C10.7971 12.4731 10.5142 12.5335 10.2285 12.5302C9.93805 12.5266 9.65131 12.4572 9.39152 12.3273C9.21436 12.2388 9 11.9995 8.72937 11.7825L5.21069 8.54425C4.87162 8.10831 4.95016 7.48003 5.3861 7.14096C5.82205 6.80189 6.45033 6.88043 6.7894 7.31637L10.253 10.4838L18.2292 0.831763C18.581 0.406034 19.2114 0.346113 19.6371 0.697923Z"
-                      fill="#0066FF"
-                    />
-                  </svg>
-                </p>
+                <div class="chat-item-avatar">
+                  <img
+                    :src="
+                      item.participants?.avatar
+                        ? `http://api.spamadmin.cloud/files/${item.participants?.avatar}`
+                        : '/images/user-placeholder.webp'
+                    "
+                    :alt="item.participants?.fullName"
+                    class="avatar-image"
+                  />
+                  <div
+                    :class="{
+                      'status-indicator': true,
+                      'status-online': item.participants?.isOnline,
+                      'status-offline': !item.participants?.isOnline,
+                    }"
+                  ></div>
+                </div>
+
+                <div class="chat-item-content">
+                  <div class="chat-item-header">
+                    <h4 class="chat-item-name">
+                      {{ item.participants?.fullName }}
+                    </h4>
+                    <div class="chat-item-meta">
+                      <span class="chat-item-time">{{
+                        $timeAgo.format(new Date(item.updatedAt))
+                      }}</span>
+                      <UnreadCountBadge
+                        v-if="item.unRead > 0"
+                        :chatId="item._id"
+                        class="chat-item-badge"
+                      />
+                    </div>
+                  </div>
+
+                  <div class="chat-item-preview">
+                    <p class="chat-item-message">
+                      <span v-if="item.isTyping" class="typing-indicator">
+                        typing...
+                      </span>
+                      <span v-else>{{
+                        item.message?.text || "No messages yet"
+                      }}</span>
+                    </p>
+
+                    <div class="chat-item-status">
+                      <svg
+                        v-if="
+                          item.message?.creator?._id ===
+                          $auth?.user?.data?.uniqueId
+                        "
+                        width="16"
+                        height="12"
+                        viewBox="0 0 20 13"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path
+                          fill-rule="evenodd"
+                          clip-rule="evenodd"
+                          d="M14.6371 0.697923C15.0628 1.04974 15.1228 1.68006 14.7709 2.10579L6.7309 11.835L6.72848 11.8379C6.5456 12.0575 6.31608 12.2336 6.05661 12.3533C5.79713 12.4731 5.51423 12.5335 5.22848 12.5302C4.93805 12.5266 4.65131 12.4572 4.39152 12.3273C4.21436 12.2388 4 11.9995 3.72937 11.7825L0.210694 8.54425C-0.128376 8.10831 -0.0498421 7.48003 0.386105 7.14096C0.822053 6.80189 1.45033 6.88043 1.7894 7.31637L5.25297 10.4838L13.2292 0.831763C13.581 0.406034 14.2114 0.346113 14.6371 0.697923Z"
+                          fill="#0066FF"
+                        />
+                        <path
+                          v-if="item.message?.hasRead"
+                          fill-rule="evenodd"
+                          clip-rule="evenodd"
+                          d="M19.6371 0.697923C20.0628 1.04974 20.1228 1.68006 19.7709 2.10579L11.7309 11.835L11.7285 11.8379C11.5456 12.0575 11.3161 12.2336 11.0566 12.3533C10.7971 12.4731 10.5142 12.5335 10.2285 12.5302C9.93805 12.5266 9.65131 12.4572 9.39152 12.3273C9.21436 12.2388 9 11.9995 8.72937 11.7825L5.21069 8.54425C4.87162 8.10831 4.95016 7.48003 5.3861 7.14096C5.82205 6.80189 6.45033 6.88043 6.7894 7.31637L10.253 10.4838L18.2292 0.831763C18.581 0.406034 19.2114 0.346113 19.6371 0.697923Z"
+                          fill="#0066FF"
+                        />
+                      </svg>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
-        </div>
 
-        <chat-footer
-          :chatInformation="{
-            room: activeChat.room,
-            chatId: activeChat._id,
-            personId: activeChat.participants._id,
-          }"
-          @update="afterSendMessage"
-        />
-      </v-col>
-    </v-row>
+          <contact-list @update="afterSelectContact" />
+        </v-col>
+
+        <!-- Chat Area -->
+        <v-col cols="8" class="chat-area pa-0">
+          <div v-if="!activeChat" class="no-chat-selected">
+            <div class="text-center pa-8">
+              <i class="fas fa-comments fa-4x text-muted mb-4"></i>
+              <h3 class="text-muted mb-2">Select a conversation</h3>
+              <p class="text-muted">
+                Choose a chat from the list to start messaging
+              </p>
+            </div>
+          </div>
+
+          <div v-else class="chat-container">
+            <!-- Chat Header -->
+            <div class="chat-header pa-4">
+              <div class="d-flex align-center justify-space-between">
+                <div class="d-flex align-center">
+                  <div class="chat-header-avatar mr-3">
+                    <img
+                      :src="
+                        activeChat?.participants?.avatar
+                          ? `http://api.spamadmin.cloud/files/${activeChat?.participants?.avatar}`
+                          : '/images/user-placeholder.webp'
+                      "
+                      :alt="activeChat?.participants?.fullName"
+                      class="avatar-image"
+                    />
+                    <div
+                      :class="{
+                        'status-indicator': true,
+                        'status-online': activeChat?.participants?.isOnline,
+                        'status-offline': !activeChat?.participants?.isOnline,
+                      }"
+                    ></div>
+                  </div>
+
+                  <div class="chat-header-info">
+                    <h4 class="chat-header-name mb-1">
+                      {{ activeChat?.participants?.fullName }}
+                    </h4>
+                    <p class="chat-header-status">
+                      <span v-if="activeChat.isTyping" class="typing-indicator">
+                        <i class="fas fa-circle"></i>
+                        <i class="fas fa-circle"></i>
+                        <i class="fas fa-circle"></i>
+                        typing...
+                      </span>
+                      <span v-else>
+                        {{
+                          activeChat?.participants?.isOnline
+                            ? "Online"
+                            : "Offline"
+                        }}
+                      </span>
+                    </p>
+                  </div>
+                </div>
+
+                <div class="chat-header-actions">
+                  <chat-header-order-status
+                    :key="renderChatHeader"
+                    v-if="activeChat?.participants?.activeOrder"
+                    :orderId="activeChat?.participants?.activeOrder"
+                  />
+                  <v-btn icon @click="markChatAsRead" class="ml-2">
+                    <i class="fas fa-check-double"></i>
+                  </v-btn>
+                </div>
+              </div>
+            </div>
+
+            <!-- Messages Area -->
+            <div class="messages-container">
+              <loading-card v-if="messagesLoading" />
+              <div v-else class="messages-list" ref="chatBody">
+                <div
+                  v-if="getMessagesList.length === 0"
+                  class="empty-messages text-center pa-8"
+                >
+                  <i class="fas fa-comment-dots fa-3x text-muted mb-3"></i>
+                  <h4 class="text-muted">No messages yet</h4>
+                  <p class="text-muted">
+                    Start the conversation by sending a message
+                  </p>
+                </div>
+
+                <div v-else>
+                  <div
+                    v-for="(group, groupIndex) in getMessagesList"
+                    :key="`group_${groupIndex}`"
+                    class="message-group"
+                  >
+                    <div class="message-date-divider">
+                      <span class="date-badge">{{
+                        formatMessageDate(groupIndex)
+                      }}</span>
+                    </div>
+
+                    <div
+                      v-for="(message, messageIndex) in group"
+                      :key="`message_${message._id}_${messageIndex}`"
+                      :class="{
+                        'message-item': true,
+                        'message-sent':
+                          message.creator === $auth?.user?.data?.uniqueId,
+                        'message-received':
+                          message.creator !== $auth?.user?.data?.uniqueId,
+                      }"
+                    >
+                      <div class="message-bubble">
+                        <!-- Message Text -->
+                        <p
+                          v-if="getMessageText(message)"
+                          class="message-text"
+                          v-html="convertText(getMessageText(message))"
+                        ></p>
+
+                        <!-- File Attachments -->
+                        <div
+                          v-if="hasFileAttachments(message)"
+                          class="message-attachments"
+                        >
+                          <MessageAttachment
+                            v-for="(file, fileIndex) in getFileAttachments(
+                              message
+                            )"
+                            :key="`file_${fileIndex}`"
+                            :fileUrl="file.url || file"
+                            :fileName="file.name || `File ${fileIndex + 1}`"
+                            :fileSize="file.size || 0"
+                            :fileType="file.type || 'application/octet-stream'"
+                          />
+                        </div>
+
+                        <div class="message-meta">
+                          <span class="message-time">
+                            {{ formatMessageTime(message.createdAt) }}
+                          </span>
+                          <div
+                            v-if="
+                              message.creator === $auth?.user?.data?.uniqueId
+                            "
+                            class="message-status"
+                          >
+                            <svg
+                              width="16"
+                              height="12"
+                              viewBox="0 0 20 13"
+                              fill="none"
+                              xmlns="http://www.w3.org/2000/svg"
+                            >
+                              <path
+                                fill-rule="evenodd"
+                                clip-rule="evenodd"
+                                d="M14.6371 0.697923C15.0628 1.04974 15.1228 1.68006 14.7709 2.10579L6.7309 11.835L6.72848 11.8379C6.5456 12.0575 6.31608 12.2336 6.05661 12.3533C5.79713 12.4731 5.51423 12.5335 5.22848 12.5302C4.93805 12.5266 4.65131 12.4572 4.39152 12.3273C4.21436 12.2388 4 11.9995 3.72937 11.7825L0.210694 8.54425C-0.128376 8.10831 -0.0498421 7.48003 0.386105 7.14096C0.822053 6.80189 1.45033 6.88043 1.7894 7.31637L5.25297 10.4838L13.2292 0.831763C13.581 0.406034 14.2114 0.346113 14.6371 0.697923Z"
+                                fill="#0066FF"
+                              />
+                              <path
+                                v-if="message.hasRead"
+                                fill-rule="evenodd"
+                                clip-rule="evenodd"
+                                d="M19.6371 0.697923C20.0628 1.04974 20.1228 1.68006 19.7709 2.10579L11.7309 11.835L11.7285 11.8379C11.5456 12.0575 11.3161 12.2336 11.0566 12.3533C10.7971 12.4731 10.5142 12.5335 10.2285 12.5302C9.93805 12.5266 9.65131 12.4572 9.39152 12.3273C9.21436 12.2388 9 11.9995 8.72937 11.7825L5.21069 8.54425C4.87162 8.10831 4.95016 7.48003 5.3861 7.14096C5.82205 6.80189 6.45033 6.88043 6.7894 7.31637L10.253 10.4838L18.2292 0.831763C18.581 0.406034 19.2114 0.346113 19.6371 0.697923Z"
+                                fill="#0066FF"
+                              />
+                            </svg>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Message Input -->
+            <chat-footer
+              v-if="activeChat && activeChat._id && activeChat.participants"
+              :chatInformation="{
+                room: activeChat.room,
+                chatId: activeChat._id,
+                personId: activeChat.participants._id,
+              }"
+              @update="afterSendMessage"
+            />
+          </div>
+        </v-col>
+      </v-row>
+    </v-container>
+
     <event-compiler v-if="socketIsConnected" @update="afterReceivedNewEvent" />
-  </v-container>
+  </div>
 </template>
 
 <script>
+import UnreadCountBadge from "~/components/UnreadCountBadge.vue";
+import MessageAttachment from "~/components/MessageAttachment.vue";
+
 export default {
   layout: "dashboard",
+  components: {
+    UnreadCountBadge,
+    MessageAttachment,
+  },
+
   beforeCreate() {
     this.$store.commit("page/updateTitle", "Messages");
   },
+
   head() {
     return {
       title: "Messages",
       script: [],
-      // renderEventCompiler :false,
     };
   },
+
   data() {
     return {
       renderChatHeader: 1,
@@ -272,17 +354,23 @@ export default {
       currentDay: new Date().toISOString().split("T")[0],
     };
   },
+
   computed: {
     myChatsList() {
-      return this.myChats.filter((item) =>
-        item.participants?.fullName
-          ?.toLowerCase()
-          ?.includes(this.search.toLowerCase())
-      );
+      console.log("[MyChatsList] myChats:", this.myChats);
+      return this.myChats
+        .sort((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt))
+        .filter((item) =>
+          item.participants?.fullName
+            ?.toLowerCase()
+            ?.includes(this.search.toLowerCase())
+        );
     },
+
     socketIsConnected() {
-      return this.$store.state.socket.isEnabled;
+      return this.$store.state.socket.isEnabled && this.$root.socket && this.$root.socket.connected;
     },
+
     getMessagesList() {
       const groupedMessages = this.messages.reduce((groups, message) => {
         const date = this.getFormattedDate(message.createdAt);
@@ -293,18 +381,69 @@ export default {
       return groupedMessages;
     },
   },
+
   created() {
     this.getMyChats();
   },
+
   methods: {
-    scrollToBottom() {
-      const chatBody = this.$refs.chatBody;
-      if (chatBody) {
-        chatBody.scrollTop = chatBody.scrollHeight;
+    selectChat(chat) {
+      this.activeChat = { ...chat, isTyping: false };
+      this.renderChatHeader += 1;
+      this.getMessages();
+
+      // Mark chat as read when selected
+      if (chat.unRead > 0) {
+        this.markChatAsRead();
       }
     },
+
+    markChatAsRead() {
+      if (this.activeChat) {
+        this.$store.dispatch("chat/markChatAsRead", this.activeChat._id);
+      }
+    },
+
+    formatMessageDate(dateString) {
+      if (dateString === "Today") return "Today";
+      const date = new Date(dateString);
+      const today = new Date();
+      const yesterday = new Date(today);
+      yesterday.setDate(yesterday.getDate() - 1);
+
+      if (date.toDateString() === today.toDateString()) {
+        return "Today";
+      } else if (date.toDateString() === yesterday.toDateString()) {
+        return "Yesterday";
+      } else {
+        return date.toLocaleDateString("en-US", {
+          weekday: "long",
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+        });
+      }
+    },
+
+    formatMessageTime(timestamp) {
+      return new Date(timestamp).toLocaleTimeString("en-US", {
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: true,
+      });
+    },
+
+    scrollToBottom() {
+      this.$nextTick(() => {
+        const chatBody = this.$refs.chatBody;
+        if (chatBody) {
+          chatBody.scrollTop = chatBody.scrollHeight;
+        }
+      });
+    },
+
     afterReceivedNewEvent(event) {
-      if (this.activeChat)
+      if (this.activeChat) {
         switch (event.type) {
           case "online":
             if (event.data._id === this.activeChat?.participants?._id)
@@ -322,33 +461,36 @@ export default {
               }, 2000);
             }
             break;
-
           case "message":
             if (event.data.chat === this.activeChat._id) {
               this.messages.push({ ...event.data, createdAt: new Date() });
-              setTimeout(() => {
-                this.scrollToBottom();
-              }, 200);
+              this.scrollToBottom();
+
+              // Update unread count
+              this.$store.dispatch(
+                "chat/incrementUnreadCount",
+                this.activeChat._id
+              );
             }
             break;
         }
-      else {
+      } else {
         if (event.type === "create_chat") this.getMyChats();
         switch (event.type) {
           case "online":
-            this.myChats.map((chat) => {
+            this.myChats.forEach((chat) => {
               if (chat?.participants?._id === event.data._id)
-                chat.participants.isLive = true;
+                chat.participants.isOnline = true;
             });
             break;
           case "offline":
-            this.myChats.map((chat) => {
+            this.myChats.forEach((chat) => {
               if (chat?.participants?._id === event.data._id)
-                chat.participants.isLive = false;
+                chat.participants.isOnline = false;
             });
             break;
           case "typing":
-            this.myChats.map((chat) => {
+            this.myChats.forEach((chat) => {
               if (chat?.participants?._id === event.data._id) {
                 chat.isTyping = true;
                 setTimeout(() => {
@@ -357,33 +499,94 @@ export default {
               }
             });
             break;
-
           case "message":
-            this.myChats.map((item) => {
+            this.myChats.forEach((item) => {
               if (event.data.chat === item._id) {
                 item.message = { ...event.data, createdAt: new Date() };
+                // Update unread count if not in active chat
+                if (this.activeChat?._id !== item._id) {
+                  this.$store.dispatch("chat/incrementUnreadCount", item._id);
+                }
               }
             });
             break;
         }
       }
     },
+
     afterSelectContact(contact) {
       this.autoLoadChat = contact.chatId;
       this.getMyChats();
     },
+
     afterSendMessage(messageDocument) {
+      console.log('Message received from ChatFooter:', messageDocument);
       this.messages.push(messageDocument);
+      console.log('Messages array after adding new message:', this.messages.length);
+      this.scrollToBottom();
     },
+
     getFormattedDate(timestamp) {
       const date = new Date(timestamp);
       let d = date.toISOString().split("T")[0];
       if (d === this.currentDay) return "Today";
       return date.toISOString().split("T")[0];
     },
+
     convertText(text) {
       return text.replace(/(?:\r\n|\r|\n)/g, "<br />");
     },
+
+    hasFileAttachments(message) {
+      // Check for file attachments in various possible fields
+      return (
+        (message.files && message.files.length > 0) ||
+        (message.attachments && message.attachments.length > 0) ||
+        (message.fileUrls && message.fileUrls.length > 0) ||
+        (message.text && message.text.includes("[File:"))
+      );
+    },
+
+    getFileAttachments(message) {
+      // Extract file attachments from various possible fields
+      if (message.files && message.files.length > 0) {
+        return message.files;
+      }
+
+      if (message.attachments && message.attachments.length > 0) {
+        return message.attachments;
+      }
+
+      if (message.fileUrls && message.fileUrls.length > 0) {
+        return message.fileUrls.map((url) => ({ url }));
+      }
+
+      // Extract file URLs from text if they were embedded
+      if (message.text && message.text.includes("[File:")) {
+        const fileMatches = message.text.match(/\[File: ([^\]]+)\]/g);
+        if (fileMatches) {
+          return fileMatches.map((match) => {
+            const url = match.replace("[File: ", "").replace("]", "");
+            return { url, name: "Attached File" };
+          });
+        }
+      }
+
+      return [];
+    },
+
+    getMessageText(message) {
+      if (!message.text) return "";
+
+      // Remove file references if they were embedded in text
+      let text = message.text;
+      if (text.includes("[File:")) {
+        text = text.replace(/\[File: [^\]]+\]/g, "").trim();
+      }
+
+      return text;
+    },
+
     getMessages() {
       this.messagesLoading = true;
       this.$axios({
@@ -394,9 +597,7 @@ export default {
           this.messagesLoading = false;
           if (response.data.status) {
             this.messages = response.data.data;
-            setTimeout(() => {
-              this.scrollToBottom();
-            }, 200);
+            this.scrollToBottom();
           } else if (response.data.message)
             this.$root.Notification.error(response.data.message);
         })
@@ -406,6 +607,7 @@ export default {
             this.$root.Notification.error(e.response.data.message);
         });
     },
+
     getMyChats() {
       this.myChats = [];
       this.loading = true;
@@ -418,11 +620,9 @@ export default {
           if (response.data.status) {
             this.myChats = response.data.data;
             if (this.autoLoadChat) {
-              this.myChats.map((chat) => {
+              this.myChats.forEach((chat) => {
                 if (chat._id === this.autoLoadChat) {
-                  this.activeChat = { ...chat, isTyping: false };
-                  this.renderChatHeader += 1;
-                  this.getMessages();
+                  this.selectChat(chat);
                 }
               });
               this.autoLoadChat = undefined;
@@ -440,4 +640,376 @@ export default {
 };
 </script>
 
-<style></style>
+<style scoped>
+.messages-page {
+  height: 100vh;
+  background-color: #f8f9fa;
+}
+
+.h-100 {
+  height: 100%;
+}
+
+/* Chat Sidebar */
+.chat-sidebar {
+  background-color: white;
+  border-right: 1px solid #e9ecef;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.chat-sidebar-header {
+  border-bottom: 1px solid #e9ecef;
+  background-color: white;
+}
+
+.header-badge {
+  position: relative;
+  top: 0;
+  right: 0;
+}
+
+.chat-list-container {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.empty-state {
+  color: #6c757d;
+}
+
+/* Chat List */
+.chat-list {
+  padding: 0;
+}
+
+.chat-item {
+  display: flex;
+  align-items: center;
+  padding: 16px;
+  border-bottom: 1px solid #f8f9fa;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.chat-item:hover {
+  background-color: #f8f9fa;
+}
+
+.chat-item-active {
+  background-color: #e3f2fd;
+  border-left: 4px solid #2196f3;
+}
+
+.chat-item-unread {
+  background-color: #f7e8e4;
+}
+
+.chat-item-avatar {
+  position: relative;
+  margin-right: 12px;
+}
+
+.avatar-image {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.status-indicator {
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid white;
+}
+
+.status-online {
+  background-color: #28a745;
+}
+
+.status-offline {
+  background-color: #6c757d;
+}
+
+.chat-item-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.chat-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 4px;
+}
+
+.chat-item-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: #212529;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chat-item-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chat-item-time {
+  font-size: 12px;
+  color: #6c757d;
+  white-space: nowrap;
+}
+
+.chat-item-badge {
+  position: static;
+}
+
+.chat-item-preview {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.chat-item-message {
+  font-size: 14px;
+  color: #6c757d;
+  margin: 0;
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.typing-indicator {
+  color: #2196f3;
+  font-style: italic;
+}
+
+.typing-indicator i {
+  animation: typing 1.4s infinite;
+  margin-right: 2px;
+}
+
+.typing-indicator i:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.typing-indicator i:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes typing {
+  0%,
+  60%,
+  100% {
+    opacity: 0.3;
+  }
+  30% {
+    opacity: 1;
+  }
+}
+
+.chat-item-status {
+  margin-left: 8px;
+}
+
+/* Chat Area */
+.chat-area {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.no-chat-selected {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  background-color: white;
+}
+
+.chat-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: white;
+}
+
+/* Chat Header */
+.chat-header {
+  border-bottom: 1px solid #e9ecef;
+  background-color: white;
+}
+
+.chat-header-avatar {
+  position: relative;
+}
+
+.chat-header-name {
+  font-size: 18px;
+  font-weight: 600;
+  color: #212529;
+  margin: 0;
+}
+
+.chat-header-status {
+  font-size: 14px;
+  color: #6c757d;
+  margin: 0;
+}
+
+.chat-header-actions {
+  display: flex;
+  align-items: center;
+}
+
+/* Messages Container */
+.messages-container {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+.messages-list {
+  height: 100%;
+  overflow-y: auto;
+  padding: 16px;
+}
+
+.empty-messages {
+  color: #6c757d;
+}
+
+/* Message Groups */
+.message-group {
+  margin-bottom: 24px;
+}
+
+.message-date-divider {
+  text-align: center;
+  margin: 16px 0;
+}
+
+.date-badge {
+  background-color: #e9ecef;
+  color: #6c757d;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* Message Items */
+.message-item {
+  margin-bottom: 8px;
+  display: flex;
+}
+
+.message-sent {
+  justify-content: flex-end;
+}
+
+.message-received {
+  justify-content: flex-start;
+}
+
+.message-bubble {
+  max-width: 70%;
+  padding: 12px 16px;
+  border-radius: 18px;
+  position: relative;
+}
+
+.message-sent .message-bubble {
+  background-color: #2196f3;
+  color: white;
+  border-bottom-right-radius: 4px;
+}
+
+.message-received .message-bubble {
+  background-color: #f8f9fa;
+  color: #212529;
+  border-bottom-left-radius: 4px;
+}
+
+.message-text {
+  margin: 0 0 8px 0;
+  line-height: 1.4;
+  word-wrap: break-word;
+}
+
+.message-attachments {
+  margin-bottom: 8px;
+}
+
+.message-meta {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.message-time {
+  font-size: 11px;
+  opacity: 0.7;
+}
+
+.message-status {
+  display: flex;
+  align-items: center;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .chat-sidebar {
+    position: absolute;
+    z-index: 1000;
+    width: 100%;
+    height: 100%;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+  }
+
+  .chat-sidebar.show {
+    transform: translateX(0);
+  }
+
+  .chat-area {
+    width: 100%;
+  }
+}
+
+/* Scrollbar Styling */
+.messages-list::-webkit-scrollbar,
+.chat-list-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+.messages-list::-webkit-scrollbar-track,
+.chat-list-container::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+.messages-list::-webkit-scrollbar-thumb,
+.chat-list-container::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+}
+
+.messages-list::-webkit-scrollbar-thumb:hover,
+.chat-list-container::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+</style>
