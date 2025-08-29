@@ -1,6 +1,7 @@
 export const state = () => ({
   totalUnreadCount: 0,
   chatUnreadCounts: {}, // Object to store unread counts for each chat
+  activeChatId: null, // Currently active chat ID
   isLoading: false,
   error: null
 });
@@ -9,6 +10,7 @@ export const getters = {
   getTotalUnreadCount: (state) => state.totalUnreadCount,
   getChatUnreadCount: (state) => (chatId) => state.chatUnreadCounts[chatId] || 0,
   getChatUnreadCounts: (state) => state.chatUnreadCounts,
+  getActiveChatId: (state) => state.activeChatId,
   getIsLoading: (state) => state.isLoading,
   getError: (state) => state.error
 };
@@ -69,6 +71,10 @@ export const mutations = {
   
   clearError(state) {
     state.error = null;
+  },
+
+  setActiveChatId(state, chatId) {
+    state.activeChatId = chatId;
   }
 };
 
@@ -112,8 +118,34 @@ export const actions = {
   },
   
   // Mark chat as read (reset unread count for specific chat)
-  markChatAsRead({ commit }, chatId) {
-    commit('resetChatUnreadCount', chatId);
+  async markChatAsRead({ commit, rootState }, { chatId, participantId }) {
+    try {
+      commit('setLoading', true);
+      commit('clearError');
+      
+      // Use participant ID for the API call as per documentation
+      const response = await this.$axios({
+        url: `/api/v1/chat/messages/read/${participantId}`,
+        method: 'GET',
+        headers: {
+          'Authorization': `Bearer ${rootState.auth.token}`,
+          'Content-Type': 'application/json'
+        }
+      });
+      
+      if (response.data.status) {
+        commit('resetChatUnreadCount', chatId);
+      } else {
+        throw new Error(response.data.message || 'Failed to mark messages as read');
+      }
+    } catch (error) {
+      commit('setError', error.message);
+      console.error('Error marking chat as read:', error);
+      // Still reset locally even if API fails
+      commit('resetChatUnreadCount', chatId);
+    } finally {
+      commit('setLoading', false);
+    }
   },
   
   // Mark all chats as read
@@ -129,5 +161,10 @@ export const actions = {
   // Decrement unread count (when message is read)
   decrementUnreadCount({ commit }, chatId) {
     commit('decrementChatUnreadCount', chatId);
+  },
+
+  // Set active chat ID
+  setActiveChat({ commit }, chatId) {
+    commit('setActiveChatId', chatId);
   }
 };

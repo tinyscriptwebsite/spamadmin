@@ -214,7 +214,6 @@ export default {
       try {
         const parsedData = typeof data === "string" ? JSON.parse(data) : data;
         const { chat, text, sender } = parsedData;
-
         // Validate required fields
         if (!chat) {
           console.warn(
@@ -224,17 +223,26 @@ export default {
           return;
         }
 
-        // Increment unread count for the chat
-        this.$store.dispatch("chat/incrementUnreadCount", chat);
-
-        // Show notification for new message
-        const senderName = sender || "Someone";
-        const messagePreview = text
-          ? text.length > 50
-            ? text.substring(0, 50) + "..."
-            : text
-          : "New message";
-        this.showNotification("info", `${senderName}: ${messagePreview}`);
+        // Check if the chat is currently active/open
+        const isChatActive = this.isChatCurrentlyActive(chat);
+        
+        if (!isChatActive) {
+          // Only increment unread count and show notification if chat is not active
+          this.$store.dispatch("chat/incrementUnreadCount", chat);
+          
+          // Show notification for new message
+          if (sender && text) {
+            this.showNotification("info", `New message from ${sender}: ${text}`);
+          } else {
+            this.showNotification("info", "New message received");
+          }
+          
+          console.log(`[SideNotification] Message received in inactive chat ${chat}, showing notification`);
+        } else {
+          // Chat is active, don't show notification but still increment count for tracking
+          // The messages page will handle marking as read automatically
+          console.log(`[SideNotification] Message received in active chat ${chat}, not showing notification`);
+        }
       } catch (error) {
         console.error("[SideNotification] Error parsing message data:", error);
         this.showNotification("info", "New message received");
@@ -303,6 +311,45 @@ export default {
     requestChatUnreadCount(chatId) {
       if (this.socket && this.socket.connected && chatId) {
         this.socket.emit("chat_unread_count", JSON.stringify({ chatId }));
+      }
+    },
+
+    // Check if a chat is currently active/open
+    isChatCurrentlyActive(chatId) {
+      try {
+        // Check if we're on the messages page
+        const isOnMessagesPage = this.$nuxt.$route?.name === 'messages-index';
+        if (!isOnMessagesPage) {
+          console.log(`[SideNotification] Not on messages page, chat ${chatId} is not active`);
+          return false; // Not on messages page, so no chat is active
+        }
+
+        // Use a global event to check if the chat is active
+        // The messages page will emit this event when a chat is selected
+        let isActive = false;
+        
+        // Check if there's a global active chat ID stored
+        const activeChatId = this.$nuxt.$store.state.chat.activeChatId;
+        if (activeChatId === chatId) {
+          isActive = true;
+          console.log(`[SideNotification] Chat ${chatId} is active (from store)`);
+        }
+
+        // Also check if we're on the messages page and the route has a chat parameter
+        const routeParams = this.$nuxt.$route?.params;
+        if (routeParams && routeParams.chatId === chatId) {
+          isActive = true;
+          console.log(`[SideNotification] Chat ${chatId} is active (from route params)`);
+        }
+
+        if (!isActive) {
+          console.log(`[SideNotification] Chat ${chatId} is not active. Active chat ID: ${activeChatId}, Route: ${this.$nuxt.$route?.name}`);
+        }
+
+        return isActive;
+      } catch (error) {
+        console.error("[SideNotification] Error checking if chat is active:", error);
+        return false;
       }
     },
   },
