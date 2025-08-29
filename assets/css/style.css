@@ -3535,3 +3535,7 @@ th .v-data-table-header__sort-badge,
 th .v-data-table-header__icon {
   display: none !important;
 }
+
+.center_icon_btn .v-btn__content {
+  color: grey !important;
+}

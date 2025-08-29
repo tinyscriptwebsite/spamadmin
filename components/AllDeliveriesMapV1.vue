@@ -32,6 +32,19 @@
           @refresh-data="handleRefreshData"
         />
         <div class="map-holder-1-info-holder-2">
+          <!-- Center Icon Button -->
+          <v-btn
+            v-if="map"
+            icon
+            class="center-icon-btn grey--text mb-2"
+            @click="centerMapToCurrentView"
+            title="Center map to all car and delivery markers"
+            elevation="2"
+            color="white"
+          >
+            <v-icon>{{ mdiCrosshairsGps }}</v-icon>
+          </v-btn>
+          
           <toggle-online-markers
             v-if="showDriver"
             :total="onlineTotal || 0"
@@ -275,6 +288,7 @@ import {
   mdiCheck,
   mdiCircleOutline,
   mdiClose,
+  mdiCrosshairsGps,
   mdiPlay,
   mdiStop,
 } from "@mdi/js";
@@ -347,6 +361,7 @@ export default {
   data() {
     return {
       mdiClose,
+      mdiCrosshairsGps,
       formatTime,
       formatDelay,
       isDelayed,
@@ -2277,6 +2292,11 @@ export default {
       return true; // Default to visible if we can't determine
     },
 
+    // Method to check if there are any active filters
+    hasActiveFilters() {
+      return !!(this.driver || this.client || this.orderId || this.city || this.postalCode || this.dateFilter);
+    },
+
     // Method to check if an item matches current filters
     matchesCurrentFilters(item) {
       if (!item) {
@@ -4070,6 +4090,242 @@ export default {
 
 
 
+    // Method to center map to current view (called by center icon button)
+    centerMapToCurrentView() {
+      console.log('centerMapToCurrentView called - centering and zooming to show all car and point markers');
+      
+      // Debug: Log total markers in collection
+      console.log(`Total markers in collection: ${this.markers.size}`);
+      
+      // Collect all visible markers
+      const visibleMarkers = [];
+      let carCount = 0;
+      let pointCount = 0;
+      let skippedMarkers = 0;
+
+      // Collect all visible markers first
+      this.markers.forEach((markerInfo, markerKey) => {
+        console.log(`Processing marker: ${markerKey}, type: ${markerInfo.type}`);
+        
+        // Check if marker exists
+        if (!markerInfo.marker) {
+          console.log(`Skipping marker ${markerKey}: no marker object`);
+          skippedMarkers++;
+          return;
+        }
+        
+        const position = markerInfo.marker.getPosition();
+        if (!position || !position.lat || !position.lng) {
+          console.log(`Skipping marker ${markerKey}: invalid position`);
+          skippedMarkers++;
+          return;
+        }
+        
+        // For driver markers, check if they should be visible based on online/offline status
+        if (markerInfo.type === 'driver') {
+          const shouldBeVisible = (markerInfo.isOnline && this.showOnlineMarkers) || 
+                                (!markerInfo.isOnline && this.showOfflineMarkers);
+          console.log(`Driver marker ${markerKey}: isOnline=${markerInfo.isOnline}, showOnline=${this.showOnlineMarkers}, showOffline=${this.showOfflineMarkers}, shouldBeVisible=${shouldBeVisible}`);
+          
+          if (shouldBeVisible) {
+            // Ensure marker is on map for centering
+            if (!markerInfo.marker.getMap()) {
+              markerInfo.marker.setMap(this.map);
+            }
+            visibleMarkers.push({ position, type: 'driver', markerInfo });
+            carCount++;
+            console.log(`Adding driver marker to visible list: ${position.lat()}, ${position.lng()}`);
+          } else {
+            console.log(`Skipping driver marker ${markerKey}: not visible due to online/offline settings`);
+            skippedMarkers++;
+          }
+        }
+        // For point markers, check if they have items and should be visible
+        else if (markerInfo.type === 'point') {
+          console.log(`Point marker ${markerKey}: items count=${markerInfo.items ? markerInfo.items.length : 0}`);
+          
+          if (markerInfo.items && markerInfo.items.length > 0) {
+            // Ensure marker is on map for centering
+            if (!markerInfo.marker.getMap()) {
+              markerInfo.marker.setMap(this.map);
+            }
+            visibleMarkers.push({ position, type: 'point', markerInfo });
+            pointCount++;
+            console.log(`Adding point marker to visible list: ${position.lat()}, ${position.lng()}`);
+          } else {
+            console.log(`Skipping point marker ${markerKey}: no items`);
+            skippedMarkers++;
+          }
+        }
+      });
+
+      console.log(`Debug summary: ${carCount} cars, ${pointCount} points, ${skippedMarkers} skipped, total visible: ${visibleMarkers.length}`);
+
+      // If we have markers, create intelligent bounds
+      if (visibleMarkers.length > 0) {
+        console.log(`Centering and zooming view for ${carCount} cars and ${pointCount} points`);
+        
+        // Group markers by geographic region (roughly by longitude)
+        const indiaMarkers = [];
+        const canadaMarkers = [];
+        
+        visibleMarkers.forEach(marker => {
+          const lng = marker.position.lng();
+          // India is roughly 70-80°E, Canada is roughly 70-80°W
+          if (lng > 0) {
+            indiaMarkers.push(marker);
+          } else {
+            canadaMarkers.push(marker);
+          }
+        });
+        
+        console.log(`Grouped markers: India=${indiaMarkers.length}, Canada=${canadaMarkers.length}`);
+        
+        // Check if we have markers in both regions
+        if (indiaMarkers.length > 0 && canadaMarkers.length > 0) {
+          console.log('Markers found in both regions - showing all markers with intelligent zoom');
+          
+          // Create bounds for all markers
+          const allBounds = new google.maps.LatLngBounds();
+          visibleMarkers.forEach(marker => {
+            allBounds.extend(marker.position);
+          });
+          
+          // Debug: Log the bounds
+          const ne = allBounds.getNorthEast();
+          const sw = allBounds.getSouthWest();
+          console.log(`All markers bounds: NE(${ne.lat()}, ${ne.lng()}) SW(${sw.lat()}, ${sw.lng()})`);
+          
+          // Calculate the span to determine if we need special handling
+          const latSpan = ne.lat() - sw.lat();
+          const lngSpan = ne.lng() - sw.lng();
+          console.log(`Span: Lat=${latSpan.toFixed(2)}°, Lng=${lngSpan.toFixed(2)}°`);
+          
+          // If the span is too large (crossing continents), use a different approach
+          if (lngSpan > 100) { // More than 100 degrees longitude span
+            console.log('Large span detected - using center point with fixed zoom');
+            
+            // Calculate center point of all markers
+            let centerLat = 0;
+            let centerLng = 0;
+            visibleMarkers.forEach(marker => {
+              centerLat += marker.position.lat();
+              centerLng += marker.position.lng();
+            });
+            centerLat /= visibleMarkers.length;
+            centerLng /= visibleMarkers.length;
+            
+            // Set center and use a reasonable zoom level
+            this.map.setCenter({ lat: centerLat, lng: centerLng });
+            this.map.setZoom(3); // World view zoom level - increased for better visibility
+            
+            console.log(`Set center to (${centerLat.toFixed(3)}, ${centerLng.toFixed(3)}) with zoom 4`);
+          } else {
+            // Normal case - fit bounds
+            this.map.fitBounds(allBounds);
+          }
+        } else {
+          // Only one region has markers, use normal bounds fitting
+          const targetMarkers = indiaMarkers.length > 0 ? indiaMarkers : canadaMarkers;
+          const regionName = indiaMarkers.length > 0 ? 'India' : 'Canada';
+          console.log(`Focusing on ${regionName} region (only region with markers)`);
+          
+          // Create bounds for the selected region
+          const bounds = new google.maps.LatLngBounds();
+          targetMarkers.forEach(marker => {
+            bounds.extend(marker.position);
+          });
+          
+          // Debug: Log the bounds
+          const ne = bounds.getNorthEast();
+          const sw = bounds.getSouthWest();
+          console.log(`Selected region bounds: NE(${ne.lat()}, ${ne.lng()}) SW(${sw.lat()}, ${sw.lng()})`);
+          
+          // Fit bounds to show all markers in the selected region
+          this.map.fitBounds(bounds);
+        }
+        
+        // Add listener to ensure reasonable zoom levels after bounds are set
+        const listener = google.maps.event.addListenerOnce(this.map, 'bounds_changed', () => {
+          const currentZoom = this.map.getZoom();
+          console.log(`Bounds changed, current zoom: ${currentZoom}`);
+          
+          // Ensure we don't zoom too far out (too many markers spread out)
+          if (currentZoom < 3) {
+            console.log(`Zoom too far out (${currentZoom}), setting to 3`);
+            this.map.setZoom(3);
+          }
+          // Ensure we don't zoom too far in (markers too close together)
+          if (currentZoom > 15) {
+            console.log(`Zoom too far in (${currentZoom}), setting to 15`);
+            this.map.setZoom(15);
+          }
+          
+          console.log(`Final zoom level: ${this.map.getZoom()}`);
+        });
+        
+        // Set a timeout to remove the listener if it doesn't fire
+        setTimeout(() => {
+          google.maps.event.removeListener(listener);
+        }, 1000);
+        
+        // Update notification based on the approach used
+        if (indiaMarkers.length > 0 && canadaMarkers.length > 0) {
+          // Recalculate bounds for notification
+          const allBounds = new google.maps.LatLngBounds();
+          visibleMarkers.forEach(marker => {
+            allBounds.extend(marker.position);
+          });
+          const ne = allBounds.getNorthEast();
+          const sw = allBounds.getSouthWest();
+          const latSpan = ne.lat() - sw.lat();
+          const lngSpan = ne.lng() - sw.lng();
+          
+          if (lngSpan > 100) {
+            console.log(`Showed all ${visibleMarkers.length} markers in world view`);
+            this.$root.Notification.success(`Map centered to show all ${visibleMarkers.length} markers in world view`);
+          } else {
+            console.log(`Fitted bounds to show all ${visibleMarkers.length} markers`);
+            this.$root.Notification.success(`Map centered to show all ${visibleMarkers.length} markers`);
+          }
+        } else {
+          const regionName = indiaMarkers.length > 0 ? 'India' : 'Canada';
+          const targetMarkers = indiaMarkers.length > 0 ? indiaMarkers : canadaMarkers;
+          console.log(`Fitted bounds to show all ${targetMarkers.length} markers in ${regionName} region`);
+          this.$root.Notification.success(`Map centered to show ${targetMarkers.length} markers in ${regionName} region`);
+        }
+      } else {
+        console.log('No visible markers found, using default center');
+        // If no markers, use default center
+        this.map.setCenter(this.center);
+        this.map.setZoom(9);
+        this.$root.Notification.info('No visible markers to center on');
+      }
+    },
+
+    // Method to clear active filters
+    clearActiveFilters() {
+      // Clear any active filters by emitting events to parent component
+      if (this.driver) {
+        this.$emit('update:driver', '');
+      }
+      if (this.client) {
+        this.$emit('update:client', '');
+      }
+      if (this.orderId) {
+        this.$emit('update:orderId', null);
+      }
+      if (this.city) {
+        this.$emit('update:city', '');
+      }
+      if (this.postalCode) {
+        this.$emit('update:postalCode', '');
+      }
+      if (this.dateFilter) {
+        this.$emit('update:dateFilter', '');
+      }
+    },
+
     // Method to reset map to default view when no filters are active
     resetToDefaultView() {
       console.log('resetToDefaultView called - resetting map to default view');
@@ -4275,5 +4531,32 @@ export default {
 .gm-style-iw-d * {
   box-shadow: none !important;
   border-color: transparent !important;
+}
+
+/* Center Icon Button Styling */
+.center-icon-btn {
+  position: relative !important;
+  z-index: 1000 !important;
+  background: white !important;
+  border: 1px solid #e0e0e0 !important;
+  transition: all 0.2s ease !important;
+}
+
+.center-icon-btn:hover {
+  background: #f8f9fa !important;
+  border-color: #007bff !important;
+  transform: scale(1.05) !important;
+  box-shadow: 0 2px 8px rgba(0, 123, 255, 0.3) !important;
+}
+
+.center-icon-btn:active {
+  transform: scale(0.95) !important;
+}
+
+/* Ensure the center icon is properly positioned in the map controls area */
+.map-holder-1-info-holder-2 .center-icon-btn {
+  margin-bottom: 8px !important;
+  width: 40px !important;
+  height: 40px !important;
 }
 </style>
