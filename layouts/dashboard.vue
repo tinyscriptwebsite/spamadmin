@@ -23,6 +23,7 @@
           ">
           <nuxt />
           <Notification ref="Notification" />
+          <SideNotification />
         </div>
       </div>
     </div>
@@ -39,6 +40,7 @@ export default {
     LazyHydrate,
     Sidebar: () => import("~/components/Sidebar.vue"),
     CHeader: () => import("~/components/CHeader.vue"),
+    SideNotification: () => import("~/components/SideNotification.vue"),
   },
   data() {
     return {

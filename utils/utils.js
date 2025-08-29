@@ -79,7 +79,7 @@ export const greyColor = "#787878";
 export function groupArrayByDate(array) {
   const grouped = {};
   array.forEach((data) => {
-    const date = formatDate(data.createdAt);
+    const date = formatDate(data.updatedAt);
     if (!grouped[date]) {
       grouped[date] = [];
     }

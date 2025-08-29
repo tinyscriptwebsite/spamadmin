@@ -2,17 +2,36 @@
   <div class="sidebar">
     <div class="sidebar-logo-holder">
       <nuxt-link to="/dashboard" class="sidebar-logo d-block">
-        <img src="/images/logo.webp" width="161" height="26" alt="SpamFolder" class="d-block mw-100 h-auto" />
+        <img
+          src="/images/logo.webp"
+          width="161"
+          height="26"
+          alt="SpamFolder"
+          class="d-block mw-100 h-auto"
+        />
       </nuxt-link>
     </div>
     <div class="sidebar-links-holder">
-      <div :class="{ 'sidebar-link-item': true, active: $route.path === '/dashboard' }">
+      <div
+        :class="{
+          'sidebar-link-item': true,
+          active: $route.path === '/dashboard',
+        }"
+      >
         <nuxt-link to="/dashboard" class="sidebar-link">
           <div class="sidebar-link-icon-holder">
-            <svg width="24" height="25" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <svg
+              width="24"
+              height="25"
+              viewBox="0 0 24 25"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
               <path
                 d="M2.5 6.53125C2.5 4.64525 2.5 3.70325 3.086 3.11725C3.672 2.53125 4.614 2.53125 6.5 2.53125C8.386 2.53125 9.328 2.53125 9.914 3.11725C10.5 3.70325 10.5 4.64525 10.5 6.53125C10.5 8.41725 10.5 9.35925 9.914 9.94525C9.328 10.5312 8.386 10.5312 6.5 10.5312C4.614 10.5312 3.672 10.5312 3.086 9.94525C2.5 9.35925 2.5 8.41725 2.5 6.53125ZM13.5 17.5312C13.5 15.6452 13.5 14.7033 14.086 14.1173C14.672 13.5313 15.614 13.5312 17.5 13.5312C19.386 13.5312 20.328 13.5313 20.914 14.1173C21.5 14.7033 21.5 15.6452 21.5 17.5312C21.5 19.4173 21.5 20.3592 20.914 20.9452C20.328 21.5312 19.386 21.5312 17.5 21.5312C15.614 21.5312 14.672 21.5312 14.086 20.9452C13.5 20.3592 13.5 19.4173 13.5 17.5312ZM2.5 17.5312C2.5 15.6452 2.5 14.7033 3.086 14.1173C3.672 13.5313 4.614 13.5312 6.5 13.5312C8.386 13.5312 9.328 13.5313 9.914 14.1173C10.5 14.7033 10.5 15.6452 10.5 17.5312C10.5 19.4173 10.5 20.3592 9.914 20.9452C9.328 21.5312 8.386 21.5312 6.5 21.5312C4.614 21.5312 3.672 21.5312 3.086 20.9452C2.5 20.3592 2.5 19.4173 2.5 17.5312ZM13.5 6.53125C13.5 4.64525 13.5 3.70325 14.086 3.11725C14.672 2.53125 15.614 2.53125 17.5 2.53125C19.386 2.53125 20.328 2.53125 20.914 3.11725C21.5 3.70325 21.5 4.64525 21.5 6.53125C21.5 8.41725 21.5 9.35925 20.914 9.94525C20.328 10.5312 19.386 10.5312 17.5 10.5312C15.614 10.5312 14.672 10.5312 14.086 9.94525C13.5 9.35925 13.5 8.41725 13.5 6.53125Z"
-                stroke="#3F4753" stroke-width="1.5" />
+                stroke="#3F4753"
+                stroke-width="1.5"
+              />
             </svg>
           </div>
           <div class="sidebar-link-text-holder">
@@ -25,13 +44,25 @@
       <inventory-menu />
       <staffs-menu />
 
-      <div :class="{ 'sidebar-link-item': true, active: $route.path === '/finances' }">
+      <div
+        :class="{
+          'sidebar-link-item': true,
+          active: $route.path === '/finances',
+        }"
+      >
         <nuxt-link to="/finances" class="sidebar-link">
           <div class="sidebar-link-icon-holder">
-            <svg width="24" height="25" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <svg
+              width="24"
+              height="25"
+              viewBox="0 0 24 25"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
               <path
                 d="M14.2222 3.17138C14.2529 3.13258 14.291 3.10023 14.3342 3.0762C14.3774 3.05217 14.425 3.03692 14.4741 3.03135C14.5233 3.02577 14.573 3.02997 14.6206 3.04371C14.6681 3.05744 14.7124 3.08044 14.751 3.11138L15.561 3.76088L12.5992 7.53038H14.5072L16.7333 4.69838L18.6112 6.20288C18.6506 6.23439 18.6832 6.27351 18.7071 6.3179C18.731 6.36229 18.7457 6.41104 18.7503 6.46124C18.7549 6.51144 18.7494 6.56205 18.734 6.61006C18.7186 6.65806 18.6937 6.70247 18.6608 6.74063L17.9797 7.53038H19.9403C20.1985 7.1402 20.3015 6.66757 20.229 6.20533C20.1566 5.74308 19.9139 5.32462 19.5487 5.03213L15.6885 1.94063C15.4957 1.78624 15.2742 1.67147 15.0369 1.60292C14.7995 1.53438 14.551 1.51341 14.3055 1.54121C14.0601 1.56902 13.8225 1.64506 13.6066 1.76496C13.3906 1.88486 13.2004 2.04626 13.047 2.23988L8.85675 7.53038H10.77L14.2222 3.17138ZM15.75 14.2804C15.5511 14.2804 15.3603 14.3594 15.2197 14.5001C15.079 14.6407 15 14.8315 15 15.0304C15 15.2293 15.079 15.4201 15.2197 15.5607C15.3603 15.7014 15.5511 15.7804 15.75 15.7804H18C18.1989 15.7804 18.3897 15.7014 18.5303 15.5607C18.671 15.4201 18.75 15.2293 18.75 15.0304C18.75 14.8315 18.671 14.6407 18.5303 14.5001C18.3897 14.3594 18.1989 14.2804 18 14.2804H15.75ZM4.5 5.28038C3.90326 5.28038 3.33097 5.51744 2.90901 5.93939C2.48705 6.36135 2.25 6.93365 2.25 7.53038V18.4054C2.25 19.3005 2.60558 20.1589 3.23851 20.7919C3.87145 21.4248 4.72989 21.7804 5.625 21.7804H18.375C19.2701 21.7804 20.1285 21.4248 20.7615 20.7919C21.3944 20.1589 21.75 19.3005 21.75 18.4054V11.6554C21.75 10.7603 21.3944 9.90183 20.7615 9.2689C20.1285 8.63596 19.2701 8.28038 18.375 8.28038H4.5C4.30109 8.28038 4.11032 8.20137 3.96967 8.06071C3.82902 7.92006 3.75 7.7293 3.75 7.53038C3.75 7.33147 3.82902 7.14071 3.96967 7.00005C4.11032 6.8594 4.30109 6.78038 4.5 6.78038H7.935L9.132 5.28038H4.5ZM3.75 18.4054V9.65288C3.98475 9.73538 4.2375 9.78038 4.5 9.78038H18.375C18.8723 9.78038 19.3492 9.97793 19.7008 10.3296C20.0525 10.6812 20.25 11.1581 20.25 11.6554V18.4054C20.25 18.9027 20.0525 19.3796 19.7008 19.7312C19.3492 20.0828 18.8723 20.2804 18.375 20.2804H5.625C5.12772 20.2804 4.65081 20.0828 4.29917 19.7312C3.94754 19.3796 3.75 18.9027 3.75 18.4054Z"
-                fill="#3F4753"></path>
+                fill="#3F4753"
+              ></path>
             </svg>
           </div>
           <div class="sidebar-link-text-holder">
@@ -39,7 +70,12 @@
           </div>
         </nuxt-link>
       </div>
-      <div :class="{ 'sidebar-link-item': true, active: $route.path === '/expenses' }">
+      <div
+        :class="{
+          'sidebar-link-item': true,
+          active: $route.path === '/expenses',
+        }"
+      >
         <!-- <nuxt-link to="/expenses" class="sidebar-link">
           <div class="sidebar-link-icon-holder">
             <v-img
@@ -55,18 +91,34 @@
         </nuxt-link> -->
       </div>
       <clients-menu />
-      <div :class="{ 'sidebar-link-item': true, active: $route.path === '/messages' }">
+      <div
+        :class="{
+          'sidebar-link-item': true,
+          active: $route.path === '/messages',
+        }"
+      >
         <nuxt-link to="/messages" class="sidebar-link">
           <div class="sidebar-link-icon-holder">
-            <svg width="24" height="25" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <svg
+              width="24"
+              height="25"
+              viewBox="0 0 24 25"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
               <path
                 d="M14 15.0312V17.0312C14 17.2965 13.8946 17.5508 13.7071 17.7384C13.5196 17.9259 13.2652 18.0312 13 18.0312H6L3 21.0312V11.0312C3 10.766 3.10536 10.5117 3.29289 10.3241C3.48043 10.1366 3.73478 10.0312 4 10.0312H6M21 14.0312L18 11.0312H11C10.7348 11.0312 10.4804 10.9259 10.2929 10.7384C10.1054 10.5508 10 10.2965 10 10.0312V4.03125C10 3.76603 10.1054 3.51168 10.2929 3.32414C10.4804 3.13661 10.7348 3.03125 11 3.03125H20C20.2652 3.03125 20.5196 3.13661 20.7071 3.32414C20.8946 3.51168 21 3.76603 21 4.03125V14.0312Z"
-                stroke="#3F4753" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                stroke="#3F4753"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
             </svg>
           </div>
           <div class="sidebar-link-text-holder">
             <p class="sidebar-link-text">Messages</p>
           </div>
+          <UnreadCountBadge class="sidebar-unread-badge" />
         </nuxt-link>
       </div>
     </div>
@@ -132,9 +184,23 @@
 
 <script>
 import StaffsMenu from "./StaffsMenu.vue";
+import UnreadCountBadge from "./UnreadCountBadge.vue";
 export default {
-  components: { StaffsMenu },
+  components: { StaffsMenu, UnreadCountBadge },
+  data() {
+    return {};
+  },
 };
 </script>
 
-<style></style>
+<style scoped>
+.sidebar-unread-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+}
+
+.sidebar-link {
+  position: relative;
+}
+</style>

@@ -70,6 +70,7 @@ export default {
       formatTime,
       loading: false,
       data: undefined,
+      progressPercentage: 0,
     };
   },
   mounted() {

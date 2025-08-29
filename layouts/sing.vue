@@ -3,6 +3,7 @@
     <body>
       <Nuxt />
       <Notification ref="Notification" />
+      <SideNotification />
     </body>
   </v-app>
 </template>
@@ -12,7 +13,8 @@ import { Network } from "@capacitor/network";
 export default {
   name: "SingLayout",
   components: {
-    Notification: () => import("~/components/Notification.vue")
+    Notification: () => import("~/components/Notification.vue"),
+    SideNotification: () => import("~/components/SideNotification.vue")
   },
   async mounted() {
     this.$root.Notification = this.$refs.Notification;

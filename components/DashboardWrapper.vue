@@ -23,6 +23,7 @@
                     ">
                     <slot />
                     <Notification ref="Notification" />
+                    <SmallNotification ref="SmallNotification" />
                 </div>
             </div>
         </div>
@@ -80,6 +81,7 @@ export default {
     },
     async mounted() {
         this.$root.Notification = this.$refs.Notification;
+        this.$root.SmallNotification = this.$refs.SmallNotification;
         if (this.$auth.loggedIn) this.createWebSocketConnection();
     },
     methods: {
