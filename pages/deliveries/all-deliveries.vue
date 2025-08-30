@@ -129,6 +129,7 @@ LazyHydrate
               :loading="loading"
               item-key="_id"
               @page-count="pageCount = $event"
+              :item-class="(item) => shouldBlinkRow(item) ? 'blink-row' : ''"
             >
               <template #[`item.status`]="{ item }">
                 <span
@@ -638,11 +639,17 @@ export default {
         }
       });
     },
+    shouldBlinkRow(item) {
+      console.log('Checking blink for item:', item.orderId, 'Status:', item.status, 'Remaining minutes:', item.remainingMinutes);
+      const shouldBlink = item.status.includes('PROGRESS') && item.remainingMinutes < 7;
+      console.log('Should blink:', shouldBlink);
+      return shouldBlink;
+    },
   },
 };
 </script>
 
-<style scoped>
+<style>
 /* Optional: Add pointer cursor to rows */
 .v-data-table tbody tr {
   cursor: pointer;
@@ -688,5 +695,57 @@ export default {
 .v-data-table td {
   text-align: center !important;
   justify-content: center !important;
+}
+
+/* Blinking animation for urgent orders */
+@keyframes blink {
+  0% { 
+    background-color: #ffffff !important; 
+    box-shadow: none;
+  }
+  50% { 
+    background-color: #675a31 !important;
+    box-shadow: 0 0 10px rgba(255, 193, 7, 0.6);
+  }
+  100% { 
+    background-color: #ffffff !important; 
+    box-shadow: none;
+  }
+}
+
+/* Ensure the animation works with Vuetify data table */
+.v-data-table tbody tr.blink-row {
+  animation: blink 1s infinite !important;
+}
+
+.v-data-table tbody tr.blink-row td,
+.v-data-table tbody tr.blink-row th {
+  background-color: inherit !important;
+  animation: blink 1s infinite !important;
+}
+
+/* More specific selectors to override Vuetify */
+.v-data-table tbody tr.blink-row:hover,
+.v-data-table tbody tr.blink-row:hover td,
+.v-data-table tbody tr.blink-row:hover th {
+  animation: none !important;
+  background-color: rgba(255, 193, 7, 0.3) !important;
+  box-shadow: 0 0 15px rgba(255, 193, 7, 0.4) !important;
+}
+
+/* Force the animation to work */
+.blink-row {
+  animation: blink 1s infinite !important;
+  background-color: #ffffff !important;
+}
+
+.blink-row td,
+.blink-row th {
+  background-color: inherit !important;
+}
+
+.blink-row:hover {
+  animation: none !important;
+  box-shadow: 0 0 15px rgba(255, 193, 7, 0.4) !important;
 }
 </style>
