@@ -196,6 +196,7 @@ import {
   calculateLateTime,
   isDelayed,
   formatDelay,
+  purpleColor,
 } from "~/utils/utils";
 
 export default {
