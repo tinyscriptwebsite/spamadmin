@@ -2,14 +2,14 @@
   <v-snackbar
     v-model="showSnackbar"
     rounded="2xl"
-    shaped
     :color="color"
+    shaped
     :timeout="timer"
     top
     right
-    class="pa-2 px-8"
+    class="pa-1 px-0"
   >
-    <h6 class="font-weight-semibold text-h6">kdjfhjskdhkj</h6>
+    <h6 class="font-weight-semibold text-h6">{{ message }}</h6>
     <template #action="{ attrs }">
       <v-btn icon v-bind="attrs" @click="showSnackbar = false">
         <v-icon>{{ mdiClose }}</v-icon>

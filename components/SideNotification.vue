@@ -1,7 +1,5 @@
 <template>
-  <div>
-    <!-- This component doesn't render anything visible, it just handles socket notifications -->
-  </div>
+  <div></div>
 </template>
 
 <script>
@@ -225,23 +223,30 @@ export default {
 
         // Check if the chat is currently active/open
         const isChatActive = this.isChatCurrentlyActive(chat);
-        
+
         if (!isChatActive) {
           // Only increment unread count and show notification if chat is not active
           this.$store.dispatch("chat/incrementUnreadCount", chat);
-          
+
           // Show notification for new message
           if (sender && text) {
-            this.showNotification("info", `New message from ${sender}: ${text}`);
+            this.showNotification(
+              "info",
+              `New message from ${sender}: ${text}`
+            );
           } else {
             this.showNotification("info", "New message received");
           }
-          
-          console.log(`[SideNotification] Message received in inactive chat ${chat}, showing notification`);
+
+          console.log(
+            `[SideNotification] Message received in inactive chat ${chat}, showing notification`
+          );
         } else {
           // Chat is active, don't show notification but still increment count for tracking
           // The messages page will handle marking as read automatically
-          console.log(`[SideNotification] Message received in active chat ${chat}, not showing notification`);
+          console.log(
+            `[SideNotification] Message received in active chat ${chat}, not showing notification`
+          );
         }
       } catch (error) {
         console.error("[SideNotification] Error parsing message data:", error);
@@ -273,7 +278,7 @@ export default {
     },
 
     showNotification(type, message) {
-      if (!this.$root.Notification) {
+      if (!this.$root.SmallNotification) {
         console.warn("Notification system not available");
         return;
       }
@@ -292,7 +297,7 @@ export default {
             break;
           case "info":
           default:
-            this.$root.Notification.info(message);
+            this.$root.SmallNotification.info(message);
             break;
         }
 
@@ -318,37 +323,48 @@ export default {
     isChatCurrentlyActive(chatId) {
       try {
         // Check if we're on the messages page
-        const isOnMessagesPage = this.$nuxt.$route?.name === 'messages-index';
+        const isOnMessagesPage = this.$nuxt.$route?.name === "messages-index";
         if (!isOnMessagesPage) {
-          console.log(`[SideNotification] Not on messages page, chat ${chatId} is not active`);
+          console.log(
+            `[SideNotification] Not on messages page, chat ${chatId} is not active`
+          );
           return false; // Not on messages page, so no chat is active
         }
 
         // Use a global event to check if the chat is active
         // The messages page will emit this event when a chat is selected
         let isActive = false;
-        
+
         // Check if there's a global active chat ID stored
         const activeChatId = this.$nuxt.$store.state.chat.activeChatId;
         if (activeChatId === chatId) {
           isActive = true;
-          console.log(`[SideNotification] Chat ${chatId} is active (from store)`);
+          console.log(
+            `[SideNotification] Chat ${chatId} is active (from store)`
+          );
         }
 
         // Also check if we're on the messages page and the route has a chat parameter
         const routeParams = this.$nuxt.$route?.params;
         if (routeParams && routeParams.chatId === chatId) {
           isActive = true;
-          console.log(`[SideNotification] Chat ${chatId} is active (from route params)`);
+          console.log(
+            `[SideNotification] Chat ${chatId} is active (from route params)`
+          );
         }
 
         if (!isActive) {
-          console.log(`[SideNotification] Chat ${chatId} is not active. Active chat ID: ${activeChatId}, Route: ${this.$nuxt.$route?.name}`);
+          console.log(
+            `[SideNotification] Chat ${chatId} is not active. Active chat ID: ${activeChatId}, Route: ${this.$nuxt.$route?.name}`
+          );
         }
 
         return isActive;
       } catch (error) {
-        console.error("[SideNotification] Error checking if chat is active:", error);
+        console.error(
+          "[SideNotification] Error checking if chat is active:",
+          error
+        );
         return false;
       }
     },

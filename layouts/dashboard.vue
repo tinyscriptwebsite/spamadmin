@@ -17,12 +17,16 @@
             </div>
           </div>
         </div>
-        <div :class="$route.path === '/messages'
-          ? 'crm-page-area d-flex flex-column px-0 pt-0'
-          : 'crm-page-area'
-          ">
+        <div
+          :class="
+            $route.path === '/messages'
+              ? 'crm-page-area d-flex flex-column px-0 pt-0'
+              : 'crm-page-area'
+          "
+        >
           <nuxt />
           <Notification ref="Notification" />
+          <SmallNotification ref="SmallNotification" />
           <SideNotification />
         </div>
       </div>
@@ -46,7 +50,7 @@ export default {
     return {
       fab: false,
       mdiArrowUp,
-      socket: { connected: true }
+      socket: { connected: true },
     };
   },
   computed: {
@@ -75,12 +79,15 @@ export default {
     try {
       Network.addListener("networkStatusChange", (status) => {
         if (!status.connected)
-          this.$root.Notification.error("Please check your Internet connection.");
+          this.$root.Notification.error(
+            "Please check your Internet connection."
+          );
       });
-    } catch (error) { }
+    } catch (error) {}
   },
   async mounted() {
     this.$root.Notification = this.$refs.Notification;
+    this.$root.SmallNotification = this.$refs.SmallNotification;
     if (this.$auth.loggedIn) this.createWebSocketConnection();
   },
   methods: {
@@ -98,10 +105,11 @@ export default {
         });
         this.socket = this.$root.socket;
         this.$root.socket.emit("join");
-        this.$root.Notification.success("websocket connection created successfully");
+        this.$root.Notification.success(
+          "websocket connection created successfully"
+        );
       } catch (error) {
         this.$store.commit("socket/setSocket", false);
-        
       }
     },
     onScroll(e) {
