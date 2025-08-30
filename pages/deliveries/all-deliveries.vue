@@ -700,15 +700,23 @@ export default {
 /* Blinking animation for urgent orders */
 @keyframes blink {
   0% { 
-    background-color: #ffffff !important; 
+    background-color: #27ca0f !important; 
     box-shadow: none;
   }
+  25% { 
+    background-color: #3b1f8a !important;
+    box-shadow: 0 0 10px rgb(196, 196, 196);
+  }
   50% { 
-    background-color: #675a31 !important;
-    box-shadow: 0 0 10px rgba(255, 193, 7, 0.6);
+    background-color: #441b1b !important; 
+    box-shadow: 0 0 10px rgb(93, 93, 93);
+  }
+  75% { 
+    background-color: #3b1f8a !important;
+    box-shadow: 0 0 10px rgb(161, 161, 161);
   }
   100% { 
-    background-color: #ffffff !important; 
+    background-color: #27ca0f !important; 
     box-shadow: none;
   }
 }
@@ -720,8 +728,9 @@ export default {
 
 .v-data-table tbody tr.blink-row td,
 .v-data-table tbody tr.blink-row th {
-  background-color: inherit !important;
   animation: blink 1s infinite !important;
+  background-color: transparent !important;
+  background: transparent !important;
 }
 
 /* More specific selectors to override Vuetify */
@@ -729,19 +738,18 @@ export default {
 .v-data-table tbody tr.blink-row:hover td,
 .v-data-table tbody tr.blink-row:hover th {
   animation: none !important;
-  background-color: rgba(255, 193, 7, 0.3) !important;
-  box-shadow: 0 0 15px rgba(255, 193, 7, 0.4) !important;
+  background-color: rgba(128, 128, 128, 0.2) !important;
+  box-shadow: 0 0 15px rgba(128, 128, 128, 0.4) !important;
 }
 
 /* Force the animation to work */
 .blink-row {
   animation: blink 1s infinite !important;
-  background-color: #ffffff !important;
 }
 
-.blink-row td,
-.blink-row th {
-  background-color: inherit !important;
+/* Additional specificity to override Vuetify */
+.v-data-table .v-data-table__wrapper table tbody tr.blink-row {
+  animation: blink 1s infinite !important;
 }
 
 .blink-row:hover {
