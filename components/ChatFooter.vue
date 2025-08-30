@@ -2,25 +2,25 @@
   <div class="chat-footer">
     <div class="chat-input-container">
       <!-- Emoji Picker -->
-      <v-btn 
-        icon 
+      <v-btn
+        icon
         class="chat-action-btn"
         @click="toggleEmojiPicker"
         :color="showEmojiPicker ? 'primary' : 'grey'"
       >
         <i class="fas fa-smile"></i>
       </v-btn>
-      
+
       <!-- File Attachment -->
-      <v-btn 
+      <v-btn
         v-if="false"
-        icon 
+        icon
         class="chat-action-btn"
         @click="triggerFileUpload"
       >
         <i class="fas fa-paperclip"></i>
       </v-btn>
-      
+
       <!-- Hidden file input -->
       <input
         ref="fileInput"
@@ -30,7 +30,7 @@
         style="display: none"
         @change="handleFileUpload"
       />
-      
+
       <!-- Message Input -->
       <div class="message-input-wrapper">
         <textarea
@@ -42,7 +42,7 @@
           @input="autoResize"
           ref="messageInput"
         ></textarea>
-        
+
         <!-- Emoji Picker -->
         <div v-if="showEmojiPicker" class="emoji-picker">
           <div class="emoji-picker-header">
@@ -63,7 +63,7 @@
           </div>
         </div>
       </div>
-      
+
       <!-- Send Button -->
       <v-btn
         :disabled="!canSendMessage"
@@ -83,7 +83,7 @@
         ></v-progress-circular>
       </v-btn>
     </div>
-    
+
     <!-- File Preview -->
     <div v-if="attachedFiles.length > 0" class="file-preview">
       <div
@@ -114,16 +114,16 @@ export default {
       },
     },
   },
-  
+
   watch: {
     chatInformation: {
       handler(newVal) {
-        console.log('ChatFooter received chat information:', newVal);
+        console.log("ChatFooter received chat information:", newVal);
       },
-      immediate: true
-    }
+      immediate: true,
+    },
   },
-  
+
   data() {
     return {
       loading: false,
@@ -131,31 +131,111 @@ export default {
       showEmojiPicker: false,
       attachedFiles: [],
       commonEmojis: [
-        '😀', '😃', '😄', '😁', '😆', '😅', '😂', '🤣', '😊', '😇',
-        '🙂', '🙃', '😉', '😌', '😍', '🥰', '😘', '😗', '😙', '😚',
-        '😋', '😛', '😝', '😜', '🤪', '🤨', '🧐', '🤓', '😎', '🤩',
-        '🥳', '😏', '😒', '😞', '😔', '😟', '😕', '🙁', '☹️', '😣',
-        '😖', '😫', '😩', '🥺', '😢', '😭', '😤', '😠', '😡', '🤬',
-        '👍', '👎', '👌', '✌️', '🤞', '🤟', '🤘', '🤙', '👈', '👉',
-        '👆', '🖕', '👇', '☝️', '👋', '🤚', '🖐️', '✋', '🖖', '👌',
-        '❤️', '🧡', '💛', '💚', '💙', '💜', '🖤', '🤍', '🤎', '💔',
-        '❣️', '💕', '💞', '💓', '💗', '💖', '💘', '💝', '💟'
-      ]
+        "😀",
+        "😃",
+        "😄",
+        "😁",
+        "😆",
+        "😅",
+        "😂",
+        "🤣",
+        "😊",
+        "😇",
+        "🙂",
+        "🙃",
+        "😉",
+        "😌",
+        "😍",
+        "🥰",
+        "😘",
+        "😗",
+        "😙",
+        "😚",
+        "😋",
+        "😛",
+        "😝",
+        "😜",
+        "🤪",
+        "🤨",
+        "🧐",
+        "🤓",
+        "😎",
+        "🤩",
+        "🥳",
+        "😏",
+        "😒",
+        "😞",
+        "😔",
+        "😟",
+        "😕",
+        "🙁",
+        "☹️",
+        "😣",
+        "😖",
+        "😫",
+        "😩",
+        "🥺",
+        "😢",
+        "😭",
+        "😤",
+        "😠",
+        "😡",
+        "🤬",
+        "👍",
+        "👎",
+        "👌",
+        "✌️",
+        "🤞",
+        "🤟",
+        "🤘",
+        "🤙",
+        "👈",
+        "👉",
+        "👆",
+        "🖕",
+        "👇",
+        "☝️",
+        "👋",
+        "🤚",
+        "🖐️",
+        "✋",
+        "🖖",
+        "👌",
+        "❤️",
+        "🧡",
+        "💛",
+        "💚",
+        "💙",
+        "💜",
+        "🖤",
+        "🤍",
+        "🤎",
+        "💔",
+        "❣️",
+        "💕",
+        "💞",
+        "💓",
+        "💗",
+        "💖",
+        "💘",
+        "💝",
+        "💟",
+      ],
     };
   },
-  
+
   computed: {
     canSendMessage() {
       const canSend = this.text.trim().length > 0;
-      console.log('canSendMessage check:', {
+      console.log("canSendMessage check:", {
         text: this.text,
         trimmedLength: this.text.trim().length,
-        canSend: canSend
+        canSend: canSend,
       });
       return canSend;
-    }
+    },
   },
-  
+
   watch: {
     text(newVal) {
       if (newVal.trim().length > 0) {
@@ -163,17 +243,17 @@ export default {
       }
     },
   },
-  
+
   methods: {
     supportsFileField(fieldName) {
       // For now, disable file uploads to avoid backend errors
       return false;
     },
-    
+
     toggleEmojiPicker() {
       this.showEmojiPicker = !this.showEmojiPicker;
     },
-    
+
     insertEmoji(emoji) {
       this.text += emoji;
       this.$nextTick(() => {
@@ -181,63 +261,67 @@ export default {
         this.$refs.messageInput.focus();
       });
     },
-    
+
     triggerFileUpload() {
       this.$refs.fileInput.click();
     },
-    
+
     handleFileUpload(event) {
       const files = Array.from(event.target.files);
-      files.forEach(file => {
+      files.forEach((file) => {
         if (this.validateFile(file)) {
           this.attachedFiles.push(file);
         }
       });
-      event.target.value = ''; // Reset input
+      event.target.value = ""; // Reset input
     },
-    
+
     validateFile(file) {
       const maxSize = 10 * 1024 * 1024; // 10MB
       const allowedTypes = [
-        'image/jpeg', 'image/png', 'image/gif', 'image/webp',
-        'application/pdf', 'application/msword', 
-        'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-        'text/plain'
+        "image/jpeg",
+        "image/png",
+        "image/gif",
+        "image/webp",
+        "application/pdf",
+        "application/msword",
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "text/plain",
       ];
-      
+
       if (file.size > maxSize) {
-        this.$root.Notification.error('File size must be less than 10MB');
+        this.$root.Notification.error("File size must be less than 10MB");
         return false;
       }
-      
+
       if (!allowedTypes.includes(file.type)) {
-        this.$root.Notification.error('File type not supported');
+        this.$root.Notification.error("File type not supported");
         return false;
       }
-      
+
       return true;
     },
-    
+
     removeFile(index) {
       this.attachedFiles.splice(index, 1);
     },
-    
+
     formatFileSize(bytes) {
-      if (bytes === 0) return '0 Bytes';
+      if (bytes === 0) return "0 Bytes";
       const k = 1024;
-      const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+      const sizes = ["Bytes", "KB", "MB", "GB"];
       const i = Math.floor(Math.log(bytes) / Math.log(k));
-      return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+      return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + " " + sizes[i];
     },
-    
+
     autoResize() {
       const textarea = this.$refs.messageInput;
       if (textarea) {
-        textarea.style.height = 'auto';
-        textarea.style.height = Math.min(textarea.scrollHeight, 120) + 'px';
+        textarea.style.height = "auto";
+        textarea.style.height = Math.min(textarea.scrollHeight, 120) + "px";
       }
     },
-    
+
     handleEnterKey(event) {
       if (event.shiftKey) {
         // Allow new line with Shift+Enter
@@ -246,7 +330,7 @@ export default {
       // Send message with Enter
       this.sendMessage();
     },
-    
+
     sendTypingEvent() {
       if (this.$root.socket && this.$root.socket.connected) {
         this.$root.socket.emit(
@@ -257,77 +341,83 @@ export default {
         );
       }
     },
-    
+
     async sendMessage() {
       if (!this.canSendMessage) return;
-      
+
       // Validate chat information
       if (!this.chatInformation.chatId) {
-        console.error('No chat ID provided');
-        this.$root.Notification.error('No chat selected');
+        console.error("No chat ID provided");
+        this.$root.Notification.error("No chat selected");
         return;
       }
-      
-      console.log('Sending message:', {
+
+      console.log("Sending message:", {
         text: this.text.trim(),
         chatInfo: this.chatInformation,
-        socketConnected: this.$root.socket?.connected
+        socketConnected: this.$root.socket?.connected,
       });
-      
+
       this.loading = true;
-      
+
       try {
         // Send message with only text
         const messageData = {
-          text: this.text.trim()
+          text: this.text.trim(),
         };
-        
-        console.log('Making API request to:', `/api/v1/chat/messages/${this.chatInformation.chatId}`);
-        
+
+        console.log(
+          "Making API request to:",
+          `/api/v1/chat/messages/${this.chatInformation.chatId}`
+        );
+
         const response = await this.$axios({
           url: `/api/v1/chat/messages/${this.chatInformation.chatId}`,
           method: "post",
           data: messageData,
           headers: {
-            'Content-Type': 'application/json'
-          }
+            "Content-Type": "application/json",
+          },
         });
-        
+
         if (response.data.status) {
-          console.log('Message sent successfully:', response.data.data);
+          console.log("Message sent successfully:", response.data.data);
           this.$emit("update", response.data.data);
-          
+
           // Send socket event
+          console.log(
+            "Sending socket message event",
+            this.$root.socket,
+            this.$root.socket.connected
+          );
           if (this.$root.socket && this.$root.socket.connected) {
-            console.log('Emitting socket message event');
+            console.log("Emitting socket message event");
             this.$root.socket.emit(
               "message",
               JSON.stringify({
                 to: this.chatInformation.personId,
                 room: this.chatInformation.room,
                 chat: this.chatInformation.chatId,
-                text: this.text.trim()
+                text: this.text.trim(),
               })
             );
           } else {
-            console.warn('Socket not connected, cannot emit message event');
+            console.warn("Socket not connected, cannot emit message event");
           }
-          
+
           // Reset form
           this.text = "";
           this.attachedFiles = [];
           this.showEmojiPicker = false;
           this.autoResize();
-          
         } else if (response.data.message) {
-          console.error('API returned error:', response.data.message);
+          console.error("API returned error:", response.data.message);
           this.$root.Notification.error(response.data.message);
         }
-        
       } catch (error) {
-        console.error('Error sending message:', error);
+        console.error("Error sending message:", error);
         this.$root.Notification.error(
-          error?.response?.data?.message || 'Failed to send message'
+          error?.response?.data?.message || "Failed to send message"
         );
       } finally {
         this.loading = false;
@@ -485,11 +575,11 @@ export default {
   .chat-footer {
     padding: 12px;
   }
-  
+
   .emoji-picker {
     width: 280px;
   }
-  
+
   .emoji-grid {
     grid-template-columns: repeat(6, 1fr);
   }
