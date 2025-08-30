@@ -1099,7 +1099,6 @@ export default {
         phone: "",
         email: "",
         salary: undefined,
-        driverLicenseNumber: "",
         workingArea: [""],
         workingSchedule: [],
       },
@@ -1581,8 +1580,6 @@ export default {
             this.body.phone = response.data.data.phone;
             this.body.email = response.data.data.email;
             this.body.salary = response.data.data.salary;
-            this.body.driverLicenseNumber =
-              response.data.data.driverLicenseNumber;
             this.body.workingArea = response.data.data.workingArea;
 
             this.avatar = response.data.data.avatar;
