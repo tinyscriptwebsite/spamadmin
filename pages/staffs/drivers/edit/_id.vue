@@ -1099,7 +1099,6 @@ export default {
         phone: "",
         email: "",
         salary: undefined,
-        dob: undefined,
         driverLicenseNumber: "",
         workingArea: [""],
         workingSchedule: [],
@@ -1333,6 +1332,34 @@ export default {
 
       return `${hours}:${minutes}`;
     },
+    convertUTCToLocalTime(numericTime) {
+      if (
+        typeof numericTime !== "number" ||
+        numericTime < 0 ||
+        numericTime > 2359
+      ) {
+        throw new Error("Input must be a valid numeric time");
+      }
+
+      // Convert numeric time to UTC Date object
+      let timeString = numericTime.toString().padStart(4, "0");
+      let utcHours = parseInt(timeString.slice(0, 2));
+      let utcMinutes = parseInt(timeString.slice(2, 4));
+
+      // Create a UTC date object for today
+      const utcDate = new Date();
+      utcDate.setUTCHours(utcHours, utcMinutes, 0, 0);
+
+      // Convert to local time
+      const localDate = new Date(utcDate);
+      const localHours = localDate.getHours();
+      const localMinutes = localDate.getMinutes();
+
+      // Format as HH:MM
+      return `${localHours.toString().padStart(2, "0")}:${localMinutes
+        .toString()
+        .padStart(2, "0")}`;
+    },
     afterUpdateT(e) {
       this.body.city = e.city;
       this.body.postalCode = e.name;
@@ -1554,7 +1581,6 @@ export default {
             this.body.phone = response.data.data.phone;
             this.body.email = response.data.data.email;
             this.body.salary = response.data.data.salary;
-            this.body.dob = response.data.data.dob?.split("T")[0];
             this.body.driverLicenseNumber =
               response.data.data.driverLicenseNumber;
             this.body.workingArea = response.data.data.workingArea;
@@ -1567,50 +1593,50 @@ export default {
               if (ws.dayOfWeek === 0) {
                 this.sunday = true;
                 this.sundayPayload = {
-                  start: this.convertNumberToTimeString(ws.start),
-                  end: this.convertNumberToTimeString(ws.end),
+                  start: this.convertUTCToLocalTime(ws.start),
+                  end: this.convertUTCToLocalTime(ws.end),
                 };
               }
               if (ws.dayOfWeek === 1) {
                 this.monday = true;
                 this.mondayPayload = {
-                  start: this.convertNumberToTimeString(ws.start),
-                  end: this.convertNumberToTimeString(ws.end),
+                  start: this.convertUTCToLocalTime(ws.start),
+                  end: this.convertUTCToLocalTime(ws.end),
                 };
               }
               if (ws.dayOfWeek === 2) {
                 this.tuesday = true;
                 this.tuesdayPayload = {
-                  start: this.convertNumberToTimeString(ws.start),
-                  end: this.convertNumberToTimeString(ws.end),
+                  start: this.convertUTCToLocalTime(ws.start),
+                  end: this.convertUTCToLocalTime(ws.end),
                 };
               }
               if (ws.dayOfWeek === 3) {
                 this.wednesday = true;
                 this.wednesdayPayload = {
-                  start: this.convertNumberToTimeString(ws.start),
-                  end: this.convertNumberToTimeString(ws.end),
+                  start: this.convertUTCToLocalTime(ws.start),
+                  end: this.convertUTCToLocalTime(ws.end),
                 };
               }
               if (ws.dayOfWeek === 4) {
                 this.thursday = true;
                 this.thursdayPayload = {
-                  start: this.convertNumberToTimeString(ws.start),
-                  end: this.convertNumberToTimeString(ws.end),
+                  start: this.convertUTCToLocalTime(ws.start),
+                  end: this.convertUTCToLocalTime(ws.end),
                 };
               }
               if (ws.dayOfWeek === 5) {
                 this.friday = true;
                 this.fridayPayload = {
-                  start: this.convertNumberToTimeString(ws.start),
-                  end: this.convertNumberToTimeString(ws.end),
+                  start: this.convertUTCToLocalTime(ws.start),
+                  end: this.convertUTCToLocalTime(ws.end),
                 };
               }
               if (ws.dayOfWeek === 6) {
                 this.saturday = true;
                 this.saturdayPayload = {
-                  start: this.convertNumberToTimeString(ws.start),
-                  end: this.convertNumberToTimeString(ws.end),
+                  start: this.convertUTCToLocalTime(ws.start),
+                  end: this.convertUTCToLocalTime(ws.end),
                 };
               }
             });
