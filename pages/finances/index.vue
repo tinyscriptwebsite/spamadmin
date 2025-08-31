@@ -654,7 +654,7 @@ export default {
           const prevNetProfit = prevGrossProfit - prevTotalExpenses;
 
           const dateWiseReceivable = groupArrayByDate(this.orderlist);
-          const dateWiseCollection = groupArrayByDate(this.orderlist);
+          const dateWiseCollection = groupArrayByDate(this.orderlist.filter(order => order.unpaidCollection > 0));
           const dateWiseExpenses = groupArrayByDate([...Payments, ...Inventory]);
           const updatedPayments = Payments.map(item => ({
             ...item,
