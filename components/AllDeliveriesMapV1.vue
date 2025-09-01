@@ -2648,6 +2648,7 @@ export default {
       }
     },
     createInfoWindow(driver, total, order) {
+      console.log(total);
       let progressPercentage = 0;
       let progressBarContent = "";
       let progressBarActivity = "";
@@ -2735,8 +2736,12 @@ export default {
           order?.status?.includes("PENDING") ||
           order?.status === "RESCHEDULED"
         ) {
-          progressBarContent = `<div class="progress-bar rounded-4 bg-blue-1" style="width: 0%"></div>`;
-          progressBarActivity = `<p class="order-status-text-2 text-blue-1">${order?.status}</p>`;
+          progressBarContent = `<div class="progress-bar rounded-4" style="width: 0%"></div>`;
+          progressBarActivity = `<p class="order-status-text-2 ${
+            order?.status?.includes("RESCHEDULED")
+              ? "text-cyan-1"
+              : "text-blue-1"
+          }">${order?.status}</p>`;
         } else if (order?.status?.includes("IN_PROGRESS")) {
           progressBarContent = `<div class="progress-bar rounded-4 bg-orange-1" style="width: ${progressPercentage}%"></div>`;
           progressBarActivity = `<p class="order-status-text-2 text-orange-1">${order?.status}</p>`;
@@ -2752,6 +2757,11 @@ export default {
         { class: "bg-orange-1 fw-medium", value: total?.inProgress || 0 },
         { class: "bg-green-1 fw-medium", value: total?.delivered || 0 },
         { class: "bg-red-1 fw-medium", value: total?.cancelled || 0 },
+        { class: "bg-cyan-1 fw-medium", value: total?.rescheduled || 0 },
+        {
+          class: "bg-purple-1 fw-medium",
+          value: total?.rescheduleRequest || 0,
+        },
       ]);
 
       // Constructing infoContent
@@ -2854,9 +2864,17 @@ export default {
           <span class="d-inline me-1 bg-green-1" style="width:6px; height:6px; border-radius: 100%"></span> Delivered
         </p>
         <p class="map-pop-text-3 d-flex align-items-center flex-grow-1">
-          <span class="d-inline me-1 bg-red-1" style="width:6px; height:6px; border-radius: 100%"></span> Canceled
+          <span class="d-inline me-1 bg-red-1" style="width:6px; height:6px; border-radius: 100%"></span> Cancelled
         </p>
-      </div>
+        </div>
+        <div class="d-flex flex-wrap">
+        <p class="map-pop-text-3 d-flex align-items-center me-1">
+          <span class="d-inline me-1 bg-purple-1" style="width:6px; height:6px; border-radius: 100%"></span> Request
+        </p>
+        <p class="map-pop-text-3 d-flex align-items-center me-1">
+          <span class="d-inline me-1 bg-cyan-1" style="width:6px; height:6px; border-radius: 100%"></span> Rescheduled
+        </p>
+        </div>
     </div >
   </div> `;
       return { infoContent, uniqueId, viewOrderId, viewChatId };
