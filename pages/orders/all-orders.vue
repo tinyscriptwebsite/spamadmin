@@ -51,7 +51,7 @@
             </router-link>
           </p>
           <p class="mt-0 d-flex justify-content-between my-1">
-            <span class="card-header-text-1 text-black"> Reschedule </span>
+            <span class="card-header-text-1 text-black"> Rescheduled </span>
             <router-link
               :to="`/orders/pending-orders`"
               class="text-decoration-none text-black fw-bold text-decoration cursor-pointer"
@@ -540,9 +540,8 @@
                     'badge badge-green-1': item.status.includes('DELIVERED'),
                     'badge badge-purple-1':
                       item.status.includes('RESCHEDULE_REQUEST'),
-                    'badge badge-blue-1':
-                      item.status.includes('PENDING') ||
-                      item.status.includes('RESCHEDULED'),
+                    'badge badge-blue-1': item.status.includes('PENDING'),
+                    'badge badge-cyan-1': item.status.includes('RESCHEDULED'),
                   }"
                 >
                   {{ item.status.replaceAll("_", " ") }}
@@ -1353,26 +1352,31 @@ export default {
                 }),
               },
               collectionAmount: {
-                value: sumByKey("unpaidCollection", deliveredOrderWithoutCollectionOrders),
-                timeline: dateWiseUnpaidCollectionOrders.map((dateWiseOrder) => {
-                  return {
-                    first: dateWiseOrder.date,
-                    second: `$${dateWiseOrder.orders.reduce(
-                      (total, order) => total + order.unpaidCollection,
-                      0
-                    )}`,
-                    details: dateWiseOrder.orders.map((order) => {
-                      return {
-                        first: `#${order.orderId} - ${
-                          order.client.fullName
-                        } - at ${moment(order.createdAt).format("hh:mma")} by ${
-                          order.driver.fullName
-                        }`,
-                        second: `$${order.unpaidCollection}`,
-                      };
-                    }),
-                  };
-                }),
+                value: sumByKey(
+                  "unpaidCollection",
+                  deliveredOrderWithoutCollectionOrders
+                ),
+                timeline: dateWiseUnpaidCollectionOrders.map(
+                  (dateWiseOrder) => {
+                    return {
+                      first: dateWiseOrder.date,
+                      second: `$${dateWiseOrder.orders.reduce(
+                        (total, order) => total + order.unpaidCollection,
+                        0
+                      )}`,
+                      details: dateWiseOrder.orders.map((order) => {
+                        return {
+                          first: `#${order.orderId} - ${
+                            order.client.fullName
+                          } - at ${moment(order.createdAt).format(
+                            "hh:mma"
+                          )} by ${order.driver.fullName}`,
+                          second: `$${order.unpaidCollection}`,
+                        };
+                      }),
+                    };
+                  }
+                ),
               },
               rollOverAmount: {
                 value: rollOverAmount,

@@ -2535,7 +2535,7 @@
         <div class="pd-item-1">
           <a href="javascript:" class="pd-item-opener" title="Click for More Info">
             <div class="pd-item-icon-holder">
-              <img src="/images/delivery-Bagde-1.svg" width="36" height="36" alt="Delivery Truck Icon" />
+              <img :src="getDeliveryBadgeIcon(item.status)" width="36" height="36" alt="Delivery Truck Icon" />
             </div>
             <div class="pd-item-cntnt-holder">
               <p class="pd-title-1">Delivery Pending</p>
@@ -2550,7 +2550,7 @@
         <div class="pd-item-1">
           <a href="javascript:" class="pd-item-opener" title="Click for More Info">
             <div class="pd-item-icon-holder">
-              <img src="/images/delivery-Bagde-1.svg" width="36" height="36" alt="Delivery Truck Icon" />
+              <img :src="getDeliveryBadgeIcon(item.status)" width="36" height="36" alt="Delivery Truck Icon" />
             </div>
             <div class="pd-item-cntnt-holder">
               <p class="pd-title-1">Delivery Pending</p>
@@ -2565,7 +2565,7 @@
         <div class="pd-item-1">
           <a href="javascript:" class="pd-item-opener" title="Click for More Info">
             <div class="pd-item-icon-holder">
-              <img src="/images/delivery-Bagde-1.svg" width="36" height="36" alt="Delivery Truck Icon" />
+              <img :src="getDeliveryBadgeIcon(item.status)" width="36" height="36" alt="Delivery Truck Icon" />
             </div>
             <div class="pd-item-cntnt-holder">
               <p class="pd-title-1">Delivery Pending</p>
@@ -2580,7 +2580,7 @@
         <div class="pd-item-1">
           <a href="javascript:" class="pd-item-opener" title="Click for More Info">
             <div class="pd-item-icon-holder">
-              <img src="/images/delivery-Bagde-1.svg" width="36" height="36" alt="Delivery Truck Icon" />
+              <img :src="getDeliveryBadgeIcon(item.status)" width="36" height="36" alt="Delivery Truck Icon" />
             </div>
             <div class="pd-item-cntnt-holder">
               <p class="pd-title-1">Delivery Pending</p>
@@ -2595,7 +2595,7 @@
         <div class="pd-item-1">
           <a href="javascript:" class="pd-item-opener" title="Click for More Info">
             <div class="pd-item-icon-holder">
-              <img src="/images/delivery-Bagde-1.svg" width="36" height="36" alt="Delivery Truck Icon" />
+              <img :src="getDeliveryBadgeIcon(item.status)" width="36" height="36" alt="Delivery Truck Icon" />
             </div>
             <div class="pd-item-cntnt-holder">
               <p class="pd-title-1">Delivery Pending</p>
@@ -4159,6 +4159,8 @@
 </template>
 
 <script>
+import { getDeliveryBadgeIcon } from '~/utils/utils';
+
 export default {
   components: {
     DatepickerComponent: () => import("~/components/DatepickerComponent.vue")
@@ -4171,6 +4173,7 @@ export default {
   data() {
     return {
       loading: false,
+      getDeliveryBadgeIcon,
       dispatcher: undefined,
     };
   },

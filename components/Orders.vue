@@ -29,7 +29,9 @@
         <!-- Your existing card content -->
         <!-- Blue filled circle for RESCHEDULED -->
         <div
-          v-if="item.status === 'RESCHEDULE_REQUEST'"
+          v-if="
+            item.status === 'RESCHEDULE_REQUEST' || item.status === 'PROGRESS'
+          "
           style="
             position: absolute;
             left: -19px;
@@ -38,8 +40,7 @@
             width: 16px;
             height: 16px;
             border-radius: 50%;
-            background-color: #3b82f6; /* fill */
-            border: 1px solid #3b82f6; /* same colour border */
+            background-color: #e5e7eb; /* fill */
           "
         ></div>
 
@@ -63,8 +64,7 @@
           :style="{
             borderColor: item.status.includes('DELIVERED')
               ? '#10B981'
-              : item.status.includes('PENDING') ||
-                item.status.includes('RESCHEDULED')
+              : item.status.includes('PENDING')
               ? '#3B82F6'
               : item.status.includes('PROGRESS')
               ? '#F59E0B'
@@ -72,18 +72,21 @@
               ? '#EF4444'
               : item.status.includes('RESCHEDULE_REQUEST')
               ? '#EF4444'
+              : item.status.includes('RESCHEDULED')
+              ? '#17bcb9'
               : '#9CA3AF',
             color: item.status.includes('DELIVERED')
               ? '#047857'
-              : item.status.includes('PENDING') ||
-                item.status.includes('RESCHEDULED')
+              : item.status.includes('PENDING')
               ? '#1E40AF'
               : item.status.includes('PROGRESS')
               ? '#92400E'
               : item.status.includes('CANCELLED')
               ? '#EF4444'
               : item.status.includes('RESCHEDULE_REQUEST')
-              ? purpleColor
+              ? '#9c27b0'
+              : item.status.includes('RESCHEDULED')
+              ? '#17bcb9'
               : '#6B7280',
           }"
         >
@@ -106,40 +109,42 @@
         <div class="pd-item-icon-holder">
           <img
             v-if="item.status.includes('DELIVERED')"
-            src="/images/delivery-Bagde-3.svg"
+            :src="getDeliveryBadgeIcon(item.status)"
             width="36"
             height="36"
             alt="Delivery Truck Icon"
           />
           <img
-            v-else-if="
-              item.status.includes('PENDING') ||
-              item.status.includes('RESCHEDULED')
-            "
-            src="/images/delivery-Bagde-1.svg"
+            v-else-if="item.status.includes('PENDING')"
+            :src="getDeliveryBadgeIcon(item.status)"
             width="36"
             height="36"
             alt="Delivery Truck Icon"
           />
           <img
-            v-else-if="
-              item.status.includes('RESCHEDULE_REQUEST')
-            "
-            src="/images/delivery-Bagde-5.svg"
+            v-else-if="item.status.includes('RESCHEDULED')"
+            :src="getDeliveryBadgeIcon(item.status)"
+            width="36"
+            height="36"
+            alt="Delivery Truck Icon"
+          />
+          <img
+            v-else-if="item.status.includes('RESCHEDULE_REQUEST')"
+            :src="getDeliveryBadgeIcon(item.status)"
             width="36"
             height="36"
             alt="Delivery Truck Icon"
           />
           <img
             v-else-if="item.status.includes('PROGRESS')"
-            src="/images/delivery-Bagde-2.svg"
+            :src="getDeliveryBadgeIcon(item.status)"
             width="36"
             height="36"
             alt="Delivery Truck Icon"
           />
           <img
             v-else="item.status.includes('CANCELLED')"
-            src="/images/delivery-Bagde-4.svg"
+            :src="getDeliveryBadgeIcon(item.status)"
             width="36"
             height="36"
             alt="Delivery Truck Icon"
@@ -197,6 +202,7 @@ import {
   isDelayed,
   formatDelay,
   purpleColor,
+  getDeliveryBadgeIcon,
 } from "~/utils/utils";
 
 export default {
@@ -222,6 +228,7 @@ export default {
     return {
       formatTime,
       calculateLateTime,
+      getDeliveryBadgeIcon,
       formatDelay,
       isDelayed,
       loading: false,
@@ -278,7 +285,7 @@ export default {
               ...RescheduleRequestOrders,
               ...deliveredAndCancelledOrders,
             ];
-            
+
             this.$emit("update", this.items);
           } else if (response.data.message)
             this.$root.Notification.error(response.data.message);

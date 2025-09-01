@@ -40,28 +40,6 @@
         class="sidebar-sublink white--text"
         >All Deliveries</nuxt-link
       >
-      <!-- <nuxt-link
-            to="/deliveries/pending-deliveries"
-            class="sidebar-sublink white--text"
-            >Pending Deliveries</nuxt-link
-          >
-          <nuxt-link
-            to="/deliveries/delivery-in-progress"
-            class="sidebar-sublink white--text"
-            >Delivery in-progress</nuxt-link
-          >
-          <nuxt-link to="/deliveries/delivered" class="sidebar-sublink white--text"
-            >Delivered</nuxt-link
-          >
-          <nuxt-link to="/deliveries/cancelled" class="sidebar-sublink white--text"
-            >Cancelled</nuxt-link
-          >
-          <nuxt-link to="/deliveries/online-drivers" class="sidebar-sublink white--text"
-            >Online Drivers</nuxt-link
-          >
-          <nuxt-link to="/deliveries/offline-drivers" class="sidebar-sublink white--text"
-            >Offline Drivers</nuxt-link
-          > -->
     </div>
   </div>
 </template>

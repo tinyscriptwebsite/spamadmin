@@ -62,43 +62,7 @@
             <div class="col-md-5">
               <p class="cc-header-title-1">
                 <img
-                  v-if="data?.status.includes('PROGRESS')"
-                  src="/images/truck-icon-1.webp"
-                  width="36"
-                  height="36"
-                  alt="Truck"
-                  class="mw-100 h-auto me-1"
-                />
-                <img
-                  v-else-if="data?.status.includes('CANCELLED')"
-                  src="/images/truck-icon-3.webp"
-                  width="36"
-                  height="36"
-                  alt="Truck"
-                  class="mw-100 h-auto me-1"
-                />
-                <img
-                  v-else-if="
-                    data?.status.includes('PENDING') ||
-                    data?.status.includes('RESCHEDULED')
-                  "
-                  src="/images/delivery-Bagde-1.svg"
-                  width="36"
-                  height="36"
-                  alt="Truck"
-                  class="mw-100 h-auto me-1"
-                />
-                <img
-                  v-else-if="data?.status.includes('RESCHEDULE_REQUEST')"
-                  src="/images/delivery-Bagde-5.svg"
-                  width="36"
-                  height="36"
-                  alt="Truck"
-                  class="mw-100 h-auto me-1"
-                />
-                <img
-                  v-else-if="data?.status.includes('DELIVERED')"
-                  src="/images/truck-icon-2.webp"
+                  :src="getDeliveryBadgeIcon(data?.status)"
                   width="36"
                   height="36"
                   alt="Truck"
@@ -188,12 +152,14 @@
               <p class="text-1 opacity-50 mb-1">Address</p>
               <p class="text-2">{{ data?.client?.address || "-" }}</p>
             </div>
-            <!-- <nuxt-link v-if="data?.client" :to="`/clients/edit/${data?.client?._id}`" class=" col-md-3 text-blue-1"
-              title="Edit Client"><i class="fas fa-pencil"></i></nuxt-link> -->
           </div>
           <p
             v-if="data.status.includes('RESCHEDULE')"
-            class="line-height-1 text-start mt-4 badge badge-blue-1"
+            :class="`line-height-1 text-start mt-4 badge ${
+              data.status.includes('RESCHEDULED')
+                ? 'badge-cyan-1'
+                : 'badge-blue-1'
+            }`"
           >
             Reason: {{ data.rescheduleReason }}
           </p>
@@ -379,7 +345,8 @@
                           'badge badge-green-1 fw-semibold':
                             data?.status?.includes('DELIVERED'),
                           'badge badge-blue-1 fw-semibold':
-                            data?.status?.includes('PENDING') ||
+                            data?.status?.includes('PENDING'),
+                          'badge badge-cyan-1 fw-semibold':
                             data?.status?.includes('RESCHEDULED'),
                         }"
                         >{{ data?.status?.replaceAll("_", " ") }}</span
@@ -489,36 +456,7 @@
                 </div>
                 <div class="de-h-timeline-item">
                   <img
-                    v-if="data?.status.includes('DELIVERED')"
-                    src="/images/delivery-icon-1-green.svg"
-                    width="40"
-                    height="40"
-                    alt="icon"
-                    class="mw-100 h-auto mb-1"
-                  />
-                  <img
-                    v-else-if="
-                      data?.status.includes('PENDING') ||
-                      data?.status.includes('RESCHEDULE')
-                    "
-                    src="/images/delivery-icon-1-blue.svg"
-                    width="40"
-                    height="40"
-                    alt="icon"
-                    class="mw-100 h-auto mb-1"
-                  />
-                  <img
-                    v-else-if="data?.status.includes('CANCELLED')"
-                    src="/images/delivery-icon-1-red.svg"
-                    width="40"
-                    height="40"
-                    alt="icon"
-                    class="mw-100 h-auto mb-1"
-                  />
-
-                  <img
-                    v-else
-                    src="/images/delivery-icon-1.svg"
+                    :src="getParcleIcon(data?.status)"
                     width="40"
                     height="40"
                     alt="icon"
@@ -664,6 +602,8 @@ import {
   growthColor,
   sumByKey,
   calculateLateTime,
+  getDeliveryBadgeIcon,
+  getParcleIcon,
 } from "~/utils/utils";
 
 export default {
@@ -678,6 +618,8 @@ export default {
       list: [],
       search: "",
       calculateLateTime,
+      getParcleIcon,
+      getDeliveryBadgeIcon,
       showAverage: false,
       start: null,
       end: null,

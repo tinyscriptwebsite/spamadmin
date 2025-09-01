@@ -351,7 +351,7 @@
               <div class="timeline-item-1-thumb">
                 <img
                   v-if="data?.status.includes('DELIVERED')"
-                  src="/images/delivery-icon-1-green.svg"
+                  :src="getDeliveryBadgeIcon(data?.status)"
                   width="40"
                   height="40"
                   alt="icon"
@@ -362,7 +362,7 @@
                     data?.status.includes('PENDING') ||
                     data?.status?.includes('RESCHEDULE')
                   "
-                  src="/images/delivery-icon-1-blue.svg"
+                  :src="getDeliveryBadgeIcon(data?.status)"
                   width="40"
                   height="40"
                   alt="icon"
@@ -370,7 +370,7 @@
                 />
                 <img
                   v-else-if="data?.status.includes('CANCELLED')"
-                  src="/images/cancle-dellivery-icon.svg"
+                  :src="getDeliveryBadgeIcon(data?.status)"
                   width="40"
                   height="40"
                   alt="icon"
@@ -378,7 +378,7 @@
                 />
                 <img
                   v-else
-                  src="/images/delivery-icon-1.svg"
+                  :src="getDeliveryBadgeIcon(data?.status)"
                   width="40"
                   height="40"
                   alt="icon"
@@ -616,6 +616,7 @@ import {
   localDateRangeToUtc,
   calculateLateTime,
   isDelayed,
+  getDeliveryBadgeIcon,
 } from "~/utils/utils";
 import UnSuspension from "./UnSuspension.vue";
 import UserSelector from "./UserSelector.vue";
@@ -657,6 +658,7 @@ export default {
       formatTime,
       isDelayed,
       calculateLateTime,
+      getDeliveryBadgeIcon,
       renderMap: 1,
       progressKey: 0,
       refreshTimer: null,

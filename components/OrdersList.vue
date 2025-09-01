@@ -45,43 +45,7 @@
           <div class="col-md-5">
             <p class="cc-header-title-1">
               <img
-                v-if="item.status.includes('PROGRESS')"
-                src="/images/truck-icon-1.webp"
-                width="36"
-                height="36"
-                alt="Truck"
-                class="mw-100 h-auto me-1"
-              />
-              <img
-                v-else-if="item.status.includes('CANCELLED')"
-                src="/images/truck-icon-3.webp"
-                width="36"
-                height="36"
-                alt="Truck"
-                class="mw-100 h-auto me-1"
-              />
-              <img
-                v-else-if="
-                  item.status.includes('PENDING') ||
-                  item.status.includes('RESCHEDULE')
-                "
-                src="/images/delivery-Bagde-1.svg"
-                width="36"
-                height="36"
-                alt="Truck"
-                class="mw-100 h-auto me-1"
-              />
-              <img
-                v-else-if="item.status.includes('RESCHEDULE_REQUEST')"
-                src="/images/delivery-Bagde-5.svg"
-                width="36"
-                height="36"
-                alt="Truck"
-                class="mw-100 h-auto me-1"
-              />
-              <img
-                v-else-if="item.status.includes('DELIVERED')"
-                src="/images/truck-icon-2.webp"
+                :src="getDeliveryBadgeIcon(item.status)"
                 width="36"
                 height="36"
                 alt="Truck"
@@ -103,6 +67,12 @@
               @update="afterEditOrder"
               :orderId="item?.orderId"
               :order="item"
+            />
+            <RescheduleOrder
+              v-if="item.status.includes('RESCHEDULE')"
+              :id="item._id"
+              :orderData="item"
+              @update="afterRescheduleOrder"
             />
             <create-complaint
               :driver="item.driver?._id"
@@ -142,6 +112,7 @@
                 >
               </template>
             </EditOrder>
+            
             <reorder
               v-if="
                 item.status.includes('DELIVERED') &&
@@ -161,7 +132,11 @@
         </div>
         <p
           v-if="item.status.includes('RESCHEDULE')"
-          class="line-height-1 text-start mt-4 badge badge-blue-1"
+          :class="`line-height-1 text-start mt-4 badge ${
+            item.status.includes('RESCHEDULED')
+              ? 'badge-cyan-1'
+              : 'badge-purple-1'
+          }`"
         >
           Reason: {{ item.rescheduleReason }}
         </p>
@@ -333,7 +308,8 @@
                         'badge badge-green-1 fw-semibold':
                           item.status?.includes('DELIVERED'),
                         'badge badge-blue-1 fw-semibold':
-                          item.status?.includes('PENDING') ||
+                          item.status?.includes('PENDING'),
+                        'badge badge-cyan-1 fw-semibold':
                           item.status?.includes('RESCHEDULED'),
                       }"
                       >{{ item.status?.replaceAll("_", " ") }}</span
@@ -436,9 +412,7 @@
                     Delivered in {{ calculateDeliveryTime(item) || "-" }}
                     {{
                       item.ETADelay > 0
-                        ? "(Late by " +
-                          calculateLateTime(item.ETADelay) +
-                          ")"
+                        ? "(Late by " + calculateLateTime(item.ETADelay) + ")"
                         : ""
                     }}
                   </p>
@@ -446,42 +420,12 @@
               </div>
               <div class="de-h-timeline-item">
                 <img
-                  v-if="item?.status.includes('DELIVERED')"
-                  src="/images/delivery-icon-1-green.svg"
+                  :src="getParcleIcon(item.status)"
                   width="40"
                   height="40"
                   alt="icon"
                   class="mw-100 h-auto mb-1"
                 />
-                <img
-                  v-else-if="
-                    item?.status.includes('PENDING') ||
-                    item?.status.includes('RESCHEDULE')
-                  "
-                  src="/images/delivery-icon-1-blue.svg"
-                  width="40"
-                  height="40"
-                  alt="icon"
-                  class="mw-100 h-auto mb-1"
-                />
-                <img
-                  v-else-if="item?.status.includes('CANCELLED')"
-                  src="/images/delivery-icon-1-red.svg"
-                  width="40"
-                  height="40"
-                  alt="icon"
-                  class="mw-100 h-auto mb-1"
-                />
-
-                <img
-                  v-else
-                  src="/images/delivery-icon-1.svg"
-                  width="40"
-                  height="40"
-                  alt="icon"
-                  class="mw-100 h-auto mb-1"
-                />
-
                 <p class="timeline-text-1">
                   {{
                     item?.status.includes("PENDING") ||
@@ -615,7 +559,10 @@ import {
   formatWeight,
   productName,
   calculateLateTime,
+  getDeliveryBadgeIcon,
+  getParcleIcon,
 } from "~/utils/utils";
+import RescheduleOrder from "./RescheduleOrder.vue";
 
 export default {
   props: {
@@ -650,8 +597,10 @@ export default {
     return {
       formatTime,
       productName,
+      getParcleIcon,
       formatWeight,
       calculateLateTime,
+      getDeliveryBadgeIcon,
       loading: false,
       lastTotalMinutesMap: {},
       lastRemainingMinutesMap: {},
@@ -683,6 +632,9 @@ export default {
     this.getData();
   },
   methods: {
+    afterRescheduleOrder() {
+      this.getData();
+    },
     getFormattedDeliveryTime(data) {
       const format = "MM/DD/YYYY, hh:mm A";
 

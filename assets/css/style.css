@@ -342,6 +342,9 @@ body {
 .text-blue-1 {
   color: #0066ff !important;
 }
+.text-cyan-1 {
+  color: #17bcb9 !important;
+}
 .text-purple-1 {
   color: #9c27b0 !important;
 }
@@ -558,6 +561,13 @@ body {
   background: #f9dffe;
   color: #9c27b0;
 }
+.badge-cyan-1 {
+  background: #dafffe;
+  color: #17bcb9;
+}
+.cyan-1 {
+  color: #17bcb9;
+}
 .badge-teal-1 {
   background: #defffc;
   color: #00897b;
@@ -568,7 +578,7 @@ body {
 }
 .badge-yellow-1 {
   background: #f5ffba;
-  color: #8c9018;
+  color: #e7ad25;
 }
 .badge-green-1,
 .badge-online-1 {

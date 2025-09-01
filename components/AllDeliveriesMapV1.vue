@@ -216,9 +216,8 @@
                       item.status?.includes('RESCHEDULE_REQUEST'),
                     'badge badge-yellow-1': item.status?.includes('PROGRESS'),
                     'badge badge-green-1': item.status?.includes('DELIVERED'),
-                    'badge badge-blue-1':
-                      item.status?.includes('PENDING') ||
-                      item.status?.includes('RESCHEDULED'),
+                    'badge badge-blue-1': item.status?.includes('PENDING'),
+                    'badge badge-cyan-1': item.status?.includes('RESCHEDULED'),
                   }"
                 >
                   {{ item.status?.replaceAll("_", " ") }}</span

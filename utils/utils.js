@@ -75,6 +75,7 @@ export const greenColor = "#008000";
 export const yellowColor = "#FFA500";
 export const purpleColor = "#800080";
 export const greyColor = "#787878";
+export const cyanColor = "#17bcb9";
 
 export function groupArrayByDate(array) {
   const grouped = {};
@@ -331,15 +332,12 @@ export const getPriority = (status) => {
 
 export const getStatusColor = (status) => {
   if (status.includes("DELIVERED")) return greenColor;
-  if (status.includes("PROGRESS")) return yellowColor;
-  if (
-    status.includes("PENDING") ||
-    status.includes("RESCHEDULED") ||
-    status.includes("QUEUE")
-  )
+  else if (status.includes("PROGRESS")) return yellowColor;
+  else if (status.includes("PENDING") || status.includes("QUEUE"))
     return blueColor;
-  if (status.includes("CANCELLED")) return redColor;
-  if (status.includes("RESCHEDULE_REQUEST")) return purpleColor;
+  else if (status.includes("CANCELLED")) return redColor;
+  else if (status.includes("RESCHEDULE_REQUEST")) return purpleColor;
+  else if (status.includes("RESCHEDULED")) return cyanColor;
   return blueColor; // Changed from greyColor to blueColor to match getMarkerIconByStatus
 };
 
@@ -547,14 +545,12 @@ export const getMarkerIconByStatus = (status) => {
     fillColor = greenColor;
   } else if (status.includes("CANCELLED")) {
     fillColor = redColor;
-  } else if (
-    status.includes("QUEUE") ||
-    status.includes("PENDING") ||
-    status.includes("RESCHEDULED")
-  ) {
+  } else if (status.includes("QUEUE") || status.includes("PENDING")) {
     fillColor = blueColor;
   } else if (status.includes("RESCHEDULE_REQUEST")) {
     fillColor = purpleColor;
+  } else if (status.includes("RESCHEDULED")) {
+    fillColor = cyanColor;
   }
   const svg = `<svg width="24" height="32" viewBox="0 0 24 32" xmlns="http://www.w3.org/2000/svg">
 <path d="M11.9814 0.5C15.0394 0.5 17.9961 1.75026 20.167 3.95117H20.168C22.1424 5.95052 23.1571 8.1719 23.4258 10.4688V10.4697C23.6937 12.7533 23.2167 15.0651 22.2842 17.2588V17.2598C21.3581 19.4431 19.1318 22.8471 17.1074 25.7393C16.1007 27.1776 15.1524 28.4772 14.4561 29.417C14.1081 29.8866 13.8228 30.2663 13.625 30.5283C13.5261 30.6593 13.4488 30.7613 13.3965 30.8301C13.3878 30.8415 13.3794 30.8517 13.3721 30.8613C13.3431 30.8791 13.3065 30.9023 13.2637 30.9277C13.1487 30.9961 12.9908 31.086 12.8193 31.1758C12.6463 31.2664 12.467 31.3522 12.3066 31.4141C12.132 31.4815 12.0325 31.5 12 31.5C11.9675 31.5 11.868 31.4815 11.6934 31.4141C11.533 31.3522 11.3537 31.2664 11.1807 31.1758C11.0092 31.086 10.8513 30.9961 10.7363 30.9277C10.6862 30.8979 10.644 30.8725 10.6133 30.8535C7.48244 27.3407 3.57931 21.653 1.71387 17.2598C0.78272 15.0661 0.306604 12.7534 0.573242 10.4678C0.841857 8.17255 1.8565 5.95217 3.83105 3.95117L3.83203 3.95215C6.0135 1.74689 8.92347 0.500043 11.9814 0.5Z" fill="${fillColor}" stroke="none"/>
@@ -1030,4 +1026,68 @@ export const isUtcDateInLocalRange = (
   const rangeEnd = new Date(utcRange.end);
 
   return utcDateTime >= rangeStart && utcDateTime <= rangeEnd;
+};
+
+export const getDeliveryBadgeIcon = (status) => {
+  let clr = "#00B159";
+  let bg = "#CEF1E0";
+  if (status.includes("DELIVERED")) {
+    bg = "#cef1e0";
+    clr = "#00b159";
+  } else if (status.includes("PENDING")) {
+    bg = "#e3eeff";
+    clr = "#0066ff";
+  } else if (status.includes("RESCHEDULED")) {
+    bg = "#dafffe";
+    clr = "#17bcb9";
+  } else if (status.includes("RESCHEDULE_REQUEST")) {
+    bg = "#f9dffe";
+    clr = "#9c27b0";
+  } else if (status.includes("PROGRESS")) {
+    bg = "#f5ffba";
+    clr = "#FFA500";
+  } else if (status.includes("CANCELLED")) {
+    bg = "#feeceb";
+    clr = "#f44336";
+  }
+  const badgeIcon = `<svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect width="36" height="36" rx="18" fill="${bg}" />
+    <g clip-path="url(#clip0_2037_54675)">
+        <path
+            d="M20.25 22.5H12C11.2044 22.5 10.4413 22.1839 9.87868 21.6213C9.31607 21.0587 9 20.2956 9 19.5V13.5C9 12.5054 9.39509 11.5516 10.0983 10.8483C10.8016 10.1451 11.7554 9.75 12.75 9.75H16.5C16.9925 9.75 17.4801 9.847 17.9351 10.0355C18.39 10.2239 18.8034 10.5001 19.1517 10.8483C19.4999 11.1966 19.7761 11.61 19.9645 12.0649C20.153 12.5199 20.25 13.0075 20.25 13.5V22.5ZM27 17.25V16.5C27 16.0075 26.903 15.5199 26.7145 15.0649C26.5261 14.61 26.2499 14.1966 25.9016 13.8483C25.5534 13.5001 25.14 13.2239 24.6851 13.0355C24.2301 12.847 23.7425 12.75 23.25 12.75H21.75V17.25H27ZM21.75 18.75V22.5H24C24.7956 22.5 25.5587 22.1839 26.1213 21.6213C26.6839 21.0587 27 20.2956 27 19.5V18.75H21.75ZM12.0435 24C12.016 24.1232 12.0014 24.2488 12 24.375C12 24.8723 12.1975 25.3492 12.5492 25.7008C12.9008 26.0525 13.3777 26.25 13.875 26.25C14.3723 26.25 14.8492 26.0525 15.2008 25.7008C15.5525 25.3492 15.75 24.8723 15.75 24.375C15.7486 24.2488 15.734 24.1232 15.7065 24H12.0435ZM20.2935 24C20.266 24.1232 20.2514 24.2488 20.25 24.375C20.25 24.8723 20.4475 25.3492 20.7992 25.7008C21.1508 26.0525 21.6277 26.25 22.125 26.25C22.6223 26.25 23.0992 26.0525 23.4508 25.7008C23.8025 25.3492 24 24.8723 24 24.375C23.9986 24.2488 23.984 24.1232 23.9565 24H20.2935Z"
+            fill="${clr}" />
+    </g>
+    <defs>
+        <clipPath id="clip0_2037_54675">
+            <rect width="18" height="18" fill="white" transform="translate(9 9)" />
+        </clipPath>
+    </defs>
+</svg>`;
+  return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(badgeIcon);
+};
+
+export const getParcleIcon = (status) => {
+  let clr = "#00B159";
+  if (status.includes("DELIVERED")) {
+    clr = "#00b159";
+  } else if (status.includes("PENDING")) {
+    clr = "#0066ff";
+  } else if (status.includes("RESCHEDULED")) {
+    clr = "#17bcb9";
+  } else if (status.includes("RESCHEDULE_REQUEST")) {
+    clr = "#9c27b0";
+  } else if (status.includes("PROGRESS")) {
+    clr = "#FFA500";
+  } else if (status.includes("CANCELLED")) {
+    clr = "#f44336";
+  }
+
+  const svg = `
+  <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect width="40" height="40" rx="20" fill="${clr}" />
+    <path
+        d="M27.9904 15L19.3302 10L10.6699 15V25L19.3302 30M27.9904 15L19.3302 20.625M27.9904 15V20M19.3302 30V20.625M19.3302 30L21.2046 28.9178M19.3302 20.625L11.2052 15.625M23.0802 17.5L14.9552 12.5M24.3302 26.25L25.5802 27.5L29.3302 23.75"
+        stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+</svg>`;
+  return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
 };

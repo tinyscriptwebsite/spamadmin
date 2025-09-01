@@ -83,14 +83,12 @@
                       v-if="item.status !== 'RESCHEDULE_REQUEST'"
                       :class="{
                         'badge badge-red-1': item.status?.includes('CANCELLED'),
-                        'badge badge-purple-1':
-                          item.status?.includes('RESCHEDULE_REQUEST'),
                         'badge badge-yellow-1':
                           item.status?.includes('PROGRESS'),
                         'badge badge-green-1':
                           item.status?.includes('DELIVERED'),
-                        'badge badge-blue-1':
-                          item.status?.includes('PENDING') ||
+                        'badge badge-blue-1': item.status?.includes('PENDING'),
+                        'badge badge-cyan-1':
                           item.status?.includes('RESCHEDULED'),
                       }"
                     >
@@ -204,6 +202,11 @@ export default {
           color: "purple-1",
           key: "rescheduleRequest",
         },
+        RESCHEDULED: {
+          title: "Rescheduled",
+          color: "cyan-1",
+          key: "rescheduled",
+        },
         PENDING: { title: "Pending", color: "blue-1", key: "pending" },
         PROGRESS: {
           title: "In-Progress",
@@ -279,10 +282,7 @@ export default {
     },
     openDialogWithFilteredData(status) {
       const filtered = this.orders.filter((order) =>
-        status === "PENDING"
-          ? order.status.includes("PENDING") ||
-            order.status === "RESCHEDULED"
-          : order.status.includes(status)
+        order.status.includes(status)
       );
       this.dialogData = filtered;
       if (!filtered.length) return;

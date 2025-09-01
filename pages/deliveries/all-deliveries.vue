@@ -139,9 +139,8 @@ LazyHydrate
                     'badge badge-purple-1':
                       item.status.includes('RESCHEDULE_REQUEST'),
                     'badge badge-green-1': item.status.includes('DELIVERED'),
-                    'badge badge-blue-1':
-                      item.status.includes('PENDING') ||
-                      item.status.includes('RESCHEDULED'),
+                    'badge badge-blue-1': item.status.includes('PENDING'),
+                    'badge badge-cyan-1': item.status.includes('RESCHEDULED'),
                   }"
                 >
                   {{ item.status.replaceAll("_", " ") }}
