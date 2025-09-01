@@ -2648,7 +2648,6 @@ export default {
       }
     },
     createInfoWindow(driver, total, order) {
-      console.log(total);
       let progressPercentage = 0;
       let progressBarContent = "";
       let progressBarActivity = "";
