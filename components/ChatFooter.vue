@@ -117,9 +117,7 @@ export default {
 
   watch: {
     chatInformation: {
-      handler(newVal) {
-        console.log("ChatFooter received chat information:", newVal);
-      },
+      handler(newVal) {},
       immediate: true,
     },
   },
@@ -227,11 +225,6 @@ export default {
   computed: {
     canSendMessage() {
       const canSend = this.text.trim().length > 0;
-      console.log("canSendMessage check:", {
-        text: this.text,
-        trimmedLength: this.text.trim().length,
-        canSend: canSend,
-      });
       return canSend;
     },
   },
@@ -352,12 +345,6 @@ export default {
         return;
       }
 
-      console.log("Sending message:", {
-        text: this.text.trim(),
-        chatInfo: this.chatInformation,
-        socketConnected: this.$root.socket?.connected,
-      });
-
       this.loading = true;
 
       try {
@@ -365,11 +352,6 @@ export default {
         const messageData = {
           text: this.text.trim(),
         };
-
-        console.log(
-          "Making API request to:",
-          `/api/v1/chat/messages/${this.chatInformation.chatId}`
-        );
 
         const response = await this.$axios({
           url: `/api/v1/chat/messages/${this.chatInformation.chatId}`,
@@ -381,17 +363,10 @@ export default {
         });
 
         if (response.data.status) {
-          console.log("Message sent successfully:", response.data.data);
           this.$emit("update", response.data.data);
 
           // Send socket event
-          console.log(
-            "Sending socket message event",
-            this.$root.socket,
-            this.$root.socket.connected
-          );
           if (this.$root.socket && this.$root.socket.connected) {
-            console.log("Emitting socket message event");
             this.$root.socket.emit(
               "message",
               JSON.stringify({

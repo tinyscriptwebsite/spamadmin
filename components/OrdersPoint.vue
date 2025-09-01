@@ -99,9 +99,9 @@ export default {
         } else if (data.message) this.$root.Notification.error(data.message);
       } catch (e) {
         if (e?.response?.data?.message) {
-          console.log(e?.response?.data?.message);
+          console.error(e?.response?.data?.message);
         } else {
-          console.log(e);
+          console.error(e);
         }
       }
     },

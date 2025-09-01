@@ -438,7 +438,7 @@
       </div>
       <div class="col-2 mb-3">
         <Timeline
-          title="Roll-Over"
+          title="Rescheduled"
           :items="state.rollOverAmount?.timeline || []"
         >
           <template #trigger="{ openDrawer }">
@@ -452,7 +452,7 @@
                   <p
                     class="card-header-text-1 fw-medium text-dark text-decoration-underline"
                   >
-                    Roll-Over Amount
+                    Rescheduled Amount
                   </p>
                 </div>
                 <div class="col-5 ps-2 text-end">
@@ -939,14 +939,14 @@ export default {
       return this.allList.filter(
         (order) =>
           pendingStatuses.includes(order.status) ||
-          order.status.includes("RESCHEDULED")
+          order.status === "RESCHEDULED"
       );
     },
     rescheduleRequests() {
       return this.allList.filter(
         (order) =>
           pendingStatuses.includes(order.status) ||
-          order.status.includes("RESCHEDULE_REQUEST")
+          order.status === "RESCHEDULE_REQUEST"
       );
     },
     inProgress() {
@@ -1056,11 +1056,12 @@ export default {
             originalEnd.setHours(23, 59, 59, 999);
             this.list = this.allList
               .filter((order) => {
-                const conditionDate = order.status.includes("RESCHEDULED")
-                  ? new Date(order.deliveryDate)
-                  : order.status.includes("DELIVERED")
-                  ? new Date(order.deliveredAt)
-                  : new Date(order.createdAt);
+                const conditionDate =
+                  order.status === "RESCHEDULED"
+                    ? new Date(order.deliveryDate)
+                    : order.status.includes("DELIVERED")
+                    ? new Date(order.deliveredAt)
+                    : new Date(order.createdAt);
                 return (
                   conditionDate >= originalStart && conditionDate <= originalEnd
                 );
@@ -1070,10 +1071,11 @@ export default {
               });
             // Filter data for the previous same-sized range
             const previousStart = new Date(originalStart);
-            previousStart.setDate(
-              originalStart.getDate() -
-                (originalEnd - originalStart) / (1000 * 60 * 60 * 24)
+            const daysDiff = Math.ceil(
+              (originalEnd.getTime() - originalStart.getTime()) /
+                (1000 * 60 * 60 * 24)
             );
+            previousStart.setDate(originalStart.getDate() - daysDiff);
 
             const previousEnd = new Date(originalStart);
             previousEnd.setDate(originalStart.getDate() - 1);
@@ -1082,39 +1084,54 @@ export default {
             previousEnd.setHours(23, 59, 59, 999);
 
             const previousPeriodOrders = this.allList.filter((order) => {
-              const conditionDate = order.status.includes("RESCHEDULED")
-                ? new Date(order.order.deliveryDate)
-                : order.status.includes("DELIVERED")
-                ? new Date(order.deliveredAt)
-                : new Date(order.createdAt);
+              const conditionDate =
+                order.status === "RESCHEDULED"
+                  ? new Date(order.deliveryDate)
+                  : order.status.includes("DELIVERED")
+                  ? new Date(order.deliveredAt)
+                  : new Date(order.createdAt);
               return (
                 conditionDate >= previousStart && conditionDate <= previousEnd
               );
             });
 
-            const orderqty = sumByKey("orderQuantity", this.list);
-            // --- Helper methods ---
-            const ordersWithoutCollection = this.list.filter(
-              (order) => !order.status.includes("COLLECTION")
+            // for order quantity
+            const orderQuanity = sumByKey(
+              "orderQuantity",
+              this.list.filter((order) => order.orderQuantity > 0)
             );
-            const ordersWithoutCollectionDelivered = this.list.filter(
+            // for order amount
+            const orderAmount = sumByKey(
+              "orderAmount",
+              this.list.filter((order) => order.orderQuantity > 0)
+            );
+            const dateWiseOrders = groupArrayByDate(
+              this.list.filter((order) => order.orderQuantity > 0)
+            );
+
+            // for received amount and unpaid collection
+            const deliveredOrderWithoutCollectionOrders = this.list.filter(
               (order) =>
-                order.status.includes("DELIVERED") &&
-                !order.status.includes("COLLECTION")
+                order.status.includes("DELIVERED") && order.orderQuantity > 0
             );
-            const dateWiseOrders = groupArrayByDate(this.list);
-            const dateWiseWithoutCollection = groupArrayByDate(
-              ordersWithoutCollection
-            );
-            const dateWiseWithoutCollectionDelivered = groupArrayByDate(
-              ordersWithoutCollectionDelivered.filter(
+
+            const dateWiseReceivedAmountOrders = groupArrayByDate(
+              deliveredOrderWithoutCollectionOrders.filter(
                 (order) => order.receivedAmount > 0
+              )
+            );
+
+            const dateWiseUnpaidCollectionOrders = groupArrayByDate(
+              deliveredOrderWithoutCollectionOrders.filter(
+                (order) => order.unpaidCollection > 0
               )
             );
 
             let rollOverDateWiseOrders = groupArrayByDate(this.list)
               .map(({ date, orders }) => {
-                const rollOverOrders = orders.filter((order) => order.rollOver);
+                const rollOverOrders = orders.filter(
+                  (order) => order.isScheduled
+                );
                 if (rollOverOrders.length > 0) {
                   return { date, orders: rollOverOrders };
                 }
@@ -1172,7 +1189,9 @@ export default {
               cancelledPrevious
             );
 
-            const rollOverOrders = this.list.filter((order) => order.rollOver);
+            const rollOverOrders = this.list.filter(
+              (order) => order.isScheduled
+            );
 
             const rollOverAmount = rollOverOrders.reduce(
               (total, order) => total + order.orderAmount,
@@ -1265,7 +1284,7 @@ export default {
               },
 
               orderQuantity: {
-                value: formatWeight(orderqty),
+                value: formatWeight(orderQuanity),
                 timeline: dateWiseOrders.map((dateWiseOrder) => {
                   return {
                     first: dateWiseOrder.date,
@@ -1287,8 +1306,8 @@ export default {
                 }),
               },
               orderAmount: {
-                value: sumByKey("orderAmount", ordersWithoutCollection),
-                timeline: dateWiseWithoutCollection.map((dateWiseOrder) => {
+                value: orderAmount,
+                timeline: dateWiseOrders.map((dateWiseOrder) => {
                   return {
                     first: dateWiseOrder.date,
                     second: `$${dateWiseOrder.orders.reduce(
@@ -1311,33 +1330,31 @@ export default {
               receivedAmount: {
                 value: sumByKey(
                   "receivedAmount",
-                  ordersWithoutCollectionDelivered
+                  deliveredOrderWithoutCollectionOrders
                 ),
-                timeline: dateWiseWithoutCollectionDelivered.map(
-                  (dateWiseOrder) => {
-                    return {
-                      first: dateWiseOrder.date,
-                      second: `$${dateWiseOrder.orders.reduce(
-                        (total, order) => total + order.receivedAmount,
-                        0
-                      )}`,
-                      details: dateWiseOrder.orders.map((order) => {
-                        return {
-                          first: `#${order.orderId} - ${
-                            order.client.fullName
-                          } - at ${moment(order.createdAt).format(
-                            "hh:mma"
-                          )} by ${order.driver.fullName}`,
-                          second: `$${order.receivedAmount}`,
-                        };
-                      }),
-                    };
-                  }
-                ),
+                timeline: dateWiseReceivedAmountOrders.map((dateWiseOrder) => {
+                  return {
+                    first: dateWiseOrder.date,
+                    second: `$${dateWiseOrder.orders.reduce(
+                      (total, order) => total + order.receivedAmount,
+                      0
+                    )}`,
+                    details: dateWiseOrder.orders.map((order) => {
+                      return {
+                        first: `#${order.orderId} - ${
+                          order.client.fullName
+                        } - at ${moment(order.createdAt).format("hh:mma")} by ${
+                          order.driver.fullName
+                        }`,
+                        second: `$${order.receivedAmount}`,
+                      };
+                    }),
+                  };
+                }),
               },
               collectionAmount: {
-                value: sumByKey("unpaidCollection", deliveredList),
-                timeline: dateWiseDeliveredList.map((dateWiseOrder) => {
+                value: sumByKey("unpaidCollection", deliveredOrderWithoutCollectionOrders),
+                timeline: dateWiseUnpaidCollectionOrders.map((dateWiseOrder) => {
                   return {
                     first: dateWiseOrder.date,
                     second: `$${dateWiseOrder.orders.reduce(
@@ -1361,7 +1378,7 @@ export default {
                 value: rollOverAmount,
                 timeline: rollOverDateWiseOrders.map((dateWiseOrder) => {
                   dateWiseOrder.orders = dateWiseOrder.orders.filter(
-                    (order) => order.rollOver
+                    (order) => order.isScheduled
                   );
                   return {
                     first: dateWiseOrder.date,

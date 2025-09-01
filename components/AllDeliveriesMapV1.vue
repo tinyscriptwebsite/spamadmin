@@ -639,7 +639,6 @@ export default {
     },
     async orderId(newVal, oldVal) {
       if (newVal !== oldVal) {
-        console.log("Order ID filter changed:", { oldVal, newVal });
         await this.handleFilterChange();
       }
     },
@@ -653,7 +652,6 @@ export default {
       handler(newFilters, oldFilters) {
         // Log filter changes for debugging
         if (JSON.stringify(newFilters) !== JSON.stringify(oldFilters)) {
-          console.log("Filters changed:", newFilters);
         }
       },
       deep: true,
@@ -2508,14 +2506,9 @@ export default {
       }
     },
     drawPostalCodeArea(areaCode) {
-      console.log("Drawing postal code area for:", areaCode);
       this.geocoder.geocode({ address: areaCode }, (results, status) => {
         if (status === "OK" && results.length > 0) {
           const result = results[0];
-          console.log(
-            "Postal code geocoding successful:",
-            result.geometry.location.toString()
-          );
           this.map.setCenter(result.geometry.location);
           // Handle boundary coordinates for accurate highlight
           if (result.geometry.bounds) {
@@ -2548,10 +2541,6 @@ export default {
 
               // Set appropriate zoom level
               this.map.setZoom(Math.min(17, this.map.getZoom()));
-              console.log(
-                "Postal code area zoomed to bounds with zoom level:",
-                this.map.getZoom()
-              );
             } catch (error) {
               console.warn("Error creating postal code polygon:", error);
             }
@@ -2559,10 +2548,6 @@ export default {
             // If no bounds, just center and zoom
             this.map.setCenter(result.geometry.location);
             this.map.setZoom(15);
-            console.log(
-              "Postal code area centered without bounds, zoom level:",
-              this.map.getZoom()
-            );
           }
         } else {
           console.warn("Postal code geocoding failed:", status);
@@ -2570,14 +2555,9 @@ export default {
       });
     },
     drawCityArea(city) {
-      console.log("Drawing city area for:", city);
       this.geocoder.geocode({ address: city }, (results, status) => {
         if (status === "OK" && results.length > 0) {
           const result = results[0];
-          console.log(
-            "City geocoding successful:",
-            result.geometry.location.toString()
-          );
           this.map.setCenter(result.geometry.location);
 
           if (result.geometry.bounds) {
@@ -2611,10 +2591,6 @@ export default {
               this.map.fitBounds(bounds);
               // Set appropriate zoom level
               this.map.setZoom(Math.min(17, this.map.getZoom()));
-              console.log(
-                "City area zoomed to bounds with zoom level:",
-                this.map.getZoom()
-              );
             } catch (error) {
               console.warn("Error creating city polygon:", error);
             }
@@ -2622,10 +2598,6 @@ export default {
             // If no bounds, just center and zoom
             this.map.setCenter(result.geometry.location);
             this.map.setZoom(12);
-            console.log(
-              "City area centered without bounds, zoom level:",
-              this.map.getZoom()
-            );
           }
         } else {
           console.warn("City geocoding failed:", status);
@@ -2647,7 +2619,6 @@ export default {
 
         // Log the URL for debugging
         if (this.hasActiveFilters()) {
-          console.log("Fetching data with filters:", url);
         }
 
         const { data } = await this.$axios({
@@ -2667,12 +2638,6 @@ export default {
 
           // Log the results for debugging
           if (this.hasActiveFilters()) {
-            console.log("Filtered results:", {
-              total: this.total,
-              drivers: this.drivers.length,
-              online: this.onlineTotal,
-              offline: this.offlineTotal,
-            });
           }
         } else if (data.message) this.$root.Notification.error(data.message);
       } catch (e) {
@@ -3976,24 +3941,6 @@ export default {
 
     // Method to handle filter changes and update map accordingly
     async handleFilterChange() {
-      console.log("handleFilterChange called with filters:", {
-        driver: this.driver,
-        client: this.client,
-        orderId: this.orderId,
-        city: this.city,
-        postalCode: this.postalCode,
-        dateFilter: this.dateFilter,
-      });
-
-      // Additional debugging for client filter
-      if (this.client) {
-        console.log("Client filter details:", {
-          clientId: this.client,
-          ordersCount: this.orders?.length || 0,
-          ordersWithClient: this.orders?.filter((o) => o.client)?.length || 0,
-        });
-      }
-
       // Set filtering flag
       this.isFiltering = true;
 
@@ -4005,12 +3952,10 @@ export default {
 
       // Handle zooming based on filter type
       if (this.city || this.postalCode) {
-        console.log("Using updateMapWithFilters for city/postal code filters");
         // For city and postal code filters, the zoom is handled by their respective watchers
         // We just need to ensure the filtered data is displayed
         await this.updateMapWithFilters();
       } else {
-        console.log("Using zoomToFilteredResults for other filters");
         // For other filters, use the standard zoom logic
         await this.zoomToFilteredResults();
       }
@@ -4043,22 +3988,17 @@ export default {
 
       // If no filters are active, reset to default view
       if (!this.hasActiveFilters()) {
-        console.log("No active filters, resetting to default view");
         this.resetToDefaultView();
         return;
       }
 
       // For city and postal code filters, don't zoom here as they handle their own zoom
       if (this.city || this.postalCode) {
-        console.log(
-          "City or postal code filter active, skipping zoom (handled by watchers)"
-        );
         return;
       }
 
       // Handle driver filter - zoom to the specific driver's location
       if (this.driver && this.driver !== "" && this.driver !== null) {
-        console.log("Handling driver filter:", this.driver);
         const driverData = this.drivers.find(
           (d) => d.driver._id === this.driver
         );
@@ -4069,7 +4009,6 @@ export default {
           );
           this.map.setCenter(position);
           this.map.setZoom(14);
-          console.log("Driver filter zoomed to:", position.toString());
           return;
         } else {
           console.warn(
@@ -4100,7 +4039,6 @@ export default {
 
       // If we have valid order points, zoom to them
       if (hasValidOrders && !bounds.isEmpty()) {
-        console.log("Zooming to filtered order points bounds");
         this.map.fitBounds(bounds);
 
         // Add some padding to the bounds for better visibility
@@ -4133,13 +4071,6 @@ export default {
 
     // Method to center map to current view (called by center icon button)
     centerMapToCurrentView() {
-      console.log(
-        "centerMapToCurrentView called - centering and zooming to show all car and point markers"
-      );
-
-      // Debug: Log total markers in collection
-      console.log(`Total markers in collection: ${this.markers.size}`);
-
       // Collect all visible markers
       const visibleMarkers = [];
       let carCount = 0;
@@ -4148,20 +4079,14 @@ export default {
 
       // Collect all visible markers first
       this.markers.forEach((markerInfo, markerKey) => {
-        console.log(
-          `Processing marker: ${markerKey}, type: ${markerInfo.type}`
-        );
-
         // Check if marker exists
         if (!markerInfo.marker) {
-          console.log(`Skipping marker ${markerKey}: no marker object`);
           skippedMarkers++;
           return;
         }
 
         const position = markerInfo.marker.getPosition();
         if (!position || !position.lat || !position.lng) {
-          console.log(`Skipping marker ${markerKey}: invalid position`);
           skippedMarkers++;
           return;
         }
@@ -4171,9 +4096,6 @@ export default {
           const shouldBeVisible =
             (markerInfo.isOnline && this.showOnlineMarkers) ||
             (!markerInfo.isOnline && this.showOfflineMarkers);
-          console.log(
-            `Driver marker ${markerKey}: isOnline=${markerInfo.isOnline}, showOnline=${this.showOnlineMarkers}, showOffline=${this.showOfflineMarkers}, shouldBeVisible=${shouldBeVisible}`
-          );
 
           if (shouldBeVisible) {
             // Ensure marker is on map for centering
@@ -4182,24 +4104,12 @@ export default {
             }
             visibleMarkers.push({ position, type: "driver", markerInfo });
             carCount++;
-            console.log(
-              `Adding driver marker to visible list: ${position.lat()}, ${position.lng()}`
-            );
           } else {
-            console.log(
-              `Skipping driver marker ${markerKey}: not visible due to online/offline settings`
-            );
             skippedMarkers++;
           }
         }
         // For point markers, check if they have items and should be visible
         else if (markerInfo.type === "point") {
-          console.log(
-            `Point marker ${markerKey}: items count=${
-              markerInfo.items ? markerInfo.items.length : 0
-            }`
-          );
-
           if (markerInfo.items && markerInfo.items.length > 0) {
             // Ensure marker is on map for centering
             if (!markerInfo.marker.getMap()) {
@@ -4207,26 +4117,13 @@ export default {
             }
             visibleMarkers.push({ position, type: "point", markerInfo });
             pointCount++;
-            console.log(
-              `Adding point marker to visible list: ${position.lat()}, ${position.lng()}`
-            );
           } else {
-            console.log(`Skipping point marker ${markerKey}: no items`);
             skippedMarkers++;
           }
         }
       });
-
-      console.log(
-        `Debug summary: ${carCount} cars, ${pointCount} points, ${skippedMarkers} skipped, total visible: ${visibleMarkers.length}`
-      );
-
       // If we have markers, create intelligent bounds
       if (visibleMarkers.length > 0) {
-        console.log(
-          `Centering and zooming view for ${carCount} cars and ${pointCount} points`
-        );
-
         // Group markers by geographic region (roughly by longitude)
         const indiaMarkers = [];
         const canadaMarkers = [];
@@ -4241,16 +4138,8 @@ export default {
           }
         });
 
-        console.log(
-          `Grouped markers: India=${indiaMarkers.length}, Canada=${canadaMarkers.length}`
-        );
-
         // Check if we have markers in both regions
         if (indiaMarkers.length > 0 && canadaMarkers.length > 0) {
-          console.log(
-            "Markers found in both regions - showing all markers with intelligent zoom"
-          );
-
           // Create bounds for all markers
           const allBounds = new google.maps.LatLngBounds();
           visibleMarkers.forEach((marker) => {
@@ -4260,23 +4149,14 @@ export default {
           // Debug: Log the bounds
           const ne = allBounds.getNorthEast();
           const sw = allBounds.getSouthWest();
-          console.log(
-            `All markers bounds: NE(${ne.lat()}, ${ne.lng()}) SW(${sw.lat()}, ${sw.lng()})`
-          );
 
           // Calculate the span to determine if we need special handling
           const latSpan = ne.lat() - sw.lat();
           const lngSpan = ne.lng() - sw.lng();
-          console.log(
-            `Span: Lat=${latSpan.toFixed(2)}°, Lng=${lngSpan.toFixed(2)}°`
-          );
 
           // If the span is too large (crossing continents), use a different approach
           if (lngSpan > 100) {
             // More than 100 degrees longitude span
-            console.log(
-              "Large span detected - using center point with fixed zoom"
-            );
 
             // Calculate center point of all markers
             let centerLat = 0;
@@ -4291,12 +4171,6 @@ export default {
             // Set center and use a reasonable zoom level
             this.map.setCenter({ lat: centerLat, lng: centerLng });
             this.map.setZoom(3); // World view zoom level - increased for better visibility
-
-            console.log(
-              `Set center to (${centerLat.toFixed(3)}, ${centerLng.toFixed(
-                3
-              )}) with zoom 4`
-            );
           } else {
             // Normal case - fit bounds
             this.map.fitBounds(allBounds);
@@ -4306,10 +4180,6 @@ export default {
           const targetMarkers =
             indiaMarkers.length > 0 ? indiaMarkers : canadaMarkers;
           const regionName = indiaMarkers.length > 0 ? "India" : "Canada";
-          console.log(
-            `Focusing on ${regionName} region (only region with markers)`
-          );
-
           // Create bounds for the selected region
           const bounds = new google.maps.LatLngBounds();
           targetMarkers.forEach((marker) => {
@@ -4319,9 +4189,6 @@ export default {
           // Debug: Log the bounds
           const ne = bounds.getNorthEast();
           const sw = bounds.getSouthWest();
-          console.log(
-            `Selected region bounds: NE(${ne.lat()}, ${ne.lng()}) SW(${sw.lat()}, ${sw.lng()})`
-          );
 
           // Fit bounds to show all markers in the selected region
           this.map.fitBounds(bounds);
@@ -4333,20 +4200,15 @@ export default {
           "bounds_changed",
           () => {
             const currentZoom = this.map.getZoom();
-            console.log(`Bounds changed, current zoom: ${currentZoom}`);
 
             // Ensure we don't zoom too far out (too many markers spread out)
             if (currentZoom < 3) {
-              console.log(`Zoom too far out (${currentZoom}), setting to 3`);
               this.map.setZoom(3);
             }
             // Ensure we don't zoom too far in (markers too close together)
             if (currentZoom > 15) {
-              console.log(`Zoom too far in (${currentZoom}), setting to 15`);
               this.map.setZoom(15);
             }
-
-            console.log(`Final zoom level: ${this.map.getZoom()}`);
           }
         );
 
@@ -4368,16 +4230,10 @@ export default {
           const lngSpan = ne.lng() - sw.lng();
 
           if (lngSpan > 100) {
-            console.log(
-              `Showed all ${visibleMarkers.length} markers in world view`
-            );
             this.$root.Notification.success(
               `Map centered to show all ${visibleMarkers.length} markers in world view`
             );
           } else {
-            console.log(
-              `Fitted bounds to show all ${visibleMarkers.length} markers`
-            );
             this.$root.Notification.success(
               `Map centered to show all ${visibleMarkers.length} markers`
             );
@@ -4386,15 +4242,11 @@ export default {
           const regionName = indiaMarkers.length > 0 ? "India" : "Canada";
           const targetMarkers =
             indiaMarkers.length > 0 ? indiaMarkers : canadaMarkers;
-          console.log(
-            `Fitted bounds to show all ${targetMarkers.length} markers in ${regionName} region`
-          );
           this.$root.Notification.success(
             `Map centered to show ${targetMarkers.length} markers in ${regionName} region`
           );
         }
       } else {
-        console.log("No visible markers found, using default center");
         // If no markers, use default center
         this.map.setCenter(this.center);
         this.map.setZoom(9);
@@ -4427,9 +4279,6 @@ export default {
 
     // Method to reset map to default view when no filters are active
     resetToDefaultView() {
-      console.log("resetToDefaultView called - resetting map to default view");
-      console.log("Available data - Orders:", this.orders.length);
-
       // Create bounds for all order points only (not drivers)
       const bounds = new google.maps.LatLngBounds();
       let hasData = false;
@@ -4440,11 +4289,6 @@ export default {
           order.destinationLocation &&
           order.destinationLocation.coordinates
         ) {
-          console.log(
-            "Adding order location:",
-            order.destinationLocation.coordinates[1],
-            order.destinationLocation.coordinates[0]
-          );
           bounds.extend(
             new google.maps.LatLng(
               order.destinationLocation.coordinates[1],
@@ -4457,7 +4301,6 @@ export default {
 
       // If we have data, fit bounds; otherwise use default center
       if (hasData && !bounds.isEmpty()) {
-        console.log("Fitting bounds to all order points");
         this.map.fitBounds(bounds);
 
         // Add some padding and ensure reasonable zoom levels
@@ -4479,10 +4322,6 @@ export default {
         }, 1000);
       } else {
         // Use default center and zoom
-        console.log(
-          "No order data available, using default center:",
-          this.center
-        );
         this.map.setCenter(this.center);
         this.map.setZoom(9);
       }

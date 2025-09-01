@@ -237,16 +237,9 @@ export default {
           } else {
             this.showNotification("info", "New message received");
           }
-
-          console.log(
-            `[SideNotification] Message received in inactive chat ${chat}, showing notification`
-          );
         } else {
           // Chat is active, don't show notification but still increment count for tracking
           // The messages page will handle marking as read automatically
-          console.log(
-            `[SideNotification] Message received in active chat ${chat}, not showing notification`
-          );
         }
       } catch (error) {
         console.error("[SideNotification] Error parsing message data:", error);
@@ -325,9 +318,6 @@ export default {
         // Check if we're on the messages page
         const isOnMessagesPage = this.$nuxt.$route?.name === "messages-index";
         if (!isOnMessagesPage) {
-          console.log(
-            `[SideNotification] Not on messages page, chat ${chatId} is not active`
-          );
           return false; // Not on messages page, so no chat is active
         }
 
@@ -339,22 +329,16 @@ export default {
         const activeChatId = this.$nuxt.$store.state.chat.activeChatId;
         if (activeChatId === chatId) {
           isActive = true;
-          console.log(
-            `[SideNotification] Chat ${chatId} is active (from store)`
-          );
         }
 
         // Also check if we're on the messages page and the route has a chat parameter
         const routeParams = this.$nuxt.$route?.params;
         if (routeParams && routeParams.chatId === chatId) {
           isActive = true;
-          console.log(
-            `[SideNotification] Chat ${chatId} is active (from route params)`
-          );
         }
 
         if (!isActive) {
-          console.log(
+          console.error(
             `[SideNotification] Chat ${chatId} is not active. Active chat ID: ${activeChatId}, Route: ${this.$nuxt.$route?.name}`
           );
         }

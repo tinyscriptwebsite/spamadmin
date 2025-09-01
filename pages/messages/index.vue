@@ -201,13 +201,21 @@
                     v-if="activeChat?.participants?.activeOrder"
                     :orderId="activeChat?.participants?.activeOrder"
                   />
-                  <v-btn 
-                    icon 
-                    @click="markChatAsRead" 
+                  <v-btn
+                    icon
+                    @click="markChatAsRead"
                     class="ml-2"
-                    :disabled="!activeChat?.unRead || activeChat?.unRead === 0 || markingAsRead"
+                    :disabled="
+                      !activeChat?.unRead ||
+                      activeChat?.unRead === 0 ||
+                      markingAsRead
+                    "
                     :loading="markingAsRead"
-                    :title="activeChat?.unRead > 0 ? 'Mark as read' : 'All messages read'"
+                    :title="
+                      activeChat?.unRead > 0
+                        ? 'Mark as read'
+                        : 'All messages read'
+                    "
                   >
                     <i v-if="!markingAsRead" class="fas fa-check-double"></i>
                   </v-btn>
@@ -380,7 +388,6 @@ export default {
 
   computed: {
     myChatsList() {
-      console.log("[MyChatsList] myChats:", this.myChats);
       return this.myChats
         .sort((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt))
         .filter((item) =>
@@ -391,7 +398,11 @@ export default {
     },
 
     socketIsConnected() {
-      return this.$store.state.socket.isEnabled && this.$root.socket && this.$root.socket.connected;
+      return (
+        this.$store.state.socket.isEnabled &&
+        this.$root.socket &&
+        this.$root.socket.connected
+      );
     },
 
     getMessagesList() {
@@ -405,7 +416,7 @@ export default {
     },
 
     hasUnreadMessages() {
-      return this.myChats.some(chat => chat.unRead > 0);
+      return this.myChats.some((chat) => chat.unRead > 0);
     },
   },
 
@@ -416,28 +427,28 @@ export default {
         this.$store.dispatch("chat/setActiveChat", null);
       }
     },
-    
-    '$route'(to, from) {
+
+    $route(to, from) {
       // Clear active chat ID when navigating away from messages page
-      if (from.name === 'messages-index' && to.name !== 'messages-index') {
+      if (from.name === "messages-index" && to.name !== "messages-index") {
         this.$store.dispatch("chat/setActiveChat", null);
       }
-    }
+    },
   },
 
   created() {
     this.getMyChats();
-    
+
     // Listen for global events to mark messages as read
-    this.$nuxt.$on('mark-chat-as-read', this.handleMarkChatAsRead);
-    this.$nuxt.$on('mark-specific-chat-as-read', this.markSpecificChatAsRead);
+    this.$nuxt.$on("mark-chat-as-read", this.handleMarkChatAsRead);
+    this.$nuxt.$on("mark-specific-chat-as-read", this.markSpecificChatAsRead);
   },
 
   beforeDestroy() {
     // Clean up event listeners
-    this.$nuxt.$off('mark-chat-as-read', this.handleMarkChatAsRead);
-    this.$nuxt.$off('mark-specific-chat-as-read', this.markSpecificChatAsRead);
-    
+    this.$nuxt.$off("mark-chat-as-read", this.handleMarkChatAsRead);
+    this.$nuxt.$off("mark-specific-chat-as-read", this.markSpecificChatAsRead);
+
     // Clear active chat ID when leaving the page
     this.$store.dispatch("chat/setActiveChat", null);
   },
@@ -463,20 +474,22 @@ export default {
         try {
           await this.$store.dispatch("chat/markChatAsRead", {
             chatId: this.activeChat._id,
-            participantId: this.activeChat.participants._id
+            participantId: this.activeChat.participants._id,
           });
           // Update the active chat's unread count
           this.activeChat.unRead = 0;
-          
+
           // Update the chat in the list as well
-          const chatIndex = this.myChats.findIndex(c => c._id === this.activeChat._id);
+          const chatIndex = this.myChats.findIndex(
+            (c) => c._id === this.activeChat._id
+          );
           if (chatIndex !== -1) {
             this.myChats[chatIndex].unRead = 0;
           }
-          
-          this.$root.Notification.success('Messages marked as read');
+
+          this.$root.Notification.success("Messages marked as read");
         } catch (error) {
-          this.$root.Notification.error('Failed to mark messages as read');
+          this.$root.Notification.error("Failed to mark messages as read");
         } finally {
           this.markingAsRead = false;
         }
@@ -486,29 +499,29 @@ export default {
     async markAllAsRead() {
       this.markingAllAsRead = true;
       try {
-        const unreadChats = this.myChats.filter(chat => chat.unRead > 0);
-        
+        const unreadChats = this.myChats.filter((chat) => chat.unRead > 0);
+
         // Mark each unread chat as read
         for (const chat of unreadChats) {
           try {
             await this.$store.dispatch("chat/markChatAsRead", {
               chatId: chat._id,
-              participantId: chat.participants._id
+              participantId: chat.participants._id,
             });
             chat.unRead = 0;
           } catch (error) {
             console.error(`Failed to mark chat ${chat._id} as read:`, error);
           }
         }
-        
+
         // Update active chat if it has unread messages
         if (this.activeChat && this.activeChat.unRead > 0) {
           this.activeChat.unRead = 0;
         }
-        
-        this.$root.Notification.success('All messages marked as read');
+
+        this.$root.Notification.success("All messages marked as read");
       } catch (error) {
-        this.$root.Notification.error('Failed to mark all messages as read');
+        this.$root.Notification.error("Failed to mark all messages as read");
       } finally {
         this.markingAllAsRead = false;
       }
@@ -516,7 +529,7 @@ export default {
 
     handleMarkChatAsRead(chatId) {
       // Find the chat and mark it as read
-      const chat = this.myChats.find(c => c._id === chatId);
+      const chat = this.myChats.find((c) => c._id === chatId);
       if (chat && chat.unRead > 0) {
         this.selectChat(chat);
       }
@@ -524,21 +537,21 @@ export default {
 
     // Method to mark a specific chat as read without selecting it
     async markSpecificChatAsRead(chatId) {
-      const chat = this.myChats.find(c => c._id === chatId);
+      const chat = this.myChats.find((c) => c._id === chatId);
       if (chat && chat.unRead > 0) {
         try {
           await this.$store.dispatch("chat/markChatAsRead", {
             chatId: chat._id,
-            participantId: chat.participants._id
+            participantId: chat.participants._id,
           });
           chat.unRead = 0;
-          
+
           // Update active chat if it's the same
           if (this.activeChat && this.activeChat._id === chatId) {
             this.activeChat.unRead = 0;
           }
         } catch (error) {
-          console.error('Failed to mark specific chat as read:', error);
+          console.error("Failed to mark specific chat as read:", error);
         }
       }
     },
@@ -657,9 +670,7 @@ export default {
     },
 
     afterSendMessage(messageDocument) {
-      console.log('Message received from ChatFooter:', messageDocument);
       this.messages.push(messageDocument);
-      console.log('Messages array after adding new message:', this.messages.length);
       this.scrollToBottom();
     },
 

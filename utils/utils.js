@@ -79,7 +79,13 @@ export const greyColor = "#787878";
 export function groupArrayByDate(array) {
   const grouped = {};
   array.forEach((data) => {
-    const date = formatDate(data.updatedAt);
+    const date = formatDate(
+      data.status === "RESCHEDULED"
+        ? new Date(data.deliveryDate)
+        : data?.status?.includes("DELIVERED")
+        ? new Date(data?.deliveredAt)
+        : new Date(data?.createdAt)
+    );
     if (!grouped[date]) {
       grouped[date] = [];
     }
@@ -597,7 +603,7 @@ export class CustomMarker extends google.maps.OverlayView {
     this.totalspan.style.left = "50%";
     this.totalspan.style.top = "46%";
     this.totalspan.style.transform = "translate(-50%, -130%)";
-    
+
     // Make the marker bigger if there's only one item
     if (this.items.length === 1) {
       this.totalspan.style.width = "32px";
@@ -636,7 +642,6 @@ export class CustomMarker extends google.maps.OverlayView {
     if (this.onClickCallback) {
       this.totalspan.addEventListener("click", (e) => {
         e.stopPropagation();
-        console.log("Center circle clicked with items:", this.items);
         this.onClickCallback(this.items, null); // null indicates center circle click (no specific item)
       });
     }
@@ -679,7 +684,6 @@ export class CustomMarker extends google.maps.OverlayView {
         if (this.onClickCallback) {
           span.addEventListener("click", (e) => {
             e.stopPropagation();
-            console.log("Child circle clicked with item:", item);
             this.onClickCallback(this.items, item._id); // Pass items array and specific item ID
           });
         }
@@ -794,7 +798,6 @@ export class CustomMarker extends google.maps.OverlayView {
         if (this.onClickCallback) {
           span.addEventListener("click", (e) => {
             e.stopPropagation();
-            console.log("Child circle clicked with item:", item);
             this.onClickCallback(this.items, item._id); // Pass items array and specific item ID
           });
         }

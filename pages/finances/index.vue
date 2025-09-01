@@ -296,7 +296,8 @@
 <script>
 import moment from 'moment';
 import { ref } from 'vue';
-import { calculateGrowth, deliveredStatuses, filterByStatuse, formatWeight, groupArrayByDate, growthColor, productName } from '~/utils/utils';
+import { EOrderStatus } from '~/utils/tyeps';
+import { calculateGrowth, deliveredStatuses, filterByStatuse, formatWeight, groupArrayByDate, growthColor, productName, sumByKey } from '~/utils/utils';
 export default {
   components: {
     Timeline2: () => import('~/components/Timeline2.vue')
@@ -371,11 +372,6 @@ export default {
           timeline: []
         },
         totalCollection: {
-          value: 0,
-          growth: "",
-          timeline: []
-        },
-        totalDriverCost: {
           value: 0,
           growth: "",
           timeline: []
@@ -555,12 +551,13 @@ export default {
         const ApexCharts = require('apexcharts');
         try {
           const { data } = await this.$axios.get(
-            `/api/v1/finances?&createdAt[gte]=${this.start}&createdAt[lte]=${this.end}`
+            `/api/v1/finances?createdAt[gte]=${this.start}&createdAt[lte]=${this.end}&deleted=false`
           );
 
           this.orderAllList = data?.data.orderdocs || []
           this.inventoriesAllList = data?.data.Inventorydocs || []
           this.paymentsAllList = data?.data.Paymentdocs || []
+          
           // Filter to show only orders within original selected range
           const originalStart = new Date(this.originalStart);
           const originalEnd = new Date(this.originalEnd);
@@ -568,8 +565,15 @@ export default {
           originalEnd.setHours(23, 59, 59, 999);
 
           this.orderlist = this.orderAllList.filter(order => {
-            const createdAt = new Date(order.createdAt);
-            return createdAt >= originalStart && createdAt <= originalEnd;
+            const conditionDate =
+                order.status === "RESCHEDULED"
+                  ? new Date(order.deliveryDate)
+                  : order.status.includes("DELIVERED")
+                  ? new Date(order.deliveredAt)
+                  : new Date(order.createdAt);
+              return (
+                conditionDate >= originalStart && conditionDate <= originalEnd
+              );
           });
           this.inventorieslist = this.inventoriesAllList.filter(order => {
             const createdAt = new Date(order.createdAt);
@@ -579,18 +583,30 @@ export default {
             const createdAt = new Date(order.createdAt);
             return createdAt >= originalStart && createdAt <= originalEnd;
           });
+          
           // Filter data for the previous same-sized range
           const previousStart = new Date(originalStart);
-          previousStart.setDate(originalStart.getDate() - (originalEnd - originalStart) / (1000 * 60 * 60 * 24));
+          const daysDiff = Math.ceil(
+            (originalEnd.getTime() - originalStart.getTime()) /
+              (1000 * 60 * 60 * 24)
+          );
+          previousStart.setDate(originalStart.getDate() - daysDiff);
 
           const previousEnd = new Date(originalStart);
           previousEnd.setDate(originalStart.getDate() - 1);
           previousStart.setHours(0, 0, 0, 0);
           previousEnd.setHours(23, 59, 59, 999);
+          
           const previousPeriodOrders = this.orderAllList.filter(order => {
-            const createdAt = new Date(order.createdAt);
-
-            return createdAt >= previousStart && createdAt <= previousEnd;
+            const conditionDate =
+                order.status === "RESCHEDULED"
+                  ? new Date(order.deliveryDate)
+                  : order.status.includes("DELIVERED")
+                  ? new Date(order.deliveredAt)
+                  : new Date(order.createdAt);
+              return (
+                conditionDate >= previousStart && conditionDate <= previousEnd
+              );
           });
           const previousPeriodPayments = this.paymentsAllList.filter(order => {
             const createdAt = new Date(order.createdAt);
@@ -602,40 +618,52 @@ export default {
           });
 
           // --- Stats ---  
-          const sumByKey = (key, list) => list.reduce((total, date) => total + (date[key] || 0), 0);
-
           const Inventory = this.inventorieslist;
           const Payments = this.paymentsList;
-          const orders = this.orderlist
-          const Receivable = filterByStatuse(deliveredStatuses, orders);
-          const Collection = filterByStatuse(deliveredStatuses, orders);
+          const orders = this.orderlist;
+
+            // for received amount and unpaid collection
+            const deliveredOrderWithoutCollectionOrders = orders.filter(
+              (order) =>
+                order.status.includes("DELIVERED") && order.orderQuantity > 0
+            );
+
+            const totalReceivedAmount = sumByKey('receivedAmount', deliveredOrderWithoutCollectionOrders);
+            const dateWiseReceivedAmountOrders = groupArrayByDate(
+              deliveredOrderWithoutCollectionOrders.filter(
+                (order) => order.receivedAmount > 0
+              )
+            );
+
+            const totalUnpaidCollection = sumByKey('unpaidCollection', deliveredOrderWithoutCollectionOrders);
+            const dateWiseUnpaidCollectionOrders = groupArrayByDate(
+              deliveredOrderWithoutCollectionOrders.filter(
+                (order) => order.unpaidCollection > 0
+              )
+            );
+
           const DriverCost = this.paymentsList.filter(p => p.tag === 'DRIVER');
           const subscriptionCostList = this.paymentsList.filter(p => p.tag !== 'DRIVER');
-          const totalReceivable = sumByKey('receivedAmount', Receivable);
-          const totalCollection = sumByKey('unpaidCollection', Collection);
           const totalInventoryCost = sumByKey('stockCost', Inventory);
           const totalPaymentCost = sumByKey('amount', Payments);
           const totalDriverCost = sumByKey('amount', DriverCost);
           const purchasedCostValue = sumByKey('stockCost', Inventory);
           const purchasedQuantityValue = sumByKey('addStock', Inventory);
-          const soldCostValue = sumByKey('receivedAmount', Collection);
-          const soldQuantityValue = sumByKey('orderQuantity', Collection);
+          const soldCostValue = sumByKey('receivedAmount', deliveredOrderWithoutCollectionOrders);
+          const soldQuantityValue = sumByKey('orderQuantity', deliveredOrderWithoutCollectionOrders);
           const subscriptionCostValue = sumByKey('amount', subscriptionCostList);
-          // PREVIOUS PERIOD
-          const prevReceivableList = filterByStatuse(deliveredStatuses, previousPeriodOrders);
-          const prevCollectionList = filterByStatuse(deliveredStatuses, previousPeriodOrders);
 
-          const prevReceivable = sumByKey('receivedAmount', prevReceivableList);
-          const prevCollection = sumByKey('unpaidCollection', prevCollectionList);
+          // PREVIOUS PERIOD
+          const prevDeliveredOrderWithoutCollectionOrders = previousPeriodOrders.filter(
+              (order) =>
+                order.status.includes("DELIVERED") && order.orderQuantity > 0
+            );
+          const prevReceivedAmount = sumByKey('receivedAmount', prevDeliveredOrderWithoutCollectionOrders);
+          const prevUnpaidCollection = sumByKey('unpaidCollection', prevDeliveredOrderWithoutCollectionOrders);
           const prevInventoryCost = sumByKey('stockCost', previousPeriodInventories);
           const prevPaymentCost = sumByKey('amount', previousPeriodPayments);
-          const prevDriverCost = previousPeriodPayments
-            .filter(p => p.tag === 'DRIVER')
-            .reduce((sum, p) => sum + (p.amount || 0), 0);
-
-          const prevSubscriptionCost = previousPeriodPayments
-            .filter(p => p.tag !== 'DRIVER')
-            .reduce((sum, p) => sum + (p.amount || 0), 0);
+          const prevDriverCost = sumByKey('amount', previousPeriodPayments.filter(p => p.tag === 'DRIVER'));
+          const prevSubscriptionCost = sumByKey('amount', previousPeriodPayments.filter(p => p.tag !== 'DRIVER'));
 
           const purchasedCostValuePre = sumByKey('stockCost', previousPeriodInventories);
           const purchasedQuantityValuePre = sumByKey('addStock', previousPeriodInventories);
@@ -643,18 +671,16 @@ export default {
           const soldQuantityValuePre = sumByKey('orderQuantity', previousPeriodOrders);
 
           // Revenue / Profit
-          const totalRevenue = totalReceivable;
+          const totalRevenue = totalReceivedAmount;
           const grossProfit = totalRevenue;
           const totalExpenses = totalInventoryCost + totalPaymentCost;
           const netProfit = grossProfit - totalExpenses;
 
-          const prevRevenue = prevReceivable;
+          const prevRevenue = prevReceivedAmount;
           const prevGrossProfit = prevRevenue;
           const prevTotalExpenses = prevInventoryCost + prevPaymentCost;
           const prevNetProfit = prevGrossProfit - prevTotalExpenses;
 
-          const dateWiseReceivable = groupArrayByDate(this.orderlist);
-          const dateWiseCollection = groupArrayByDate(this.orderlist.filter(order => order.unpaidCollection > 0));
           const dateWiseExpenses = groupArrayByDate([...Payments, ...Inventory]);
           const updatedPayments = Payments.map(item => ({
             ...item,
@@ -665,10 +691,11 @@ export default {
           const dateWisedriver = groupArrayByDate(DriverCost);
           const dateWiseSubscription = groupArrayByDate(subscriptionCostList);
           const dateWisePurchased = groupArrayByDate(Inventory);
-          const dateWiseSold = groupArrayByDate(this.orderlist);
-          const dateWiseNetProfit = groupArrayByDate([...this.orderlist, ...Payments, ...Inventory]);
-          const receivableGrowth = calculateGrowth(totalReceivable, prevReceivable);
-          const CollectionGrowth = calculateGrowth(totalCollection, prevCollection);
+          const dateWiseSold = groupArrayByDate(deliveredOrderWithoutCollectionOrders);
+          const dateWiseNetProfit = groupArrayByDate([...deliveredOrderWithoutCollectionOrders, ...Payments, ...Inventory]);
+          
+          const receivableGrowth = calculateGrowth(totalReceivedAmount, prevReceivedAmount);
+          const CollectionGrowth = calculateGrowth(totalUnpaidCollection, prevUnpaidCollection);
           const expensesGrowth = calculateGrowth(totalExpenses, prevTotalExpenses);
           const grossProfitGrowth = calculateGrowth(grossProfit, prevGrossProfit);
           const netProfitGrowth = calculateGrowth(netProfit, prevNetProfit);
@@ -682,15 +709,20 @@ export default {
 
           this.state = {
             totalReceivable: {
-              value: totalReceivable,
+              value: totalReceivedAmount,
               growth: receivableGrowth,
-              timeline: dateWiseReceivable.map((dateWiseOrder) => {
+              timeline: dateWiseReceivedAmountOrders.map((dateWiseOrder) => {
                 return {
-                  first: dateWiseOrder.date, second: `$${dateWiseOrder.orders.reduce((total, order) => total + order.receivedAmount, 0)}`,
-                  details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.client.fullName} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName}`, second: `$${order.receivedAmount}` } })
+                  first: dateWiseOrder.date, 
+                  second: `$${dateWiseOrder.orders.reduce((total, order) => total + (order.receivedAmount || 0), 0)}`,
+                  details: dateWiseOrder.orders.map((order) => { 
+                    return { 
+                      first: `#${order.orderId} - ${order.client.fullName} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName}`, 
+                      second: `$${order.receivedAmount || 0}` 
+                    } 
+                  })
                 }
-              }
-              )
+              })
             },
             totalExpenses: {
               value: totalExpenses,
@@ -712,7 +744,6 @@ export default {
                     };
                   })
                 };
-
               })
             },
             totalPICost: {
@@ -724,18 +755,17 @@ export default {
                   second: `$${dateWiseOrder.orders.reduce((sum, order) => sum + (order.stockCost || 0), 0)} (qty: ${formatWeight(dateWiseOrder.orders.reduce((sum, order) => sum + (order.addStock || 0), 0))})`,
                   details: dateWiseOrder.orders.map((order) => {
                     return {
-                      first: ` ${order.product.name} - at ${moment(order.createdAt).format("hh:mma")} by ${order.creator.fullName} `, second: `$${order.stockCost || 0
-                        } (qty: $${formatWeight(order.addStock || 0)})`
+                      first: ` ${order.product.name} - at ${moment(order.createdAt).format("hh:mma")} by ${order.creator.fullName} `, 
+                      second: `$${order.stockCost || 0} (qty: ${formatWeight(order.addStock || 0)})`
                     }
                   })
                 }
               })
-
             },
             totalGrossProfit: {
               value: grossProfit,
               growth: grossProfitGrowth,
-              timeline: dateWiseReceivable.map((dateWiseOrder) => {
+              timeline: dateWiseReceivedAmountOrders.map((dateWiseOrder) => {
                 return {
                   first: dateWiseOrder.date,
                   second: `$${dateWiseOrder.orders.reduce((sum, order) => {
@@ -744,15 +774,13 @@ export default {
                   }, 0)}`,
                   details: dateWiseOrder.orders.map((order) => {
                     return {
-                      first: ` ${productName(order.product)} - at ${moment(order.createdAt).format("hh:mma")} by ${order.creator.fullName} `, second: `$${order.receivedAmount || 0
-                        }`
+                      first: ` ${productName(order.product)} - at ${moment(order.createdAt).format("hh:mma")} by ${order.creator.fullName} `, 
+                      second: `$${order.receivedAmount || 0}`
                     }
                   })
                 }
               })
-
             },
-
             totalNetProfit: {
               value: netProfit,
               growth: netProfitGrowth,
@@ -771,9 +799,7 @@ export default {
                   })
                 }
               })
-
             },
-
             totalPIQuantity: {
               value: formatWeight(purchasedQuantityValue),
               growth: purchasedQuantityGrowth,
@@ -783,8 +809,8 @@ export default {
                   second: `${formatWeight(dateWiseOrder.orders.reduce((sum, order) => sum + (order.addStock || 0), 0))} (cost: $${dateWiseOrder.orders.reduce((sum, order) => sum + (order.stockCost || 0), 0).toLocaleString()})`,
                   details: dateWiseOrder.orders.map((order) => {
                     return {
-                      first: ` ${order.product.name} - at ${moment(order.createdAt).format("hh:mma")} by ${order.creator.fullName} `, second: `${formatWeight(order.addStock || 0)
-                        }(cost: $${order.stockCost || 0})`
+                      first: ` ${order.product.name} - at ${moment(order.createdAt).format("hh:mma")} by ${order.creator.fullName} `, 
+                      second: `${formatWeight(order.addStock || 0)} (cost: $${order.stockCost || 0})`
                     }
                   })
                 }
@@ -796,76 +822,78 @@ export default {
               timeline: dateWiseSold.map((dateWiseOrder) => {
                 return {
                   first: dateWiseOrder.date,
-                  second: `$${dateWiseOrder.orders.reduce((total, order) => total + order.receivedAmount, 0)} (qty: ${formatWeight(dateWiseOrder.orders.reduce((total, order) => total + order.orderQuantity, 0))
-                    })`,
+                  second: `$${dateWiseOrder.orders.reduce((total, order) => total + (order.receivedAmount || 0), 0)} (qty: ${formatWeight(dateWiseOrder.orders.reduce((total, order) => total + (order.orderQuantity || 0), 0))})`,
                   details: dateWiseOrder.orders.map((order) => {
                     return {
-                      first: `#${order.orderId} - ${order.client.fullName} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName} `, second: `$${order.receivedAmount} (qty: ${formatWeight(order.orderQuantity
-                      )})`
+                      first: `#${order.orderId} - ${order.client.fullName} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName} `, 
+                      second: `$${order.receivedAmount || 0} (qty: ${formatWeight(order.orderQuantity || 0)})`
                     }
                   })
                 }
-              }
-              )
+              })
             },
             totalInvSoldQuantity: {
               value: formatWeight(soldQuantityValue),
               growth: soldQuantityGrowth,
-
-              timeline: dateWiseSold.map((dateWiseOrder) => {
-                return {
-                  first: dateWiseOrder.date, second: `${formatWeight(dateWiseOrder.orders.reduce((total, order) => total + order.orderQuantity, 0))} (cost: $${dateWiseOrder.orders.reduce((total, order) => total + order.receivedAmount, 0)})`,
-                  details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.client.fullName} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName} `, second: `${formatWeight(order.orderQuantity)} (cost: $${order.receivedAmount})` } })
-                }
-              }
-              )
-            },
-            totalCollection: {
-              value: totalCollection,
-              growth: CollectionGrowth,
-              timeline: dateWiseCollection.map((dateWiseOrder) => {
-                return {
-                  first: dateWiseOrder.date,
-                  second: `$${dateWiseOrder.orders.reduce((total, order) => total + order.unpaidCollection, 0)} `,
-                  details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.client.fullName} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName} `, second: `$${order.unpaidCollection} ` } })
+              timeline: dateWiseSold.map((dateWiseOrder) => { 
+                return { 
+                  first: dateWiseOrder.date, 
+                  second: `${formatWeight(dateWiseOrder.orders.reduce((total, order) => total + (order.orderQuantity || 0), 0))} (cost: $${dateWiseOrder.orders.reduce((total, order) => total + (order.receivedAmount || 0), 0)})`,
+                  details: dateWiseOrder.orders.map((order) => { 
+                    return { 
+                      first: `#${order.orderId} - ${order.client.fullName} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName} `, 
+                      second: `${formatWeight(order.orderQuantity || 0)} (cost: $${order.receivedAmount || 0})` 
+                    } 
+                  }) 
                 }
               })
-
+            },
+            totalCollection: {
+              value: totalUnpaidCollection,
+              growth: CollectionGrowth,
+              timeline: dateWiseUnpaidCollectionOrders.map((dateWiseOrder) => {
+                return {
+                  first: dateWiseOrder.date,
+                  second: `$${dateWiseOrder.orders.reduce((total, order) => total + (order.unpaidCollection || 0), 0)} `,
+                  details: dateWiseOrder.orders.map((order) => { 
+                    return { 
+                      first: `#${order.orderId} - ${order.client.fullName} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName} `, 
+                      second: `$${order.unpaidCollection || 0} ` 
+                    } 
+                  })
+                }
+              })
             },
             totalDriverCost: {
               value: totalDriverCost,
               growth: driverCostGrowth,
               timeline: dateWisedriver.map((dateWiseOrder) => {
                 return {
-                  first: dateWiseOrder.date, // e.g., "12 Dec 2023"
+                  first: dateWiseOrder.date,
                   second: `$${dateWiseOrder.orders.reduce((total, order) => total + (order?.amount || 0), 0)} `,
                   details: dateWiseOrder.orders.map((order) => ({
                     first: `${order?.customer?.fullName} - ${order.customer.totalHours}hrs paid by ${order.creator?.role || 'N/A'} at ${moment(order.createdAt).format("hh:mma")} `,
                     second: `$${order.amount} `
                   }))
                 };
-              }
-
-              )
+              })
             },
             totalSubscriptionCost: {
               value: subscriptionCostValue,
               growth: subscriptionCostGrowth,
               timeline: dateWiseSubscription.map((dateWiseOrder) => {
                 return {
-                  first: dateWiseOrder.date, // e.g., "12 Dec 2023"
+                  first: dateWiseOrder.date,
                   second: `$${dateWiseOrder.orders.reduce((total, order) => total + (order?.amount || 0), 0)} `,
                   details: dateWiseOrder.orders.map((order) => ({
                     first: `${order.tag} paid by ${order.creator?.role || 'N/A'} at ${moment(order.createdAt).format("hh:mma")} `,
                     second: `$${order.amount} `
                   }))
                 };
-              }
-
-              )
+              })
             },
-
           }
+          
           function getDatesBetween(startDate, endDate) {
             const dates = []
             let current = moment(startDate).startOf('day')
@@ -877,13 +905,14 @@ export default {
             }
             return dates
           }
+          
           function getChartSeriesData(dates, dataList, key) {
             const dataMap = []
             dataList.forEach(entry => {
               const dateStr = moment(entry.date, 'DD MMM YYYY').format('DD')
               let totalAmount = 0
               entry.orders.forEach(order => {
-                totalAmount += order[key]
+                totalAmount += order[key] || 0
               })
               dataMap[dateStr] = (dataMap[dateStr] || 0) + totalAmount
             })
@@ -891,12 +920,13 @@ export default {
             const chartData = dates.map(date => dataMap[date] || 0)
             return chartData
           }
+          
           const categories = getDatesBetween(this.originalStart, this.originalEnd)
 
-          const dateWiseReceivableChart = getChartSeriesData(categories, dateWiseReceivable, "receivedAmount")
-          const dateWiseGrossProfitChart = getChartSeriesData(categories, dateWiseReceivable, "receivedAmount")
+          const dateWiseReceivableChart = getChartSeriesData(categories, dateWiseReceivedAmountOrders, "receivedAmount")
+          const dateWiseGrossProfitChart = getChartSeriesData(categories, dateWiseReceivedAmountOrders, "receivedAmount")
           const dateWiseNetProfitChart = getChartSeriesData(categories, dateWiseNetProfit, "receivedAmount")
-          const dateWiseCollectionChart = getChartSeriesData(categories, dateWiseCollection, "unpaidCollection")
+          const dateWiseCollectionChart = getChartSeriesData(categories, dateWiseUnpaidCollectionOrders, "unpaidCollection")
           const dateWisedriverChart = getChartSeriesData(categories, dateWisedriver, "amount")
           const dateWiseSubscriptionChart = getChartSeriesData(categories, dateWiseSubscription, "amount")
           const dateWisepurchasedCostChart = getChartSeriesData(categories, dateWisePurchased, "stockCost")
@@ -905,7 +935,6 @@ export default {
           const dateWisesoldQuantityChart = getChartSeriesData(categories, dateWiseSold, "orderQuantity")
 
           const dateWiseExpensesChart = getChartSeriesData(categories, dateWiseTotalExpenses, "stockCost")
-
 
           this.financechart1options.xaxis.categories = categories
           this.financechart1options.series = [
@@ -933,10 +962,6 @@ export default {
               name: 'Driver Cost',
               data: dateWisedriverChart,
             },
-            // {
-            //   name: 'Dispatcher Cost',
-            //   data: "",
-            // },
             {
               name: 'Subscription Cost',
               data: dateWiseSubscriptionChart,
@@ -957,10 +982,7 @@ export default {
               name: 'Inventory Sold Quantity',
               data: dateWisesoldQuantityChart,
             },
-
           ]
-          // this.financechart1options.series = this.financechart1options.series;
-          // this.financechart1options.xaxis.categories = this.financechart1options.xaxis.categories;
 
           this.financechart1 = new ApexCharts(
             document.querySelector('#financechart1'),

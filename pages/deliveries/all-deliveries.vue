@@ -129,7 +129,7 @@ LazyHydrate
               :loading="loading"
               item-key="_id"
               @page-count="pageCount = $event"
-              :item-class="(item) => shouldBlinkRow(item) ? 'blink-row' : ''"
+              :item-class="(item) => (shouldBlinkRow(item) ? 'blink-row' : '')"
             >
               <template #[`item.status`]="{ item }">
                 <span
@@ -172,7 +172,9 @@ LazyHydrate
                       : "To be calculate"
                   }}
                   <p v-if="item.status.includes('PROGRESS')">
-                    {{ calculateLateTime(item.remainingMinutes) + " remaining" }}
+                    {{
+                      calculateLateTime(item.remainingMinutes) + " remaining"
+                    }}
                   </p>
                 </div>
               </template>
@@ -640,9 +642,8 @@ export default {
       });
     },
     shouldBlinkRow(item) {
-      console.log('Checking blink for item:', item.orderId, 'Status:', item.status, 'Remaining minutes:', item.remainingMinutes);
-      const shouldBlink = item.status.includes('PROGRESS') && item.remainingMinutes < 7;
-      console.log('Should blink:', shouldBlink);
+      const shouldBlink =
+        item.status.includes("PROGRESS") && item.remainingMinutes < 7;
       return shouldBlink;
     },
   },
@@ -699,24 +700,24 @@ export default {
 
 /* Blinking animation for urgent orders */
 @keyframes blink {
-  0% { 
-    background-color: #27ca0f !important; 
+  0% {
+    background-color: #27ca0f !important;
     box-shadow: none;
   }
-  25% { 
+  25% {
     background-color: #3b1f8a !important;
     box-shadow: 0 0 10px rgb(196, 196, 196);
   }
-  50% { 
-    background-color: #441b1b !important; 
+  50% {
+    background-color: #441b1b !important;
     box-shadow: 0 0 10px rgb(93, 93, 93);
   }
-  75% { 
+  75% {
     background-color: #3b1f8a !important;
     box-shadow: 0 0 10px rgb(161, 161, 161);
   }
-  100% { 
-    background-color: #27ca0f !important; 
+  100% {
+    background-color: #27ca0f !important;
     box-shadow: none;
   }
 }

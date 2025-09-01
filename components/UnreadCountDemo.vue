@@ -75,7 +75,6 @@ export default {
   methods: {
     requestTotalUnreadCount() {
       if (this.$root.socket && this.$root.socket.isEnabled) {
-        console.log('Requesting total unread count...');
         this.$root.socket.emit('unread_count');
       } else {
         console.warn('Socket not connected');
@@ -85,7 +84,6 @@ export default {
     requestChatUnreadCount() {
       if (this.$root.socket && this.$root.socket.isEnabled) {
         const chatId = this.demoChats[0].id;
-        console.log(`Requesting unread count for chat: ${chatId}`);
         this.$root.socket.emit('chat_unread_count', JSON.stringify({ chatId }));
       } else {
         console.warn('Socket not connected');
@@ -94,7 +92,6 @@ export default {
     
     markAllAsRead() {
       this.$store.dispatch('chat/markAllAsRead');
-      console.log('Marked all chats as read');
     }
   }
 };
