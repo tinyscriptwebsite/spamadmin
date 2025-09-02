@@ -16,6 +16,12 @@ export const _APP_NAME = "SPAM FOLDER";
 
 export const googleAPIKey = "AIzaSyCgKObxgKUQL5c2r9397eiTglA1UMCCzZ8";
 
+// Mapbox configuration
+export const mapboxAccessToken =
+  "pk.eyJ1IjoibWV0YXZlcnNlZGV2ZWxvcG1lbnQiLCJhIjoiY21mMjVuMGZwMXBxMTJqcTRod2ZubDdpZyJ9.4vNoG-paKEhc2p8ew4FkwQ" ||
+  "pk.your_actual_token_here";
+export const mapboxStyle = "mapbox://styles/mapbox/streets-v12"; // Default style, can be customized
+
 export const server =
   APP_ENV === "dev"
     ? { port: 4555 }

@@ -55,6 +55,16 @@ export default {
       { rel: "shortcut icon", href: "/images/favicon.png" },
       { rel: "preconnect", href: _WEBSITE_ADDRESS },
       { rel: "dns-prefetch", href: _WEBSITE_ADDRESS },
+      // Mapbox CSS
+      {
+        rel: "stylesheet",
+        href: "https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.css",
+      },
+      // Mapbox Geocoder CSS
+      {
+        rel: "stylesheet",
+        href: "https://api.mapbox.com/mapbox-gl-js/plugins/mapbox-gl-geocoder/v5.0.0/mapbox-gl-geocoder.css",
+      },
     ],
     script: [
       {
@@ -74,6 +84,18 @@ export default {
         type: "text/javascript",
         defer: true,
       },
+      // Mapbox GL JS from CDN
+      {
+        src: "https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.js",
+        type: "text/javascript",
+        defer: true,
+      },
+      // Mapbox Geocoder from CDN
+      {
+        src: "https://api.mapbox.com/mapbox-gl-js/plugins/mapbox-gl-geocoder/v5.0.0/mapbox-gl-geocoder.min.js",
+        type: "text/javascript",
+        defer: true,
+      },
     ],
   },
   // Global CSS: https://go.nuxtjs.dev/config-css
@@ -84,6 +106,7 @@ export default {
     "~/plugins/time-ago",
     "~/plugins/main",
     "~/plugins/google-maps.js",
+    "~/plugins/mapbox.js",
     "~/plugins/lodash.js",
   ],
   css: [
@@ -91,6 +114,7 @@ export default {
     "~/assets/css/page.css",
     "~/assets/css/bootstrap.min.css",
     "~/assets/css/style.css",
+    "~/assets/css/mapbox.css",
   ],
   // Auto import components: https://go.nuxtjs.dev/config-components
   components: {

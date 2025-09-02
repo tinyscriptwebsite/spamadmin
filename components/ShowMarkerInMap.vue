@@ -49,20 +49,18 @@ export default {
       dialog: false,
       map: null,
       mapId: null,
-      directionsService: null,
-      directionsRenderer: null,
       markers: [],
       polylines: [],
       routeOnMap: new Map(),
       historyRouteOptions: {
-        strokeColor: '#4CAF50',
-        strokeOpacity: 0.7,
-        strokeWeight: 5,
+        color: '#4CAF50',
+        opacity: 0.7,
+        width: 5,
         zIndex: 1,
       },
       activeRouteOptions: {
-        strokeOpacity: 0.8,
-        strokeWeight: 5,
+        opacity: 0.8,
+        width: 5,
         zIndex: 2,
       },
     };
@@ -87,87 +85,98 @@ export default {
         return;
       }
 
-      this.map = new google.maps.Map(mapElement, {
+      // Initialize Mapbox map using the plugin
+      this.map = this.$mapbox.utils.createMap(this.mapId, {
         zoom: 17,
-        center: { lat: 43.6532, lng: -79.3832 }, // Default center (example)
+        center: [-79.3832, 43.6532], // Default center (example) - Mapbox uses [lng, lat]
       });
-      // Initialize Directions service and renderer
-      this.directionsService = new google.maps.DirectionsService();
-              this.directionsRenderer = new google.maps.DirectionsRenderer({
-          suppressMarkers: true, // We'll add our own markers
-          polylineOptions: {
-            strokeColor: "#4285F4",
-            strokeWeight: this.activeRouteOptions.strokeWeight,
-            strokeOpacity: this.activeRouteOptions.strokeOpacity,
-            zIndex: this.activeRouteOptions.zIndex,
-          },
-        });
-      this.directionsRenderer.setMap(this.map);
 
-      const bounds = new google.maps.LatLngBounds();
+      // Wait for map to load before adding elements
+      this.map.on('load', () => {
+        this.addMarkersAndRoutes();
+      });
+    },
+
+    addMarkersAndRoutes() {
+      const bounds = new this.$mapbox.gl.LngLatBounds();
 
       // Add destination markers
       this.locations.forEach((location) => {
-        const marker = new google.maps.Marker({
-          position: { lat: location.lat, lng: location.lng },
-          map: this.map,
-          title: location.name,
-          icon: `/images/${location.icon || "dispatcher-icon-1.png"}`,
-        });
+        // Create custom marker element
+        const markerEl = document.createElement('div');
+        markerEl.className = 'custom-marker';
+        markerEl.style.backgroundImage = `url(/images/${location.icon || "dispatcher-icon-1.png"})`;
+        markerEl.style.width = '32px';
+        markerEl.style.height = '32px';
+        markerEl.style.backgroundSize = 'contain';
+        markerEl.style.backgroundRepeat = 'no-repeat';
+        markerEl.style.cursor = 'pointer';
+
+        // Create and add marker using the plugin
+        const marker = this.$mapbox.utils.createMarker({ element: markerEl })
+          .setLngLat([location.lng, location.lat])
+          .setPopup(this.$mapbox.utils.createPopup().setHTML(`<h3>${location.name}</h3>`))
+          .addTo(this.map);
+        
         this.markers.push(marker);
-        bounds.extend({ lat: location.lat, lng: location.lng });
+        bounds.extend([location.lng, location.lat]);
       });
 
-              // Add driver location markers if available
-        if (this.driverLocation && this.driverLocation.length > 0) {
-          if (this.driverLocation.length > 1) {
-            // Show driver location history (multiple points) with polyline and origin marker only
-            this.drawDriverHistoryRoute();
-            
-            // Add only the origin marker (first point)
-            const originMarker = new google.maps.Marker({
-              position: {
-                lat: this.driverLocation[0].lat,
-                lng: this.driverLocation[0].lng,
-              },
-              map: this.map,
-              title: "Driver Origin",
-              icon: "/images/driver-online.png",
-            });
-            this.markers.push(originMarker);
-            
-            // Add bounds for all polyline points
-            this.driverLocation.forEach((driverLoc) => {
-              bounds.extend({
-                lat: driverLoc.lat,
-                lng: driverLoc.lng,
-              });
-            });
-          } else {
-            // Show single driver location with route to destination
-            const driverMarker = new google.maps.Marker({
-              position: {
-                lat: this.driverLocation[0].lat,
-                lng: this.driverLocation[0].lng,
-              },
-              map: this.map,
-              title: "Driver Location",
-              icon: "/images/driver-online.png",
-            });
-            this.markers.push(driverMarker);
-            bounds.extend({
-              lat: this.driverLocation[0].lat,
-              lng: this.driverLocation[0].lng,
-            });
+      // Add driver location markers if available
+      if (this.driverLocation && this.driverLocation.length > 0) {
+        if (this.driverLocation.length > 1) {
+          // Show driver location history (multiple points) with polyline and origin marker only
+          this.drawDriverHistoryRoute();
+          
+          // Add only the origin marker (first point)
+          const driverMarkerEl = document.createElement('div');
+          driverMarkerEl.className = 'custom-marker';
+          driverMarkerEl.style.backgroundImage = 'url(/images/driver-online.png)';
+          driverMarkerEl.style.width = '32px';
+          driverMarkerEl.style.height = '32px';
+          driverMarkerEl.style.backgroundSize = 'contain';
+          driverMarkerEl.style.backgroundRepeat = 'no-repeat';
+          driverMarkerEl.style.cursor = 'pointer';
 
-            // Calculate route between driver and first destination
-            if (this.locations.length > 0) {
-              this.calculateRoute();
-            }
+          const originMarker = this.$mapbox.utils.createMarker({ element: driverMarkerEl })
+            .setLngLat([this.driverLocation[0].lng, this.driverLocation[0].lat])
+            .setPopup(this.$mapbox.utils.createPopup().setHTML('<h3>Driver Origin</h3>'))
+            .addTo(this.map);
+          
+          this.markers.push(originMarker);
+          
+          // Add bounds for all polyline points
+          this.driverLocation.forEach((driverLoc) => {
+            bounds.extend([driverLoc.lng, driverLoc.lat]);
+          });
+        } else {
+          // Show single driver location with route to destination
+          const driverMarkerEl = document.createElement('div');
+          driverMarkerEl.className = 'custom-marker';
+          driverMarkerEl.style.backgroundImage = 'url(/images/driver-online.png)';
+          driverMarkerEl.style.width = '32px';
+          driverMarkerEl.style.height = '32px';
+          driverMarkerEl.style.backgroundSize = 'contain';
+          driverMarkerEl.style.backgroundRepeat = 'no-repeat';
+          driverMarkerEl.style.cursor = 'pointer';
+
+          const driverMarker = this.$mapbox.utils.createMarker({ element: driverMarkerEl })
+            .setLngLat([this.driverLocation[0].lng, this.driverLocation[0].lat])
+            .setPopup(this.$mapbox.utils.createPopup().setHTML('<h3>Driver Location</h3>'))
+            .addTo(this.map);
+          
+          this.markers.push(driverMarker);
+          bounds.extend([this.driverLocation[0].lng, this.driverLocation[0].lat]);
+
+          // Calculate route between driver and first destination
+          if (this.locations.length > 0) {
+            this.calculateRoute();
           }
         }
+      }
 
-      this.map.fitBounds(bounds);
+      // Fit bounds with padding (no animation)
+      this.map.fitBounds(bounds, { padding: 50, duration: 0 });
     },
 
     calculateRoute() {
@@ -179,41 +188,38 @@ export default {
         return;
       }
 
-      const origin = new google.maps.LatLng(
-        this.driverLocation[0].lat,
-        this.driverLocation[0].lng
-      );
-      const destination = new google.maps.LatLng(
-        this.locations[0].lat,
-        this.locations[0].lng
-      );
+      const origin = [this.driverLocation[0].lng, this.driverLocation[0].lat];
+      const destination = [this.locations[0].lng, this.locations[0].lat];
 
-      const request = {
-        origin: origin,
-        destination: destination,
-        travelMode: google.maps.TravelMode.DRIVING,
-        optimizeWaypoints: false,
-      };
+      // Use Mapbox plugin directions utility
+      this.$mapbox.utils.getDirections(origin, destination, 'driving')
+        .then(route => {
+          if (route) {
+            // Create route line using the plugin utility
+            const routeLine = this.$mapbox.utils.createRouteLine(this.map, route, {
+              paint: {
+                'line-color': '#4285F4',
+                'line-width': this.activeRouteOptions.width,
+                'line-opacity': this.activeRouteOptions.opacity
+              }
+            });
 
-      this.directionsService.route(request, (result, status) => {
-        if (status === "OK") {
-          this.directionsRenderer.setDirections(result);
+            // Update bounds to include the route
+            const bounds = new this.$mapbox.gl.LngLatBounds();
+            bounds.extend(origin);
+            bounds.extend(destination);
+            
+            // Extend bounds with route coordinates
+            route.geometry.coordinates.forEach(coord => {
+              bounds.extend(coord);
+            });
 
-          // Update bounds to include the route
-          const bounds = new google.maps.LatLngBounds();
-          bounds.extend(origin);
-          bounds.extend(destination);
-
-          // Extend bounds to include all route points
-          result.routes[0].overview_path.forEach((point) => {
-            bounds.extend(point);
-          });
-
-          this.map.fitBounds(bounds);
-        } else {
-          console.error("Directions request failed due to " + status);
-        }
-      });
+            this.map.fitBounds(bounds, { padding: 50, duration: 0 });
+          }
+        })
+        .catch(error => {
+          console.error('Directions request failed:', error);
+        });
     },
 
     drawDriverHistoryRoute() {
@@ -221,23 +227,38 @@ export default {
 
       // Simplify the path to remove duplicate points
       const simplifiedPath = this.simplifyPath(this.driverLocation);
-      const coordinates = simplifiedPath.map((p) => ({
-        lat: p.lat,
-        lng: p.lng,
-      }));
+      const coordinates = simplifiedPath.map((p) => [p.lng, p.lat]);
 
-      // Draw the historical path
-      const routePath = new google.maps.Polyline({
-        path: coordinates,
-        geodesic: true,
-        strokeColor: this.historyRouteOptions.strokeColor,
-        strokeOpacity: this.historyRouteOptions.strokeOpacity,
-        strokeWeight: this.historyRouteOptions.strokeWeight,
-        zIndex: this.historyRouteOptions.zIndex,
+      // Add source for driver history route
+      this.map.addSource('driver-history', {
+        type: 'geojson',
+        data: {
+          type: 'Feature',
+          properties: {},
+          geometry: {
+            type: 'LineString',
+            coordinates: coordinates
+          }
+        }
       });
 
-      routePath.setMap(this.map);
-      this.routeOnMap.set('driver-history-path', routePath);
+      // Add layer for driver history route
+      this.map.addLayer({
+        id: 'driver-history',
+        type: 'line',
+        source: 'driver-history',
+        layout: {
+          'line-join': 'round',
+          'line-cap': 'round'
+        },
+        paint: {
+          'line-color': this.historyRouteOptions.color,
+          'line-width': this.historyRouteOptions.width,
+          'line-opacity': this.historyRouteOptions.opacity
+        }
+      });
+
+      this.routeOnMap.set('driver-history-path', 'driver-history');
     },
 
     simplifyPath(points) {
@@ -264,26 +285,36 @@ export default {
 
     clearMarkers() {
       this.markers.forEach((marker) => {
-        marker.setMap(null);
+        marker.remove();
       });
       this.markers = [];
       
-      // Clear polylines from routeOnMap
-      this.routeOnMap.forEach((item) => {
-        if (item.setMap) {
-          item.setMap(null);
+      // Clear routes from map
+      this.routeOnMap.forEach((routeId) => {
+        if (this.map.getLayer(routeId)) {
+          this.map.removeLayer(routeId);
+        }
+        if (this.map.getSource(routeId)) {
+          this.map.removeSource(routeId);
         }
       });
       this.routeOnMap.clear();
       
-      if (this.directionsRenderer) {
-        this.directionsRenderer.setDirections({ routes: [] });
+      // Remove route layer if it exists
+      if (this.map.getLayer('route')) {
+        this.map.removeLayer('route');
+      }
+      if (this.map.getSource('route')) {
+        this.map.removeSource('route');
       }
     },
   },
 
   beforeDestroy() {
     this.clearMarkers();
+    if (this.map) {
+      this.map.remove();
+    }
   },
 };
 </script>
@@ -294,5 +325,11 @@ export default {
   width: 100%;
   border-radius: 8px;
   overflow: hidden;
+}
+
+.custom-marker {
+  background-size: contain;
+  background-repeat: no-repeat;
+  cursor: pointer;
 }
 </style>
