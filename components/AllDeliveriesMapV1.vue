@@ -1,4 +1,4 @@
-<template>
+<!-- <template>
   <div class="col-12 mb-4">
     <div v-if="mapLoading">
       <v-progress-linear
@@ -32,7 +32,6 @@
           @refresh-data="handleRefreshData"
         />
         <div class="map-holder-1-info-holder-2">
-          <!-- Center Icon Button -->
           <v-btn
             v-if="map"
             icon
@@ -64,42 +63,13 @@
             :keys="{ idKey: 'id', firstKey: 'fullName', secondKey: 'phone' }"
             @select="zoomToDriver"
           />
-          <!-- <search-address-on-map v-if="geocoder" :geocoder="geocoder" @update="afterSearchAddress" /> -->
           <v-card
             class="d-flex white align-start justify-center flex-column pa-1 rounded-xl pt-2 mb-1"
             outlined
             flat
             max-width="200"
           >
-            <!-- <div class="d-flex align-center justify-center">
-              <v-select v-model="updateMarkerEachTime" :items="[
-                {
-                  title: 'Live',
-                  value: 3 * 1000,
-                },
-                {
-                  title: 'Normal',
-                  value: 5 * 1000,
-                },
-                {
-                  title: '1 minute',
-                  value: 60 * 1000,
-                },
-                {
-                  title: 'cool polling',
-                  value: 2 * 60 * 1000,
-                },
-              ]" :menu-props="{
-                nudgeBottom: 50 + 'px',
-                zIndex: 999,
-                rounded: 'xl',
-              }" item-text="title" item-value="value" outlined label="Update Map Timer" class="rounded-xl mt-2" dense
-                hide-details />
-              <v-btn icon outlined class="mx-1 my-0 py-0 rounded-xl" large @click="interrupt">
-                <v-icon v-if="!getInterval">{{ mdiPlay }}</v-icon>
-                <v-icon color="success" v-else>{{ mdiStop }}</v-icon>
-              </v-btn> 
-            </div> -->
+           
             <v-checkbox
               v-model="enableDirections"
               hide-details
@@ -276,7 +246,6 @@
             </tr>
           </tbody>
         </v-simple-table>
-        <!-- Accordion End -->
       </v-card>
     </v-dialog>
   </div>
@@ -4529,4 +4498,4 @@ export default {
   width: 40px !important;
   height: 40px !important;
 }
-</style>
+</style> -->

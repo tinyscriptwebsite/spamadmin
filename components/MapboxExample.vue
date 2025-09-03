@@ -2,27 +2,34 @@
   <div class="mapbox-example">
     <div class="map-controls">
       <button @click="addMarker" class="btn btn-primary">Add Marker</button>
-      <button @click="clearMarkers" class="btn btn-secondary">Clear Markers</button>
-      <button @click="getCurrentLocation" class="btn btn-success">Get My Location</button>
+      <button @click="clearMarkers" class="btn btn-secondary">
+        Clear Markers
+      </button>
+      <button @click="getCurrentLocation" class="btn btn-success">
+        Get My Location
+      </button>
     </div>
-    
+
     <div id="mapbox-example-map" class="mapbox-container">
       <div v-if="isLoading" class="mapbox-loading">
         <p>Loading Mapbox...</p>
       </div>
     </div>
-    
+
     <div class="map-info">
       <p><strong>Click on the map</strong> to add markers</p>
       <p><strong>Search</strong> for locations using the search box</p>
-      <p v-if="lastClicked">Last clicked: {{ lastClicked.lat.toFixed(4) }}, {{ lastClicked.lng.toFixed(4) }}</p>
+      <p v-if="lastClicked">
+        Last clicked: {{ lastClicked.lat.toFixed(4) }},
+        {{ lastClicked.lng.toFixed(4) }}
+      </p>
     </div>
   </div>
 </template>
 
 <script>
 export default {
-  name: 'MapboxExample',
+  name: "MapboxExample",
   data() {
     return {
       map: null,
@@ -30,8 +37,8 @@ export default {
       lastClicked: null,
       geocoder: null,
       isLoading: true,
-      initTimeout: null
-    }
+      initTimeout: null,
+    };
   },
   mounted() {
     this.waitForMapbox();
@@ -53,103 +60,101 @@ export default {
         if (!this.initTimeout) {
           this.initTimeout = setTimeout(() => {
             this.isLoading = false;
-            console.error('Mapbox failed to load after 10 seconds');
+            console.error("Mapbox failed to load after 10 seconds");
           }, 10000);
         }
-        
+
         setTimeout(() => {
           this.waitForMapbox();
         }, 100);
       }
     },
-    
+
     initMap() {
       // Create map using the plugin utility
-      this.map = this.$mapbox.utils.createMap('mapbox-example-map', {
+      this.map = this.$mapbox.utils.createMap("mapbox-example-map", {
         center: [-74.5, 40], // [longitude, latitude] - New York area
         zoom: 9,
-        style: this.$mapbox.defaultStyle
+        style: this.$mapbox.defaultStyle,
       });
 
       // Add navigation controls
-      this.map.addControl(new this.$mapbox.gl.NavigationControl(), 'top-right');
-      
+      this.map.addControl(new this.$mapbox.gl.NavigationControl(), "top-right");
+
       // Add fullscreen control
-      this.map.addControl(new this.$mapbox.gl.FullscreenControl(), 'top-right');
-      
+      this.map.addControl(new this.$mapbox.gl.FullscreenControl(), "top-right");
+
       // Add scale control
-      this.map.addControl(new this.$mapbox.gl.ScaleControl(), 'bottom-left');
+      this.map.addControl(new this.$mapbox.gl.ScaleControl(), "bottom-left");
 
       // Add geocoder (with fallback if not available)
       this.geocoder = this.$mapbox.utils.createGeocoder({
-        placeholder: 'Search for a location...',
-        countries: 'us,ca,gb,au'
+        placeholder: "Search for a location...",
+        countries: "us,ca,gb,au",
       });
-      
+
       if (this.geocoder) {
-        this.map.addControl(this.geocoder, 'top-left');
-        
+        this.map.addControl(this.geocoder, "top-left");
+
         // Handle geocoder results
-        this.geocoder.on('result', (e) => {
+        this.geocoder.on("result", (e) => {
           this.handleGeocoderResult(e);
         });
       } else {
-        console.warn('Geocoder not available, search functionality disabled');
+        console.warn("Geocoder not available, search functionality disabled");
       }
 
       // Handle map clicks
-      this.map.on('click', (event) => {
+      this.map.on("click", (event) => {
         this.handleMapClick(event);
       });
 
       // Handle map load
-      this.map.on('load', () => {
-        console.log('Map loaded successfully');
+      this.map.on("load", () => {
         this.isLoading = false;
       });
 
       // Handle map errors
-      this.map.on('error', (error) => {
-        console.error('Map error:', error);
+      this.map.on("error", (error) => {
+        console.error("Map error:", error);
       });
     },
 
     handleMapClick(event) {
       const { lng, lat } = event.lngLat;
       this.lastClicked = { lng, lat };
-      
+
       // Add marker at clicked location
       this.addMarkerAtLocation(lng, lat);
     },
 
     handleGeocoderResult(event) {
       if (!this.geocoder) {
-        console.warn('Geocoder not available');
+        console.warn("Geocoder not available");
         return;
       }
-      
+
       const result = event.result;
-      console.log('Selected location:', result);
-      
+
       // Clear previous markers
       this.clearMarkers();
-      
+
       // Add marker at selected location
       const [lng, lat] = result.center;
       this.addMarkerAtLocation(lng, lat);
-      
+
       // Fly to the location
       this.map.flyTo({
         center: [lng, lat],
         zoom: 15,
-        duration: 2000
+        duration: 2000,
       });
     },
 
     addMarkerAtLocation(lng, lat) {
       // Create a custom marker element
-      const markerElement = document.createElement('div');
-      markerElement.className = 'custom-marker';
+      const markerElement = document.createElement("div");
+      markerElement.className = "custom-marker";
       markerElement.innerHTML = `
         <div class="marker-pin">
           <div class="marker-pulse"></div>
@@ -157,13 +162,13 @@ export default {
       `;
 
       // Create and add marker
-      const marker = this.$mapbox.utils.createMarker({
-        element: markerElement
-      })
-      .setLngLat([lng, lat])
-      .setPopup(
-        new this.$mapbox.gl.Popup({ offset: 25 })
-          .setHTML(`
+      const marker = this.$mapbox.utils
+        .createMarker({
+          element: markerElement,
+        })
+        .setLngLat([lng, lat])
+        .setPopup(
+          new this.$mapbox.gl.Popup({ offset: 25 }).setHTML(`
             <div class="marker-popup">
               <h6>Location</h6>
               <p>Latitude: ${lat.toFixed(6)}</p>
@@ -171,8 +176,8 @@ export default {
               <button onclick="this.closest('.mapboxgl-popup').remove()" class="btn btn-sm btn-outline-secondary">Close</button>
             </div>
           `)
-      )
-      .addTo(this.map);
+        )
+        .addTo(this.map);
 
       this.markers.push(marker);
     },
@@ -182,12 +187,12 @@ export default {
       const center = this.map.getCenter();
       const randomLng = center.lng + (Math.random() - 0.5) * 0.1;
       const randomLat = center.lat + (Math.random() - 0.5) * 0.1;
-      
+
       this.addMarkerAtLocation(randomLng, randomLat);
     },
 
     clearMarkers() {
-      this.markers.forEach(marker => marker.remove());
+      this.markers.forEach((marker) => marker.remove());
       this.markers = [];
     },
 
@@ -198,41 +203,42 @@ export default {
             navigator.geolocation.getCurrentPosition(resolve, reject, {
               enableHighAccuracy: true,
               timeout: 10000,
-              maximumAge: 60000
+              maximumAge: 60000,
             });
           });
 
           const { longitude, latitude } = position.coords;
-          
+
           // Clear previous markers
           this.clearMarkers();
-          
+
           // Add marker at current location
           this.addMarkerAtLocation(longitude, latitude);
-          
+
           // Fly to current location
           this.map.flyTo({
             center: [longitude, latitude],
             zoom: 15,
-            duration: 2000
+            duration: 2000,
           });
 
           // Get address for current location
-          const address = await this.$mapbox.utils.reverseGeocode(longitude, latitude);
-          if (address) {
-            console.log('Current location address:', address.place_name);
-          }
-
+          const address = await this.$mapbox.utils.reverseGeocode(
+            longitude,
+            latitude
+          );
         } catch (error) {
-          console.error('Error getting location:', error);
-          alert('Unable to get your current location. Please check your browser permissions.');
+          console.error("Error getting location:", error);
+          alert(
+            "Unable to get your current location. Please check your browser permissions."
+          );
         }
       } else {
-        alert('Geolocation is not supported by this browser.');
+        alert("Geolocation is not supported by this browser.");
       }
-    }
-  }
-}
+    },
+  },
+};
 </script>
 
 <style scoped>
@@ -262,7 +268,7 @@ export default {
 }
 
 .btn-primary {
-  background-color: #0066FF;
+  background-color: #0066ff;
   color: white;
 }
 
@@ -329,7 +335,7 @@ export default {
 }
 
 .marker-pin::after {
-  content: '';
+  content: "";
   width: 24px;
   height: 24px;
   margin: 3px 0 0 3px;
@@ -417,11 +423,11 @@ export default {
   .map-controls {
     flex-direction: column;
   }
-  
+
   .map-controls .btn {
     width: 100%;
   }
-  
+
   .mapbox-container {
     margin: 10px;
     min-height: 400px;

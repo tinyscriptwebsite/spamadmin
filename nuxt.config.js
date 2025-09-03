@@ -68,13 +68,6 @@ export default {
     ],
     script: [
       {
-        src: `https://maps.googleapis.com/maps/api/js?key=${googleAPIKey}&libraries=places,visualization,geometry`,
-        type: "text/javascript",
-        async: true,
-        loading: "lazy",
-        defer: true,
-      },
-      {
         src: `${_WEBSITE_ADDRESS}/js/jquery-3.7.0.min.js`,
         type: "text/javascript",
         defer: true,
