@@ -27,7 +27,6 @@
 
 <script>
 // import * as turf from "@turf/turf";
-import grayscaleStyle from "~/utils/mapStyleConfig";
 
 export default {
   props: {
@@ -43,7 +42,7 @@ export default {
       mapId: null,
       map: null,
       useHeatMap: true,
-      heatMap: null,
+      heatMapSource: null,
       // polygon: null,
     };
   },
@@ -51,8 +50,8 @@ export default {
     this.mapId = `map-${new Date().getTime()}`;
   },
   mounted() {
-    this.getData();
     this.initMap();
+    this.getData();
   },
   watch: {
     defaultQuery(newVal) {
@@ -70,9 +69,14 @@ export default {
       //   this.polygon.setMap(null);
       //   this.polygon = null;
       // }
-      if (this.heatMap) {
-        this.heatMap.setMap(null);
-        this.heatMap = null;
+      if (this.heatMapSource && this.map) {
+        if (this.map.getLayer('heatmap')) {
+          this.map.removeLayer('heatmap');
+        }
+        if (this.map.getSource('heatmap')) {
+          this.map.removeSource('heatmap');
+        }
+        this.heatMapSource = null;
       }
     },
     initMap() {
@@ -82,13 +86,42 @@ export default {
         return;
       }
 
-      this.map = new google.maps.Map(mapElement, {
+      // Check if Mapbox plugin is available
+      if (!this.$mapbox || !this.$mapbox.utils || !this.$mapbox.gl) {
+        console.error("Mapbox plugin not available");
+        this.$root.Notification.error("Mapbox plugin not available");
+        return;
+      }
+
+      // Create Mapbox map with grayscale style
+      this.map = this.$mapbox.utils.createMap(this.mapId, {
         zoom: 17,
-        styles: grayscaleStyle,
-        zoomControl: true,
-        fullscreenControl: true,
-        center: { lat: 43.6532, lng: -79.3832 }, // Default center (example)
+        center: [-79.3832, 43.6532], // Mapbox uses [lng, lat] format
+        style: {
+          version: 8,
+          sources: {
+            'mapbox': {
+              type: 'raster',
+              tiles: ['https://api.mapbox.com/styles/v1/mapbox/light-v11/tiles/{z}/{x}/{y}?access_token=' + this.$mapbox.gl.accessToken],
+              tileSize: 256
+            }
+          },
+          layers: [
+            {
+              id: 'mapbox',
+              type: 'raster',
+              source: 'mapbox',
+              paint: {
+                'raster-opacity': 0.8
+              }
+            }
+          ]
+        }
       });
+
+      // Add controls
+      this.map.addControl(new this.$mapbox.gl.NavigationControl(), 'top-right');
+      this.map.addControl(new this.$mapbox.gl.FullscreenControl(), 'top-right');
     },
     async getData() {
       this.items = [];
@@ -100,20 +133,28 @@ export default {
         });
         this.loading = false;
         if (data.status) {
-          const bounds = new google.maps.LatLngBounds();
+          const bounds = new this.$mapbox.gl.LngLatBounds();
           let useBounds = false;
           // const turfPoints = [];
           const heatmapData = data.data.map((area) => {
             let points = area.points.map((point) => {
               if (point.coordinates.length > 0) {
-                let latLng = new google.maps.LatLng(
-                  point.coordinates[1],
-                  point.coordinates[0]
-                );
-                bounds.extend({ lat: latLng.lat(), lng: latLng.lng() });
-                // turfPoints.push(turf.point([latLng.lng(), latLng.lat()]));
+                // Mapbox uses [lng, lat] format
+                const lng = point.coordinates[0];
+                const lat = point.coordinates[1];
+                bounds.extend([lng, lat]);
+                // turfPoints.push(turf.point([lng, lat]));
                 useBounds = true;
-                return latLng;
+                return {
+                  type: 'Feature',
+                  geometry: {
+                    type: 'Point',
+                    coordinates: [lng, lat]
+                  },
+                  properties: {
+                    weight: 1 // Default weight for heatmap
+                  }
+                };
               }
               return null;
             });
@@ -121,20 +162,79 @@ export default {
           });
 
           if (this.useHeatMap) {
-            const blueGradient = [
-              "rgba(0, 0, 255, 0)", // شفاف
-              "rgba(0, 0, 255, 0.5)", // آبی نیمه شفاف
-              "rgba(0, 0, 255, 1)", // آبی کاملاً اشباع
-            ];
+            // Clear existing heatmap
+            this.clearVisualization();
 
-            this.heatMap = new google.maps.visualization.HeatmapLayer({
-              data: heatmapData.flat(),
-              gradient: blueGradient, // اعمال گرادیان
-              radius: 30, // شعاع نقاط
-              opacity: 0.6, // شفافیت Heatmap
+            // Create GeoJSON data for Mapbox heatmap
+            const geoJsonData = {
+              type: 'FeatureCollection',
+              features: heatmapData.flat()
+            };
+
+            // Add heatmap source
+            this.map.addSource('heatmap', {
+              type: 'geojson',
+              data: geoJsonData
             });
-            this.heatMap.set("radius", 40); // تنظیم شعاع نقاط
-            this.heatMap.setMap(this.map);
+
+            // Add heatmap layer
+            this.map.addLayer({
+              id: 'heatmap',
+              type: 'heatmap',
+              source: 'heatmap',
+              maxzoom: 15,
+              paint: {
+                // Increase the heatmap weight based on frequency and property magnitude
+                'heatmap-weight': [
+                  'interpolate',
+                  ['linear'],
+                  ['get', 'weight'],
+                  0, 0,
+                  1, 1
+                ],
+                // Increase the heatmap color weight weight by zoom level
+                // heatmap-intensity is a multiplier on top of heatmap-weight
+                'heatmap-intensity': [
+                  'interpolate',
+                  ['linear'],
+                  ['zoom'],
+                  0, 1,
+                  15, 3
+                ],
+                // Color ramp for heatmap.  Domain is 0 (low) to 1 (high).
+                // Begin color ramp at 0-stop with a 0-transparancy color
+                // to create a blur-like effect.
+                'heatmap-color': [
+                  'interpolate',
+                  ['linear'],
+                  ['heatmap-density'],
+                  0, 'rgba(0, 0, 255, 0)',
+                  0.1, 'rgba(0, 0, 255, 0.2)',
+                  0.3, 'rgba(0, 0, 255, 0.5)',
+                  0.5, 'rgba(0, 0, 255, 0.7)',
+                  0.7, 'rgba(0, 0, 255, 0.8)',
+                  1, 'rgba(0, 0, 255, 1)'
+                ],
+                // Adjust the heatmap radius by zoom level
+                'heatmap-radius': [
+                  'interpolate',
+                  ['linear'],
+                  ['zoom'],
+                  0, 2,
+                  15, 20
+                ],
+                // Transition from heatmap to circle layer by zoom level
+                'heatmap-opacity': [
+                  'interpolate',
+                  ['linear'],
+                  ['zoom'],
+                  7, 1,
+                  15, 0
+                ]
+              }
+            });
+
+            this.heatMapSource = 'heatmap';
           }
           // else {
           //   const points = turf.featureCollection(turfPoints);
@@ -157,8 +257,8 @@ export default {
           //   this.polygon.setMap(this.map);
           // }
 
-          if (useBounds) this.map.fitBounds(bounds);
-        } else if (data.message) this.$root.Notification.error(response.data.message);
+          if (useBounds) this.map.fitBounds(bounds, { padding: 50 });
+        } else if (data.message) this.$root.Notification.error(data.message);
       } catch (e) {
         this.loading = false;
         if (e?.response?.data?.message)
@@ -168,3 +268,25 @@ export default {
   },
 };
 </script>
+
+<style scoped>
+.map-container {
+  width: 100%;
+  height: 400px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* Mapbox specific styles */
+.mapboxgl-map {
+  border-radius: 8px;
+}
+
+.mapboxgl-ctrl-group {
+  border-radius: 4px;
+}
+
+.mapboxgl-ctrl-group button {
+  border-radius: 4px;
+}
+</style>
