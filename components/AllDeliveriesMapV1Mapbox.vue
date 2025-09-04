@@ -364,6 +364,7 @@ export default {
       previewsDirections: new Map(),
       routeOnMap: new Map(),
       bounds: null,
+      filterChangeTimeout: null, // Timeout for debouncing filter changes
       map: undefined,
       mapLoading: false,
       center: { lat: 23.0225, lng: 72.5714 }, // Default center (Ahmedabad, India)
@@ -468,6 +469,12 @@ export default {
     if (this.updateTimeout) {
       clearTimeout(this.updateTimeout);
       this.updateTimeout = null;
+    }
+
+    // Clear filter change timeout
+    if (this.filterChangeTimeout) {
+      clearTimeout(this.filterChangeTimeout);
+      this.filterChangeTimeout = null;
     }
 
     // Clear map click listener
@@ -599,9 +606,9 @@ export default {
         }
         if (newVal && newVal?.length) {
           // Draw city area and let it handle the zoom
-          this.drawCityArea(newVal);
-          // Then handle filter change for data filtering (without zooming)
-          await this.handleFilterChange();
+          await this.drawCityArea(newVal);
+          // Then handle filter change for data filtering (skip zoom since it's already handled)
+          await this.handleFilterChange(true);
         } else {
           // If city filter is cleared, handle filter change to reset view
           await this.handleFilterChange();
@@ -625,9 +632,9 @@ export default {
         }
         if (newVal && newVal?.length) {
           // Draw postal code area and let it handle the zoom
-          this.drawPostalCodeArea(newVal);
-          // Then handle filter change for data filtering (without zooming)
-          await this.handleFilterChange();
+          await this.drawPostalCodeArea(newVal);
+          // Then handle filter change for data filtering (skip zoom since it's already handled)
+          await this.handleFilterChange(true);
         } else {
           // If postal code filter is cleared, handle filter change to reset view
           await this.handleFilterChange();
@@ -695,7 +702,7 @@ export default {
               type: "raster",
               tiles: [
                 "https://api.mapbox.com/styles/v1/mapbox/streets-v11/tiles/{z}/{x}/{y}?access_token=" +
-                  process.env.MAPBOX_ACCESS_TOKEN,
+                  mapboxAccessToken,
               ],
               tileSize: 256,
             },
@@ -857,7 +864,7 @@ export default {
       element.style.width = "32px";
       element.style.height = "32px";
       element.style.cursor = "pointer";
-      element.style.zIndex = "1000";
+      element.style.zIndex = "10";
       element.style.display = "flex";
       element.style.alignItems = "center";
       element.style.justifyContent = "center";
@@ -1283,7 +1290,7 @@ export default {
     // Method to close all open info windows
     closeAllInfoWindows() {
       // Close all active popups
-      this.activeInfoWindows.forEach(infoWindow => {
+      this.activeInfoWindows.forEach((infoWindow) => {
         if (infoWindow && infoWindow.remove) {
           infoWindow.remove();
         }
@@ -1291,7 +1298,6 @@ export default {
       // Clear our tracking
       this.activeInfoWindows = [];
     },
-
 
     // Method to add an info window to the active list
     addActiveInfoWindow(infoWindow) {
@@ -1326,20 +1332,28 @@ export default {
     addMapEventListeners() {
       if (!this.map) return;
 
-      // Reposition popups when map zoom changes
-      this.map.on('zoom', () => {
-        this.repositionAllPopups();
-      });
+      // Debounce popup repositioning to prevent excessive calls
+      let repositionTimeout = null;
 
-      // Reposition popups when map moves
-      this.map.on('move', () => {
-        this.repositionAllPopups();
-      });
+      const debouncedReposition = () => {
+        if (repositionTimeout) {
+          clearTimeout(repositionTimeout);
+        }
+        repositionTimeout = setTimeout(() => {
+          this.repositionAllPopups();
+        }, 100); // 100ms debounce
+      };
+
+      // Reposition popups when map zoom changes (debounced)
+      this.map.on("zoom", debouncedReposition);
+
+      // Reposition popups when map moves (debounced)
+      this.map.on("move", debouncedReposition);
     },
 
     // Method to reposition all active popups
     repositionAllPopups() {
-      this.activeInfoWindows.forEach(infoWindow => {
+      this.activeInfoWindows.forEach((infoWindow) => {
         if (infoWindow) {
           this.ensurePopupPositioning(infoWindow);
         }
@@ -1350,32 +1364,32 @@ export default {
     forcePopupReposition(infoWindow, marker) {
       if (!infoWindow || !marker || !this.map) return;
 
-      // Use setTimeout to ensure the popup is fully rendered
-      setTimeout(() => {
+      // Use requestAnimationFrame for immediate positioning without delay
+      requestAnimationFrame(() => {
         try {
           // Get marker position
           const markerLngLat = marker.getLngLat();
-          
+
           // Force popup to recalculate its position
-          if (infoWindow._update && typeof infoWindow._update === 'function') {
+          if (infoWindow._update && typeof infoWindow._update === "function") {
             infoWindow._update();
           }
-          
+
           // Ensure popup is properly positioned relative to its marker
           if (infoWindow._container) {
             const container = infoWindow._container;
             if (container && container.style) {
               // Ensure popup stays within map bounds
-              container.style.zIndex = '10000';
-              container.style.position = 'absolute';
-              
+              container.style.zIndex = "20";
+              container.style.position = "absolute";
+
               // Check if popup has order content (taller) or no order content (shorter)
-              const hasOrderContent = container.querySelector('.map-pop-body');
+              const hasOrderContent = container.querySelector(".map-pop-body");
               const zoom = this.map.getZoom();
-              
+
               // Adjust offset based on content type and zoom level
               let offsetY = -25; // Default offset
-              
+
               if (hasOrderContent) {
                 // Popup with order content (taller) - needs more offset
                 if (zoom < 10) {
@@ -1395,22 +1409,17 @@ export default {
                   offsetY = -20; // Medium offset for normal zoom
                 }
               }
-              
+
               // Apply dynamic offset
               if (infoWindow.setOffset) {
                 infoWindow.setOffset([0, offsetY]);
               }
-              
-              // Force repositioning by triggering a resize event
-              if (infoWindow._map && infoWindow._map.fire) {
-                infoWindow._map.fire('resize');
-              }
             }
           }
         } catch (error) {
-          console.warn('Error forcing popup reposition:', error);
+          console.warn("Error forcing popup reposition:", error);
         }
-      }, 150);
+      });
     },
 
     // Method to get count of open info windows (for debugging)
@@ -1422,29 +1431,34 @@ export default {
     ensurePopupPositioning(infoWindow) {
       if (!infoWindow || !this.map) return;
 
-      // Use setTimeout to ensure the popup is fully rendered before positioning
-      setTimeout(() => {
+      // Use requestAnimationFrame for smoother positioning
+      requestAnimationFrame(() => {
         try {
+          // Only update if popup is still valid and visible
+          if (!infoWindow._container || !infoWindow._container.parentNode) {
+            return;
+          }
+
           // Force popup to recalculate its position
-          if (infoWindow._update && typeof infoWindow._update === 'function') {
+          if (infoWindow._update && typeof infoWindow._update === "function") {
             infoWindow._update();
           }
-          
+
           // Ensure popup is properly positioned relative to its marker
           if (infoWindow._container) {
             const container = infoWindow._container;
             if (container && container.style) {
               // Ensure popup stays within map bounds
-              container.style.zIndex = '10000';
-              container.style.position = 'absolute';
-              
+              container.style.zIndex = "20";
+              container.style.position = "absolute";
+
               // Check if popup has order content (taller) or no order content (shorter)
-              const hasOrderContent = container.querySelector('.map-pop-body');
+              const hasOrderContent = container.querySelector(".map-pop-body");
               const zoom = this.map.getZoom();
-              
+
               // Adjust offset based on content type and zoom level
               let offsetY = -25; // Default offset
-              
+
               if (hasOrderContent) {
                 // Popup with order content (taller) - needs more offset
                 if (zoom < 10) {
@@ -1464,22 +1478,17 @@ export default {
                   offsetY = -20; // Medium offset for normal zoom
                 }
               }
-              
-              // Apply dynamic offset
+
+              // Apply dynamic offset only if it's different from current
               if (infoWindow.setOffset) {
                 infoWindow.setOffset([0, offsetY]);
-              }
-              
-              // Force repositioning by triggering a resize event
-              if (infoWindow._map && infoWindow._map.fire) {
-                infoWindow._map.fire('resize');
               }
             }
           }
         } catch (error) {
-          console.warn('Error ensuring popup positioning:', error);
+          console.warn("Error ensuring popup positioning:", error);
         }
-      }, 100);
+      });
     },
 
     // Remove the duplicate beforeDestroy method since it's already defined above
@@ -1857,7 +1866,7 @@ export default {
           lat: point.destinationLocation.coordinates[1],
           lng: point.destinationLocation.coordinates[0],
         };
-
+        console.log("pointOnMap", pointOnMap);
         if (!pointOnMap) {
           // Ensure status is properly set before creating marker
           if (!point.status || point.status.trim() === "") {
@@ -1884,7 +1893,6 @@ export default {
           const markerInfo = {
             marker: null, // No default marker, only custom marker
             type: "point",
-            status: point.status,
             items: [point],
             customLabelMarker,
           };
@@ -1897,15 +1905,15 @@ export default {
           });
         } else {
           // Check if status has changed and update custom marker if needed
-          if (pointOnMap.status !== point.status) {
-            // Update the stored status
-            pointOnMap.status = point.status;
+          // if (pointOnMap.status !== point.status) {
+          //   // Update the stored status
+          //   pointOnMap.status = point.status;
 
-            // Update the custom marker color based on new status
-            if (pointOnMap.customLabelMarker) {
-              pointOnMap.customLabelMarker.updateColor();
-            }
-          }
+          //   // Update the custom marker color based on new status
+          //   if (pointOnMap.customLabelMarker) {
+          //     pointOnMap.customLabelMarker.updateColor();
+          //   }
+          // }
 
           // Always update the items array for the CustomMarker (if it's a cluster)
           // This ensures pointOnMap.items reflects the latest data for the cluster
@@ -1986,7 +1994,15 @@ export default {
 
         // If we're filtering, zoom to the filtered results
         if (this.isFiltering || this.hasActiveFilters()) {
-          await this.zoomToFilteredResults();
+          // Only zoom if we have valid data and markers
+          if (this.orders && this.orders.length > 0 && this.markers.size > 0) {
+            await this.zoomToFilteredResults();
+          } else {
+            // If no valid data, use default center
+            console.log("No valid data for filtering, using default center");
+            this.map.setCenter([this.center.lng, this.center.lat]);
+            this.map.setZoom(this.zoom);
+          }
         }
       }, 1000);
     },
@@ -2299,7 +2315,7 @@ export default {
                 element.style.width = "32px";
                 element.style.height = "32px";
                 element.style.cursor = "pointer";
-                element.style.zIndex = "999";
+                element.style.zIndex = "10";
                 element.style.display = "flex";
                 element.style.alignItems = "center";
                 element.style.justifyContent = "center";
@@ -2740,23 +2756,19 @@ export default {
       this.markers.forEach((markerInfo) => {
         if (markerInfo.type === "point") {
           markerInfo.items.map((item) => {
-            let statusCondition =
-              target === "PENDING"
-                ? item?.status?.includes("PENDING") ||
-                  item?.status?.includes("RESCHEDULED")
-                : item?.status?.includes(target);
+            let statusCondition = item?.status?.includes(target);
 
             // For points, use the custom marker position or calculate from items
             let containLocation = null;
             if (
               markerInfo.customLabelMarker &&
-              markerInfo.customLabelMarker.getLngLat
+              markerInfo.customLabelMarker.position
             ) {
-              const position = markerInfo.customLabelMarker.getLngLat();
-              containLocation = position ? position[1] : null; // lat
+              const position = markerInfo.customLabelMarker.position;
+              containLocation = position.lat ? position.lat : null; // lat
             } else if (markerInfo.items && markerInfo.items.length > 0) {
               // Fallback: use the first item's coordinates
-              const firstItem = markerInfo.items[0];
+              const firstItem = markerInfo.items[1];
               if (
                 firstItem.destinationLocation &&
                 firstItem.destinationLocation.coordinates
@@ -2768,10 +2780,14 @@ export default {
             if (containLocation != undefined && statusCondition) {
               if (
                 markerInfo.customLabelMarker &&
-                markerInfo.customLabelMarker.getLngLat
+                markerInfo.customLabelMarker.position
               ) {
-                const position = markerInfo.customLabelMarker.getLngLat();
-                bounds.extend([position[0], position[1]]); // [lng, lat]
+                console.log(
+                  "markerInfo.customLabelMarker",
+                  markerInfo.customLabelMarker
+                );
+                const position = markerInfo.customLabelMarker.position;
+                bounds.extend([position.lng, position.lat]); // [lng, lat]
               } else if (markerInfo.items && markerInfo.items.length > 0) {
                 const firstItem = markerInfo.items[0];
                 if (
@@ -2797,10 +2813,7 @@ export default {
           const driver = markerInfo.driver;
           if (driver.activeDriverOrder) {
             let statusCondition =
-              target === "PENDING"
-                ? driver.activeDriverOrder?.status?.includes("PENDING") ||
-                  driver.activeDriverOrder?.status?.includes("RESCHEDULED")
-                : driver.activeDriverOrder?.status?.includes(target);
+              driver.activeDriverOrder?.status?.includes(target);
 
             if (statusCondition && markerInfo.marker) {
               const position = markerInfo.marker.getLngLat();
@@ -2814,18 +2827,14 @@ export default {
       });
 
       if (useBounds) {
-        this.map.fitBounds(bounds, { padding: 50 });
+        this.map.fitBounds(bounds, { padding: 200 });
       }
     },
     async drawPostalCodeArea(areaCode) {
       try {
         // Use Mapbox Geocoding API
         const response = await fetch(
-          `https://api.mapbox.com/geocoding/v5/mapbox.places/${encodeURIComponent(
-            areaCode
-          )}.json?access_token=${
-            process.env.MAPBOX_ACCESS_TOKEN
-          }&country=US&types=postcode`
+          `https://api.mapbox.com/geocoding/v5/mapbox.places/${areaCode}.json?access_token=${mapboxAccessToken}&types=postcode`
         );
         const data = await response.json();
 
@@ -2897,7 +2906,7 @@ export default {
               // Fit bounds to the polygon
               const bounds = this.createBounds();
               coords.forEach((coord) => bounds.extend(coord));
-              this.map.fitBounds(bounds, { padding: 50 });
+              this.map.fitBounds(bounds, { padding: 100 });
 
               // Set appropriate zoom level
               this.map.setZoom(Math.min(17, this.map.getZoom()));
@@ -2920,11 +2929,7 @@ export default {
       try {
         // Use Mapbox Geocoding API
         const response = await fetch(
-          `https://api.mapbox.com/geocoding/v5/mapbox.places/${encodeURIComponent(
-            city
-          )}.json?access_token=${
-            process.env.MAPBOX_ACCESS_TOKEN
-          }&country=US&types=place`
+          `https://api.mapbox.com/geocoding/v5/mapbox.places/${city}.json?access_token=${mapboxAccessToken}&types=place`
         );
         const data = await response.json();
 
@@ -3001,7 +3006,7 @@ export default {
               // Manually calculate the bounds
               const bounds = this.createBounds();
               coords.forEach((coord) => bounds.extend(coord));
-              this.map.fitBounds(bounds, { padding: 50 });
+              this.map.fitBounds(bounds, { padding: 100 });
 
               // Set appropriate zoom level
               this.map.setZoom(Math.min(17, this.map.getZoom()));
@@ -3216,7 +3221,7 @@ export default {
     font-size: 14px;
     font-weight: bold;
     cursor: pointer;
-    z-index: 1000;
+    z-index: 20;
     line-height: 1;
     text-align: center;
     display: flex;
@@ -3611,24 +3616,38 @@ export default {
       const marker = markerInfo.marker;
       const duration = 2000; // 2 seconds for one complete cycle
       let startTime = null;
+      let lastUpdateTime = 0;
 
       const animate = (timestamp) => {
         if (!startTime) startTime = timestamp;
+
+        // Throttle animation updates to prevent excessive DOM manipulation
+        if (timestamp - lastUpdateTime < 16) {
+          // ~60fps
+          markerInfo.animationFrame = requestAnimationFrame(animate);
+          return;
+        }
+        lastUpdateTime = timestamp;
+
         const elapsed = timestamp - startTime;
         const progress = (elapsed % duration) / duration;
 
         // Use sine wave for smooth pulsing
         const opacity = 0.3 + 0.7 * Math.sin(progress * Math.PI * 2);
         const element = marker.getElement();
-        if (element) {
-          element.style.opacity = opacity;
+        if (element && element.style) {
+          // Only update opacity if it's different to prevent unnecessary repaints
+          const currentOpacity = element.style.opacity;
+          if (currentOpacity !== opacity.toString()) {
+            element.style.opacity = opacity;
+          }
         }
 
         // Continue animation only if marker still exists and is blinking
         if (markerInfo.marker && markerInfo.driver?.isBlink) {
           markerInfo.animationFrame = requestAnimationFrame(animate);
         } else {
-          if (element) {
+          if (element && element.style) {
             element.style.opacity = "1";
           }
         }
@@ -3800,7 +3819,7 @@ export default {
               element.style.width = "32px";
               element.style.height = "32px";
               element.style.cursor = "pointer";
-              element.style.zIndex = "999";
+              element.style.zIndex = "10";
               element.style.display = "flex";
               element.style.alignItems = "center";
               element.style.justifyContent = "center";
@@ -3977,12 +3996,12 @@ export default {
             markerInfo.infoWindow
           );
 
-                  if (!isAlreadyOpen) {
-          // For Mapbox, popups are automatically shown when needed
-          // since they're attached via setPopup(). We just need to track the active state.
-          this.addActiveInfoWindow(markerInfo.infoWindow);
-          markerInfo.infoWindow.openedByClick = false; // Mark as auto-opened
-        }
+          if (!isAlreadyOpen) {
+            // For Mapbox, popups are automatically shown when needed
+            // since they're attached via setPopup(). We just need to track the active state.
+            this.addActiveInfoWindow(markerInfo.infoWindow);
+            markerInfo.infoWindow.openedByClick = false; // Mark as auto-opened
+          }
         }
       }
     },
@@ -4335,8 +4354,28 @@ export default {
         }
       });
 
-      if (useBounds && bounds.isEmpty() === false) {
-        this.map.fitBounds(bounds);
+      if (useBounds && bounds.isEmpty() === false && bounds._sw && bounds._ne) {
+        // Additional validation to ensure bounds are valid
+        const sw = bounds.getSouthWest();
+        const ne = bounds.getNorthEast();
+        if (
+          sw &&
+          ne &&
+          !isNaN(sw.lat) &&
+          !isNaN(sw.lng) &&
+          !isNaN(ne.lat) &&
+          !isNaN(ne.lng) &&
+          sw.lat !== ne.lat &&
+          sw.lng !== ne.lng
+        ) {
+          this.map.fitBounds(bounds);
+        } else {
+          console.log(
+            "Invalid bounds in toggleOnlineMarkers, using default center"
+          );
+          this.map.setCenter([this.center.lng, this.center.lat]);
+          this.map.setZoom(this.zoom);
+        }
       }
     },
 
@@ -4392,19 +4431,47 @@ export default {
     },
 
     zoomToDriver(selectedDriver) {
-      if (selectedDriver._marker && selectedDriver._marker.marker) {
-        // First ensure the marker is visible
-        selectedDriver._marker.marker.addTo(this.map);
+      // Find the marker using the driver ID (try both _id and id)
+      const driverId = selectedDriver._id || selectedDriver.id;
+      const markerInfo = this.markers.get(driverId);
 
-        // Then zoom to it
-        const position = selectedDriver._marker.marker.getLngLat();
+      if (markerInfo && markerInfo.marker) {
+        // First ensure the marker is visible
+        markerInfo.marker.addTo(this.map);
+
+        // Get the marker position
+        const position = markerInfo.marker.getLngLat();
         if (position) {
-          this.map.setCenter([position.lng, position.lat]);
-          this.map.setZoom(15);
+          // Smoothly zoom to the marker
+          this.map.flyTo({
+            center: [position.lng, position.lat],
+            zoom: 15,
+            duration: 1000, // 1 second animation
+          });
+
+          // Open the popup if it exists
+          if (markerInfo.infoWindow) {
+            setTimeout(() => {
+              markerInfo.infoWindow.addTo(this.map);
+            }, 500); // Wait for flyTo to complete
+          }
         }
 
         // Close the dialog
         this.showDialog = false;
+      } else {
+        console.warn("Marker not found for driver:", selectedDriver);
+        // Fallback: try to zoom to driver coordinates if available
+        if (selectedDriver.lat && selectedDriver.lng) {
+          this.map.flyTo({
+            center: [selectedDriver.lng, selectedDriver.lat],
+            zoom: 15,
+            duration: 1000,
+          });
+          this.showDialog = false;
+        } else {
+          console.error("No coordinates available for driver:", selectedDriver);
+        }
       }
     },
     async updateDirectionsOnMap(newVal) {
@@ -4489,28 +4556,45 @@ export default {
     },
 
     // Method to handle filter changes and update map accordingly
-    async handleFilterChange() {
-      // Set filtering flag
-      this.isFiltering = true;
-
-      // Clear existing markers
-      await this.clearMarkersForFilterChange();
-
-      // Fetch fresh data with current filters
-      await this.getData();
-
-      // Handle zooming based on filter type
-      if (this.city || this.postalCode) {
-        // For city and postal code filters, the zoom is handled by their respective watchers
-        // We just need to ensure the filtered data is displayed
-        await this.updateMapWithFilters();
-      } else {
-        // For other filters, use the standard zoom logic
-        await this.zoomToFilteredResults();
+    async handleFilterChange(skipZoom = false) {
+      // Clear any existing filter change timeout to prevent multiple rapid changes
+      if (this.filterChangeTimeout) {
+        clearTimeout(this.filterChangeTimeout);
       }
 
-      // Clear filtering flag
-      this.isFiltering = false;
+      // Debounce filter changes to prevent multiple rapid zoom operations
+      return new Promise((resolve) => {
+        this.filterChangeTimeout = setTimeout(async () => {
+          try {
+            // Set filtering flag
+            this.isFiltering = true;
+
+            // Clear existing markers
+            await this.clearMarkersForFilterChange();
+
+            // Fetch fresh data with current filters
+            await this.getData();
+
+            // Handle zooming based on filter type
+            if (skipZoom || this.city || this.postalCode) {
+              // For city and postal code filters, the zoom is handled by their respective watchers
+              // We just need to ensure the filtered data is displayed
+              await this.updateMapWithFilters();
+            } else {
+              // For other filters, use the standard zoom logic
+              await this.zoomToFilteredResults();
+            }
+
+            // Clear filtering flag
+            this.isFiltering = false;
+            resolve();
+          } catch (error) {
+            console.error("Error in handleFilterChange:", error);
+            this.isFiltering = false;
+            resolve();
+          }
+        }, 300); // 300ms debounce
+      });
     },
 
     // Method to check if any filters are active
@@ -4537,7 +4621,15 @@ export default {
 
       // If no filters are active, reset to default view
       if (!this.hasActiveFilters()) {
-        this.resetToDefaultView();
+        // Only reset to default view if we have data loaded
+        if (this.orders && this.orders.length > 0) {
+          this.resetToDefaultView();
+        } else {
+          // If no data loaded yet, just use the default center
+          console.log("No filters and no data loaded, using default center");
+          this.map.setCenter([this.center.lng, this.center.lat]);
+          this.map.setZoom(this.zoom);
+        }
         return;
       }
 
@@ -4574,7 +4666,12 @@ export default {
       this.orders.forEach((order) => {
         if (
           order.destinationLocation &&
-          order.destinationLocation.coordinates
+          order.destinationLocation.coordinates &&
+          order.destinationLocation.coordinates.length >= 2 &&
+          order.destinationLocation.coordinates[0] !== null &&
+          order.destinationLocation.coordinates[1] !== null &&
+          !isNaN(order.destinationLocation.coordinates[0]) &&
+          !isNaN(order.destinationLocation.coordinates[1])
         ) {
           bounds.extend([
             order.destinationLocation.coordinates[0], // longitude
@@ -4585,8 +4682,8 @@ export default {
       });
 
       // If we have valid order points, zoom to them
-      if (hasValidOrders && bounds._sw && bounds._ne) {
-        this.map.fitBounds(bounds, { padding: 50 });
+      if (hasValidOrders && bounds._sw && bounds._ne && !bounds.isEmpty()) {
+        this.map.fitBounds(bounds, { padding: 100 });
 
         // Add some padding to the bounds for better visibility
         this.map.once("moveend", () => {
@@ -4814,7 +4911,12 @@ export default {
       this.orders.forEach((order) => {
         if (
           order.destinationLocation &&
-          order.destinationLocation.coordinates
+          order.destinationLocation.coordinates &&
+          order.destinationLocation.coordinates.length >= 2 &&
+          order.destinationLocation.coordinates[0] !== null &&
+          order.destinationLocation.coordinates[1] !== null &&
+          !isNaN(order.destinationLocation.coordinates[0]) &&
+          !isNaN(order.destinationLocation.coordinates[1])
         ) {
           bounds.extend([
             order.destinationLocation.coordinates[0], // longitude
@@ -4824,9 +4926,9 @@ export default {
         }
       });
 
-      // If we have data, fit bounds; otherwise use default center
-      if (hasData && bounds._sw && bounds._ne) {
-        this.map.fitBounds(bounds, { padding: 50 });
+      // If we have valid data, fit bounds; otherwise use default center
+      if (hasData && bounds._sw && bounds._ne && !bounds.isEmpty()) {
+        this.map.fitBounds(bounds, { padding: 100 });
 
         // Add some padding and ensure reasonable zoom levels
         this.map.once("moveend", () => {
@@ -4838,9 +4940,13 @@ export default {
           }
         });
       } else {
-        // Use default center and zoom
-        this.map.setCenter(this.center);
-        this.map.setZoom(9);
+        // Use default center and zoom - ensure we're using the correct coordinates
+        console.log(
+          "No valid order data found, using default center:",
+          this.center
+        );
+        this.map.setCenter([this.center.lng, this.center.lat]);
+        this.map.setZoom(this.zoom);
       }
     },
   },
@@ -4881,7 +4987,7 @@ export default {
   font-size: 14px !important;
   font-weight: bold !important;
   cursor: pointer !important;
-  z-index: 1000 !important;
+  z-index: 20 !important;
   line-height: 1 !important;
   text-align: center !important;
   display: flex !important;

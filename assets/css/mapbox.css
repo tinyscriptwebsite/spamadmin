@@ -11,6 +11,9 @@
 /* Custom marker styles */
 .mapbox-marker {
   cursor: pointer;
+  will-change: transform, opacity;
+  transform-origin: center;
+  transition: transform 0.2s ease;
 }
 
 .mapbox-marker:hover {
