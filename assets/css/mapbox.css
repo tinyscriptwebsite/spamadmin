@@ -21,12 +21,19 @@
 /* Custom popup styles */
 .mapboxgl-popup {
   max-width: 300px;
+  z-index: 10000 !important;
+  position: absolute !important;
+  pointer-events: auto !important;
+  will-change: transform !important;
 }
 
 .mapboxgl-popup-content {
   padding: 15px;
   border-radius: 8px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  background: white !important;
+  color: #333 !important;
+  border: 1px solid #ccc !important;
 }
 
 .mapboxgl-popup-close-button {
@@ -39,6 +46,27 @@
   color: #333;
   background-color: #f5f5f5;
   border-radius: 4px;
+}
+
+/* Ensure popup tip positioning */
+.mapboxgl-popup-tip {
+  border-top-color: white !important;
+  border-bottom-color: white !important;
+}
+
+/* Prevent popup positioning issues */
+.mapboxgl-popup-anchor-bottom .mapboxgl-popup-tip {
+  border-top-color: white !important;
+}
+
+.mapboxgl-popup-anchor-top .mapboxgl-popup-tip {
+  border-bottom-color: white !important;
+}
+
+/* Ensure popup content is properly displayed */
+.mapboxgl-popup-content {
+  max-height: none;
+  overflow: visible;
 }
 
 /* Custom geocoder styles */
