@@ -350,6 +350,7 @@
 <script>
 import { mdiClose } from "@mdi/js";
 import { orderProvinces, countriesList } from "../utils/tyeps";
+import { mapboxAccessToken } from "~/config";
 import _ from "lodash";
 
 export default {
@@ -606,15 +607,14 @@ export default {
       this.isFetchingPostalData = true;
 
       try {
-        const geocoder = new google.maps.Geocoder();
-        const response = await new Promise((resolve, reject) => {
-          geocoder.geocode({ address: postalCode }, (results, status) => {
-            if (status === "OK") resolve(results);
-            else reject(status);
-          });
-        });
-        if (response && response.length > 0) {
-          this.processGeocodeResponse(response[0]);
+        // Use Mapbox Geocoding API instead of Google Maps
+        const response = await fetch(
+          `https://api.mapbox.com/geocoding/v5/mapbox.places/${encodeURIComponent(postalCode)}.json?access_token=${mapboxAccessToken}&types=postcode&limit=1`
+        );
+        const data = await response.json();
+
+        if (data.features && data.features.length > 0) {
+          this.processMapboxGeocodeResponse(data.features[0]);
         }
       } catch (error) {
         console.error("Geocoding error:", error);
@@ -623,6 +623,70 @@ export default {
       }
     },
 
+    processMapboxGeocodeResponse(feature) {
+      const context = feature.context || [];
+
+      // Helper function to find address component from Mapbox context
+      const getComponent = (types) => {
+        const component = context.find(comp =>
+          types.some(type => comp.id.startsWith(type))
+        );
+        return component ? component.text : '';
+      };
+
+      // Set city
+      this.client.city = getComponent(['place', 'locality', 'district']);
+
+      // Set postal code (in case the API corrected it) - only if we get a valid result
+      const apiPostalCode = getComponent(['postcode']);
+      if (apiPostalCode) {
+        this.client.postalCode = apiPostalCode;
+      }
+
+      // Set country
+      const countryName = getComponent(['country']);
+      if (countryName) {
+        const country = this.countries.find(c =>
+          c.name.toLowerCase() === countryName.toLowerCase()
+        );
+        if (country) {
+          this.client.country = country.code;
+
+          // Update provinces list for the selected country
+          this.proviances = orderProvinces.filter(
+            province => province.country_code === country.code
+          );
+        }
+      }
+
+      // Set province/state based on country
+      if (this.client.country) {
+        const provinceName = getComponent(['region']);
+
+        if (this.client.country === 'CA') {
+          // For Canada, find by state code (e.g., "ON")
+          const province = this.proviances.find(p =>
+            p.state_code === provinceName ||
+            p.name === provinceName
+          );
+          if (province) this.client.province = province.state_code;
+        } else {
+          // For other countries, use the name
+          const province = this.proviances.find(p =>
+            p.name === provinceName ||
+            p.state_code === provinceName
+          );
+          if (province) this.client.province = province.state_code || province.name;
+        }
+      }
+
+      // Set address
+      if (feature.place_name) {
+        this.client.address = feature.place_name;
+      }
+    },
+
+    // Keep the old method for backward compatibility (in case it's used elsewhere)
     processGeocodeResponse(result) {
       const addressComponents = result.address_components;
 
@@ -642,8 +706,11 @@ export default {
         "postal_town",
       ]);
 
-      // Set postal code (in case the API corrected it)
-      this.client.postalCode = getComponent(["postal_code"]);
+      // Set postal code (in case the API corrected it) - only if we get a valid result
+      const apiPostalCode = getComponent(["postal_code"]);
+      if (apiPostalCode) {
+        this.client.postalCode = apiPostalCode;
+      }
 
       // Set country
       const countryName = getComponent(["country"]);

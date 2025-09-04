@@ -74,6 +74,9 @@ export default {
         setTimeout(() => {
           this.initMap();
         }, 700); // Wait for the dialog to be fully rendered
+      } else {
+        // Clear markers when dialog is closed
+        this.clearMarkers();
       }
     },
   },
@@ -170,7 +173,12 @@ export default {
 
           // Calculate route between driver and first destination
           if (this.locations.length > 0) {
+            console.log('Calling calculateRoute with driver location and destinations');
+            console.log('Driver location:', this.driverLocation[0]);
+            console.log('First destination:', this.locations[0]);
             this.calculateRoute();
+          } else {
+            console.log('No destinations available for route calculation');
           }
         }
       }
@@ -185,24 +193,41 @@ export default {
         this.driverLocation.length === 0 ||
         this.locations.length === 0
       ) {
+        console.log('Route calculation skipped: missing driver location or destinations');
         return;
       }
 
       const origin = [this.driverLocation[0].lng, this.driverLocation[0].lat];
       const destination = [this.locations[0].lng, this.locations[0].lat];
 
+      console.log('Calculating route from:', origin, 'to:', destination);
+
+      // Clear any existing route first
+      this.clearRoute();
+
       // Use Mapbox plugin directions utility
       this.$mapbox.utils.getDirections(origin, destination, 'driving')
         .then(route => {
-          if (route) {
-            // Create route line using the plugin utility
-            const routeLine = this.$mapbox.utils.createRouteLine(this.map, route, {
-              paint: {
-                'line-color': '#4285F4',
-                'line-width': this.activeRouteOptions.width,
-                'line-opacity': this.activeRouteOptions.opacity
-              }
-            });
+          console.log('Route response:', route);
+          if (route && route.geometry && this.map && this.map.isStyleLoaded()) {
+            // Try plugin method first
+            try {
+              const routeLine = this.$mapbox.utils.createRouteLine(this.map, route, {
+                paint: {
+                  'line-color': '#4285F4',
+                  'line-width': this.activeRouteOptions.width || 5,
+                  'line-opacity': this.activeRouteOptions.opacity || 0.8
+                }
+              });
+              console.log('Plugin route line created:', routeLine);
+            } catch (error) {
+              console.log('Plugin method failed, trying manual route creation:', error);
+              this.createRouteManually(route);
+            }
+            
+            // Always try manual approach as well to ensure route is visible
+            console.log('Creating route manually as backup');
+            this.createRouteManually(route);
 
             // Update bounds to include the route
             const bounds = new this.$mapbox.gl.LngLatBounds();
@@ -210,16 +235,146 @@ export default {
             bounds.extend(destination);
             
             // Extend bounds with route coordinates
-            route.geometry.coordinates.forEach(coord => {
-              bounds.extend(coord);
-            });
+            if (route.geometry.coordinates) {
+              route.geometry.coordinates.forEach(coord => {
+                bounds.extend(coord);
+              });
+            }
 
             this.map.fitBounds(bounds, { padding: 50, duration: 0 });
+          } else {
+            console.warn('No valid route received from directions API');
           }
         })
         .catch(error => {
           console.error('Directions request failed:', error);
+          // Create a simple straight line as fallback
+          console.log('Creating fallback straight line route');
+          this.createFallbackRoute(origin, destination);
         });
+    },
+
+    clearRoute() {
+      if (!this.map) return;
+      
+      try {
+        // Remove route layer if it exists
+        if (this.map.getLayer('route')) {
+          this.map.removeLayer('route');
+        }
+        // Remove route source if it exists
+        if (this.map.getSource('route')) {
+          this.map.removeSource('route');
+        }
+        console.log('Route cleared successfully');
+      } catch (error) {
+        console.error('Error clearing route:', error);
+      }
+    },
+
+    createRouteManually(route) {
+      if (!this.map || !this.map.isStyleLoaded()) {
+        console.warn('Map not ready for route creation');
+        return;
+      }
+      
+      try {
+        console.log('Starting manual route creation with route:', route);
+        
+        // Clear any existing route first
+        this.clearRoute();
+
+        // Add route source
+        console.log('Adding route source...');
+        this.map.addSource('route', {
+          type: 'geojson',
+          data: {
+            type: 'Feature',
+            properties: {},
+            geometry: route.geometry
+          }
+        });
+
+        // Add route layer
+        console.log('Adding route layer...');
+        this.map.addLayer({
+          id: 'route',
+          type: 'line',
+          source: 'route',
+          layout: {
+            'line-join': 'round',
+            'line-cap': 'round'
+          },
+          paint: {
+            'line-color': '#4285F4',
+            'line-width': this.activeRouteOptions.width || 5,
+            'line-opacity': this.activeRouteOptions.opacity || 0.8
+          }
+        });
+
+        console.log('Manual route creation successful - route should be visible now');
+        
+        // Verify the layer was added
+        if (this.map.getLayer('route')) {
+          console.log('Route layer confirmed to exist on map');
+        } else {
+          console.error('Route layer was not added to map');
+        }
+        
+      } catch (error) {
+        console.error('Manual route creation failed:', error);
+      }
+    },
+
+    createFallbackRoute(origin, destination) {
+      if (!this.map || !this.map.isStyleLoaded()) {
+        console.warn('Map not ready for fallback route creation');
+        return;
+      }
+      
+      try {
+        console.log('Creating fallback route from', origin, 'to', destination);
+        
+        // Clear any existing route first
+        this.clearRoute();
+
+        // Create a simple straight line between the two points
+        const fallbackRoute = {
+          type: 'Feature',
+          properties: {},
+          geometry: {
+            type: 'LineString',
+            coordinates: [origin, destination]
+          }
+        };
+
+        // Add route source
+        this.map.addSource('route', {
+          type: 'geojson',
+          data: fallbackRoute
+        });
+
+        // Add route layer
+        this.map.addLayer({
+          id: 'route',
+          type: 'line',
+          source: 'route',
+          layout: {
+            'line-join': 'round',
+            'line-cap': 'round'
+          },
+          paint: {
+            'line-color': '#FF0000', // Red color to distinguish from normal route
+            'line-width': 3,
+            'line-opacity': 0.8
+          }
+        });
+
+        console.log('Fallback route created successfully');
+        
+      } catch (error) {
+        console.error('Fallback route creation failed:', error);
+      }
     },
 
     drawDriverHistoryRoute() {
@@ -289,6 +444,9 @@ export default {
       });
       this.markers = [];
       
+      // Only proceed if map exists
+      if (!this.map) return;
+      
       // Clear routes from map
       this.routeOnMap.forEach((routeId) => {
         if (this.map.getLayer(routeId)) {
@@ -300,13 +458,8 @@ export default {
       });
       this.routeOnMap.clear();
       
-      // Remove route layer if it exists
-      if (this.map.getLayer('route')) {
-        this.map.removeLayer('route');
-      }
-      if (this.map.getSource('route')) {
-        this.map.removeSource('route');
-      }
+      // Clear route
+      this.clearRoute();
     },
   },
 
@@ -314,6 +467,7 @@ export default {
     this.clearMarkers();
     if (this.map) {
       this.map.remove();
+      this.map = null;
     }
   },
 };

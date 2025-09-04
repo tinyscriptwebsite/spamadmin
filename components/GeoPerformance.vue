@@ -236,27 +236,6 @@ export default {
 
             this.heatMapSource = 'heatmap';
           }
-          // else {
-          //   const points = turf.featureCollection(turfPoints);
-          //   const hull = turf.convex(points);
-          //   const hullCoordinates = hull.geometry.coordinates[0].map(([lng, lat]) => ({
-          //     lat,
-          //     lng,
-          //   }));
-
-          //   this.polygon = new google.maps.Polygon({
-          //     paths: hullCoordinates,
-          //     strokeColor: "#FF0000", // رنگ خطوط
-          //     strokeOpacity: 0.8, // شفافیت خطوط
-          //     strokeWeight: 2, // ضخامت خطوط
-          //     fillColor: "#FF0000", // رنگ داخل
-          //     fillOpacity: 0.35, // شفافیت رنگ داخل
-          //   });
-
-          //   // نمایش روی نقشه
-          //   this.polygon.setMap(this.map);
-          // }
-
           if (useBounds) this.map.fitBounds(bounds, { padding: 50 });
         } else if (data.message) this.$root.Notification.error(data.message);
       } catch (e) {

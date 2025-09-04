@@ -656,7 +656,7 @@ export class CustomMarkerMapbox {
     this.div.className = "circular-label-cluster";
 
     // Set high z-index to ensure marker is visible
-    this.div.style.zIndex = "999";
+    this.div.style.zIndex = "1";
 
     // Create center circle with total count or order ID
     this.totalspan = document.createElement("div");
@@ -706,13 +706,13 @@ export class CustomMarkerMapbox {
     this.totalspan.addEventListener("mouseenter", () => {
       this.totalspan.style.transform = "translate(-50%, -130%) scale(1.1)";
       this.totalspan.style.boxShadow = "0 4px 8px rgba(0, 0, 0, 0.3)";
-      this.totalspan.style.zIndex = "1000";
+      this.totalspan.style.zIndex = "1";
     });
 
     this.totalspan.addEventListener("mouseleave", () => {
       this.totalspan.style.transform = "translate(-50%, -130%) scale(1)";
       this.totalspan.style.boxShadow = "0 2px 4px rgba(0, 0, 0, 0.2)";
-      this.totalspan.style.zIndex = "auto";
+      this.totalspan.style.zIndex = "1";
     });
 
     // Add click event listener to the center circle
@@ -800,13 +800,13 @@ export class CustomMarkerMapbox {
       span.addEventListener("mouseenter", () => {
         span.style.transform = "translate(-50%, -135%) scale(1.1)";
         span.style.boxShadow = "0 4px 8px rgba(0, 0, 0, 0.3)";
-        span.style.zIndex = "1000";
+        span.style.zIndex = "1";
       });
 
       span.addEventListener("mouseleave", () => {
         span.style.transform = "translate(-50%, -135%) scale(1)";
         span.style.boxShadow = "0 2px 4px rgba(0, 0, 0, 0.2)";
-        span.style.zIndex = "auto";
+        span.style.zIndex = "1";
       });
 
       // Add click event listener to child circles

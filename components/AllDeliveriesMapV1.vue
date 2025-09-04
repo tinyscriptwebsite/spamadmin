@@ -168,7 +168,7 @@
                   >{{ item.driver.fullName }}</nuxt-link
                 >
               </td>
-              <td class="fw-medium text-no-wrap">{{ item.ETADuration }}</td>
+              <td class="fw-medium text-no-wrap">{{ item.ETAValue }}</td>
               <td class="fw-medium text-no-wrap">
                 {{ formatTime(item.expectedDeliveryTime) }}
               </td>

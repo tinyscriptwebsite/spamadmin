@@ -58,7 +58,7 @@
                     >
                   </td>
                   <!-- <td class="fw-medium text-no-wrap">{{ item.distance }}</td> -->
-                  <td class="fw-medium text-no-wrap">{{ item.ETADuration }}</td>
+                  <td class="fw-medium text-no-wrap">{{ item.ETAValue }}</td>
                   <td class="fw-medium text-no-wrap">
                     {{ calculateDeliveryTime(item) || "-" }}
                   </td>

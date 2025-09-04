@@ -3563,7 +3563,7 @@ th .v-data-table-header__icon {
   justify-content: center;
   transition: transform 0.2s ease, filter 0.2s ease;
   position: relative;
-  z-index: 1000;
+  z-index: 1;
   pointer-events: auto;
   user-select: none;
   -webkit-user-select: none;
@@ -3621,4 +3621,12 @@ th .v-data-table-header__icon {
 
 .mapboxgl-popup-content {
   padding: 0.5rem !important;
+}
+
+.v-navigation-drawer{
+  z-index: 100 !important;
+}
+
+.v-dialog{
+  z-index: 101 !important;
 }

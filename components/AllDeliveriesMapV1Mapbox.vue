@@ -169,7 +169,7 @@
                   >{{ item.driver.fullName }}</nuxt-link
                 >
               </td>
-              <td class="fw-medium text-no-wrap">{{ item.ETADuration }}</td>
+              <td class="fw-medium text-no-wrap">{{ item.ETAValue }}</td>
               <td class="fw-medium text-no-wrap">
                 {{ formatTime(item.expectedDeliveryTime) }}
               </td>
@@ -763,16 +763,6 @@ export default {
         this.setupMapClickEvents();
         this.addMapEventListeners(); // Add popup repositioning event listeners
         this.receivePoints = true;
-
-        // Add navigation controls
-        this.map.addControl(
-          new this.$mapbox.gl.NavigationControl(),
-          "top-right"
-        );
-        this.map.addControl(
-          new this.$mapbox.gl.FullscreenControl(),
-          "top-right"
-        );
       });
 
       // Handle map errors
@@ -864,7 +854,7 @@ export default {
       element.style.width = "32px";
       element.style.height = "32px";
       element.style.cursor = "pointer";
-      element.style.zIndex = "10";
+      element.style.zIndex = "1";
       element.style.display = "flex";
       element.style.alignItems = "center";
       element.style.justifyContent = "center";
@@ -1380,7 +1370,7 @@ export default {
             const container = infoWindow._container;
             if (container && container.style) {
               // Ensure popup stays within map bounds
-              container.style.zIndex = "20";
+              container.style.zIndex = "2";
               container.style.position = "absolute";
 
               // Check if popup has order content (taller) or no order content (shorter)
@@ -1449,7 +1439,7 @@ export default {
             const container = infoWindow._container;
             if (container && container.style) {
               // Ensure popup stays within map bounds
-              container.style.zIndex = "20";
+              container.style.zIndex = "2";
               container.style.position = "absolute";
 
               // Check if popup has order content (taller) or no order content (shorter)
@@ -2315,7 +2305,7 @@ export default {
                 element.style.width = "32px";
                 element.style.height = "32px";
                 element.style.cursor = "pointer";
-                element.style.zIndex = "10";
+                element.style.zIndex = "1";
                 element.style.display = "flex";
                 element.style.alignItems = "center";
                 element.style.justifyContent = "center";
@@ -2387,7 +2377,7 @@ export default {
               closeOnClick: false,
               closeButton: false,
               className: "custom-popup",
-              maxWidth: "400px",
+              maxWidth: "450px",
               offset: [0, -20], // Default offset - will be adjusted based on content
               anchor: "bottom", // Position relative to marker
             });
@@ -3819,7 +3809,7 @@ export default {
               element.style.width = "32px";
               element.style.height = "32px";
               element.style.cursor = "pointer";
-              element.style.zIndex = "10";
+              element.style.zIndex = "1";
               element.style.display = "flex";
               element.style.alignItems = "center";
               element.style.justifyContent = "center";
@@ -3877,7 +3867,7 @@ export default {
             closeButton: false,
             closeOnClick: false,
             className: "custom-popup",
-            maxWidth: "400px",
+            maxWidth: "450px",
             offset: [0, -20], // Default offset - will be adjusted based on content
             anchor: "bottom", // Position relative to marker
           });
