@@ -13,7 +13,7 @@
           v-model="useHeatMap"
         /> -->
         <nuxt-link
-          to="/deliveries/delivered"
+          to="/deliveries/all-deliveries"
           class="btn-blue-bordered-1 border-0 rounded-pill py-2 px-3 d-table ms-auto me-0"
           >View All</nuxt-link
         >

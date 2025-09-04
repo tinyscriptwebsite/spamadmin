@@ -1,14 +1,20 @@
 <template>
   <v-dialog v-model="dialog" max-width="450">
     <template v-slot:activator="{ on, attrs }">
-      <a v-bind="attrs" v-on="on" class="list-action-1 blue--text" title="View Area Codes"
+      <a
+        v-bind="attrs"
+        v-on="on"
+        class="list-action-1 blue--text"
+        title="View Area Codes"
         ><i class="fas fa-eye"></i
       ></a>
     </template>
     <v-card rounded="xl" class="pa-4">
       <div class="charts-header mb-3">
         <p class="charts-title-1">Area Codes</p>
-        <a title="Close" @click="dialog = false"><i class="fas fa-times"></i></a>
+        <a title="Close" @click="dialog = false"
+          ><i class="fas fa-times"></i
+        ></a>
       </div>
       <div :id="mapKey" class="map-container"></div>
       <p class="opacity-50 fw-semibold mb-2">Area Codes</p>
@@ -20,6 +26,8 @@
 </template>
 
 <script>
+import { mapboxAccessToken } from "~/config";
+
 export default {
   props: {
     area: {
@@ -37,6 +45,7 @@ export default {
     return {
       dialog: false,
       map: undefined,
+      polygons: [],
     };
   },
   watch: {
@@ -45,15 +54,35 @@ export default {
         setTimeout(() => {
           this.initMap();
         }, 500);
+      } else {
+        // Clean up when dialog closes
+        this.cleanupMap();
       }
     },
   },
   methods: {
-    initMap() {
+    cleanupMap() {
       if (this.map) {
-        // Clear existing map
+        // Remove all polygon layers and sources
+        this.polygons.forEach((polygonId) => {
+          if (this.map.getLayer(polygonId)) {
+            this.map.removeLayer(polygonId);
+          }
+          if (this.map.getSource(polygonId)) {
+            this.map.removeSource(polygonId);
+          }
+        });
+        this.polygons = [];
+
+        // Remove the map instance
+        this.map.remove();
         this.map = null;
       }
+    },
+
+    initMap() {
+      // Clean up existing map first
+      this.cleanupMap();
 
       const mapElement = document.querySelector(`#${this.mapKey}`);
       if (!mapElement) {
@@ -61,82 +90,140 @@ export default {
         return;
       }
 
-      this.map = new google.maps.Map(mapElement, {
+      // Check if Mapbox plugin is available
+      if (!this.$mapbox || !this.$mapbox.utils || !this.$mapbox.gl) {
+        console.error("Mapbox plugin not available");
+        return;
+      }
+
+      // Create Mapbox map
+      this.map = this.$mapbox.utils.createMap(this.mapKey, {
         zoom: 10,
-        fullscreen: true,
-        center: { lat: 23.0225, lng: 72.5714 }, // Default center (Ahmedabad)
+        center: [72.5714, 23.0225], // Mapbox uses [lng, lat] format (Ahmedabad)
         minZoom: 6,
+        maxZoom: 18,
+        style:
+          this.$mapbox.defaultStyle || "mapbox://styles/mapbox/streets-v12",
       });
 
-      const geocoder = new google.maps.Geocoder();
-      const bounds = new google.maps.LatLngBounds();
-      const polygons = [];
+      // Add controls
+      this.map.addControl(new this.$mapbox.gl.NavigationControl(), "top-right");
+      this.map.addControl(new this.$mapbox.gl.FullscreenControl(), "top-right");
+
+      // Wait for map to load before adding data
+      this.map.on("load", () => {
+        this.loadAreaData();
+      });
+    },
+
+    async loadAreaData() {
+      const bounds = new this.$mapbox.gl.LngLatBounds();
       let geocodeCount = 0;
       const totalAreas = this.area.length;
 
-      this.area.forEach((areaName, index) => {
-        geocoder.geocode({ address: areaName }, (results, status) => {
+      if (totalAreas === 0) {
+        return;
+      }
+
+      for (const areaName of this.area) {
+        try {
+          // Use Mapbox Geocoding API - include postcode type for postal codes
+          const response = await fetch(
+            `https://api.mapbox.com/geocoding/v5/mapbox.places/${encodeURIComponent(areaName)}.json?access_token=${mapboxAccessToken}&types=place,locality,postcode&limit=1`
+          );
+          const data = await response.json();
+          console.log(data);
           geocodeCount++;
-          
-          if (status === "OK" && results.length > 0) {
-            const result = results[0];
-            
+
+          if (data.features && data.features.length > 0) {
+            const feature = data.features[0];
+            const center = feature.center; // [lng, lat]
+
             // Add center point to bounds
-            bounds.extend(result.geometry.location);
-            
-            // Create polygon for area boundaries
-            if (result.geometry.bounds) {
-              const ne = result.geometry.bounds.getNorthEast();
-              const sw = result.geometry.bounds.getSouthWest();
-              
-              // Create rectangle polygon for the area
+            bounds.extend(center);
+
+            // Create polygon for area boundaries using bounding box
+            if (feature.bbox) {
+              const [minLng, minLat, maxLng, maxLat] = feature.bbox;
+
+              // Create rectangle polygon coordinates
               const coords = [
-                { lat: ne.lat(), lng: ne.lng() },
-                { lat: ne.lat(), lng: sw.lng() },
-                { lat: sw.lat(), lng: sw.lng() },
-                { lat: sw.lat(), lng: ne.lng() },
+                [maxLng, maxLat], // northeast
+                [minLng, maxLat], // northwest
+                [minLng, minLat], // southwest
+                [maxLng, minLat], // southeast
+                [maxLng, maxLat], // close the polygon
               ];
-              
+
               // Add all coordinates to bounds
               coords.forEach((coord) => {
                 bounds.extend(coord);
               });
-              
-              // Create polygon
-              const polygon = new google.maps.Polygon({
-                paths: coords,
-                strokeColor: "#4285F4",
-                strokeOpacity: 0.8,
-                strokeWeight: 2,
-                fillColor: "#4285F4",
-                fillOpacity: 0.2,
-                title: areaName,
-              });
-              
-              polygon.setMap(this.map);
-              polygons.push(polygon);
-              
 
+              // Create polygon source and layer
+              const polygonId = `polygon-${geocodeCount}`;
+              this.polygons.push(polygonId);
+
+              this.map.addSource(polygonId, {
+                type: "geojson",
+                data: {
+                  type: "Feature",
+                  properties: {
+                    name: areaName,
+                  },
+                  geometry: {
+                    type: "Polygon",
+                    coordinates: [coords],
+                  },
+                },
+              });
+
+              this.map.addLayer({
+                id: polygonId,
+                type: "fill",
+                source: polygonId,
+                paint: {
+                  "fill-color": "#4285F4",
+                  "fill-opacity": 0.2,
+                },
+              });
+
+              this.map.addLayer({
+                id: `${polygonId}-stroke`,
+                type: "line",
+                source: polygonId,
+                paint: {
+                  "line-color": "#4285F4",
+                  "line-width": 2,
+                  "line-opacity": 0.8,
+                },
+              });
             }
           }
-          
+
           // When all geocoding is complete, fit bounds
           if (geocodeCount === totalAreas) {
             this.fitMapToBounds(bounds);
           }
-        });
-      });
+        } catch (error) {
+          console.error(`Error geocoding ${areaName}:`, error);
+          geocodeCount++;
+
+          // Still check if we're done
+          if (geocodeCount === totalAreas) {
+            this.fitMapToBounds(bounds);
+          }
+        }
+      }
     },
 
     fitMapToBounds(bounds) {
       if (!bounds.isEmpty()) {
-        // Add padding to bounds for better visibility
-        const padding = { top: 50, right: 50, bottom: 50, left: 50 };
-        
-        this.map.fitBounds(bounds, padding);
-        
-        // Set minimum zoom level to ensure areas are visible
-        google.maps.event.addListenerOnce(this.map, 'bounds_changed', () => {
+        // Fit bounds with padding
+        this.map.fitBounds(bounds, { padding: 50 });
+
+        // Set zoom limits after bounds are set
+        this.map.once("moveend", () => {
           const currentZoom = this.map.getZoom();
           if (currentZoom > 18) {
             this.map.setZoom(18);
@@ -149,3 +236,26 @@ export default {
   },
 };
 </script>
+
+<style scoped>
+.map-container {
+  width: 100%;
+  height: 300px;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+/* Mapbox specific styles */
+.mapboxgl-map {
+  border-radius: 8px;
+}
+
+.mapboxgl-ctrl-group {
+  border-radius: 4px;
+}
+
+.mapboxgl-ctrl-group button {
+  border-radius: 4px;
+}
+</style>
