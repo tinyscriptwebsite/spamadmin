@@ -368,7 +368,7 @@ export default {
       map: undefined,
       mapLoading: false,
       center: { lat: 23.0225, lng: 72.5714 }, // Default center (Ahmedabad, India)
-      zoom: 9, // Default zoom level
+      zoom: 12, // Default zoom level
       postalCodePolygon: null,
       cityPolygon: null,
       geocoder: null,
@@ -754,6 +754,13 @@ export default {
         maxZoom: 18,
         style:
           this.$mapbox.defaultStyle || "mapbox://styles/mapbox/streets-v11",
+        // Explicitly enable all gesture controls
+        scrollZoom: true,
+        doubleClickZoom: true,
+        dragPan: true,
+        dragRotate: true,
+        keyboard: true,
+        touchZoomRotate: true,
       });
 
       // Wait for map to load
@@ -1661,7 +1668,7 @@ export default {
         if (marker.infoWindow) {
           const { infoContent } = this.createInfoWindow(
             marker.driver,
-            marker.driver.total,
+            marker.total,
             marker.driver.activeDriverOrder
           );
           marker.infoWindow.setHTML(infoContent);
@@ -1856,7 +1863,6 @@ export default {
           lat: point.destinationLocation.coordinates[1],
           lng: point.destinationLocation.coordinates[0],
         };
-        console.log("pointOnMap", pointOnMap);
         if (!pointOnMap) {
           // Ensure status is properly set before creating marker
           if (!point.status || point.status.trim() === "") {
@@ -2288,7 +2294,7 @@ export default {
           // Get or create marker info
           let markerInfo = this.markers.get(item.driver._id);
           const { infoContent, uniqueId, viewOrderId, viewChatId } =
-            this.createInfoWindow(item.driver, item.driver.total, item.order);
+            this.createInfoWindow(item.driver, item.total, item.order);
           if (markerInfo) {
             // Update existing marker
             const marker = markerInfo.marker;
@@ -2377,7 +2383,7 @@ export default {
               closeOnClick: false,
               closeButton: false,
               className: "custom-popup",
-              maxWidth: "450px",
+              maxWidth: "350px",
               offset: [0, -20], // Default offset - will be adjusted based on content
               anchor: "bottom", // Position relative to marker
             });
@@ -2772,10 +2778,6 @@ export default {
                 markerInfo.customLabelMarker &&
                 markerInfo.customLabelMarker.position
               ) {
-                console.log(
-                  "markerInfo.customLabelMarker",
-                  markerInfo.customLabelMarker
-                );
                 const position = markerInfo.customLabelMarker.position;
                 bounds.extend([position.lng, position.lat]); // [lng, lat]
               } else if (markerInfo.items && markerInfo.items.length > 0) {
@@ -3077,7 +3079,7 @@ export default {
       const viewChatId = `view-chat-${Date.now()}-${Math.random()
         .toString(36)
         .substr(2, 9)}`;
-
+      total;
       if (order) {
         if (
           order?.status?.includes("PROGRESS") &&
@@ -3792,7 +3794,7 @@ export default {
         // Get or create marker info
         let markerInfo = this.markers.get(item.driver._id);
         const { infoContent, uniqueId, viewOrderId, viewChatId } =
-          this.createInfoWindow(item.driver, item.driver.total, item.order);
+          this.createInfoWindow(item.driver, item.total, item.order);
         if (markerInfo) {
           // Update existing marker
           const marker = markerInfo.marker;
@@ -3867,7 +3869,7 @@ export default {
             closeButton: false,
             closeOnClick: false,
             className: "custom-popup",
-            maxWidth: "450px",
+            maxWidth: "350px",
             offset: [0, -20], // Default offset - will be adjusted based on content
             anchor: "bottom", // Position relative to marker
           });
@@ -4616,7 +4618,6 @@ export default {
           this.resetToDefaultView();
         } else {
           // If no data loaded yet, just use the default center
-          console.log("No filters and no data loaded, using default center");
           this.map.setCenter([this.center.lng, this.center.lat]);
           this.map.setZoom(this.zoom);
         }
@@ -4777,32 +4778,17 @@ export default {
           const latSpan = ne.lat - sw.lat;
           const lngSpan = ne.lng - sw.lng;
 
-          // If the span is too large (crossing continents), use a different approach
-          if (lngSpan > 100) {
-            // More than 100 degrees longitude span
-
-            // Calculate center point of all markers
-            let centerLat = 0;
-            let centerLng = 0;
-            visibleMarkers.forEach((marker) => {
-              centerLat += marker.position.lat;
-              centerLng += marker.position.lng;
-            });
-            centerLat /= visibleMarkers.length;
-            centerLng /= visibleMarkers.length;
-
-            // Set center and use a reasonable zoom level
-            this.map.setCenter({ lat: centerLat, lng: centerLng });
-            this.map.setZoom(3); // World view zoom level - increased for better visibility
-          } else {
-            // Normal case - fit bounds
-            this.map.fitBounds(allBounds);
-          }
+          // Always use bounds fitting for consistent behavior
+          this.map.fitBounds(allBounds, {
+            padding: 100,
+            maxZoom: 15, // Prevent zooming too far in
+          });
         } else {
-          // Only one region has markers, use normal bounds fitting
+          // Only one region has markers, use improved bounds fitting
           const targetMarkers =
             indiaMarkers.length > 0 ? indiaMarkers : canadaMarkers;
           const regionName = indiaMarkers.length > 0 ? "India" : "Canada";
+
           // Create bounds for the selected region
           const bounds = this.createBounds();
           targetMarkers.forEach((marker) => {
@@ -4813,8 +4799,15 @@ export default {
           const ne = bounds.getNorthEast();
           const sw = bounds.getSouthWest();
 
-          // Fit bounds to show all markers in the selected region
-          this.map.fitBounds(bounds);
+          // Calculate bounds span to determine if we need special handling
+          const latSpan = ne.lat - sw.lat;
+          const lngSpan = ne.lng - sw.lng;
+
+          // Always use bounds fitting for consistent behavior
+          this.map.fitBounds(bounds, {
+            padding: 100,
+            maxZoom: 15, // Prevent zooming too far in
+          });
         }
 
         // Add listener to ensure reasonable zoom levels after bounds are set
@@ -4918,23 +4911,28 @@ export default {
 
       // If we have valid data, fit bounds; otherwise use default center
       if (hasData && bounds._sw && bounds._ne && !bounds.isEmpty()) {
-        this.map.fitBounds(bounds, { padding: 100 });
+        // Calculate bounds span to determine appropriate zoom strategy
+        const ne = bounds.getNorthEast();
+        const sw = bounds.getSouthWest();
+        const latSpan = ne.lat - sw.lat;
+        const lngSpan = ne.lng - sw.lng;
+
+        // Always use bounds fitting for consistent behavior
+        this.map.fitBounds(bounds, {
+          padding: 100,
+        });
 
         // Add some padding and ensure reasonable zoom levels
-        this.map.once("moveend", () => {
-          if (this.map.getZoom() > 12) {
-            this.map.setZoom(12);
-          }
-          if (this.map.getZoom() < 8) {
-            this.map.setZoom(8);
-          }
-        });
+        // this.map.once("moveend", () => {
+        //   if (this.map.getZoom() > 15) {
+        //     this.map.setZoom(15);
+        //   }
+        //   if (this.map.getZoom() < 3) {
+        //     this.map.setZoom(3);
+        //   }
+        // });
       } else {
         // Use default center and zoom - ensure we're using the correct coordinates
-        console.log(
-          "No valid order data found, using default center:",
-          this.center
-        );
         this.map.setCenter([this.center.lng, this.center.lat]);
         this.map.setZoom(this.zoom);
       }

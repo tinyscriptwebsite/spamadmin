@@ -132,7 +132,6 @@ export default {
             `https://api.mapbox.com/geocoding/v5/mapbox.places/${encodeURIComponent(areaName)}.json?access_token=${mapboxAccessToken}&types=place,locality,postcode&limit=1`
           );
           const data = await response.json();
-          console.log(data);
           geocodeCount++;
 
           if (data.features && data.features.length > 0) {

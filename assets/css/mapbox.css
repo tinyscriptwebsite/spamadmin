@@ -23,8 +23,8 @@
 
 /* Custom popup styles */
 .mapboxgl-popup {
-  max-width: 300px;
-  z-index: 10000 !important;
+  width: 350px !important;
+  z-index: 1 !important;
   position: absolute !important;
   pointer-events: auto !important;
   will-change: transform !important;
@@ -74,7 +74,7 @@
 
 /* Custom geocoder styles */
 .mapboxgl-ctrl-geocoder {
-  min-width: 300px;
+  min-width: 350px !important;
   font-size: 14px;
 }
 
@@ -88,7 +88,7 @@
 
 .mapboxgl-ctrl-geocoder--input:focus {
   outline: none;
-  border-color: #0066FF;
+  border-color: #0066ff;
   box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.1);
 }
 
@@ -173,31 +173,33 @@
 }
 
 .mapbox-loading::after {
-  content: '';
+  content: "";
   display: inline-block;
   width: 20px;
   height: 20px;
-  border: 2px solid #0066FF;
+  border: 2px solid #0066ff;
   border-radius: 50%;
   border-top-color: transparent;
   animation: spin 1s ease-in-out infinite;
 }
 
 @keyframes spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /* Responsive adjustments */
 @media (max-width: 768px) {
   .mapboxgl-ctrl-geocoder {
-    min-width: 250px;
+    width: 350px !important;
   }
-  
+
   .mapboxgl-ctrl-group button {
     width: 32px;
     height: 32px;
   }
-  
+
   .mapboxgl-ctrl-zoom-in,
   .mapboxgl-ctrl-zoom-out {
     width: 32px;

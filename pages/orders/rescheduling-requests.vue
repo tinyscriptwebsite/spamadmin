@@ -328,8 +328,8 @@ export default {
             originalEnd.setHours(23, 59, 59, 999);
 
             this.list = this.allList.filter((order) => {
-              const createdAt = new Date(order.createdAt);
-              return createdAt >= originalStart && createdAt <= originalEnd;
+              const deliveryDate = new Date(order.deliveryDate);
+              return deliveryDate >= originalStart && deliveryDate <= originalEnd;
             });
           } else if (response.data.message)
             this.$root.Notification.error(response.data.message);

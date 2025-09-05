@@ -53,7 +53,7 @@ export default {
       polylines: [],
       routeOnMap: new Map(),
       historyRouteOptions: {
-        color: '#4CAF50',
+        color: "#4CAF50",
         opacity: 0.7,
         width: 5,
         zIndex: 1,
@@ -95,7 +95,7 @@ export default {
       });
 
       // Wait for map to load before adding elements
-      this.map.on('load', () => {
+      this.map.on("load", () => {
         this.addMarkersAndRoutes();
       });
     },
@@ -106,21 +106,28 @@ export default {
       // Add destination markers
       this.locations.forEach((location) => {
         // Create custom marker element
-        const markerEl = document.createElement('div');
-        markerEl.className = 'custom-marker';
-        markerEl.style.backgroundImage = `url(/images/${location.icon || "dispatcher-icon-1.png"})`;
-        markerEl.style.width = '32px';
-        markerEl.style.height = '32px';
-        markerEl.style.backgroundSize = 'contain';
-        markerEl.style.backgroundRepeat = 'no-repeat';
-        markerEl.style.cursor = 'pointer';
+        const markerEl = document.createElement("div");
+        markerEl.className = "custom-marker";
+        markerEl.style.backgroundImage = `url(/images/${
+          location.icon || "dispatcher-icon-1.png"
+        })`;
+        markerEl.style.width = "32px";
+        markerEl.style.height = "32px";
+        markerEl.style.backgroundSize = "contain";
+        markerEl.style.backgroundRepeat = "no-repeat";
+        markerEl.style.cursor = "pointer";
 
         // Create and add marker using the plugin
-        const marker = this.$mapbox.utils.createMarker({ element: markerEl })
+        const marker = this.$mapbox.utils
+          .createMarker({ element: markerEl })
           .setLngLat([location.lng, location.lat])
-          .setPopup(this.$mapbox.utils.createPopup().setHTML(`<h3>${location.name}</h3>`))
+          .setPopup(
+            this.$mapbox.utils
+              .createPopup()
+              .setHTML(`<h3>${location.name}</h3>`)
+          )
           .addTo(this.map);
-        
+
         this.markers.push(marker);
         bounds.extend([location.lng, location.lat]);
       });
@@ -130,55 +137,63 @@ export default {
         if (this.driverLocation.length > 1) {
           // Show driver location history (multiple points) with polyline and origin marker only
           this.drawDriverHistoryRoute();
-          
-          // Add only the origin marker (first point)
-          const driverMarkerEl = document.createElement('div');
-          driverMarkerEl.className = 'custom-marker';
-          driverMarkerEl.style.backgroundImage = 'url(/images/driver-online.png)';
-          driverMarkerEl.style.width = '32px';
-          driverMarkerEl.style.height = '32px';
-          driverMarkerEl.style.backgroundSize = 'contain';
-          driverMarkerEl.style.backgroundRepeat = 'no-repeat';
-          driverMarkerEl.style.cursor = 'pointer';
 
-          const originMarker = this.$mapbox.utils.createMarker({ element: driverMarkerEl })
+          // Add only the origin marker (first point)
+          const driverMarkerEl = document.createElement("div");
+          driverMarkerEl.className = "custom-marker";
+          driverMarkerEl.style.backgroundImage =
+            "url(/images/driver-online.png)";
+          driverMarkerEl.style.width = "32px";
+          driverMarkerEl.style.height = "32px";
+          driverMarkerEl.style.backgroundSize = "contain";
+          driverMarkerEl.style.backgroundRepeat = "no-repeat";
+          driverMarkerEl.style.cursor = "pointer";
+
+          const originMarker = this.$mapbox.utils
+            .createMarker({ element: driverMarkerEl })
             .setLngLat([this.driverLocation[0].lng, this.driverLocation[0].lat])
-            .setPopup(this.$mapbox.utils.createPopup().setHTML('<h3>Driver Origin</h3>'))
+            .setPopup(
+              this.$mapbox.utils.createPopup().setHTML("<h3>Driver Origin</h3>")
+            )
             .addTo(this.map);
-          
+
           this.markers.push(originMarker);
-          
+
           // Add bounds for all polyline points
           this.driverLocation.forEach((driverLoc) => {
             bounds.extend([driverLoc.lng, driverLoc.lat]);
           });
         } else {
           // Show single driver location with route to destination
-          const driverMarkerEl = document.createElement('div');
-          driverMarkerEl.className = 'custom-marker';
-          driverMarkerEl.style.backgroundImage = 'url(/images/driver-online.png)';
-          driverMarkerEl.style.width = '32px';
-          driverMarkerEl.style.height = '32px';
-          driverMarkerEl.style.backgroundSize = 'contain';
-          driverMarkerEl.style.backgroundRepeat = 'no-repeat';
-          driverMarkerEl.style.cursor = 'pointer';
+          const driverMarkerEl = document.createElement("div");
+          driverMarkerEl.className = "custom-marker";
+          driverMarkerEl.style.backgroundImage =
+            "url(/images/driver-online.png)";
+          driverMarkerEl.style.width = "32px";
+          driverMarkerEl.style.height = "32px";
+          driverMarkerEl.style.backgroundSize = "contain";
+          driverMarkerEl.style.backgroundRepeat = "no-repeat";
+          driverMarkerEl.style.cursor = "pointer";
 
-          const driverMarker = this.$mapbox.utils.createMarker({ element: driverMarkerEl })
+          const driverMarker = this.$mapbox.utils
+            .createMarker({ element: driverMarkerEl })
             .setLngLat([this.driverLocation[0].lng, this.driverLocation[0].lat])
-            .setPopup(this.$mapbox.utils.createPopup().setHTML('<h3>Driver Location</h3>'))
+            .setPopup(
+              this.$mapbox.utils
+                .createPopup()
+                .setHTML("<h3>Driver Location</h3>")
+            )
             .addTo(this.map);
-          
+
           this.markers.push(driverMarker);
-          bounds.extend([this.driverLocation[0].lng, this.driverLocation[0].lat]);
+          bounds.extend([
+            this.driverLocation[0].lng,
+            this.driverLocation[0].lat,
+          ]);
 
           // Calculate route between driver and first destination
           if (this.locations.length > 0) {
-            console.log('Calling calculateRoute with driver location and destinations');
-            console.log('Driver location:', this.driverLocation[0]);
-            console.log('First destination:', this.locations[0]);
             this.calculateRoute();
-          } else {
-            console.log('No destinations available for route calculation');
           }
         }
       }
@@ -193,187 +208,177 @@ export default {
         this.driverLocation.length === 0 ||
         this.locations.length === 0
       ) {
-        console.log('Route calculation skipped: missing driver location or destinations');
+        
         return;
       }
 
       const origin = [this.driverLocation[0].lng, this.driverLocation[0].lat];
       const destination = [this.locations[0].lng, this.locations[0].lat];
 
-      console.log('Calculating route from:', origin, 'to:', destination);
 
       // Clear any existing route first
       this.clearRoute();
 
       // Use Mapbox plugin directions utility
-      this.$mapbox.utils.getDirections(origin, destination, 'driving')
-        .then(route => {
-          console.log('Route response:', route);
+      this.$mapbox.utils
+        .getDirections(origin, destination, "driving")
+        .then((route) => {
           if (route && route.geometry && this.map && this.map.isStyleLoaded()) {
             // Try plugin method first
             try {
-              const routeLine = this.$mapbox.utils.createRouteLine(this.map, route, {
-                paint: {
-                  'line-color': '#4285F4',
-                  'line-width': this.activeRouteOptions.width || 5,
-                  'line-opacity': this.activeRouteOptions.opacity || 0.8
+              const routeLine = this.$mapbox.utils.createRouteLine(
+                this.map,
+                route,
+                {
+                  paint: {
+                    "line-color": "#4285F4",
+                    "line-width": this.activeRouteOptions.width || 5,
+                    "line-opacity": this.activeRouteOptions.opacity || 0.8,
+                  },
                 }
-              });
-              console.log('Plugin route line created:', routeLine);
+              );
             } catch (error) {
-              console.log('Plugin method failed, trying manual route creation:', error);
+             
               this.createRouteManually(route);
             }
-            
+
             // Always try manual approach as well to ensure route is visible
-            console.log('Creating route manually as backup');
             this.createRouteManually(route);
 
             // Update bounds to include the route
             const bounds = new this.$mapbox.gl.LngLatBounds();
             bounds.extend(origin);
             bounds.extend(destination);
-            
+
             // Extend bounds with route coordinates
             if (route.geometry.coordinates) {
-              route.geometry.coordinates.forEach(coord => {
+              route.geometry.coordinates.forEach((coord) => {
                 bounds.extend(coord);
               });
             }
 
             this.map.fitBounds(bounds, { padding: 50, duration: 0 });
           } else {
-            console.warn('No valid route received from directions API');
+            console.warn("No valid route received from directions API");
           }
         })
-        .catch(error => {
-          console.error('Directions request failed:', error);
+        .catch((error) => {
+          console.error("Directions request failed:", error);
           // Create a simple straight line as fallback
-          console.log('Creating fallback straight line route');
           this.createFallbackRoute(origin, destination);
         });
     },
 
     clearRoute() {
       if (!this.map) return;
-      
+
       try {
         // Remove route layer if it exists
-        if (this.map.getLayer('route')) {
-          this.map.removeLayer('route');
+        if (this.map.getLayer("route")) {
+          this.map.removeLayer("route");
         }
         // Remove route source if it exists
-        if (this.map.getSource('route')) {
-          this.map.removeSource('route');
+        if (this.map.getSource("route")) {
+          this.map.removeSource("route");
         }
-        console.log('Route cleared successfully');
       } catch (error) {
-        console.error('Error clearing route:', error);
+        console.error("Error clearing route:", error);
       }
     },
 
     createRouteManually(route) {
       if (!this.map || !this.map.isStyleLoaded()) {
-        console.warn('Map not ready for route creation');
+        console.warn("Map not ready for route creation");
         return;
       }
-      
+
       try {
-        console.log('Starting manual route creation with route:', route);
-        
+
         // Clear any existing route first
         this.clearRoute();
 
-        // Add route source
-        console.log('Adding route source...');
-        this.map.addSource('route', {
-          type: 'geojson',
+        this.map.addSource("route", {
+          type: "geojson",
           data: {
-            type: 'Feature',
+            type: "Feature",
             properties: {},
-            geometry: route.geometry
-          }
+            geometry: route.geometry,
+          },
         });
 
         // Add route layer
-        console.log('Adding route layer...');
         this.map.addLayer({
-          id: 'route',
-          type: 'line',
-          source: 'route',
+          id: "route",
+          type: "line",
+          source: "route",
           layout: {
-            'line-join': 'round',
-            'line-cap': 'round'
+            "line-join": "round",
+            "line-cap": "round",
           },
           paint: {
-            'line-color': '#4285F4',
-            'line-width': this.activeRouteOptions.width || 5,
-            'line-opacity': this.activeRouteOptions.opacity || 0.8
-          }
+            "line-color": "#4285F4",
+            "line-width": this.activeRouteOptions.width || 5,
+            "line-opacity": this.activeRouteOptions.opacity || 0.8,
+          },
         });
 
-        console.log('Manual route creation successful - route should be visible now');
         
+
         // Verify the layer was added
-        if (this.map.getLayer('route')) {
-          console.log('Route layer confirmed to exist on map');
+        if (this.map.getLayer("route")) {
         } else {
-          console.error('Route layer was not added to map');
+          console.error("Route layer was not added to map");
         }
-        
       } catch (error) {
-        console.error('Manual route creation failed:', error);
+        console.error("Manual route creation failed:", error);
       }
     },
 
     createFallbackRoute(origin, destination) {
       if (!this.map || !this.map.isStyleLoaded()) {
-        console.warn('Map not ready for fallback route creation');
+        console.warn("Map not ready for fallback route creation");
         return;
       }
-      
+
       try {
-        console.log('Creating fallback route from', origin, 'to', destination);
-        
+
         // Clear any existing route first
         this.clearRoute();
 
         // Create a simple straight line between the two points
         const fallbackRoute = {
-          type: 'Feature',
+          type: "Feature",
           properties: {},
           geometry: {
-            type: 'LineString',
-            coordinates: [origin, destination]
-          }
+            type: "LineString",
+            coordinates: [origin, destination],
+          },
         };
 
         // Add route source
-        this.map.addSource('route', {
-          type: 'geojson',
-          data: fallbackRoute
+        this.map.addSource("route", {
+          type: "geojson",
+          data: fallbackRoute,
         });
 
         // Add route layer
         this.map.addLayer({
-          id: 'route',
-          type: 'line',
-          source: 'route',
+          id: "route",
+          type: "line",
+          source: "route",
           layout: {
-            'line-join': 'round',
-            'line-cap': 'round'
+            "line-join": "round",
+            "line-cap": "round",
           },
           paint: {
-            'line-color': '#FF0000', // Red color to distinguish from normal route
-            'line-width': 3,
-            'line-opacity': 0.8
-          }
+            "line-color": "#FF0000", // Red color to distinguish from normal route
+            "line-width": 3,
+            "line-opacity": 0.8,
+          },
         });
 
-        console.log('Fallback route created successfully');
-        
       } catch (error) {
-        console.error('Fallback route creation failed:', error);
+        console.error("Fallback route creation failed:", error);
       }
     },
 
@@ -385,35 +390,35 @@ export default {
       const coordinates = simplifiedPath.map((p) => [p.lng, p.lat]);
 
       // Add source for driver history route
-      this.map.addSource('driver-history', {
-        type: 'geojson',
+      this.map.addSource("driver-history", {
+        type: "geojson",
         data: {
-          type: 'Feature',
+          type: "Feature",
           properties: {},
           geometry: {
-            type: 'LineString',
-            coordinates: coordinates
-          }
-        }
+            type: "LineString",
+            coordinates: coordinates,
+          },
+        },
       });
 
       // Add layer for driver history route
       this.map.addLayer({
-        id: 'driver-history',
-        type: 'line',
-        source: 'driver-history',
+        id: "driver-history",
+        type: "line",
+        source: "driver-history",
         layout: {
-          'line-join': 'round',
-          'line-cap': 'round'
+          "line-join": "round",
+          "line-cap": "round",
         },
         paint: {
-          'line-color': this.historyRouteOptions.color,
-          'line-width': this.historyRouteOptions.width,
-          'line-opacity': this.historyRouteOptions.opacity
-        }
+          "line-color": this.historyRouteOptions.color,
+          "line-width": this.historyRouteOptions.width,
+          "line-opacity": this.historyRouteOptions.opacity,
+        },
       });
 
-      this.routeOnMap.set('driver-history-path', 'driver-history');
+      this.routeOnMap.set("driver-history-path", "driver-history");
     },
 
     simplifyPath(points) {
@@ -443,10 +448,10 @@ export default {
         marker.remove();
       });
       this.markers = [];
-      
+
       // Only proceed if map exists
       if (!this.map) return;
-      
+
       // Clear routes from map
       this.routeOnMap.forEach((routeId) => {
         if (this.map.getLayer(routeId)) {
@@ -457,7 +462,7 @@ export default {
         }
       });
       this.routeOnMap.clear();
-      
+
       // Clear route
       this.clearRoute();
     },

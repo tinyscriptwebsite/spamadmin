@@ -342,7 +342,6 @@ export const getStatusColor = (status) => {
 };
 
 export const iconSelector = (status, bearing) => {
-  console.log("status", status);
   if (status) {
     if (status?.includes("IN_PROGRESS"))
       return `<svg transform="rotate(${bearing})" width="26" height="38" viewBox="0 0 26 38" fill="none" xmlns="http://www.w3.org/2000/svg">
