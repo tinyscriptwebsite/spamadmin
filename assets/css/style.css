@@ -1755,7 +1755,7 @@ div.dt-container .dt-paging .dt-paging-button.disabled {
   flex-grow: 0;
   background: #fff;
   border: 1px solid #f4f7fe;
-  box-shadow: 0px 4px 20px 0px #0000000d;
+  /* box-shadow: 0px 4px 20px 0px #0000000d; */
   position: relative;
   z-index: 1;
   cursor: pointer;
@@ -1766,7 +1766,7 @@ div.dt-container .dt-paging .dt-paging-button.disabled {
   flex-basis: calc(100% - 48px);
   flex-grow: 0;
   background: #fff;
-  box-shadow: 0px 4px 20px 0px #0000000d;
+  /* box-shadow: 0px 4px 20px 0px #0000000d; */
   border-radius: 6px;
   padding: 6px 10px;
   display: inline-flex;
@@ -3544,7 +3544,7 @@ textarea:disabled {
   padding: 1rem;
   background: #fff;
   border-radius: 8px;
-  box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+  /* box-shadow: 0 0 8px rgba(0, 0, 0, 0.1); */
 }
 
 th .v-data-table-header__sort-badge,

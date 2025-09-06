@@ -1056,7 +1056,7 @@ export default {
             this.list = this.allList
               .filter((order) => {
                 const conditionDate =
-                  order.status === "RESCHEDULED"
+                  order.status === "RESCHEDULED" || order.status === "RESCHEDULE_REQUEST"
                     ? new Date(order.deliveryDate)
                     : order.status.includes("DELIVERED")
                     ? new Date(order.deliveredAt)
@@ -1084,7 +1084,7 @@ export default {
 
             const previousPeriodOrders = this.allList.filter((order) => {
               const conditionDate =
-                order.status === "RESCHEDULED"
+              order.status === "RESCHEDULED" || order.status === "RESCHEDULE_REQUEST"
                   ? new Date(order.deliveryDate)
                   : order.status.includes("DELIVERED")
                   ? new Date(order.deliveredAt)

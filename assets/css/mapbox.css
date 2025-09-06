@@ -10,7 +10,7 @@
 
 /* Custom marker styles */
 .mapbox-marker {
-  cursor: pointer;
+  cursor: pointer !important;
   will-change: transform, opacity;
   transform-origin: center;
   transition: transform 0.2s ease;
@@ -19,6 +19,34 @@
 .mapbox-marker:hover {
   transform: scale(1.1);
   transition: transform 0.2s ease;
+  cursor: pointer !important;
+}
+
+/* Driver marker specific styles to prevent grab cursor */
+.driver-marker {
+  cursor: pointer !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  -moz-user-select: none !important;
+  -ms-user-select: none !important;
+  background: transparent !important;
+  border: none !important;
+  outline: none !important;
+}
+
+.driver-marker:hover {
+  cursor: pointer !important;
+  transform: scale(1.1);
+  transition: transform 0.2s ease;
+}
+
+/* Override any grab cursor styles */
+.driver-marker * {
+  cursor: pointer !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  -moz-user-select: none !important;
+  -ms-user-select: none !important;
 }
 
 /* Custom popup styles */
@@ -168,7 +196,6 @@
   background-color: rgba(255, 255, 255, 0.9);
   padding: 20px;
   border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
   text-align: center;
 }
 

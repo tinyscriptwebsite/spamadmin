@@ -860,14 +860,22 @@ export default {
       element.innerHTML = icon; // Use innerHTML for SVG icons like in DriverDirections.vue
       element.style.width = "32px";
       element.style.height = "32px";
-      element.style.cursor = "pointer";
+      element.style.cursor = "pointer !important"; // Force pointer cursor
       element.style.zIndex = "1";
-      element.style.display = "flex";
-      element.style.alignItems = "center";
-      element.style.justifyContent = "center";
+      // element.style.display = "flex";
+      // element.style.alignItems = "center";
+      // element.style.justifyContent = "center";
       element.style.pointerEvents = "auto";
       element.style.position = "relative";
+      element.style.userSelect = "none"; // Prevent text selection
+      element.style.webkitUserSelect = "none"; // Prevent text selection on webkit
+      element.style.mozUserSelect = "none"; // Prevent text selection on moz
+      element.style.msUserSelect = "none"; // Prevent text selection on ms
       element.title = driverName;
+
+      // Ensure the element is clickable
+      element.setAttribute("data-clickable", "true");
+      element.setAttribute("data-driver-name", driverName || "Unknown");
 
       return element;
     },
@@ -1138,7 +1146,7 @@ export default {
           bounds.extend([destination.lng, destination.lat]);
           bounds.extend([origin.lng, origin.lat]);
 
-          this.map.fitBounds(bounds, { padding: 50 });
+          this.map.fitBounds(bounds, { padding: 200 });
         } else {
           // Show planned route only when no driver history exists using Mapbox Directions API
           try {
@@ -1183,7 +1191,7 @@ export default {
                 bounds.extend([origin.lng, origin.lat]);
                 bounds.extend([destination.lng, destination.lat]);
 
-                this.map.fitBounds(bounds, { padding: 50 });
+                this.map.fitBounds(bounds, { padding: 200 });
               }
             }
           } catch (error) {
@@ -1321,8 +1329,41 @@ export default {
     addInfoWindowCloseListener(infoWindow) {
       // For Mapbox popups, listen for close events
       infoWindow.on("close", () => {
+        // Check if this popup should stay open for in-progress orders
+        if (this.shouldKeepPopupOpen(infoWindow)) {
+          // Reopen the popup immediately
+          setTimeout(() => {
+            if (infoWindow && (!infoWindow.isOpen || !infoWindow.isOpen())) {
+              infoWindow.addTo(this.map);
+              this.addActiveInfoWindow(infoWindow);
+            }
+          }, 50);
+          return; // Don't remove from active windows
+        }
         this.removeActiveInfoWindow(infoWindow);
       });
+    },
+
+    // Method to check if a popup should stay open for in-progress orders
+    shouldKeepPopupOpen(infoWindow) {
+      if (!infoWindow || !infoWindow.openedByClick) {
+        return false; // Only keep manually opened popups open
+      }
+
+      // Find the marker info for this popup
+      for (let [driverId, markerInfo] of this.markers) {
+        if (markerInfo.infoWindow === infoWindow) {
+          // Check if this is for an in-progress order
+          if (markerInfo.driver && markerInfo.driver.activeDriverOrder) {
+            const order = markerInfo.driver.activeDriverOrder;
+            if (order.status && order.status.includes("PROGRESS")) {
+              return true;
+            }
+          }
+          break;
+        }
+      }
+      return false;
     },
 
     // Method to add map event listeners for popup repositioning
@@ -1342,10 +1383,10 @@ export default {
       };
 
       // Reposition popups when map zoom changes (debounced)
-      this.map.on("zoom", debouncedReposition);
+      // this.map.on("zoom", debouncedReposition);
 
       // Reposition popups when map moves (debounced)
-      this.map.on("move", debouncedReposition);
+      // this.map.on("move", debouncedReposition);
     },
 
     // Method to reposition all active popups
@@ -1486,6 +1527,33 @@ export default {
           console.warn("Error ensuring popup positioning:", error);
         }
       });
+    },
+
+    // Method to ensure marker element is properly set up for clicking
+    ensureMarkerClickability(markerElement, driverId, order) {
+      if (!markerElement) return;
+
+      // Ensure the element has proper clickable styles
+      markerElement.style.pointerEvents = "auto";
+      markerElement.style.cursor = "pointer !important"; // Force pointer cursor
+      markerElement.style.userSelect = "none";
+      markerElement.style.webkitUserSelect = "none";
+      markerElement.style.mozUserSelect = "none";
+      markerElement.style.msUserSelect = "none";
+      markerElement.style.background = "transparent";
+      markerElement.style.border = "none";
+      markerElement.style.outline = "none";
+
+      // Add a data attribute to identify clickable markers
+      markerElement.setAttribute("data-clickable", "true");
+      markerElement.setAttribute("data-driver-id", driverId);
+
+      // Ensure the element is not disabled
+      markerElement.removeAttribute("disabled");
+      markerElement.removeAttribute("readonly");
+
+      // Force a reflow to ensure styles are applied
+      markerElement.offsetHeight;
     },
 
     // Remove the duplicate beforeDestroy method since it's already defined above
@@ -1900,16 +1968,6 @@ export default {
             // Any additional updates can be added here
           });
         } else {
-          // Check if status has changed and update custom marker if needed
-          // if (pointOnMap.status !== point.status) {
-          //   // Update the stored status
-          //   pointOnMap.status = point.status;
-
-          //   // Update the custom marker color based on new status
-          //   if (pointOnMap.customLabelMarker) {
-          //     pointOnMap.customLabelMarker.updateColor();
-          //   }
-          // }
 
           // Always update the items array for the CustomMarker (if it's a cluster)
           // This ensures pointOnMap.items reflects the latest data for the cluster
@@ -1994,10 +2052,9 @@ export default {
           if (this.orders && this.orders.length > 0 && this.markers.size > 0) {
             await this.zoomToFilteredResults();
           } else {
-            // If no valid data, use default center
-            console.log("No valid data for filtering, using default center");
-            this.map.setCenter([this.center.lng, this.center.lat]);
-            this.map.setZoom(this.zoom);
+            // If no valid data, don't zoom to default center - keep current view
+            console.log("No valid data for filtering, keeping current map view");
+            // Do not change map center or zoom when no orders are found
           }
         }
       }, 1000);
@@ -2310,19 +2367,42 @@ export default {
                 element.innerHTML = icon; // Use SVG content directly
                 element.style.width = "32px";
                 element.style.height = "32px";
-                element.style.cursor = "pointer";
+                element.style.cursor = "pointer !important"; // Force pointer cursor
                 element.style.zIndex = "1";
                 element.style.display = "flex";
                 element.style.alignItems = "center";
                 element.style.justifyContent = "center";
+                element.style.userSelect = "none";
+                element.style.webkitUserSelect = "none";
+                element.style.mozUserSelect = "none";
+                element.style.msUserSelect = "none";
+                element.style.background = "transparent";
+                element.style.border = "none";
+                element.style.outline = "none";
               }
             }
 
+            // Check if popup was open before updating content
+            const wasPopupOpen = markerInfo.infoWindow.isOpen && markerInfo.infoWindow.isOpen();
+            const wasManuallyOpened = markerInfo.infoWindow.openedByClick;
+            
             markerInfo.infoWindow.setHTML(infoContent);
             // Re-attach the popup to the marker to ensure it works
             marker.setPopup(markerInfo.infoWindow);
             // Force popup to reposition correctly after marker update
             this.forcePopupReposition(markerInfo.infoWindow, marker);
+            
+            // If popup was manually opened and is for an in-progress order, keep it open
+            if (wasManuallyOpened && wasPopupOpen && item.order && item.order.status && item.order.status.includes("PROGRESS")) {
+              // Reopen the popup if it was closed during the update
+              setTimeout(() => {
+                if (markerInfo.infoWindow && (!markerInfo.infoWindow.isOpen || !markerInfo.infoWindow.isOpen())) {
+                 
+                  markerInfo.infoWindow.addTo(this.map);
+                  this.addActiveInfoWindow(markerInfo.infoWindow);
+                }
+              }, 100);
+            }
 
             markerInfo.isOnline = item.driver.isOnline;
             markerInfo.driver = item.driver; // Update driver data
@@ -2397,7 +2477,8 @@ export default {
             if (infoWindow) {
               // Attach the popup to the marker for Mapbox
               marker.setPopup(infoWindow);
-            }
+              
+            } 
             // Create new marker info
             markerInfo = {
               marker,
@@ -2764,7 +2845,7 @@ export default {
               containLocation = position.lat ? position.lat : null; // lat
             } else if (markerInfo.items && markerInfo.items.length > 0) {
               // Fallback: use the first item's coordinates
-              const firstItem = markerInfo.items[1];
+              const firstItem = markerInfo.items[0];
               if (
                 firstItem.destinationLocation &&
                 firstItem.destinationLocation.coordinates
@@ -2801,13 +2882,30 @@ export default {
       // Then, handle driver markers (origin points)
       this.markers.forEach((markerInfo) => {
         if (markerInfo.type === "driver" && markerInfo.driver) {
-          // Check if driver has an active order matching the status
           const driver = markerInfo.driver;
-          if (driver.activeDriverOrder) {
-            let statusCondition =
-              driver.activeDriverOrder?.status?.includes(target);
-
-            if (statusCondition && markerInfo.marker) {
+          
+          // Check if driver has an order matching the target status
+          // First check the driver's current order
+          if (driver.order && driver.order.status && driver.order.status.includes(target)) {
+            if (markerInfo.marker) {
+              const position = markerInfo.marker.getLngLat();
+              if (position) {
+                bounds.extend([position.lng, position.lat]);
+                if (!useBounds) useBounds = true;
+              }
+            }
+          }
+          
+          // Also check if driver has any orders in the orders array with target status
+          if (this.orders && this.orders.length > 0) {
+            const driverHasOrderWithStatus = this.orders.some(order => 
+              order.driver && 
+              order.driver._id === driver._id && 
+              order.status && 
+              order.status.includes(target)
+            );
+            
+            if (driverHasOrderWithStatus && markerInfo.marker) {
               const position = markerInfo.marker.getLngLat();
               if (position) {
                 bounds.extend([position.lng, position.lat]);
@@ -3810,18 +3908,40 @@ export default {
               element.innerHTML = icon; // Use SVG content directly
               element.style.width = "32px";
               element.style.height = "32px";
-              element.style.cursor = "pointer";
+              element.style.cursor = "pointer !important"; // Force pointer cursor
               element.style.zIndex = "1";
               element.style.display = "flex";
               element.style.alignItems = "center";
               element.style.justifyContent = "center";
+              element.style.userSelect = "none";
+              element.style.webkitUserSelect = "none";
+              element.style.mozUserSelect = "none";
+              element.style.msUserSelect = "none";
+              element.style.background = "transparent";
+              element.style.border = "none";
+              element.style.outline = "none";
             }
           }
+          // Check if popup was open before updating content
+          const wasPopupOpen = markerInfo.infoWindow.isOpen && markerInfo.infoWindow.isOpen();
+          const wasManuallyOpened = markerInfo.infoWindow.openedByClick;
+          
           markerInfo.infoWindow.setHTML(infoContent);
           // Re-attach the popup to the marker to ensure it works
           marker.setPopup(markerInfo.infoWindow);
           // Force popup to reposition correctly after marker update
           this.forcePopupReposition(markerInfo.infoWindow, marker);
+          
+          // If popup was manually opened and is for an in-progress order, keep it open
+          if (wasManuallyOpened && wasPopupOpen && item.order && item.order.status && item.order.status.includes("PROGRESS")) {
+            // Reopen the popup if it was closed during the update
+            setTimeout(() => {
+              if (markerInfo.infoWindow && (!markerInfo.infoWindow.isOpen || !markerInfo.infoWindow.isOpen())) {
+                markerInfo.infoWindow.addTo(this.map);
+                this.addActiveInfoWindow(markerInfo.infoWindow);
+              }
+            }, 100);
+          }
           markerInfo.isOnline = item.driver.isOnline;
           markerInfo.driver = item.driver; // Update driver data
 
@@ -3883,7 +4003,8 @@ export default {
           // Only attach popup if it was created successfully
           if (infoWindow) {
             marker.setPopup(infoWindow);
-          }
+            
+          } 
 
           // Create new marker info
           markerInfo = {
@@ -3981,19 +4102,23 @@ export default {
           remainingMinutes = this.lastRemainingMinutesMap[order.orderId] || 0;
         }
 
-        // If remaining minutes is less than 7 and greater than 0, show info window
-        if (remainingMinutes < 7 && remainingMinutes > 0) {
-          // Check if this info window is already open
-          const isAlreadyOpen = this.activeInfoWindows.includes(
-            markerInfo.infoWindow
-          );
+        // For in-progress orders, ensure the popup stays open if it was manually opened
+        // Check if this info window is already open
+        const isAlreadyOpen = this.activeInfoWindows.includes(
+          markerInfo.infoWindow
+        );
 
-          if (!isAlreadyOpen) {
+        if (!isAlreadyOpen) {
+          // If remaining minutes is less than 7 and greater than 0, show info window automatically
+          if (remainingMinutes < 7 && remainingMinutes > 0) {
             // For Mapbox, popups are automatically shown when needed
             // since they're attached via setPopup(). We just need to track the active state.
             this.addActiveInfoWindow(markerInfo.infoWindow);
             markerInfo.infoWindow.openedByClick = false; // Mark as auto-opened
           }
+        } else {
+          // If popup is already open, ensure it stays open for in-progress orders
+          // This prevents the popup from being closed during marker updates
         }
       }
     },
@@ -4009,36 +4134,62 @@ export default {
       const marker = markerInfo.marker;
 
       // Click event for marker
-      marker.getElement().addEventListener("click", (e) => {
-        e.stopPropagation();
-        // Check if this info window is already open
-        const isAlreadyOpen = this.activeInfoWindows.includes(
-          markerInfo.infoWindow
-        );
+      const markerElement = marker.getElement();
+      if (!markerElement) {
+        console.error("No marker element found for driver:", item.driver._id);
+        return;
+      }
 
-        if (!isAlreadyOpen) {
-          // For Mapbox, popups are automatically opened when marker is clicked
-          // since they're attached via setPopup(). We just need to track the active state.
-          if (markerInfo.infoWindow) {
+      markerElement.addEventListener("click", (e) => {
+        e.stopPropagation();
+        
+        // For Mapbox markers with attached popups, the popup should automatically open
+        // when the marker is clicked. We just need to ensure it's properly tracked.
+        if (markerInfo.infoWindow) {
+          // Check if this info window is already open
+          const isAlreadyOpen = this.activeInfoWindows.includes(
+            markerInfo.infoWindow
+          );
+
+          if (!isAlreadyOpen) {
+            // Add to active windows to track it
             this.addActiveInfoWindow(markerInfo.infoWindow);
             markerInfo.infoWindow.openedByClick = true;
-            // Force show the popup if it's not visible
-            if (
-              markerInfo.infoWindow.isOpen &&
-              markerInfo.infoWindow.isOpen()
-            ) {
+          }
+          
+          // For Mapbox popups attached via setPopup(), they should automatically open
+          // when the marker is clicked. If they don't, try to trigger them manually.
+          try {
+            // Check if popup is already open
+            if (markerInfo.infoWindow.isOpen && markerInfo.infoWindow.isOpen()) {
+              // Popup is already open, nothing to do
+              return;
+            }
+            
+            // Try to trigger the popup by calling togglePopup on the marker
+            // This is the proper way to open a popup attached to a marker in Mapbox
+            if (marker.togglePopup) {
+              marker.togglePopup();
             } else {
-              // Try to manually show the popup
-              try {
-                // First try the standard method
-                markerInfo.infoWindow.addTo(this.map);
-              } catch (error) {
-                console.error("Error manually showing popup:", error);
-              }
+              // Fallback: try to manually add the popup to the map
+              markerInfo.infoWindow.addTo(this.map);
+            }
+          } catch (error) {
+            console.error("Error showing popup:", error);
+            // Last resort: try to manually add the popup to the map
+            try {
+              markerInfo.infoWindow.addTo(this.map);
+            } catch (fallbackError) {
+              console.error("Fallback error showing popup:", fallbackError);
             }
           }
+        } else {
+          console.error("No infoWindow found for marker:", item.driver._id);
         }
       });
+
+      // Ensure the marker element is properly set up for clicking
+      this.ensureMarkerClickability(markerElement, item.driver._id, item.order);
 
       // For Mapbox popups, we'll set up the event listeners when the popup is opened
       // Mapbox popups fire 'open' event when they become visible
@@ -4649,49 +4800,58 @@ export default {
         }
       }
 
-      // For other filters (client, order ID), zoom to order points bounds
+      // For other filters (client, order ID), zoom to all visible markers bounds
       const bounds = this.createBounds();
-      let hasValidOrders = false;
+      let hasValidData = false;
 
-      // Add all order locations from filtered data
-      this.orders.forEach((order) => {
-        if (
-          order.destinationLocation &&
-          order.destinationLocation.coordinates &&
-          order.destinationLocation.coordinates.length >= 2 &&
-          order.destinationLocation.coordinates[0] !== null &&
-          order.destinationLocation.coordinates[1] !== null &&
-          !isNaN(order.destinationLocation.coordinates[0]) &&
-          !isNaN(order.destinationLocation.coordinates[1])
-        ) {
-          bounds.extend([
-            order.destinationLocation.coordinates[0], // longitude
-            order.destinationLocation.coordinates[1], // latitude
-          ]);
-          hasValidOrders = true;
+      // Add all visible markers (both orders and drivers) to bounds
+      this.markers.forEach((markerInfo, markerKey) => {
+        if (markerInfo.type === "point" && markerInfo.items && markerInfo.items.length > 0) {
+          // For order markers, use the first item's coordinates
+          const firstItem = markerInfo.items[0];
+          if (
+            firstItem.destinationLocation &&
+            firstItem.destinationLocation.coordinates &&
+            firstItem.destinationLocation.coordinates.length >= 2 &&
+            firstItem.destinationLocation.coordinates[0] !== null &&
+            firstItem.destinationLocation.coordinates[1] !== null &&
+            !isNaN(firstItem.destinationLocation.coordinates[0]) &&
+            !isNaN(firstItem.destinationLocation.coordinates[1])
+          ) {
+            bounds.extend([
+              firstItem.destinationLocation.coordinates[0], // longitude
+              firstItem.destinationLocation.coordinates[1], // latitude
+            ]);
+            hasValidData = true;
+          }
+        } else if (markerInfo.type === "driver" && markerInfo.marker) {
+          // For driver markers, use the marker's position
+          const position = markerInfo.marker.getLngLat();
+          if (position && position.lat && position.lng) {
+            bounds.extend([position.lng, position.lat]);
+            hasValidData = true;
+          }
         }
       });
 
-      // If we have valid order points, zoom to them
-      if (hasValidOrders && bounds._sw && bounds._ne && !bounds.isEmpty()) {
-        this.map.fitBounds(bounds, { padding: 100 });
+      // If we have valid data (orders and/or drivers), zoom to them
+      if (hasValidData && !bounds.isEmpty()) {
+        this.map.fitBounds(bounds, { 
+          padding: 200,
+          maxZoom: 15 // Prevent zooming too far in
+        });
 
         // Add some padding to the bounds for better visibility
         this.map.once("moveend", () => {
           // Ensure we don't zoom too far out
-          if (this.map.getZoom() > 15) {
-            this.map.setZoom(15);
-          }
-          // Ensure we don't zoom too far in
           if (this.map.getZoom() < 10) {
             this.map.setZoom(10);
           }
         });
       } else {
         console.warn("No valid order points found for zooming");
-        // Use default center if no valid points
-        this.map.setCenter(this.center);
-        this.map.setZoom(9);
+        // Don't zoom to default center if no valid points - keep current view
+        // Do not change map center or zoom when no orders are found
       }
     },
 
@@ -4778,11 +4938,30 @@ export default {
           const latSpan = ne.lat - sw.lat;
           const lngSpan = ne.lng - sw.lng;
 
-          // Always use bounds fitting for consistent behavior
-          this.map.fitBounds(allBounds, {
-            padding: 100,
-            maxZoom: 15, // Prevent zooming too far in
-          });
+          // If the span is too large (crossing continents), use a different approach
+          if (lngSpan > 100) {
+            // More than 100 degrees longitude span
+            
+            // Calculate center point of all markers
+            let centerLat = 0;
+            let centerLng = 0;
+            visibleMarkers.forEach((marker) => {
+              centerLat += marker.position.lat;
+              centerLng += marker.position.lng;
+            });
+            centerLat /= visibleMarkers.length;
+            centerLng /= visibleMarkers.length;
+
+            // Set center and use a reasonable zoom level
+            this.map.setCenter([centerLng, centerLat]);
+            this.map.setZoom(3); // World view zoom level - increased for better visibility
+          } else {
+            // Normal case - fit bounds
+            this.map.fitBounds(allBounds, {
+              padding: 200,
+              maxZoom: 15, // Prevent zooming too far in
+            });
+          }
         } else {
           // Only one region has markers, use improved bounds fitting
           const targetMarkers =
@@ -4805,7 +4984,7 @@ export default {
 
           // Always use bounds fitting for consistent behavior
           this.map.fitBounds(bounds, {
-            padding: 100,
+            padding: 200,
             maxZoom: 15, // Prevent zooming too far in
           });
         }
@@ -4886,31 +5065,42 @@ export default {
 
     // Method to reset map to default view when no filters are active
     resetToDefaultView() {
-      // Create bounds for all order points only (not drivers)
+      // Create bounds for all visible markers (orders and drivers)
       const bounds = this.createBounds();
       let hasData = false;
 
-      // Add all order locations
-      this.orders.forEach((order) => {
-        if (
-          order.destinationLocation &&
-          order.destinationLocation.coordinates &&
-          order.destinationLocation.coordinates.length >= 2 &&
-          order.destinationLocation.coordinates[0] !== null &&
-          order.destinationLocation.coordinates[1] !== null &&
-          !isNaN(order.destinationLocation.coordinates[0]) &&
-          !isNaN(order.destinationLocation.coordinates[1])
-        ) {
-          bounds.extend([
-            order.destinationLocation.coordinates[0], // longitude
-            order.destinationLocation.coordinates[1], // latitude
-          ]);
-          hasData = true;
+      // Add all visible markers to bounds
+      this.markers.forEach((markerInfo, markerKey) => {
+        if (markerInfo.type === "point" && markerInfo.items && markerInfo.items.length > 0) {
+          // For order markers, use the first item's coordinates
+          const firstItem = markerInfo.items[0];
+          if (
+            firstItem.destinationLocation &&
+            firstItem.destinationLocation.coordinates &&
+            firstItem.destinationLocation.coordinates.length >= 2 &&
+            firstItem.destinationLocation.coordinates[0] !== null &&
+            firstItem.destinationLocation.coordinates[1] !== null &&
+            !isNaN(firstItem.destinationLocation.coordinates[0]) &&
+            !isNaN(firstItem.destinationLocation.coordinates[1])
+          ) {
+            bounds.extend([
+              firstItem.destinationLocation.coordinates[0], // longitude
+              firstItem.destinationLocation.coordinates[1], // latitude
+            ]);
+            hasData = true;
+          }
+        } else if (markerInfo.type === "driver" && markerInfo.marker) {
+          // For driver markers, use the marker's position
+          const position = markerInfo.marker.getLngLat();
+          if (position && position.lat && position.lng) {
+            bounds.extend([position.lng, position.lat]);
+            hasData = true;
+          }
         }
       });
 
       // If we have valid data, fit bounds; otherwise use default center
-      if (hasData && bounds._sw && bounds._ne && !bounds.isEmpty()) {
+      if (hasData && !bounds.isEmpty()) {
         // Calculate bounds span to determine appropriate zoom strategy
         const ne = bounds.getNorthEast();
         const sw = bounds.getSouthWest();
@@ -4919,7 +5109,8 @@ export default {
 
         // Always use bounds fitting for consistent behavior
         this.map.fitBounds(bounds, {
-          padding: 100,
+          padding: 200,
+          maxZoom: 15 // Prevent zooming too far in for default view
         });
 
         // Add some padding and ensure reasonable zoom levels
@@ -4955,10 +5146,9 @@ export default {
   }
 }
 
-.blinking-info-window * {
+.blinking-info-window {
   animation: blink 1.5s ease-in-out infinite;
   /* Ensure the entire infowindow including background blinks together */
-  background: inherit;
 }
 
 /* Ensure info window close button is always visible and properly styled */
@@ -5043,7 +5233,6 @@ export default {
   background: #f8f9fa !important;
   border-color: #007bff !important;
   transform: scale(1.05) !important;
-  box-shadow: 0 2px 8px rgba(0, 123, 255, 0.3) !important;
 }
 
 .center-icon-btn:active {

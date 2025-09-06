@@ -360,7 +360,7 @@
                 <img
                   v-else-if="
                     data?.status.includes('PENDING') ||
-                    data?.status?.includes('RESCHEDULE')
+                    data?.status === 'RESCHEDULED' || data?.status === 'RESCHEDULE_REQUEST'
                   "
                   :src="getDeliveryBadgeIcon(data?.status)"
                   width="40"
@@ -389,7 +389,7 @@
                 <p class="timeline-text-1">
                   {{
                     data?.status.includes("PENDING") ||
-                    data?.status.includes("RESCHEDULE")
+                    data?.status === "RESCHEDULED" || data?.status === "RESCHEDULE_REQUEST"
                       ? "Pending" +
                         (data?.status.includes("ROLL_OVER")
                           ? "(Roll Over)"
@@ -415,7 +415,7 @@
                 <p class="timeline-text-2">
                   {{
                     data?.status.includes("PENDING") ||
-                    data?.status.includes("RESCHEDULE")
+                    data?.status === "RESCHEDULED" || data?.status === "RESCHEDULE_REQUEST"
                       ? data?.createdAt
                         ? formatTime(data.createdAt, "MM/DD/YYYY, hh:mm A")
                         : "-"
@@ -510,7 +510,7 @@
                 <img
                   v-else-if="
                     data?.status?.includes('PENDING') ||
-                    data?.status?.includes('RESCHEDULE')
+                    data?.status === 'RESCHEDULED'
                   "
                   src="/images/delivery-icon-gray.svg"
                   width="40"

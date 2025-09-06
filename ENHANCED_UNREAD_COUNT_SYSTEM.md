@@ -225,12 +225,10 @@ This document describes the enhanced unread message count system implemented in 
 ```javascript
 // Automatic reconnection handling
 handleSocketDisconnect() {
-  console.log('[SideNotification] Socket disconnected');
   this.isConnected = false;
 }
 
 handleSocketReconnect() {
-  console.log('[SideNotification] Socket reconnected');
   this.isConnected = true;
   this.reconnectAttempts = 0;
   this.requestInitialUnreadCount();

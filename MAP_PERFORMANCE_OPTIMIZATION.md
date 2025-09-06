@@ -295,8 +295,6 @@ data() {
 ### **Monitoring:**
 ```javascript
 // Performance monitoring is now built-in
-console.log(`Map refresh completed in ${duration.toFixed(2)}ms`);
-console.log('Data unchanged, skipping expensive operations');
 ```
 
 ## 🚨 Critical Fixes Applied
@@ -352,9 +350,6 @@ calculateDistance(point1, point2) {
 ### **Performance Metrics:**
 ```javascript
 // Built-in performance tracking
-console.log(`Map refresh completed in ${duration.toFixed(2)}ms`);
-console.log(`Currently open info windows: ${this.activeInfoWindows.length}`);
-console.log(`Markers in memory: ${this.markers.size}`);
 ```
 
 ### **Debug Mode:**
@@ -362,9 +357,6 @@ console.log(`Markers in memory: ${this.markers.size}`);
 // Enable detailed logging
 const DEBUG_MODE = process.env.NODE_ENV === 'development';
 if (DEBUG_MODE) {
-  console.log('Smart refresh enabled:', this.smartRefreshEnabled);
-  console.log('Tab visible:', this.isTabVisible);
-  console.log('Data hash:', this.lastDataHash);
 }
 ```
 

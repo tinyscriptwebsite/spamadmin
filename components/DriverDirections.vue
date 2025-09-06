@@ -151,7 +151,6 @@ export default {
           this.map.setZoom(12);
         }
       });
-
       // Initialize driver marker
       let icon = iconSelector(this.driver.status, this.driver.bearing);
 
@@ -171,13 +170,6 @@ export default {
         .createMarker({ element: driverMarkerEl })
         .setLngLat([this.driverLocation.lng, this.driverLocation.lat])
         .addTo(this.map);
-
-      // Add click event to driver marker
-      this.driverMarker.getElement().addEventListener("click", (e) => {
-        e.stopPropagation();
-        this.handleDriverMarkerClick();
-      });
-
       // Debug: Verify click event was added
 
       this.bounds = new this.$mapbox.gl.LngLatBounds();
@@ -250,20 +242,8 @@ export default {
         previousValidPoint = { lat: group.lat, lng: group.lng };
       }
 
-      // Only center on driver location initially, don't force zoom
-      if (this.map && this.driverLocation) {
-        this.map.setCenter([this.driverLocation.lng, this.driverLocation.lat]);
-        // Keep current zoom level, don't force zoom
-      }
-
-      // Debug: Check marker event listeners
-      setTimeout(() => {
-        this.debugMarkerEventListeners();
-        // Test clicks after a delay
-        setTimeout(() => {
-          this.testMarkerClicks();
-        }, 500);
-      }, 1000);
+      // Don't automatically center on driver location - let user control the map view
+      // The driver marker will update its position without affecting the map view
     },
     drawDeliveredRoute(destination) {
       if (
@@ -473,34 +453,17 @@ export default {
       const representativeItem =
         activeItems.length > 0 ? activeItems[0] : locationGroup.items[0];
 
-      let newContent = `
-        <div class='rounded-xl'>
-          <p>Distance: ${
-            info?.distance
-              ? `${Math.round((info.distance / 1000) * 10) / 10} km`
-              : "N/A"
-          }</p>
-          <p>Duration: ${
-            info?.duration ? `${Math.round(info.duration / 60)} min` : "N/A"
-          }</p>`;
-
-      if (locationGroup.items.length === 1) {
-        // Single order at this location
-        newContent += `
-          <p>ETA: ${representativeItem.ETA || "N/A"}</p>
-          <p>OrderId: #${
-            representativeItem.orderId || representativeItem._id
-          }</p>
-          <p>Address: ${representativeItem.name || "N/A"}</p>`;
-      } else {
-        // Multiple orders at this location
-        newContent += `
-          <p>Orders at this location: ${locationGroup.items.length}</p>
-          <p>Active orders: ${activeItems.length}</p>
-          <p>Address: ${representativeItem.name || "N/A"}</p>`;
-      }
-
-      newContent += `</div>`;
+      // Format distance and duration the same way as in createNewRoute
+      const distance = Math.floor((info.distance / 1000) * 10) / 10;
+      const duration = Math.round(info.duration / 60);
+      const newContent = `
+      <div class='rounded-xl'>
+      <p>Distance: ${distance} km</p>
+      <p>Duration: ${duration} min</p>
+      <p>ETA: ${representativeItem.expectedDeliveryTime}</p>
+      <p>OrderId: #${representativeItem.orderId}</p>
+      <p>Address: ${representativeItem.address}</p>
+    </div>`;
 
       existingRoute.infoWindow.setHTML(newContent);
     },
@@ -574,35 +537,16 @@ export default {
       );
       const representativeItem =
         activeItems.length > 0 ? activeItems[0] : locationGroup.items[0];
-
+      const distance = Math.floor((info.distance / 1000) * 10) / 10;
+      const duration = Math.round(info.duration / 60);
       let content = `
-        <div class='rounded-xl'>
-          <p>Distance: ${
-            info?.distance
-              ? `${Math.round((info.distance / 1000) * 10) / 10} km`
-              : "N/A"
-          }</p>
-          <p>Duration: ${
-            info?.duration ? `${Math.round(info.duration / 60)} min` : "N/A"
-          }</p>`;
-
-      if (locationGroup.items.length === 1) {
-        // Single order at this location
-        content += `
-          <p>ETA: ${representativeItem.ETA || "N/A"}</p>
-          <p>OrderId: #${
-            representativeItem.orderId || representativeItem._id
-          }</p>
-          <p>Address: ${representativeItem.name || "N/A"}</p>`;
-      } else {
-        // Multiple orders at this location
-        content += `
-          <p>Orders at this location: ${locationGroup.items.length}</p>
-          <p>Active orders: ${activeItems.length}</p>
-          <p>Address: ${representativeItem.name || "N/A"}</p>`;
-      }
-
-      content += `</div>`;
+      <div class='rounded-xl'>
+      <p>Distance: ${distance}</p>
+      <p>Duration: ${duration}</p>
+      <p>ETA: ${representativeItem.expectedDeliveryTime}</p>
+      <p>OrderId: #${representativeItem.orderId}</p>
+      <p>Address: ${representativeItem.address}</p>
+    </div>`;
 
       const infoWindow = this.$mapbox.utils.createPopup().setHTML(content);
 
@@ -709,6 +653,7 @@ export default {
         walkingPolylineStart: walkingPolylineStart,
         walkingPolylineEnd: walkingPolylineEnd,
         items: locationGroup.items, // Store all items at this location
+        routeData: route, // Store the raw route data from Mapbox Directions API
       };
 
       // Note: CustomMarkerMapbox handles its own click events through the callback
@@ -748,7 +693,6 @@ export default {
     smoothUpdateDirections(newLocation) {
       if (this.driverMarker) {
         this.driverMarker.setLngLat([newLocation.lng, newLocation.lat]);
-
         const icon = iconSelector(this.driver.status, newLocation.bearing);
         this.driverMarker.getElement().innerHTML = icon;
 
@@ -763,11 +707,8 @@ export default {
         }
       }
 
-      // Only center on driver location, don't change zoom
-      if (this.map && newLocation) {
-        this.map.setCenter([newLocation.lng, newLocation.lat]);
-        // Don't change zoom level - let user control it
-      }
+      // Don't automatically center on driver location - let user control the map view
+      // The driver marker will update its position without affecting the map view
 
       if (this.destinations.length > 0) {
         const firstDestination = this.destinations[0];
@@ -1054,44 +995,21 @@ export default {
       );
       const route = this.routes[locationKey];
 
+      // Get distance and duration from the stored route data
+      const routeData = route.routeData; // Get the raw route data from Mapbox Directions API
+      const info = routeData.legs[0]; // Distance and duration are in routeData.legs[0]
+
+      const distance = Math.floor((info.distance / 1000) * 10) / 10;
+      const duration = Math.round(info.duration / 60);
+
       let content = `
-        <div class='order-info-popup'>
-          <h4>Order #${destination.orderId || destination._id}</h4>
-          <div class="info-section">
-            <p><strong>Status:</strong> <span style="color: ${this.getStatusColor(
-              destination.status
-            )}">${destination.status || "PENDING"}</span></p>
-            <p><strong>Address:</strong> ${
-              destination.name || "Not available"
-            }</p>
-            <p><strong>ETA:</strong> ${destination.ETA || "Not available"}</p>`;
-
-      // Show location group information if multiple orders exist
-      if (route && route.items && route.items.length > 1) {
-        const activeItems = route.items.filter(
-          (item) => !item.status.includes("DELIVERED")
-        );
-        content += `
-            <p><strong>Orders at this location:</strong> ${route.items.length}</p>
-            <p><strong>Active orders:</strong> ${activeItems.length}</p>`;
-      }
-
-      content += `
-            <p><strong>Driver Location:</strong> ${
-              this.driverLocation.lat
-                ? `${this.driverLocation.lat.toFixed(
-                    6
-                  )}, ${this.driverLocation.lng.toFixed(6)}`
-                : "Not available"
-            }</p>
-            <p><strong>Destination:</strong> ${
-              destination.lat
-                ? `${destination.lat.toFixed(6)}, ${destination.lng.toFixed(6)}`
-                : "Not available"
-            }</p>
-          </div>
-        </div>
-      `;
+      <div class='rounded-xl'>
+        <p>Distance: ${distance} km</p>
+      <p>Duration: ${duration} min</p>
+      <p>ETA: ${destination.ETA}</p>
+      <p>OrderId: #${destination.orderId}</p>
+      <p>Address: ${destination.name}</p>
+    </div>`;
 
       const popup = this.$mapbox.utils
         .createPopup()
@@ -1115,8 +1033,8 @@ export default {
       // Emit hover events for consistency
       this.$emit("direction-hover", locationInformation._id);
 
-      // Zoom to the clicked destination
-      this.zoomToOrder(locationInformation);
+      // // Zoom to the clicked destination
+      // this.zoomToOrder(locationInformation);
 
       // Show order info popup
       this.showOrderInfo(locationInformation);
@@ -1128,84 +1046,6 @@ export default {
       setTimeout(() => {
         this.$emit("direction-hover-end", locationInformation._id);
       }, 1000);
-    },
-
-    // Debug method to check marker event listeners
-    debugMarkerEventListeners() {},
-
-    // Test click functionality programmatically
-    testMarkerClicks() {
-
-      // Test driver marker click
-      if (this.driverMarker) {
-        const driverEl = this.driverMarker.getElement();
-        if (driverEl) {
-          driverEl.click();
-        }
-      }
-
-      // Test first destination marker click
-      const firstRoute = Object.values(this.routes)[0];
-      if (firstRoute && firstRoute.marker) {
-        const markerEl = firstRoute.marker.getElement();
-        if (markerEl) {
-          markerEl.click();
-        }
-      }
-    },
-
-    handleDriverMarkerClick() {
-
-      // Emit event for parent component
-      this.$emit("driver-marker-clicked", this.driver);
-
-      // Show driver info popup
-      this.showDriverInfo();
-
-      // Center map on driver location
-      if (this.map && this.driverLocation) {
-        this.map.setCenter([this.driverLocation.lng, this.driverLocation.lat]);
-        this.map.setZoom(16);
-      }
-    },
-
-    showDriverInfo() {
-      const content = `
-        <div class='driver-info-popup'>
-          <h4>Driver Information</h4>
-          <div class="info-section">
-            <p><strong>Name:</strong> ${this.driver.name || "Not available"}</p>
-            <p><strong>Status:</strong> <span style="color: ${this.getStatusColor(
-              this.driver.status
-            )}">${this.driver.status || "UNKNOWN"}</span></p>
-            <p><strong>Current Location:</strong> ${
-              this.driverLocation.lat
-                ? `${this.driverLocation.lat.toFixed(
-                    6
-                  )}, ${this.driverLocation.lng.toFixed(6)}`
-                : "Not available"
-            }</p>
-            <p><strong>Bearing:</strong> ${
-              this.driverLocation.bearing || "Not available"
-            }°</p>
-            <p><strong>Orders:</strong> ${this.destinations.length}</p>
-          </div>
-        </div>
-      `;
-
-      const popup = this.$mapbox.utils
-        .createPopup()
-        .setHTML(content)
-        .setLngLat([this.driverLocation.lng, this.driverLocation.lat]);
-
-      popup.addTo(this.map);
-
-      // Auto-remove popup after 5 seconds
-      setTimeout(() => {
-        if (popup.isOpen()) {
-          popup.remove();
-        }
-      }, 5000);
     },
   },
 };

@@ -77,7 +77,6 @@ export default {
       // Handle geocoder results
       geocoder.on('result', (e) => {
         const result = e.result;
-        console.log('Selected location:', result);
         
         // Add marker at selected location
         if (this.marker) this.marker.remove();
@@ -222,12 +221,10 @@ const marker = this.$mapbox.utils.createMarker({
 ```javascript
 // Old Google Maps way
 google.maps.event.addListener(this.map, 'click', (event) => {
-  console.log(event.latLng.lat(), event.latLng.lng());
 });
 
 // New Mapbox way
 this.map.on('click', (event) => {
-  console.log(event.lngLat.lat, event.lngLat.lng);
 });
 ```
 
@@ -238,7 +235,6 @@ const geocoder = new google.maps.Geocoder();
 geocoder.geocode({ address: '123 Main St' }, (results, status) => {
   if (status === 'OK') {
     const location = results[0].geometry.location;
-    console.log(location.lat(), location.lng());
   }
 });
 
@@ -246,7 +242,6 @@ geocoder.geocode({ address: '123 Main St' }, (results, status) => {
 const results = await this.$mapbox.utils.forwardGeocode('123 Main St');
 if (results.length > 0) {
   const [lng, lat] = results[0].center;
-  console.log(lat, lng);
 }
 ```
 
