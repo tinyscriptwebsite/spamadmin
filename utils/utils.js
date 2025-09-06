@@ -613,12 +613,12 @@ export const getParcleIcon = (status) => {
     clr = "#00b159";
   } else if (status.includes("PENDING")) {
     clr = "#0066ff";
-  } else if (status.includes("RESCHEDULED")) {
-    clr = "#17bcb9";
-  } else if (status.includes("RESCHEDULE_REQUEST")) {
-    clr = "#9c27b0";
   } else if (status.includes("PROGRESS")) {
     clr = "#FFA500";
+  } else if (status === "RESCHEDULED") {
+    clr = "#17bcb9";
+  } else if (status === "RESCHEDULE_REQUEST") {
+    clr = "#9c27b0";
   } else if (status.includes("CANCELLED")) {
     clr = "#f44336";
   }

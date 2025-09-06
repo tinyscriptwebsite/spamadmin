@@ -125,6 +125,27 @@ export default {
         isBlink: NewLocation.isBlink,
       };
     },
+
+    // Helper method to ensure style is loaded before map operations
+    async ensureStyleLoaded() {
+      if (!this.map) return false;
+
+      // Check if style is already loaded
+      if (this.map.isStyleLoaded()) {
+        return true;
+      }
+
+      // Wait for style to load
+      return new Promise((resolve) => {
+        if (this.map.isStyleLoaded()) {
+          resolve(true);
+        } else {
+          this.map.once("styledata", () => {
+            resolve(true);
+          });
+        }
+      });
+    },
     loadMap() {
       // Initialize Mapbox map using the plugin
       this.map = this.$mapbox.utils.createMap(this.mapId, {
@@ -188,7 +209,7 @@ export default {
       // Group destinations by location for clustering
       const locationGroups = new Map();
 
-      this.destinations.forEach((dest) => {
+      this.destinations.forEach((dest, index) => {
         // Skip cancelled destinations
         if (dest.status.includes("CANCELLED")) {
           return;
@@ -222,7 +243,7 @@ export default {
       for (const [locationKey, group] of locationGroups) {
         // Draw delivered route if any item in this group was delivered
         if (group.hasDelivered && group.driverPointHistory) {
-          this.drawDeliveredRoute({
+          await this.drawDeliveredRoute({
             _id: locationKey,
             lat: group.lat,
             lng: group.lng,
@@ -245,45 +266,60 @@ export default {
       // Don't automatically center on driver location - let user control the map view
       // The driver marker will update its position without affecting the map view
     },
-    drawDeliveredRoute(destination) {
+    async drawDeliveredRoute(destination) {
       if (
         !destination.driverPointHistory ||
         destination.driverPointHistory.length < 2
       )
         return;
 
+      // Ensure style is loaded before adding sources/layers
+      await this.ensureStyleLoaded();
+
       // Simplify the path to remove duplicate points
       const simplifiedPath = this.simplifyPath(destination.driverPointHistory);
       const coordinates = simplifiedPath.map((p) => [p.lng, p.lat]);
 
-      // Add source for delivered route
-      this.map.addSource(`delivered-path-${destination._id}`, {
-        type: "geojson",
-        data: {
-          type: "Feature",
-          properties: {},
-          geometry: {
-            type: "LineString",
-            coordinates: coordinates,
-          },
-        },
-      });
+      try {
+        // Remove existing delivered route source and layer if they exist
+        if (this.map.getLayer(`delivered-path-${destination._id}`)) {
+          this.map.removeLayer(`delivered-path-${destination._id}`);
+        }
+        if (this.map.getSource(`delivered-path-${destination._id}`)) {
+          this.map.removeSource(`delivered-path-${destination._id}`);
+        }
 
-      // Add layer for delivered route
-      this.map.addLayer({
-        id: `delivered-path-${destination._id}`,
-        type: "line",
-        source: `delivered-path-${destination._id}`,
-        layout: {
-          "line-join": "round",
-          "line-cap": "round",
-        },
-        paint: {
-          "line-color": this.historyRouteOptions.color,
-          "line-width": this.historyRouteOptions.width,
-          "line-opacity": this.historyRouteOptions.opacity,
-        },
-      });
+        // Add source for delivered route
+        this.map.addSource(`delivered-path-${destination._id}`, {
+          type: "geojson",
+          data: {
+            type: "Feature",
+            properties: {},
+            geometry: {
+              type: "LineString",
+              coordinates: coordinates,
+            },
+          },
+        });
+
+        // Add layer for delivered route
+        this.map.addLayer({
+          id: `delivered-path-${destination._id}`,
+          type: "line",
+          source: `delivered-path-${destination._id}`,
+          layout: {
+            "line-join": "round",
+            "line-cap": "round",
+          },
+          paint: {
+            "line-color": this.historyRouteOptions.color,
+            "line-width": this.historyRouteOptions.width,
+            "line-opacity": this.historyRouteOptions.opacity,
+          },
+        });
+      } catch (error) {
+        console.error("Error drawing delivered route:", error);
+      }
 
       this.routeOnMap.set(
         `delivered-path-${destination._id}`,
@@ -319,9 +355,9 @@ export default {
             [destination.lng, destination.lat],
             "driving"
           )
-          .then((route) => {
+          .then(async (route) => {
             if (route) {
-              this.createOrUpdateRoute(
+              await this.createOrUpdateRoute(
                 route,
                 locationGroup,
                 origin,
@@ -337,7 +373,7 @@ export default {
           });
       });
     },
-    createOrUpdateRoute(route, locationGroup, origin, destination) {
+    async createOrUpdateRoute(route, locationGroup, origin, destination) {
       // For location groups, we need to determine the status color based on the group
       // Use the status of the first non-delivered item, or fallback to the first item
       const activeItems = locationGroup.items.filter(
@@ -355,7 +391,7 @@ export default {
 
       if (existingRoute) {
         // Update existing route
-        this.updateExistingRoute(
+        await this.updateExistingRoute(
           existingRoute,
           route,
           locationGroup,
@@ -363,7 +399,7 @@ export default {
         );
       } else {
         // Create new route
-        this.createNewRoute(
+        await this.createNewRoute(
           route,
           locationGroup,
           statusColor,
@@ -373,7 +409,14 @@ export default {
       }
     },
 
-    updateExistingRoute(existingRoute, route, locationGroup, statusColor) {
+    async updateExistingRoute(
+      existingRoute,
+      route,
+      locationGroup,
+      statusColor
+    ) {
+      // Ensure style is loaded before adding sources/layers
+      await this.ensureStyleLoaded();
       // Get the location key from the existing route
       const locationKey = Object.keys(this.routes).find(
         (key) => this.routes[key] === existingRoute
@@ -420,30 +463,34 @@ export default {
         this.map.removeLayer(existingRoute.walkingPolylineEnd);
       }
 
-      // Add updated route
-      this.map.addSource(`route-${locationKey}`, {
-        type: "geojson",
-        data: {
-          type: "Feature",
-          properties: {},
-          geometry: route.geometry,
-        },
-      });
+      try {
+        // Add updated route
+        this.map.addSource(`route-${locationKey}`, {
+          type: "geojson",
+          data: {
+            type: "Feature",
+            properties: {},
+            geometry: route.geometry,
+          },
+        });
 
-      this.map.addLayer({
-        id: `route-${locationKey}`,
-        type: "line",
-        source: `route-${locationKey}`,
-        layout: {
-          "line-join": "round",
-          "line-cap": "round",
-        },
-        paint: {
-          "line-color": statusColor,
-          "line-width": 6,
-          "line-opacity": 0.9,
-        },
-      });
+        this.map.addLayer({
+          id: `route-${locationKey}`,
+          type: "line",
+          source: `route-${locationKey}`,
+          layout: {
+            "line-join": "round",
+            "line-cap": "round",
+          },
+          paint: {
+            "line-color": statusColor,
+            "line-width": 6,
+            "line-opacity": 0.9,
+          },
+        });
+      } catch (error) {
+        console.error("Error updating route:", error);
+      }
 
       // Update info window content for location group
       const info = route.legs[0];
@@ -468,38 +515,59 @@ export default {
       existingRoute.infoWindow.setHTML(newContent);
     },
 
-    createNewRoute(route, locationGroup, statusColor, origin, destination) {
+    async createNewRoute(
+      route,
+      locationGroup,
+      statusColor,
+      origin,
+      destination
+    ) {
+      // Ensure style is loaded before adding sources/layers
+      await this.ensureStyleLoaded();
       const locationKey = this.generateLocationKey(
         destination.lat,
         destination.lng
       );
 
-      // Add route source and layer
-      this.map.addSource(`route-${locationKey}`, {
-        type: "geojson",
-        data: {
-          type: "Feature",
-          properties: {},
-          geometry: route.geometry,
-        },
-      });
+      try {
+        // Remove existing source and layer if they exist
+        if (this.map.getLayer(`route-${locationKey}`)) {
+          this.map.removeLayer(`route-${locationKey}`);
+        }
+        if (this.map.getSource(`route-${locationKey}`)) {
+          this.map.removeSource(`route-${locationKey}`);
+        }
 
-      this.map.addLayer({
-        id: `route-${locationKey}`,
-        type: "line",
-        source: `route-${locationKey}`,
-        layout: {
-          "line-join": "round",
-          "line-cap": "round",
-        },
-        paint: {
-          "line-color": statusColor,
-          "line-width": 6,
-          "line-opacity": 0.9,
-        },
-      });
+        // Add route source and layer
+        this.map.addSource(`route-${locationKey}`, {
+          type: "geojson",
+          data: {
+            type: "Feature",
+            properties: {},
+            geometry: route.geometry,
+          },
+        });
+
+        this.map.addLayer({
+          id: `route-${locationKey}`,
+          type: "line",
+          source: `route-${locationKey}`,
+          layout: {
+            "line-join": "round",
+            "line-cap": "round",
+          },
+          paint: {
+            "line-color": statusColor,
+            "line-width": 6,
+            "line-opacity": 0.9,
+          },
+        });
+      } catch (error) {
+        console.error("Error creating new route:", error);
+      }
 
       // Create destination marker using CustomMarkerMapbox with all items at this location
+
       const customMarker = new CustomMarkerMapbox(
         { lat: destination.lat, lng: destination.lng },
         locationGroup.items, // Pass all items at this location
@@ -525,7 +593,7 @@ export default {
       );
 
       // Add the custom marker to the map
-      customMarker.addTo(this.map);
+      customMarker.addTo(this.map);   
 
       // Get the marker instance for reference
       const endMarker = customMarker.getMarker();
@@ -578,68 +646,92 @@ export default {
 
         // Create walking path from origin to route start
         if (walkFromOrigin) {
-          this.map.addSource(`walking-start-${locationKey}`, {
-            type: "geojson",
-            data: {
-              type: "Feature",
-              properties: {},
-              geometry: {
-                type: "LineString",
-                coordinates: [originPoint, firstRoutePoint],
+          try {
+            // Remove existing walking start source and layer if they exist
+            if (this.map.getLayer(`walking-start-${locationKey}`)) {
+              this.map.removeLayer(`walking-start-${locationKey}`);
+            }
+            if (this.map.getSource(`walking-start-${locationKey}`)) {
+              this.map.removeSource(`walking-start-${locationKey}`);
+            }
+
+            this.map.addSource(`walking-start-${locationKey}`, {
+              type: "geojson",
+              data: {
+                type: "Feature",
+                properties: {},
+                geometry: {
+                  type: "LineString",
+                  coordinates: [originPoint, firstRoutePoint],
+                },
               },
-            },
-          });
+            });
 
-          this.map.addLayer({
-            id: `walking-start-${locationKey}`,
-            type: "line",
-            source: `walking-start-${locationKey}`,
-            layout: {
-              "line-join": "round",
-              "line-cap": "round",
-            },
-            paint: {
-              "line-color": statusColor,
-              "line-width": 4,
-              "line-opacity": 0.8,
-              "line-dasharray": [2, 5],
-            },
-          });
+            this.map.addLayer({
+              id: `walking-start-${locationKey}`,
+              type: "line",
+              source: `walking-start-${locationKey}`,
+              layout: {
+                "line-join": "round",
+                "line-cap": "round",
+              },
+              paint: {
+                "line-color": statusColor,
+                "line-width": 4,
+                "line-opacity": 0.8,
+                "line-dasharray": [2, 5],
+              },
+            });
 
-          walkingPolylineStart = `walking-start-${locationKey}`;
+            walkingPolylineStart = `walking-start-${locationKey}`;
+          } catch (error) {
+            console.error("Error creating walking start path:", error);
+          }
         }
 
         // Create walking path from route end to destination
         if (walkToDest) {
-          this.map.addSource(`walking-end-${locationKey}`, {
-            type: "geojson",
-            data: {
-              type: "Feature",
-              properties: {},
-              geometry: {
-                type: "LineString",
-                coordinates: [lastRoutePoint, destPoint],
+          try {
+            // Remove existing walking end source and layer if they exist
+            if (this.map.getLayer(`walking-end-${locationKey}`)) {
+              this.map.removeLayer(`walking-end-${locationKey}`);
+            }
+            if (this.map.getSource(`walking-end-${locationKey}`)) {
+              this.map.removeSource(`walking-end-${locationKey}`);
+            }
+
+            this.map.addSource(`walking-end-${locationKey}`, {
+              type: "geojson",
+              data: {
+                type: "Feature",
+                properties: {},
+                geometry: {
+                  type: "LineString",
+                  coordinates: [lastRoutePoint, destPoint],
+                },
               },
-            },
-          });
+            });
 
-          this.map.addLayer({
-            id: `walking-end-${locationKey}`,
-            type: "line",
-            source: `walking-end-${locationKey}`,
-            layout: {
-              "line-join": "round",
-              "line-cap": "round",
-            },
-            paint: {
-              "line-color": statusColor,
-              "line-width": 4,
-              "line-opacity": 0.8,
-              "line-dasharray": [2, 5],
-            },
-          });
+            this.map.addLayer({
+              id: `walking-end-${locationKey}`,
+              type: "line",
+              source: `walking-end-${locationKey}`,
+              layout: {
+                "line-join": "round",
+                "line-cap": "round",
+              },
+              paint: {
+                "line-color": statusColor,
+                "line-width": 4,
+                "line-opacity": 0.8,
+                "line-dasharray": [2, 5],
+              },
+            });
 
-          walkingPolylineEnd = `walking-end-${locationKey}`;
+            walkingPolylineEnd = `walking-end-${locationKey}`;
+          } catch (error) {
+            console.error("Error creating walking end path:", error);
+          }
         }
       }
 
@@ -923,10 +1015,9 @@ export default {
 
     // Helper method to generate location key for clustering
     generateLocationKey(lat, lng) {
-      // Round to 6 decimal places for clustering (approximately 1 meter precision)
-      const roundedLat = parseFloat(lat.toFixed(6));
-      const roundedLng = parseFloat(lng.toFixed(6));
-      return `loc_${roundedLat}_${roundedLng}`;
+      // Use full precision to avoid clustering orders that are close but distinct
+      // This ensures each order gets its own route even if coordinates are very similar
+      return `loc_${lat}_${lng}`;
     },
 
     // Helper method to update or add item to array

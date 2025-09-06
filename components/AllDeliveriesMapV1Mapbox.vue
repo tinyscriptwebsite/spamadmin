@@ -764,9 +764,9 @@ export default {
       });
 
       // Wait for map to load
-      this.map.on("load", () => {
+      this.map.on("load", async () => {
         this.mapLoading = false;
-        this.setupMapSources();
+        await this.setupMapSources();
         this.setupMapClickEvents();
         this.addMapEventListeners(); // Add popup repositioning event listeners
         this.receivePoints = true;
@@ -779,27 +779,55 @@ export default {
       });
     },
 
-    // Setup map sources
-    setupMapSources() {
-      // Add custom source to hide POI labels
-      this.map.addSource("custom-source", {
-        type: "geojson",
-        data: {
-          type: "FeatureCollection",
-          features: [],
-        },
+    // Helper method to ensure style is loaded before map operations
+    async ensureStyleLoaded() {
+      if (!this.map) return false;
+      
+      // Check if style is already loaded
+      if (this.map.isStyleLoaded()) {
+        return true;
+      }
+      
+      // Wait for style to load
+      return new Promise((resolve) => {
+        if (this.map.isStyleLoaded()) {
+          resolve(true);
+        } else {
+          this.map.once('styledata', () => {
+            resolve(true);
+          });
+        }
       });
+    },
 
-      // Add a layer to hide POI labels
-      this.map.addLayer({
-        id: "hide-poi-labels",
-        type: "symbol",
-        source: "custom-source",
-        layout: {
-          "text-field": "",
-          "icon-image": "",
-        },
-      });
+    // Setup map sources
+    async setupMapSources() {
+      // Ensure style is loaded before adding sources/layers
+      await this.ensureStyleLoaded();
+      
+      try {
+        // Add custom source to hide POI labels
+        this.map.addSource("custom-source", {
+          type: "geojson",
+          data: {
+            type: "FeatureCollection",
+            features: [],
+          },
+        });
+
+        // Add a layer to hide POI labels
+        this.map.addLayer({
+          id: "hide-poi-labels",
+          type: "symbol",
+          source: "custom-source",
+          layout: {
+            "text-field": "",
+            "icon-image": "",
+          },
+        });
+      } catch (error) {
+        console.error("Error setting up map sources:", error);
+      }
     },
 
     // Setup map click events
@@ -1334,7 +1362,22 @@ export default {
           // Reopen the popup immediately
           setTimeout(() => {
             if (infoWindow && (!infoWindow.isOpen || !infoWindow.isOpen())) {
-              infoWindow.addTo(this.map);
+              // Find the associated marker to properly reopen the popup
+              let associatedMarker = null;
+              for (let [driverId, markerInfo] of this.markers) {
+                if (markerInfo.infoWindow === infoWindow) {
+                  associatedMarker = markerInfo.marker;
+                  break;
+                }
+              }
+              
+              if (associatedMarker) {
+                // Use togglePopup to properly show the popup
+                associatedMarker.togglePopup();
+              } else {
+                // Fallback: manually add to map
+                infoWindow.addTo(this.map);
+              }
               this.addActiveInfoWindow(infoWindow);
             }
           }, 50);
@@ -1346,8 +1389,8 @@ export default {
 
     // Method to check if a popup should stay open for in-progress orders
     shouldKeepPopupOpen(infoWindow) {
-      if (!infoWindow || !infoWindow.openedByClick) {
-        return false; // Only keep manually opened popups open
+      if (!infoWindow) {
+        return false;
       }
 
       // Find the marker info for this popup
@@ -1357,7 +1400,23 @@ export default {
           if (markerInfo.driver && markerInfo.driver.activeDriverOrder) {
             const order = markerInfo.driver.activeDriverOrder;
             if (order.status && order.status.includes("PROGRESS")) {
-              return true;
+              // Only keep popup open if remaining minutes < 7 (regardless of how it was opened)
+              let remainingMinutes = order.remainingMinutes;
+              
+              // If remainingMinutes is invalid, use last known value
+              if (
+                remainingMinutes === null ||
+                remainingMinutes === undefined ||
+                remainingMinutes === 0 ||
+                isNaN(remainingMinutes)
+              ) {
+                remainingMinutes = this.lastRemainingMinutesMap[order.orderId] || 0;
+              }
+              
+              // Only keep popup open if remaining minutes is less than 7 and greater than 0
+              if (remainingMinutes < 7 && remainingMinutes > 0) {
+                return true;
+              }
             }
           }
           break;
@@ -2053,7 +2112,6 @@ export default {
             await this.zoomToFilteredResults();
           } else {
             // If no valid data, don't zoom to default center - keep current view
-            console.log("No valid data for filtering, keeping current map view");
             // Do not change map center or zoom when no orders are found
           }
         }
@@ -2135,9 +2193,13 @@ export default {
       }
       this.updateTimeout = setTimeout(callback, delay);
     },
-    drawPathOnMap(id, status, routeCoordinates) {
+    async drawPathOnMap(id, status, routeCoordinates) {
       let route = this.routeOnMap.get(id);
       if (route) return;
+      
+      // Ensure style is loaded before adding sources/layers
+      await this.ensureStyleLoaded();
+      
       let color = getStatusColor(status);
 
       // Convert coordinates to Mapbox format
@@ -2146,36 +2208,46 @@ export default {
         coord.lat || coord[1],
       ]);
 
-      // Add source for the route
-      const sourceId = `route-source-${id}`;
-      this.map.addSource(sourceId, {
-        type: "geojson",
-        data: {
-          type: "Feature",
-          properties: {},
-          geometry: {
-            type: "LineString",
-            coordinates: coordinates,
+      try {
+        // Add source for the route
+        const sourceId = `route-source-${id}`;
+        this.map.addSource(sourceId, {
+          type: "geojson",
+          data: {
+            type: "Feature",
+            properties: {},
+            geometry: {
+              type: "LineString",
+              coordinates: coordinates,
+            },
           },
-        },
-      });
+        });
+      } catch (error) {
+        console.error("Error adding route source:", error);
+        return;
+      }
 
-      // Add layer for the route
-      const layerId = `route-layer-${id}`;
-      this.map.addLayer({
-        id: layerId,
-        type: "line",
-        source: sourceId,
-        layout: {
-          "line-join": "round",
-          "line-cap": "round",
-        },
-        paint: {
-          "line-color": color,
-          "line-width": 4,
-          "line-opacity": 1.0,
-        },
-      });
+      try {
+        // Add layer for the route
+        const layerId = `route-layer-${id}`;
+        this.map.addLayer({
+          id: layerId,
+          type: "line",
+          source: sourceId,
+          layout: {
+            "line-join": "round",
+            "line-cap": "round",
+          },
+          paint: {
+            "line-color": color,
+            "line-width": 4,
+            "line-opacity": 1.0,
+          },
+        });
+      } catch (error) {
+        console.error("Error adding route layer:", error);
+        return;
+      }
 
       // Store route info for later removal
       const routeInfo = {
@@ -2883,10 +2955,10 @@ export default {
       this.markers.forEach((markerInfo) => {
         if (markerInfo.type === "driver" && markerInfo.driver) {
           const driver = markerInfo.driver;
-          
+          const driverOrderStatus = driver.activeDriverOrder?.status;
           // Check if driver has an order matching the target status
           // First check the driver's current order
-          if (driver.order && driver.order.status && driver.order.status.includes(target)) {
+          if (driverOrderStatus && driverOrderStatus.includes(target)) {
             if (markerInfo.marker) {
               const position = markerInfo.marker.getLngLat();
               if (position) {
@@ -3179,6 +3251,36 @@ export default {
         .substr(2, 9)}`;
       total;
       if (order) {
+        // First, check if order is delivered - if so, explicitly disable blinking
+        if (order.status.includes("DELIVERED")) {
+          shouldBlink = false;
+          console.log(`✅ BLINKING DISABLED: Order ${order.orderId} is DELIVERED`);
+        }
+        // Check for blinking condition - this should work for any PROGRESS order with remaining minutes < 7
+        else if (order?.status?.includes("PROGRESS") && order.remainingMinutes !== undefined && order.remainingMinutes !== null) {
+          let remainingMinutes = order.remainingMinutes;
+          
+          // If remainingMinutes is invalid, use last known value
+          if (
+            remainingMinutes === null ||
+            remainingMinutes === undefined ||
+            remainingMinutes === 0 ||
+            isNaN(remainingMinutes)
+          ) {
+            remainingMinutes = this.lastRemainingMinutesMap[order.orderId] || 0;
+          } else {
+            this.lastRemainingMinutesMap[order.orderId] = remainingMinutes;
+          }
+
+          // Check if remaining minutes is less than 7 minutes - this should trigger blinking
+          if (remainingMinutes <= 7 && remainingMinutes > 0) {
+            shouldAlwaysShow = true;
+            shouldBlink = true;
+            console.log(`🚨 BLINKING ENABLED: Order ${order.orderId} has ${remainingMinutes} minutes remaining`);
+          }
+        }
+
+        // Separate block for progress bar calculation (requires deliveryStarted and ETAValue)
         if (
           order?.status?.includes("PROGRESS") &&
           order.deliveryStarted &&
@@ -3214,15 +3316,6 @@ export default {
                   100
                 )
               : 0;
-
-          // Check if remaining minutes is less than 7 minutes
-          if (remainingMinutes <= 7 && remainingMinutes > 0) {
-            shouldAlwaysShow = true;
-            // Only blink if not delivered
-            if (!order.status.includes("DELIVERED")) {
-              shouldBlink = true;
-            }
-          }
         }
 
         if (
@@ -3277,6 +3370,11 @@ export default {
 
       // Constructing infoContent
       let blinkClass = shouldBlink ? "blinking-info-window" : "";
+      if (shouldBlink) {
+        console.log(`✨ BLINKING CLASS APPLIED: Order ${order?.orderId} will blink with class: ${blinkClass}`);
+      } else if (order?.status?.includes("DELIVERED")) {
+        console.log(`🚫 BLINKING CLASS REMOVED: Order ${order?.orderId} is DELIVERED - no blinking`);
+      }
       let infoContent = `
     <div class="map-popup ${blinkClass}" style="overflow: visible; box-shadow: none !important;">
       <div class="map-pop-header">
@@ -4111,14 +4209,38 @@ export default {
         if (!isAlreadyOpen) {
           // If remaining minutes is less than 7 and greater than 0, show info window automatically
           if (remainingMinutes < 7 && remainingMinutes > 0) {
-            // For Mapbox, popups are automatically shown when needed
-            // since they're attached via setPopup(). We just need to track the active state.
-            this.addActiveInfoWindow(markerInfo.infoWindow);
-            markerInfo.infoWindow.openedByClick = false; // Mark as auto-opened
+            // For Mapbox, we need to actually show the popup
+            try {
+              // First, add to active windows to track it
+              this.addActiveInfoWindow(markerInfo.infoWindow);
+              markerInfo.infoWindow.openedByClick = false; // Mark as auto-opened
+              
+              // Then actually show the popup
+              if (markerInfo.marker && markerInfo.infoWindow) {
+                // Try to trigger the popup by simulating a marker click
+                markerInfo.marker.togglePopup();
+              }
+            } catch (error) {
+              console.error("Error auto-showing popup:", error);
+              // Fallback: try to manually add the popup to the map
+              try {
+                markerInfo.infoWindow.addTo(this.map);
+              } catch (fallbackError) {
+                console.error("Fallback error auto-showing popup:", fallbackError);
+              }
+            }
           }
         } else {
-          // If popup is already open, ensure it stays open for in-progress orders
-          // This prevents the popup from being closed during marker updates
+          // If popup is already open, check if it should be closed
+          // Close popup if remaining minutes is >= 7 or <= 0
+          if (remainingMinutes >= 7 || remainingMinutes <= 0) {
+            try {
+              markerInfo.infoWindow.remove();
+              this.removeActiveInfoWindow(markerInfo.infoWindow);
+            } catch (error) {
+              console.error("Error closing popup:", error);
+            }
+          }
         }
       }
     },
@@ -4513,9 +4635,6 @@ export default {
         ) {
           this.map.fitBounds(bounds);
         } else {
-          console.log(
-            "Invalid bounds in toggleOnlineMarkers, using default center"
-          );
           this.map.setCenter([this.center.lng, this.center.lat]);
           this.map.setZoom(this.zoom);
         }

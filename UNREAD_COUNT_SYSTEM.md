@@ -292,10 +292,8 @@ The UnreadCountBadge component includes default styling:
 
 ```javascript
 // Check store state
-console.log(this.$store.state.chat);
 
 // Check socket connection
-console.log(this.$root.socket?.connected);
 
 // Manually trigger unread count fetch
 this.$store.dispatch('chat/fetchUnreadCount');

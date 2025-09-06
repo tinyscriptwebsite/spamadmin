@@ -1020,19 +1020,29 @@ export default {
           }
 
           // Update timeline-related properties
-          this.previousStatus = newData.status;
-          this.data.status = newData.status;
-          this.data.deliveryStarted = newData.deliveryStarted;
-          this.data.driver.isBlink = newData.driver?.isBlink || false;
-          this.data.ETAValue = newData.ETAValue;
-          this.data.ETADelay = newData.ETADelay;
-          this.data.startingDelay = newData.startingDelay;
-          this.data.driver.blinkingDate = newData?.driver?.blinkingDate;
-          this.data.remainingMinutes = newData.remainingMinutes;
-          this.data.updatedAt = newData.updatedAt;
-          this.data.expectedDeliveryTime = newData.expectedDeliveryTime;
-          this.data.deliveryDate = newData.deliveryDate;
-          this.data.deliveredAt = newData.deliveredAt;
+          this.previousStatus = newData?.status;
+          
+          // Only update data properties if this.data exists
+          if (this.data) {
+            this.data.status = newData?.status;
+            this.data.deliveryStarted = newData.deliveryStarted;
+            
+            // Ensure driver object exists before setting properties
+            if (!this.data.driver) {
+              this.data.driver = {};
+            }
+            this.data.driver.isBlink = newData.driver?.isBlink || false;
+            this.data.driver.blinkingDate = newData?.driver?.blinkingDate;
+            
+            this.data.ETAValue = newData.ETAValue;
+            this.data.ETADelay = newData.ETADelay;
+            this.data.startingDelay = newData.startingDelay;
+            this.data.remainingMinutes = newData.remainingMinutes;
+            this.data.updatedAt = newData.updatedAt;
+            this.data.expectedDeliveryTime = newData.expectedDeliveryTime;
+            this.data.deliveryDate = newData.deliveryDate;
+            this.data.deliveredAt = newData.deliveredAt;
+          }
         }
       } catch (e) {
         console.error("Error refreshing timeline data:", e);

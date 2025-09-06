@@ -282,7 +282,9 @@ export default {
     },
     openDialogWithFilteredData(status) {
       const filtered = this.orders.filter((order) =>
-        order.status.includes(status)
+        status === "RESCHEDULED"
+          ? order.status === status
+          : order.status.includes(status)
       );
       this.dialogData = filtered;
       if (!filtered.length) return;
