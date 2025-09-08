@@ -1341,9 +1341,9 @@ export default {
     // Method to close all open info windows
     closeAllInfoWindows() {
       // Close all active popups
-      this.activeInfoWindows.forEach((infoWindow) => {
-        if (infoWindow && infoWindow.remove) {
-          infoWindow.remove();
+      this.activeInfoWindows.forEach((popupData) => {
+        if (popupData && popupData.popup && popupData.popup.remove) {
+          popupData.popup.remove();
         }
       });
       // Clear our tracking
@@ -1351,21 +1351,47 @@ export default {
     },
 
     // Method to add an info window to the active list
-    addActiveInfoWindow(infoWindow) {
-      if (!this.activeInfoWindows.includes(infoWindow)) {
-        // Allow multiple popups to stay open - no automatic closing
-        this.activeInfoWindows.push(infoWindow);
+    addActiveInfoWindow(infoWindow, driverId = null) {
+      // Create a unique identifier for the popup
+      const popupId = driverId || `popup_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+
+      // Check if popup already exists by driverId or popup reference
+      const existingPopup = this.activeInfoWindows.find(p => 
+        (driverId && p.driverId === driverId) || p.popup === infoWindow
+      );
+
+      if (!existingPopup) {
+        const popupData = {
+          popup: infoWindow,
+          id: popupId,
+          driverId: driverId
+        };
+
+        this.activeInfoWindows.push(popupData);
+        console.log("Added popup to activeInfoWindows:", popupData);
         // Add close event listener
         this.addInfoWindowCloseListener(infoWindow);
 
         // Ensure proper positioning for Mapbox popups
         this.ensurePopupPositioning(infoWindow);
+      } else {
+        console.log("Popup already exists in activeInfoWindows:", existingPopup);
       }
     },
 
     // Method to remove an info window from the active list
-    removeActiveInfoWindow(infoWindow) {
-      const index = this.activeInfoWindows.indexOf(infoWindow);
+    removeActiveInfoWindow(infoWindow, driverId = null) {
+      // Try to find by driverId first, then by popup reference
+      let index = -1;
+
+      if (driverId) {
+        index = this.activeInfoWindows.findIndex(p => p.driverId === driverId);
+      }
+
+      if (index === -1) {
+        index = this.activeInfoWindows.findIndex(p => p.popup === infoWindow);
+      }
+
       if (index > -1) {
         this.activeInfoWindows.splice(index, 1);
       }
@@ -1382,9 +1408,11 @@ export default {
             if (infoWindow && (!infoWindow.isOpen || !infoWindow.isOpen())) {
               // Find the associated marker to properly reopen the popup
               let associatedMarker = null;
-              for (let [driverId, markerInfo] of this.markers) {
+              let driverId = null;
+              for (let [id, markerInfo] of this.markers) {
                 if (markerInfo.infoWindow === infoWindow) {
                   associatedMarker = markerInfo.marker;
+                  driverId = markerInfo.driver?._id;
                   break;
                 }
               }
@@ -1396,12 +1424,29 @@ export default {
                 // Fallback: manually add to map
                 infoWindow.addTo(this.map);
               }
-              this.addActiveInfoWindow(infoWindow);
+              this.addActiveInfoWindow(infoWindow, driverId);
             }
           }, 50);
           return; // Don't remove from active windows
         }
         this.removeActiveInfoWindow(infoWindow);
+      });
+
+      // Also listen for open events to ensure proper tracking
+      infoWindow.on("open", () => {
+        // Find the associated driver ID
+        let driverId = null;
+        for (let [id, markerInfo] of this.markers) {
+          if (markerInfo.infoWindow === infoWindow) {
+            driverId = markerInfo.driver?._id;
+            break;
+          }
+        }
+        
+        // Ensure popup is tracked
+        if (!this.isPopupAlreadyOpen(infoWindow, driverId)) {
+          this.addActiveInfoWindow(infoWindow, driverId);
+        }
       });
     },
 
@@ -2639,23 +2684,11 @@ export default {
             item.order.status &&
             item.order.status.includes("DELIVERED")
           ) {
-            const isPopupOpen = this.activeInfoWindows.includes(
-              markerInfo.infoWindow
-            );
+            const driverId = item.driver._id;
+            const isPopupOpen = this.isPopupAlreadyOpen(markerInfo.infoWindow, driverId);
             if (isPopupOpen) {
-              try {
-                markerInfo.infoWindow.remove();
-                this.removeActiveInfoWindow(markerInfo.infoWindow);
-                console.log(
-                  `Force closed popup for delivered order: ${
-                    item.order.orderId || item.order._id
-                  }`
-                );
-              } catch (error) {
-                console.error(
-                  "Error force closing popup for delivered order:",
-                  error
-                );
+              if (this.safelyClosePopup(markerInfo.infoWindow)) {
+                this.removeActiveInfoWindow(markerInfo.infoWindow, driverId);
               }
             }
           }
@@ -3402,16 +3435,11 @@ export default {
           progressBarActivity = `<p class="order-status-text-2 text-green-1">${order?.status}</p>`;
         } else if (
           order?.status?.includes("PENDING") ||
-          order?.status === "RESCHEDULE" ||
-          order?.status === "RESCHEDULE_REQUEST"
+          order?.status === "RESCHEDULED"
         ) {
           progressBarContent = `<div class="progress-bar rounded-4" style="width: 0%"></div>`;
           progressBarActivity = `<p class="order-status-text-2 ${
-            order?.status === "RESCHEDULED"
-              ? "text-cyan-1"
-              : order?.status === "RESCHEDULE_REQUEST"
-              ? "text-purple-1"
-              : "text-blue-1"
+            order?.status === "RESCHEDULED" ? "text-cyan-1" : "text-blue-1"
           }">${order?.status}</p>`;
         } else if (order?.status?.includes("IN_PROGRESS")) {
           progressBarContent = `<div class="progress-bar rounded-4 bg-orange-1" style="width: ${progressPercentage}%"></div>`;
@@ -3700,13 +3728,7 @@ export default {
           // Only recalculate if:
           // 1. More than 30 seconds have passed, OR
           // 2. Driver has moved more than 100 meters from last calculation
-          if (
-            timeSinceLastCalculation < 30000 &&
-            distanceFromLastOrigin < 100
-          ) {
-            console.log(
-              `Skipping route recalculation for driver ${driver._id} - no significant change`
-            );
+          if (timeSinceLastCalculation < 3000 && distanceFromLastOrigin < 100) {
             return;
           }
         }
@@ -4386,23 +4408,11 @@ export default {
           item.order.status &&
           item.order.status.includes("DELIVERED")
         ) {
-          const isPopupOpen = this.activeInfoWindows.includes(
-            markerInfo.infoWindow
-          );
+          const driverId = item.driver._id;
+          const isPopupOpen = this.isPopupAlreadyOpen(markerInfo.infoWindow, driverId);
           if (isPopupOpen) {
-            try {
-              markerInfo.infoWindow.remove();
-              this.removeActiveInfoWindow(markerInfo.infoWindow);
-              console.log(
-                `Force closed popup for delivered order: ${
-                  item.order.orderId || item.order._id
-                }`
-              );
-            } catch (error) {
-              console.error(
-                "Error force closing popup for delivered order:",
-                error
-              );
+            if (this.safelyClosePopup(markerInfo.infoWindow)) {
+              this.removeActiveInfoWindow(markerInfo.infoWindow, driverId);
             }
           }
         }
@@ -4434,6 +4444,43 @@ export default {
       });
     },
 
+    // Helper method to check if a popup is already open
+    isPopupAlreadyOpen(infoWindow, driverId = null) {
+      console.log("isPopupAlreadyOpen called with:", { driverId, infoWindow });
+      console.log("Current activeInfoWindows:", this.activeInfoWindows);
+      
+      if (driverId) {
+        const foundByDriverId = this.activeInfoWindows.some(p => p.driverId === driverId);
+        console.log("Found by driverId:", foundByDriverId);
+        return foundByDriverId;
+      }
+      
+      const foundByPopup = this.activeInfoWindows.some(p => p.popup === infoWindow);
+      console.log("Found by popup reference:", foundByPopup);
+      return foundByPopup;
+    },
+
+    // Helper method to safely close popups (handles Vue reactive objects)
+    safelyClosePopup(popup) {
+      try {
+        if (popup && typeof popup.remove === "function") {
+          popup.remove();
+        } else if (
+          popup &&
+          popup._popup &&
+          typeof popup._popup.remove === "function"
+        ) {
+          popup._popup.remove();
+        } else if (popup && popup.$el && popup.$el.remove) {
+          popup.$el.remove();
+        }
+        return true;
+      } catch (error) {
+        console.error("Error closing popup:", error);
+        return false;
+      }
+    },
+
     // Method to handle order status changes and close popups when orders are delivered
     handleOrderStatusChange(markerInfo, order) {
       if (!order || !markerInfo) return;
@@ -4458,27 +4505,20 @@ export default {
         previousStatus.includes("PROGRESS") &&
         currentStatus.includes("DELIVERED")
       ) {
+       
         console.log(
-          `Order ${orderId} status changed from PROGRESS to DELIVERED - closing popup`
+          "isAlreadyOpen",
+          markerInfo.infoWindow,
         );
-
         // Force close any open popup for this order
-        const isAlreadyOpen = this.activeInfoWindows.includes(
-          markerInfo.infoWindow
-        );
-
+        const driverId = markerInfo.driver?._id;
+        console.log("Driver ID:", driverId);
+        console.log("Active Info Windows:", this.activeInfoWindows);
+        const isAlreadyOpen = this.isPopupAlreadyOpen(markerInfo.infoWindow, driverId);
+        console.log("isAlreadyOpen", isAlreadyOpen);
         if (isAlreadyOpen) {
-          try {
-            markerInfo.infoWindow.remove();
-            this.removeActiveInfoWindow(markerInfo.infoWindow);
-            console.log(
-              `Force closed popup for order ${orderId} due to status change to DELIVERED`
-            );
-          } catch (error) {
-            console.error(
-              "Error force closing popup for delivered order:",
-              error
-            );
+          if (this.safelyClosePopup(markerInfo.infoWindow)) {
+            this.removeActiveInfoWindow(markerInfo.infoWindow, driverId);
           }
         }
 
@@ -4504,20 +4544,12 @@ export default {
 
       // First, check if order is delivered - if so, close any open info windows
       if (order.status.includes("DELIVERED")) {
-        const isAlreadyOpen = this.activeInfoWindows.includes(
-          markerInfo.infoWindow
-        );
+        const driverId = markerInfo.driver?._id;
+        const isAlreadyOpen = this.isPopupAlreadyOpen(markerInfo.infoWindow, driverId);
 
         if (isAlreadyOpen) {
-          try {
-            markerInfo.infoWindow.remove();
-            this.removeActiveInfoWindow(markerInfo.infoWindow);
-            console.log(
-              "Closed info window for delivered order:",
-              order.orderId
-            );
-          } catch (error) {
-            console.error("Error closing popup for delivered order:", error);
+          if (this.safelyClosePopup(markerInfo.infoWindow)) {
+            this.removeActiveInfoWindow(markerInfo.infoWindow, driverId);
           }
         }
         return; // Exit early for delivered orders
@@ -4539,9 +4571,7 @@ export default {
 
         // For in-progress orders, ensure the popup stays open if it was manually opened
         // Check if this info window is already open
-        const isAlreadyOpen = this.activeInfoWindows.includes(
-          markerInfo.infoWindow
-        );
+        const isAlreadyOpen = this.isPopupAlreadyOpen(markerInfo.infoWindow, markerInfo.driver?._id);
 
         if (!isAlreadyOpen) {
           // If remaining minutes is less than 7 and greater than 0, show info window automatically
@@ -4549,7 +4579,7 @@ export default {
             // For Mapbox, we need to actually show the popup
             try {
               // First, add to active windows to track it
-              this.addActiveInfoWindow(markerInfo.infoWindow);
+              this.addActiveInfoWindow(markerInfo.infoWindow, markerInfo.driver?._id);
               markerInfo.infoWindow.openedByClick = false; // Mark as auto-opened
 
               // Then actually show the popup
@@ -4609,13 +4639,11 @@ export default {
         // when the marker is clicked. We just need to ensure it's properly tracked.
         if (markerInfo.infoWindow) {
           // Check if this info window is already open
-          const isAlreadyOpen = this.activeInfoWindows.includes(
-            markerInfo.infoWindow
-          );
+          const isAlreadyOpen = this.isPopupAlreadyOpen(markerInfo.infoWindow, item.driver._id);
 
           if (!isAlreadyOpen) {
             // Add to active windows to track it
-            this.addActiveInfoWindow(markerInfo.infoWindow);
+            this.addActiveInfoWindow(markerInfo.infoWindow, item.driver._id);
             markerInfo.infoWindow.openedByClick = true;
           }
 
@@ -4635,6 +4663,12 @@ export default {
             // This is the proper way to open a popup attached to a marker in Mapbox
             if (marker.togglePopup) {
               marker.togglePopup();
+              // Add a small delay to ensure popup is opened, then add to tracking
+              setTimeout(() => {
+                if (markerInfo.infoWindow.isOpen && markerInfo.infoWindow.isOpen()) {
+                  this.addActiveInfoWindow(markerInfo.infoWindow, item.driver._id);
+                }
+              }, 100);
             } else {
               // Fallback: try to manually add the popup to the map
               markerInfo.infoWindow.addTo(this.map);

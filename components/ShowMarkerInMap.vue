@@ -29,6 +29,8 @@
 </template>
 
 <script>
+import { getStatusColor } from '~/utils/utils.js';
+
 export default {
   props: {
     locations: {
@@ -43,6 +45,10 @@ export default {
         return [];
       },
     },
+    orderStatus: {
+      type: String,
+      default: "PENDING",
+    },
   },
   data() {
     return {
@@ -53,7 +59,7 @@ export default {
       polylines: [],
       routeOnMap: new Map(),
       historyRouteOptions: {
-        color: "#4CAF50",
+        color: "#17bcb9", // Cyan color for driver history
         opacity: 0.7,
         width: 5,
         zIndex: 1,
@@ -64,6 +70,11 @@ export default {
         zIndex: 2,
       },
     };
+  },
+  computed: {
+    routeColor() {
+      return getStatusColor(this.orderStatus);
+    },
   },
   created() {
     this.mapId = `map-${new Date().getTime()}`;
@@ -208,13 +219,35 @@ export default {
         this.driverLocation.length === 0 ||
         this.locations.length === 0
       ) {
-        
+        console.warn("Cannot calculate route: missing driver location or destinations");
         return;
       }
 
       const origin = [this.driverLocation[0].lng, this.driverLocation[0].lat];
       const destination = [this.locations[0].lng, this.locations[0].lat];
 
+      // console.log("Calculating route from", origin, "to", destination);
+      // console.log("Driver location data:", this.driverLocation[0]);
+      // console.log("Destination data:", this.locations[0]);
+
+      // Validate coordinates
+      if (!this.isValidCoordinate(origin[0], origin[1]) || !this.isValidCoordinate(destination[0], destination[1])) {
+        console.error("Invalid coordinates detected");
+        // console.log("Origin valid:", this.isValidCoordinate(origin[0], origin[1]));
+        // console.log("Destination valid:", this.isValidCoordinate(destination[0], destination[1]));
+        this.createFallbackRoute(origin, destination);
+        return;
+      }
+
+      // Check if coordinates are very close (less than 10 meters apart)
+      const distance = this.calculateDistance(origin, destination);
+      // console.log("Distance between points:", distance, "meters");
+      
+      if (distance < 10) {
+        // console.log("Points are very close, creating fallback route instead of API route");
+        this.waitForMapStyleAndCreateFallback(origin, destination);
+        return;
+      }
 
       // Clear any existing route first
       this.clearRoute();
@@ -223,49 +256,29 @@ export default {
       this.$mapbox.utils
         .getDirections(origin, destination, "driving")
         .then((route) => {
-          if (route && route.geometry && this.map && this.map.isStyleLoaded()) {
-            // Try plugin method first
-            try {
-              const routeLine = this.$mapbox.utils.createRouteLine(
-                this.map,
-                route,
-                {
-                  paint: {
-                    "line-color": "#4285F4",
-                    "line-width": this.activeRouteOptions.width || 5,
-                    "line-opacity": this.activeRouteOptions.opacity || 0.8,
-                  },
-                }
-              );
-            } catch (error) {
-             
-              this.createRouteManually(route);
-            }
-
-            // Always try manual approach as well to ensure route is visible
-            this.createRouteManually(route);
-
-            // Update bounds to include the route
-            const bounds = new this.$mapbox.gl.LngLatBounds();
-            bounds.extend(origin);
-            bounds.extend(destination);
-
-            // Extend bounds with route coordinates
-            if (route.geometry.coordinates) {
-              route.geometry.coordinates.forEach((coord) => {
-                bounds.extend(coord);
-              });
-            }
-
-            this.map.fitBounds(bounds, { padding: 50, duration: 0 });
+          // console.log("Directions API response:", route);
+          
+          if (route && route.geometry) {
+            // console.log("Route received:", route);
+            // console.log("Route geometry:", route.geometry);
+            // console.log("Route coordinates length:", route.geometry.coordinates ? route.geometry.coordinates.length : 0);
+            
+            // Wait for map style to load before creating route
+            this.waitForMapStyleAndCreateRoute(route, origin, destination);
           } else {
             console.warn("No valid route received from directions API");
+            // console.log("Route object:", route);
+            
+            // Create fallback route when API doesn't return valid data
+            // console.log("Creating fallback route due to invalid API response");
+            this.waitForMapStyleAndCreateFallback(origin, destination);
           }
         })
         .catch((error) => {
           console.error("Directions request failed:", error);
+          // console.log("Creating fallback route due to API error");
           // Create a simple straight line as fallback
-          this.createFallbackRoute(origin, destination);
+          this.waitForMapStyleAndCreateFallback(origin, destination);
         });
     },
 
@@ -281,22 +294,27 @@ export default {
         if (this.map.getSource("route")) {
           this.map.removeSource("route");
         }
+        // console.log("Route cleared successfully");
       } catch (error) {
         console.error("Error clearing route:", error);
       }
     },
 
     createRouteManually(route) {
-      if (!this.map || !this.map.isStyleLoaded()) {
-        console.warn("Map not ready for route creation");
+      if (!this.map) {
+        console.warn("Map not available for route creation");
         return;
       }
 
       try {
+        // console.log("Creating route manually with geometry:", route.geometry);
+        // console.log("Map style loaded:", this.map.isStyleLoaded());
+        // console.log("Using route color:", this.routeColor, "for status:", this.orderStatus);
 
-        // Clear any existing route first
+        // Ensure route is cleared before creating new one
         this.clearRoute();
-
+        
+        // Add route source
         this.map.addSource("route", {
           type: "geojson",
           data: {
@@ -316,31 +334,35 @@ export default {
             "line-cap": "round",
           },
           paint: {
-            "line-color": "#4285F4",
+            "line-color": this.routeColor,
             "line-width": this.activeRouteOptions.width || 5,
             "line-opacity": this.activeRouteOptions.opacity || 0.8,
           },
         });
 
-        
+        // console.log("Route layer added successfully");
 
         // Verify the layer was added
         if (this.map.getLayer("route")) {
+          // console.log("Route layer verified on map");
         } else {
           console.error("Route layer was not added to map");
         }
       } catch (error) {
         console.error("Manual route creation failed:", error);
+        // console.log("Error details:", error.message);
       }
     },
 
     createFallbackRoute(origin, destination) {
-      if (!this.map || !this.map.isStyleLoaded()) {
-        console.warn("Map not ready for fallback route creation");
+      if (!this.map) {
+        console.warn("Map not available for fallback route creation");
         return;
       }
 
       try {
+        // console.log("Creating fallback route from", origin, "to", destination);
+        // console.log("Using fallback route color:", this.routeColor, "for status:", this.orderStatus);
 
         // Clear any existing route first
         this.clearRoute();
@@ -371,12 +393,13 @@ export default {
             "line-cap": "round",
           },
           paint: {
-            "line-color": "#FF0000", // Red color to distinguish from normal route
+            "line-color": this.routeColor,
             "line-width": 3,
             "line-opacity": 0.8,
           },
         });
 
+        // console.log("Fallback route created successfully");
       } catch (error) {
         console.error("Fallback route creation failed:", error);
       }
@@ -441,6 +464,106 @@ export default {
       }
 
       return simplified;
+    },
+
+    isValidCoordinate(lng, lat) {
+      return (
+        typeof lng === 'number' && 
+        typeof lat === 'number' && 
+        !isNaN(lng) && 
+        !isNaN(lat) && 
+        lng >= -180 && 
+        lng <= 180 && 
+        lat >= -90 && 
+        lat <= 90
+      );
+    },
+
+    calculateDistance(point1, point2) {
+      // Calculate distance between two points in meters using Haversine formula
+      const R = 6371000; // Earth's radius in meters
+      const dLat = (point2[1] - point1[1]) * Math.PI / 180;
+      const dLng = (point2[0] - point1[0]) * Math.PI / 180;
+      const a = Math.sin(dLat/2) * Math.sin(dLat/2) +
+                Math.cos(point1[1] * Math.PI / 180) * Math.cos(point2[1] * Math.PI / 180) *
+                Math.sin(dLng/2) * Math.sin(dLng/2);
+      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+      return R * c;
+    },
+
+    waitForMapStyleAndCreateRoute(route, origin, destination) {
+      if (!this.map) {
+        console.error("Map not available for route creation");
+        return;
+      }
+
+      if (this.map.isStyleLoaded()) {
+        // console.log("Map style is loaded, creating route");
+        this.createRouteManually(route);
+        this.updateMapBounds(origin, destination, route);
+      } else {
+        // console.log("Map style not loaded yet, waiting...");
+        
+        // Add timeout to prevent infinite waiting
+        const timeout = setTimeout(() => {
+          // console.log("Map style loading timeout, creating route anyway");
+          this.createRouteManually(route);
+          this.updateMapBounds(origin, destination, route);
+        }, 3000); // 3 second timeout
+
+        this.map.on('styledata', () => {
+          if (this.map.isStyleLoaded()) {
+            // console.log("Map style loaded, creating route");
+            clearTimeout(timeout);
+            this.createRouteManually(route);
+            this.updateMapBounds(origin, destination, route);
+          }
+        });
+      }
+    },
+
+    waitForMapStyleAndCreateFallback(origin, destination) {
+      if (!this.map) {
+        console.error("Map not available for fallback route creation");
+        return;
+      }
+
+      if (this.map.isStyleLoaded()) {
+        // console.log("Map style is loaded, creating fallback route");
+        this.createFallbackRoute(origin, destination);
+      } else {
+        // console.log("Map style not loaded yet, waiting for fallback route...");
+        
+        // Add timeout to prevent infinite waiting
+        const timeout = setTimeout(() => {
+          // console.log("Map style loading timeout, creating fallback route anyway");
+          this.createFallbackRoute(origin, destination);
+        }, 3000); // 3 second timeout
+
+        this.map.on('styledata', () => {
+          if (this.map.isStyleLoaded()) {
+            // console.log("Map style loaded, creating fallback route");
+            clearTimeout(timeout);
+            this.createFallbackRoute(origin, destination);
+          }
+        });
+      }
+    },
+
+    updateMapBounds(origin, destination, route) {
+      // Update bounds to include the route
+      const bounds = new this.$mapbox.gl.LngLatBounds();
+      bounds.extend(origin);
+      bounds.extend(destination);
+
+      // Extend bounds with route coordinates
+      if (route && route.geometry && route.geometry.coordinates) {
+        route.geometry.coordinates.forEach((coord) => {
+          bounds.extend(coord);
+        });
+      }
+
+      this.map.fitBounds(bounds, { padding: 50, duration: 0 });
     },
 
     clearMarkers() {
