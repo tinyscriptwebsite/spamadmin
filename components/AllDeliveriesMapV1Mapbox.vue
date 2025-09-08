@@ -482,6 +482,24 @@ export default {
       this.map.off("click", this._mapClickListener);
       this._mapClickListener = null;
     }
+
+    // Clear route calculation timeouts
+    if (this.routeCalculationTimeouts) {
+      this.routeCalculationTimeouts.forEach((timeoutId) => {
+        clearTimeout(timeoutId);
+      });
+      this.routeCalculationTimeouts.clear();
+    }
+
+    // Clear route calculation queue
+    if (this.routeCalculationQueue) {
+      this.routeCalculationQueue.clear();
+    }
+
+    // Clear order status history
+    if (this.orderStatusHistory) {
+      this.orderStatusHistory.clear();
+    }
   },
   watch: {
     async showMarkerInfoInDialog(newVal) {
@@ -782,18 +800,18 @@ export default {
     // Helper method to ensure style is loaded before map operations
     async ensureStyleLoaded() {
       if (!this.map) return false;
-      
+
       // Check if style is already loaded
       if (this.map.isStyleLoaded()) {
         return true;
       }
-      
+
       // Wait for style to load
       return new Promise((resolve) => {
         if (this.map.isStyleLoaded()) {
           resolve(true);
         } else {
-          this.map.once('styledata', () => {
+          this.map.once("styledata", () => {
             resolve(true);
           });
         }
@@ -804,7 +822,7 @@ export default {
     async setupMapSources() {
       // Ensure style is loaded before adding sources/layers
       await this.ensureStyleLoaded();
-      
+
       try {
         // Add custom source to hide POI labels
         this.map.addSource("custom-source", {
@@ -1370,7 +1388,7 @@ export default {
                   break;
                 }
               }
-              
+
               if (associatedMarker) {
                 // Use togglePopup to properly show the popup
                 associatedMarker.togglePopup();
@@ -1402,7 +1420,7 @@ export default {
             if (order.status && order.status.includes("PROGRESS")) {
               // Only keep popup open if remaining minutes < 7 (regardless of how it was opened)
               let remainingMinutes = order.remainingMinutes;
-              
+
               // If remainingMinutes is invalid, use last known value
               if (
                 remainingMinutes === null ||
@@ -1410,9 +1428,10 @@ export default {
                 remainingMinutes === 0 ||
                 isNaN(remainingMinutes)
               ) {
-                remainingMinutes = this.lastRemainingMinutesMap[order.orderId] || 0;
+                remainingMinutes =
+                  this.lastRemainingMinutesMap[order.orderId] || 0;
               }
-              
+
               // Only keep popup open if remaining minutes is less than 7 and greater than 0
               if (remainingMinutes < 7 && remainingMinutes > 0) {
                 return true;
@@ -2027,7 +2046,6 @@ export default {
             // Any additional updates can be added here
           });
         } else {
-
           // Always update the items array for the CustomMarker (if it's a cluster)
           // This ensures pointOnMap.items reflects the latest data for the cluster
           this.updateOrAddItem(pointOnMap.items, point);
@@ -2196,10 +2214,10 @@ export default {
     async drawPathOnMap(id, status, routeCoordinates) {
       let route = this.routeOnMap.get(id);
       if (route) return;
-      
+
       // Ensure style is loaded before adding sources/layers
       await this.ensureStyleLoaded();
-      
+
       let color = getStatusColor(status);
 
       // Convert coordinates to Mapbox format
@@ -2455,21 +2473,33 @@ export default {
             }
 
             // Check if popup was open before updating content
-            const wasPopupOpen = markerInfo.infoWindow.isOpen && markerInfo.infoWindow.isOpen();
+            const wasPopupOpen =
+              markerInfo.infoWindow.isOpen && markerInfo.infoWindow.isOpen();
             const wasManuallyOpened = markerInfo.infoWindow.openedByClick;
-            
+
             markerInfo.infoWindow.setHTML(infoContent);
             // Re-attach the popup to the marker to ensure it works
             marker.setPopup(markerInfo.infoWindow);
             // Force popup to reposition correctly after marker update
             this.forcePopupReposition(markerInfo.infoWindow, marker);
-            
+
             // If popup was manually opened and is for an in-progress order, keep it open
-            if (wasManuallyOpened && wasPopupOpen && item.order && item.order.status && item.order.status.includes("PROGRESS")) {
+            // But don't reopen if the order is delivered
+            if (
+              wasManuallyOpened &&
+              wasPopupOpen &&
+              item.order &&
+              item.order.status &&
+              item.order.status.includes("PROGRESS") &&
+              !item.order.status.includes("DELIVERED")
+            ) {
               // Reopen the popup if it was closed during the update
               setTimeout(() => {
-                if (markerInfo.infoWindow && (!markerInfo.infoWindow.isOpen || !markerInfo.infoWindow.isOpen())) {
-                 
+                if (
+                  markerInfo.infoWindow &&
+                  (!markerInfo.infoWindow.isOpen ||
+                    !markerInfo.infoWindow.isOpen())
+                ) {
                   markerInfo.infoWindow.addTo(this.map);
                   this.addActiveInfoWindow(markerInfo.infoWindow);
                 }
@@ -2549,8 +2579,7 @@ export default {
             if (infoWindow) {
               // Attach the popup to the marker for Mapbox
               marker.setPopup(infoWindow);
-              
-            } 
+            }
             // Create new marker info
             markerInfo = {
               marker,
@@ -2604,7 +2633,34 @@ export default {
           // Check if info window should be automatically shown (remaining minutes < 7)
           this.checkAndShowInfoWindow(markerInfo, item.order);
 
-          // Handle route calculation for in-progress orders
+          // Additional check: Force close popup if order is delivered
+          if (
+            item.order &&
+            item.order.status &&
+            item.order.status.includes("DELIVERED")
+          ) {
+            const isPopupOpen = this.activeInfoWindows.includes(
+              markerInfo.infoWindow
+            );
+            if (isPopupOpen) {
+              try {
+                markerInfo.infoWindow.remove();
+                this.removeActiveInfoWindow(markerInfo.infoWindow);
+                console.log(
+                  `Force closed popup for delivered order: ${
+                    item.order.orderId || item.order._id
+                  }`
+                );
+              } catch (error) {
+                console.error(
+                  "Error force closing popup for delivered order:",
+                  error
+                );
+              }
+            }
+          }
+
+          // Handle route calculation for in-progress orders with performance optimization
           if (item.order && item.order.lat && item.order.lng) {
             const todayInProgress =
               item.order.status.includes("PROGRESS") &&
@@ -2614,7 +2670,8 @@ export default {
               (order) => order.orderId === item.order.orderId
             );
             if (todayInProgress && exist) {
-              this.calculateAndDisplayRoute(
+              // Queue route calculation instead of calling directly
+              this.queueRouteCalculation(
                 {
                   lat: item.driver.lat,
                   lng: item.driver.lng,
@@ -2967,16 +3024,17 @@ export default {
               }
             }
           }
-          
+
           // Also check if driver has any orders in the orders array with target status
           if (this.orders && this.orders.length > 0) {
-            const driverHasOrderWithStatus = this.orders.some(order => 
-              order.driver && 
-              order.driver._id === driver._id && 
-              order.status && 
-              order.status.includes(target)
+            const driverHasOrderWithStatus = this.orders.some(
+              (order) =>
+                order.driver &&
+                order.driver._id === driver._id &&
+                order.status &&
+                order.status.includes(target)
             );
-            
+
             if (driverHasOrderWithStatus && markerInfo.marker) {
               const position = markerInfo.marker.getLngLat();
               if (position) {
@@ -3256,9 +3314,13 @@ export default {
           shouldBlink = false;
         }
         // Check for blinking condition - this should work for any PROGRESS order with remaining minutes < 7
-        else if (order?.status?.includes("PROGRESS") && order.remainingMinutes !== undefined && order.remainingMinutes !== null) {
+        else if (
+          order?.status?.includes("PROGRESS") &&
+          order.remainingMinutes !== undefined &&
+          order.remainingMinutes !== null
+        ) {
           let remainingMinutes = order.remainingMinutes;
-          
+
           // If remainingMinutes is invalid, use last known value
           if (
             remainingMinutes === null ||
@@ -3318,11 +3380,15 @@ export default {
 
         if (
           order.status.includes("PENDING") ||
-          order.status === "RESCHEDULED"
+          order.status === "RESCHEDULED" ||
+          order.status === "RESCHEDULE_REQUEST"
         ) {
           content =
-            "ETA: " +
-            this.formatTime(order.expectedDeliveryTime || order.updatedAt);
+            order.status === "RESCHEDULE_REQUEST"
+              ? "Update At: " +
+                this.formatTime(order.expectedDeliveryTime || order.updatedAt)
+              : "ETA: " +
+                this.formatTime(order.expectedDeliveryTime || order.updatedAt);
         } else if (order.status.includes("PROGRESS")) {
           // Use the calculated remainingMinutes (which now has fallback logic)
           const remaining = this.lastRemainingMinutesMap[order.orderId] || 1;
@@ -3336,12 +3402,15 @@ export default {
           progressBarActivity = `<p class="order-status-text-2 text-green-1">${order?.status}</p>`;
         } else if (
           order?.status?.includes("PENDING") ||
-          order?.status === "RESCHEDULED"
+          order?.status === "RESCHEDULE" ||
+          order?.status === "RESCHEDULE_REQUEST"
         ) {
           progressBarContent = `<div class="progress-bar rounded-4" style="width: 0%"></div>`;
           progressBarActivity = `<p class="order-status-text-2 ${
-            order?.status?.includes("RESCHEDULED")
+            order?.status === "RESCHEDULED"
               ? "text-cyan-1"
+              : order?.status === "RESCHEDULE_REQUEST"
+              ? "text-purple-1"
               : "text-blue-1"
           }">${order?.status}</p>`;
         } else if (order?.status?.includes("IN_PROGRESS")) {
@@ -3497,6 +3566,151 @@ export default {
     },
     async calculateAndDisplayRoute(origin, destination, driver) {
       try {
+        const routeKey = `driver_${driver._id}`;
+
+        // Performance optimization: Debounce route calculations
+        if (
+          this.routeCalculationTimeouts &&
+          this.routeCalculationTimeouts.has(routeKey)
+        ) {
+          clearTimeout(this.routeCalculationTimeouts.get(routeKey));
+        }
+
+        // Initialize timeout map if it doesn't exist
+        if (!this.routeCalculationTimeouts) {
+          this.routeCalculationTimeouts = new Map();
+        }
+
+        // Debounce the calculation by 500ms to prevent rapid successive calls
+        return new Promise((resolve) => {
+          const timeoutId = setTimeout(async () => {
+            try {
+              await this.performRouteCalculation(
+                origin,
+                destination,
+                driver,
+                routeKey
+              );
+              resolve();
+            } catch (error) {
+              console.error("Error in debounced route calculation:", error);
+              resolve();
+            } finally {
+              this.routeCalculationTimeouts.delete(routeKey);
+            }
+          }, 500);
+
+          this.routeCalculationTimeouts.set(routeKey, timeoutId);
+        });
+      } catch (error) {
+        console.error("Error in calculateAndDisplayRoute:", error);
+      }
+    },
+
+    // Queue management for route calculations to prevent overwhelming the system
+    queueRouteCalculation(origin, destination, driver) {
+      const routeKey = `driver_${driver._id}`;
+
+      // Initialize queue if it doesn't exist
+      if (!this.routeCalculationQueue) {
+        this.routeCalculationQueue = new Map();
+        this.maxConcurrentRoutes = 3; // Limit concurrent route calculations
+        this.currentRouteCalculations = 0;
+      }
+
+      // Add to queue or update existing entry
+      this.routeCalculationQueue.set(routeKey, {
+        origin,
+        destination,
+        driver,
+        routeKey,
+        timestamp: Date.now(),
+      });
+
+      // Process queue
+      this.processRouteQueue();
+    },
+
+    async processRouteQueue() {
+      if (
+        !this.routeCalculationQueue ||
+        this.routeCalculationQueue.size === 0
+      ) {
+        return;
+      }
+
+      // Don't start new calculations if we're at the limit
+      if (this.currentRouteCalculations >= this.maxConcurrentRoutes) {
+        return;
+      }
+
+      // Get the oldest entry from the queue
+      let oldestEntry = null;
+      let oldestKey = null;
+      let oldestTime = Infinity;
+
+      for (const [key, entry] of this.routeCalculationQueue) {
+        if (entry.timestamp < oldestTime) {
+          oldestTime = entry.timestamp;
+          oldestEntry = entry;
+          oldestKey = key;
+        }
+      }
+
+      if (oldestEntry) {
+        // Remove from queue
+        this.routeCalculationQueue.delete(oldestKey);
+
+        // Increment counter
+        this.currentRouteCalculations++;
+
+        try {
+          await this.calculateAndDisplayRoute(
+            oldestEntry.origin,
+            oldestEntry.destination,
+            oldestEntry.driver
+          );
+        } catch (error) {
+          console.error("Error in queued route calculation:", error);
+        } finally {
+          // Decrement counter
+          this.currentRouteCalculations--;
+
+          // Process next item in queue
+          setTimeout(() => this.processRouteQueue(), 100);
+        }
+      }
+    },
+
+    async performRouteCalculation(origin, destination, driver, routeKey) {
+      try {
+        // Performance optimization: Check if we need to recalculate the route
+        const existingRoute = this.directions.get(routeKey);
+        if (existingRoute && existingRoute.lastCalculated) {
+          const timeSinceLastCalculation =
+            Date.now() - existingRoute.lastCalculated;
+          const distanceFromLastOrigin = this.calculateDistance(
+            { lat: origin.lat, lng: origin.lng },
+            {
+              lat: existingRoute.lastOrigin.lat,
+              lng: existingRoute.lastOrigin.lng,
+            }
+          );
+
+          // Only recalculate if:
+          // 1. More than 30 seconds have passed, OR
+          // 2. Driver has moved more than 100 meters from last calculation
+          if (
+            timeSinceLastCalculation < 30000 &&
+            distanceFromLastOrigin < 100
+          ) {
+            console.log(
+              `Skipping route recalculation for driver ${driver._id} - no significant change`
+            );
+            return;
+          }
+        }
+
         // Use Mapbox plugin utility
         const route = await this.$mapbox.utils.getDirections(
           [origin.lng, origin.lat],
@@ -3507,7 +3721,6 @@ export default {
 
         if (data.routes && data.routes.length > 0) {
           const route = data.routes[0];
-          const routeKey = `driver_${driver._id}`;
           const fullPath = route.geometry.coordinates;
           const pathLength = fullPath.length;
           const firstPoint = fullPath[0];
@@ -3689,12 +3902,15 @@ export default {
             end.addTo(this.map);
           }
 
-          // Save everything
+          // Save everything with caching information
           this.directions.set(routeKey, {
             drivingPolyline,
             walkingPolylineStart,
             walkingPolylineEnd,
             marker: end,
+            lastCalculated: Date.now(),
+            lastOrigin: { lat: origin.lat, lng: origin.lng },
+            lastDestination: { lat: destination.lat, lng: destination.lng },
           });
 
           // Note: Map click listener removed as per user request
@@ -4017,20 +4233,33 @@ export default {
             }
           }
           // Check if popup was open before updating content
-          const wasPopupOpen = markerInfo.infoWindow.isOpen && markerInfo.infoWindow.isOpen();
+          const wasPopupOpen =
+            markerInfo.infoWindow.isOpen && markerInfo.infoWindow.isOpen();
           const wasManuallyOpened = markerInfo.infoWindow.openedByClick;
-          
+
           markerInfo.infoWindow.setHTML(infoContent);
           // Re-attach the popup to the marker to ensure it works
           marker.setPopup(markerInfo.infoWindow);
           // Force popup to reposition correctly after marker update
           this.forcePopupReposition(markerInfo.infoWindow, marker);
-          
+
           // If popup was manually opened and is for an in-progress order, keep it open
-          if (wasManuallyOpened && wasPopupOpen && item.order && item.order.status && item.order.status.includes("PROGRESS")) {
+          // But don't reopen if the order is delivered
+          if (
+            wasManuallyOpened &&
+            wasPopupOpen &&
+            item.order &&
+            item.order.status &&
+            item.order.status.includes("PROGRESS") &&
+            !item.order.status.includes("DELIVERED")
+          ) {
             // Reopen the popup if it was closed during the update
             setTimeout(() => {
-              if (markerInfo.infoWindow && (!markerInfo.infoWindow.isOpen || !markerInfo.infoWindow.isOpen())) {
+              if (
+                markerInfo.infoWindow &&
+                (!markerInfo.infoWindow.isOpen ||
+                  !markerInfo.infoWindow.isOpen())
+              ) {
                 markerInfo.infoWindow.addTo(this.map);
                 this.addActiveInfoWindow(markerInfo.infoWindow);
               }
@@ -4097,8 +4326,7 @@ export default {
           // Only attach popup if it was created successfully
           if (infoWindow) {
             marker.setPopup(infoWindow);
-            
-          } 
+          }
 
           // Create new marker info
           markerInfo = {
@@ -4152,7 +4380,34 @@ export default {
         // Check if info window should be automatically shown (remaining minutes < 7)
         this.checkAndShowInfoWindow(markerInfo, item.order);
 
-        // Handle route calculation for in-progress orders
+        // Additional check: Force close popup if order is delivered
+        if (
+          item.order &&
+          item.order.status &&
+          item.order.status.includes("DELIVERED")
+        ) {
+          const isPopupOpen = this.activeInfoWindows.includes(
+            markerInfo.infoWindow
+          );
+          if (isPopupOpen) {
+            try {
+              markerInfo.infoWindow.remove();
+              this.removeActiveInfoWindow(markerInfo.infoWindow);
+              console.log(
+                `Force closed popup for delivered order: ${
+                  item.order.orderId || item.order._id
+                }`
+              );
+            } catch (error) {
+              console.error(
+                "Error force closing popup for delivered order:",
+                error
+              );
+            }
+          }
+        }
+
+        // Handle route calculation for in-progress orders with performance optimization
         if (item.order && item.order.lat && item.order.lng) {
           const todayInProgress =
             item.order.status.includes("PROGRESS") &&
@@ -4162,7 +4417,8 @@ export default {
             (order) => order.orderId === item.order.orderId
           );
           if (todayInProgress && exist) {
-            this.calculateAndDisplayRoute(
+            // Queue route calculation instead of calling directly
+            this.queueRouteCalculation(
               {
                 lat: item.driver.lat,
                 lng: item.driver.lng,
@@ -4178,9 +4434,94 @@ export default {
       });
     },
 
+    // Method to handle order status changes and close popups when orders are delivered
+    handleOrderStatusChange(markerInfo, order) {
+      if (!order || !markerInfo) return;
+
+      const orderId = order.orderId || order._id;
+      const currentStatus = order.status;
+
+      // Initialize status tracking if it doesn't exist
+      if (!this.orderStatusHistory) {
+        this.orderStatusHistory = new Map();
+      }
+
+      // Get previous status for this order
+      const previousStatus = this.orderStatusHistory.get(orderId);
+
+      // Update status history
+      this.orderStatusHistory.set(orderId, currentStatus);
+
+      // Check if status changed from PROGRESS to DELIVERED
+      if (
+        previousStatus &&
+        previousStatus.includes("PROGRESS") &&
+        currentStatus.includes("DELIVERED")
+      ) {
+        console.log(
+          `Order ${orderId} status changed from PROGRESS to DELIVERED - closing popup`
+        );
+
+        // Force close any open popup for this order
+        const isAlreadyOpen = this.activeInfoWindows.includes(
+          markerInfo.infoWindow
+        );
+
+        if (isAlreadyOpen) {
+          try {
+            markerInfo.infoWindow.remove();
+            this.removeActiveInfoWindow(markerInfo.infoWindow);
+            console.log(
+              `Force closed popup for order ${orderId} due to status change to DELIVERED`
+            );
+          } catch (error) {
+            console.error(
+              "Error force closing popup for delivered order:",
+              error
+            );
+          }
+        }
+
+        // Also clear any blinking animation
+        this.clearMarkerAnimation(markerInfo);
+
+        // Reset marker opacity
+        if (markerInfo.marker && markerInfo.marker.getElement) {
+          const element = markerInfo.marker.getElement();
+          if (element) {
+            element.style.opacity = "1";
+          }
+        }
+      }
+    },
+
     // Method to check and automatically show info window for orders with less than 7 minutes remaining
     checkAndShowInfoWindow(markerInfo, order) {
       if (!order || !markerInfo) return;
+
+      // Check for status changes and handle accordingly
+      this.handleOrderStatusChange(markerInfo, order);
+
+      // First, check if order is delivered - if so, close any open info windows
+      if (order.status.includes("DELIVERED")) {
+        const isAlreadyOpen = this.activeInfoWindows.includes(
+          markerInfo.infoWindow
+        );
+
+        if (isAlreadyOpen) {
+          try {
+            markerInfo.infoWindow.remove();
+            this.removeActiveInfoWindow(markerInfo.infoWindow);
+            console.log(
+              "Closed info window for delivered order:",
+              order.orderId
+            );
+          } catch (error) {
+            console.error("Error closing popup for delivered order:", error);
+          }
+        }
+        return; // Exit early for delivered orders
+      }
 
       // Check if order is in progress and has remaining minutes
       if (order.status.includes("PROGRESS") && order.deliveryStarted) {
@@ -4210,7 +4551,7 @@ export default {
               // First, add to active windows to track it
               this.addActiveInfoWindow(markerInfo.infoWindow);
               markerInfo.infoWindow.openedByClick = false; // Mark as auto-opened
-              
+
               // Then actually show the popup
               if (markerInfo.marker && markerInfo.infoWindow) {
                 // Try to trigger the popup by simulating a marker click
@@ -4222,7 +4563,10 @@ export default {
               try {
                 markerInfo.infoWindow.addTo(this.map);
               } catch (fallbackError) {
-                console.error("Fallback error auto-showing popup:", fallbackError);
+                console.error(
+                  "Fallback error auto-showing popup:",
+                  fallbackError
+                );
               }
             }
           }
@@ -4260,7 +4604,7 @@ export default {
 
       markerElement.addEventListener("click", (e) => {
         e.stopPropagation();
-        
+
         // For Mapbox markers with attached popups, the popup should automatically open
         // when the marker is clicked. We just need to ensure it's properly tracked.
         if (markerInfo.infoWindow) {
@@ -4274,16 +4618,19 @@ export default {
             this.addActiveInfoWindow(markerInfo.infoWindow);
             markerInfo.infoWindow.openedByClick = true;
           }
-          
+
           // For Mapbox popups attached via setPopup(), they should automatically open
           // when the marker is clicked. If they don't, try to trigger them manually.
           try {
             // Check if popup is already open
-            if (markerInfo.infoWindow.isOpen && markerInfo.infoWindow.isOpen()) {
+            if (
+              markerInfo.infoWindow.isOpen &&
+              markerInfo.infoWindow.isOpen()
+            ) {
               // Popup is already open, nothing to do
               return;
             }
-            
+
             // Try to trigger the popup by calling togglePopup on the marker
             // This is the proper way to open a popup attached to a marker in Mapbox
             if (marker.togglePopup) {
@@ -4921,7 +5268,11 @@ export default {
 
       // Add all visible markers (both orders and drivers) to bounds
       this.markers.forEach((markerInfo, markerKey) => {
-        if (markerInfo.type === "point" && markerInfo.items && markerInfo.items.length > 0) {
+        if (
+          markerInfo.type === "point" &&
+          markerInfo.items &&
+          markerInfo.items.length > 0
+        ) {
           // For order markers, use the first item's coordinates
           const firstItem = markerInfo.items[0];
           if (
@@ -4951,9 +5302,9 @@ export default {
 
       // If we have valid data (orders and/or drivers), zoom to them
       if (hasValidData && !bounds.isEmpty()) {
-        this.map.fitBounds(bounds, { 
+        this.map.fitBounds(bounds, {
           padding: 200,
-          maxZoom: 15 // Prevent zooming too far in
+          maxZoom: 15, // Prevent zooming too far in
         });
 
         // Add some padding to the bounds for better visibility
@@ -5056,7 +5407,7 @@ export default {
           // If the span is too large (crossing continents), use a different approach
           if (lngSpan > 100) {
             // More than 100 degrees longitude span
-            
+
             // Calculate center point of all markers
             let centerLat = 0;
             let centerLng = 0;
@@ -5186,7 +5537,11 @@ export default {
 
       // Add all visible markers to bounds
       this.markers.forEach((markerInfo, markerKey) => {
-        if (markerInfo.type === "point" && markerInfo.items && markerInfo.items.length > 0) {
+        if (
+          markerInfo.type === "point" &&
+          markerInfo.items &&
+          markerInfo.items.length > 0
+        ) {
           // For order markers, use the first item's coordinates
           const firstItem = markerInfo.items[0];
           if (
@@ -5225,18 +5580,8 @@ export default {
         // Always use bounds fitting for consistent behavior
         this.map.fitBounds(bounds, {
           padding: 200,
-          maxZoom: 15 // Prevent zooming too far in for default view
+          maxZoom: 15, // Prevent zooming too far in for default view
         });
-
-        // Add some padding and ensure reasonable zoom levels
-        // this.map.once("moveend", () => {
-        //   if (this.map.getZoom() > 15) {
-        //     this.map.setZoom(15);
-        //   }
-        //   if (this.map.getZoom() < 3) {
-        //     this.map.setZoom(3);
-        //   }
-        // });
       } else {
         // Use default center and zoom - ensure we're using the correct coordinates
         this.map.setCenter([this.center.lng, this.center.lat]);
