@@ -889,7 +889,7 @@ export default {
       element.style.width = "32px";
       element.style.height = "32px";
       element.style.cursor = "pointer !important"; // Force pointer cursor
-      element.style.zIndex = "1";
+      element.style.zIndex = "2";
       // element.style.display = "flex";
       // element.style.alignItems = "center";
       // element.style.justifyContent = "center";
@@ -3254,7 +3254,6 @@ export default {
         // First, check if order is delivered - if so, explicitly disable blinking
         if (order.status.includes("DELIVERED")) {
           shouldBlink = false;
-          console.log(`✅ BLINKING DISABLED: Order ${order.orderId} is DELIVERED`);
         }
         // Check for blinking condition - this should work for any PROGRESS order with remaining minutes < 7
         else if (order?.status?.includes("PROGRESS") && order.remainingMinutes !== undefined && order.remainingMinutes !== null) {
@@ -3276,7 +3275,6 @@ export default {
           if (remainingMinutes <= 7 && remainingMinutes > 0) {
             shouldAlwaysShow = true;
             shouldBlink = true;
-            console.log(`🚨 BLINKING ENABLED: Order ${order.orderId} has ${remainingMinutes} minutes remaining`);
           }
         }
 
@@ -3371,9 +3369,7 @@ export default {
       // Constructing infoContent
       let blinkClass = shouldBlink ? "blinking-info-window" : "";
       if (shouldBlink) {
-        console.log(`✨ BLINKING CLASS APPLIED: Order ${order?.orderId} will blink with class: ${blinkClass}`);
       } else if (order?.status?.includes("DELIVERED")) {
-        console.log(`🚫 BLINKING CLASS REMOVED: Order ${order?.orderId} is DELIVERED - no blinking`);
       }
       let infoContent = `
     <div class="map-popup ${blinkClass}" style="overflow: visible; box-shadow: none !important;">
