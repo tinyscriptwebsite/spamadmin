@@ -1,50 +1,128 @@
 <template>
   <div class="col-12 mb-4">
     <div v-if="mapLoading">
-      <v-progress-linear indeterminate height="10" class="rounded-xl"></v-progress-linear>
+      <v-progress-linear
+        indeterminate
+        height="10"
+        class="rounded-xl"
+      ></v-progress-linear>
     </div>
     <div class="card rounded-4 overflow-hidden">
       <div id="map-holder-1" class="map-holder-1 position-relative">
         <div id="map" class="dmap-1 w-100"></div>
-        <orders-point v-if="receivePoints" :id="id" :orderId="orderId" :client="client" :defaultQuery="dateFilter"
-          :driver="driver" :postalCode="postalCode" :city="city" @points="afterReceiveNewPoints"
-          @complete="afterCompleteDrawMarkersInMap" />
-        <map-header :driversList="driversList" :lastTotalMinutesMap="lastTotalMinutesMap" :orders="orders"
-          :total="total" @update="activeFocus" @open-map="showRouteOnMap" @refresh-data="handleRefreshData" />
+        <orders-point
+          v-if="receivePoints"
+          :id="id"
+          :orderId="orderId"
+          :client="client"
+          :defaultQuery="dateFilter"
+          :driver="driver"
+          :postalCode="postalCode"
+          :city="city"
+          @points="afterReceiveNewPoints"
+          @complete="afterCompleteDrawMarkersInMap"
+        />
+        <map-header
+          :driversList="driversList"
+          :lastTotalMinutesMap="lastTotalMinutesMap"
+          :orders="orders"
+          :total="total"
+          @update="activeFocus"
+          @open-map="showRouteOnMap"
+          @refresh-data="handleRefreshData"
+        />
         <div class="map-holder-1-info-holder-2">
           <!-- Center Icon Button -->
-          <v-btn v-if="map" icon class="center-icon-btn grey--text mb-2" @click="centerMapToCurrentView"
-            title="Center map to all car and delivery markers" elevation="2" color="white">
+          <v-btn
+            v-if="map"
+            icon
+            class="center-icon-btn grey--text mb-2"
+            @click="centerMapToCurrentView"
+            title="Center map to all car and delivery markers"
+            elevation="2"
+            color="white"
+          >
             <v-icon>{{ mdiCrosshairsGps }}</v-icon>
           </v-btn>
 
-          <toggle-online-markers v-if="showDriver" :total="onlineTotal || 0" @toggle="toggleOnlineMarkers"
-            :key="renderMarkerControllers + 'onm'" />
-          <toggle-offline-markers v-if="showDriver" @toggle="toggleOfflineMarkers" :total="offlineTotal || 0"
-            :key="renderMarkerControllers + 'ofm'" />
-          <DialogBox v-model="showDialog" :title="dialogTitle" :data="driverOnlineOfflineList"
-            :keys="{ idKey: 'id', firstKey: 'fullName', secondKey: 'phone' }" @select="zoomToDriver" />
+          <toggle-online-markers
+            v-if="showDriver"
+            :total="onlineTotal || 0"
+            @toggle="toggleOnlineMarkers"
+            :key="renderMarkerControllers + 'onm'"
+          />
+          <toggle-offline-markers
+            v-if="showDriver"
+            @toggle="toggleOfflineMarkers"
+            :total="offlineTotal || 0"
+            :key="renderMarkerControllers + 'ofm'"
+          />
+          <DialogBox
+            v-model="showDialog"
+            :title="dialogTitle"
+            :data="driverOnlineOfflineList"
+            :keys="{ idKey: 'id', firstKey: 'fullName', secondKey: 'phone' }"
+            @select="zoomToDriver"
+          />
           <!-- <search-address-on-map v-if="geocoder" :geocoder="geocoder" @update="afterSearchAddress" /> -->
-          <v-card class="d-flex white align-start justify-center flex-column pa-1 rounded-xl pt-2 mb-1" outlined flat
-            max-width="200">
-            <v-checkbox v-model="enableDirections" hide-details class="rounded-xl" background-color="white"
-              label="Directions" :on-icon="mdiCheck" :off-icon="mdiCircleOutline" />
-            <v-checkbox v-model="enableTrafficLayer" hide-details class="rounded-xl" background-color="white"
-              label="Traffic" :on-icon="mdiCheck" :off-icon="mdiCircleOutline" />
+          <v-card
+            class="d-flex white align-start justify-center flex-column pa-1 rounded-xl pt-2 mb-1"
+            outlined
+            flat
+            max-width="200"
+          >
+            <v-checkbox
+              v-model="enableDirections"
+              hide-details
+              class="rounded-xl"
+              background-color="white"
+              label="Directions"
+              :on-icon="mdiCheck"
+              :off-icon="mdiCircleOutline"
+            />
+            <v-checkbox
+              v-model="enableTrafficLayer"
+              hide-details
+              class="rounded-xl"
+              background-color="white"
+              label="Traffic"
+              :on-icon="mdiCheck"
+              :off-icon="mdiCircleOutline"
+            />
           </v-card>
         </div>
       </div>
-      <OrderInformation v-if="orderInfo !== null && orderInfo?._id && orderInfo?.orderId" :key="orderInfo?._id"
-        :useSingleDrawer="true" :driverId="orderInfo?.driver?._id"
-        :lastTotalMinutes="lastTotalMinutesMap[orderInfo.orderId]" :id="orderInfo?._id" :text="orderInfo.orderId"
-        @close="clearOrderInfo" :driversList="driversList" @open-chat="OpenExternalChat" />
+      <OrderInformation
+        v-if="orderInfo !== null && orderInfo?._id && orderInfo?.orderId"
+        :key="orderInfo?._id"
+        :useSingleDrawer="true"
+        :driverId="orderInfo?.driver?._id"
+        :lastTotalMinutes="lastTotalMinutesMap[orderInfo.orderId]"
+        :id="orderInfo?._id"
+        :text="orderInfo.orderId"
+        @close="clearOrderInfo"
+        :driversList="driversList"
+        @open-chat="OpenExternalChat"
+      />
 
-      <ExternalChat v-model="showExternalChat" :orderId="currentChatOrderId" :driverName="currentChatDriverName" />
+      <ExternalChat
+        v-model="showExternalChat"
+        :orderId="currentChatOrderId"
+        :driverName="currentChatDriverName"
+      />
     </div>
-    <v-dialog v-model="dialog" max-width="1200" persistent @click:outside="closeDialog" @keydown.esc="closeDialog">
+    <v-dialog
+      v-model="dialog"
+      max-width="1200"
+      persistent
+      @click:outside="closeDialog"
+      @keydown.esc="closeDialog"
+    >
       <v-card>
         <div class="d-flex align-center justify-space-between">
-          <v-card-title>Destination Info ({{ dialogData?.length }})</v-card-title>
+          <v-card-title
+            >Destination Info ({{ dialogData?.length }})</v-card-title
+          >
           <v-btn icon @click="closeDialog" class="mr-2">
             <v-icon>{{ mdiClose }}</v-icon>
           </v-btn>
@@ -75,15 +153,21 @@
                 {{ item.orderSequence }}
               </td>
               <td>
-                <nuxt-link :to="`/orders/details/${item._id}`"
-                  class="text-black fw-semibold text-decoration-underline">#{{ item.orderId }}</nuxt-link>
+                <nuxt-link
+                  :to="`/orders/details/${item._id}`"
+                  class="text-black fw-semibold text-decoration-underline"
+                  >#{{ item.orderId }}</nuxt-link
+                >
               </td>
               <td class="fw-medium text-no-wrap">
                 {{ calculateDeliveryTime(item) || "-" }}
               </td>
               <td class="fw-medium text-no-wrap">
-                <nuxt-link :to="`/staffs/drivers/details/${item.driver._id}`"
-                  class="text-black fw-semibold text-decoration-underline">{{ item.driver.fullName }}</nuxt-link>
+                <nuxt-link
+                  :to="`/staffs/drivers/details/${item.driver._id}`"
+                  class="text-black fw-semibold text-decoration-underline"
+                  >{{ item.driver.fullName }}</nuxt-link
+                >
               </td>
               <td class="fw-medium text-no-wrap">{{ item.ETAValue }}</td>
               <td class="fw-medium text-no-wrap">
@@ -95,22 +179,31 @@
               <td class="fw-medium text-no-wrap" v-else>-</td>
               <td class="fw-medium text-no-wrap">{{ item.destination }}</td>
               <td class="!w-fit">
-                <span v-if="item.status !== 'RESCHEDULE_REQUEST'" :class="{
-                  'badge badge-red-1': item.status?.includes('CANCELLED'),
-                  'badge badge-purple-1':
-                    item.status?.includes('RESCHEDULE_REQUEST'),
-                  'badge badge-yellow-1': item.status?.includes('PROGRESS'),
-                  'badge badge-green-1': item.status?.includes('DELIVERED'),
-                  'badge badge-blue-1': item.status?.includes('PENDING'),
-                  'badge badge-cyan-1': item.status?.includes('RESCHEDULED'),
-                }">
-                  {{ item.status?.replaceAll("_", " ") }}</span>
+                <span
+                  v-if="item.status !== 'RESCHEDULE_REQUEST'"
+                  :class="{
+                    'badge badge-red-1': item.status?.includes('CANCELLED'),
+                    'badge badge-purple-1':
+                      item.status?.includes('RESCHEDULE_REQUEST'),
+                    'badge badge-yellow-1': item.status?.includes('PROGRESS'),
+                    'badge badge-green-1': item.status?.includes('DELIVERED'),
+                    'badge badge-blue-1': item.status?.includes('PENDING'),
+                    'badge badge-cyan-1': item.status?.includes('RESCHEDULED'),
+                  }"
+                >
+                  {{ item.status?.replaceAll("_", " ") }}</span
+                >
                 <v-tooltip v-if="item.status === 'RESCHEDULE_REQUEST'" top>
                   <template v-slot:activator="{ on, attrs }">
-                    <span style="max-width: 100%" v-bind="attrs" v-on="on" :class="{
-                      'badge badge-purple-1':
-                        item.status?.includes('RESCHEDULE_REQUEST'),
-                    }">{{ item?.status?.replaceAll("_", " ") }}
+                    <span
+                      style="max-width: 100%"
+                      v-bind="attrs"
+                      v-on="on"
+                      :class="{
+                        'badge badge-purple-1':
+                          item.status?.includes('RESCHEDULE_REQUEST'),
+                      }"
+                      >{{ item?.status?.replaceAll("_", " ") }}
                     </span>
                   </template>
                   <span class="d-inline-block text-truncate">
@@ -119,17 +212,37 @@
                 </v-tooltip>
               </td>
               <td class="pa-1">
-                <v-btn icon style="cursor: pointer" v-if="item.status !== 'RESCHEDULE_REQUEST'"
-                  @click="showOrderInfo(item)">
+                <v-btn
+                  icon
+                  style="cursor: pointer"
+                  v-if="item.status !== 'RESCHEDULE_REQUEST'"
+                  @click="showOrderInfo(item)"
+                >
                   <i class="fa-solid fa-up-right-from-square"></i>
                 </v-btn>
-                <nuxt-link v-else to="/orders/rescheduling-requests" class="text-black" style="cursor: pointer"><i
-                    class="fa-solid fa-up-right-from-square"></i></nuxt-link>
+                <nuxt-link
+                  v-else
+                  to="/orders/rescheduling-requests"
+                  class="text-black"
+                  style="cursor: pointer"
+                  ><i class="fa-solid fa-up-right-from-square"></i
+                ></nuxt-link>
               </td>
               <td class="fw-medium text-no-wrap">
-                <v-btn v-if="!item._isShowingRoute" small @click="showRouteOnMap(item)" color="primary">View
-                  Route</v-btn>
-                <v-btn v-else small @click="removeRouteFromMap(item)" color="error">Clear Route</v-btn>
+                <v-btn
+                  v-if="!item._isShowingRoute"
+                  small
+                  @click="showRouteOnMap(item)"
+                  color="primary"
+                  >View Route</v-btn
+                >
+                <v-btn
+                  v-else
+                  small
+                  @click="removeRouteFromMap(item)"
+                  color="error"
+                  >Clear Route</v-btn
+                >
               </td>
             </tr>
           </tbody>
@@ -150,6 +263,7 @@ import {
   mdiStop,
 } from "@mdi/js";
 import {
+  createDriverMarkerElement,
   CustomMarkerMapbox,
   formatDelay,
   formatTime,
@@ -208,7 +322,7 @@ export default {
     },
     date: {
       type: Object,
-      default: () => { },
+      default: () => {},
     },
     socketEvent: {
       type: [Boolean, Number],
@@ -607,7 +721,7 @@ export default {
               type: "raster",
               tiles: [
                 "https://api.mapbox.com/styles/v1/mapbox/streets-v11/tiles/{z}/{x}/{y}?access_token=" +
-                mapboxAccessToken,
+                  mapboxAccessToken,
               ],
               tileSize: 256,
             },
@@ -796,34 +910,6 @@ export default {
     isMapboxPluginAvailable() {
       return !!(this.$mapbox && this.$mapbox.utils && this.$mapbox.gl);
     },
-
-    // Helper method to create driver marker element
-    createDriverMarkerElement(icon, driverName) {
-      const element = document.createElement("div");
-      element.className = "driver-marker";
-      element.innerHTML = icon; // Use innerHTML for SVG icons like in DriverDirections.vue
-      element.style.width = "32px";
-      element.style.height = "32px";
-      element.style.cursor = "pointer !important"; // Force pointer cursor
-      element.style.zIndex = "2";
-      // element.style.display = "flex";
-      // element.style.alignItems = "center";
-      // element.style.justifyContent = "center";
-      element.style.pointerEvents = "auto";
-      element.style.position = "relative";
-      element.style.userSelect = "none"; // Prevent text selection
-      element.style.webkitUserSelect = "none"; // Prevent text selection on webkit
-      element.style.mozUserSelect = "none"; // Prevent text selection on moz
-      element.style.msUserSelect = "none"; // Prevent text selection on ms
-      element.title = driverName;
-
-      // Ensure the element is clickable
-      element.setAttribute("data-clickable", "true");
-      element.setAttribute("data-driver-name", driverName || "Unknown");
-
-      return element;
-    },
-
     // Method to properly close dialog and clean up routes
     closeDialog() {
       // Reset the showing route state for all items
@@ -1251,29 +1337,33 @@ export default {
     // Method to add an info window to the active list
     addActiveInfoWindow(infoWindow, driverId = null) {
       // Create a unique identifier for the popup
-      const popupId = driverId || `popup_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+      const popupId =
+        driverId ||
+        `popup_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
 
       // Check if popup already exists by driverId or popup reference
-      const existingPopup = this.activeInfoWindows.find(p =>
-        (driverId && p.driverId === driverId) || p.popup === infoWindow
+      const existingPopup = this.activeInfoWindows.find(
+        (p) => (driverId && p.driverId === driverId) || p.popup === infoWindow
       );
 
       if (!existingPopup) {
         const popupData = {
           popup: infoWindow,
           id: popupId,
-          driverId: driverId
+          driverId: driverId,
         };
 
         this.activeInfoWindows.push(popupData);
-        console.log("Added popup to activeInfoWindows:", popupData);
         // Add close event listener
         this.addInfoWindowCloseListener(infoWindow);
 
         // Ensure proper positioning for Mapbox popups
         this.ensurePopupPositioning(infoWindow);
       } else {
-        console.log("Popup already exists in activeInfoWindows:", existingPopup);
+        console.log(
+          "Popup already exists in activeInfoWindows:",
+          existingPopup
+        );
       }
     },
 
@@ -1283,11 +1373,13 @@ export default {
       let index = -1;
 
       if (driverId) {
-        index = this.activeInfoWindows.findIndex(p => p.driverId === driverId);
+        index = this.activeInfoWindows.findIndex(
+          (p) => p.driverId === driverId
+        );
       }
 
       if (index === -1) {
-        index = this.activeInfoWindows.findIndex(p => p.popup === infoWindow);
+        index = this.activeInfoWindows.findIndex((p) => p.popup === infoWindow);
       }
 
       if (index > -1) {
@@ -1428,7 +1520,6 @@ export default {
         try {
           // Get marker position
           const markerLngLat = marker.getLngLat();
-
           // Force popup to recalculate its position
           if (infoWindow._update && typeof infoWindow._update === "function") {
             infoWindow._update();
@@ -1681,14 +1772,14 @@ export default {
       });
     },
 
-    // 🚀 NEW: Handle real-time driver updates
+    // Handle real-time driver updates - exactly like DriverDirections.vue
     handleDriverUpdate(driverId, updates) {
       const marker = this.markers.get(driverId);
       if (!marker) {
         return;
       }
 
-      // Apply immediate updates to marker
+      // Apply immediate updates to marker - same approach as DriverDirections.vue
       if (updates.location) {
         const newPosition = {
           lat: updates.location.lat,
@@ -1698,6 +1789,16 @@ export default {
         marker.driver.lat = updates.location.lat;
         marker.driver.lng = updates.location.lng;
       }
+
+      // if (updates.bearing !== undefined) {
+      //   marker.driver.bearing = updates.bearing;
+      //   // Update marker icon with new bearing - exactly like DriverDirections.vue
+      //   const icon = iconSelector(
+      //     marker.driver.activeDriverOrder?.status,
+      //     updates.bearing
+      //   );
+      //   marker.marker.getElement().innerHTML = icon;
+      // }
 
       if (updates.isBlink !== undefined) {
         marker.driver.isBlink = updates.isBlink;
@@ -1728,27 +1829,6 @@ export default {
         }
       }
 
-      if (updates.bearing !== undefined) {
-        marker.driver.bearing = updates.bearing;
-        // Update marker icon with new bearing
-        const icon = iconSelector(
-          marker.driver.activeDriverOrder?.status,
-          updates.bearing
-        );
-        const iconUrl =
-          "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(icon);
-        // For Mapbox markers, we need to update the element
-        if (marker.marker.getElement) {
-          const element = marker.marker.getElement();
-          if (element) {
-            element.style.backgroundImage = `url(${iconUrl})`;
-            element.style.backgroundSize = "50px 50px";
-            element.style.width = "50px";
-            element.style.height = "50px";
-          }
-        }
-      }
-
       if (updates.orderStatus) {
         marker.driver.activeDriverOrder = marker.driver.activeDriverOrder || {};
         marker.driver.activeDriverOrder.status = updates.orderStatus;
@@ -1768,13 +1848,6 @@ export default {
         marker.driver.activeDriverOrder = marker.driver.activeDriverOrder || {};
         marker.driver.activeDriverOrder.remainingMinutes =
           updates.remainingMinutes;
-
-        // Check if urgent (less than 5 minutes)
-        if (updates.remainingMinutes < 5) {
-          // For Mapbox, popups are automatically shown when marker is clicked
-          // since they're attached via setPopup(). We can't force them to show.
-          // The popup will be visible when the user clicks the marker.
-        }
       }
     },
     // 🚀 ENHANCED: Refresh with detailed change detection and performance tracking
@@ -1958,21 +2031,10 @@ export default {
             point.status = "QUEUE";
           }
 
-          const pointMarker = this.createDestinationMarkerElement(point.status);
-          console.log(typeof pointMarker);
-          // No default marker - only custom marker will be shown
-          const defaultMarker = this.createMarker({
-            element: pointMarker,
-            anchor: "bottom",
-          }).setLngLat([latLng.lng, latLng.lat]);
-
-          // Add the default marker to the map
-          defaultMarker.addTo(this.map);
-          // Creating new custom marker for point
-
           const customLabelMarker = new CustomMarkerMapbox(
             latLng,
             [point],
+            point.status,
             this.map,
             (items, clickedItemId) => {
               this.showMarkerInfoInDialog = { pointKey, itemId: clickedItemId };
@@ -2028,6 +2090,7 @@ export default {
             pointOnMap.customLabelMarker = new CustomMarkerMapbox(
               latLng,
               pointOnMap.items,
+              pointOnMap.status,
               this.map,
               (items, clickedItemId) => {
                 this.showMarkerInfoInDialog = {
@@ -2394,34 +2457,12 @@ export default {
           const { infoContent, uniqueId, viewOrderId, viewChatId } =
             this.createInfoWindow(item.driver, item.total, item.order);
           if (markerInfo) {
-            // Update existing marker
+            // Update existing marker - exactly like DriverDirections.vue
             const marker = markerInfo.marker;
 
-            // Clear existing event listeners to prevent duplication
-            // Mapbox handles event listener cleanup automatically
-
             marker.setLngLat([newPosition.lng, newPosition.lat]);
-            // For Mapbox markers, update the element
-            if (marker.getElement) {
-              const element = marker.getElement();
-              if (element) {
-                element.innerHTML = icon; // Use SVG content directly
-                element.style.width = "32px";
-                element.style.height = "32px";
-                element.style.cursor = "pointer !important"; // Force pointer cursor
-                element.style.zIndex = "1";
-                element.style.display = "flex";
-                element.style.alignItems = "center";
-                element.style.justifyContent = "center";
-                element.style.userSelect = "none";
-                element.style.webkitUserSelect = "none";
-                element.style.mozUserSelect = "none";
-                element.style.msUserSelect = "none";
-                element.style.background = "transparent";
-                element.style.border = "none";
-                element.style.outline = "none";
-              }
-            }
+            const icon = iconSelector(item.order?.status, item.driver.bearing);
+            marker.getElement().innerHTML = icon;
 
             // Check if popup was open before updating content
             const wasPopupOpen =
@@ -2503,14 +2544,15 @@ export default {
             // Check if info window should be automatically shown (remaining minutes < 7)
             this.checkAndShowInfoWindow(markerInfo, item.order);
           } else {
-            // Create new marker using Mapbox
-            const marker = this.createMarker({
-              element: this.createDriverMarkerElement(
-                icon,
-                item.driver.fullName
-              ),
-              anchor: "bottom",
-            }).setLngLat([newPosition.lng, newPosition.lat]);
+            // Create new marker using Mapbox - exactly like DriverDirections.vue
+            const marker = this.$mapbox.utils
+              .createMarker({
+                element: this.createDriverMarkerElement(
+                  icon,
+                  item.driver.fullName
+                ),
+              })
+              .setLngLat([newPosition.lng, newPosition.lat]);
 
             const infoWindow = this.createPopup({
               closeOnClick: false,
@@ -2591,7 +2633,10 @@ export default {
             item.order.status.includes("DELIVERED")
           ) {
             const driverId = item.driver._id;
-            const isPopupOpen = this.isPopupAlreadyOpen(markerInfo.infoWindow, driverId);
+            const isPopupOpen = this.isPopupAlreadyOpen(
+              markerInfo.infoWindow,
+              driverId
+            );
             if (isPopupOpen) {
               if (this.safelyClosePopup(markerInfo.infoWindow)) {
                 this.removeActiveInfoWindow(markerInfo.infoWindow, driverId);
@@ -2604,7 +2649,7 @@ export default {
             const todayInProgress =
               item.order.status.includes("PROGRESS") &&
               new Date(item.order.updatedAt).getDate() ===
-              new Date(this.date?.end).getDate();
+                new Date(this.date?.end).getDate();
             const exist = this.orders.find(
               (order) => order.orderId === item.order.orderId
             );
@@ -3311,9 +3356,9 @@ export default {
           progressPercentage =
             totalMinutes > 0
               ? Math.min(
-                Math.max((elapsedMinutes / totalMinutes) * 100, 0),
-                100
-              )
+                  Math.max((elapsedMinutes / totalMinutes) * 100, 0),
+                  100
+                )
               : 0;
         }
 
@@ -3325,9 +3370,9 @@ export default {
           content =
             order.status === "RESCHEDULE_REQUEST"
               ? "Update At: " +
-              this.formatTime(order.expectedDeliveryTime || order.updatedAt)
+                this.formatTime(order.expectedDeliveryTime || order.updatedAt)
               : "ETA: " +
-              this.formatTime(order.expectedDeliveryTime || order.updatedAt);
+                this.formatTime(order.expectedDeliveryTime || order.updatedAt);
         } else if (order.status.includes("PROGRESS")) {
           // Use the calculated remainingMinutes (which now has fallback logic)
           const remaining = this.lastRemainingMinutesMap[order.orderId] || 1;
@@ -3344,8 +3389,9 @@ export default {
           order?.status === "RESCHEDULED"
         ) {
           progressBarContent = `<div class="progress-bar rounded-4" style="width: 0%"></div>`;
-          progressBarActivity = `<p class="order-status-text-2 ${order?.status === "RESCHEDULED" ? "text-cyan-1" : "text-blue-1"
-            }">${order?.status}</p>`;
+          progressBarActivity = `<p class="order-status-text-2 ${
+            order?.status === "RESCHEDULED" ? "text-cyan-1" : "text-blue-1"
+          }">${order?.status}</p>`;
         } else if (order?.status?.includes("IN_PROGRESS")) {
           progressBarContent = `<div class="progress-bar rounded-4 bg-orange-1" style="width: ${progressPercentage}%"></div>`;
           progressBarActivity = `<p class="order-status-text-2 text-orange-1">${order?.status}</p>`;
@@ -3378,16 +3424,19 @@ export default {
       <div class="map-pop-header">
         <div class="map-pop-header-left">
           <div class="map-pop-dp-holder">
-            <img src="${driver?.avatar
-          ? `http://api.spamadmin.cloud/files/${driver?.avatar}`
-          : "/images/user-placeholder.webp"
-        }"
-              width="40" height="40" alt="${driver?.fullName
-        }" class="object-fit-cover w-100 h-100">
+            <img src="${
+              driver?.avatar
+                ? `http://api.spamadmin.cloud/files/${driver?.avatar}`
+                : "/images/user-placeholder.webp"
+            }"
+              width="40" height="40" alt="${
+                driver?.fullName
+              }" class="object-fit-cover w-100 h-100">
           </div>
           <div class="map-pop-cntnt-holder">
-            <span class="badge badge-${driver?.isOnline ? "online-1" : "offline-1"
-        }">
+            <span class="badge badge-${
+              driver?.isOnline ? "online-1" : "offline-1"
+            }">
               ${driver?.isOnline ? "Online" : "Offline"}
             </span>
             <p class="map-pop-text-1">${driver?.fullName}</p>
@@ -3421,12 +3470,13 @@ export default {
           <a class="map-pop-link-1" id="${viewOrderId}" title="View Order Details">
             <i class="fa-solid fa-up-right-from-square"></i>
           </a>
-          ${order
-          ? `<a class="text-link-2" title="Chat with Driver" id="${viewChatId}">
+          ${
+            order
+              ? `<a class="text-link-2" title="Chat with Driver" id="${viewChatId}">
             <img src="/images/chat-icon.png" width="18" height="18" alt="Chat" class="object-fit-cover w-100 h-100">
           </a>`
-          : ""
-        }
+              : ""
+          }
         </div>`;
 
       infoContent += `</div> `; // Close map-pop-header
@@ -3813,21 +3863,6 @@ export default {
             `p_${driver.activeDriverOrder?.destinationLocation.coordinates[1]}_${driver.activeDriverOrder.destinationLocation.coordinates[0]}`
           );
 
-          if (destinationMarkerInfo) {
-            end = destinationMarkerInfo.marker;
-          } else {
-            let pointMarker = this.createDestinationMarkerElement(driver?.activeDriverOrder?.status);
-            console.log(typeof pointMarker);
-            // No default marker - only custom marker will be shown
-            end = this.createMarker({
-              element: pointMarker,
-              anchor: "bottom",
-            }).setLngLat([latLng.lng, latLng.lat]);
-
-            // Add the default marker to the map
-            end.addTo(this.map);
-          }
-
           // Save everything with caching information
           this.directions.set(routeKey, {
             drivingPolyline,
@@ -4130,34 +4165,12 @@ export default {
         const { infoContent, uniqueId, viewOrderId, viewChatId } =
           this.createInfoWindow(item.driver, item.total, item.order);
         if (markerInfo) {
-          // Update existing marker
+          // Update existing marker - exactly like DriverDirections.vue
           const marker = markerInfo.marker;
 
-          // Clear existing event listeners to prevent duplication (Mapbox handles this automatically)
-          // No need to manually clear listeners in Mapbox
-
           marker.setLngLat([newPosition.lng, newPosition.lat]);
-          // For Mapbox markers, update the element
-          if (marker.getElement) {
-            const element = marker.getElement();
-            if (element) {
-              element.innerHTML = icon; // Use SVG content directly
-              element.style.width = "32px";
-              element.style.height = "32px";
-              element.style.cursor = "pointer !important"; // Force pointer cursor
-              element.style.zIndex = "1";
-              element.style.display = "flex";
-              element.style.alignItems = "center";
-              element.style.justifyContent = "center";
-              element.style.userSelect = "none";
-              element.style.webkitUserSelect = "none";
-              element.style.mozUserSelect = "none";
-              element.style.msUserSelect = "none";
-              element.style.background = "transparent";
-              element.style.border = "none";
-              element.style.outline = "none";
-            }
-          }
+          const icon = iconSelector(item.order?.status, item.driver.bearing);
+          marker.getElement().innerHTML = icon;
           // Check if popup was open before updating content
           const wasPopupOpen =
             markerInfo.infoWindow.isOpen && markerInfo.infoWindow.isOpen();
@@ -4228,11 +4241,12 @@ export default {
           // Check if info window should be automatically shown (remaining minutes < 7)
           this.checkAndShowInfoWindow(markerInfo, item.order);
         } else {
-          // Create new marker using Mapbox
-          const marker = this.createMarker({
-            element: this.createDriverMarkerElement(icon, item.driver.fullName),
-            anchor: "bottom",
-          }).setLngLat([newPosition.lng, newPosition.lat]);
+          // Create new marker using Mapbox - exactly like DriverDirections.vue
+          const marker = this.$mapbox.utils
+            .createMarker({
+              element: createDriverMarkerElement(icon, item.driver.fullName),
+            })
+            .setLngLat([newPosition.lng, newPosition.lat]);
 
           const infoWindow = this.createPopup({
             closeButton: false,
@@ -4313,7 +4327,10 @@ export default {
           item.order.status.includes("DELIVERED")
         ) {
           const driverId = item.driver._id;
-          const isPopupOpen = this.isPopupAlreadyOpen(markerInfo.infoWindow, driverId);
+          const isPopupOpen = this.isPopupAlreadyOpen(
+            markerInfo.infoWindow,
+            driverId
+          );
           if (isPopupOpen) {
             if (this.safelyClosePopup(markerInfo.infoWindow)) {
               this.removeActiveInfoWindow(markerInfo.infoWindow, driverId);
@@ -4326,7 +4343,7 @@ export default {
           const todayInProgress =
             item.order.status.includes("PROGRESS") &&
             new Date(item.order.updatedAt).getDate() ===
-            new Date(this.date?.end).getDate();
+              new Date(this.date?.end).getDate();
           const exist = this.orders.find(
             (order) => order.orderId === item.order.orderId
           );
@@ -4350,17 +4367,16 @@ export default {
 
     // Helper method to check if a popup is already open
     isPopupAlreadyOpen(infoWindow, driverId = null) {
-      console.log("isPopupAlreadyOpen called with:", { driverId, infoWindow });
-      console.log("Current activeInfoWindows:", this.activeInfoWindows);
-
       if (driverId) {
-        const foundByDriverId = this.activeInfoWindows.some(p => p.driverId === driverId);
-        console.log("Found by driverId:", foundByDriverId);
+        const foundByDriverId = this.activeInfoWindows.some(
+          (p) => p.driverId === driverId
+        );
         return foundByDriverId;
       }
 
-      const foundByPopup = this.activeInfoWindows.some(p => p.popup === infoWindow);
-      console.log("Found by popup reference:", foundByPopup);
+      const foundByPopup = this.activeInfoWindows.some(
+        (p) => p.popup === infoWindow
+      );
       return foundByPopup;
     },
 
@@ -4409,17 +4425,12 @@ export default {
         previousStatus.includes("PROGRESS") &&
         currentStatus.includes("DELIVERED")
       ) {
-
-        console.log(
-          "isAlreadyOpen",
-          markerInfo.infoWindow,
-        );
         // Force close any open popup for this order
         const driverId = markerInfo.driver?._id;
-        console.log("Driver ID:", driverId);
-        console.log("Active Info Windows:", this.activeInfoWindows);
-        const isAlreadyOpen = this.isPopupAlreadyOpen(markerInfo.infoWindow, driverId);
-        console.log("isAlreadyOpen", isAlreadyOpen);
+        const isAlreadyOpen = this.isPopupAlreadyOpen(
+          markerInfo.infoWindow,
+          driverId
+        );
         if (isAlreadyOpen) {
           if (this.safelyClosePopup(markerInfo.infoWindow)) {
             this.removeActiveInfoWindow(markerInfo.infoWindow, driverId);
@@ -4449,7 +4460,10 @@ export default {
       // First, check if order is delivered - if so, close any open info windows
       if (order.status.includes("DELIVERED")) {
         const driverId = markerInfo.driver?._id;
-        const isAlreadyOpen = this.isPopupAlreadyOpen(markerInfo.infoWindow, driverId);
+        const isAlreadyOpen = this.isPopupAlreadyOpen(
+          markerInfo.infoWindow,
+          driverId
+        );
 
         if (isAlreadyOpen) {
           if (this.safelyClosePopup(markerInfo.infoWindow)) {
@@ -4475,7 +4489,10 @@ export default {
 
         // For in-progress orders, ensure the popup stays open if it was manually opened
         // Check if this info window is already open
-        const isAlreadyOpen = this.isPopupAlreadyOpen(markerInfo.infoWindow, markerInfo.driver?._id);
+        const isAlreadyOpen = this.isPopupAlreadyOpen(
+          markerInfo.infoWindow,
+          markerInfo.driver?._id
+        );
 
         if (!isAlreadyOpen) {
           // If remaining minutes is less than 7 and greater than 0, show info window automatically
@@ -4483,7 +4500,10 @@ export default {
             // For Mapbox, we need to actually show the popup
             try {
               // First, add to active windows to track it
-              this.addActiveInfoWindow(markerInfo.infoWindow, markerInfo.driver?._id);
+              this.addActiveInfoWindow(
+                markerInfo.infoWindow,
+                markerInfo.driver?._id
+              );
               markerInfo.infoWindow.openedByClick = false; // Mark as auto-opened
 
               // Then actually show the popup
@@ -4543,7 +4563,10 @@ export default {
         // when the marker is clicked. We just need to ensure it's properly tracked.
         if (markerInfo.infoWindow) {
           // Check if this info window is already open
-          const isAlreadyOpen = this.isPopupAlreadyOpen(markerInfo.infoWindow, item.driver._id);
+          const isAlreadyOpen = this.isPopupAlreadyOpen(
+            markerInfo.infoWindow,
+            item.driver._id
+          );
 
           if (!isAlreadyOpen) {
             // Add to active windows to track it
@@ -4569,8 +4592,14 @@ export default {
               marker.togglePopup();
               // Add a small delay to ensure popup is opened, then add to tracking
               setTimeout(() => {
-                if (markerInfo.infoWindow.isOpen && markerInfo.infoWindow.isOpen()) {
-                  this.addActiveInfoWindow(markerInfo.infoWindow, item.driver._id);
+                if (
+                  markerInfo.infoWindow.isOpen &&
+                  markerInfo.infoWindow.isOpen()
+                ) {
+                  this.addActiveInfoWindow(
+                    markerInfo.infoWindow,
+                    item.driver._id
+                  );
                 }
               }, 100);
             } else {

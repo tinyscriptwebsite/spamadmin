@@ -111,11 +111,9 @@ export default ({ app }, inject) => {
         // Get directions between two points
         getDirections: async (origin, destination, profile = 'driving') => {
           try {
-            const url = `https://api.mapbox.com/directions/v5/mapbox/${profile}/${origin[0]},${origin[1]};${destination[0]},${destination[1]}?geometries=geojson&access_token=${mapboxAccessToken}`;
-            // console.log('Directions API URL:', url);
+            const url = `https://api.mapbox.com/directions/v5/mapbox/${profile}/${origin[0]},${origin[1]};${destination[0]},${destination[1]}?geometries=geojson&overview=full&access_token=${mapboxAccessToken}`;
             
             const response = await fetch(url);
-            // console.log('Directions API response status:', response.status);
             
             if (!response.ok) {
               console.error('Directions API error:', response.status, response.statusText);
@@ -123,10 +121,8 @@ export default ({ app }, inject) => {
             }
             
             const data = await response.json();
-            // console.log('Directions API data:', data);
             
             if (data.routes && data.routes.length > 0) {
-              // console.log('Found route:', data.routes[0]);
               return data.routes[0];
             } else {
               console.warn('No routes found in API response:', data);

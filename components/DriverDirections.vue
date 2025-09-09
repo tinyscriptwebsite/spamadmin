@@ -31,6 +31,7 @@ import {
   greenColor,
   iconSelector,
   CustomMarkerMapbox,
+  createDriverMarkerElement,
 } from "~/utils/utils";
 import { throttle } from "lodash";
 
@@ -176,17 +177,7 @@ export default {
       let icon = iconSelector(this.driver.status, this.driver.bearing);
 
       // Create custom marker element for driver
-      const driverMarkerEl = document.createElement("div");
-      driverMarkerEl.className = "driver-marker";
-      driverMarkerEl.innerHTML = icon; // Use innerHTML for SVG icons
-      driverMarkerEl.style.width = "32px";
-      driverMarkerEl.style.height = "32px";
-      driverMarkerEl.style.cursor = "pointer";
-      driverMarkerEl.style.zIndex = "1000";
-      driverMarkerEl.style.display = "flex";
-      driverMarkerEl.style.alignItems = "center";
-      driverMarkerEl.style.justifyContent = "center";
-
+      const driverMarkerEl = createDriverMarkerElement(icon, this.driver.fullName);
       this.driverMarker = this.$mapbox.utils
         .createMarker({ element: driverMarkerEl })
         .setLngLat([this.driverLocation.lng, this.driverLocation.lat])
@@ -524,6 +515,14 @@ export default {
     ) {
       // Ensure style is loaded before adding sources/layers
       await this.ensureStyleLoaded();
+      
+      // Define representativeItem for this location group
+      const activeItems = locationGroup.items.filter(
+        (item) => !item.status.includes("DELIVERED")
+      );
+      const representativeItem =
+        activeItems.length > 0 ? activeItems[0] : locationGroup.items[0];
+      
       const locationKey = this.generateLocationKey(
         destination.lat,
         destination.lng
@@ -567,10 +566,10 @@ export default {
       }
 
       // Create destination marker using CustomMarkerMapbox with all items at this location
-
       const customMarker = new CustomMarkerMapbox(
         { lat: destination.lat, lng: destination.lng },
         locationGroup.items, // Pass all items at this location
+        representativeItem.status,
         this.map,
         (items, clickedItemId) => {
           // Handle marker click - if clickedItemId is provided, it's a specific item
@@ -584,7 +583,7 @@ export default {
           } else {
             // Center circle clicked - show info for the first active item
             const activeItem =
-              items.find((item) => !item.status.includes("DELIVERED")) ||
+              items.find((item) => !item.status?.includes("DELIVERED")) ||
               items[0];
             this.handleMarkerClick(activeItem);
           }
@@ -593,18 +592,13 @@ export default {
       );
 
       // Add the custom marker to the map
-      customMarker.addTo(this.map);   
+      customMarker.addTo(this.map);
 
       // Get the marker instance for reference
       const endMarker = customMarker.getMarker();
 
       // Create info window for location group
       const info = route.legs[0];
-      const activeItems = locationGroup.items.filter(
-        (item) => !item.status.includes("DELIVERED")
-      );
-      const representativeItem =
-        activeItems.length > 0 ? activeItems[0] : locationGroup.items[0];
       const distance = Math.floor((info.distance / 1000) * 10) / 10;
       const duration = Math.round(info.duration / 60);
       let content = `

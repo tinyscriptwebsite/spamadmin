@@ -333,11 +333,11 @@ export const getPriority = (status) => {
 export const getStatusColor = (status) => {
   if (status.includes("DELIVERED")) return greenColor;
   else if (status.includes("PROGRESS")) return yellowColor;
+  else if (status === "RESCHEDULE_REQUEST") return purpleColor;
+  else if (status === "RESCHEDULED") return cyanColor;
   else if (status.includes("PENDING") || status.includes("QUEUE"))
     return blueColor;
   else if (status.includes("CANCELLED")) return redColor;
-  else if (status.includes("RESCHEDULE_REQUEST")) return purpleColor;
-  else if (status.includes("RESCHEDULED")) return cyanColor;
   return blueColor; // Changed from greyColor to blueColor to match getMarkerIconByStatus
 };
 
@@ -634,12 +634,20 @@ export const getParcleIcon = (status) => {
 };
 
 export class CustomMarkerMapbox {
-  constructor(position, items, map, onClickCallback = null, mapboxgl = null) {
+  constructor(
+    position,
+    items,
+    status,
+    map,
+    onClickCallback = null,
+    mapboxgl = null
+  ) {
     this.position = position;
     this.items = items || [];
     this.map = map;
     this.mapboxgl = mapboxgl; // Store the mapboxgl instance
     this.div = null;
+    this.status = status;
     this.totalspan = null;
     this.childSpans = []; // Track child spans for cleanup
     this.onClickCallback = onClickCallback; // Store the click callback
@@ -659,6 +667,7 @@ export class CustomMarkerMapbox {
 
     // Create center circle with total count or order ID
     this.totalspan = document.createElement("div");
+    this.totalspan.className = "total-circle";
     const p = document.createElement("p");
 
     // If there's only one item, show the order ID, otherwise show the count
@@ -679,9 +688,9 @@ export class CustomMarkerMapbox {
     this.totalspan.style.alignItems = "center";
     this.totalspan.style.position = "absolute";
     this.totalspan.style.left = "50%";
-    this.totalspan.style.top = "55%";
-    this.totalspan.style.transform = "translate(-50%, -130%)";
-
+    this.totalspan.style.top = "51%";
+    this.totalspan.style.zIndex = "1";
+    this.totalspan.style.transform = "translate(-50%, -100%)";
     // Make the marker bigger if there's only one item
     if (this.items.length === 1) {
       this.totalspan.style.width = "30px";
@@ -694,7 +703,7 @@ export class CustomMarkerMapbox {
     }
 
     this.totalspan.style.backgroundColor = getStatusColor(
-      this.items.length > 0 ? this.items[this.items.length - 1].status : "QUEUE"
+      this.status || "QUEUE"
     );
     this.totalspan.style.borderRadius = "50%";
     this.totalspan.style.cursor = "pointer"; // Add cursor pointer for clickable indication
@@ -703,15 +712,15 @@ export class CustomMarkerMapbox {
 
     // Add hover effects
     this.totalspan.addEventListener("mouseenter", () => {
-      this.totalspan.style.transform = "translate(-50%, -130%) scale(1.1)";
+      this.totalspan.style.transform = "translate(-50%, -100%) scale(1.1)";
       this.totalspan.style.boxShadow = "0 4px 8px rgba(0, 0, 0, 0.3)";
-      this.totalspan.style.zIndex = "1";
+      this.totalspan.style.zIndex = "2";
     });
 
     this.totalspan.addEventListener("mouseleave", () => {
-      this.totalspan.style.transform = "translate(-50%, -130%) scale(1)";
+      this.totalspan.style.transform = "translate(-50%, -100%) scale(1)";
       this.totalspan.style.boxShadow = "0 2px 4px rgba(0, 0, 0, 0.2)";
-      this.totalspan.style.zIndex = "1";
+      this.totalspan.style.zIndex = "2";
     });
 
     // Add click event listener to the center circle
@@ -738,10 +747,6 @@ export class CustomMarkerMapbox {
         element: this.div,
       }).setLngLat([this.position.lng, this.position.lat]);
     } else {
-      // // Fallback: create a simple positioned div
-      // this.div.style.position = "absolute";
-      // this.div.style.left = "0";
-      // this.div.style.top = "0";
       this.div.style.pointerEvents = "auto";
       this.marker = {
         addTo: (map) => {
@@ -788,25 +793,12 @@ export class CustomMarkerMapbox {
       span.innerText = `#${item.orderId || item._id || i + 1}`;
 
       span.style.position = "absolute";
-      span.style.left = `${59 + x}px`;
+      span.style.left = `${60 + x}px`;
       span.style.backgroundColor = getStatusColor(item.status || "QUEUE");
-      span.style.top = `${71 + y}px`;
+      span.style.top = `${50 + y}px`;
       span.style.cursor = "pointer"; // Add cursor pointer for clickable indication
       span.style.transition = "all 0.2s ease";
       span.style.boxShadow = "0 2px 4px rgba(0, 0, 0, 0.2)";
-
-      // Add hover effects for child circles
-      span.addEventListener("mouseenter", () => {
-        span.style.transform = "translate(-50%, -135%) scale(1.1)";
-        span.style.boxShadow = "0 4px 8px rgba(0, 0, 0, 0.3)";
-        span.style.zIndex = "1";
-      });
-
-      span.addEventListener("mouseleave", () => {
-        span.style.transform = "translate(-50%, -135%) scale(1)";
-        span.style.boxShadow = "0 2px 4px rgba(0, 0, 0, 0.2)";
-        span.style.zIndex = "1";
-      });
 
       // Add click event listener to child circles
       if (this.onClickCallback) {
@@ -845,11 +837,7 @@ export class CustomMarkerMapbox {
   // Optimized method to update the color
   updateColor() {
     if (this.totalspan && this.items) {
-      const newColor = getStatusColor(
-        this.items.length > 0
-          ? this.items[this.items.length - 1].status
-          : "QUEUE"
-      );
+      const newColor = getStatusColor(this.status || "QUEUE");
       this.totalspan.style.backgroundColor = newColor;
     }
   }
@@ -1026,3 +1014,19 @@ export class CustomMarkerMapbox {
     }
   }
 }
+
+export const createDriverMarkerElement = (icon, driverName) => {
+  const element = document.createElement("div");
+  element.className = "driver-marker";
+  element.innerHTML = icon; // Use innerHTML for SVG icons
+  element.style.width = "32px";
+  element.style.height = "32px";
+  element.style.cursor = "pointer";
+  element.style.zIndex = "2";
+  element.style.display = "flex";
+  element.style.alignItems = "center";
+  element.style.justifyContent = "center";
+  element.title = driverName || "Driver";
+
+  return element;
+};

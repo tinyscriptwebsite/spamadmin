@@ -123,6 +123,8 @@ export default {
       // Handle generic notification
       if (data.includes("reach to")) {
         this.showNotification("info", data);
+      } else if (data.includes("minutes away from delivery")) {
+        this.showNotification("info", data);
       }
     },
 
