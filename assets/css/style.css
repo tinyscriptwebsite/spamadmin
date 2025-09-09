@@ -3583,7 +3583,7 @@ th .v-data-table-header__icon {
   height: 100%;
 }
 
-.custom-html-marker {
+/* .custom-html-marker {
   position: absolute;
   transform: translate(-50%, -120%);
   z-index: -200;
@@ -3593,11 +3593,11 @@ th .v-data-table-header__icon {
   display: flex;
   gap: 4px;
   flex-wrap: wrap;
-}
+} */
 
 .circular-label-cluster {
   position: absolute;
-  transform: translate(-50%, -45%);
+  transform: translate(-50%, -55%);
   width: 120px;
   height: 120px;
   border-radius: 50%;

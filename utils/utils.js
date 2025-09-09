@@ -679,14 +679,14 @@ export class CustomMarkerMapbox {
     this.totalspan.style.alignItems = "center";
     this.totalspan.style.position = "absolute";
     this.totalspan.style.left = "50%";
-    this.totalspan.style.top = "44%";
+    this.totalspan.style.top = "55%";
     this.totalspan.style.transform = "translate(-50%, -130%)";
 
     // Make the marker bigger if there's only one item
     if (this.items.length === 1) {
-      this.totalspan.style.width = "32px";
-      this.totalspan.style.height = "32px";
-      p.style.fontSize = "12px";
+      this.totalspan.style.width = "30px";
+      this.totalspan.style.height = "30px";
+      p.style.fontSize = "11px";
     } else {
       this.totalspan.style.width = "22px";
       this.totalspan.style.height = "22px";
@@ -738,10 +738,10 @@ export class CustomMarkerMapbox {
         element: this.div,
       }).setLngLat([this.position.lng, this.position.lat]);
     } else {
-      // Fallback: create a simple positioned div
-      this.div.style.position = "absolute";
-      this.div.style.left = "0";
-      this.div.style.top = "0";
+      // // Fallback: create a simple positioned div
+      // this.div.style.position = "absolute";
+      // this.div.style.left = "0";
+      // this.div.style.top = "0";
       this.div.style.pointerEvents = "auto";
       this.marker = {
         addTo: (map) => {
@@ -788,9 +788,9 @@ export class CustomMarkerMapbox {
       span.innerText = `#${item.orderId || item._id || i + 1}`;
 
       span.style.position = "absolute";
-      span.style.left = `${60 + x}px`;
+      span.style.left = `${59 + x}px`;
       span.style.backgroundColor = getStatusColor(item.status || "QUEUE");
-      span.style.top = `${60 + y}px`;
+      span.style.top = `${71 + y}px`;
       span.style.cursor = "pointer"; // Add cursor pointer for clickable indication
       span.style.transition = "all 0.2s ease";
       span.style.boxShadow = "0 2px 4px rgba(0, 0, 0, 0.2)";
@@ -874,9 +874,9 @@ export class CustomMarkerMapbox {
           const orderId = item.orderId || item._id || item.order || "1";
           p.innerText = `#${orderId}`;
           // Make the marker bigger for single item
-          this.totalspan.style.width = "32px";
-          this.totalspan.style.height = "32px";
-          p.style.fontSize = "12px";
+          this.totalspan.style.width = "30px";
+          this.totalspan.style.height = "30px";
+          p.style.fontSize = "11px";
         } else {
           p.innerText = this.items.length;
           // Normal size for multiple items

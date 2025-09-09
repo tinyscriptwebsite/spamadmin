@@ -1,128 +1,50 @@
 <template>
   <div class="col-12 mb-4">
     <div v-if="mapLoading">
-      <v-progress-linear
-        indeterminate
-        height="10"
-        class="rounded-xl"
-      ></v-progress-linear>
+      <v-progress-linear indeterminate height="10" class="rounded-xl"></v-progress-linear>
     </div>
     <div class="card rounded-4 overflow-hidden">
       <div id="map-holder-1" class="map-holder-1 position-relative">
         <div id="map" class="dmap-1 w-100"></div>
-        <orders-point
-          v-if="receivePoints"
-          :id="id"
-          :orderId="orderId"
-          :client="client"
-          :defaultQuery="dateFilter"
-          :driver="driver"
-          :postalCode="postalCode"
-          :city="city"
-          @points="afterReceiveNewPoints"
-          @complete="afterCompleteDrawMarkersInMap"
-        />
-        <map-header
-          :driversList="driversList"
-          :lastTotalMinutesMap="lastTotalMinutesMap"
-          :orders="orders"
-          :total="total"
-          @update="activeFocus"
-          @open-map="showRouteOnMap"
-          @refresh-data="handleRefreshData"
-        />
+        <orders-point v-if="receivePoints" :id="id" :orderId="orderId" :client="client" :defaultQuery="dateFilter"
+          :driver="driver" :postalCode="postalCode" :city="city" @points="afterReceiveNewPoints"
+          @complete="afterCompleteDrawMarkersInMap" />
+        <map-header :driversList="driversList" :lastTotalMinutesMap="lastTotalMinutesMap" :orders="orders"
+          :total="total" @update="activeFocus" @open-map="showRouteOnMap" @refresh-data="handleRefreshData" />
         <div class="map-holder-1-info-holder-2">
           <!-- Center Icon Button -->
-          <v-btn
-            v-if="map"
-            icon
-            class="center-icon-btn grey--text mb-2"
-            @click="centerMapToCurrentView"
-            title="Center map to all car and delivery markers"
-            elevation="2"
-            color="white"
-          >
+          <v-btn v-if="map" icon class="center-icon-btn grey--text mb-2" @click="centerMapToCurrentView"
+            title="Center map to all car and delivery markers" elevation="2" color="white">
             <v-icon>{{ mdiCrosshairsGps }}</v-icon>
           </v-btn>
 
-          <toggle-online-markers
-            v-if="showDriver"
-            :total="onlineTotal || 0"
-            @toggle="toggleOnlineMarkers"
-            :key="renderMarkerControllers + 'onm'"
-          />
-          <toggle-offline-markers
-            v-if="showDriver"
-            @toggle="toggleOfflineMarkers"
-            :total="offlineTotal || 0"
-            :key="renderMarkerControllers + 'ofm'"
-          />
-          <DialogBox
-            v-model="showDialog"
-            :title="dialogTitle"
-            :data="driverOnlineOfflineList"
-            :keys="{ idKey: 'id', firstKey: 'fullName', secondKey: 'phone' }"
-            @select="zoomToDriver"
-          />
+          <toggle-online-markers v-if="showDriver" :total="onlineTotal || 0" @toggle="toggleOnlineMarkers"
+            :key="renderMarkerControllers + 'onm'" />
+          <toggle-offline-markers v-if="showDriver" @toggle="toggleOfflineMarkers" :total="offlineTotal || 0"
+            :key="renderMarkerControllers + 'ofm'" />
+          <DialogBox v-model="showDialog" :title="dialogTitle" :data="driverOnlineOfflineList"
+            :keys="{ idKey: 'id', firstKey: 'fullName', secondKey: 'phone' }" @select="zoomToDriver" />
           <!-- <search-address-on-map v-if="geocoder" :geocoder="geocoder" @update="afterSearchAddress" /> -->
-          <v-card
-            class="d-flex white align-start justify-center flex-column pa-1 rounded-xl pt-2 mb-1"
-            outlined
-            flat
-            max-width="200"
-          >
-            <v-checkbox
-              v-model="enableDirections"
-              hide-details
-              class="rounded-xl"
-              background-color="white"
-              label="Directions"
-              :on-icon="mdiCheck"
-              :off-icon="mdiCircleOutline"
-            />
-            <v-checkbox
-              v-model="enableTrafficLayer"
-              hide-details
-              class="rounded-xl"
-              background-color="white"
-              label="Traffic"
-              :on-icon="mdiCheck"
-              :off-icon="mdiCircleOutline"
-            />
+          <v-card class="d-flex white align-start justify-center flex-column pa-1 rounded-xl pt-2 mb-1" outlined flat
+            max-width="200">
+            <v-checkbox v-model="enableDirections" hide-details class="rounded-xl" background-color="white"
+              label="Directions" :on-icon="mdiCheck" :off-icon="mdiCircleOutline" />
+            <v-checkbox v-model="enableTrafficLayer" hide-details class="rounded-xl" background-color="white"
+              label="Traffic" :on-icon="mdiCheck" :off-icon="mdiCircleOutline" />
           </v-card>
         </div>
       </div>
-      <OrderInformation
-        v-if="orderInfo !== null && orderInfo?._id && orderInfo?.orderId"
-        :key="orderInfo?._id"
-        :useSingleDrawer="true"
-        :driverId="orderInfo?.driver?._id"
-        :lastTotalMinutes="lastTotalMinutesMap[orderInfo.orderId]"
-        :id="orderInfo?._id"
-        :text="orderInfo.orderId"
-        @close="clearOrderInfo"
-        :driversList="driversList"
-        @open-chat="OpenExternalChat"
-      />
+      <OrderInformation v-if="orderInfo !== null && orderInfo?._id && orderInfo?.orderId" :key="orderInfo?._id"
+        :useSingleDrawer="true" :driverId="orderInfo?.driver?._id"
+        :lastTotalMinutes="lastTotalMinutesMap[orderInfo.orderId]" :id="orderInfo?._id" :text="orderInfo.orderId"
+        @close="clearOrderInfo" :driversList="driversList" @open-chat="OpenExternalChat" />
 
-      <ExternalChat
-        v-model="showExternalChat"
-        :orderId="currentChatOrderId"
-        :driverName="currentChatDriverName"
-      />
+      <ExternalChat v-model="showExternalChat" :orderId="currentChatOrderId" :driverName="currentChatDriverName" />
     </div>
-    <v-dialog
-      v-model="dialog"
-      max-width="1200"
-      persistent
-      @click:outside="closeDialog"
-      @keydown.esc="closeDialog"
-    >
+    <v-dialog v-model="dialog" max-width="1200" persistent @click:outside="closeDialog" @keydown.esc="closeDialog">
       <v-card>
         <div class="d-flex align-center justify-space-between">
-          <v-card-title
-            >Destination Info ({{ dialogData?.length }})</v-card-title
-          >
+          <v-card-title>Destination Info ({{ dialogData?.length }})</v-card-title>
           <v-btn icon @click="closeDialog" class="mr-2">
             <v-icon>{{ mdiClose }}</v-icon>
           </v-btn>
@@ -153,21 +75,15 @@
                 {{ item.orderSequence }}
               </td>
               <td>
-                <nuxt-link
-                  :to="`/orders/details/${item._id}`"
-                  class="text-black fw-semibold text-decoration-underline"
-                  >#{{ item.orderId }}</nuxt-link
-                >
+                <nuxt-link :to="`/orders/details/${item._id}`"
+                  class="text-black fw-semibold text-decoration-underline">#{{ item.orderId }}</nuxt-link>
               </td>
               <td class="fw-medium text-no-wrap">
                 {{ calculateDeliveryTime(item) || "-" }}
               </td>
               <td class="fw-medium text-no-wrap">
-                <nuxt-link
-                  :to="`/staffs/drivers/details/${item.driver._id}`"
-                  class="text-black fw-semibold text-decoration-underline"
-                  >{{ item.driver.fullName }}</nuxt-link
-                >
+                <nuxt-link :to="`/staffs/drivers/details/${item.driver._id}`"
+                  class="text-black fw-semibold text-decoration-underline">{{ item.driver.fullName }}</nuxt-link>
               </td>
               <td class="fw-medium text-no-wrap">{{ item.ETAValue }}</td>
               <td class="fw-medium text-no-wrap">
@@ -179,31 +95,22 @@
               <td class="fw-medium text-no-wrap" v-else>-</td>
               <td class="fw-medium text-no-wrap">{{ item.destination }}</td>
               <td class="!w-fit">
-                <span
-                  v-if="item.status !== 'RESCHEDULE_REQUEST'"
-                  :class="{
-                    'badge badge-red-1': item.status?.includes('CANCELLED'),
-                    'badge badge-purple-1':
-                      item.status?.includes('RESCHEDULE_REQUEST'),
-                    'badge badge-yellow-1': item.status?.includes('PROGRESS'),
-                    'badge badge-green-1': item.status?.includes('DELIVERED'),
-                    'badge badge-blue-1': item.status?.includes('PENDING'),
-                    'badge badge-cyan-1': item.status?.includes('RESCHEDULED'),
-                  }"
-                >
-                  {{ item.status?.replaceAll("_", " ") }}</span
-                >
+                <span v-if="item.status !== 'RESCHEDULE_REQUEST'" :class="{
+                  'badge badge-red-1': item.status?.includes('CANCELLED'),
+                  'badge badge-purple-1':
+                    item.status?.includes('RESCHEDULE_REQUEST'),
+                  'badge badge-yellow-1': item.status?.includes('PROGRESS'),
+                  'badge badge-green-1': item.status?.includes('DELIVERED'),
+                  'badge badge-blue-1': item.status?.includes('PENDING'),
+                  'badge badge-cyan-1': item.status?.includes('RESCHEDULED'),
+                }">
+                  {{ item.status?.replaceAll("_", " ") }}</span>
                 <v-tooltip v-if="item.status === 'RESCHEDULE_REQUEST'" top>
                   <template v-slot:activator="{ on, attrs }">
-                    <span
-                      style="max-width: 100%"
-                      v-bind="attrs"
-                      v-on="on"
-                      :class="{
-                        'badge badge-purple-1':
-                          item.status?.includes('RESCHEDULE_REQUEST'),
-                      }"
-                      >{{ item?.status?.replaceAll("_", " ") }}
+                    <span style="max-width: 100%" v-bind="attrs" v-on="on" :class="{
+                      'badge badge-purple-1':
+                        item.status?.includes('RESCHEDULE_REQUEST'),
+                    }">{{ item?.status?.replaceAll("_", " ") }}
                     </span>
                   </template>
                   <span class="d-inline-block text-truncate">
@@ -212,37 +119,17 @@
                 </v-tooltip>
               </td>
               <td class="pa-1">
-                <v-btn
-                  icon
-                  style="cursor: pointer"
-                  v-if="item.status !== 'RESCHEDULE_REQUEST'"
-                  @click="showOrderInfo(item)"
-                >
+                <v-btn icon style="cursor: pointer" v-if="item.status !== 'RESCHEDULE_REQUEST'"
+                  @click="showOrderInfo(item)">
                   <i class="fa-solid fa-up-right-from-square"></i>
                 </v-btn>
-                <nuxt-link
-                  v-else
-                  to="/orders/rescheduling-requests"
-                  class="text-black"
-                  style="cursor: pointer"
-                  ><i class="fa-solid fa-up-right-from-square"></i
-                ></nuxt-link>
+                <nuxt-link v-else to="/orders/rescheduling-requests" class="text-black" style="cursor: pointer"><i
+                    class="fa-solid fa-up-right-from-square"></i></nuxt-link>
               </td>
               <td class="fw-medium text-no-wrap">
-                <v-btn
-                  v-if="!item._isShowingRoute"
-                  small
-                  @click="showRouteOnMap(item)"
-                  color="primary"
-                  >View Route</v-btn
-                >
-                <v-btn
-                  v-else
-                  small
-                  @click="removeRouteFromMap(item)"
-                  color="error"
-                  >Clear Route</v-btn
-                >
+                <v-btn v-if="!item._isShowingRoute" small @click="showRouteOnMap(item)" color="primary">View
+                  Route</v-btn>
+                <v-btn v-else small @click="removeRouteFromMap(item)" color="error">Clear Route</v-btn>
               </td>
             </tr>
           </tbody>
@@ -321,7 +208,7 @@ export default {
     },
     date: {
       type: Object,
-      default: () => {},
+      default: () => { },
     },
     socketEvent: {
       type: [Boolean, Number],
@@ -720,7 +607,7 @@ export default {
               type: "raster",
               tiles: [
                 "https://api.mapbox.com/styles/v1/mapbox/streets-v11/tiles/{z}/{x}/{y}?access_token=" +
-                  mapboxAccessToken,
+                mapboxAccessToken,
               ],
               tileSize: 256,
             },
@@ -866,6 +753,17 @@ export default {
       element.style.backgroundRepeat = "no-repeat";
       element.style.cursor = "default";
       element.title = "Driver Origin";
+      return element;
+    },
+
+    // Helper method to create destination marker element
+    createDestinationMarkerElement(status) {
+      const element = document.createElement("div");
+      element.style.width = "25px";
+      element.style.height = "25px";
+      element.style.position = "";
+      element.title = "Delivery Destination";
+      element.innerHTML = getMarkerIconByStatus(status);
       return element;
     },
 
@@ -1356,7 +1254,7 @@ export default {
       const popupId = driverId || `popup_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
 
       // Check if popup already exists by driverId or popup reference
-      const existingPopup = this.activeInfoWindows.find(p => 
+      const existingPopup = this.activeInfoWindows.find(p =>
         (driverId && p.driverId === driverId) || p.popup === infoWindow
       );
 
@@ -1442,7 +1340,7 @@ export default {
             break;
           }
         }
-        
+
         // Ensure popup is tracked
         if (!this.isPopupAlreadyOpen(infoWindow, driverId)) {
           this.addActiveInfoWindow(infoWindow, driverId);
@@ -2060,8 +1958,16 @@ export default {
             point.status = "QUEUE";
           }
 
+          const pointMarker = this.createDestinationMarkerElement(point.status);
+          console.log(typeof pointMarker);
           // No default marker - only custom marker will be shown
+          const defaultMarker = this.createMarker({
+            element: pointMarker,
+            anchor: "bottom",
+          }).setLngLat([latLng.lng, latLng.lat]);
 
+          // Add the default marker to the map
+          defaultMarker.addTo(this.map);
           // Creating new custom marker for point
 
           const customLabelMarker = new CustomMarkerMapbox(
@@ -2698,7 +2604,7 @@ export default {
             const todayInProgress =
               item.order.status.includes("PROGRESS") &&
               new Date(item.order.updatedAt).getDate() ===
-                new Date(this.date?.end).getDate();
+              new Date(this.date?.end).getDate();
             const exist = this.orders.find(
               (order) => order.orderId === item.order.orderId
             );
@@ -3405,9 +3311,9 @@ export default {
           progressPercentage =
             totalMinutes > 0
               ? Math.min(
-                  Math.max((elapsedMinutes / totalMinutes) * 100, 0),
-                  100
-                )
+                Math.max((elapsedMinutes / totalMinutes) * 100, 0),
+                100
+              )
               : 0;
         }
 
@@ -3419,9 +3325,9 @@ export default {
           content =
             order.status === "RESCHEDULE_REQUEST"
               ? "Update At: " +
-                this.formatTime(order.expectedDeliveryTime || order.updatedAt)
+              this.formatTime(order.expectedDeliveryTime || order.updatedAt)
               : "ETA: " +
-                this.formatTime(order.expectedDeliveryTime || order.updatedAt);
+              this.formatTime(order.expectedDeliveryTime || order.updatedAt);
         } else if (order.status.includes("PROGRESS")) {
           // Use the calculated remainingMinutes (which now has fallback logic)
           const remaining = this.lastRemainingMinutesMap[order.orderId] || 1;
@@ -3438,9 +3344,8 @@ export default {
           order?.status === "RESCHEDULED"
         ) {
           progressBarContent = `<div class="progress-bar rounded-4" style="width: 0%"></div>`;
-          progressBarActivity = `<p class="order-status-text-2 ${
-            order?.status === "RESCHEDULED" ? "text-cyan-1" : "text-blue-1"
-          }">${order?.status}</p>`;
+          progressBarActivity = `<p class="order-status-text-2 ${order?.status === "RESCHEDULED" ? "text-cyan-1" : "text-blue-1"
+            }">${order?.status}</p>`;
         } else if (order?.status?.includes("IN_PROGRESS")) {
           progressBarContent = `<div class="progress-bar rounded-4 bg-orange-1" style="width: ${progressPercentage}%"></div>`;
           progressBarActivity = `<p class="order-status-text-2 text-orange-1">${order?.status}</p>`;
@@ -3473,19 +3378,16 @@ export default {
       <div class="map-pop-header">
         <div class="map-pop-header-left">
           <div class="map-pop-dp-holder">
-            <img src="${
-              driver?.avatar
-                ? `http://api.spamadmin.cloud/files/${driver?.avatar}`
-                : "/images/user-placeholder.webp"
-            }"
-              width="40" height="40" alt="${
-                driver?.fullName
-              }" class="object-fit-cover w-100 h-100">
+            <img src="${driver?.avatar
+          ? `http://api.spamadmin.cloud/files/${driver?.avatar}`
+          : "/images/user-placeholder.webp"
+        }"
+              width="40" height="40" alt="${driver?.fullName
+        }" class="object-fit-cover w-100 h-100">
           </div>
           <div class="map-pop-cntnt-holder">
-            <span class="badge badge-${
-              driver?.isOnline ? "online-1" : "offline-1"
-            }">
+            <span class="badge badge-${driver?.isOnline ? "online-1" : "offline-1"
+        }">
               ${driver?.isOnline ? "Online" : "Offline"}
             </span>
             <p class="map-pop-text-1">${driver?.fullName}</p>
@@ -3519,13 +3421,12 @@ export default {
           <a class="map-pop-link-1" id="${viewOrderId}" title="View Order Details">
             <i class="fa-solid fa-up-right-from-square"></i>
           </a>
-          ${
-            order
-              ? `<a class="text-link-2" title="Chat with Driver" id="${viewChatId}">
+          ${order
+          ? `<a class="text-link-2" title="Chat with Driver" id="${viewChatId}">
             <img src="/images/chat-icon.png" width="18" height="18" alt="Chat" class="object-fit-cover w-100 h-100">
           </a>`
-              : ""
-          }
+          : ""
+        }
         </div>`;
 
       infoContent += `</div> `; // Close map-pop-header
@@ -3915,12 +3816,15 @@ export default {
           if (destinationMarkerInfo) {
             end = destinationMarkerInfo.marker;
           } else {
-            // Create invisible marker for route calculation without visual element
+            let pointMarker = this.createDestinationMarkerElement(driver?.activeDriverOrder?.status);
+            console.log(typeof pointMarker);
+            // No default marker - only custom marker will be shown
             end = this.createMarker({
-              element: document.createElement("div"), // Empty div - no visual marker
+              element: pointMarker,
               anchor: "bottom",
-            }).setLngLat([destination.lng, destination.lat]);
+            }).setLngLat([latLng.lng, latLng.lat]);
 
+            // Add the default marker to the map
             end.addTo(this.map);
           }
 
@@ -4422,7 +4326,7 @@ export default {
           const todayInProgress =
             item.order.status.includes("PROGRESS") &&
             new Date(item.order.updatedAt).getDate() ===
-              new Date(this.date?.end).getDate();
+            new Date(this.date?.end).getDate();
           const exist = this.orders.find(
             (order) => order.orderId === item.order.orderId
           );
@@ -4448,13 +4352,13 @@ export default {
     isPopupAlreadyOpen(infoWindow, driverId = null) {
       console.log("isPopupAlreadyOpen called with:", { driverId, infoWindow });
       console.log("Current activeInfoWindows:", this.activeInfoWindows);
-      
+
       if (driverId) {
         const foundByDriverId = this.activeInfoWindows.some(p => p.driverId === driverId);
         console.log("Found by driverId:", foundByDriverId);
         return foundByDriverId;
       }
-      
+
       const foundByPopup = this.activeInfoWindows.some(p => p.popup === infoWindow);
       console.log("Found by popup reference:", foundByPopup);
       return foundByPopup;
@@ -4505,7 +4409,7 @@ export default {
         previousStatus.includes("PROGRESS") &&
         currentStatus.includes("DELIVERED")
       ) {
-       
+
         console.log(
           "isAlreadyOpen",
           markerInfo.infoWindow,
@@ -5632,9 +5536,11 @@ export default {
   0% {
     opacity: 1;
   }
+
   50% {
     opacity: 0.1;
   }
+
   100% {
     opacity: 1;
   }
