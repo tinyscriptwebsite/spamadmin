@@ -3583,18 +3583,6 @@ th .v-data-table-header__icon {
   height: 100%;
 }
 
-/* .custom-html-marker {
-  position: absolute;
-  transform: translate(-50%, -120%);
-  z-index: -200;
-  background: #222;
-  border-radius: 5px;
-  padding: 2px 4px;
-  display: flex;
-  gap: 4px;
-  flex-wrap: wrap;
-} */
-
 .circular-label-cluster {
   position: absolute;
   transform: translate(-50%, -55%);
@@ -3634,4 +3622,8 @@ th .v-data-table-header__icon {
 
 .v-dialog{
   z-index: 101 !important;
+}
+
+.map-popup{
+  z-index: 5 !important;
 }
