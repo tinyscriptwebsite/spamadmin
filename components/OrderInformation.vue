@@ -15,8 +15,8 @@
       width="600"
       app
     >
-      <loading-card v-if="loading" />
-      <div v-else class="pa-4">
+      <loading-card v-if="loading && !driver" />
+      <div v-else-if="data && driver" class="pa-4">
         <div class="di-header mb-3 justify-content-start">
           <p
             v-if="data"

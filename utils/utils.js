@@ -683,6 +683,18 @@ export class CustomMarkerMapbox {
     p.style.margin = "0";
     p.style.fontSize = "9px";
 
+    const pinMarker = getMarkerIconByStatus(this.status || "QUEUE");
+    const pinDiv = document.createElement("div");
+    pinDiv.innerHTML = pinMarker;
+    pinDiv.style.display = "flex";
+    pinDiv.style.justifyContent = "center";
+    pinDiv.style.alignItems = "center";
+    pinDiv.style.position = "absolute";
+    pinDiv.style.left = "50%";
+    pinDiv.style.top = "5rem";
+    pinDiv.style.zIndex = "1";
+    pinDiv.style.transform = "translate(-50%, -100%)";
+
     this.totalspan.style.display = "flex";
     this.totalspan.style.justifyContent = "center";
     this.totalspan.style.alignItems = "center";
@@ -695,10 +707,14 @@ export class CustomMarkerMapbox {
     if (this.items.length === 1) {
       this.totalspan.style.width = "30px";
       this.totalspan.style.height = "30px";
+      pinDiv.style.width = "28px";
+      pinDiv.style.height = "36px";
       p.style.fontSize = "11px";
     } else {
       this.totalspan.style.width = "22px";
       this.totalspan.style.height = "22px";
+      pinDiv.style.width = "20px";
+      pinDiv.style.height = "28px";
       p.style.fontSize = "9px";
     }
 
@@ -730,7 +746,7 @@ export class CustomMarkerMapbox {
         this.onClickCallback(this.items, null); // null indicates center circle click (no specific item)
       });
     }
-
+    this.div.appendChild(pinDiv);
     this.totalspan.appendChild(p);
     this.div.appendChild(this.totalspan);
     // Only create child spans if there are multiple items
@@ -1022,7 +1038,7 @@ export const createDriverMarkerElement = (icon, driverName) => {
   element.style.width = "32px";
   element.style.height = "32px";
   element.style.cursor = "pointer";
-  element.style.zIndex = "1";
+  element.style.zIndex = "2";
   element.style.display = "flex";
   element.style.alignItems = "center";
   element.style.justifyContent = "center";

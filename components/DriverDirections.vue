@@ -146,13 +146,13 @@ export default {
 
       // Add zoom change listener to prevent over-zooming
       this.map.on("zoom", () => {
-         const currentZoom = this.map.getZoom();
-         if (currentZoom > 18) {
-           this.map.setZoom(18);
+        const currentZoom = this.map.getZoom();
+        if (currentZoom > 18) {
+          this.map.setZoom(18);
         } else if (currentZoom < 12) {
-           this.map.setZoom(12);
-         }
-       });
+          this.map.setZoom(12);
+        }
+      });
 
       // Wait for map to load before adding markers
       this.map.on("load", () => {
@@ -221,7 +221,7 @@ export default {
 
       // Then, draw routes between destinations (excluding delivered ones)
       let previousValidPoint = this.driverLocation;
-      
+
       for (let i = 0; i < this.destinations.length; i++) {
         const currentDest = this.destinations[i];
 
@@ -532,8 +532,9 @@ export default {
           [destination.lng, destination.lat],
           "driving"
         );
-        
-        if (route) {
+        const isRouteExists = this.routes[locationInformation._id];
+        console.log("isRouteExists", isRouteExists);
+        if (route && !isRouteExists) {
           // Create route layer for driving directions
           this.createRouteLayer(route, locationInformation);
         }
@@ -543,6 +544,9 @@ export default {
     },
 
     createRouteLayer(route, locationInformation) {
+      const isRouteExists = this.routes[locationInformation._id];
+      if (!route || !route.geometry) return;
+
       const routeId = locationInformation._id;
       const statusColor = getStatusColor(locationInformation.status);
 
@@ -637,11 +641,11 @@ export default {
         }
       }
 
-             // Only center on driver location, don't change zoom
-       if (this.map && newLocation) {
+      // Only center on driver location, don't change zoom
+      if (this.map && newLocation) {
         this.map.setCenter([newLocation.lng, newLocation.lat]);
-         // Don't change zoom level - let user control it
-       }
+        // Don't change zoom level - let user control it
+      }
 
       if (this.destinations.length > 0) {
         const firstDestination = this.destinations[0];
@@ -659,8 +663,10 @@ export default {
           [destination.lng, destination.lat],
           "driving"
         );
+        const isRouteExists = this.routes[locationInformation._id];
+        console.log("isRouteExists", isRouteExists);
 
-        if (route) {
+        if (route && !isRouteExists) {
           this.createRouteLayer(route, locationInformation);
         }
       } catch (error) {
@@ -691,7 +697,7 @@ export default {
           this.driverLocation,
           progressDestination
         );
-        
+
         // Create bounds to include driver and the progress destination
         const bounds = new this.mapboxgl.LngLatBounds();
         bounds.extend([this.driverLocation.lng, this.driverLocation.lat]);
@@ -747,7 +753,7 @@ export default {
 
       // Set zoom level based on distance
       let optimalZoom = 12; // Default zoom
-      
+
       if (distance < 1000) {
         // Less than 1km
         optimalZoom = 15;
@@ -767,7 +773,7 @@ export default {
 
       // Ensure zoom is within bounds
       optimalZoom = Math.max(8, Math.min(18, optimalZoom));
-      
+
       return optimalZoom;
     },
   },
