@@ -514,6 +514,10 @@ export default {
           await this.drawCityArea(newVal);
           // Then handle filter change for data filtering (skip zoom since it's already handled)
           await this.handleFilterChange(true);
+          // Ensure we zoom to filtered results after city area is drawn
+          await this.$nextTick();
+          await new Promise((resolve) => setTimeout(resolve, 300));
+          await this.zoomToFilteredResults();
         } else {
           // If city filter is cleared, handle filter change to reset view
           await this.handleFilterChange();
@@ -540,6 +544,10 @@ export default {
           await this.drawPostalCodeArea(newVal);
           // Then handle filter change for data filtering (skip zoom since it's already handled)
           await this.handleFilterChange(true);
+          // Ensure we zoom to filtered results after postal code area is drawn
+          await this.$nextTick();
+          await new Promise((resolve) => setTimeout(resolve, 300));
+          await this.zoomToFilteredResults();
         } else {
           // If postal code filter is cleared, handle filter change to reset view
           await this.handleFilterChange();
@@ -790,6 +798,40 @@ export default {
     // Helper method to create bounds using Mapbox plugin
     createBounds() {
       return new this.$mapbox.gl.LngLatBounds();
+    },
+
+    // Helper method to get marker position for bounds calculation
+    getMarkerPosition(markerInfo) {
+      if (markerInfo.type === "driver" && markerInfo.marker) {
+        // For driver markers, use the marker's position
+        const position = markerInfo.marker.getLngLat();
+        if (position && position.lat && position.lng) {
+          return { lat: position.lat, lng: position.lng };
+        }
+      } else if (markerInfo.type === "point") {
+        // For order markers, prioritize customLabelMarker position
+        if (markerInfo.customLabelMarker && markerInfo.customLabelMarker.position) {
+          return markerInfo.customLabelMarker.position;
+        } else if (markerInfo.items && markerInfo.items.length > 0) {
+          // Fallback to first item's coordinates
+          const firstItem = markerInfo.items[0];
+          if (
+            firstItem.destinationLocation &&
+            firstItem.destinationLocation.coordinates &&
+            firstItem.destinationLocation.coordinates.length >= 2 &&
+            firstItem.destinationLocation.coordinates[0] !== null &&
+            firstItem.destinationLocation.coordinates[1] !== null &&
+            !isNaN(firstItem.destinationLocation.coordinates[0]) &&
+            !isNaN(firstItem.destinationLocation.coordinates[1])
+          ) {
+            return {
+              lat: firstItem.destinationLocation.coordinates[1],
+              lng: firstItem.destinationLocation.coordinates[0]
+            };
+          }
+        }
+      }
+      return null;
     },
 
     // Check if Mapbox plugin is available
@@ -1983,6 +2025,12 @@ export default {
           // Add the custom marker to the map
           customLabelMarker.addTo(this.map);
 
+          // Set the position property for proper bounds calculation
+          customLabelMarker.position = {
+            lat: latLng.lat,
+            lng: latLng.lng
+          };
+
           const markerInfo = {
             marker: null, // No default marker, only custom marker
             type: "point",
@@ -2041,6 +2089,12 @@ export default {
 
             // Add the new custom marker to the map
             pointOnMap.customLabelMarker.addTo(this.map);
+
+            // Set the position property for proper bounds calculation
+            pointOnMap.customLabelMarker.position = {
+              lat: latLng.lat,
+              lng: latLng.lng
+            };
           }
         }
         // Path drawing
@@ -2638,6 +2692,10 @@ export default {
         }
       });
 
+      // Wait for markers to be fully processed and rendered
+      await this.$nextTick();
+      await new Promise((resolve) => setTimeout(resolve, 500));
+
       // Zoom to filtered results after all markers are processed
       await this.zoomToFilteredResults();
 
@@ -2890,44 +2948,10 @@ export default {
           markerInfo.items.map((item) => {
             let statusCondition = item?.status?.includes(target);
 
-            // For points, use the custom marker position or calculate from items
-            let containLocation = null;
-            if (
-              markerInfo.customLabelMarker &&
-              markerInfo.customLabelMarker.position
-            ) {
-              const position = markerInfo.customLabelMarker.position;
-              containLocation = position.lat ? position.lat : null; // lat
-            } else if (markerInfo.items && markerInfo.items.length > 0) {
-              // Fallback: use the first item's coordinates
-              const firstItem = markerInfo.items[0];
-              if (
-                firstItem.destinationLocation &&
-                firstItem.destinationLocation.coordinates
-              ) {
-                containLocation = firstItem.destinationLocation.coordinates[1]; // lat
-              }
-            }
-
-            if (containLocation != undefined && statusCondition) {
-              if (
-                markerInfo.customLabelMarker &&
-                markerInfo.customLabelMarker.position
-              ) {
-                const position = markerInfo.customLabelMarker.position;
-                bounds.extend([position.lng, position.lat]); // [lng, lat]
-              } else if (markerInfo.items && markerInfo.items.length > 0) {
-                const firstItem = markerInfo.items[0];
-                if (
-                  firstItem.destinationLocation &&
-                  firstItem.destinationLocation.coordinates
-                ) {
-                  bounds.extend([
-                    firstItem.destinationLocation.coordinates[0], // lng
-                    firstItem.destinationLocation.coordinates[1], // lat
-                  ]);
-                }
-              }
+            // For points, use the helper method to get position
+            const position = this.getMarkerPosition(markerInfo);
+            if (position && statusCondition) {
+              bounds.extend([position.lng, position.lat]);
               if (!useBounds) useBounds = true;
             }
           });
@@ -2942,12 +2966,10 @@ export default {
           // Check if driver has an order matching the target status
           // First check the driver's current order
           if (driverOrderStatus && driverOrderStatus.includes(target)) {
-            if (markerInfo.marker) {
-              const position = markerInfo.marker.getLngLat();
-              if (position) {
-                bounds.extend([position.lng, position.lat]);
-                if (!useBounds) useBounds = true;
-              }
+            const position = this.getMarkerPosition(markerInfo);
+            if (position) {
+              bounds.extend([position.lng, position.lat]);
+              if (!useBounds) useBounds = true;
             }
           }
 
@@ -2961,8 +2983,8 @@ export default {
                 order.status.includes(target)
             );
 
-            if (driverHasOrderWithStatus && markerInfo.marker) {
-              const position = markerInfo.marker.getLngLat();
+            if (driverHasOrderWithStatus) {
+              const position = this.getMarkerPosition(markerInfo);
               if (position) {
                 bounds.extend([position.lng, position.lat]);
                 if (!useBounds) useBounds = true;
@@ -5260,6 +5282,9 @@ export default {
       // Add a small delay to ensure all markers are properly rendered
       await new Promise((resolve) => setTimeout(resolve, 500));
 
+      console.log('zoomToFilteredResults called with filters:', this.activeFilters);
+      console.log('Total markers available:', this.markers.size);
+
       // If no filters are active, reset to default view
       if (!this.hasActiveFilters()) {
         // Only reset to default view if we have data loaded
@@ -5301,40 +5326,19 @@ export default {
       // For other filters (client, order ID), zoom to all visible markers bounds
       const bounds = this.createBounds();
       let hasValidData = false;
+      let markerCount = 0;
 
       // Add all visible markers (both orders and drivers) to bounds
       this.markers.forEach((markerInfo, markerKey) => {
-        if (
-          markerInfo.type === "point" &&
-          markerInfo.items &&
-          markerInfo.items.length > 0
-        ) {
-          // For order markers, use the first item's coordinates
-          const firstItem = markerInfo.items[0];
-          if (
-            firstItem.destinationLocation &&
-            firstItem.destinationLocation.coordinates &&
-            firstItem.destinationLocation.coordinates.length >= 2 &&
-            firstItem.destinationLocation.coordinates[0] !== null &&
-            firstItem.destinationLocation.coordinates[1] !== null &&
-            !isNaN(firstItem.destinationLocation.coordinates[0]) &&
-            !isNaN(firstItem.destinationLocation.coordinates[1])
-          ) {
-            bounds.extend([
-              firstItem.destinationLocation.coordinates[0], // longitude
-              firstItem.destinationLocation.coordinates[1], // latitude
-            ]);
-            hasValidData = true;
-          }
-        } else if (markerInfo.type === "driver" && markerInfo.marker) {
-          // For driver markers, use the marker's position
-          const position = markerInfo.marker.getLngLat();
-          if (position && position.lat && position.lng) {
-            bounds.extend([position.lng, position.lat]);
-            hasValidData = true;
-          }
+        const position = this.getMarkerPosition(markerInfo);
+        if (position) {
+          bounds.extend([position.lng, position.lat]);
+          hasValidData = true;
+          markerCount++;
         }
       });
+
+      console.log(`Bounds calculation: ${markerCount} markers with valid positions, hasValidData: ${hasValidData}`);
 
       // If we have valid data (orders and/or drivers), zoom to them
       if (hasValidData && !bounds.isEmpty()) {
@@ -5367,14 +5371,8 @@ export default {
 
       // Collect all visible markers first
       this.markers.forEach((markerInfo, markerKey) => {
-        // Check if marker exists
-        if (!markerInfo.marker) {
-          skippedMarkers++;
-          return;
-        }
-
-        const position = markerInfo.marker.getLngLat();
-        if (!position || !position.lat || !position.lng) {
+        const position = this.getMarkerPosition(markerInfo);
+        if (!position) {
           skippedMarkers++;
           return;
         }
@@ -5387,7 +5385,7 @@ export default {
 
           if (shouldBeVisible) {
             // Ensure marker is on map for centering
-            if (!markerInfo.marker._map) {
+            if (markerInfo.marker && !markerInfo.marker._map) {
               markerInfo.marker.addTo(this.map);
             }
             visibleMarkers.push({ position, type: "driver", markerInfo });
@@ -5573,35 +5571,10 @@ export default {
 
       // Add all visible markers to bounds
       this.markers.forEach((markerInfo, markerKey) => {
-        if (
-          markerInfo.type === "point" &&
-          markerInfo.items &&
-          markerInfo.items.length > 0
-        ) {
-          // For order markers, use the first item's coordinates
-          const firstItem = markerInfo.items[0];
-          if (
-            firstItem.destinationLocation &&
-            firstItem.destinationLocation.coordinates &&
-            firstItem.destinationLocation.coordinates.length >= 2 &&
-            firstItem.destinationLocation.coordinates[0] !== null &&
-            firstItem.destinationLocation.coordinates[1] !== null &&
-            !isNaN(firstItem.destinationLocation.coordinates[0]) &&
-            !isNaN(firstItem.destinationLocation.coordinates[1])
-          ) {
-            bounds.extend([
-              firstItem.destinationLocation.coordinates[0], // longitude
-              firstItem.destinationLocation.coordinates[1], // latitude
-            ]);
-            hasData = true;
-          }
-        } else if (markerInfo.type === "driver" && markerInfo.marker) {
-          // For driver markers, use the marker's position
-          const position = markerInfo.marker.getLngLat();
-          if (position && position.lat && position.lng) {
-            bounds.extend([position.lng, position.lat]);
-            hasData = true;
-          }
+        const position = this.getMarkerPosition(markerInfo);
+        if (position) {
+          bounds.extend([position.lng, position.lat]);
+          hasData = true;
         }
       });
 
