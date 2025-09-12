@@ -1210,12 +1210,14 @@ export default {
 
     // Method to close all open info windows
     closeAllInfoWindows() {
-      // Close all active popups
+      
+      // Close all active popups using the safe close method
       this.activeInfoWindows.forEach((popupData) => {
-        if (popupData && popupData.popup && popupData.popup.remove) {
-          popupData.popup.remove();
+        if (popupData && popupData.popup) {
+          this.safelyClosePopup(popupData.popup);
         }
       });
+      
       // Clear our tracking
       this.activeInfoWindows = [];
     },
@@ -1245,17 +1247,11 @@ export default {
 
         // Ensure proper positioning for Mapbox popups
         this.ensurePopupPositioning(infoWindow);
-      } else {
-        console.log(
-          "Popup already exists in activeInfoWindows:",
-          existingPopup
-        );
       }
     },
 
     // Method to remove an info window from the active list
     removeActiveInfoWindow(infoWindow, driverId = null) {
-      console.log(`[removeActiveInfoWindow] Attempting to remove popup for driverId=${driverId}, activeInfoWindows.length=${this.activeInfoWindows.length}`);
       
       // Try to find by driverId first, then by popup reference
       let index = -1;
@@ -1264,18 +1260,14 @@ export default {
         index = this.activeInfoWindows.findIndex(
           (p) => p.driverId === driverId
         );
-        console.log(`[removeActiveInfoWindow] Found by driverId at index: ${index}`);
       }
 
       if (index === -1) {
         index = this.activeInfoWindows.findIndex((p) => p.popup === infoWindow);
-        console.log(`[removeActiveInfoWindow] Found by popup reference at index: ${index}`);
       }
 
       if (index > -1) {
-        console.log(`[removeActiveInfoWindow] Removing popup at index ${index}`);
         this.activeInfoWindows.splice(index, 1);
-        console.log(`[removeActiveInfoWindow] After removal, activeInfoWindows.length=${this.activeInfoWindows.length}`);
       } else {
         console.warn(`[removeActiveInfoWindow] Popup not found in activeInfoWindows for driverId=${driverId}`);
       }
@@ -1296,8 +1288,15 @@ export default {
 
         // Don't reopen popups for delivered orders
         if (order && order.status && order.status.includes("DELIVERED")) {
-          console.log(`[addInfoWindowCloseListener] Not reopening popup for delivered order`);
           this.removeActiveInfoWindow(infoWindow);
+          return;
+        }
+
+        // Check if this popup was manually closed (has a flag indicating manual close)
+        if (infoWindow._manuallyClosed) {
+          this.removeActiveInfoWindow(infoWindow);
+          // Clear the flag for future use
+          delete infoWindow._manuallyClosed;
           return;
         }
 
@@ -1334,6 +1333,11 @@ export default {
 
       // Also listen for open events to ensure proper tracking
       infoWindow.on("open", () => {
+        // Clear the manually closed flag when popup opens
+        if (infoWindow._manuallyClosed) {
+          delete infoWindow._manuallyClosed;
+        }
+
         // Find the associated driver ID and order
         let driverId = null;
         let order = null;
@@ -1347,7 +1351,6 @@ export default {
 
         // Don't track popups for delivered orders
         if (order && order.status && order.status.includes("DELIVERED")) {
-          console.log(`[addInfoWindowCloseListener] Ignoring open event for delivered order, driverId=${driverId}`);
           return;
         }
 
@@ -1367,6 +1370,14 @@ export default {
       // Find the marker info for this popup
       for (let [driverId, markerInfo] of this.markers) {
         if (markerInfo.infoWindow === infoWindow) {
+          // Don't keep popups open for delivered orders
+          if (markerInfo.driver && markerInfo.driver.activeDriverOrder) {
+            const order = markerInfo.driver.activeDriverOrder;
+            if (order.status && order.status.includes("DELIVERED")) {
+              return false;
+            }
+          }
+
           // Check if this is for an in-progress order
           if (markerInfo.driver && markerInfo.driver.activeDriverOrder) {
             const order = markerInfo.driver.activeDriverOrder;
@@ -4284,14 +4295,12 @@ export default {
         const foundByDriverId = this.activeInfoWindows.some(
           (p) => p.driverId === driverId
         );
-        console.log("[isPopupAlreadyOpen] Checking by driverId:", driverId, "Found:", foundByDriverId);
         return foundByDriverId;
       }
       
       const foundByPopup = this.activeInfoWindows.some(
         (p) => p.popup === infoWindow
       );
-      console.log("[isPopupAlreadyOpen] Checking by popup:", foundByPopup, "Found:", foundByPopup);
       return foundByPopup;
     },
 
@@ -4303,36 +4312,28 @@ export default {
           return false;
         }
 
-        console.log("[safelyClosePopup] Attempting to close popup:", popup);
-        
         // Check if popup is already removed from map
         if (popup._map === null || popup._map === undefined) {
-          console.log("[safelyClosePopup] Popup already removed from map");
           return true;
         }
 
         if (typeof popup.remove === "function") {
-          console.log("[safelyClosePopup] Closing popup using popup.remove()");
           popup.remove();
           return true;
         } else if (
           popup._popup &&
           typeof popup._popup.remove === "function"
         ) {
-          console.log("[safelyClosePopup] Closing popup using popup._popup.remove()");
           popup._popup.remove();
           return true;
         } else if (popup.$el && popup.$el.remove) {
-          console.log("[safelyClosePopup] Closing popup using popup.$el.remove()");
           popup.$el.remove();
           return true;
         } else {
           console.warn("[safelyClosePopup] No valid close method found for popup:", popup);
-          console.log("[safelyClosePopup] Popup properties:", Object.keys(popup));
           return false;
         }
       } catch (error) {
-        console.error("[safelyClosePopup] Error closing popup:", error);
         return false;
       }
     },
@@ -4340,23 +4341,19 @@ export default {
     // Method to handle order status changes and close popups when orders are delivered
     handleOrderStatusChange(markerInfo, order) {
       if (!order || !markerInfo) {
-        console.warn("[handleOrderStatusChange] Missing order or markerInfo");
         return;
       }
 
       const orderId = order.orderId || order._id;
       const currentStatus = order.status;
-      console.log(`[handleOrderStatusChange] Processing orderId=${orderId}, currentStatus=${currentStatus}`);
 
       // Initialize status tracking if it doesn't exist
       if (!this.orderStatusHistory) {
-        console.log("[handleOrderStatusChange] Initializing orderStatusHistory Map");
         this.orderStatusHistory = new Map();
       }
 
       // Get previous status for this order
       const previousStatus = this.orderStatusHistory.get(orderId);
-      console.log(`[handleOrderStatusChange] PreviousStatus=${previousStatus}, NewStatus=${currentStatus}`);
 
       // Update status history
       this.orderStatusHistory.set(orderId, currentStatus);
@@ -4367,30 +4364,11 @@ export default {
         previousStatus.includes("PROGRESS") &&
         currentStatus.includes("DELIVERED")
       ) {
-        console.log(`[handleOrderStatusChange] Status changed from PROGRESS → DELIVERED for orderId=${orderId}`);
 
-        // Force close any open popup for this order
-        const driverId = markerInfo.driver?._id;
-        const isAlreadyOpen = this.isPopupAlreadyOpen(
-          markerInfo.infoWindow,
-          driverId
-        );
-        console.log(`[handleOrderStatusChange] Popup open status for driverId=${driverId}: ${isAlreadyOpen}`);
+        // Close ALL popups when any order is delivered
+        this.closeAllInfoWindows();
 
-        if (isAlreadyOpen) {
-          console.log(`[handleOrderStatusChange] Attempting to close popup for driverId=${driverId}`);
-          const closeResult = this.safelyClosePopup(markerInfo.infoWindow);
-          console.log(`[handleOrderStatusChange] safelyClosePopup result: ${closeResult}`);
-          if (closeResult) {
-            console.log(`[handleOrderStatusChange] Closed popup for driverId=${driverId}`);
-            this.removeActiveInfoWindow(markerInfo.infoWindow, driverId);
-          } else {
-            console.warn(`[handleOrderStatusChange] Failed to close popup for driverId=${driverId}`);
-          }
-        }
-
-        // Also clear any blinking animation
-        console.log(`[handleOrderStatusChange] Clearing marker animation for orderId=${orderId}`);
+        // Also clear any blinking animation for this specific marker
         this.clearMarkerAnimation(markerInfo);
 
         // Reset marker opacity
@@ -4398,51 +4376,76 @@ export default {
           const element = markerInfo.marker.getElement();
           if (element) {
             element.style.opacity = "1";
-            console.log(`[handleOrderStatusChange] Reset marker opacity for orderId=${orderId}`);
           }
         }
+      }
+    },
+
+    // Method to update popup content for delivered orders
+    updatePopupContentForDeliveredOrder(markerInfo, order) {
+      if (!markerInfo || !order || !markerInfo.infoWindow) {
+            console.warn("[updatePopupContentForDeliveredOrder] Missing required parameters");
+        return;
+      }
+
+      try {
+        
+        // Get the popup element
+        const popupElement = markerInfo.infoWindow.getElement();
+        if (!popupElement) {
+          return;
+        }
+
+        // Find the order status text element
+        const statusTextElement = popupElement.querySelector('.order-status-text-1');
+        if (statusTextElement) {
+          // Update the status text to show delivered time
+          const deliveredTime = this.formatTime(order.deliveredAt || order.updatedAt);
+          statusTextElement.textContent = `Delivered: ${deliveredTime}`;
+          statusTextElement.style.color = '#28a745'; // Green color for delivered
+          statusTextElement.style.fontWeight = 'bold';
+        }
+
+        // Find the progress bar and update it to show 100% completion
+        const progressBar = popupElement.querySelector('.progress-bar');
+        if (progressBar) {
+          progressBar.style.width = '100%';
+          progressBar.style.backgroundColor = '#28a745'; // Green for completed
+          progressBar.setAttribute('aria-valuenow', '100');
+        }
+
+        // Add a visual indicator that the order is delivered
+        const progressBarContainer = popupElement.querySelector('.progress');
+        if (progressBarContainer) {
+          progressBarContainer.style.border = '2px solid #28a745';
+          progressBarContainer.style.borderRadius = '4px';
+        }
+
+      } catch (error) {
+        console.error("[updatePopupContentForDeliveredOrder] Error updating popup content:", error);
       }
     },
 
     // Method to check and automatically show info window for orders with less than 7 minutes remaining
     checkAndShowInfoWindow(markerInfo, order) {
       if (!order || !markerInfo) {
-        console.warn("[checkAndShowInfoWindow] Missing order or markerInfo", { order, markerInfo });
         return;
       }
-
-      console.log(`[checkAndShowInfoWindow] Checking orderId=${order.orderId || order._id}, status=${order.status}`);
 
       // Check for status changes and handle accordingly
       this.handleOrderStatusChange(markerInfo, order);
 
-      // First, check if order is delivered - if so, close any open info windows
+      // First, check if order is delivered - if so, close all popups
       if (order.status.includes("DELIVERED")) {
-        console.log(`[checkAndShowInfoWindow] Order DELIVERED → Closing popup for orderId=${order.orderId}`);
-        const driverId = markerInfo.driver?._id;
-        const isAlreadyOpen = this.isPopupAlreadyOpen(
-          markerInfo.infoWindow,
-          driverId
-        );
-
-        if (isAlreadyOpen) {
-          console.log(`[checkAndShowInfoWindow] Attempting to close popup for driverId=${driverId}`);
-          const closeResult = this.safelyClosePopup(markerInfo.infoWindow);
-          console.log(`[checkAndShowInfoWindow] safelyClosePopup result: ${closeResult}`);
-          if (closeResult) {
-            console.log(`[checkAndShowInfoWindow] Closed popup for driverId=${driverId}`);
-            this.removeActiveInfoWindow(markerInfo.infoWindow, driverId);
-          } else {
-            console.warn(`[checkAndShowInfoWindow] Failed to close popup for driverId=${driverId}`);
-          }
-        }
+        // Close ALL popups when any order is delivered
+        this.closeAllInfoWindows();
+        
         return; // Exit early for delivered orders
       }
 
       // Check if order is in progress and has remaining minutes
       if (order.status.includes("PROGRESS") && order.deliveryStarted) {
         let remainingMinutes = order.remainingMinutes;
-        console.log(`[checkAndShowInfoWindow] Initial remainingMinutes=${remainingMinutes}`);
 
         // If remainingMinutes is invalid, use last known value
         if (
@@ -4460,24 +4463,20 @@ export default {
           markerInfo.infoWindow,
           markerInfo.driver?._id
         );
-        console.log(`[checkAndShowInfoWindow] Popup open status: ${isAlreadyOpen}, remainingMinutes=${remainingMinutes}`);
 
         if (!isAlreadyOpen) {
           if (remainingMinutes < 7 && remainingMinutes > 0) {
-            console.log(`[checkAndShowInfoWindow] Auto-opening popup for orderId=${order.orderId}, remainingMinutes=${remainingMinutes}`);
             try {
               this.addActiveInfoWindow(markerInfo.infoWindow, markerInfo.driver?._id);
               markerInfo.infoWindow.openedByClick = false;
 
               if (markerInfo.marker && markerInfo.infoWindow) {
                 markerInfo.marker.togglePopup();
-                console.log(`[checkAndShowInfoWindow] Popup opened via togglePopup for driverId=${markerInfo.driver?._id}`);
               }
             } catch (error) {
               console.error("[checkAndShowInfoWindow] Error auto-showing popup:", error);
               try {
                 markerInfo.infoWindow.addTo(this.map);
-                console.log(`[checkAndShowInfoWindow] Popup opened via fallback addTo() for driverId=${markerInfo.driver?._id}`);
               } catch (fallbackError) {
                 console.error("[checkAndShowInfoWindow] Fallback error auto-showing popup:", fallbackError);
               }
@@ -4486,7 +4485,6 @@ export default {
         } else {
           // If popup is already open, check if it should be closed
           if (remainingMinutes >= 7 || remainingMinutes <= 0) {
-            console.log(`[checkAndShowInfoWindow] Closing popup for orderId=${order.orderId}, remainingMinutes=${remainingMinutes}`);
             if (this.safelyClosePopup(markerInfo.infoWindow)) {
               this.removeActiveInfoWindow(markerInfo.infoWindow);
             }
@@ -4519,6 +4517,11 @@ export default {
         // For Mapbox markers with attached popups, the popup should automatically open
         // when the marker is clicked. We just need to ensure it's properly tracked.
         if (markerInfo.infoWindow) {
+          // Clear the manually closed flag when popup is manually opened
+          if (markerInfo.infoWindow._manuallyClosed) {
+            delete markerInfo.infoWindow._manuallyClosed;
+          }
+
           // Check if this info window is already open
           const isAlreadyOpen = this.isPopupAlreadyOpen(
             markerInfo.infoWindow,
@@ -4583,6 +4586,11 @@ export default {
       // For Mapbox popups, we'll set up the event listeners when the popup is opened
       // Mapbox popups fire 'open' event when they become visible
       markerInfo.infoWindow.on("open", () => {
+        // Clear the manually closed flag when popup opens
+        if (markerInfo.infoWindow._manuallyClosed) {
+          delete markerInfo.infoWindow._manuallyClosed;
+        }
+
         // Small delay to ensure DOM is fully ready
         setTimeout(() => {
           // Find the specific popup container for this marker
@@ -4624,6 +4632,12 @@ export default {
               e.preventDefault();
               e.stopPropagation();
               e.stopImmediatePropagation(); // Prevent other event listeners from firing
+              
+              // Mark the popup as manually closed to prevent auto-reopening
+              if (markerInfo.infoWindow) {
+                markerInfo.infoWindow._manuallyClosed = true;
+              }
+              
               if (this.safelyClosePopup(markerInfo.infoWindow)) {
                 this.removeActiveInfoWindow(markerInfo.infoWindow);
               }

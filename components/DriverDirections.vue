@@ -533,7 +533,6 @@ export default {
           "driving"
         );
         const isRouteExists = this.routes[locationInformation._id];
-        console.log("isRouteExists", isRouteExists);
         if (route && !isRouteExists) {
           // Create route layer for driving directions
           this.createRouteLayer(route, locationInformation);
@@ -664,8 +663,6 @@ export default {
           "driving"
         );
         const isRouteExists = this.routes[locationInformation._id];
-        console.log("isRouteExists", isRouteExists);
-
         if (route && !isRouteExists) {
           this.createRouteLayer(route, locationInformation);
         }
