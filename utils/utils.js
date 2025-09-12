@@ -1038,10 +1038,6 @@ export const createDriverMarkerElement = (icon, driverName) => {
   element.style.width = "32px";
   element.style.height = "32px";
   element.style.cursor = "pointer";
-  element.style.zIndex = "2";
-  element.style.display = "flex";
-  element.style.alignItems = "center";
-  element.style.justifyContent = "center";
   element.title = driverName || "Driver";
 
   return element;
