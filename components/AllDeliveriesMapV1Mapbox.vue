@@ -4483,10 +4483,8 @@ export default {
           markerInfo.infoWindow.addTo(this.map);
         }
 
-        console.log(`[openPersistentPopup] Opened persistent popup for driver ${driverId}, order ${order.orderId || order._id}`);
         return true;
       } catch (error) {
-        console.error("[openPersistentPopup] Error opening persistent popup:", error);
         return false;
       }
     },
@@ -4498,8 +4496,6 @@ export default {
       // Find and close persistent popups for this order
       this.activeInfoWindows.forEach((infoWindow, driverId) => {
         if (infoWindow._isPersistent && infoWindow._persistentOrderId === orderId) {
-          console.log(`[closePersistentPopupOnDelivery] Closing persistent popup for delivered order: ${orderId}`);
-
           // Mark as manually closed to prevent reopening
           infoWindow._manuallyClosed = true;
 
@@ -4730,9 +4726,6 @@ export default {
                 activeOrder?.status?.includes("PROGRESS") &&
                 activeOrder?.remainingMinutes < 7
               ) {
-                console.log(
-                  "Popup cannot be closed because order is in progress and <7 minutes remaining"
-                );
                 return; // Stop here → do not close
               }
 

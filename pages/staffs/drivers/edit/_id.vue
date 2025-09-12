@@ -1210,7 +1210,9 @@ export default {
       try {
         // Use Mapbox Geocoding API instead of Google Maps
         const response = await fetch(
-          `https://api.mapbox.com/geocoding/v5/mapbox.places/${encodeURIComponent(postalCode)}.json?access_token=${mapboxAccessToken}&types=postcode&limit=1`
+          `https://api.mapbox.com/geocoding/v5/mapbox.places/${encodeURIComponent(
+            postalCode
+          )}.json?access_token=${mapboxAccessToken}&types=postcode&limit=1`
         );
         const data = await response.json();
 
@@ -1226,55 +1228,73 @@ export default {
 
     processMapboxGeocodeResponse(feature) {
       const context = feature.context || [];
-
+      
       // Helper function to find address component from Mapbox context
       const getComponent = (types) => {
-        const component = context.find(comp =>
-          types.some(type => comp.id.startsWith(type))
+        const component = context.find((comp) =>
+          types.some((type) => comp.id.startsWith(type))
         );
-        return component ? component.text : '';
+        return component ? component.text : "";
       };
 
       // Set city
-      this.body.city = getComponent(['place', 'locality', 'district']);
+      this.body.city = getComponent(["place", "locality", "district"]);
 
-      // Set postal code (in case the API corrected it)
-      this.body.postalCode = getComponent(['postcode']);
-
+      // Set postal code - try multiple approaches
+      let postalCode = getComponent(["postcode"]);
+      
+      // If not found in context, try to extract from the feature's text or place_name
+      if (!postalCode) {
+        // Check if the feature itself is a postcode
+        if (feature.place_type && feature.place_type.includes('postcode')) {
+          postalCode = feature.text || feature.place_name;
+        }
+        // Try to extract postal code from place_name using regex
+        else if (feature.place_name) {
+          // Common postal code patterns
+          const postalCodeRegex = /[A-Za-z]\d[A-Za-z][ -]?\d[A-Za-z]\d|\d{5}(-\d{4})?|[A-Z]{1,2}\d[A-Z\d]? \d[A-Z]{2}/i;
+          const match = feature.place_name.match(postalCodeRegex);
+          if (match) {
+            postalCode = match[0];
+          }
+        }
+      }
+      
+      this.body.postalCode = postalCode;
+      
       // Set country
-      const countryName = getComponent(['country']);
+      const countryName = getComponent(["country"]);
       if (countryName) {
-        const country = this.countries.find(c =>
-          c.name.toLowerCase() === countryName.toLowerCase()
+        const country = this.countries.find(
+          (c) => c.name.toLowerCase() === countryName.toLowerCase()
         );
         if (country) {
           this.body.country = country.code;
 
           // Update provinces list for the selected country
           this.proviances = orderProvinces.filter(
-            province => province.country_code === country.code
+            (province) => province.country_code === country.code
           );
         }
       }
 
       // Set province/state based on country
       if (this.body.country) {
-        const provinceName = getComponent(['region']);
+        const provinceName = getComponent(["region"]);
 
-        if (this.body.country === 'CA') {
+        if (this.body.country === "CA") {
           // For Canada, find by state code (e.g., "ON")
-          const province = this.proviances.find(p =>
-            p.state_code === provinceName ||
-            p.name === provinceName
+          const province = this.proviances.find(
+            (p) => p.state_code === provinceName || p.name === provinceName
           );
           if (province) this.body.province = province.state_code;
         } else {
           // For other countries, use the name
-          const province = this.proviances.find(p =>
-            p.name === provinceName ||
-            p.state_code === provinceName
+          const province = this.proviances.find(
+            (p) => p.name === provinceName || p.state_code === provinceName
           );
-          if (province) this.body.province = province.state_code || province.name;
+          if (province)
+            this.body.province = province.state_code || province.name;
         }
       }
     },
@@ -1626,22 +1646,22 @@ export default {
           this.loading = false;
           if (response.data.status) {
             this.data = response.data.data;
-            this.body.fullName = response.data.data.fullName;
-            this.body.address = response.data.data.address;
-            this.body.city = response.data.data.city;
-            this.body.province = response.data.data.province;
-            this.body.country = response.data.data.country;
-            this.body.postalCode = response.data.data.postalCode;
-            this.body.phone = response.data.data.phone;
-            this.body.email = response.data.data.email;
-            this.body.salary = response.data.data.salary;
-            this.body.workingArea = response.data.data.workingArea;
+            this.body.fullName = this.data.fullName;
+            this.body.address = this.data.address;
+            this.body.city = this.data.city;
+            this.body.province = this.data.province;
+            this.body.country = this.data.country;
+            this.body.postalCode = this.data.postalCode;
+            this.body.phone = this.data.phone;
+            this.body.email = this.data.email;
+            this.body.salary = this.data.salary;
+            this.body.workingArea = this.data.workingArea;
 
-            this.avatar = response.data.data.avatar;
-            this.driverLicenseFront = response.data.data.driverLicenseFront;
-            this.driverLicenseBack = response.data.data.driverLicenseBack;
+            this.avatar = this.data.avatar;
+            this.driverLicenseFront = this.data.driverLicenseFront;
+            this.driverLicenseBack = this.data.driverLicenseBack;
 
-            response.data.data.workingSchedule.map((ws) => {
+            this.data.workingSchedule.map((ws) => {
               if (ws.dayOfWeek === 0) {
                 this.sunday = true;
                 this.sundayPayload = {

@@ -57,11 +57,12 @@ export default {
     },
   },
   mounted() {
-    if (!this.map) {
+    // Wait for DOM to be ready and mapbox to be loaded
+    this.$nextTick(() => {
       setTimeout(() => {
         this.initMap();
       }, 1000);
-    }
+    });
   },
   beforeDestroy() {
     this.cleanupMap();
@@ -91,43 +92,70 @@ export default {
     initMap() {
       const mapElement = document.querySelector(`#${this.mapKey}`);
       if (!mapElement) {
-        console.error("Map container not found");
+        console.error("Map container not found for key:", this.mapKey);
         return;
       }
 
       // Check if Mapbox plugin is available
       if (!this.$mapbox || !this.$mapbox.utils || !this.$mapbox.gl) {
-        console.error("Mapbox plugin not available");
+        console.error("Mapbox plugin not available, retrying in 500ms...");
+        setTimeout(() => {
+          this.initMap();
+        }, 500);
         return;
       }
 
-      // Create Mapbox map
-      this.map = this.$mapbox.utils.createMap(this.mapKey, {
-        zoom: 17,
-        center: [-79.3832, 43.6532], // Mapbox uses [lng, lat] format (Canada example)
-        style: this.$mapbox.defaultStyle || "mapbox://styles/mapbox/streets-v12"
-      });
+      try {
+        // Create Mapbox map
+        this.map = this.$mapbox.utils.createMap(this.mapKey, {
+          zoom: 17,
+          center: [-79.3832, 43.6532], // Mapbox uses [lng, lat] format (Canada example)
+          style: this.$mapbox.defaultStyle || "mapbox://styles/mapbox/streets-v12"
+        });
 
-      // Add controls
-      this.map.addControl(new this.$mapbox.gl.NavigationControl(), 'top-right');
-      this.map.addControl(new this.$mapbox.gl.FullscreenControl(), 'top-right');
+        // Add controls
+        this.map.addControl(new this.$mapbox.gl.NavigationControl(), 'top-right');
+        this.map.addControl(new this.$mapbox.gl.FullscreenControl(), 'top-right');
 
-      // Wait for map to load before setting initial value
-      this.map.on('load', () => {
-        if (this.initValue?.length > 0) {
-          this.postalCode = this.initValue;
-        }
-      });
+        // Wait for map to load before setting initial value
+        this.map.on('load', () => {
+          if (this.initValue?.length > 0) {
+            this.postalCode = this.initValue;
+          }
+        });
+
+        // Handle map errors
+        this.map.on('error', (e) => {
+          console.error('Map error:', e);
+        });
+
+      } catch (error) {
+        console.error('Error initializing map:', error);
+      }
     },
 
     async geocodePostalCode(postalCode) {
-      if (!this.map) return;
+      if (!this.map) {
+        console.error('Map not initialized');
+        return;
+      }
+
+      if (!postalCode || postalCode.length < 3) {
+        console.warn('Postal code too short:', postalCode);
+        return;
+      }
 
       try {
+        
         // Use Mapbox Geocoding API
         const response = await fetch(
           `https://api.mapbox.com/geocoding/v5/mapbox.places/${encodeURIComponent(postalCode)}.json?access_token=${mapboxAccessToken}&types=postcode&limit=1`
         );
+        
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        
         const data = await response.json();
 
         if (data.features && data.features.length > 0) {
@@ -197,12 +225,16 @@ export default {
               bounds.extend(coord);
             });
             this.map.fitBounds(bounds, { padding: 50 });
+            
+          } else {
+            console.warn('No bounding box found for postal code:', postalCode);
           }
         } else {
-          console.error(`No results found for this key '${postalCode}'`);
+          console.warn(`No results found for postal code: ${postalCode}`);
         }
       } catch (error) {
         console.error('Geocoding error:', error);
+        // You might want to show a user-friendly error message here
       }
     },
 
