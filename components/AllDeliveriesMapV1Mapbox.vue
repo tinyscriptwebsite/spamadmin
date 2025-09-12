@@ -1210,14 +1210,14 @@ export default {
 
     // Method to close all open info windows
     closeAllInfoWindows() {
-      
+
       // Close all active popups using the safe close method
       this.activeInfoWindows.forEach((popupData) => {
         if (popupData && popupData.popup) {
           this.safelyClosePopup(popupData.popup);
         }
       });
-      
+
       // Clear our tracking
       this.activeInfoWindows = [];
     },
@@ -1252,7 +1252,7 @@ export default {
 
     // Method to remove an info window from the active list
     removeActiveInfoWindow(infoWindow, driverId = null) {
-      
+
       // Try to find by driverId first, then by popup reference
       let index = -1;
 
@@ -1364,6 +1364,26 @@ export default {
     // Method to check if a popup should stay open for in-progress orders
     shouldKeepPopupOpen(infoWindow) {
       if (!infoWindow) {
+        return false;
+      }
+
+      // Check if this is a persistent popup
+      if (infoWindow._isPersistent) {
+        // Find the marker info for this popup
+        for (let [driverId, markerInfo] of this.markers) {
+          if (markerInfo.infoWindow === infoWindow) {
+            // Don't keep persistent popups open for delivered orders
+            if (markerInfo.driver && markerInfo.driver.activeDriverOrder) {
+              const order = markerInfo.driver.activeDriverOrder;
+              if (order.status && order.status.includes("DELIVERED")) {
+                return false;
+              }
+            }
+
+            // Keep persistent popups open for any non-delivered order
+            return true;
+          }
+        }
         return false;
       }
 
@@ -1718,17 +1738,6 @@ export default {
         marker.driver.lat = updates.location.lat;
         marker.driver.lng = updates.location.lng;
       }
-
-      // if (updates.bearing !== undefined) {
-      //   marker.driver.bearing = updates.bearing;
-      //   // Update marker icon with new bearing - exactly like DriverDirections.vue
-      //   const icon = iconSelector(
-      //     marker.driver.activeDriverOrder?.status,
-      //     updates.bearing
-      //   );
-      //   marker.marker.getElement().innerHTML = icon;
-      // }
-
       if (updates.isBlink !== undefined) {
         marker.driver.isBlink = updates.isBlink;
         if (updates.isBlink) {
@@ -4297,7 +4306,7 @@ export default {
         );
         return foundByDriverId;
       }
-      
+
       const foundByPopup = this.activeInfoWindows.some(
         (p) => p.popup === infoWindow
       );
@@ -4384,12 +4393,12 @@ export default {
     // Method to update popup content for delivered orders
     updatePopupContentForDeliveredOrder(markerInfo, order) {
       if (!markerInfo || !order || !markerInfo.infoWindow) {
-            console.warn("[updatePopupContentForDeliveredOrder] Missing required parameters");
+        console.warn("[updatePopupContentForDeliveredOrder] Missing required parameters");
         return;
       }
 
       try {
-        
+
         // Get the popup element
         const popupElement = markerInfo.infoWindow.getElement();
         if (!popupElement) {
@@ -4426,6 +4435,82 @@ export default {
       }
     },
 
+    // Method to open a persistent popup that stays open until order is delivered
+    openPersistentPopup(driverId, orderId = null) {
+      if (!driverId) {
+        console.warn("[openPersistentPopup] Driver ID is required");
+        return false;
+      }
+
+      // Find the marker info for the driver
+      const markerInfo = this.markers.get(driverId);
+      if (!markerInfo || !markerInfo.marker || !markerInfo.infoWindow) {
+        console.warn(`[openPersistentPopup] Marker not found for driver ID: ${driverId}`);
+        return false;
+      }
+
+      // Check if there's an active order for this driver
+      const order = markerInfo.driver?.activeDriverOrder;
+      if (!order) {
+        console.warn(`[openPersistentPopup] No active order found for driver ID: ${driverId}`);
+        return false;
+      }
+
+      // If specific order ID is provided, check if it matches
+      if (orderId && order._id !== orderId && order.orderId !== orderId) {
+        console.warn(`[openPersistentPopup] Order ID mismatch. Expected: ${orderId}, Found: ${order._id || order.orderId}`);
+        return false;
+      }
+
+      // Don't open popup for delivered orders
+      if (order.status && order.status.includes("DELIVERED")) {
+        console.warn(`[openPersistentPopup] Cannot open popup for delivered order: ${order.orderId || order._id}`);
+        return false;
+      }
+
+      try {
+        // Mark this popup as persistent
+        markerInfo.infoWindow._isPersistent = true;
+        markerInfo.infoWindow._persistentOrderId = order._id || order.orderId;
+
+        // Add to active windows with persistent flag
+        this.addActiveInfoWindow(markerInfo.infoWindow, driverId);
+
+        // Open the popup
+        if (markerInfo.marker.togglePopup) {
+          markerInfo.marker.togglePopup();
+        } else {
+          markerInfo.infoWindow.addTo(this.map);
+        }
+
+        console.log(`[openPersistentPopup] Opened persistent popup for driver ${driverId}, order ${order.orderId || order._id}`);
+        return true;
+      } catch (error) {
+        console.error("[openPersistentPopup] Error opening persistent popup:", error);
+        return false;
+      }
+    },
+
+    // Method to close persistent popup when order is delivered
+    closePersistentPopupOnDelivery(orderId) {
+      if (!orderId) return;
+
+      // Find and close persistent popups for this order
+      this.activeInfoWindows.forEach((infoWindow, driverId) => {
+        if (infoWindow._isPersistent && infoWindow._persistentOrderId === orderId) {
+          console.log(`[closePersistentPopupOnDelivery] Closing persistent popup for delivered order: ${orderId}`);
+
+          // Mark as manually closed to prevent reopening
+          infoWindow._manuallyClosed = true;
+
+          // Close the popup
+          if (this.safelyClosePopup(infoWindow)) {
+            this.removeActiveInfoWindow(infoWindow, driverId);
+          }
+        }
+      });
+    },
+
     // Method to check and automatically show info window for orders with less than 7 minutes remaining
     checkAndShowInfoWindow(markerInfo, order) {
       if (!order || !markerInfo) {
@@ -4439,7 +4524,10 @@ export default {
       if (order.status.includes("DELIVERED")) {
         // Close ALL popups when any order is delivered
         this.closeAllInfoWindows();
-        
+
+        // Also close any persistent popups for this specific order
+        this.closePersistentPopupOnDelivery(order.orderId || order._id);
+
         return; // Exit early for delivered orders
       }
 
@@ -4632,12 +4720,28 @@ export default {
               e.preventDefault();
               e.stopPropagation();
               e.stopImmediatePropagation(); // Prevent other event listeners from firing
-              
+
+
+              const activeOrder = markerInfo.driver.activeDriverOrder;
+
+              // Check condition: status is IN_PROGRESS and remainingMinutes < 7
+              if (
+                activeOrder &&
+                activeOrder?.status?.includes("PROGRESS") &&
+                activeOrder?.remainingMinutes < 7
+              ) {
+                console.log(
+                  "Popup cannot be closed because order is in progress and <7 minutes remaining"
+                );
+                return; // Stop here → do not close
+              }
+
+
               // Mark the popup as manually closed to prevent auto-reopening
-              if (markerInfo.infoWindow) {
+              if (markerInfo.infoWindow && markerInfo.driver.activeDriverOrder.remainingMinutes > 7) {
                 markerInfo.infoWindow._manuallyClosed = true;
               }
-              
+
               if (this.safelyClosePopup(markerInfo.infoWindow)) {
                 this.removeActiveInfoWindow(markerInfo.infoWindow);
               }
