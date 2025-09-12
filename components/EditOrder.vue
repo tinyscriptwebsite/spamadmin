@@ -67,14 +67,21 @@
           </div>
           <div class="col-md-6">
             <div class="form-group">
-              <label class="fw-semibold" for="">Phone Number</label>
+              <label class="fw-semibold" for="">Phone Number <span class="text-danger">*</span></label>
               <div class="input-group ao-input-group">
                 <input
                   v-model="client.phone"
-                  type="text"
+                  type="tel"
                   class="form-control shadow-none"
-                  placeholder="Enter Phone Number"
+                  :class="{ 'field-error': validationErrors.phone }"
+                  placeholder="(555) 123-4567"
+                  @input="formatPhoneNumber"
+                  @blur="validatePhoneNumber"
+                  maxlength="14"
                 />
+                <div v-if="validationErrors.phone" class="invalid-feedback d-block">
+                  Please enter a valid Canadian phone number
+                </div>
               </div>
             </div>
           </div>
@@ -399,6 +406,9 @@ export default {
       selected: undefined,
       list: [],
       debouncedFindBestDriver: null, // Will hold our debounced function
+      validationErrors: {
+        phone: false,
+      },
     };
   },
   created() {
@@ -778,6 +788,27 @@ export default {
       this.selectedProduct = e.product;
     },
     submit() {
+      // Reset validation errors
+      this.validationErrors = {
+        phone: false,
+      };
+
+      // Validate phone number
+      const phone = this.client.phone.replace(/\D/g, ''); // Remove all non-digits
+      if (!this.client.phone || this.client.phone.trim() === '' || phone.length !== 10) {
+        this.validationErrors.phone = true;
+        this.loading = false;
+        return;
+      } else {
+        // Check if it's a valid Canadian area code (starts with 2-9, not 0 or 1)
+        const areaCode = phone.substring(0, 3);
+        if (areaCode.startsWith('0') || areaCode.startsWith('1')) {
+          this.validationErrors.phone = true;
+          this.loading = false;
+          return;
+        }
+      }
+
       this.loading = true;
       const body = {
         _id: this.orderData._id,
@@ -810,6 +841,45 @@ export default {
             this.dialog = false;
           }
         });
+    },
+    formatPhoneNumber(event) {
+      let input = event.target.value.replace(/\D/g, ''); // Remove non-digits
+      let output = '';
+
+      // Limit to 10 digits for Canadian phone numbers
+      if (input.length > 10) {
+        input = input.substring(0, 10);
+      }
+
+      if (input.length > 0) {
+        if (input.length <= 3) {
+          output = '(' + input;
+        } else if (input.length <= 6) {
+          output = '(' + input.substring(0, 3) + ') ' + input.substring(3);
+        } else {
+          output = '(' + input.substring(0, 3) + ') ' + input.substring(3, 6) + '-' + input.substring(6);
+        }
+      }
+      
+      this.client.phone = output;
+    },
+    validatePhoneNumber() {
+      const phone = this.client.phone.replace(/\D/g, ''); // Remove all non-digits
+      
+      // Canadian phone number validation: exactly 10 digits
+      if (phone.length !== 10) {
+        this.validationErrors.phone = true;
+        return;
+      }
+      
+      // Check if it's a valid Canadian area code (starts with 2-9, not 0 or 1)
+      const areaCode = phone.substring(0, 3);
+      if (areaCode.startsWith('0') || areaCode.startsWith('1')) {
+        this.validationErrors.phone = true;
+        return;
+      }
+      
+      this.validationErrors.phone = false;
     },
     findUnpaidCollection() {
       this.loading = true;
@@ -874,5 +944,32 @@ export default {
 
 .form-group {
   position: relative;
+}
+
+.field-error {
+  border-color: #dc3545 !important;
+  box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25) !important;
+}
+
+.field-error:focus {
+  border-color: #dc3545 !important;
+  box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25) !important;
+}
+
+.text-danger {
+  color: #dc3545 !important;
+}
+
+.invalid-feedback {
+  display: block;
+  width: 100%;
+  margin-top: 0.25rem;
+  font-size: 0.875em;
+  color: #dc3545;
+}
+
+input[type="tel"] {
+  font-family: monospace;
+  letter-spacing: 0.5px;
 }
 </style>
