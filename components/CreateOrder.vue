@@ -80,12 +80,16 @@
             <div class="form-group">
               <label class="fw-semibold" for="">Home Address <span class="text-danger">*</span></label>
               <auto-complete-google :key="addressKey" id="address" :defaultValue="client.address"
-                :class="{ 'field-error': validationErrors.address }"
+                :class="{ 'field-error': validationErrors.address || validationErrors.addressLocation }"
                 placeholder="Enter Home address" @update="
                   (e) => {
                     client.address = e;
                   }
                 " @updateT="afterUpdateT" />
+              <div v-if="validationErrors.addressLocation" class="invalid-feedback d-block">
+                <span v-if="!selectedAddressFromMapbox && client.address">Please enter a valid address.</span>
+                <span v-else>Please enter a valid address.</span>
+              </div>
             </div>
           </div>
 
@@ -227,6 +231,7 @@ export default {
       isFetchingClients: false,
       clientSearchDebounce: null,
       gAddressPostalCode: null,
+      selectedAddressFromMapbox: null, // Track the original address selected from Mapbox
       client: {
         fullName: undefined,
         lastName: undefined, // Add this if missing
@@ -248,6 +253,7 @@ export default {
         lastName: false,
         phone: false,
         address: false,
+        addressLocation: false,
         city: false,
         postalCode: false,
         country: false,
@@ -285,6 +291,16 @@ export default {
         this.showClientSuggestions = false;
       }
     },
+    "client.address"(newVal) {
+      // Check if the address was manually edited after being selected from Mapbox
+      if (this.selectedAddressFromMapbox && newVal !== this.selectedAddressFromMapbox) {
+        // Clear location data when address is manually edited
+        this.client.location = null;
+        this.selectedAddressFromMapbox = null;
+        // Set validation error to require re-selection
+        this.validationErrors.addressLocation = true;
+      }
+    },
     dialog(newVal) {
       if (!newVal) {
         this.resetForm();
@@ -309,6 +325,7 @@ export default {
       this.driver = undefined;
       this.unpaidCollection = 0;
       this.payingCollection = 0;
+      this.selectedAddressFromMapbox = null;
 
       // Reset products
       this.productEntries = [{
@@ -340,6 +357,7 @@ export default {
         lastName: false,
         phone: false,
         address: false,
+        addressLocation: false,
         city: false,
         postalCode: false,
         country: false,
@@ -549,6 +567,15 @@ export default {
       this.gAddressPostalCode = e.postalCode;
       this.client.country = this.countries.find((country) => country.name === e.country)?.code;
       this.client.province = this.proviances.find((province) => province.name === e.province)?.state_code;
+      this.client.location = e.location;
+      
+      // Store the original address selected from Mapbox
+      this.selectedAddressFromMapbox = e.address;
+      
+      // Clear address location validation error when a valid location is selected
+      if (e.location && e.location.coordinates) {
+        this.validationErrors.addressLocation = false;
+      }
     },
     afterSelectPackage(e) {
       this.selectedPackage = e.package;
@@ -564,6 +591,7 @@ export default {
         lastName: false,
         phone: false,
         address: false,
+        addressLocation: false,
         city: false,
         postalCode: false,
         country: false,
@@ -604,6 +632,12 @@ export default {
         hasErrors = true;
       }
       
+      // Validate that a location was selected from Mapbox suggestions
+      if (!this.client.location || !this.client.location.coordinates) {
+        this.validationErrors.addressLocation = true;
+        hasErrors = true;
+      }
+      
       if (!this.client.city || this.client.city.trim() === '') {
         this.validationErrors.city = true;
         hasErrors = true;
@@ -641,6 +675,12 @@ export default {
       if (this.gAddressPostalCode && this.gAddressPostalCode !== this.client.postalCode) {
         this.$root.Notification.error("Please enter correct postal code according to the address.");
         return
+      }
+      
+      // Prevent form submission if there are validation errors
+      if (hasErrors) {
+        this.$root.Notification.error("Please fix all validation errors before submitting the form.");
+        return;
       }
       this.loading = true;
       const body = {
