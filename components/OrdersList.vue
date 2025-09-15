@@ -122,6 +122,7 @@
               "
               :payload="{
                 client: item.client,
+                destinationLocation: item.destinationLocation,
                 product: item.product,
                 package: item.package,
                 driver: item.driver,

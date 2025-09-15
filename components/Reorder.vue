@@ -40,7 +40,7 @@ export default {
         method: "post",
         data: {
           product,
-          clientDocument: this.payload?.client,
+          clientDocument: {...this.payload?.client, location: this.payload.destinationLocation},
           driver: this.payload.driver?._id,
           payingCollection: 0
         },
