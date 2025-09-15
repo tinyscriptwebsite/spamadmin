@@ -379,7 +379,6 @@
                 :defaultQuery="`&driver=${$route.params.id}&createdAt[gte]=${start}&createdAt[lte]=${end}`"
                 :start="start" :end="end" :originalStart="originalStart" :originalEnd="originalEnd"
                 :driverId="$route.params.id" />
-
             </div>
 
             <div class="tab-pane fade py-3" id="disd-tab-item-4" role="tabpanel" aria-labelledby="disd-tab-4"

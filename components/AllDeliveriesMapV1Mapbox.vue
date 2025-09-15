@@ -255,7 +255,7 @@ export default {
       map: undefined,
       mapLoading: false,
       center: { lat: 23.0225, lng: 72.5714 }, // Default center (Ahmedabad, India)
-      zoom: 12, // Default zoom level
+      zoom: 20, // Default zoom level
       postalCodePolygon: null,
       cityPolygon: null,
       geocoder: null,
@@ -663,7 +663,7 @@ export default {
       this.map = this.$mapbox.utils.createMap("map", {
         zoom: this.zoom,
         center: [this.center.lng, this.center.lat],
-        minZoom: 8,
+        minZoom: 4,
         maxZoom: 22,
         style:
           this.$mapbox.defaultStyle || "mapbox://styles/mapbox/streets-v12",
@@ -5108,7 +5108,7 @@ export default {
           // Smoothly zoom to the marker
           this.map.flyTo({
             center: [position.lng, position.lat],
-            zoom: 15,
+            Zoom: 20,
             duration: 1000, // 1 second animation
           });
 
@@ -5128,7 +5128,7 @@ export default {
         if (selectedDriver.lat && selectedDriver.lng) {
           this.map.flyTo({
             center: [selectedDriver.lng, selectedDriver.lat],
-            zoom: 15,
+            Zoom: 20,
             duration: 1000,
           });
           this.showDialog = false;
@@ -5344,7 +5344,7 @@ export default {
       if (hasValidData && !bounds.isEmpty()) {
         this.map.fitBounds(bounds, {
           padding: 200,
-          maxZoom: 15, // Prevent zooming too far in
+          maxZoom: 20, // Prevent zooming too far in
         });
 
         // Add some padding to the bounds for better visibility
@@ -5459,7 +5459,7 @@ export default {
             // Normal case - fit bounds
             this.map.fitBounds(allBounds, {
               padding: 200,
-              maxZoom: 15, // Prevent zooming too far in
+              maxZoom: 20, // Prevent zooming too far in
             });
           }
         } else {
@@ -5485,7 +5485,7 @@ export default {
           // Always use bounds fitting for consistent behavior
           this.map.fitBounds(bounds, {
             padding: 200,
-            maxZoom: 15, // Prevent zooming too far in
+            maxZoom: 20, // Prevent zooming too far in
           });
         }
 
@@ -5589,7 +5589,7 @@ export default {
         // Always use bounds fitting for consistent behavior
         this.map.fitBounds(bounds, {
           padding: 200,
-          maxZoom: 15, // Prevent zooming too far in for default view
+          maxZoom: 20, // Prevent zooming too far in for default view
         });
       } else {
         // Use default center and zoom - ensure we're using the correct coordinates

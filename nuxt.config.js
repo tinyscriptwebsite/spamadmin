@@ -101,6 +101,7 @@ export default {
     "~/plugins/google-maps.js",
     "~/plugins/mapbox.js",
     "~/plugins/lodash.js",
+    "~/plugins/vue2-timepicker.js",
   ],
   css: [
     "~/assets/css/font-awesome.min.css",
