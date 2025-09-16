@@ -114,6 +114,7 @@
             class="form-control shadow-none"
             placeholder="Enter Postal Code"
           />
+          
         </div>
       </div>
       <div class="col-md-6">
@@ -303,258 +304,628 @@
           </div>
         </div>
       </div>
-      <div class="mb-4 row">
-        <div v-if="sunday" class="col-md-6">
-          <div class="form-group mb-3">
-            <label class="fw-medium opacity-50 mb-1" for=""
-              >Working Hours (Sunday) Start</label
-            >
-            <vue-timepicker
+      <div v-if="sunday" class="col-md-6">
+        <div class="form-group mb-3">
+          <label class="fw-medium opacity-50 mb-1" for=""
+            >Working Hours (Sunday) Start</label
+          >
+          <v-menu
+            ref="sundayMenuStart"
+            :close-on-content-click="false"
+            :nudge-right="40"
+            :return-value.sync="sundayPayload.start"
+            transition="scale-transition"
+            offset-y
+            max-width="290px"
+            min-width="290px"
+          >
+            <template v-slot:activator="{ on, attrs }">
+              <v-text-field
+                v-model="sundayPayload.start"
+                label=""
+                outlined
+                class="rounded-lg mt-2"
+                dense
+                placeholder="Please select"
+                persistent-placeholder
+                readonly
+                v-bind="attrs"
+                v-on="on"
+                :error="isTimeFieldError('Sunday', 'start')"
+                :error-messages="
+                  isTimeFieldError('Sunday', 'start')
+                    ? 'Invalid time format (must be 00:00 to 23:59)'
+                    : ''
+                "
+                @input="validateTime(sundayPayload.start, 'Sunday', 'start')"
+              ></v-text-field>
+            </template>
+            <v-time-picker
               v-model="sundayPayload.start"
-              format="HH:mm"
-              :minute-interval="1"
-              :input-width="'100%'"
-              :input-height="'40px'"
-              :input-class="'form-control shadow-none'"
-              :placeholder="'Please select start time'"
-              :hide-disabled-items="false"
-              :close-on-complete="true"
-              @change="(time) => validateTime(time, 'Sunday', 'start')"
-            ></vue-timepicker>
-          </div>
+              full-width
+              format="24hr"
+              @click:minute="$refs.sundayMenuStart.save(sundayPayload.start)"
+            ></v-time-picker>
+          </v-menu>
         </div>
-        <div v-if="sunday" class="col-md-6">
-          <div class="form-group mb-3">
-            <label class="fw-medium opacity-50 mb-1" for="">End</label>
-            <vue-timepicker
+      </div>
+      <div v-if="sunday" class="col-md-6">
+        <div class="form-group mb-3">
+          <label class="fw-medium opacity-50 mb-1" for="">End</label>
+          <v-menu
+            ref="sundayMenuEnd"
+            :close-on-content-click="false"
+            :nudge-right="40"
+            :return-value.sync="sundayPayload.end"
+            transition="scale-transition"
+            offset-y
+            max-width="290px"
+            min-width="290px"
+          >
+            <template v-slot:activator="{ on, attrs }">
+              <v-text-field
+                v-model="sundayPayload.end"
+                label=""
+                outlined
+                class="rounded-lg mt-2"
+                dense
+                readonly
+                placeholder="Please select"
+                persistent-placeholder
+                v-bind="attrs"
+                v-on="on"
+                :error="isTimeFieldError('Sunday', 'end')"
+                :error-messages="
+                  isTimeFieldError('Sunday', 'end')
+                    ? 'End time must be after start time (cross-midnight not allowed)'
+                    : ''
+                "
+                @input="validateTime(sundayPayload.end, 'Sunday', 'end')"
+              ></v-text-field>
+            </template>
+            <v-time-picker
               v-model="sundayPayload.end"
-              format="HH:mm"
-              :minute-interval="1"
-              :input-width="'100%'"
-              :input-height="'40px'"
-              :input-class="'form-control shadow-none'"
-              :placeholder="'Please select end time'"
-              :hide-disabled-items="false"
-              :close-on-complete="true"
-              @change="(time) => validateTime(time, 'Sunday', 'end')"
-            ></vue-timepicker>
-          </div>
+              full-width
+              format="24hr"
+              @click:minute="$refs.sundayMenuEnd.save(sundayPayload.end)"
+            ></v-time-picker>
+          </v-menu>
         </div>
-        <div v-if="thursday" class="col-md-6">
-          <div class="form-group mb-3">
-            <label class="fw-medium opacity-50 mb-1" for=""
-              >Working Hours (Thursday) Start</label
-            >
-            <vue-timepicker
+      </div>
+      <div v-if="thursday" class="col-md-6">
+        <div class="form-group mb-3">
+          <label class="fw-medium opacity-50 mb-1" for=""
+            >Working Hours (Thursday) Start</label
+          >
+          <v-menu
+            ref="thursdayMenuStart"
+            :close-on-content-click="false"
+            :nudge-right="40"
+            :return-value.sync="thursdayPayload.start"
+            transition="scale-transition"
+            offset-y
+            max-width="290px"
+            min-width="290px"
+          >
+            <template v-slot:activator="{ on, attrs }">
+                              <v-text-field
+                  v-model="thursdayPayload.start"
+                  label=""
+                  outlined
+                  class="rounded-lg mt-2"
+                  dense
+                  placeholder="Please select"
+                  persistent-placeholder
+                  readonly
+                  v-bind="attrs"
+                  v-on="on"
+                  :error="isTimeFieldError('Thursday', 'start')"
+                  :error-messages="
+                    isTimeFieldError('Thursday', 'start')
+                      ? 'Invalid time format (must be 00:00 to 23:59)'
+                      : ''
+                  "
+                  @input="validateTime(thursdayPayload.start, 'Thursday', 'start')"
+                ></v-text-field>
+            </template>
+            <v-time-picker
               v-model="thursdayPayload.start"
-              format="HH:mm"
-              :minute-interval="1"
-              :input-width="'100%'"
-              :input-height="'40px'"
-              :input-class="'form-control shadow-none'"
-              :placeholder="'Please select start time'"
-              :hide-disabled-items="false"
-              :close-on-complete="true"
-              @change="(time) => validateTime(time, 'Thursday', 'start')"
-            ></vue-timepicker>
-          </div>
+              full-width
+              format="24hr"
+              @click:minute="
+                $refs.thursdayMenuStart.save(thursdayPayload.start)
+              "
+            ></v-time-picker>
+          </v-menu>
         </div>
-        <div v-if="thursday" class="col-md-6">
-          <div class="form-group mb-3">
-            <label class="fw-medium opacity-50 mb-1" for="">End</label>
-            <vue-timepicker
+      </div>
+      <div v-if="thursday" class="col-md-6">
+        <div class="form-group mb-3">
+          <label class="fw-medium opacity-50 mb-1" for="">End</label>
+          <v-menu
+            ref="thursdayMenuEnd"
+            :close-on-content-click="false"
+            :nudge-right="40"
+            :return-value.sync="thursdayPayload.end"
+            transition="scale-transition"
+            offset-y
+            max-width="290px"
+            min-width="290px"
+          >
+            <template v-slot:activator="{ on, attrs }">
+                              <v-text-field
+                  v-model="thursdayPayload.end"
+                  label=""
+                  outlined
+                  class="rounded-lg mt-2"
+                  dense
+                  readonly
+                  placeholder="Please select"
+                  persistent-placeholder
+                  v-bind="attrs"
+                  v-on="on"
+                  :error="isTimeFieldError('Thursday', 'end')"
+                  :error-messages="
+                    isTimeFieldError('Thursday', 'end')
+                      ? 'End time must be after start time (cross-midnight not allowed)'
+                      : ''
+                  "
+                  @input="validateTime(thursdayPayload.end, 'Thursday', 'end')"
+                ></v-text-field>
+            </template>
+            <v-time-picker
               v-model="thursdayPayload.end"
-              format="HH:mm"
-              :minute-interval="1"
-              :input-width="'100%'"
-              :input-height="'40px'"
-              :input-class="'form-control shadow-none'"
-              :placeholder="'Please select end time'"
-              :hide-disabled-items="false"
-              :close-on-complete="true"
-              @change="(time) => validateTime(time, 'Thursday', 'end')"
-            ></vue-timepicker>
-          </div>
+              full-width
+              format="24hr"
+              @click:minute="$refs.thursdayMenuEnd.save(thursdayPayload.end)"
+            ></v-time-picker>
+          </v-menu>
         </div>
-        <div v-if="friday" class="col-md-6">
-          <div class="form-group mb-3">
-            <label class="fw-medium opacity-50 mb-1" for=""
-              >Working Hours (Friday) Start</label
-            >
-            <vue-timepicker
+      </div>
+      <div v-if="friday" class="col-md-6">
+        <div class="form-group mb-3">
+          <label class="fw-medium opacity-50 mb-1" for=""
+            >Working Hours (Friday) Start</label
+          >
+          <v-menu
+            ref="fridayMenuStart"
+            :close-on-content-click="false"
+            :nudge-right="40"
+            :return-value.sync="fridayPayload.start"
+            transition="scale-transition"
+            offset-y
+            max-width="290px"
+            min-width="290px"
+          >
+            <template v-slot:activator="{ on, attrs }">
+                              <v-text-field
+                  v-model="fridayPayload.start"
+                  label=""
+                  outlined
+                  class="rounded-lg mt-2"
+                  dense
+                  placeholder="Please select"
+                  persistent-placeholder
+                  readonly
+                  v-bind="attrs"
+                  v-on="on"
+                  :error="isTimeFieldError('Friday', 'start')"
+                  :error-messages="
+                    isTimeFieldError('Friday', 'start')
+                      ? 'Invalid time format (must be 00:00 to 23:59)'
+                      : ''
+                  "
+                  @input="validateTime(fridayPayload.start, 'Friday', 'start')"
+                ></v-text-field>
+            </template>
+            <v-time-picker
               v-model="fridayPayload.start"
-              format="HH:mm"
-              :minute-interval="1"
-              :input-width="'100%'"
-              :input-height="'40px'"
-              :input-class="'form-control shadow-none'"
-              :placeholder="'Please select start time'"
-              :hide-disabled-items="false"
-              :close-on-complete="true"
-              @change="(time) => validateTime(time, 'Friday', 'start')"
-            ></vue-timepicker>
-          </div>
+              full-width
+              format="24hr"
+              @click:minute="$refs.fridayMenuStart.save(fridayPayload.start)"
+            ></v-time-picker>
+          </v-menu>
         </div>
-        <div v-if="friday" class="col-md-6">
-          <div class="form-group mb-3">
-            <label class="fw-medium opacity-50 mb-1" for="">End</label>
-            <vue-timepicker
+      </div>
+      <div v-if="friday" class="col-md-6">
+        <div class="form-group mb-3">
+          <label class="fw-medium opacity-50 mb-1" for="">End</label>
+          <v-menu
+            ref="fridayMenuEnd"
+            :close-on-content-click="false"
+            :nudge-right="40"
+            :return-value.sync="fridayPayload.end"
+            transition="scale-transition"
+            offset-y
+            max-width="290px"
+            min-width="290px"
+          >
+            <template v-slot:activator="{ on, attrs }">
+                              <v-text-field
+                  v-model="fridayPayload.end"
+                  label=""
+                  outlined
+                  class="rounded-lg mt-2"
+                  dense
+                  readonly
+                  placeholder="Please select"
+                  persistent-placeholder
+                  v-bind="attrs"
+                  v-on="on"
+                  :error="isTimeFieldError('Friday', 'end')"
+                  :error-messages="
+                    isTimeFieldError('Friday', 'end')
+                      ? 'End time must be after start time (cross-midnight not allowed)'
+                      : ''
+                  "
+                  @input="validateTime(fridayPayload.end, 'Friday', 'end')"
+                ></v-text-field>
+            </template>
+            <v-time-picker
               v-model="fridayPayload.end"
-              format="HH:mm"
-              :minute-interval="1"
-              :input-width="'100%'"
-              :input-height="'40px'"
-              :input-class="'form-control shadow-none'"
-              :placeholder="'Please select end time'"
-              :hide-disabled-items="false"
-              :close-on-complete="true"
-              @change="(time) => validateTime(time, 'Friday', 'end')"
-            ></vue-timepicker>
-          </div>
+              full-width
+              format="24hr"
+              @click:minute="$refs.fridayMenuEnd.save(fridayPayload.end)"
+            ></v-time-picker>
+          </v-menu>
         </div>
-        <div v-if="monday" class="col-md-6">
-          <div class="form-group mb-3">
-            <label class="fw-medium opacity-50 mb-1" for=""
-              >Working Hours (Monday) Start</label
-            >
-            <vue-timepicker
+      </div>
+      <div v-if="monday" class="col-md-6">
+        <div class="form-group mb-3">
+          <label class="fw-medium opacity-50 mb-1" for=""
+            >Working Hours (Monday) Start</label
+          >
+          <v-menu
+            ref="mondayMenuStart"
+            :close-on-content-click="false"
+            :nudge-right="40"
+            :return-value.sync="mondayPayload.start"
+            transition="scale-transition"
+            offset-y
+            max-width="290px"
+            min-width="290px"
+          >
+            <template v-slot:activator="{ on, attrs }">
+                              <v-text-field
+                  v-model="mondayPayload.start"
+                  label=""
+                  outlined
+                  class="rounded-lg mt-2"
+                  dense
+                  placeholder="Please select"
+                  persistent-placeholder
+                  readonly
+                  v-bind="attrs"
+                  v-on="on"
+                  :error="isTimeFieldError('Monday', 'start')"
+                  :error-messages="
+                    isTimeFieldError('Monday', 'start')
+                      ? 'Invalid time format (must be 00:00 to 23:59)'
+                      : ''
+                  "
+                  @input="validateTime(mondayPayload.start, 'Monday', 'start')"
+                ></v-text-field>
+            </template>
+            <v-time-picker
               v-model="mondayPayload.start"
-              format="HH:mm"
-              :minute-interval="1"
-              :input-width="'100%'"
-              :input-height="'40px'"
-              :input-class="'form-control shadow-none'"
-              :placeholder="'Please select start time'"
-              :hide-disabled-items="false"
-              :close-on-complete="true"
-              @change="(time) => validateTime(time, 'Monday', 'start')"
-            ></vue-timepicker>
-          </div>
+              full-width
+              format="24hr"
+              @click:minute="$refs.mondayMenuStart.save(mondayPayload.start)"
+            ></v-time-picker>
+          </v-menu>
         </div>
-        <div v-if="monday" class="col-md-6">
-          <div class="form-group mb-3">
-            <label class="fw-medium opacity-50 mb-1" for="">End</label>
-            <vue-timepicker
+      </div>
+      <div v-if="monday" class="col-md-6">
+        <div class="form-group mb-3">
+          <label class="fw-medium opacity-50 mb-1" for="">End</label>
+          <v-menu
+            ref="mondayMenuEnd"
+            :close-on-content-click="false"
+            :nudge-right="40"
+            :return-value.sync="mondayPayload.end"
+            transition="scale-transition"
+            offset-y
+            max-width="290px"
+            min-width="290px"
+          >
+            <template v-slot:activator="{ on, attrs }">
+                              <v-text-field
+                  v-model="mondayPayload.end"
+                  label=""
+                  outlined
+                  class="rounded-lg mt-2"
+                  dense
+                  readonly
+                  placeholder="Please select"
+                  persistent-placeholder
+                  v-bind="attrs"
+                  v-on="on"
+                  :error="isTimeFieldError('Monday', 'end')"
+                  :error-messages="
+                    isTimeFieldError('Monday', 'end')
+                      ? 'End time must be after start time (cross-midnight not allowed)'
+                      : ''
+                  "
+                  @input="validateTime(mondayPayload.end, 'Monday', 'end')"
+                ></v-text-field>
+            </template>
+            <v-time-picker
               v-model="mondayPayload.end"
-              format="HH:mm"
-              :minute-interval="1"
-              :input-width="'100%'"
-              :input-height="'40px'"
-              :input-class="'form-control shadow-none'"
-              :placeholder="'Please select end time'"
-              :hide-disabled-items="false"
-              :close-on-complete="true"
-              @change="(time) => validateTime(time, 'Monday', 'end')"
-            ></vue-timepicker>
-          </div>
+              full-width
+              format="24hr"
+              @click:minute="$refs.mondayMenuEnd.save(mondayPayload.end)"
+            ></v-time-picker>
+          </v-menu>
         </div>
-        <div v-if="tuesday" class="col-md-6">
-          <div class="form-group mb-3">
-            <label class="fw-medium opacity-50 mb-1" for=""
-              >Working Hours (Tuesday) Start</label
-            >
-            <vue-timepicker
+      </div>
+      <div v-if="tuesday" class="col-md-6">
+        <div class="form-group mb-3">
+          <label class="fw-medium opacity-50 mb-1" for=""
+            >Working Hours (Tuesday) Start</label
+          >
+          <v-menu
+            ref="tuesdayMenuStart"
+            :close-on-content-click="false"
+            :nudge-right="40"
+            :return-value.sync="tuesdayPayload.start"
+            transition="scale-transition"
+            offset-y
+            max-width="290px"
+            min-width="290px"
+          >
+            <template v-slot:activator="{ on, attrs }">
+                              <v-text-field
+                  v-model="tuesdayPayload.start"
+                  label=""
+                  outlined
+                  class="rounded-lg mt-2"
+                  dense
+                  placeholder="Please select"
+                  persistent-placeholder
+                  readonly
+                  v-bind="attrs"
+                  v-on="on"
+                  :error="isTimeFieldError('Tuesday', 'start')"
+                  :error-messages="
+                    isTimeFieldError('Tuesday', 'start')
+                      ? 'Invalid time format (must be 00:00 to 23:59)'
+                      : ''
+                  "
+                  @input="validateTime(tuesdayPayload.start, 'Tuesday', 'start')"
+                ></v-text-field>
+            </template>
+            <v-time-picker
               v-model="tuesdayPayload.start"
-              format="HH:mm"
-              :minute-interval="1"
-              :input-width="'100%'"
-              :input-height="'40px'"
-              :input-class="'form-control shadow-none'"
-              :placeholder="'Please select start time'"
-              :hide-disabled-items="false"
-              :close-on-complete="true"
-              @change="(time) => validateTime(time, 'Tuesday', 'start')"
-            ></vue-timepicker>
-          </div>
+              full-width
+              format="24hr"
+              @click:minute="$refs.tuesdayMenuStart.save(tuesdayPayload.start)"
+            ></v-time-picker>
+          </v-menu>
         </div>
-        <div v-if="tuesday" class="col-md-6">
-          <div class="form-group mb-3">
-            <label class="fw-medium opacity-50 mb-1" for="">End</label>
-            <vue-timepicker
+      </div>
+      <div v-if="tuesday" class="col-md-6">
+        <div class="form-group mb-3">
+          <label class="fw-medium opacity-50 mb-1" for="">End</label>
+          <v-menu
+            ref="tuesdayMenuEnd"
+            :close-on-content-click="false"
+            :nudge-right="40"
+            :return-value.sync="tuesdayPayload.end"
+            transition="scale-transition"
+            offset-y
+            max-width="290px"
+            min-width="290px"
+          >
+            <template v-slot:activator="{ on, attrs }">
+                              <v-text-field
+                  v-model="tuesdayPayload.end"
+                  label=""
+                  outlined
+                  class="rounded-lg mt-2"
+                  dense
+                  readonly
+                  placeholder="Please select"
+                  persistent-placeholder
+                  v-bind="attrs"
+                  v-on="on"
+                  :error="isTimeFieldError('Tuesday', 'end')"
+                  :error-messages="
+                    isTimeFieldError('Tuesday', 'end')
+                      ? 'End time must be after start time (cross-midnight not allowed)'
+                      : ''
+                  "
+                  @input="validateTime(tuesdayPayload.end, 'Tuesday', 'end')"
+                ></v-text-field>
+            </template>
+            <v-time-picker
               v-model="tuesdayPayload.end"
-              format="HH:mm"
-              :minute-interval="1"
-              :input-width="'100%'"
-              :input-height="'40px'"
-              :input-class="'form-control shadow-none'"
-              :placeholder="'Please select end time'"
-              :hide-disabled-items="false"
-              :close-on-complete="true"
-              @change="(time) => validateTime(time, 'Tuesday', 'end')"
-            ></vue-timepicker>
-          </div>
+              full-width
+              format="24hr"
+              @click:minute="$refs.tuesdayMenuEnd.save(tuesdayPayload.end)"
+            ></v-time-picker>
+          </v-menu>
         </div>
-        <div v-if="wednesday" class="col-md-6">
-          <div class="form-group mb-3">
-            <label class="fw-medium opacity-50 mb-1" for=""
-              >Working Hours (Wednesday) Start</label
-            >
-            <vue-timepicker
+      </div>
+      <div v-if="wednesday" class="col-md-6">
+        <div class="form-group mb-3">
+          <label class="fw-medium opacity-50 mb-1" for=""
+            >Working Hours (Wednesday) Start</label
+          >
+          <v-menu
+            ref="wednesdayMenuStart"
+            :close-on-content-click="false"
+            :nudge-right="40"
+            :return-value.sync="wednesdayPayload.start"
+            transition="scale-transition"
+            offset-y
+            max-width="290px"
+            min-width="290px"
+          >
+            <template v-slot:activator="{ on, attrs }">
+                              <v-text-field
+                  v-model="wednesdayPayload.start"
+                  label=""
+                  outlined
+                  class="rounded-lg mt-2"
+                  dense
+                  placeholder="Please select"
+                  persistent-placeholder
+                  readonly
+                  v-bind="attrs"
+                  v-on="on"
+                  :error="isTimeFieldError('Wednesday', 'start')"
+                  :error-messages="
+                    isTimeFieldError('Wednesday', 'start')
+                      ? 'Invalid time format (must be 00:00 to 23:59)'
+                      : ''
+                  "
+                  @input="validateTime(wednesdayPayload.start, 'Wednesday', 'start')"
+                ></v-text-field>
+            </template>
+            <v-time-picker
               v-model="wednesdayPayload.start"
-              format="HH:mm"
-              :minute-interval="1"
-              :input-width="'100%'"
-              :input-height="'40px'"
-              :input-class="'form-control shadow-none'"
-              :placeholder="'Please select start time'"
-              :hide-disabled-items="false"
-              :close-on-complete="true"
-              @change="(time) => validateTime(time, 'Wednesday', 'start')"
-            ></vue-timepicker>
-          </div>
+              full-width
+              format="24hr"
+              @click:minute="
+                $refs.wednesdayMenuStart.save(wednesdayPayload.start)
+              "
+            ></v-time-picker>
+          </v-menu>
         </div>
-        <div v-if="wednesday" class="col-md-6">
-          <div class="form-group mb-3">
-            <label class="fw-medium opacity-50 mb-1" for="">End</label>
-            <vue-timepicker
+      </div>
+      <div v-if="wednesday" class="col-md-6">
+        <div class="form-group mb-3">
+          <label class="fw-medium opacity-50 mb-1" for="">End</label>
+          <v-menu
+            ref="wednesdayMenuEnd"
+            :close-on-content-click="false"
+            :nudge-right="40"
+            :return-value.sync="wednesdayPayload.end"
+            transition="scale-transition"
+            offset-y
+            max-width="290px"
+            min-width="290px"
+          >
+            <template v-slot:activator="{ on, attrs }">
+                              <v-text-field
+                  v-model="wednesdayPayload.end"
+                  label=""
+                  outlined
+                  class="rounded-lg mt-2"
+                  dense
+                  readonly
+                  placeholder="Please select"
+                  persistent-placeholder
+                  v-bind="attrs"
+                  v-on="on"
+                  :error="isTimeFieldError('Wednesday', 'end')"
+                  :error-messages="
+                    isTimeFieldError('Wednesday', 'end')
+                      ? 'End time must be after start time (cross-midnight not allowed)'
+                      : ''
+                  "
+                  @input="validateTime(wednesdayPayload.end, 'Wednesday', 'end')"
+                ></v-text-field>
+            </template>
+            <v-time-picker
               v-model="wednesdayPayload.end"
-              format="HH:mm"
-              :minute-interval="1"
-              :input-width="'100%'"
-              :input-height="'40px'"
-              :input-class="'form-control shadow-none'"
-              :placeholder="'Please select end time'"
-              :hide-disabled-items="false"
-              :close-on-complete="true"
-              @change="(time) => validateTime(time, 'Wednesday', 'end')"
-            ></vue-timepicker>
-          </div>
+              full-width
+              format="24hr"
+              @click:minute="$refs.wednesdayMenuEnd.save(wednesdayPayload.end)"
+            ></v-time-picker>
+          </v-menu>
         </div>
-        <div v-if="saturday" class="col-md-6">
-          <div class="form-group mb-3">
-            <label class="fw-medium opacity-50 mb-1" for=""
-              >Working Hours (Saturday) Start</label
-            >
-            <vue-timepicker
+      </div>
+      <div v-if="saturday" class="col-md-6">
+        <div class="form-group mb-3">
+          <label class="fw-medium opacity-50 mb-1" for=""
+            >Working Hours (Saturday) Start</label
+          >
+          <v-menu
+            ref="saturdayMenuStart"
+            :close-on-content-click="false"
+            :nudge-right="40"
+            :return-value.sync="saturdayPayload.start"
+            transition="scale-transition"
+            offset-y
+            max-width="290px"
+            min-width="290px"
+          >
+            <template v-slot:activator="{ on, attrs }">
+              <v-text-field
+                v-model="saturdayPayload.start"
+                label=""
+                outlined
+                class="rounded-lg mt-2"
+                dense
+                placeholder="Please select"
+                persistent-placeholder
+                readonly
+                v-bind="attrs"
+                v-on="on"
+                :error="isTimeFieldError('Saturday', 'start')"
+                :error-messages="
+                  isTimeFieldError('Saturday', 'start')
+                    ? 'Invalid time format (must be 00:00 to 23:59)'
+                    : ''
+                "
+                @input="
+                  validateTime(saturdayPayload.start, 'Saturday', 'start')
+                "
+              ></v-text-field>
+            </template>
+            <v-time-picker
               v-model="saturdayPayload.start"
-              format="HH:mm"
-              :minute-interval="1"
-              :input-width="'100%'"
-              :input-height="'40px'"
-              :input-class="'form-control shadow-none'"
-              :placeholder="'Please select start time'"
-              :hide-disabled-items="false"
-              :close-on-complete="true"
-              @change="(time) => validateTime(time, 'Saturday', 'start')"
-            ></vue-timepicker>
-          </div>
+              full-width
+              format="24hr"
+              @click:minute="
+                $refs.saturdayMenuStart.save(saturdayPayload.start)
+              "
+            ></v-time-picker>
+          </v-menu>
         </div>
-        <div v-if="saturday" class="col-md-6">
-          <div class="form-group mb-3">
-            <label class="fw-medium opacity-50 mb-1" for="">End</label>
-            <vue-timepicker
+      </div>
+      <div v-if="saturday" class="col-md-6">
+        <div class="form-group mb-3">
+          <label class="fw-medium opacity-50 mb-1" for="">End</label>
+          <v-menu
+            ref="saturdayMenuEnd"
+            :close-on-content-click="false"
+            :nudge-right="40"
+            :return-value.sync="saturdayPayload.end"
+            transition="scale-transition"
+            offset-y
+            max-width="290px"
+            min-width="290px"
+          >
+            <template v-slot:activator="{ on, attrs }">
+              <v-text-field
+                v-model="saturdayPayload.end"
+                label=""
+                outlined
+                class="rounded-lg mt-2"
+                dense
+                readonly
+                placeholder="Please select"
+                persistent-placeholder
+                v-bind="attrs"
+                v-on="on"
+                :error="isTimeFieldError('Saturday', 'end')"
+                :error-messages="
+                  isTimeFieldError('Saturday', 'end')
+                    ? 'End time must be after start time (cross-midnight not allowed)'
+                    : ''
+                "
+                @input="validateTime(saturdayPayload.end, 'Saturday', 'end')"
+              ></v-text-field>
+            </template>
+            <v-time-picker
               v-model="saturdayPayload.end"
-              format="HH:mm"
-              :minute-interval="1"
-              :input-width="'100%'"
-              :input-height="'40px'"
-              :input-class="'form-control shadow-none'"
-              :placeholder="'Please select end time'"
-              :hide-disabled-items="false"
-              :close-on-complete="true"
-              @change="(time) => validateTime(time, 'Saturday', 'end')"
-            ></vue-timepicker>
-          </div>
+              full-width
+              format="24hr"
+              @click:minute="$refs.saturdayMenuEnd.save(saturdayPayload.end)"
+            ></v-time-picker>
+          </v-menu>
         </div>
       </div>
     </div>
@@ -733,9 +1104,7 @@ export default {
       try {
         // Use Mapbox Geocoding API instead of Google Maps
         const response = await fetch(
-          `https://api.mapbox.com/geocoding/v5/mapbox.places/${encodeURIComponent(
-            postalCode
-          )}.json?access_token=${mapboxAccessToken}&types=postcode&limit=1`
+          `https://api.mapbox.com/geocoding/v5/mapbox.places/${encodeURIComponent(postalCode)}.json?access_token=${mapboxAccessToken}&types=postcode&limit=1`
         );
         const data = await response.json();
 
@@ -754,51 +1123,52 @@ export default {
 
       // Helper function to find address component from Mapbox context
       const getComponent = (types) => {
-        const component = context.find((comp) =>
-          types.some((type) => comp.id.startsWith(type))
+        const component = context.find(comp =>
+          types.some(type => comp.id.startsWith(type))
         );
-        return component ? component.text : "";
+        return component ? component.text : '';
       };
 
       // Set city
-      this.body.city = getComponent(["place", "locality", "district"]);
+      this.body.city = getComponent(['place', 'locality', 'district']);
 
       // Set postal code (in case the API corrected it)
-      this.body.postalCode = getComponent(["postcode"]);
+      this.body.postalCode = getComponent(['postcode']);
 
       // Set country
-      const countryName = getComponent(["country"]);
+      const countryName = getComponent(['country']);
       if (countryName) {
-        const country = this.countries.find(
-          (c) => c.name.toLowerCase() === countryName.toLowerCase()
+        const country = this.countries.find(c =>
+          c.name.toLowerCase() === countryName.toLowerCase()
         );
         if (country) {
           this.body.country = country.code;
 
           // Update provinces list for the selected country
           this.proviances = orderProvinces.filter(
-            (province) => province.country_code === country.code
+            province => province.country_code === country.code
           );
         }
       }
 
       // Set province/state based on country
       if (this.body.country) {
-        const provinceName = getComponent(["region"]);
+        const provinceName = getComponent(['region']);
 
-        if (this.body.country === "CA") {
+        if (this.body.country === 'CA') {
           // For Canada, find by state code (e.g., "ON")
-          const province = this.proviances.find(
-            (p) => p.state_code === provinceName || p.name === provinceName
+          const province = this.proviances.find(p =>
+            p.state_code === provinceName ||
+            p.name === provinceName
           );
           if (province) this.body.province = province.state_code;
         } else {
           // For other countries, use the name
-          const province = this.proviances.find(
-            (p) => p.name === provinceName || p.state_code === provinceName
+          const province = this.proviances.find(p =>
+            p.name === provinceName ||
+            p.state_code === provinceName
           );
-          if (province)
-            this.body.province = province.state_code || province.name;
+          if (province) this.body.province = province.state_code || province.name;
         }
       }
     },
@@ -873,7 +1243,7 @@ export default {
       if (typeof timeString !== "string") {
         throw new Error("Input must be a string");
       }
-
+      
       // Convert local time to UTC
       const utcTimeString = this.convertLocalTimeToUTC(timeString);
       const numericTime = parseInt(utcTimeString.replace(":", ""), 10);
@@ -882,22 +1252,20 @@ export default {
 
     convertLocalTimeToUTC(timeString) {
       if (!timeString) return timeString;
-
+      
       // Create a date object for today with the local time
       const today = new Date();
       const [hours, minutes] = timeString.split(":").map(Number);
-
+      
       // Set the local time
       today.setHours(hours, minutes, 0, 0);
-
+      
       // Convert to UTC
       const utcHours = today.getUTCHours();
       const utcMinutes = today.getUTCMinutes();
-
+      
       // Format as HH:MM
-      return `${utcHours.toString().padStart(2, "0")}:${utcMinutes
-        .toString()
-        .padStart(2, "0")}`;
+      return `${utcHours.toString().padStart(2, '0')}:${utcMinutes.toString().padStart(2, '0')}`;
     },
     submit() {
       // Validate all times before submission
@@ -982,41 +1350,13 @@ export default {
       this.body.postalCode = e.name;
     },
 
-    // Time validation method - Updated to work with vue2-timepicker
-    validateTime(timeData, dayName, field) {
-      if (!timeData) return true;
-
-      let hours, minutes;
-      let formattedTime = "";
-
-      // Handle vue2-timepicker object format
-      if (typeof timeData === "object" && timeData.HH !== undefined) {
-        hours = parseInt(timeData.HH, 10);
-        minutes = parseInt(timeData.mm, 10);
-        formattedTime = `${hours.toString().padStart(2, "0")}:${minutes
-          .toString()
-          .padStart(2, "0")}`;
-        // Update the payload with the formatted string
-        this.updateTimePayload(dayName, field, formattedTime);
-      } else if (typeof timeData === "string") {
-        // Handle string format (HH:mm) - fallback
-        const timeParts = timeData.split(":");
-        hours = parseInt(timeParts[0], 10);
-        minutes = parseInt(timeParts[1], 10);
-        formattedTime = timeData;
-      } else {
-        return false;
-      }
+    // Time validation method
+    validateTime(timeString, dayName, field) {
+      if (!timeString) return true;
+      const [hours, minutes] = timeString.split(":").map(Number);
 
       // Check if time format is valid (hours: 0-23, minutes: 0-59)
-      if (
-        isNaN(hours) ||
-        isNaN(minutes) ||
-        hours < 0 ||
-        hours > 23 ||
-        minutes < 0 ||
-        minutes > 59
-      ) {
+      if (hours < 0 || hours > 23 || minutes < 0 || minutes > 59) {
         const errorKey = `${dayName}_${field}`;
         this.$set(this.timeValidationErrors, errorKey, true);
         this.$root.Notification.error(
@@ -1026,10 +1366,10 @@ export default {
       }
 
       // For end time, check if it's less than start time (cross-midnight not allowed)
-      if (field === "end") {
-        const startTime = this.getTimeInMinutes(dayName, "start");
+      if (field === 'end') {
+        const startTime = this.getTimeInMinutes(dayName, 'start');
         const endTime = hours * 60 + minutes;
-
+        
         if (endTime <= startTime) {
           const errorKey = `${dayName}_${field}`;
           this.$set(this.timeValidationErrors, errorKey, true);
@@ -1040,69 +1380,26 @@ export default {
         }
       }
 
-      // Clear any existing errors
       const errorKey = `${dayName}_${field}`;
       this.$set(this.timeValidationErrors, errorKey, false);
       return true;
     },
 
-    // Helper method to update time payload based on day name
-    updateTimePayload(dayName, field, timeString) {
-      switch (dayName) {
-        case "Sunday":
-          this.sundayPayload[field] = timeString;
-          break;
-        case "Monday":
-          this.mondayPayload[field] = timeString;
-          break;
-        case "Tuesday":
-          this.tuesdayPayload[field] = timeString;
-          break;
-        case "Wednesday":
-          this.wednesdayPayload[field] = timeString;
-          break;
-        case "Thursday":
-          this.thursdayPayload[field] = timeString;
-          break;
-        case "Friday":
-          this.fridayPayload[field] = timeString;
-          break;
-        case "Saturday":
-          this.saturdayPayload[field] = timeString;
-          break;
-      }
-    },
-
     getTimeInMinutes(dayName, field) {
       let payload;
-      switch (dayName) {
-        case "Sunday":
-          payload = this.sundayPayload;
-          break;
-        case "Monday":
-          payload = this.mondayPayload;
-          break;
-        case "Tuesday":
-          payload = this.tuesdayPayload;
-          break;
-        case "Wednesday":
-          payload = this.wednesdayPayload;
-          break;
-        case "Thursday":
-          payload = this.thursdayPayload;
-          break;
-        case "Friday":
-          payload = this.fridayPayload;
-          break;
-        case "Saturday":
-          payload = this.saturdayPayload;
-          break;
-        default:
-          return 0;
+      switch(dayName) {
+        case 'Sunday': payload = this.sundayPayload; break;
+        case 'Monday': payload = this.mondayPayload; break;
+        case 'Tuesday': payload = this.tuesdayPayload; break;
+        case 'Wednesday': payload = this.wednesdayPayload; break;
+        case 'Thursday': payload = this.thursdayPayload; break;
+        case 'Friday': payload = this.fridayPayload; break;
+        case 'Saturday': payload = this.saturdayPayload; break;
+        default: return 0;
       }
-
+      
       if (!payload[field]) return 0;
-      const [hours, minutes] = payload[field].split(":").map(Number);
+      const [hours, minutes] = payload[field].split(':').map(Number);
       return hours * 60 + minutes;
     },
 
