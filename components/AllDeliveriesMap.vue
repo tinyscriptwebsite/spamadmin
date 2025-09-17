@@ -1279,6 +1279,14 @@ export default {
 
         if (!this.drivers.length) return;
 
+        // Skip expensive operations if data hasn't changed significantly
+        const hasSignificantChanges = this.detectSignificantChanges();
+
+        if (!hasSignificantChanges) {
+          console.log("No significant changes detected, skipping update.");
+          return;
+        }
+
         const currentDate = new Date().getDate();
 
         if (new Date(this.date.end).getDate() === currentDate) {
@@ -1288,6 +1296,93 @@ export default {
       catch (error) {
         console.error("Error updating map:", error);
       }
+    },
+    // 🚀 ENHANCED: Detect significant changes including driver status, blink, and location
+    detectSignificantChanges() {
+      if (!this.drivers || this.drivers.length === 0) return true;
+
+      // Check for any important changes in driver data
+      const hasImportantChanges = this.drivers.some((driver) => {
+        const existingMarker = this.markers.get(driver.driver._id);
+        if (!existingMarker) return true; // New driver
+
+        const existingDriver = existingMarker.driver;
+        if (!existingDriver) return true; // No existing driver data
+
+        // 1. Check location changes (more than 5 meters for better responsiveness)
+        const currentPos = existingMarker.marker?.getLngLat();
+        if (currentPos) {
+          const newLat = driver.driver.lat;
+          const newLng = driver.driver.lng;
+
+          const distance = this.calculateDistance(currentPos, {
+            lat: newLat,
+            lng: newLng,
+          });
+          if (distance > 5) {
+            // Reduced threshold for better responsiveness
+            return true;
+          }
+        }
+
+        // 2. Check blink status changes
+        const oldBlink = existingDriver.isBlink;
+        const newBlink = driver.driver.isBlink;
+        if (oldBlink !== newBlink) {
+          return true;
+        }
+
+        // 3. Check online/offline status changes
+        const oldOnline = existingDriver.isOnline;
+        const newOnline = driver.driver.isOnline;
+        if (oldOnline !== newOnline) {
+          return true;
+        }
+
+        // 4. Check bearing changes (driver direction)
+        const oldBearing = existingDriver.bearing;
+        const newBearing = driver.driver.bearing;
+        if (oldBearing !== newBearing) {
+          return true;
+        }
+
+        // 5. Check order status changes
+        const oldOrderStatus = existingDriver.activeDriverOrder?.status;
+        const newOrderStatus = driver.order?.status;
+        if (oldOrderStatus !== newOrderStatus) {
+          return true;
+        }
+
+        // 6. Check remaining minutes for urgent updates
+        const oldRemainingMinutes =
+          existingDriver.activeDriverOrder?.remainingMinutes;
+        const newRemainingMinutes = driver.order?.remainingMinutes;
+        if (oldRemainingMinutes !== newRemainingMinutes) {
+          // If remaining minutes is less than 10, always update
+          if (newRemainingMinutes < 10) {
+            return true;
+          }
+          // For other changes, check if difference is significant
+          if (Math.abs(oldRemainingMinutes - newRemainingMinutes) > 2) {
+            return true;
+          }
+        }
+
+        // 7. Check if driver has a new order assigned
+        const oldOrderId = existingDriver.activeDriverOrder?.orderId;
+        const newOrderId = driver.order?.orderId;
+        if (oldOrderId !== newOrderId) {
+          return true;
+        }
+
+        return false; // No significant changes detected
+      });
+
+      if (hasImportantChanges) {
+      } else {
+      }
+
+      return hasImportantChanges;
     },
     // 🚀 NEW: Batch process drivers for better performance
     async batchProcessDrivers(drivers) {

@@ -770,6 +770,7 @@ export default {
     afterUpdateT(e) {
       this.client.city = e.city;
       this.client.postalCode = e.postalCode;
+      this.client.location = e.location;
       this.client.country = this.countries.find(
         (country) => country.name === e.country
       )?.code;
