@@ -1483,6 +1483,22 @@ export default {
 
           if (infoWindow) {
             infoWindow.setHTML(infoContent);
+            infoWindow.on("open", () => {
+              const popupEl = infoWindow.getElement();
+              console.log("Popup opened for driver:", popupEl);
+              const viewOrderBtn = popupEl.querySelector(viewOrderId);
+              const viewChatBtn = popupEl.querySelector(viewChatId);
+              if (viewOrderBtn) {
+                viewOrderBtn.addEventListener("click", () => {
+                  this.openOrderDetails(item.order);
+                });
+              }
+              if (viewChatBtn) {
+                viewChatBtn.addEventListener("click", () => {
+                  this.openChatWithDriver(item.driver);
+                });
+              }
+            });
           }
 
           // Only attach popup if it was created successfully
