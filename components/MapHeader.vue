@@ -276,7 +276,6 @@ export default {
         this.$emit("update", null);
       } else {
         this.selectedStatus = status;
-        this.$emit("refresh-data", status);
         this.openDialogWithFilteredData(status);
       }
     },

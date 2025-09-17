@@ -58,7 +58,7 @@ LazyHydrate
 
       <EventCompiler v-if="socketIsConnected" @update="handleSocketEvent" />
       <!-- MAP -->
-      <all-deliveries-map-v1-mapbox
+      <all-deliveries-map
         :socketEvent="socketEventTimestamp"
         :client="client"
         :id="id"

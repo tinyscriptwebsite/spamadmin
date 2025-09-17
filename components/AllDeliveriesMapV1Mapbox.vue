@@ -5282,9 +5282,6 @@ export default {
       // Add a small delay to ensure all markers are properly rendered
       await new Promise((resolve) => setTimeout(resolve, 500));
 
-      console.log('zoomToFilteredResults called with filters:', this.activeFilters);
-      console.log('Total markers available:', this.markers.size);
-
       // If no filters are active, reset to default view
       if (!this.hasActiveFilters()) {
         // Only reset to default view if we have data loaded
@@ -5337,8 +5334,6 @@ export default {
           markerCount++;
         }
       });
-
-      console.log(`Bounds calculation: ${markerCount} markers with valid positions, hasValidData: ${hasValidData}`);
 
       // If we have valid data (orders and/or drivers), zoom to them
       if (hasValidData && !bounds.isEmpty()) {

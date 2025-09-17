@@ -692,7 +692,7 @@ export class CustomMarkerMapbox {
     pinDiv.style.position = "absolute";
     pinDiv.style.left = "50%";
     pinDiv.style.top = "5rem";
-    pinDiv.style.zIndex = "1";
+    pinDiv.style.zIndex = "0";
     pinDiv.style.transform = "translate(-50%, -100%)";
 
     this.totalspan.style.display = "flex";

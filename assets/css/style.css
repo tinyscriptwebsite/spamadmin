@@ -3585,7 +3585,7 @@ th .v-data-table-header__icon {
 
 .circular-label-cluster {
   position: absolute;
-  transform: translate(-50%, -55%);
+  transform: translate(-50%, -50%);
   width: 120px;
   height: 120px;
   border-radius: 50%;
@@ -3616,14 +3616,14 @@ th .v-data-table-header__icon {
   padding: 0.5rem !important;
 }
 
-.v-navigation-drawer{
+.v-navigation-drawer {
   z-index: 100 !important;
 }
 
-.v-dialog{
+.v-dialog {
   z-index: 101 !important;
 }
 
-.map-popup{
+.map-popup {
   z-index: 5 !important;
 }
