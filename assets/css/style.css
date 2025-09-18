@@ -3627,3 +3627,23 @@ th .v-data-table-header__icon {
 .map-popup {
   z-index: 5 !important;
 }
+
+/* Simple smooth blinking animation for info windows with less than 7 minutes remaining */
+@keyframes blink {
+  0% {
+    opacity: 1 !important;
+  }
+
+  50% {
+    opacity: 0 !important;
+  }
+
+  100% {
+    opacity: 1 !important;
+  }
+}
+
+.blinking-info-window {
+  animation: blink 1.5s ease-in-out infinite;
+  /* Ensure the entire infowindow including background blinks together */
+}

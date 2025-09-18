@@ -697,30 +697,6 @@ export default {
   justify-content: center !important;
 }
 
-/* Blinking animation for urgent orders */
-@keyframes blink {
-  0% {
-    background-color: #27ca0f !important;
-    box-shadow: none;
-  }
-  25% {
-    background-color: #3b1f8a !important;
-    box-shadow: 0 0 10px rgb(196, 196, 196);
-  }
-  50% {
-    background-color: #441b1b !important;
-    box-shadow: 0 0 10px rgb(93, 93, 93);
-  }
-  75% {
-    background-color: #3b1f8a !important;
-    box-shadow: 0 0 10px rgb(161, 161, 161);
-  }
-  100% {
-    background-color: #27ca0f !important;
-    box-shadow: none;
-  }
-}
-
 /* Ensure the animation works with Vuetify data table */
 .v-data-table tbody tr.blink-row {
   animation: blink 1s infinite !important;
@@ -739,7 +715,6 @@ export default {
 .v-data-table tbody tr.blink-row:hover th {
   animation: none !important;
   background-color: rgba(128, 128, 128, 0.2) !important;
-  box-shadow: 0 0 15px rgba(128, 128, 128, 0.4) !important;
 }
 
 /* Force the animation to work */
@@ -754,6 +729,5 @@ export default {
 
 .blink-row:hover {
   animation: none !important;
-  box-shadow: 0 0 15px rgba(255, 193, 7, 0.4) !important;
 }
 </style>

@@ -1283,7 +1283,6 @@ export default {
         const hasSignificantChanges = this.detectSignificantChanges();
 
         if (!hasSignificantChanges) {
-          console.log("No significant changes detected, skipping update.");
           return;
         }
 
@@ -1403,7 +1402,7 @@ export default {
     // 🚀 NEW: Process a batch of drivers
     async processDriverBatch(driverBatch) {
 
-      await driverBatch.forEach((item) => {
+      driverBatch.forEach((item) => {
         // Skip if driver has no valid coordinates
         if (!item.driver.lat || !item.driver.lng) {
           console.warn("Driver missing coordinates:", item.driver._id);
@@ -1479,25 +1478,49 @@ export default {
             maxWidth: "350px",
           });
 
-          // Set the HTML content after creation
 
           if (infoWindow) {
             infoWindow.setHTML(infoContent);
+            // Set the HTML content after creation
             infoWindow.on("open", () => {
               const popupEl = infoWindow.getElement();
-              console.log("Popup opened for driver:", popupEl);
-              const viewOrderBtn = popupEl.querySelector(viewOrderId);
-              const viewChatBtn = popupEl.querySelector(viewChatId);
+              const viewOrderBtn = popupEl.querySelector(`#${viewOrderId}`);
+              const viewChatBtn = popupEl.querySelector(`#${viewChatId}`);
+              const closeInfoBtn = popupEl.querySelector(`#${uniqueId}`);
               if (viewOrderBtn) {
-                viewOrderBtn.addEventListener("click", () => {
-                  this.openOrderDetails(item.order);
+                viewOrderBtn.addEventListener("click", (e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  const payload = {
+                    driverChatId: item.driver._id,
+                    orderId: item?.order?._id,
+                    orderNumber: item?.order?.orderId,
+                    lastTotalMinutes:
+                      this.lastTotalMinutesMap[item?.order?.orderId] || 0,
+                  };
+                  this.$emit("openOrder", payload);
                 });
               }
               if (viewChatBtn) {
-                viewChatBtn.addEventListener("click", () => {
-                  this.openChatWithDriver(item.driver);
+                viewChatBtn.addEventListener("click", (e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  this.$emit("openChat", item?.order?._id);
                 });
               }
+              if (closeInfoBtn) {
+                // Only add listener if NOT (in progress && remainingMinutes > 6)
+                const isInProgress = item.order?.status?.includes("PROGRESS");
+                const hasLessThan7Min = item.order?.remainingMinutes < 7;
+                if (!(isInProgress && hasLessThan7Min)) {
+                  closeInfoBtn.addEventListener("click", (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    infoWindow.remove();
+                  });
+                }
+              }
+
             });
           }
 
@@ -2413,11 +2436,11 @@ export default {
               ${driver?.isOnline ? "Online" : "Offline"}
             </span>
             <p class="map-pop-text-1">${driver?.fullName}</p>
-        <button id="${uniqueId}"
+        ${order && order?.status?.includes("PROGRESS") && order.remainingMinutes < 7 ? "" : `<button id="${uniqueId}"
   style="
     position: absolute;
-    top: 8px;
-    right: 8px;
+    top: -10px !important;
+    right: -10px !important;
     width: 24px;
     height: 24px;
     background: #ffffff;
@@ -2434,7 +2457,7 @@ export default {
     justify-content: center;
     color: #666;
     transition: all 0.1s ease;
-  ">×</button>
+  ">×</button>`}
           </div>
         </div>`;
 
