@@ -611,9 +611,7 @@ export default {
         await this.setupMapSources();
         this.setupMapClickEvents();
         this.receivePoints = true;
-        this.interval = setInterval(() => {
-          this.updateMap()
-        }, this.refreshIntervalMs)
+        this.startAutoRefresh()
       });
       this.map.on("error", (e) => {
         console.error("Mapbox error:", e);
@@ -642,6 +640,21 @@ export default {
       });
     },
 
+    startAutoRefresh() {
+      if (!this.interval) {
+        this.interval = setInterval(() => {
+          this.updateMap();
+        }, this.refreshIntervalMs);
+      }
+    },
+
+    // Stop refreshing
+    stopAutoRefresh() {
+      if (this.interval) {
+        clearInterval(this.interval);
+        this.interval = null;
+      }
+    },
     // Setup map sources
     async setupMapSources() {
       // Ensure style is loaded before adding sources/layers
@@ -1290,6 +1303,11 @@ export default {
         const currentDate = new Date().getDate();
 
         if (new Date(this.date.end).getDate() === currentDate) {
+          if (this.orderId || this.client || this.postalCode || this.city) {
+            this.drivers = this.drivers.filter(item => {
+              return this.orders.some(order => order.driver && order.driver._id === item.driver._id);
+            });
+          }
           await this.batchProcessDrivers(this.drivers);
         }
       }
@@ -1518,16 +1536,11 @@ export default {
           item.order.remainingMinutes !== undefined &&
           item.order.remainingMinutes !== null &&
           item.order.remainingMinutes < 7) {
-
-          console.log("⏰ Auto-opening popup for:", item.driver.fullName,
-            "- Remaining minutes:", item.order.remainingMinutes);
-
           // Use setTimeout to ensure the marker is fully added to the map first
           setTimeout(() => {
             if (markerInfo && markerInfo.marker && markerInfo.infoWindow) {
               try {
                 markerInfo.marker.togglePopup();
-                console.log("✅ Popup auto-opened for:", item.driver.fullName);
               } catch (error) {
                 console.error("❌ Error auto-opening popup:", error);
               }
