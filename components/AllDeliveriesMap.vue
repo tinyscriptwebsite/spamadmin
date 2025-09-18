@@ -297,6 +297,7 @@ export default {
       return;
     }
     this.loadMapbox();
+    this.setupGlobalEventDelegation();
   },
   beforeDestroy() {
     // Clear all routes from the map
@@ -1427,13 +1428,12 @@ export default {
           marker.setLngLat([newPosition.lng, newPosition.lat]);
           const icon = iconSelector(item.order?.status, item.driver.bearing);
           marker.getElement().innerHTML = icon;
-          markerInfo.infoWindow.setHTML(infoContent);
+          markerInfo.infoWindow.setHTML(enhancedInfoContent);
           // Re-attach the popup to the marker to ensure it works
           marker.setPopup(markerInfo.infoWindow);
 
           markerInfo.isOnline = item.driver.isOnline;
           markerInfo.driver = item.driver; // Update driver data
-
           // Clear any existing animation
           this.clearMarkerAnimation(markerInfo);
 
@@ -1481,51 +1481,7 @@ export default {
 
           if (infoWindow) {
             infoWindow.setHTML(infoContent);
-            // Set the HTML content after creation
-            infoWindow.on("open", () => {
-              const popupEl = infoWindow.getElement();
-              const viewOrderBtn = popupEl.querySelector(`#${viewOrderId}`);
-              const viewChatBtn = popupEl.querySelector(`#${viewChatId}`);
-              const closeInfoBtn = popupEl.querySelector(`#${uniqueId}`);
-              if (viewOrderBtn) {
-                viewOrderBtn.addEventListener("click", (e) => {
-                  e.preventDefault();
-                  e.stopPropagation();
-                  const payload = {
-                    driverChatId: item.driver._id,
-                    orderId: item?.order?._id,
-                    orderNumber: item?.order?.orderId,
-                    lastTotalMinutes:
-                      this.lastTotalMinutesMap[item?.order?.orderId] || 0,
-                  };
-                  this.$emit("openOrder", payload);
-                });
-              }
-              if (viewChatBtn) {
-                viewChatBtn.addEventListener("click", (e) => {
-                  e.preventDefault();
-                  e.stopPropagation();
-                  this.$emit("openChat", item?.order?._id);
-                });
-              }
-              if (closeInfoBtn) {
-                // Only add listener if NOT (in progress && remainingMinutes > 6)
-                const isInProgress = item.order?.status?.includes("PROGRESS");
-                const hasLessThan7Min = item.order?.remainingMinutes < 7;
-                if (!(isInProgress && hasLessThan7Min)) {
-                  closeInfoBtn.addEventListener("click", (e) => {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    infoWindow.remove();
-                  });
-                }
-              }
-
-            });
-          }
-
-          // Only attach popup if it was created successfully
-          if (infoWindow) {
+            // ✅ rebind listeners every update
             marker.setPopup(infoWindow);
           }
 
@@ -1596,6 +1552,75 @@ export default {
         this.isInitialLoad = false;
         this.toggleOnlineMarkers(true)
       }
+    },
+
+
+    // Setup global event delegation (call this once in mounted())
+    setupGlobalEventDelegation() {
+      // Listen for clicks on the map container
+      this.mapContainer = this.map.getContainer();
+
+      this.mapContainer.addEventListener('click', (e) => {
+        // Use event delegation with a helper function to find the target element
+        const findTargetElement = (element, className) => {
+          while (element && !element.classList.contains(className)) {
+            element = element.parentElement;
+            if (!element || element === this.mapContainer) return null;
+          }
+          return element;
+        };
+
+        // Check if click is on or inside a view order button
+        const viewOrderBtn = findTargetElement(e.target, 'view-order-btn');
+        if (viewOrderBtn) {
+          e.preventDefault();
+          e.stopPropagation();
+
+          const driverId = viewOrderBtn.dataset.driverId;
+          const orderId = viewOrderBtn.dataset.orderId;
+
+          // Find the marker info for this driver
+          const markerInfo = this.markers.get(driverId);
+          if (markerInfo) {
+            const payload = {
+              driverChatId: driverId,
+              orderId: orderId,
+              orderNumber: markerInfo.driver.order?.orderId,
+              lastTotalMinutes: this.lastTotalMinutesMap[orderId] || 0,
+            };
+            this.$emit("openOrder", payload);
+          }
+        }
+
+        // Check if click is on or inside a view chat button
+        const viewChatBtn = findTargetElement(e.target, 'view-chat-btn');
+        if (viewChatBtn) {
+          e.preventDefault();
+          e.stopPropagation();
+
+          const orderId = viewChatBtn.dataset.orderId;
+          this.$emit("openChat", orderId);
+        }
+
+        // Check if click is on or inside a close popup button
+        const closePopupBtn = findTargetElement(e.target, 'close-popup-btn');
+        if (closePopupBtn) {
+          e.preventDefault();
+          e.stopPropagation();
+
+          const driverId = closePopupBtn.dataset.driverId;
+          const markerInfo = this.markers.get(driverId);
+
+          if (markerInfo) {
+            const isInProgress = markerInfo.driver.order?.status?.includes("PROGRESS");
+            const hasLessThan7Min = markerInfo.driver.order?.remainingMinutes < 7;
+
+            if (!(isInProgress && hasLessThan7Min)) {
+              markerInfo.infoWindow.remove();
+            }
+          }
+        }
+      });
     },
     startSmoothBlinking(markerInfo) {
       // Clear any existing animation first
@@ -2436,7 +2461,7 @@ export default {
               ${driver?.isOnline ? "Online" : "Offline"}
             </span>
             <p class="map-pop-text-1">${driver?.fullName}</p>
-        ${order && order?.status?.includes("PROGRESS") && order.remainingMinutes < 7 ? "" : `<button id="${uniqueId}"
+        ${order && order?.status?.includes("PROGRESS") && order.remainingMinutes < 7 ? "" : `<button id="${uniqueId}" class="close-popup-btn" data-driver-id="${driver._id}"
   style="
     position: absolute;
     top: -10px !important;
@@ -2463,12 +2488,12 @@ export default {
 
       infoContent += `
         <div class="map-pop-header-right">
-          <a class="map-pop-link-1" id="${viewOrderId}" title="View Order Details">
-            <i class="fa-solid fa-up-right-from-square"></i>
+          <a class="map-pop-link-1" title="View Order Details">
+            <i class="fa-solid fa-up-right-from-square view-order-btn" id="${viewOrderId}" data-driver-id="${driver._id}" data-order-id="${order?._id || ''}"></i>
           </a>
           ${order
-          ? `<a class="text-link-2" title="Chat with Driver" id="${viewChatId}">
-            <img src="/images/chat-icon.png" width="18" height="18" alt="Chat" class="object-fit-cover w-100 h-100">
+          ? `<a class="text-link-2" title="Chat with Driver"">
+            <img id="${viewChatId}" src="/images/chat-icon.png" width="18" height="18" alt="Chat" class="view-chat-btn" data-order-id="${order?._id || ''}">
           </a>`
           : ""
         }
