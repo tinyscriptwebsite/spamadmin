@@ -1428,7 +1428,7 @@ export default {
           marker.setLngLat([newPosition.lng, newPosition.lat]);
           const icon = iconSelector(item.order?.status, item.driver.bearing);
           marker.getElement().innerHTML = icon;
-          markerInfo.infoWindow.setHTML(enhancedInfoContent);
+          markerInfo.infoWindow.setHTML(infoContent);
           // Re-attach the popup to the marker to ensure it works
           marker.setPopup(markerInfo.infoWindow);
 
@@ -1511,6 +1511,29 @@ export default {
           // Store in the map
           this.markers.set(item.driver._id, markerInfo);
         }
+        // Check if order is in progress and has less than 7 minutes remaining
+        // Auto-open the popup if conditions are met
+        if (item.order &&
+          item.order.status?.includes("PROGRESS") &&
+          item.order.remainingMinutes !== undefined &&
+          item.order.remainingMinutes !== null &&
+          item.order.remainingMinutes < 7) {
+
+          console.log("⏰ Auto-opening popup for:", item.driver.fullName,
+            "- Remaining minutes:", item.order.remainingMinutes);
+
+          // Use setTimeout to ensure the marker is fully added to the map first
+          setTimeout(() => {
+            if (markerInfo && markerInfo.marker && markerInfo.infoWindow) {
+              try {
+                markerInfo.marker.togglePopup();
+                console.log("✅ Popup auto-opened for:", item.driver.fullName);
+              } catch (error) {
+                console.error("❌ Error auto-opening popup:", error);
+              }
+            }
+          }, 100);
+        }
         // Control initial visibility based on online/offline status and current settings
         if (markerInfo.isOnline) {
           // Online drivers should be visible if showOnlineMarkers is true
@@ -1553,8 +1576,6 @@ export default {
         this.toggleOnlineMarkers(true)
       }
     },
-
-
     // Setup global event delegation (call this once in mounted())
     setupGlobalEventDelegation() {
       // Listen for clicks on the map container

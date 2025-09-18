@@ -832,6 +832,12 @@ div.dt-container .dt-paging .dt-paging-button.disabled {
   display: flex;
   flex-wrap: wrap;
 }
+.di-card-1 {
+  flex-direction: column;
+  padding: 1rem;
+  border-radius: 8px;
+  /* box-shadow: 0 0 8px rgba(0, 0, 0, 0.1); */
+}
 .di-card-1-left {
   flex-basis: 55%;
   max-width: 55%;
@@ -874,11 +880,10 @@ div.dt-container .dt-paging .dt-paging-button.disabled {
   padding: 10px 14px;
   border-radius: 8px;
   background: #f44336;
-  border: none;
+  border: solid 1px #f44336;
   font-size: 14px;
   font-weight: 600;
   color: #fff;
-  border: solid 1px #f44336;
   transition: all 0.3s;
   text-decoration: none;
 }
@@ -891,11 +896,10 @@ div.dt-container .dt-paging .dt-paging-button.disabled {
   padding: 10px 14px;
   border-radius: 8px;
   background: #00b159;
-  border: none;
+  border: solid 1px #00b159;
   font-size: 14px;
   font-weight: 600;
   color: #fff;
-  border: solid 1px #00b159;
   transition: all 0.3s;
   text-decoration: none;
 }
@@ -908,11 +912,10 @@ div.dt-container .dt-paging .dt-paging-button.disabled {
   padding: 10px 14px;
   border-radius: 8px;
   background: #0066ff;
-  border: none;
+  border: solid 1px #0066ff;
   font-size: 14px;
   font-weight: 600;
   color: #fff;
-  border: solid 1px #0066ff;
   transition: all 0.3s;
   text-decoration: none;
 }
@@ -2142,11 +2145,6 @@ div.dt-container .dt-paging .dt-paging-button.disabled {
   flex-basis: calc(100% - 24px - 24px - 24px);
   max-width: calc(100% - 24px - 24px - 24px);
   flex-grow: 0;
-}
-.input-group.ado-package-item-input-group {
-  flex-basis: calc(100% - 24px - 24px - 24px);
-  max-width: calc(100% - 24px - 24px - 24px);
-  flex-grow: 0;
   /* border-radius: 8px; */
   overflow: hidden;
   /* border: 1px solid #D9D9D9; */
@@ -2279,6 +2277,7 @@ div.dt-container .dt-paging .dt-paging-button.disabled {
 }
 .cursor-pointer {
   cursor: pointer !important;
+  transition: all 0.2s ease;
 }
 .text-1 {
   font-size: 14px;
@@ -2723,19 +2722,6 @@ div.dt-container .dt-paging .dt-paging-button.disabled {
   color: #fff;
   border: none;
 }
-.remove-btn-1 {
-  display: flex;
-  width: 18px;
-  height: 18px;
-  justify-content: center;
-  align-items: center;
-  font-size: 14px;
-  border-radius: 100%;
-  background-color: #f44336;
-  text-align: center;
-  color: #fff;
-  border: none;
-}
 .map-card-remover-1 {
   position: absolute;
   top: 10px;
@@ -2801,6 +2787,7 @@ div.dt-container .dt-paging .dt-paging-button.disabled {
   align-items: center;
   position: relative;
   border-bottom: 1px solid #e5e7eb;
+  padding: 5px 16px;
 }
 .support-chat-popup-footer {
   background: #f9fafb;
@@ -2811,9 +2798,6 @@ div.dt-container .dt-paging .dt-paging-button.disabled {
   align-items: center;
   position: relative;
   border-bottom: 1px solid #e5e7eb;
-}
-.support-chat-popup-header {
-  padding: 5px 16px;
 }
 .support-chat-popup-body {
   background: #efeae2;
@@ -2984,18 +2968,18 @@ div.dt-container .dt-paging .dt-paging-button.disabled {
   display: inline-flex;
   align-items: center;
   position: relative;
+  padding: 5px 16px;
 }
 .messages-chat-popup-footer {
   background: #f9fafb;
   flex-basis: 64px;
   max-height: 125px;
   flex-grow: 1;
-  display: inline-flex;
-  align-items: center;
+  display: flex;
+  align-items: flex-end;
   position: relative;
-}
-.messages-chat-popup-header {
-  padding: 5px 16px;
+  padding: 7px 7px;
+  gap: 0px 5px;
 }
 .messages-chat-popup-body {
   background: #efeae2;
@@ -3046,12 +3030,6 @@ div.dt-container .dt-paging .dt-paging-button.disabled {
   right: 16px;
   color: #3f4753;
   font-size: 20px;
-}
-.messages-chat-popup-footer {
-  display: flex;
-  align-items: flex-end;
-  padding: 7px 7px;
-  gap: 0px 5px;
 }
 .mcpf-btn-1 {
   flex-basis: 50px;
@@ -3419,11 +3397,10 @@ div.dt-container .dt-paging .dt-paging-button.disabled {
   padding: 10px 14px;
   border-radius: 8px;
   background: #ff9800;
-  border: none;
+  border: solid 1px #ff9800;
   font-size: 14px;
   font-weight: 600;
   color: #fff;
-  border: solid 1px #ff9800;
   transition: all 0.3s;
   text-decoration: none;
 }
@@ -3538,15 +3515,6 @@ textarea:disabled {
   margin: 0px;
 }
 
-.di-card-1 {
-  display: flex;
-  flex-direction: column;
-  padding: 1rem;
-  background: #fff;
-  border-radius: 8px;
-  /* box-shadow: 0 0 8px rgba(0, 0, 0, 0.1); */
-}
-
 th .v-data-table-header__sort-badge,
 th .v-data-table-header__icon {
   display: none !important;
@@ -3628,22 +3596,96 @@ th .v-data-table-header__icon {
   z-index: 5 !important;
 }
 
+.blinking-info-window {
+  animation: blink 1s ease-in-out infinite;
+  transition: all 0.3s ease;
+}
+
+.v-data-table tbody tr {
+  cursor: pointer;
+}
+
+.text-decoration {
+  text-decoration: underline !important;
+}
+
+.table-responsive {
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.table-responsive .v-data-table {
+  min-width: 100%;
+}
+
+.v-data-table th,
+.v-data-table td {
+  white-space: nowrap;
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center !important;
+}
+
+.v-data-table th {
+  text-align: center !important;
+  justify-content: center !important;
+}
+
+.v-data-table td {
+  text-align: center !important;
+  justify-content: center !important;
+}
+
+/* Ensure the animation works with Vuetify data table */
+.v-data-table tbody tr.blink-row {
+  animation: blink 1s infinite !important;
+}
+
+.v-data-table tbody tr.blink-row td,
+.v-data-table tbody tr.blink-row th {
+  animation: blink 1s infinite !important;
+  background-color: transparent !important;
+  background: transparent !important;
+}
+
+/* More specific selectors to override Vuetify */
+.v-data-table tbody tr.blink-row:hover,
+.v-data-table tbody tr.blink-row:hover td,
+.v-data-table tbody tr.blink-row:hover th {
+  animation: none !important;
+  background-color: rgba(128, 128, 128, 0.2) !important;
+}
+
+/* Force the animation to work */
+.blink-row {
+  animation: blink 1s infinite !important;
+}
+
+/* Additional specificity to override Vuetify */
+.v-data-table .v-data-table__wrapper table tbody tr.blink-row {
+  animation: blink 1s infinite !important;
+}
+
+.blink-active {
+  animation: blink 1s ease-in-out infinite;
+}
+
 /* Simple smooth blinking animation for info windows with less than 7 minutes remaining */
 @keyframes blink {
   0% {
-    opacity: 1 !important;
+    opacity: 1;
   }
 
   50% {
-    opacity: 0 !important;
+    opacity: 0.1;
   }
 
   100% {
-    opacity: 1 !important;
+    opacity: 1;
   }
 }
 
-.blinking-info-window {
-  animation: blink 1.5s ease-in-out infinite;
-  /* Ensure the entire infowindow including background blinks together */
+.blink-row:hover {
+  animation: none !important;
 }
