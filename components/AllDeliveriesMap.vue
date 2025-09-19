@@ -47,91 +47,101 @@
             <v-icon>{{ mdiClose }}</v-icon>
           </v-btn>
         </div>
-        <v-simple-table dense class="p-0">
-          <thead>
-            <tr>
-              <th class="text-center font-weight-bold text-no-wrap">
-                Order Seq
-              </th>
-              <th class="text-center font-weight-bold">Order</th>
-              <th class="text-center font-weight-bold text-no-wrap">
-                Delivery Time
-              </th>
-              <th class="text-center font-weight-bold">Driver</th>
-              <th class="text-center font-weight-bold">Duration</th>
-              <th class="text-center font-weight-bold">ETA</th>
-              <th class="text-center font-weight-bold">Late by</th>
-              <th class="text-center font-weight-bold">Destination</th>
-              <th class="text-center font-weight-bold">Status</th>
-              <th class="text-center font-weight-bold">Details</th>
-              <th class="text-center font-weight-bold">View Route</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr v-for="item in dialogData" :key="item._id" class="text-center">
-              <td class="fw-medium">
-                {{ item.orderSequence }}
-              </td>
-              <td>
-                <nuxt-link :to="`/orders/details/${item._id}`"
-                  class="text-black fw-semibold text-decoration-underline">#{{ item.orderId }}</nuxt-link>
-              </td>
-              <td class="fw-medium text-no-wrap">
-                {{ calculateDeliveryTime(item) || "-" }}
-              </td>
-              <td class="fw-medium text-no-wrap">
-                <nuxt-link :to="`/staffs/drivers/details/${item.driver._id}`"
-                  class="text-black fw-semibold text-decoration-underline">{{ item.driver.fullName }}</nuxt-link>
-              </td>
-              <td class="fw-medium text-no-wrap">{{ item.ETAValue }}</td>
-              <td class="fw-medium text-no-wrap">
-                {{ formatTime(item.expectedDeliveryTime) }}
-              </td>
-              <td class="fw-medium text-no-wrap" v-if="isDelayed(item)">
-                {{ formatDelay(item, orders) }}
-              </td>
-              <td class="fw-medium text-no-wrap" v-else>-</td>
-              <td class="fw-medium text-no-wrap">{{ item.destination }}</td>
-              <td class="!w-fit">
-                <span v-if="item.status !== 'RESCHEDULE_REQUEST'" :class="{
-                  'badge badge-red-1': item.status?.includes('CANCELLED'),
-                  'badge badge-purple-1':
-                    item.status?.includes('RESCHEDULE_REQUEST'),
-                  'badge badge-yellow-1': item.status?.includes('PROGRESS'),
-                  'badge badge-green-1': item.status?.includes('DELIVERED'),
-                  'badge badge-blue-1': item.status?.includes('PENDING'),
-                  'badge badge-cyan-1': item.status?.includes('RESCHEDULED'),
-                }">
-                  {{ item.status?.replaceAll("_", " ") }}</span>
-                <v-tooltip v-if="item.status === 'RESCHEDULE_REQUEST'" top>
-                  <template v-slot:activator="{ on, attrs }">
-                    <span style="max-width: 100%" v-bind="attrs" v-on="on" :class="{
-                      'badge badge-purple-1':
-                        item.status?.includes('RESCHEDULE_REQUEST'),
-                    }">{{ item?.status?.replaceAll("_", " ") }}
-                    </span>
-                  </template>
-                  <span class="d-inline-block text-truncate">
-                    {{ item?.rescheduleReason }}
-                  </span>
-                </v-tooltip>
-              </td>
-              <td class="pa-1">
-                <v-btn icon style="cursor: pointer" v-if="item.status !== 'RESCHEDULE_REQUEST'"
-                  @click="showOrderInfo(item)">
-                  <i class="fa-solid fa-up-right-from-square"></i>
-                </v-btn>
-                <nuxt-link v-else to="/orders/rescheduling-requests" class="text-black" style="cursor: pointer"><i
-                    class="fa-solid fa-up-right-from-square"></i></nuxt-link>
-              </td>
-              <td class="fw-medium text-no-wrap">
-                <v-btn v-if="!item._isShowingRoute" small @click="showRouteOnMap(item)" color="primary">View
-                  Route</v-btn>
-                <v-btn v-else small @click="removeRouteFromMap(item)" color="error">Clear Route</v-btn>
-              </td>
-            </tr>
-          </tbody>
-        </v-simple-table>
+        <v-list>
+          <v-simple-table>
+            <template v-slot:default>
+              <thead>
+                <tr>
+                  <th class="text-center font-weight-bold">Order</th>
+                  <th class="text-center font-weight-bold">Driver</th>
+                  <th class="text-center font-weight-bold">Stop</th>
+                  <th class="text-center font-weight-bold">Destination</th>
+                  <th class="text-center font-weight-bold">ETA</th>
+                  <th class="text-center font-weight-bold">Delay</th>
+                  <th class="text-center font-weight-bold">Status</th>
+                  <th class="text-center font-weight-bold">Trip Time</th>
+                  <th class="text-center font-weight-bold">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="item in dialogData" :key="item._id" class="text-center">
+                  <td class="fw-medium">
+                    <nuxt-link :to="`/orders/details/${item._id}`"
+                      class="text-black fw-semibold text-decoration-underline">#{{ item.orderId }}</nuxt-link>
+                  </td>
+                  <td class="fw-medium text-no-wrap">
+                    <nuxt-link :to="`/staffs/drivers/details/${item?.driver?._id}`">
+                      {{ item?.driver?.fullName }}
+                    </nuxt-link>
+                  </td>
+                  <td class="fw-medium text-no-wrap">{{ item.orderSequence }}</td>
+                  <td class="fw-medium text-no-wrap">
+                    <v-tooltip top>
+                      <template v-slot:activator="{ on, attrs }">
+                        <span v-bind="attrs" v-on="on">
+                          {{ item?.address?.length > 20 ? item.address.slice(0, 20) + '...' : item?.address }}
+                        </span>
+                      </template>
+                      {{ item?.address }}
+                    </v-tooltip>
+                  </td>
+                  <td class="fw-medium text-no-wrap">
+                    {{ formatTime(item.expectedDeliveryTime, "hh:mm A") }} <br> (in {{ item.remainingMinutes }} min)
+                  </td>
+                  <td class="fw-medium text-no-wrap" v-if="isDelayed(item)">
+                    {{ item.status.includes("PROGRESS") ? "Due in" : "" }} {{ formatDelay(item, orders) }} <br> {{
+                      item.status.includes("DELIVERED") ? "Late" : "" }}
+                  </td>
+                  <td class="fw-medium text-no-wrap" v-else>On Time</td>
+                  <td class="fw-medium text-no-wrap">
+                    <span v-if="item.status !== 'RESCHEDULE_REQUEST'" :class="{
+                      'badge badge-red-1': item.status?.includes('CANCELLED'),
+                      'badge badge-yellow-1':
+                        item.status?.includes('PROGRESS'),
+                      'badge badge-green-1':
+                        item.status?.includes('DELIVERED'),
+                      'badge badge-blue-1': item.status?.includes('PENDING'),
+                      'badge badge-cyan-1':
+                        item.status?.includes('RESCHEDULED'),
+                    }">
+                      {{ item.status?.replaceAll("_", " ") }}</span>
+                    <v-tooltip v-if="item.status === 'RESCHEDULE_REQUEST'" top>
+                      <template v-slot:activator="{ on, attrs }">
+                        <span style="max-width: 100%" v-bind="attrs" v-on="on" :class="{
+                          'badge badge-purple-1':
+                            item.status?.includes('RESCHEDULE_REQUEST'),
+                        }">{{ item?.status?.replaceAll("_", " ") }}
+                        </span>
+                      </template>
+                      <span class="d-inline-block text-truncate">
+                        {{ item?.rescheduleReason }}
+                      </span>
+                    </v-tooltip>
+                  </td>
+                  <td class="fw-medium text-no-wrap">
+                    {{ calculateDeliveryTime(item) || "-" }}
+                  </td>
+                  <td class="fw-medium text-no-wrap">
+                    <v-btn icon style="cursor: pointer" v-if="item.status !== 'RESCHEDULE_REQUEST'"
+                      @click="showOrderInfo(item)">
+                      <i class="fa-solid fa-up-right-from-square"></i>
+                    </v-btn>
+                    <v-btn icon style="cursor: pointer" v-else>
+                      <nuxt-link to="/orders/rescheduling-requests" style="cursor: pointer"><i
+                          class="fa-solid fa-up-right-from-square" style="color: gray"></i></nuxt-link>
+                    </v-btn>
+                    <v-btn icon style="cursor: pointer" @click="viewETA(item)">
+                      <i class=" fa-solid fa-map"></i>
+                    </v-btn>
+                    <v-btn icon style="cursor: pointer">
+                      <i class=" fa-solid fa-phone"></i>
+                    </v-btn>
+                  </td>
+                </tr>
+              </tbody>
+            </template>
+          </v-simple-table>
+        </v-list>
         <!-- Accordion End -->
       </v-card>
     </v-dialog>
