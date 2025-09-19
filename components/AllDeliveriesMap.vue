@@ -22,13 +22,13 @@
           <DialogBox v-model="showDialog" :title="dialogTitle" :data="driverOnlineOfflineList"
             :keys="{ idKey: 'id', firstKey: 'fullName', secondKey: 'phone' }" @select="zoomToDriver" />
           <!-- <search-address-on-map v-if="geocoder" :geocoder="geocoder" @update="afterSearchAddress" /> -->
-          <v-card class="d-flex white align-start justify-center flex-column pa-1 rounded-xl pt-2 mb-1" outlined flat
+          <!-- <v-card class="d-flex white align-start justify-center flex-column pa-1 rounded-xl pt-2 mb-1" outlined flat
             max-width="200">
             <v-checkbox v-model="enableDirections" hide-details class="rounded-xl" background-color="white"
               label="Directions" :on-icon="mdiCheck" :off-icon="mdiCircleOutline" />
             <v-checkbox v-model="enableTrafficLayer" hide-details class="rounded-xl" background-color="white"
               label="Traffic" :on-icon="mdiCheck" :off-icon="mdiCircleOutline" />
-          </v-card>
+          </v-card> -->
         </div>
       </div>
       <OrderInformation v-if="orderInfo !== null && orderInfo?._id && orderInfo?.orderId" :key="orderInfo?._id"
@@ -139,8 +139,8 @@
 
 <script>
 import {
-  mdiCheck,
-  mdiCircleOutline,
+  // mdiCheck,
+  // mdiCircleOutline,
   mdiClose,
   mdiCrosshairsGps,
   mdiPlay,
@@ -229,13 +229,13 @@ export default {
       orderInfo: null,
       mdiPlay,
       mdiStop,
-      mdiCircleOutline,
-      mdiCheck,
+      // mdiCircleOutline,
+      // mdiCheck,
       showOnlineMarkers: true,
       showOfflineMarkers: false,
       receivePoints: false,
-      enableTrafficLayer: false,
-      enableDirections: true,
+      // enableTrafficLayer: false,
+      // enableDirections: true,
       renderMarkerControllers: 1,
       interval: null,
       total: undefined,
@@ -534,9 +534,9 @@ export default {
       immediate: true, // Run immediately when component is created
       deep: false, // Changed from true to false to prevent recursive calls
     },
-    enableDirections(newVal) {
-      this.updateDirectionsOnMap(newVal);
-    },
+    // enableDirections(newVal) {
+    //   this.updateDirectionsOnMap(newVal);
+    // },
     enableTrafficLayer(newVal) {
       if (newVal) {
         if (!this.trafficLayer) {
@@ -2719,7 +2719,7 @@ export default {
           let walkingPolylineStart = null;
           let walkingPolylineEnd = null;
 
-          if (this.enableDirections) {
+          // if (this.enableDirections) {
             const statusColor = getStatusColor(
               driver.activeDriverOrder?.status
             );
@@ -2834,13 +2834,9 @@ export default {
                 layerId: walkingEndLayerId,
               };
             }
-          }
+          // }
 
           let end;
-          let destinationMarkerInfo = this.markers.get(
-            `p_${driver.activeDriverOrder?.destinationLocation.coordinates[1]}_${driver.activeDriverOrder.destinationLocation.coordinates[0]}`
-          );
-
           // Save everything with caching information
           this.directions.set(routeKey, {
             drivingPolyline,
