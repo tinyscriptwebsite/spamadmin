@@ -10,10 +10,11 @@
           :total="total" @update="activeFocus" @open-map="showRouteOnMap" />
         <div class="map-holder-1-info-holder-2">
           <!-- Center Icon Button -->
-          <!-- <v-btn v-if="map" icon class="center-icon-btn grey--text mb-2" @click="centerMapToCurrentView"
-            title="Center map to all car and delivery markers" elevation="2" color="white">
+          <v-btn v-if="map" icon class="center-icon-btn grey--text mb-2" style="background: white; margin-left: .5rem;"
+            @click="centerMapToCurrentView" title="Center map to all car and delivery markers" elevation="2"
+            color="white">
             <v-icon>{{ mdiCrosshairsGps }}</v-icon>
-          </v-btn> -->
+          </v-btn>
 
           <toggle-online-markers v-if="showDriver" :total="onlineTotal || 0" @toggle="toggleOnlineMarkers"
             :key="renderMarkerControllers + 'onm'" />
@@ -2886,6 +2887,40 @@ export default {
       if (point) point.status = status;
       this.markers.set(id, { ...point });
     },
+    centerMapToCurrentView() {
+      let bounds = this.createBounds();
+      let useBounds = false;
+      this.markers.forEach((markerInfo) => {
+        // Show online markers
+        if (markerInfo.isOnline || markerInfo.type === "point") {
+          if (markerInfo.type === "driver") markerInfo.marker.addTo(this.map);
+          const position = this.getMarkerPosition(markerInfo);
+          if (position) {
+            bounds.extend([position.lng, position.lat]);
+            useBounds = true;
+          }
+        }
+      });
+
+      if (useBounds && bounds.isEmpty() === false && bounds._sw && bounds._ne) {
+        // Additional validation to ensure bounds are valid
+        const sw = bounds.getSouthWest();
+        const ne = bounds.getNorthEast();
+        if (
+          sw &&
+          ne &&
+          !isNaN(sw.lat) &&
+          !isNaN(sw.lng) &&
+          !isNaN(ne.lat) &&
+          !isNaN(ne.lng)
+        ) {
+          this.map.fitBounds(bounds, {
+            padding: 100,
+            duration: this.boundsDuration
+          });
+        }
+      }
+    }
   },
 };
 </script>
