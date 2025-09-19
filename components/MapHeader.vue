@@ -4,7 +4,7 @@
       <div class="col-2" v-for="(label, status) in statusMap" :key="status">
         <v-card
           rounded="lg"
-          class="py-1 px-3 d-flex align-center justify-space-between"
+          class="py-1 px-3 d-flex align-center justify-space-between user-select-none"
           flat
           :class="{
             'bg-grey-lighten-3': selectedStatus === status,
@@ -16,7 +16,7 @@
           <p class="title-1">{{ total?.[label.key] || 0 }}</p>
         </v-card>
       </div>
-    </div>
+    </div> 
     <v-dialog v-model="dialog" max-width="1100">
       <v-card>
         <div class="d-flex align-center justify-space-between">
