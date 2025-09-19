@@ -537,38 +537,38 @@ export default {
     // enableDirections(newVal) {
     //   this.updateDirectionsOnMap(newVal);
     // },
-    enableTrafficLayer(newVal) {
-      if (newVal) {
-        if (!this.trafficLayer) {
-          // Add traffic layer using Mapbox
-          this.map.addLayer({
-            id: "traffic-layer",
-            type: "raster",
-            source: {
-              type: "raster",
-              tiles: [
-                "https://api.mapbox.com/styles/v1/mapbox/streets-v11/tiles/{z}/{x}/{y}?access_token=" +
-                mapboxAccessToken,
-              ],
-              tileSize: 256,
-            },
-            paint: {
-              "raster-opacity": 0.7,
-            },
-          });
-          this.trafficLayer = "traffic-layer";
-        }
-      } else if (this.trafficLayer) {
-        // Remove traffic layer
-        if (this.map.getLayer(this.trafficLayer)) {
-          this.map.removeLayer(this.trafficLayer);
-        }
-        if (this.map.getSource(this.trafficLayer)) {
-          this.map.removeSource(this.trafficLayer);
-        }
-        this.trafficLayer = null;
-      }
-    },
+    // enableTrafficLayer(newVal) {
+    //   if (newVal) {
+    //     if (!this.trafficLayer) {
+    //       // Add traffic layer using Mapbox
+    //       this.map.addLayer({
+    //         id: "traffic-layer",
+    //         type: "raster",
+    //         source: {
+    //           type: "raster",
+    //           tiles: [
+    //             "https://api.mapbox.com/styles/v1/mapbox/streets-v11/tiles/{z}/{x}/{y}?access_token=" +
+    //             mapboxAccessToken,
+    //           ],
+    //           tileSize: 256,
+    //         },
+    //         paint: {
+    //           "raster-opacity": 0.7,
+    //         },
+    //       });
+    //       this.trafficLayer = "traffic-layer";
+    //     }
+    //   } else if (this.trafficLayer) {
+    //     // Remove traffic layer
+    //     if (this.map.getLayer(this.trafficLayer)) {
+    //       this.map.removeLayer(this.trafficLayer);
+    //     }
+    //     if (this.map.getSource(this.trafficLayer)) {
+    //       this.map.removeSource(this.trafficLayer);
+    //     }
+    //     this.trafficLayer = null;
+    //   }
+    // },
   },
   methods: {
     // Load Mapbox GL JS

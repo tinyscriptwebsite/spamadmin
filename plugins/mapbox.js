@@ -31,6 +31,7 @@ export default ({ app }, inject) => {
             center: [0, 0],
             zoom: 9,
             projection: 'mercator',
+            attributionControl: false,
             ...options
           };
           return new mapboxgl.Map(defaultOptions);
