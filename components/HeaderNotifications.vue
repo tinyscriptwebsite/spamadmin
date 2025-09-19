@@ -2,7 +2,7 @@
   <div>
     <a class="header-link-1" @click="drawer = true">
       <img src="/images/bell-icon-1.webp" width="20" height="21" alt="🔔" class="d-block mw-100 h-auto" />
-      <span v-if="totalCounter > 0" class="header-noti-counter">{{ totalCounter }}</span>
+      <span v-if="totalCounter > 0" class="header-noti-counter blink-active">{{ totalCounter }}</span>
     </a>
     <v-navigation-drawer v-model="drawer" fixed right width="450" app>
       <div class="text-start pa-4">
@@ -13,15 +13,15 @@
             <a href="javascript:" @click="drawer = false" title="Close"><i class="fas fa-times"></i></a>
           </div>
         </div>
-        
+
         <!-- Tabs for different notification types -->
         <v-tabs v-model="activeTab" background-color="transparent" color="primary" grow>
           <v-tab>General</v-tab>
           <v-tab>Messages</v-tab>
         </v-tabs>
-        
+
         <loading-card v-if="loading" />
-        
+
         <!-- General Notifications Tab -->
         <div v-else-if="activeTab === 0" class="my-5">
           <a v-for="item in items" :key="item._id" :class="{
@@ -60,13 +60,13 @@
           </a>
           <v-divider />
         </div>
-        
+
         <!-- Messages Tab -->
         <div v-else-if="activeTab === 1" class="my-5">
           <div v-if="chatUnreadCounts && Object.keys(chatUnreadCounts).length > 0">
-            <div v-for="(count, chatId) in chatUnreadCounts" :key="chatId" 
-                 class="chat-notification-item d-flex align-center justify-space-between pa-3 mb-2 rounded-lg"
-                 :class="{ 'grey lighten-4': count === 0 }">
+            <div v-for="(count, chatId) in chatUnreadCounts" :key="chatId"
+              class="chat-notification-item d-flex align-center justify-space-between pa-3 mb-2 rounded-lg"
+              :class="{ 'grey lighten-4': count === 0 }">
               <div class="d-flex align-center">
                 <div class="chat-icon mr-3">
                   <i class="fas fa-comments text-primary"></i>
@@ -92,6 +92,10 @@
       </div>
     </v-navigation-drawer>
     <div v-if="drawer" @click="drawer = false" class="backdrop"></div>
+    <order-information v-if="id && orderId" :key="id" :useSingleDrawer="true" :id="id" :text="orderId"
+      @close="clearOrderInfo" :driverId="driverId" @open-chat="OpenExternalChat" />
+
+    <external-chat v-model="showExternalChat" :orderId="currentChatOrderId" :driverName="currentChatDriverName" />
   </div>
 </template>
 
@@ -111,6 +115,12 @@ export default {
       counter: 0,
       selectedType: "",
       activeTab: 0,
+      id: null,
+      orderId: null,
+      driverId: null,
+      showExternalChat: false,
+      currentChatOrderId: "",
+      currentChatDriverName: "",
     };
   },
   computed: {
@@ -118,15 +128,15 @@ export default {
       'getTotalUnreadCount',
       'getChatUnreadCounts'
     ]),
-    
+
     chatUnreadCounts() {
       return this.getChatUnreadCounts;
     },
-    
+
     chatCounter() {
       return this.getTotalUnreadCount;
     },
-    
+
     totalCounter() {
       return this.counter + this.chatCounter;
     }
@@ -140,7 +150,7 @@ export default {
         this.getData();
       });
     }, 3000);
-    
+
     // Request initial unread count when component mounts
     this.requestUnreadCount();
   },
@@ -158,16 +168,25 @@ export default {
   methods: {
     requestUnreadCount() {
       // Request total unread count
-              if (this.$root.socket && this.$root.socket.connected) {
-          this.$root.socket.emit('unread_count');
-        }
+      if (this.$root.socket && this.$root.socket.connected) {
+        this.$root.socket.emit('unread_count');
+      }
     },
-    
+    OpenExternalChat(payload) {
+      this.currentChatOrderId = payload?._id;
+      this.currentChatDriverName = payload?.driverName;
+      this.showExternalChat = true;
+    },
+    clearOrderInfo() {
+      this.id = null;
+      this.orderId = null;
+      this.driverId = null;
+    },
     goToChat(chatId) {
       this.$router.push(`/messages?chat=${chatId}`);
       this.drawer = false;
     },
-    
+
     updateHasReadProperty(item) {
       this.$axios({
         url: `/api/v1/panel-notification/${item._id}`,
@@ -179,7 +198,12 @@ export default {
         .then((response) => {
           this.loading = false;
           if (response.data.status) {
-            this.$router.push(item.metadata?.url);
+            if (!item.metadata?.url.startsWith("/orders")) this.$router.push(item.metadata?.url);
+            else {
+              this.id = item.metadata?._id;
+              this.orderId = item.metadata?.orderId;
+              this.driverId = item.metadata?.driverId;
+            }
             this.drawer = false;
             this.getData();
           } else if (response.data.message) {
