@@ -399,7 +399,7 @@
               </div>
               <div class="accordion cust-acc-1" id="activityAccordion">
                 <div class="accordion-item" v-for="(item, index) in logActivitylist" :key="index">
-                  <div v-if="item.hasActive">
+                  <div class="accordion-header" :id="'pq-acc-head-' + index">
                     <button class="accordion-button shadow-none" :class="{ collapsed: index !== 0 }" type=" button"
                       data-bs-toggle="collapse" :data-bs-target="'#pq-acc-' + index"
                       :aria-expanded="index === 0 ? 'true' : 'false'" :aria-controls="'pq-acc-' + index">
@@ -407,29 +407,29 @@
                         <p class="pq-title-1">{{ moment(item.date).format("DD MMM YYYY") }}</p>
                       </div>
                       <div class="col-6 text-end">
-                        <p class="pq-text-1 pe-4">{{ item.onlineOfflineTime }}</p>
+                        <p class="pq-text-1 pe-4">{{ item.total }}</p>
                       </div>
                     </button>
 
                     <div :id="'pq-acc-' + index" class="accordion-collapse collapse" :class="{ show: index === 0 }">
-                      <div v-for="(session, sIndex) in item.sessions" :key="sIndex" class="border-bottom pb-2 mb-2">
+                      <div v-for="(session, sIndex) in item.periods" :key="sIndex" class="border-bottom pb-2 mb-2">
                         <div class="accordion-body">
                           <div class="row mb-1">
                             <div class="col-9">
-                              <p class="pq-title-2">Online {{ moment(session.startTime).format("hh:mm A") }}</p>
+                              <p class="pq-title-2">Online {{ moment(session.start).format("hh:mm A") }}</p>
                             </div>
                             <div class="col-3 text-end">
-                              <p class="pq-text-2 pe-3">{{ session.onlineTime }}</p>
+                              <p class="pq-text-2 pe-3">{{ session.duration }}</p>
                             </div>
                           </div>
                           <div class="row mb-1">
                             <div class="col-9">
                               <p class="pq-title-2">Offline
-                                {{ session.endTime && moment(session.endTime).format("hh:mm A") }}
+                                {{ session.end && moment(session.end).format("hh:mm A") }}
                               </p>
                             </div>
                             <div class="col-3 text-end">
-                              <p class="pq-text-2 pe-3">{{ session.offlineTime }}</p>
+                              <p class="pq-text-2 pe-3">{{ session.offlineTime || 0 }}</p>
                             </div>
                           </div>
                         </div>
@@ -740,19 +740,19 @@ export default {
       this.end = end;
     },
     afterReorder() {
-      this.getData();
+      this.getData()
     },
     // getOrdersList({ current, all, prev }) {
     getOrdersList({ order, history }) {
       const { current: currentOrders, all: allOrders, prev: previousOrders } = order;
-      const { current: currentHistory, all: allHistory, prev: previousHistory } = history
-      
+      const { current: currentHistory, online, offline } = history
+
       // Helper function to check if order is delivered (including collection orders with quantity > 0)
       const isOrderDelivered = (order) => {
-        return deliveredStatuses.includes(order.status) || 
-               (order.status.toLowerCase().includes('collection') && (order.orderQuantity || 0) > 0);
+        return deliveredStatuses.includes(order.status) ||
+          (order.status.toLowerCase().includes('collection') && (order.orderQuantity || 0) > 0);
       };
-      
+
       this.orderlist = currentOrders
       const ReceivableStatus = filterByStatuse([...pendingStatuses, ...inProgressStatuses], currentOrders || []);
       this.receivablelist = ReceivableStatus;
@@ -764,7 +764,7 @@ export default {
           productSold: item.orderQuantity,
         };
       });
-      
+
       // Calculate receivable with special logic for collection orders
       const Receivable = ReceivableStatus.reduce((total, order) => {
         // If status includes collection and order quantity > 0, use unpaidCollection as receivable
@@ -810,10 +810,10 @@ export default {
       )
 
       const preReceivableStatus = filterByStatuse([...pendingStatuses, ...inProgressStatuses], previousOrders);
-             const preOrderDeliverd = previousOrders.filter(order => 
-         deliveredStatuses.includes(order.status) || 
-         (order.status.toLowerCase().includes('collection') && (order.orderQuantity || 0) > 0)
-       );
+      const preOrderDeliverd = previousOrders.filter(order =>
+        deliveredStatuses.includes(order.status) ||
+        (order.status.toLowerCase().includes('collection') && (order.orderQuantity || 0) > 0)
+      );
       const preReceivable = sumByKey("receivedAmount", preReceivableStatus)
       const preDeliveries = preOrderDeliverd.filter(isOrderDelivered).length
       const preUnpaidCollection = sumByKey("unpaidCollection", previousOrders)
@@ -838,8 +838,8 @@ export default {
         };
       });
 
-      const orders = currentOrders.filter(order => 
-        deliveredStatuses.includes(order.status) || 
+      const orders = currentOrders.filter(order =>
+        deliveredStatuses.includes(order.status) ||
         (order.status.toLowerCase().includes('collection') && (order.orderQuantity || 0) > 0)
       );
       const dateWiseToalOrdersDeliverd = groupArrayByDate(orders);
@@ -855,32 +855,15 @@ export default {
       const dateWiseCancle = filterByStatuse(cancelledStatuses, currentOrders);
       const dateWiseCancleOrders = groupArrayByDate(dateWiseCancle);
       const datewiseRollOver = groupArrayByDate(currentOrders);
-
-      const formatTime = (totalMinutes) => {
-        const days = Math.floor(totalMinutes / (24 * 60));
-        const hours = Math.floor((totalMinutes % (24 * 60)) / 60);
-        const minutes = totalMinutes % 60;
-
-        const parts = [];
-        if (days > 0) parts.push(`${days}d`);
-        if (hours > 0) parts.push(`${hours}h`);
-        if (minutes > 0) parts.push(`${minutes}m`);
-
-        return parts.join(' ') || '0m';
-      };
+      console.log(currentHistory)
       this.logActivitylist = currentHistory
-      const totalOnlineMinutes = sumByKey("online", currentHistory);
-      const totalOfflineMinutes = sumByKey("offline", currentHistory);
-
-      const totalOnlineFormatted = formatTime(totalOnlineMinutes);
-      const totalOfflineFormatted = formatTime(totalOfflineMinutes);
 
       this.state = {
         totoalOnline: {
-          value: totalOnlineFormatted
+          value: online
         },
         totoalOffline: {
-          value: totalOfflineFormatted
+          value: offline
         },
         totalDeliveries: {
           value: Deliveries,
@@ -1067,7 +1050,7 @@ export default {
 
         return chartData;
       }
-      
+
       // Custom function for receivable calculation with collection logic
       function getReceivableChartData(dates, dataList) {
         const dataMap = {};
