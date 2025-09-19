@@ -125,15 +125,22 @@ export default {
         container: this.mapId,
         style: this.$mapbox.defaultStyle,
         center: [this.driverLocation.lng, this.driverLocation.lat],
-        attributionControl: false,
+        attributionControl: false, // you can reposition later
         zoom: 16,
         minZoom: 12,
         maxZoom: 18,
       });
 
-      // Add navigation controls
-      this.map.addControl(new this.mapboxgl.NavigationControl(), "top-right");
+      // Navigation (zoom + compass + rotate)
+      this.map.addControl(new this.mapboxgl.NavigationControl({
+        showCompass: true,
+        showZoom: true,
+        visualizePitch: true, // enables pitch control
+      }), "top-right");
 
+      // Fullscreen button
+      this.map.addControl(new this.mapboxgl.FullscreenControl(), "top-right");
+      
       // Add event listeners
       this.map.on("mouseout", () => {
         this.enableBounds = true;

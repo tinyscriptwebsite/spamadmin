@@ -606,6 +606,16 @@ export default {
         touchZoomRotate: true,
       });
 
+      // Navigation (zoom + compass + rotate)
+      this.map.addControl(new this.$mapbox.gl.NavigationControl({
+        showCompass: true,
+        showZoom: true,
+        visualizePitch: true, // enables pitch control
+      }), "bottom-right");
+
+      // Fullscreen button
+      this.map.addControl(new this.$mapbox.gl.FullscreenControl(), "bottom-right");
+
       // Wait for map to load
       this.map.on("load", async () => {
         await this.setupMapSources();
@@ -2720,29 +2730,65 @@ export default {
           let walkingPolylineEnd = null;
 
           // if (this.enableDirections) {
-            const statusColor = getStatusColor(
-              driver.activeDriverOrder?.status
-            );
+          const statusColor = getStatusColor(
+            driver.activeDriverOrder?.status
+          );
 
-            // 🚗 Solid driving path
-            const drivingSourceId = `driving-source-${routeKey}`;
-            this.map.addSource(drivingSourceId, {
+          // 🚗 Solid driving path
+          const drivingSourceId = `driving-source-${routeKey}`;
+          this.map.addSource(drivingSourceId, {
+            type: "geojson",
+            data: {
+              type: "Feature",
+              properties: {},
+              geometry: {
+                type: "LineString",
+                coordinates: fullPath,
+              },
+            },
+          });
+
+          const drivingLayerId = `driving-layer-${routeKey}`;
+          this.map.addLayer({
+            id: drivingLayerId,
+            type: "line",
+            source: drivingSourceId,
+            layout: {
+              "line-join": "round",
+              "line-cap": "round",
+            },
+            paint: {
+              "line-color": statusColor,
+              "line-width": 4,
+              "line-opacity": 1.0,
+            },
+          });
+
+          drivingPolyline = {
+            sourceId: drivingSourceId,
+            layerId: drivingLayerId,
+          };
+
+          // 🟠 Dotted walking path from origin
+          if (originWalkPath.length === 2) {
+            const walkingStartSourceId = `walking-start-source-${routeKey}`;
+            this.map.addSource(walkingStartSourceId, {
               type: "geojson",
               data: {
                 type: "Feature",
                 properties: {},
                 geometry: {
                   type: "LineString",
-                  coordinates: fullPath,
+                  coordinates: originWalkPath,
                 },
               },
             });
 
-            const drivingLayerId = `driving-layer-${routeKey}`;
+            const walkingStartLayerId = `walking-start-layer-${routeKey}`;
             this.map.addLayer({
-              id: drivingLayerId,
+              id: walkingStartLayerId,
               type: "line",
-              source: drivingSourceId,
+              source: walkingStartSourceId,
               layout: {
                 "line-join": "round",
                 "line-cap": "round",
@@ -2750,90 +2796,54 @@ export default {
               paint: {
                 "line-color": statusColor,
                 "line-width": 4,
-                "line-opacity": 1.0,
+                "line-opacity": 0.8,
+                "line-dasharray": [2, 2],
               },
             });
 
-            drivingPolyline = {
-              sourceId: drivingSourceId,
-              layerId: drivingLayerId,
+            walkingPolylineStart = {
+              sourceId: walkingStartSourceId,
+              layerId: walkingStartLayerId,
             };
+          }
 
-            // 🟠 Dotted walking path from origin
-            if (originWalkPath.length === 2) {
-              const walkingStartSourceId = `walking-start-source-${routeKey}`;
-              this.map.addSource(walkingStartSourceId, {
-                type: "geojson",
-                data: {
-                  type: "Feature",
-                  properties: {},
-                  geometry: {
-                    type: "LineString",
-                    coordinates: originWalkPath,
-                  },
+          // 🟢 Dotted walking path to destination
+          if (destinationWalkPath.length === 2) {
+            const walkingEndSourceId = `walking-end-source-${routeKey}`;
+            this.map.addSource(walkingEndSourceId, {
+              type: "geojson",
+              data: {
+                type: "Feature",
+                properties: {},
+                geometry: {
+                  type: "LineString",
+                  coordinates: destinationWalkPath,
                 },
-              });
+              },
+            });
 
-              const walkingStartLayerId = `walking-start-layer-${routeKey}`;
-              this.map.addLayer({
-                id: walkingStartLayerId,
-                type: "line",
-                source: walkingStartSourceId,
-                layout: {
-                  "line-join": "round",
-                  "line-cap": "round",
-                },
-                paint: {
-                  "line-color": statusColor,
-                  "line-width": 4,
-                  "line-opacity": 0.8,
-                  "line-dasharray": [2, 2],
-                },
-              });
+            const walkingEndLayerId = `walking-end-layer-${routeKey}`;
+            this.map.addLayer({
+              id: walkingEndLayerId,
+              type: "line",
+              source: walkingEndSourceId,
+              layout: {
+                "line-join": "round",
+                "line-cap": "round",
+              },
+              paint: {
+                "line-color": statusColor,
+                "line-width": 4,
+                "line-opacity": 0.8,
+                "line-dasharray": [2, 2],
+              },
+            });
 
-              walkingPolylineStart = {
-                sourceId: walkingStartSourceId,
-                layerId: walkingStartLayerId,
-              };
-            }
-
-            // 🟢 Dotted walking path to destination
-            if (destinationWalkPath.length === 2) {
-              const walkingEndSourceId = `walking-end-source-${routeKey}`;
-              this.map.addSource(walkingEndSourceId, {
-                type: "geojson",
-                data: {
-                  type: "Feature",
-                  properties: {},
-                  geometry: {
-                    type: "LineString",
-                    coordinates: destinationWalkPath,
-                  },
-                },
-              });
-
-              const walkingEndLayerId = `walking-end-layer-${routeKey}`;
-              this.map.addLayer({
-                id: walkingEndLayerId,
-                type: "line",
-                source: walkingEndSourceId,
-                layout: {
-                  "line-join": "round",
-                  "line-cap": "round",
-                },
-                paint: {
-                  "line-color": statusColor,
-                  "line-width": 4,
-                  "line-opacity": 0.8,
-                  "line-dasharray": [2, 2],
-                },
-              });
-
-              walkingPolylineEnd = {
-                sourceId: walkingEndSourceId,
-                layerId: walkingEndLayerId,
-              };
-            }
+            walkingPolylineEnd = {
+              sourceId: walkingEndSourceId,
+              layerId: walkingEndLayerId,
+            };
+          }
           // }
 
           let end;
