@@ -46,7 +46,12 @@
                       {{ item?.driver?.fullName }}
                     </nuxt-link>
                   </td>
-                  <td class="fw-medium text-no-wrap">{{ item.orderSequence }}</td>
+                  <td class="fw-medium text-no-wrap">
+                    <span v-if="item.status !== 'RESCHEDULE_REQUEST'">
+                      {{ item.orderSequence }} out of {{ item.outOf }}
+                    </span>
+                    <span v-else>-</span>
+                  </td>
                   <td class="fw-medium text-no-wrap">
                     <v-tooltip top>
                       <template v-slot:activator="{ on, attrs }">
@@ -58,12 +63,16 @@
                     </v-tooltip>
                   </td>
                   <td class="fw-medium text-no-wrap">
-                    {{ formatTime(item.expectedDeliveryTime, "hh:mm A") }} <br> (in {{ item.remainingMinutes }} min)
+                    <span v-if="item.status !== 'RESCHEDULE_REQUEST'">
+                      {{ formatTime(item.expectedDeliveryTime, "hh:mm A") }} <br> (in {{ item.remainingMinutes }} min)
+                    </span>
+                    <span v-else>-</span>
                   </td>
-                  <td class="fw-medium text-no-wrap" v-if="isDelayed(item)">
+                  <td class="fw-medium text-no-wrap" v-if="isDelayed(item) && item.status !== 'RESCHEDULE_REQUEST'">
                     {{ item.status.includes("PROGRESS") ? "Due in" : "" }} {{ formatDelay(item, orders) }} <br> {{
                       item.status.includes("DELIVERED") ? "Late" : "" }}
                   </td>
+                  <span v-else-if="item.status === 'RESCHEDULE_REQUEST'">-</span>
                   <td class="fw-medium text-no-wrap" v-else>On Time</td>
                   <td class="fw-medium text-no-wrap">
                     <span v-if="item.status !== 'RESCHEDULE_REQUEST'" :class="{
@@ -249,11 +258,24 @@ export default {
           ? order.status === status
           : order.status.includes(status)
       );
-      this.dialogData = filtered;
+      // Step 3: add `outOf` field for each driver
+      const withOutOf = filtered.map((order) => {
+        // count all pending + rescheduled orders of this driver
+        const outOf = this.orders.filter(
+          (o) =>
+            o.driver?._id === order.driver?._id &&
+            (o.status !== "RESCHEDULE_REQUEST")
+        ).length;
+
+        return {
+          ...order,
+          outOf,
+        };
+      });
       if (!filtered.length) return;
       this.dialog = true;
       this.$emit("update", status);
-      this.dialogData = filtered;
+      this.dialogData = withOutOf;
     },
     closeDialog() {
       this.selectedStatus = null;

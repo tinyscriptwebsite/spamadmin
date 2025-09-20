@@ -74,7 +74,12 @@
                       {{ item?.driver?.fullName }}
                     </nuxt-link>
                   </td>
-                  <td class="fw-medium text-no-wrap">{{ item.orderSequence }}</td>
+                  <td class="fw-medium text-no-wrap">
+                    <span v-if="item.status !== 'RESCHEDULE_REQUEST'">
+                      {{ item.orderSequence }} out of {{ item.outOf }}
+                    </span>
+                    <span v-else>-</span>
+                  </td>
                   <td class="fw-medium text-no-wrap">
                     <v-tooltip top>
                       <template v-slot:activator="{ on, attrs }">
@@ -86,12 +91,16 @@
                     </v-tooltip>
                   </td>
                   <td class="fw-medium text-no-wrap">
-                    {{ formatTime(item.expectedDeliveryTime, "hh:mm A") }} <br> (in {{ item.remainingMinutes }} min)
+                    <span v-if="item.status !== 'RESCHEDULE_REQUEST'">
+                      {{ formatTime(item.expectedDeliveryTime, "hh:mm A") }} <br> (in {{ item.remainingMinutes }} min)
+                    </span>
+                    <span v-else>-</span>
                   </td>
-                  <td class="fw-medium text-no-wrap" v-if="isDelayed(item)">
+                  <td class="fw-medium text-no-wrap" v-if="isDelayed(item) && item.status !== 'RESCHEDULE_REQUEST'">
                     {{ item.status.includes("PROGRESS") ? "Due in" : "" }} {{ formatDelay(item, orders) }} <br> {{
                       item.status.includes("DELIVERED") ? "Late" : "" }}
                   </td>
+                  <span v-else-if="item.status === 'RESCHEDULE_REQUEST'">-</span>
                   <td class="fw-medium text-no-wrap" v-else>On Time</td>
                   <td class="fw-medium text-no-wrap">
                     <span v-if="item.status !== 'RESCHEDULE_REQUEST'" :class="{
@@ -130,7 +139,7 @@
                       <nuxt-link to="/orders/rescheduling-requests" style="cursor: pointer"><i
                           class="fa-solid fa-up-right-from-square" style="color: gray"></i></nuxt-link>
                     </v-btn>
-                    <v-btn icon style="cursor: pointer" @click="viewETA(item)">
+                    <v-btn icon style="cursor: pointer" @click="showRouteOnMap(item)">
                       <i class=" fa-solid fa-map"></i>
                     </v-btn>
                     <v-btn icon style="cursor: pointer">
@@ -142,7 +151,6 @@
             </template>
           </v-simple-table>
         </v-list>
-        <!-- Accordion End -->
       </v-card>
     </v-dialog>
   </div>
@@ -442,7 +450,21 @@ export default {
               list.push(...item.orders);
             }
           }
-          this.dialogData = list;
+          // Step 3: add `outOf` field for each driver
+          const withOutOf = list.map((order) => {
+            // count all pending + rescheduled orders of this driver
+            const outOf = this.orders.filter(
+              (o) =>
+                o.driver?._id === order.driver?._id &&
+                (o.status !== "RESCHEDULE_REQUEST")
+            ).length;
+
+            return {
+              ...order,
+              outOf,
+            };
+          });
+          this.dialogData = withOutOf;
           this.dialog = true;
         }
       }

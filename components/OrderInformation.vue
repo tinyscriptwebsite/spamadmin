@@ -743,6 +743,7 @@ export default {
     },
     driverId(newVal) {
       this.fetchDriver(newVal);
+      this.getData();
     },
     id(newVal) {
       if (newVal && newVal !== this.order) {
@@ -1015,6 +1016,11 @@ export default {
             if (statusChanged && majorStatusChange) {
               this.previousStatus = newData.status;
               this.getData(); // Full refresh for major status changes
+              const driverId = this.driver
+              this.driver = null
+              this.$nextTick(() => {
+                this.driver = driverId
+              })
               return;
             }
           }
