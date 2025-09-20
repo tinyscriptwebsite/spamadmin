@@ -567,41 +567,6 @@ export default {
       immediate: true, // Run immediately when component is created
       deep: false, // Changed from true to false to prevent recursive calls
     },
-    // enableDirections(newVal) {
-    //   this.updateDirectionsOnMap(newVal);
-    // },
-    // enableTrafficLayer(newVal) {
-    //   if (newVal) {
-    //     if (!this.trafficLayer) {
-    //       // Add traffic layer using Mapbox
-    //       this.map.addLayer({
-    //         id: "traffic-layer",
-    //         type: "raster",
-    //         source: {
-    //           type: "raster",
-    //           tiles: [
-    //             "https://api.mapbox.com/styles/v1/mapbox/streets-v11/tiles/{z}/{x}/{y}?access_token=" +
-    //             mapboxAccessToken,
-    //           ],
-    //           tileSize: 256,
-    //         },
-    //         paint: {
-    //           "raster-opacity": 0.7,
-    //         },
-    //       });
-    //       this.trafficLayer = "traffic-layer";
-    //     }
-    //   } else if (this.trafficLayer) {
-    //     // Remove traffic layer
-    //     if (this.map.getLayer(this.trafficLayer)) {
-    //       this.map.removeLayer(this.trafficLayer);
-    //     }
-    //     if (this.map.getSource(this.trafficLayer)) {
-    //       this.map.removeSource(this.trafficLayer);
-    //     }
-    //     this.trafficLayer = null;
-    //   }
-    // },
   },
   methods: {
     // Load Mapbox GL JS
@@ -1221,6 +1186,18 @@ export default {
               const bounds = this.createBounds();
               coords.forEach((coord) => bounds.extend(coord));
               this.map.fitBounds(bounds, { padding: 100, duration: this.boundsDuration });
+              // ⏳ Remove polygon after 10 seconds
+              setTimeout(() => {
+                if (this.postalCodePolygon) {
+                  this.postalCodePolygon.layerIds.forEach((layerId) => {
+                    if (this.map.getLayer(layerId)) this.map.removeLayer(layerId);
+                  });
+                  if (this.map.getSource(this.postalCodePolygon.sourceId)) {
+                    this.map.removeSource(this.postalCodePolygon.sourceId);
+                  }
+                  this.postalCodePolygon = null;
+                }
+              }, 10000);
             } catch (error) {
               console.warn("Error creating postal code polygon:", error);
             }
@@ -1316,7 +1293,18 @@ export default {
               const bounds = this.createBounds();
               coords.forEach((coord) => bounds.extend(coord));
               this.map.fitBounds(bounds, { padding: 100, duration: this.boundsDuration });
-
+              // ⏳ Remove polygon after 10 seconds
+              setTimeout(() => {
+                if (this.cityPolygon) {
+                  this.cityPolygon.layerIds.forEach((layerId) => {
+                    if (this.map.getLayer(layerId)) this.map.removeLayer(layerId);
+                  });
+                  if (this.map.getSource(this.cityPolygon.sourceId)) {
+                    this.map.removeSource(this.cityPolygon.sourceId);
+                  }
+                  this.cityPolygon = null;
+                }
+              }, 10000);
             } catch (error) {
               console.warn("Error creating city polygon:", error);
             }
