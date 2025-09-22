@@ -709,7 +709,7 @@ export default {
       element.style.backgroundImage = progress ? "url(/images/driver-progress.svg)" : "url(/images/driver-online.png)";
       element.style.backgroundSize = "contain";
       element.style.backgroundRepeat = "no-repeat";
-      element.style.cursor = "default";
+      element.style.cursor = "pointer";
       element.title = "Driver Origin";
       return element;
     },
@@ -1452,11 +1452,11 @@ export default {
     // 🚀 NEW: Process a batch of drivers
     async processDriverBatch(driverBatch) {
 
-      driverBatch.forEach((item) => {
+      for (const item of driverBatch) {
         // Skip if driver has no valid coordinates
         if (!item.driver.lat || !item.driver.lng) {
           console.warn("Driver missing coordinates:", item.driver._id);
-          return;
+          continue;
         }
 
         const newPosition = {
@@ -1602,22 +1602,24 @@ export default {
             (order) => order.orderId === item.order.orderId
           );
           if (todayInProgress && exist) {
+
+            const driverLocation = {
+              lat: item.driver.lat,
+              lng: item.driver.lng,
+            }
             // Queue route calculation instead of calling directly
             this.calculateAndDisplayRoute(
-              {
-                lat: item.driver.lat,
-                lng: item.driver.lng,
-              },
+              driverLocation,
               {
                 lat: item.order.lat,
                 lng: item.order.lng,
               },
               item.driver,
-              item.order.driverPointHistory[0],
+              item.order.driverPointHistory[0] ? item.order.driverPointHistory[0] : driverLocation,
             );
           }
         }
-      });
+      }
       if (this.isInitialLoad) {
         this.isInitialLoad = false;
         this.toggleOnlineMarkers(true)
@@ -2087,24 +2089,106 @@ export default {
         this.showDialog = false;
       }
     },
-    async drawPathOnMap(id, status, routeCoordinates) {
-      let route = this.routeOnMap.get(id);
-      if (route) return;
+    // async drawPathOnMap(id, status, routeCoordinates) {
+    //   let route = this.routeOnMap.get(id);
+    //   if (route) return;
+    //   // Ensure style is loaded before adding sources/layers
+    //   await this.ensureStyleLoaded();
 
-      // Ensure style is loaded before adding sources/layers
+    //   let color = getStatusColor(status);
+    //   const coordinates = routeCoordinates.map((coord) => [
+    //     coord.lng || coord[0],
+    //     coord.lat || coord[1],
+    //   ]);
+
+    //   try {
+    //     // Add source for the route
+    //     const sourceId = `route-source-${id}`;
+    //     this.map.addSource(sourceId, {
+    //       type: "geojson",
+    //       data: {
+    //         type: "Feature",
+    //         properties: {},
+    //         geometry: {
+    //           type: "LineString",
+    //           coordinates: coordinates,
+    //         },
+    //       },
+    //     });
+    //   } catch (error) {
+    //     console.error("Error adding route source:", error);
+    //     return;
+    //   }
+
+    //   try {
+    //     // Add layer for the route
+    //     const layerId = `route-layer-${id}`;
+    //     this.map.addLayer({
+    //       id: layerId,
+    //       type: "line",
+    //       source: sourceId,
+    //       layout: {
+    //         "line-join": "round",
+    //         "line-cap": "round",
+    //       },
+    //       paint: {
+    //         "line-color": color,
+    //         "line-width": 4,
+    //         "line-opacity": 1.0,
+    //       },
+    //     });
+    //   } catch (error) {
+    //     console.error("Error adding route layer:", error);
+    //     return;
+    //   }
+
+    //   // Store route info for later removal
+    //   const routeInfo = {
+    //     sourceId,
+    //     layerId,
+    //     coordinates,
+    //   };
+    //   this.routeOnMap.set(id, routeInfo);
+    //   return routeInfo;
+    // },
+
+    async drawPathOnMap(id, status, routeCoordinates) {
+      // Ensure style is loaded
       await this.ensureStyleLoaded();
 
-      let color = getStatusColor(status);
+      // Determine route color
+      const color = getStatusColor(status);
+      if (!color) {
+        console.warn(`No color defined for status "${status}". Defaulting to blue.`);
+      }
 
-      // Convert coordinates to Mapbox format
+      // Format coordinates
       const coordinates = routeCoordinates.map((coord) => [
-        coord.lng || coord[0],
-        coord.lat || coord[1],
+        coord.lng ?? coord[0],
+        coord.lat ?? coord[1],
       ]);
 
+      if (!coordinates.length) {
+        console.error("No valid coordinates provided for route:", id);
+        return;
+      }
+
+      // If route already exists, remove old source & layer to redraw
+      const existingRoute = this.routeOnMap.get(id);
+      if (existingRoute) {
+        try {
+          if (this.map.getLayer(existingRoute.layerId)) this.map.removeLayer(existingRoute.layerId);
+          if (this.map.getSource(existingRoute.sourceId)) this.map.removeSource(existingRoute.sourceId);
+        } catch (err) {
+          console.warn("Error removing existing route:", err);
+        }
+      }
+
+      const sourceId = `route-source-${id}`;
+      const layerId = `route-layer-${id}`;
+
       try {
-        // Add source for the route
-        const sourceId = `route-source-${id}`;
+        // Add new source
         this.map.addSource(sourceId, {
           type: "geojson",
           data: {
@@ -2112,18 +2196,12 @@ export default {
             properties: {},
             geometry: {
               type: "LineString",
-              coordinates: coordinates,
+              coordinates,
             },
           },
         });
-      } catch (error) {
-        console.error("Error adding route source:", error);
-        return;
-      }
 
-      try {
-        // Add layer for the route
-        const layerId = `route-layer-${id}`;
+        // Add new layer above most existing layers for visibility
         this.map.addLayer({
           id: layerId,
           type: "line",
@@ -2133,25 +2211,21 @@ export default {
             "line-cap": "round",
           },
           paint: {
-            "line-color": color,
+            "line-color": color || "#0000FF",
             "line-width": 4,
             "line-opacity": 1.0,
           },
         });
       } catch (error) {
-        console.error("Error adding route layer:", error);
+        console.error("Error adding route source or layer:", error);
         return;
       }
 
-      // Store route info for later removal
-      const routeInfo = {
-        sourceId,
-        layerId,
-        coordinates,
-      };
-      this.routeOnMap.set(id, routeInfo);
-      return routeInfo;
+      // Save route info
+      this.routeOnMap.set(id, { sourceId, layerId, coordinates });
+      return { sourceId, layerId, coordinates };
     },
+
     async afterCompleteDrawMarkersInMap(e) {
       this.receivePoints = false;
     },
@@ -2216,7 +2290,15 @@ export default {
       });
 
       // Clear all directions from the map
-      this.directions.forEach((direction) => {
+      this.directions.forEach((direction, routeKey) => {
+        // Remove origin marker if it exists (stored in this.markers with routeKey + '-origin')
+        const originMarkerKey = routeKey + '-origin';
+        const originMarker = this.markers.get(originMarkerKey);
+        if (originMarker && originMarker.marker) {
+          originMarker.marker.remove();
+        }
+        this.markers.delete(originMarkerKey);
+
         if (direction.marker) {
           direction.marker.remove();
         }
@@ -2254,7 +2336,11 @@ export default {
           direction.infoWindow.remove();
         }
       });
-
+      // Clear current popup if it exists
+      if (this.currentPopup) {
+        this.currentPopup.remove();
+        this.currentPopup = null;
+      }
       // Clear previewsDirections if it exists (declared but not used in current code)
       if (this.previewsDirections) {
         this.previewsDirections.clear();
@@ -2649,59 +2735,96 @@ export default {
         }
 
         // Debounce the calculation by 500ms to prevent rapid successive calls
-        return new Promise((resolve) => {
-          const timeoutId = setTimeout(async () => {
-            try {
-              await this.performRouteCalculation(
-                origin,
-                destination,
-                driver,
-                routeKey, orderStartingPoint
-              );
-              resolve();
-            } catch (error) {
-              console.error("Error in debounced route calculation:", error);
-              resolve();
-            } finally {
-              this.routeCalculationTimeouts.delete(routeKey);
-            }
-          }, 500);
+        // return new Promise((resolve) => {
+        //   const timeoutId = setTimeout(async () => {
+        //     try {
+        await this.performRouteCalculation(
+          origin,
+          destination,
+          driver,
+          routeKey, orderStartingPoint
+        );
+        //         resolve();
+        //       } catch (error) {
+        //         console.error("Error in debounced route calculation:", error);
+        //         resolve();
+        //       } finally {
+        //         this.routeCalculationTimeouts.delete(routeKey);
+        //       }
+        //     }, 500);
 
-          this.routeCalculationTimeouts.set(routeKey, timeoutId);
-        });
+        //     this.routeCalculationTimeouts.set(routeKey, timeoutId);
+        //   });
       } catch (error) {
         console.error("Error in calculateAndDisplayRoute:", error);
       }
     },
+    // Add this method to your class to handle the popup
+    showOriginPopup(marker, origin, driver) {
+      // Remove any existing popup first
+      if (this.currentPopup) {
+        this.currentPopup.remove();
+      }
+
+      // Create popup content
+      const popupId = `popup-${driver._id}-${Date.now()}`;
+      const popupContent = document.createElement('div');
+      popupContent.className = popupId
+      popupContent.innerHTML = `
+    <div class="popup-header" style="postion: relative;">
+      <h6>Origin Point</h6>
+    </div>
+    <div class="popup-content">
+      <p><strong>Driver:</strong> ${driver?.fullName || 'Unknown'}</p>
+      <p><strong>Start At:</strong> ${this.formatTime(driver.activeDriverOrder.deliveryStarted, "hh:mm a")}</p>
+      <p><strong>Address:</strong> ${driver.activeDriverOrder.address}</p>
+      <p><strong>Status:</strong> ${driver?.activeDriverOrder?.status || 'N/A'}</p>
+    </div>
+  `;
+
+      // Create and show popup
+      const popup = new mapboxgl.Popup({
+        closeOnClick: false,
+        closeButton: true,
+        offset: 25
+      })
+        .setDOMContent(popupContent)
+        .setLngLat(marker.getLngLat())
+        .addTo(this.map);
+
+      // Store current popup reference
+      this.currentPopup = popup;
+      return
+    },
+
     async performRouteCalculation(origin, destination, driver, routeKey, orderStartingPoint) {
       try {
         // Performance optimization: Check if we need to recalculate the route
-        const existingRoute = this.directions.get(routeKey);
-        if (existingRoute && existingRoute.lastCalculated) {
-          const timeSinceLastCalculation =
-            Date.now() - existingRoute.lastCalculated;
-          const distanceFromLastOrigin = this.calculateDistance(
-            { lat: origin.lat, lng: origin.lng },
-            {
-              lat: existingRoute.lastOrigin.lat,
-              lng: existingRoute.lastOrigin.lng,
-            }
-          );
 
-          // Only recalculate if:
-          // 1. More than 30 seconds have passed, OR
-          // 2. Driver has moved more than 100 meters from last calculation
-          if (timeSinceLastCalculation < 3000 && distanceFromLastOrigin < 100) {
-            return;
+
+        try {
+          let originMarkerData = this.markers.get(routeKey + '-origin');
+          if (!originMarkerData) {
+            const originMarker = this.createMarker({
+              element: this.createOriginMarkerElement(true),
+              anchor: "bottom",
+            }).setLngLat([orderStartingPoint?.lng, orderStartingPoint?.lat]);
+
+            originMarker.addTo(this.map);
+
+            originMarkerData = { marker: originMarker, type: 'origin' };
+            this.markers.set(routeKey + '-origin', originMarkerData);
+
+            originMarker.getElement().addEventListener('click', () => {
+              this.showOriginPopup(originMarker, origin, driver);
+            });
+          } else {
+            originMarkerData.marker.setLngLat([orderStartingPoint?.lng, orderStartingPoint?.lat]);
           }
+
+        } catch (markerError) {
+          console.error("Marker creation/update failed:", markerError);
         }
-
-        const originMarker = this.createMarker({
-          element: this.createOriginMarkerElement(true),
-          anchor: "bottom",
-        }).setLngLat([orderStartingPoint.lng, orderStartingPoint.lat]);
-
-        originMarker.addTo(this.map);
 
         // Use Mapbox plugin utility
         const route = await this.$mapbox.utils.getDirections(
@@ -2712,6 +2835,7 @@ export default {
         const data = { routes: [route] };
 
         if (data.routes && data.routes.length > 0) {
+
           const route = data.routes[0];
           const fullPath = route.geometry.coordinates;
           const pathLength = fullPath.length;
@@ -2742,6 +2866,7 @@ export default {
           let mapHasRoute = this.directions.get(routeKey);
 
           if (mapHasRoute) {
+
             if (mapHasRoute.drivingPolyline?.layerId) {
               this.map.removeLayer(mapHasRoute.drivingPolyline.layerId);
               this.map.removeSource(mapHasRoute.drivingPolyline.sourceId);
