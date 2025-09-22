@@ -2734,27 +2734,26 @@ export default {
           this.routeCalculationTimeouts = new Map();
         }
 
-        // Debounce the calculation by 500ms to prevent rapid successive calls
-        // return new Promise((resolve) => {
-        //   const timeoutId = setTimeout(async () => {
-        //     try {
-        await this.performRouteCalculation(
-          origin,
-          destination,
-          driver,
-          routeKey, orderStartingPoint
-        );
-        //         resolve();
-        //       } catch (error) {
-        //         console.error("Error in debounced route calculation:", error);
-        //         resolve();
-        //       } finally {
-        //         this.routeCalculationTimeouts.delete(routeKey);
-        //       }
-        //     }, 500);
+        return new Promise((resolve) => {
+          const timeoutId = setTimeout(async () => {
+            try {
+              await this.performRouteCalculation(
+                origin,
+                destination,
+                driver,
+                routeKey, orderStartingPoint
+              );
+              resolve();
+            } catch (error) {
+              console.error("Error in debounced route calculation:", error);
+              resolve();
+            } finally {
+              this.routeCalculationTimeouts.delete(routeKey);
+            }
+          }, 500);
 
-        //     this.routeCalculationTimeouts.set(routeKey, timeoutId);
-        //   });
+          this.routeCalculationTimeouts.set(routeKey, timeoutId);
+        });
       } catch (error) {
         console.error("Error in calculateAndDisplayRoute:", error);
       }
