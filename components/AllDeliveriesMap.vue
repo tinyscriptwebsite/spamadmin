@@ -276,6 +276,7 @@ export default {
       trafficLayer: null,
       whiteColor: "#fff",
       cityAreaColor: "#dd7000",
+      lastPopupOpened: new Map(),
       onlineTotal: undefined,
       offlineTotal: undefined,
       drivers: [],
@@ -1458,7 +1459,6 @@ export default {
           console.warn("Driver missing coordinates:", item.driver._id);
           continue;
         }
-
         const newPosition = {
           lat: item.driver.lat,
           lng: item.driver.lng,
@@ -1477,10 +1477,17 @@ export default {
           marker.setLngLat([newPosition.lng, newPosition.lat]);
           const icon = iconSelector(item.order?.status, item.driver.bearing);
           marker.getElement().innerHTML = icon;
+          // 🟢 Preserve popup state
+          const wasOpen =
+            markerInfo.infoWindow && markerInfo.infoWindow.isOpen();
+
           markerInfo.infoWindow.setHTML(infoContent);
-          // Re-attach the popup to the marker to ensure it works
           marker.setPopup(markerInfo.infoWindow);
 
+          if (wasOpen && !markerInfo.infoWindow.isOpen()) {
+            // Reopen if it was open before update
+            markerInfo.infoWindow.addTo(this.map);
+          }
           markerInfo.isOnline = item.driver.isOnline;
           markerInfo.driver = item.driver; // Update driver data
           // Clear any existing animation
@@ -1562,24 +1569,47 @@ export default {
           // Store in the map
           this.markers.set(item.driver._id, markerInfo);
         }
-        // Check if order is in progress and has less than 7 minutes remaining
-        // Auto-open the popup if conditions are met
-        if (item.order &&
+        // ✅ Auto-popup when remainingMinutes changes
+        if (
+          item.order &&
           item.order.status?.includes("PROGRESS") &&
           item.order.remainingMinutes !== undefined &&
           item.order.remainingMinutes !== null &&
-          item.order.remainingMinutes < 7) {
-          // Use setTimeout to ensure the marker is fully added to the map first
-          setTimeout(() => {
+          item.order.remainingMinutes < 7
+        ) {
+          const orderId = item.order.orderId;
+          const prevRemaining = this.lastPopupOpened.get(orderId);
+          const currentRemaining = item.order.remainingMinutes;
+
+          // Case 1: remainingMinutes changed
+          if (prevRemaining !== currentRemaining) {
             if (markerInfo && markerInfo.marker && markerInfo.infoWindow) {
-              try {
-                markerInfo.marker.togglePopup();
-              } catch (error) {
-                console.error("❌ Error auto-opening popup:", error);
+              if (!markerInfo.infoWindow.isOpen()) {
+                // Popup closed → open it
+                setTimeout(() => {
+                  try {
+                    markerInfo.marker.togglePopup();
+                    this.lastPopupOpened.set(orderId, currentRemaining);
+                  } catch (error) {
+                    console.error("❌ Error auto-opening popup:", error);
+                  }
+                }, 100);
+              } else {
+                // Popup already open → just update tracker
+                this.lastPopupOpened.set(orderId, currentRemaining);
               }
             }
-          }, 100);
+          } else {
+            // Case 2: remainingMinutes same → do nothing
+            if (!this.lastPopupOpened.has(orderId)) {
+              this.lastPopupOpened.set(orderId, currentRemaining);
+            }
+          }
+        } else if (item.order) {
+          // Clean up when order not in progress anymore
+          this.lastPopupOpened.delete(item.order.orderId);
         }
+
         // Control initial visibility based on online/offline status and current settings
         if (markerInfo.isOnline) {
           // Online drivers should be visible if showOnlineMarkers is true
@@ -1680,14 +1710,8 @@ export default {
 
           const driverId = closePopupBtn.dataset.driverId;
           const markerInfo = this.markers.get(driverId);
-
           if (markerInfo) {
-            const isInProgress = markerInfo.driver.order?.status?.includes("PROGRESS");
-            const hasLessThan7Min = markerInfo.driver.order?.remainingMinutes < 7;
-
-            if (!(isInProgress && hasLessThan7Min)) {
-              markerInfo.infoWindow.remove();
-            }
+            markerInfo.infoWindow.remove();
           }
         }
       });
@@ -2615,7 +2639,7 @@ export default {
               ${driver?.isOnline ? "Online" : "Offline"}
             </span>
             <p class="map-pop-text-1">${driver?.fullName}</p>
-        ${order && order?.status?.includes("PROGRESS") && order.remainingMinutes < 7 ? "" : `<button id="${uniqueId}" class="close-popup-btn" data-driver-id="${driver._id}"
+        <button id="${uniqueId}" class="close-popup-btn" data-driver-id="${driver._id}"
   style="
     position: absolute;
     top: -10px !important;
@@ -2636,7 +2660,7 @@ export default {
     justify-content: center;
     color: #666;
     transition: all 0.1s ease;
-  ">×</button>`}
+  ">×</button>
           </div>
         </div>`;
 
@@ -2759,7 +2783,7 @@ export default {
       }
     },
     // Add this method to your class to handle the popup
-    showOriginPopup(marker, origin, driver) {
+    showOriginPopup(marker, driver) {
       // Remove any existing popup first
       if (this.currentPopup) {
         this.currentPopup.remove();
@@ -2815,7 +2839,7 @@ export default {
             this.markers.set(routeKey + '-origin', originMarkerData);
 
             originMarker.getElement().addEventListener('click', () => {
-              this.showOriginPopup(originMarker, origin, driver);
+              this.showOriginPopup(originMarker, driver);
             });
           } else {
             originMarkerData.marker.setLngLat([orderStartingPoint?.lng, orderStartingPoint?.lat]);
