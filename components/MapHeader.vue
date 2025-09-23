@@ -48,15 +48,16 @@
                   </td>
                   <td class="fw-medium text-no-wrap">
                     <span v-if="item.status !== 'RESCHEDULE_REQUEST'">
-                      {{ item.orderSequence }} out of {{ item.outOf }}
+                      {{ item.orderSequence }} of {{ item.outOf }}
                     </span>
-                    <span v-else>-</span>
+                    <span v-else>N/A</span>
                   </td>
                   <td class="fw-medium text-no-wrap">
                     <v-tooltip top>
                       <template v-slot:activator="{ on, attrs }">
                         <span v-bind="attrs" v-on="on">
-                          {{ item?.address?.length > 20 ? item.address.slice(0, 20) + '...' : item?.address }}
+                          {{ item?.address?.length > 20 ? item.address.slice(0, 20) : "" }} <br>
+                          {{ item?.address?.length > 20 ? item.address.slice(20, 40) + "..." : item.address }}
                         </span>
                       </template>
                       {{ item?.address }}
@@ -66,14 +67,17 @@
                     <span v-if="item.status !== 'RESCHEDULE_REQUEST'">
                       {{ formatTime(item.expectedDeliveryTime, "hh:mm A") }} <br> (in {{ item.remainingMinutes }} min)
                     </span>
-                    <span v-else>-</span>
+                    <span v-else>N/A</span>
                   </td>
                   <td class="fw-medium text-no-wrap" v-if="isDelayed(item) && item.status !== 'RESCHEDULE_REQUEST'">
-                    {{ item.status.includes("PROGRESS") ? "Due in" : "" }} {{ formatDelay(item, orders) }} <br> {{
+                    {{ item.status.includes("DELIVERED") ? "🔴" : "" }} {{ item.status.includes("PROGRESS") ||
+                      item.status.includes("PENDING") || item.status === "RESCHEDULED" ? "🟡 Due in"
+                      : "" }} {{
+                      formatDelay(item, orders) }} <br> {{
                       item.status.includes("DELIVERED") ? "Late" : "" }}
                   </td>
-                  <span v-else-if="item.status === 'RESCHEDULE_REQUEST'">-</span>
-                  <td class="fw-medium text-no-wrap" v-else>On Time</td>
+                  <td v-else-if="item.status === 'RESCHEDULE_REQUEST'">N/A</td>
+                  <td class="fw-medium text-no-wrap" v-else>🟢 On Time</td>
                   <td class="fw-medium text-no-wrap">
                     <span v-if="item.status !== 'RESCHEDULE_REQUEST'" :class="{
                       'badge badge-red-1': item.status?.includes('CANCELLED'),
@@ -100,7 +104,11 @@
                     </v-tooltip>
                   </td>
                   <td class="fw-medium text-no-wrap">
-                    {{ calculateDeliveryTime(item) || "-" }}
+                    <span v-if="item.status.includes('DELIVERED')">
+                      {{ calculateDeliveryTime(item) || "N/A" }} <br>
+                      (Arrived {{ formatTime(item?.deliveredAt, "hh:mm A") || "N/A" }})
+                    </span>
+                    <span v-else>N/A</span>
                   </td>
                   <td class="fw-medium text-no-wrap">
                     <v-btn icon style="cursor: pointer" v-if="item.status !== 'RESCHEDULE_REQUEST'"
