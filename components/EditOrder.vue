@@ -538,6 +538,7 @@ export default {
         city: order?.city || "",
         postalCode: order?.destination || "",
         country: order?.client?.country || "",
+        location: order?.destinationLocation || "",
         province: order?.client?.province || "",
       };
       // Set the driver object if it exists
@@ -768,6 +769,7 @@ export default {
     },
 
     afterUpdateT(e) {
+      console.log(e.location)
       this.client.city = e.city;
       this.client.postalCode = e.postalCode;
       this.client.location = e.location;

@@ -1463,10 +1463,11 @@ export default {
 
       for (const item of driverBatch) {
         // Skip if driver has no valid coordinates
-        if (!item.driver.lat || !item.driver.lng) {
-          console.warn("Driver missing coordinates:", item.driver._id);
+        if (!item.driver.lat || !item.driver.lng || isNaN(item.driver.lat) || isNaN(item.driver.lng)) {
+          console.warn("Invalid coordinates for driver:", item.driver._id, item.driver.lat, item.driver.lng);
           continue;
         }
+
         const newPosition = {
           lat: item.driver.lat,
           lng: item.driver.lng,
@@ -1534,7 +1535,7 @@ export default {
             .createMarker({
               element: createDriverMarkerElement(icon, item.driver.fullName),
             })
-            .setLngLat([newPosition.lng, newPosition.lat]);
+            .setLngLat([+newPosition.lng, +newPosition.lat]);
           const infoWindow = this.createPopup({
             closeButton: false,
             closeOnClick: false,

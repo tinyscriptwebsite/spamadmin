@@ -11,7 +11,7 @@
         </v-card>
       </div>
     </div>
-    <v-dialog v-model="dialog" max-width="1100">
+    <v-dialog v-model="dialog" max-width="1200">
       <v-card>
         <div class="d-flex align-center justify-space-between">
           <v-card-title>Destination Info ({{ dialogData?.length }})</v-card-title>
