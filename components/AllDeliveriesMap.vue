@@ -104,7 +104,7 @@
                       formatDelay(item, orders) }} <br> {{
                       item.status.includes("DELIVERED") ? "Late" : "" }}
                   </td>
-                  <span v-else-if="item.status === 'RESCHEDULE_REQUEST'">N/A</span>
+                  <td v-else-if="item.status === 'RESCHEDULE_REQUEST'">N/A</td>
                   <td class="fw-medium text-no-wrap" v-else>🟢 On Time</td>
                   <td class="fw-medium text-no-wrap">
                     <span v-if="item.status !== 'RESCHEDULE_REQUEST'" :class="{
@@ -181,8 +181,8 @@ import {
   getMarkerIconByStatus,
   getPriority,
   getStatusColor,
-  iconSelector,
   isDelayed,
+  updateDriverMarkerElement,
 } from "~/utils/utils";
 import OrderInformation from "./OrderInformation.vue";
 import ExternalChat from "./ExternalChat.vue";
@@ -1458,13 +1458,230 @@ export default {
       }
     },
 
+    // // 🚀 NEW: Process a batch of drivers
+    // async processDriverBatch(driverBatch) {
+
+    //   for (const item of driverBatch) {
+    //     // Skip if driver has no valid coordinates
+    //     if (!item.driver.lat || !item.driver.lng || isNaN(item.driver.lat) || isNaN(item.driver.lng)) {
+    //       console.warn("Invalid coordinates for driver:", item.driver._id, item.driver.lat, item.driver.lng);
+    //       continue;
+    //     }
+
+    //     const newPosition = {
+    //       lat: item.driver.lat,
+    //       lng: item.driver.lng,
+    //     };
+    //     const icon = iconSelector(item.order?.status, item.driver.bearing);
+    //     const isBlink = item.driver?.isBlink === true;
+
+    //     // Get or create marker info
+    //     let markerInfo = this.markers.get(item.driver._id);
+    //     const { infoContent } =
+    //       this.createInfoWindow(item.driver, item.total, item.order);
+    //     if (markerInfo) {
+    //       // Update existing marker - exactly like DriverDirections.vue
+    //       const marker = markerInfo.marker;
+
+    //       marker.setLngLat([newPosition.lng, newPosition.lat]);
+    //       const icon = iconSelector(item.order?.status, item.driver.bearing);
+    //       marker.getElement().innerHTML = icon;
+    //       // 🟢 Preserve popup state
+    //       const wasOpen =
+    //         markerInfo.infoWindow && markerInfo.infoWindow.isOpen();
+
+    //       markerInfo.infoWindow.setHTML(infoContent);
+    //       marker.setPopup(markerInfo.infoWindow);
+
+    //       if (wasOpen && !markerInfo.infoWindow.isOpen()) {
+    //         // Reopen if it was open before update
+    //         markerInfo.infoWindow.addTo(this.map);
+    //       }
+    //       markerInfo.isOnline = item.driver.isOnline;
+    //       markerInfo.driver = item.driver; // Update driver data
+    //       // Clear any existing animation
+    //       this.clearMarkerAnimation(markerInfo);
+
+    //       // Set new animation if delayed
+    //       if (isBlink) {
+    //         this.startSmoothBlinking(markerInfo);
+    //       } else {
+    //         // For Mapbox markers, reset opacity
+    //         if (marker.getElement) {
+    //           const element = marker.getElement();
+    //           if (element) {
+    //             element.style.opacity = "1";
+    //           }
+    //         }
+    //       }
+
+    //       // Update visibility based on current settings
+    //       if (markerInfo.isOnline) {
+    //         if (this.showOnlineMarkers) {
+    //           markerInfo.marker.addTo(this.map);
+    //         } else {
+    //           markerInfo.marker.remove();
+    //         }
+    //       } else {
+    //         if (this.showOfflineMarkers) {
+    //           markerInfo.marker.addTo(this.map);
+    //         } else {
+    //           markerInfo.marker.remove();
+    //         }
+    //       }
+    //     } else {
+    //       // Create new marker using Mapbox - exactly like DriverDirections.vue
+    //       const marker = this.$mapbox.utils
+    //         .createMarker({
+    //           element: createDriverMarkerElement(icon, item.driver.fullName),
+    //         })
+    //         .setLngLat([+newPosition.lng, +newPosition.lat]);
+    //       const infoWindow = this.createPopup({
+    //         closeButton: false,
+    //         closeOnClick: false,
+    //         className: "custom-popup",
+    //         maxWidth: "350px",
+    //         anchor: "bottom",
+    //         offset: [0, -10]
+    //       });
+
+
+    //       if (infoWindow) {
+    //         infoWindow.setHTML(infoContent);
+    //         // ✅ rebind listeners every update
+    //         marker.setPopup(infoWindow);
+    //       }
+
+    //       // Create new marker info
+    //       markerInfo = {
+    //         marker,
+    //         infoWindow,
+    //         isOnline: item.driver.isOnline,
+    //         driver: item.driver,
+    //         type: "driver",
+    //         animationFrame: null,
+    //         startTime: null,
+    //       };
+
+    //       // Set animation if delayed
+    //       if (isBlink) {
+    //         this.startSmoothBlinking(markerInfo);
+    //       } else {
+    //         // For Mapbox markers, reset opacity
+    //         if (marker.getElement) {
+    //           const element = marker.getElement();
+    //           if (element) {
+    //             element.style.opacity = "1";
+    //           }
+    //         }
+    //       }
+    //       // Store in the map
+    //       this.markers.set(item.driver._id, markerInfo);
+    //     }
+    //     // ✅ Auto-popup when remainingMinutes changes
+    //     if (
+    //       item.order &&
+    //       item.order.status?.includes("PROGRESS") &&
+    //       item.order.remainingMinutes !== undefined &&
+    //       item.order.remainingMinutes !== null &&
+    //       item.order.remainingMinutes < 7
+    //     ) {
+    //       const orderId = item.order.orderId;
+    //       const prevRemaining = this.lastPopupOpened.get(orderId);
+    //       const currentRemaining = item.order.remainingMinutes;
+
+    //       // Case 1: remainingMinutes changed
+    //       if (prevRemaining !== currentRemaining) {
+    //         if (markerInfo && markerInfo.marker && markerInfo.infoWindow) {
+    //           if (!markerInfo.infoWindow.isOpen()) {
+    //             // Popup closed → open it
+    //             setTimeout(() => {
+    //               try {
+    //                 markerInfo.marker.togglePopup();
+    //                 this.lastPopupOpened.set(orderId, currentRemaining);
+    //               } catch (error) {
+    //                 console.error("❌ Error auto-opening popup:", error);
+    //               }
+    //             }, 100);
+    //           } else {
+    //             // Popup already open → just update tracker
+    //             this.lastPopupOpened.set(orderId, currentRemaining);
+    //           }
+    //         }
+    //       } else {
+    //         // Case 2: remainingMinutes same → do nothing
+    //         if (!this.lastPopupOpened.has(orderId)) {
+    //           this.lastPopupOpened.set(orderId, currentRemaining);
+    //         }
+    //       }
+    //     } else if (item.order) {
+    //       // Clean up when order not in progress anymore
+    //       this.lastPopupOpened.delete(item.order.orderId);
+    //     }
+
+    //     // Control initial visibility based on online/offline status and current settings
+    //     if (markerInfo.isOnline) {
+    //       // Online drivers should be visible if showOnlineMarkers is true
+    //       if (this.showOnlineMarkers) {
+    //         markerInfo.marker.addTo(this.map);
+    //       }
+    //     } else {
+    //       // Offline drivers should be visible if showOfflineMarkers is true
+    //       if (this.showOfflineMarkers) {
+    //         markerInfo.marker.addTo(this.map);
+    //       }
+    //     }
+    //     // Handle route calculation for in-progress orders with performance optimization
+    //     if (item.order && item.order.lat && item.order.lng) {
+    //       const todayInProgress =
+    //         item.order.status.includes("PROGRESS") &&
+    //         new Date(item.order.updatedAt).getDate() ===
+    //         new Date(this.date?.end).getDate();
+    //       const exist = this.orders.find(
+    //         (order) => order.orderId === item.order.orderId
+    //       );
+    //       if (todayInProgress && exist) {
+
+    //         const driverLocation = {
+    //           lat: item.driver.lat,
+    //           lng: item.driver.lng,
+    //         }
+    //         // Queue route calculation instead of calling directly
+    //         this.calculateAndDisplayRoute(
+    //           driverLocation,
+    //           {
+    //             lat: item.order.lat,
+    //             lng: item.order.lng,
+    //           },
+    //           item.driver,
+    //           item.order.driverPointHistory[0] ? item.order.driverPointHistory[0] : driverLocation,
+    //         );
+    //       }
+    //     }
+    //   }
+    //   if (this.isInitialLoad) {
+    //     this.isInitialLoad = false;
+    //     this.toggleOnlineMarkers(true)
+    //   }
+    // },
+
     // 🚀 NEW: Process a batch of drivers
     async processDriverBatch(driverBatch) {
-
       for (const item of driverBatch) {
+
         // Skip if driver has no valid coordinates
-        if (!item.driver.lat || !item.driver.lng || isNaN(item.driver.lat) || isNaN(item.driver.lng)) {
-          console.warn("Invalid coordinates for driver:", item.driver._id, item.driver.lat, item.driver.lng);
+        if (
+          !item.driver.lat ||
+          !item.driver.lng ||
+          isNaN(item.driver.lat) ||
+          isNaN(item.driver.lng)
+        ) {
+          console.warn(
+            "⚠️ Invalid coordinates → Skipping driver:",
+            item.driver._id,
+            item.driver.lat,
+            item.driver.lng
+          );
           continue;
         }
 
@@ -1472,50 +1689,49 @@ export default {
           lat: item.driver.lat,
           lng: item.driver.lng,
         };
-        const icon = iconSelector(item.order?.status, item.driver.bearing);
+
         const isBlink = item.driver?.isBlink === true;
 
         // Get or create marker info
         let markerInfo = this.markers.get(item.driver._id);
-        const { infoContent } =
-          this.createInfoWindow(item.driver, item.total, item.order);
-        if (markerInfo) {
-          // Update existing marker - exactly like DriverDirections.vue
-          const marker = markerInfo.marker;
+        const { infoContent } = this.createInfoWindow(
+          item.driver,
+          item.total,
+          item.order
+        );
 
+        if (markerInfo) {
+          // Update marker position & icon
+          const marker = markerInfo.marker;
           marker.setLngLat([newPosition.lng, newPosition.lat]);
-          const icon = iconSelector(item.order?.status, item.driver.bearing);
-          marker.getElement().innerHTML = icon;
-          // 🟢 Preserve popup state
-          const wasOpen =
-            markerInfo.infoWindow && markerInfo.infoWindow.isOpen();
+          const element = marker.getElement?.();
+          if (element) {
+            updateDriverMarkerElement(element, item.order?.status, item.driver.bearing);
+          }
+          // Preserve popup state
+          const wasOpen = markerInfo.infoWindow && markerInfo.infoWindow.isOpen();
 
           markerInfo.infoWindow.setHTML(infoContent);
           marker.setPopup(markerInfo.infoWindow);
 
           if (wasOpen && !markerInfo.infoWindow.isOpen()) {
-            // Reopen if it was open before update
             markerInfo.infoWindow.addTo(this.map);
           }
-          markerInfo.isOnline = item.driver.isOnline;
-          markerInfo.driver = item.driver; // Update driver data
-          // Clear any existing animation
-          this.clearMarkerAnimation(markerInfo);
 
-          // Set new animation if delayed
+          // Update markerInfo data
+          markerInfo.isOnline = item.driver.isOnline;
+          markerInfo.driver = item.driver;
+
+          // Reset animation
+          this.clearMarkerAnimation(markerInfo);
           if (isBlink) {
             this.startSmoothBlinking(markerInfo);
           } else {
-            // For Mapbox markers, reset opacity
-            if (marker.getElement) {
-              const element = marker.getElement();
-              if (element) {
-                element.style.opacity = "1";
-              }
-            }
+            const element = marker.getElement?.();
+            if (element) element.style.opacity = "1";
           }
 
-          // Update visibility based on current settings
+          // Visibility handling
           if (markerInfo.isOnline) {
             if (this.showOnlineMarkers) {
               markerInfo.marker.addTo(this.map);
@@ -1530,29 +1746,27 @@ export default {
             }
           }
         } else {
-          // Create new marker using Mapbox - exactly like DriverDirections.vue
           const marker = this.$mapbox.utils
             .createMarker({
-              element: createDriverMarkerElement(icon, item.driver.fullName),
+              element: createDriverMarkerElement(item.driver.fullName, item.order?.status, item.driver.bearing),
+              anchor: "center",
             })
-            .setLngLat([+newPosition.lng, +newPosition.lat]);
+            .setLngLat([newPosition.lng, newPosition.lat]);
+
           const infoWindow = this.createPopup({
             closeButton: false,
             closeOnClick: false,
             className: "custom-popup",
             maxWidth: "350px",
             anchor: "bottom",
-            offset: [0, -10]
+            offset: [0, -10],
           });
-
 
           if (infoWindow) {
             infoWindow.setHTML(infoContent);
-            // ✅ rebind listeners every update
             marker.setPopup(infoWindow);
           }
 
-          // Create new marker info
           markerInfo = {
             marker,
             infoWindow,
@@ -1563,22 +1777,17 @@ export default {
             startTime: null,
           };
 
-          // Set animation if delayed
           if (isBlink) {
             this.startSmoothBlinking(markerInfo);
           } else {
-            // For Mapbox markers, reset opacity
-            if (marker.getElement) {
-              const element = marker.getElement();
-              if (element) {
-                element.style.opacity = "1";
-              }
-            }
+            const element = marker.getElement?.();
+            if (element) element.style.opacity = "1";
           }
-          // Store in the map
+
           this.markers.set(item.driver._id, markerInfo);
         }
-        // ✅ Auto-popup when remainingMinutes changes
+
+        // Auto-popup when remainingMinutes < 7
         if (
           item.order &&
           item.order.status?.includes("PROGRESS") &&
@@ -1589,12 +1798,9 @@ export default {
           const orderId = item.order.orderId;
           const prevRemaining = this.lastPopupOpened.get(orderId);
           const currentRemaining = item.order.remainingMinutes;
-
-          // Case 1: remainingMinutes changed
           if (prevRemaining !== currentRemaining) {
             if (markerInfo && markerInfo.marker && markerInfo.infoWindow) {
               if (!markerInfo.infoWindow.isOpen()) {
-                // Popup closed → open it
                 setTimeout(() => {
                   try {
                     markerInfo.marker.togglePopup();
@@ -1604,34 +1810,30 @@ export default {
                   }
                 }, 100);
               } else {
-                // Popup already open → just update tracker
                 this.lastPopupOpened.set(orderId, currentRemaining);
               }
             }
           } else {
-            // Case 2: remainingMinutes same → do nothing
             if (!this.lastPopupOpened.has(orderId)) {
               this.lastPopupOpened.set(orderId, currentRemaining);
             }
           }
         } else if (item.order) {
-          // Clean up when order not in progress anymore
           this.lastPopupOpened.delete(item.order.orderId);
         }
 
-        // Control initial visibility based on online/offline status and current settings
+        // Initial visibility handling
         if (markerInfo.isOnline) {
-          // Online drivers should be visible if showOnlineMarkers is true
           if (this.showOnlineMarkers) {
             markerInfo.marker.addTo(this.map);
           }
         } else {
-          // Offline drivers should be visible if showOfflineMarkers is true
           if (this.showOfflineMarkers) {
             markerInfo.marker.addTo(this.map);
           }
         }
-        // Handle route calculation for in-progress orders with performance optimization
+
+        // Route calculation (only in-progress orders)
         if (item.order && item.order.lat && item.order.lng) {
           const todayInProgress =
             item.order.status.includes("PROGRESS") &&
@@ -1641,12 +1843,10 @@ export default {
             (order) => order.orderId === item.order.orderId
           );
           if (todayInProgress && exist) {
-
             const driverLocation = {
               lat: item.driver.lat,
               lng: item.driver.lng,
-            }
-            // Queue route calculation instead of calling directly
+            };
             this.calculateAndDisplayRoute(
               driverLocation,
               {
@@ -1654,16 +1854,19 @@ export default {
                 lng: item.order.lng,
               },
               item.driver,
-              item.order.driverPointHistory[0] ? item.order.driverPointHistory[0] : driverLocation,
+              item.order.driverPointHistory[0]
+                ? item.order.driverPointHistory[0]
+                : driverLocation
             );
           }
         }
       }
       if (this.isInitialLoad) {
         this.isInitialLoad = false;
-        this.toggleOnlineMarkers(true)
+        this.toggleOnlineMarkers(true);
       }
     },
+
     // Setup global event delegation (call this once in mounted())
     setupGlobalEventDelegation() {
       // Listen for clicks on the map container

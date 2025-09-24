@@ -20,10 +20,12 @@
 
 <script>
 import {
+  createDriverMarkerElement,
   CustomMarkerMapbox,
   getStatusColor,
   greenColor,
   iconSelector,
+  updateDriverMarkerElement,
 } from "~/utils/utils";
 import { throttle } from "lodash";
 
@@ -140,7 +142,7 @@ export default {
 
       // Fullscreen button
       this.map.addControl(new this.mapboxgl.FullscreenControl(), "top-right");
-      
+
       // Add event listeners
       this.map.on("mouseout", () => {
         this.enableBounds = true;
@@ -148,6 +150,14 @@ export default {
 
       this.map.on("mouseover", () => {
         this.enableBounds = false;
+      });
+
+      // Close popup when clicking on map
+      this.map.on("click", () => {
+        if (this.activePopup) {
+          this.activePopup.remove();
+          this.activePopup = null;
+        }
       });
 
       // Add zoom change listener to prevent over-zooming
@@ -169,17 +179,10 @@ export default {
     },
 
     initializeDriverMarker() {
-      // Create driver marker element
-      let icon = iconSelector(this.driver.status, this.driver.bearing);
-      const markerElement = document.createElement("div");
-      markerElement.innerHTML = icon;
-      markerElement.style.width = "32px";
-      markerElement.style.height = "32px";
-      markerElement.style.cursor = "pointer";
-
       // Create Mapbox marker
       this.driverMarker = new this.mapboxgl.Marker({
-        element: markerElement,
+        element: createDriverMarkerElement(this.driver.fullName, this.driver.status, this.driverLocation.bearing),
+        anchor: "center",
       })
         .setLngLat([this.driverLocation.lng, this.driverLocation.lat])
         .addTo(this.map);
@@ -319,28 +322,36 @@ export default {
         layerId,
       });
     },
+    createPopupContent(destination) {
+      return `
+      <div class='popup-content' style='padding: 12px; min-width: 200px;'>
+        <div style='font-weight: bold; margin-bottom: 8px; color: #333;'>
+          Order #${destination.orderId || destination._id}
+        </div>
+        <div style='margin-bottom: 4px;'>
+          <strong>Status:</strong> <span style='color: ${getStatusColor(destination.status)}; font-weight: bold;'>${destination.status}</span>
+        </div>
+        <div style='margin-bottom: 4px;'>
+          <strong>Address:</strong> ${destination.name || destination.address || 'N/A'}
+        </div>
+        ${destination.ETA ? `<div style='margin-bottom: 4px;'><strong>ETA:</strong> ${destination.ETA}</div>` : ''}
+        ${destination.phone ? `<div style='margin-bottom: 4px;'><strong>Phone:</strong> ${destination.phone}</div>` : ''}
+        ${destination.notes ? `<div style='margin-top: 8px; padding-top: 8px; border-top: 1px solid #eee;'><strong>Notes:</strong> ${destination.notes}</div>` : ''}
+      </div>
+      `;
+    },
     // ADD THIS: New method to create destination marker for delivered orders
     createDeliveredDestinationMarker(destination) {
       const routeId = destination._id;
-      const statusColor = getStatusColor(destination.status);
-
       // Create popup content
-      const content = `
-    <div class='rounded-xl'>
-      <p>Distance: Historical Path</p>
-      <p>Status: ${destination.status}</p>
-      <p>ETA: ${destination.ETA}</p>
-      <p>OrderId: #${destination.orderId}</p>
-      <p>Address: ${destination.name}</p>
-    </div>
-  `;
+      const popupContent = this.createPopupContent(destination);
 
       // Create popup
       const popup = new this.mapboxgl.Popup({
         offset: 25,
         closeButton: false,
         closeOnClick: false,
-      }).setHTML(content);
+      }).setHTML(popupContent);
 
       // Create destination marker using CustomMarkerMapbox
       const customLabelMarker = new CustomMarkerMapbox(
@@ -458,13 +469,32 @@ export default {
         destination.status = "QUEUE";
       }
 
+      // Create popup for this marker
+      const popupContent = this.createPopupContent(destination);
+      const popup = new this.mapboxgl.Popup({
+        offset: 25,
+        closeButton: true,
+        closeOnClick: false,
+        className: 'custom-popup'
+      }).setHTML(popupContent);
+
       const customLabelMarker = new CustomMarkerMapbox(
         latLng,
         [destination],
         destination.status,
         this.map,
         (items, clickedItemId) => {
-          this.showMarkerInfoInDialog = { pointKey, itemId: clickedItemId };
+          // Close any existing popup
+          if (this.activePopup) {
+            this.activePopup.remove();
+          }
+          
+          // Show popup for the clicked marker
+          popup.setLngLat([destination.lng, destination.lat]).addTo(this.map);
+          this.activePopup = popup;
+          
+          // Emit event for parent component if needed
+          this.$emit("marker-clicked", destination);
         },
         this.mapboxgl
       );
@@ -477,6 +507,7 @@ export default {
         type: "point",
         items: [destination],
         customLabelMarker,
+        popup: popup,
         status: destination.status,
       };
 
@@ -492,6 +523,12 @@ export default {
         // Update the existing CustomMarker instead of recreating it
         pointOnMap.customLabelMarker.updateItems(pointOnMap.items);
         pointOnMap.customLabelMarker.show();
+        
+        // Update popup content if popup exists
+        if (pointOnMap.popup) {
+          const popupContent = this.createPopupContent(destination);
+          pointOnMap.popup.setHTML(popupContent);
+        }
       } else if (pointOnMap.items && pointOnMap.items.length > 0) {
         // Create new CustomMarker for existing point
         const latLng = {
@@ -499,22 +536,41 @@ export default {
           lng: destination.lng,
         };
 
+        // Create popup for this marker
+        const popupContent = this.createPopupContent(destination);
+        const popup = new this.mapboxgl.Popup({
+          offset: 25,
+          closeButton: true,
+          closeOnClick: false,
+          className: 'custom-popup'
+        }).setHTML(popupContent);
+
         pointOnMap.customLabelMarker = new CustomMarkerMapbox(
           latLng,
           pointOnMap.items,
           pointOnMap.status,
           this.map,
           (items, clickedItemId) => {
-            this.showMarkerInfoInDialog = {
-              pointKey,
-              itemId: clickedItemId,
-            };
+            // Close any existing popup
+            if (this.activePopup) {
+              this.activePopup.remove();
+            }
+            
+            // Show popup for the clicked marker
+            popup.setLngLat([destination.lng, destination.lat]).addTo(this.map);
+            this.activePopup = popup;
+            
+            // Emit event for parent component if needed
+            this.$emit("marker-clicked", destination);
           },
           this.mapboxgl
         );
 
         // Add the new custom marker to the map
         pointOnMap.customLabelMarker.addTo(this.map);
+        
+        // Store popup reference
+        pointOnMap.popup = popup;
       }
     },
 
@@ -753,12 +809,11 @@ export default {
     smoothUpdateDirections(newLocation) {
       if (this.driverMarker) {
         this.driverMarker.setLngLat([newLocation.lng, newLocation.lat]);
-
         // Update marker icon
-        const icon = iconSelector(this.driver.status, newLocation.bearing);
         const markerElement = this.driverMarker.getElement();
-        markerElement.innerHTML = icon;
-
+        if (markerElement) {
+          updateDriverMarkerElement(markerElement, newLocation?.status, this.driver.bearing);
+        }
         const isBlink = newLocation?.isBlink === true;
         if (isBlink) {
           this.clearDriverBlinking(); // Optional: Stop previous animation
@@ -883,8 +938,18 @@ export default {
           if (markerInfo.customLabelMarker) {
             markerInfo.customLabelMarker.remove();
           }
+          // Clean up popup if it exists
+          if (markerInfo.popup) {
+            markerInfo.popup.remove();
+          }
         });
         this.markers.clear();
+        
+        // Clear active popup
+        if (this.activePopup) {
+          this.activePopup.remove();
+          this.activePopup = null;
+        }
 
         resolve(true);
       });
@@ -933,6 +998,11 @@ export default {
       this.clearAllPaths();
       if (this.driverMarker) {
         this.driverMarker.remove();
+      }
+      // Close any active popup
+      if (this.activePopup) {
+        this.activePopup.remove();
+        this.activePopup = null;
       }
       this.map.remove();
     }

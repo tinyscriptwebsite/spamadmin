@@ -17,31 +17,6 @@
   cursor: pointer !important;
 }
 
-/* Driver marker specific styles to prevent grab cursor */
-.driver-marker {
-  cursor: pointer !important;
-  user-select: none !important;
-  -webkit-user-select: none !important;
-  -moz-user-select: none !important;
-  -ms-user-select: none !important;
-  background: transparent !important;
-  border: none !important;
-  outline: none !important;
-}
-
-.driver-marker:hover {
-  cursor: pointer !important;
-}
-
-/* Override any grab cursor styles */
-.driver-marker * {
-  cursor: pointer !important;
-  user-select: none !important;
-  -webkit-user-select: none !important;
-  -moz-user-select: none !important;
-  -ms-user-select: none !important;
-}
-
 /* Custom popup styles */
 .mapboxgl-popup {
   width: 350px !important;
