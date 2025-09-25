@@ -227,10 +227,7 @@ export default {
         const isChatActive = this.isChatCurrentlyActive(chat);
         console.log(isChatActive)
         if (!isChatActive) {
-          // Only increment unread count and show notification if chat is not active
-          this.$store.dispatch("chat/incrementUnreadCount", chat);
-
-          // Show notification for new message
+          // Show notification for new message (unread count is handled by messages page)
           if (sender && text) {
             this.showNotification(
               "info",
