@@ -1,17 +1,46 @@
 <template>
   <div>
-    <a v-if="!useSingleDrawer" @click="drawer = true" class="me-1 d-inline-block" title="Chat with Driver"><img
-        src="/images/chat-icon.svg" alt="complaint" width="24" height="24" class="mw-100 h-auto" /></a>
-    <v-navigation-drawer :hide-overlay="false" v-model="drawer" fixed right width="390" app>
-      <div class="chat-slider active" :style="orderInformation ? 'left: 0' : 'right: 0'">
+    <a
+      v-if="!useSingleDrawer"
+      @click="drawer = true"
+      class="me-1 d-inline-block"
+      title="Chat with Driver"
+      ><img
+        src="/images/chat-icon.svg"
+        alt="complaint"
+        width="24"
+        height="24"
+        class="mw-100 h-auto"
+    /></a>
+    <v-navigation-drawer
+      :hide-overlay="false"
+      v-model="drawer"
+      fixed
+      right
+      width="390"
+      app
+    >
+      <div
+        class="chat-slider active"
+        :style="orderInformation ? 'left: 0' : 'right: 0'"
+      >
         <div v-if="chatInformation" class="chat-slider-header">
           <div class="d-flex align-center justify-start">
             <div class="chat-p-dp-holder">
-              <img v-if="chatInformation?.personInformation?.avatar"
+              <img
+                v-if="chatInformation?.personInformation?.avatar"
                 :src="`http://api.spamadmin.cloud/files/${chatInformation?.personInformation?.avatar}`"
-                :alt="chatInformation?.personInformation?.fullName" width="40" height="40" />
-              <img v-else src="/images/user-placeholder.webp" :alt="chatInformation?.personInformation?.fullName"
-                width="40" height="40" />
+                :alt="chatInformation?.personInformation?.fullName"
+                width="40"
+                height="40"
+              />
+              <img
+                v-else
+                src="/images/user-placeholder.webp"
+                :alt="chatInformation?.personInformation?.fullName"
+                width="40"
+                height="40"
+              />
             </div>
             <div class="d-flex align-start px-1 flex-column justify-end">
               <p class="font-weight-bold white--text">
@@ -28,11 +57,18 @@
         <div v-else class="chat-slider-body" ref="chatBody">
           <order-status-in-chat v-if="drawer" :orderId="orderId" />
           <div v-for="item in items" :key="item._id">
-            <div :class="{
-              'chat-conv-item': true,
-              'chat-conv-item-sent': item.creator === $auth?.user?.data?.uniqueId,
-            }">
-              <p v-html="convertText(item.text)" class="text-break" style="max-width: 20rem"></p>
+            <div
+              :class="{
+                'chat-conv-item': true,
+                'chat-conv-item-sent':
+                  item.creator === $auth?.user?.data?.uniqueId,
+              }"
+            >
+              <p
+                v-html="convertText(item.text)"
+                class="text-break"
+                style="max-width: 20rem"
+              ></p>
               <p class="chat-conv-datetime">
                 {{
                   new Date(item.createdAt).toLocaleDateString("ca", {
@@ -45,7 +81,11 @@
             </div>
           </div>
         </div>
-        <chat-footer v-if="chatInformation" :chatInformation="chatInformation" @update="afterSendMessage" />
+        <chat-footer
+          v-if="chatInformation"
+          :chatInformation="chatInformation"
+          @update="afterSendMessage"
+        />
       </div>
     </v-navigation-drawer>
   </div>
@@ -168,7 +208,7 @@ export default {
     getMessages() {
       this.loading = true;
       this.$axios({
-        url: `/api/v1/chat/messages/${this.chatInformation?.chatId}?fields=-room,-__v,-updatedAt&sort=createdAt`,
+        url: `/api/v1/chat/messages/${this.chatInformation?.chatId}?fields=-room,-__v,-updatedAt&sort=createdAt&limit=50`,
         method: "get",
       })
         .then((response) => {

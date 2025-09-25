@@ -100,7 +100,11 @@ export default {
           agent: false,
           upgrade: false,
           withCredentials: true,
-          reconnection: true,
+          reconnection: true, // enable auto reconnect
+          reconnectionAttempts: 10, // retry up to 10 times
+          reconnectionDelay: 2000, // wait 2s between retries
+          reconnectionDelayMax: 10000, // max delay is 10s
+          randomizationFactor: 0.5,
           auth: { token: this.$auth.strategy.token.get() },
         });
         this.socket = this.$root.socket;

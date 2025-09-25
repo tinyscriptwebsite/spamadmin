@@ -262,29 +262,22 @@
                       }"
                     >
                       <div class="message-bubble">
-                        <!-- Message Text -->
-                        <p
-                          v-if="getMessageText(message)"
-                          class="message-text"
-                          v-html="convertText(getMessageText(message))"
-                        ></p>
-
                         <!-- File Attachments -->
                         <div
                           v-if="hasFileAttachments(message)"
                           class="message-attachments"
                         >
                           <MessageAttachment
-                            v-for="(file, fileIndex) in getFileAttachments(
-                              message
-                            )"
-                            :key="`file_${fileIndex}`"
-                            :fileUrl="file.url || file"
-                            :fileName="file.name || `File ${fileIndex + 1}`"
-                            :fileSize="file.size || 0"
-                            :fileType="file.type || 'application/octet-stream'"
+                            :key="`file_${message._id}_${messageIndex}`"
+                            :fileUrl="getFileAttachments(message) || ''"
                           />
                         </div>
+                        <!-- Message Text -->
+                        <p
+                          v-else-if="getMessageText(message)"
+                          class="message-text"
+                          v-html="convertText(getMessageText(message))"
+                        ></p>
 
                         <div class="message-meta">
                           <span class="message-time">
@@ -348,6 +341,7 @@
 <script>
 import UnreadCountBadge from "~/components/UnreadCountBadge.vue";
 import MessageAttachment from "~/components/MessageAttachment.vue";
+import baseUrl from "~/config";
 
 export default {
   layout: "dashboard",
@@ -687,44 +681,38 @@ export default {
 
     hasFileAttachments(message) {
       // Check for file attachments in various possible fields
+      if (!message.text) return false;
       return (
-        (message.files && message.files.length > 0) ||
-        (message.attachments && message.attachments.length > 0) ||
-        (message.fileUrls && message.fileUrls.length > 0) ||
-        (message.text && message.text.includes("[File:"))
+        message.text.endsWith(".png") ||
+        message.text.endsWith(".jpg") ||
+        message.text.endsWith(".jpeg") ||
+        message.text.endsWith(".gif")
       );
     },
 
     getFileAttachments(message) {
-      // Extract file attachments from various possible fields
-      if (message.files && message.files.length > 0) {
-        return message.files;
+      if (
+        message.text.endsWith(".png") ||
+        message.text.endsWith(".jpg") ||
+        message.text.endsWith(".jpeg") ||
+        message.text.endsWith(".gif")
+      ) {
+        return `${baseUrl}/files/${message.text}`;
       }
-
-      if (message.attachments && message.attachments.length > 0) {
-        return message.attachments;
-      }
-
-      if (message.fileUrls && message.fileUrls.length > 0) {
-        return message.fileUrls.map((url) => ({ url }));
-      }
-
-      // Extract file URLs from text if they were embedded
-      if (message.text && message.text.includes("[File:")) {
-        const fileMatches = message.text.match(/\[File: ([^\]]+)\]/g);
-        if (fileMatches) {
-          return fileMatches.map((match) => {
-            const url = match.replace("[File: ", "").replace("]", "");
-            return { url, name: "Attached File" };
-          });
-        }
-      }
-
-      return [];
+      return "";
     },
 
     getMessageText(message) {
-      if (!message.text) return "";
+      if (
+        !message.text ||
+        message.text === "" ||
+        message.text.endsWith(".png") ||
+        message.text.endsWith(".jpg") ||
+        message.text.endsWith(".jpeg") ||
+        message.text.endsWith(".gif")
+      ) {
+        return "";
+      }
 
       // Remove file references if they were embedded in text
       let text = message.text;
@@ -738,7 +726,7 @@ export default {
     getMessages() {
       this.messagesLoading = true;
       this.$axios({
-        url: `/api/v1/chat/messages/${this.activeChat?._id}?fields=-room,-__v,-updatedAt&sort=createdAt&limit='10000'`,
+        url: `/api/v1/chat/messages/${this.activeChat?._id}?fields=-room,-__v,-updatedAt&sort=createdAt&limit=500`,
         method: "get",
       })
         .then((response) => {
@@ -1033,6 +1021,7 @@ export default {
 .messages-list {
   height: 100%;
   overflow-y: auto;
+  width: 100%;
   padding: 16px;
 }
 

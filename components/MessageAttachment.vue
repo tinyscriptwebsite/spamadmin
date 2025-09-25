@@ -2,9 +2,9 @@
   <div class="message-attachment">
     <!-- Image Preview -->
     <div v-if="isImage" class="attachment-image">
-      <img 
-        :src="fileUrl" 
-        :alt="fileName"
+      <img
+        :src="fileUrl"
+        alt="text"
         @click="openImagePreview"
         class="attachment-image-preview"
       />
@@ -14,16 +14,9 @@
         </v-btn>
       </div>
     </div>
-    
+
     <!-- File Attachment -->
     <div v-else class="attachment-file">
-      <div class="file-icon">
-        <i :class="fileIcon"></i>
-      </div>
-      <div class="file-info">
-        <div class="file-name">{{ fileName }}</div>
-        <div class="file-size">{{ formatFileSize(fileSize) }}</div>
-      </div>
       <div class="file-actions">
         <v-btn icon small @click="downloadFile">
           <i class="fas fa-download"></i>
@@ -33,22 +26,17 @@
         </v-btn>
       </div>
     </div>
-    
+
     <!-- Image Preview Modal -->
     <v-dialog v-model="showImagePreview" max-width="800px">
       <v-card>
         <v-card-title class="d-flex justify-space-between align-center">
-          <span>{{ fileName }}</span>
           <v-btn icon @click="showImagePreview = false">
             <i class="fas fa-times"></i>
           </v-btn>
         </v-card-title>
         <v-card-text class="pa-0">
-          <img 
-            :src="fileUrl" 
-            :alt="fileName"
-            class="preview-image"
-          />
+          <img :src="fileUrl" alt="image" class="preview-image" />
         </v-card-text>
         <v-card-actions>
           <v-spacer></v-spacer>
@@ -64,80 +52,50 @@
 
 <script>
 export default {
-  name: 'MessageAttachment',
+  name: "MessageAttachment",
   props: {
     fileUrl: {
       type: String,
-      required: true
+      required: true,
     },
-    fileName: {
-      type: String,
-      required: true
-    },
-    fileSize: {
-      type: Number,
-      default: 0
-    },
-    fileType: {
-      type: String,
-      default: ''
-    }
   },
-  
+
   data() {
     return {
-      showImagePreview: false
+      showImagePreview: false,
     };
   },
-  
+
   computed: {
     isImage() {
-      return this.fileType.startsWith('image/');
+      return (
+        this.fileUrl.endsWith("png") ||
+        this.fileUrl.endsWith("jpg") ||
+        this.fileUrl.endsWith("jpeg") ||
+        this.fileUrl.endsWith("gif")
+      );
     },
-    
-    fileIcon() {
-      const type = this.fileType.toLowerCase();
-      
-      if (type.includes('pdf')) return 'fas fa-file-pdf';
-      if (type.includes('word') || type.includes('document')) return 'fas fa-file-word';
-      if (type.includes('excel') || type.includes('spreadsheet')) return 'fas fa-file-excel';
-      if (type.includes('powerpoint') || type.includes('presentation')) return 'fas fa-file-powerpoint';
-      if (type.includes('text')) return 'fas fa-file-alt';
-      if (type.includes('zip') || type.includes('archive')) return 'fas fa-file-archive';
-      if (type.includes('video')) return 'fas fa-file-video';
-      if (type.includes('audio')) return 'fas fa-file-audio';
-      
-      return 'fas fa-file';
-    }
   },
-  
+
   methods: {
-    formatFileSize(bytes) {
-      if (bytes === 0) return '0 Bytes';
-      const k = 1024;
-      const sizes = ['Bytes', 'KB', 'MB', 'GB'];
-      const i = Math.floor(Math.log(bytes) / Math.log(k));
-      return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
-    },
-    
     openImagePreview() {
       this.showImagePreview = true;
     },
-    
+
     downloadFile() {
-      const link = document.createElement('a');
+      const link = document.createElement("a");
       link.href = this.fileUrl;
       link.download = this.fileName;
-      link.target = '_blank';
+      link.target = "_blank";
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
     },
-    
+
     openFile() {
-      window.open(this.fileUrl, '_blank');
-    }
-  }
+      window.open(this.fileUrl, "_blank");
+    },
+  },
 };
 </script>
 
@@ -243,20 +201,20 @@ export default {
   .attachment-image {
     max-width: 150px;
   }
-  
+
   .attachment-file {
     max-width: 250px;
   }
-  
+
   .file-icon {
     font-size: 20px;
     width: 28px;
   }
-  
+
   .file-name {
     font-size: 13px;
   }
-  
+
   .file-size {
     font-size: 11px;
   }
