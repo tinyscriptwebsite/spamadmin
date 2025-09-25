@@ -823,7 +823,6 @@ export default {
         this.list = filterByRange(this.allList, originalStart, originalEnd);
         const previousOrders = filterByRange(this.allList, prevStart, prevEnd);
 
-        console.log("historyList", this.historyList);
 
         this.$emit("order-lists", {
           order: {

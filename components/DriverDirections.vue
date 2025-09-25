@@ -12,8 +12,7 @@
       />
       <div class="map-holder-1-info-holder-1 rounded-top-4 rounded-bottom-0">
         <div class="d-flex align-center justify-end pa-0 ma-0">
-          <div class="col-6">
-          </div>
+          <div class="col-6"></div>
         </div>
       </div>
     </div>
@@ -26,7 +25,6 @@ import {
   CustomMarkerMapbox,
   getStatusColor,
   greenColor,
-  iconSelector,
   updateDriverMarkerElement,
 } from "~/utils/utils";
 import { throttle } from "lodash";
@@ -61,6 +59,8 @@ export default {
       driverLocation: {
         lat: undefined,
         lng: undefined,
+        bearing: undefined,
+        isBlink: false,
       },
       enableBounds: true,
       updateThrottle: 1000,
@@ -392,106 +392,6 @@ export default {
       </div>
       `;
     },
-    // ADD THIS: New method to create destination marker for delivered orders
-    createDeliveredDestinationMarker(destination) {
-      const routeId = destination._id;
-      // Create popup content
-      const popupContent = this.createPopupContent(destination);
-
-      // Create popup
-      const popup = new this.mapboxgl.Popup({
-        offset: 25,
-        closeButton: false,
-        closeOnClick: false,
-      }).setHTML(popupContent);
-
-      // Create destination marker using CustomMarkerMapbox
-      const customLabelMarker = new CustomMarkerMapbox(
-        { lat: destination.lat, lng: destination.lng },
-        [destination],
-        destination.status,
-        this.map,
-        (items, clickedItemId) => {
-          // Handle marker click - show popup
-          if (this.activePopup) this.activePopup.remove();
-          popup.setLngLat([destination.lng, destination.lat]).addTo(this.map);
-          this.activePopup = popup;
-          this.$emit("direction-hover", destination._id);
-        },
-        this.mapboxgl
-      );
-
-      // Add the custom marker to the map
-      customLabelMarker.addTo(this.map);
-
-      // Store references
-      this.routes[routeId] = {
-        marker: customLabelMarker,
-        popup: popup,
-        sourceId: null, // No route source for delivered orders
-        layerId: null, // No route layer for delivered orders
-      };
-    },
-    drawDeliveredRoute(destination) {
-      if (
-        !destination.driverPointHistory ||
-        destination.driverPointHistory.length < 2
-      )
-        return;
-
-      // Simplify the path to remove duplicate points
-      const simplifiedPath = this.simplifyPath(destination.driverPointHistory);
-      const coordinates = simplifiedPath.map((p) => [p.lng, p.lat]);
-
-      // Create GeoJSON for the historical path
-      const routeGeoJSON = {
-        type: "Feature",
-        properties: {
-          id: `delivered-path-${destination._id}`,
-          color: this.historyRouteOptions.strokeColor,
-          opacity: this.historyRouteOptions.strokeOpacity,
-          weight: this.historyRouteOptions.strokeWeight,
-        },
-        geometry: {
-          type: "LineString",
-          coordinates: coordinates,
-        },
-      };
-
-      // Add source and layer for the historical path
-      const sourceId = `delivered-path-source-${destination._id}`;
-      const layerId = `delivered-path-layer-${destination._id}`;
-
-      if (this.map.getSource(sourceId)) {
-        this.map.removeLayer(layerId);
-        this.map.removeSource(sourceId);
-      }
-
-      this.map.addSource(sourceId, {
-        type: "geojson",
-        data: routeGeoJSON,
-      });
-
-      this.map.addLayer({
-        id: layerId,
-        type: "line",
-        source: sourceId,
-        layout: {
-          "line-join": "round",
-          "line-cap": "round",
-        },
-        paint: {
-          "line-color": this.historyRouteOptions.strokeColor,
-          "line-opacity": this.historyRouteOptions.strokeOpacity,
-          "line-width": this.historyRouteOptions.strokeWeight,
-        },
-      });
-
-      this.routeOnMap.set(`delivered-path-${destination._id}`, {
-        sourceId,
-        layerId,
-      });
-    },
     simplifyPath(points) {
       const simplified = [];
       let lastPoint = null;
@@ -513,7 +413,6 @@ export default {
 
       return simplified;
     },
-
     // Create destination marker like AllDeliveriesMapV1Mapbox
     createDestinationMarker(destination, pointKey, latLng) {
       // Ensure status is properly set before creating marker
@@ -565,7 +464,6 @@ export default {
 
       this.markers.set(pointKey, markerInfo);
     },
-
     // Update destination marker like AllDeliveriesMapV1Mapbox
     updateDestinationMarker(pointOnMap, destination, pointKey) {
       // Update the items array for the CustomMarker (if it's a cluster)
@@ -602,7 +500,7 @@ export default {
           pointOnMap.items,
           pointOnMap.status,
           this.map,
-          (items, clickedItemId) => {
+          () => {
             // Close any existing popup
             if (this.activePopup) {
               this.activePopup.remove();
@@ -884,7 +782,7 @@ export default {
           updateDriverMarkerElement(
             markerElement,
             this.driver?.status,
-            this.driver.bearing
+            this.driverLocation.bearing
           );
         }
         const isBlink = newLocation?.isBlink === true;
@@ -983,44 +881,6 @@ export default {
       // Update walking paths if they exist
       // (Add similar update logic for walking paths here)
     },
-    updateBounds(newLocation) {
-      if (this.mapboxgl) {
-        const bounds = new this.mapboxgl.LngLatBounds();
-        bounds.extend([newLocation.lng, newLocation.lat]);
-        this.destinations.forEach((dest) => {
-          bounds.extend([dest.lng, dest.lat]);
-        });
-      }
-    },
-
-    zoomToProgressDestination() {
-      if (!this.map || !this.driverLocation || !this.mapboxgl) return;
-
-      // Find the first destination with PROGRESS status
-      const progressDestination = this.destinations.find(
-        (dest) => dest.status && dest.status.includes("PROGRESS")
-      );
-
-      if (progressDestination) {
-        // Calculate optimal zoom based on distance
-        const optimalZoom = this.setOptimalZoom(
-          this.driverLocation,
-          progressDestination
-        );
-
-        // Create bounds to include driver and the progress destination
-        const bounds = new this.mapboxgl.LngLatBounds();
-        bounds.extend([this.driverLocation.lng, this.driverLocation.lat]);
-        bounds.extend([progressDestination.lng, progressDestination.lat]);
-
-        // Fit bounds with controlled padding and optimal zoom
-        this.map.fitBounds(bounds, {
-          padding: { top: 80, right: 80, bottom: 80, left: 80 },
-          maxZoom: optimalZoom, // Use calculated optimal zoom
-        });
-      }
-    },
-
     clearAllPaths() {
       return new Promise((resolve) => {
         // Clear all route layers and sources
@@ -1096,43 +956,6 @@ export default {
 
         resolve(true);
       });
-    },
-
-    // Method to set optimal zoom level based on distance
-    setOptimalZoom(origin, destination) {
-      if (!this.map || !origin || !destination) return;
-
-      // Calculate distance using Mapbox utils or fallback calculation
-      const distance =
-        this.$mapbox.utils.calculateDistance(
-          [origin.lng, origin.lat],
-          [destination.lng, destination.lat]
-        ) * 1000; // Convert to meters
-
-      // Set zoom level based on distance
-      let optimalZoom = 12; // Default zoom
-
-      if (distance < 1000) {
-        // Less than 1km
-        optimalZoom = 15;
-      } else if (distance < 5000) {
-        // Less than 5km
-        optimalZoom = 14;
-      } else if (distance < 20000) {
-        // Less than 20km
-        optimalZoom = 13;
-      } else if (distance < 50000) {
-        // Less than 50km
-        optimalZoom = 12;
-      } else {
-        // More than 50km
-        optimalZoom = 11;
-      }
-
-      // Ensure zoom is within bounds
-      optimalZoom = Math.max(8, Math.min(18, optimalZoom));
-
-      return optimalZoom;
     },
   },
   beforeDestroy() {

@@ -67,7 +67,9 @@
           </div>
           <div class="col-md-6">
             <div class="form-group">
-              <label class="fw-semibold" for="">Phone Number <span class="text-danger">*</span></label>
+              <label class="fw-semibold" for=""
+                >Phone Number <span class="text-danger">*</span></label
+              >
               <div class="input-group ao-input-group">
                 <input
                   v-model="client.phone"
@@ -79,7 +81,10 @@
                   @blur="validatePhoneNumber"
                   maxlength="14"
                 />
-                <div v-if="validationErrors.phone" class="invalid-feedback d-block">
+                <div
+                  v-if="validationErrors.phone"
+                  class="invalid-feedback d-block"
+                >
                   Please enter a valid Canadian phone number
                 </div>
               </div>
@@ -620,7 +625,9 @@ export default {
       try {
         // Use Mapbox Geocoding API instead of Google Maps
         const response = await fetch(
-          `https://api.mapbox.com/geocoding/v5/mapbox.places/${encodeURIComponent(postalCode)}.json?access_token=${mapboxAccessToken}&types=postcode&limit=1`
+          `https://api.mapbox.com/geocoding/v5/mapbox.places/${encodeURIComponent(
+            postalCode
+          )}.json?access_token=${mapboxAccessToken}&types=postcode&limit=1`
         );
         const data = await response.json();
 
@@ -639,61 +646,55 @@ export default {
 
       // Helper function to find address component from Mapbox context
       const getComponent = (types) => {
-        const component = context.find(comp =>
-          types.some(type => comp.id.startsWith(type))
+        const component = context.find((comp) =>
+          types.some((type) => comp.id.startsWith(type))
         );
-        return component ? component.text : '';
+        return component ? component.text : "";
       };
 
       // Set city
-      this.client.city = getComponent(['place', 'locality', 'district']);
+      this.client.city = getComponent(["place", "locality", "district"]);
 
       // Set postal code (in case the API corrected it) - only if we get a valid result
-      const apiPostalCode = getComponent(['postcode']);
+      const apiPostalCode = getComponent(["postcode"]);
       if (apiPostalCode) {
         this.client.postalCode = apiPostalCode;
       }
 
       // Set country
-      const countryName = getComponent(['country']);
+      const countryName = getComponent(["country"]);
       if (countryName) {
-        const country = this.countries.find(c =>
-          c.name.toLowerCase() === countryName.toLowerCase()
+        const country = this.countries.find(
+          (c) => c.name.toLowerCase() === countryName.toLowerCase()
         );
         if (country) {
           this.client.country = country.code;
 
           // Update provinces list for the selected country
           this.proviances = orderProvinces.filter(
-            province => province.country_code === country.code
+            (province) => province.country_code === country.code
           );
         }
       }
 
       // Set province/state based on country
       if (this.client.country) {
-        const provinceName = getComponent(['region']);
+        const provinceName = getComponent(["region"]);
 
-        if (this.client.country === 'CA') {
+        if (this.client.country === "CA") {
           // For Canada, find by state code (e.g., "ON")
-          const province = this.proviances.find(p =>
-            p.state_code === provinceName ||
-            p.name === provinceName
+          const province = this.proviances.find(
+            (p) => p.state_code === provinceName || p.name === provinceName
           );
           if (province) this.client.province = province.state_code;
         } else {
           // For other countries, use the name
-          const province = this.proviances.find(p =>
-            p.name === provinceName ||
-            p.state_code === provinceName
+          const province = this.proviances.find(
+            (p) => p.name === provinceName || p.state_code === provinceName
           );
-          if (province) this.client.province = province.state_code || province.name;
+          if (province)
+            this.client.province = province.state_code || province.name;
         }
-      }
-
-      // Set address
-      if (feature.place_name) {
-        this.client.address = feature.place_name;
       }
     },
 
@@ -769,7 +770,6 @@ export default {
     },
 
     afterUpdateT(e) {
-      console.log(e.location)
       this.client.city = e.city;
       this.client.postalCode = e.postalCode;
       this.client.location = e.location;
@@ -797,15 +797,19 @@ export default {
       };
 
       // Validate phone number
-      const phone = this.client.phone.replace(/\D/g, ''); // Remove all non-digits
-      if (!this.client.phone || this.client.phone.trim() === '' || phone.length !== 10) {
+      const phone = this.client.phone.replace(/\D/g, ""); // Remove all non-digits
+      if (
+        !this.client.phone ||
+        this.client.phone.trim() === "" ||
+        phone.length !== 10
+      ) {
         this.validationErrors.phone = true;
         this.loading = false;
         return;
       } else {
         // Check if it's a valid Canadian area code (starts with 2-9, not 0 or 1)
         const areaCode = phone.substring(0, 3);
-        if (areaCode.startsWith('0') || areaCode.startsWith('1')) {
+        if (areaCode.startsWith("0") || areaCode.startsWith("1")) {
           this.validationErrors.phone = true;
           this.loading = false;
           return;
@@ -820,7 +824,7 @@ export default {
         clientDocument: this.client,
         payingCollection: this.payingCollection,
       };
-      if (this.driver) body.driver = this.driver._id;
+      if (this.driver) body.driver = this.driver._id || this.driver;
       if (this.clientId) body.client = this.clientId;
       this.$axios({
         url: `/api/v1/order/${this.orderData._id}`,
@@ -846,8 +850,8 @@ export default {
         });
     },
     formatPhoneNumber(event) {
-      let input = event.target.value.replace(/\D/g, ''); // Remove non-digits
-      let output = '';
+      let input = event.target.value.replace(/\D/g, ""); // Remove non-digits
+      let output = "";
 
       // Limit to 10 digits for Canadian phone numbers
       if (input.length > 10) {
@@ -856,32 +860,38 @@ export default {
 
       if (input.length > 0) {
         if (input.length <= 3) {
-          output = '(' + input;
+          output = "(" + input;
         } else if (input.length <= 6) {
-          output = '(' + input.substring(0, 3) + ') ' + input.substring(3);
+          output = "(" + input.substring(0, 3) + ") " + input.substring(3);
         } else {
-          output = '(' + input.substring(0, 3) + ') ' + input.substring(3, 6) + '-' + input.substring(6);
+          output =
+            "(" +
+            input.substring(0, 3) +
+            ") " +
+            input.substring(3, 6) +
+            "-" +
+            input.substring(6);
         }
       }
-      
+
       this.client.phone = output;
     },
     validatePhoneNumber() {
-      const phone = this.client.phone.replace(/\D/g, ''); // Remove all non-digits
-      
+      const phone = this.client.phone.replace(/\D/g, ""); // Remove all non-digits
+
       // Canadian phone number validation: exactly 10 digits
       if (phone.length !== 10) {
         this.validationErrors.phone = true;
         return;
       }
-      
+
       // Check if it's a valid Canadian area code (starts with 2-9, not 0 or 1)
       const areaCode = phone.substring(0, 3);
-      if (areaCode.startsWith('0') || areaCode.startsWith('1')) {
+      if (areaCode.startsWith("0") || areaCode.startsWith("1")) {
         this.validationErrors.phone = true;
         return;
       }
-      
+
       this.validationErrors.phone = false;
     },
     findUnpaidCollection() {

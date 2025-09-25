@@ -973,7 +973,6 @@ export const createDriverMarkerElement = (driverName, status, bearing = 0) => {
 // 🔄 Update marker → rotation + colors
 export const updateDriverMarkerElement = (element, status, bearing) => {
   if (!element) return;
-  console.log("Updating driver marker:", { status, bearing });
   const { primary, secondary, accent } = iconSelector(status);
   const rotationAngle = normalizeBearing(bearing);
 

@@ -1,16 +1,27 @@
 <template>
   <v-dialog v-model="dialog" max-width="450">
     <template v-slot:activator="{ on, attrs }">
-      <a v-bind="attrs" v-on="on" class="text-link-2 text-blue-1 border-blue-1 map-toggler-1 mt-2 d-table">Show Map</a>
+      <a
+        v-bind="attrs"
+        v-on="on"
+        class="text-link-2 text-blue-1 border-blue-1 map-toggler-1 mt-2 d-table"
+        >Show Map</a
+      >
     </template>
     <v-card rounded="xl" class="pa-4">
       <div class="charts-header mb-3">
         <p class="charts-title-1">Locations</p>
-        <a title="Close" @click="dialog = false"><i class="fas fa-times"></i></a>
+        <a title="Close" @click="dialog = false"
+          ><i class="fas fa-times"></i
+        ></a>
       </div>
       <div :id="mapId" class="map-container"></div>
       <p class="opacity-50 fw-semibold mb-2">Address / Name</p>
-      <p class="fw-medium mb-1 text-uppercase" v-for="item in locations" :key="item.name">
+      <p
+        class="fw-medium mb-1 text-uppercase"
+        v-for="item in locations"
+        :key="item.name"
+      >
         - {{ item.name }}
       </p>
     </v-card>
@@ -18,7 +29,7 @@
 </template>
 
 <script>
-import { getStatusColor } from '~/utils/utils.js';
+import { getStatusColor } from "~/utils/utils.js";
 
 export default {
   props: {
@@ -48,7 +59,6 @@ export default {
       polylines: [],
       routeOnMap: new Map(),
       historyRouteOptions: {
-        color: "#17bcb9", // Cyan color for driver history
         opacity: 0.7,
         width: 5,
         zIndex: 1,
@@ -59,11 +69,6 @@ export default {
         zIndex: 2,
       },
     };
-  },
-  computed: {
-    routeColor() {
-      return getStatusColor(this.orderStatus);
-    },
   },
   created() {
     this.mapId = `map-${new Date().getTime()}`;
@@ -108,8 +113,9 @@ export default {
         // Create custom marker element
         const markerEl = document.createElement("div");
         markerEl.className = "custom-marker";
-        markerEl.style.backgroundImage = `url(/images/${location.icon || "dispatcher-icon-1.png"
-          })`;
+        markerEl.style.backgroundImage = `url(/images/${
+          location.icon || "dispatcher-icon-1.png"
+        })`;
         markerEl.style.width = "32px";
         markerEl.style.height = "32px";
         markerEl.style.backgroundSize = "contain";
@@ -207,7 +213,9 @@ export default {
         this.driverLocation.length === 0 ||
         this.locations.length === 0
       ) {
-        console.warn("Cannot calculate route: missing driver location or destinations");
+        console.warn(
+          "Cannot calculate route: missing driver location or destinations"
+        );
         return;
       }
 
@@ -215,7 +223,10 @@ export default {
       const destination = [this.locations[0].lng, this.locations[0].lat];
 
       // Validate coordinates
-      if (!this.isValidCoordinate(origin[0], origin[1]) || !this.isValidCoordinate(destination[0], destination[1])) {
+      if (
+        !this.isValidCoordinate(origin[0], origin[1]) ||
+        !this.isValidCoordinate(destination[0], destination[1])
+      ) {
         console.error("Invalid coordinates detected");
         this.createFallbackRoute(origin, destination);
         return;
@@ -236,7 +247,6 @@ export default {
       this.$mapbox.utils
         .getDirections(origin, destination, "driving")
         .then((route) => {
-
           if (route && route.geometry) {
             // Wait for map style to load before creating route
             this.waitForMapStyleAndCreateRoute(route, origin, destination);
@@ -301,12 +311,11 @@ export default {
             "line-cap": "round",
           },
           paint: {
-            "line-color": this.routeColor,
+            "line-color": getStatusColor(this.orderStatus),
             "line-width": this.activeRouteOptions.width || 5,
             "line-opacity": this.activeRouteOptions.opacity || 0.8,
           },
         });
-
 
         // Verify the layer was added
         if (this.map.getLayer("route")) {
@@ -354,7 +363,7 @@ export default {
             "line-cap": "round",
           },
           paint: {
-            "line-color": this.routeColor,
+            "line-color": getStatusColor(this.orderStatus),
             "line-width": 3,
             "line-opacity": 0.8,
           },
@@ -394,7 +403,7 @@ export default {
           "line-cap": "round",
         },
         paint: {
-          "line-color": this.historyRouteOptions.color,
+          "line-color": getStatusColor(this.orderStatus),
           "line-width": this.historyRouteOptions.width,
           "line-opacity": this.historyRouteOptions.opacity,
         },
@@ -427,8 +436,8 @@ export default {
 
     isValidCoordinate(lng, lat) {
       return (
-        typeof lng === 'number' &&
-        typeof lat === 'number' &&
+        typeof lng === "number" &&
+        typeof lat === "number" &&
         !isNaN(lng) &&
         !isNaN(lat) &&
         lng >= -180 &&
@@ -441,11 +450,14 @@ export default {
     calculateDistance(point1, point2) {
       // Calculate distance between two points in meters using Haversine formula
       const R = 6371000; // Earth's radius in meters
-      const dLat = (point2[1] - point1[1]) * Math.PI / 180;
-      const dLng = (point2[0] - point1[0]) * Math.PI / 180;
-      const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-        Math.cos(point1[1] * Math.PI / 180) * Math.cos(point2[1] * Math.PI / 180) *
-        Math.sin(dLng / 2) * Math.sin(dLng / 2);
+      const dLat = ((point2[1] - point1[1]) * Math.PI) / 180;
+      const dLng = ((point2[0] - point1[0]) * Math.PI) / 180;
+      const a =
+        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos((point1[1] * Math.PI) / 180) *
+          Math.cos((point2[1] * Math.PI) / 180) *
+          Math.sin(dLng / 2) *
+          Math.sin(dLng / 2);
       const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
       return R * c;
     },
@@ -460,14 +472,13 @@ export default {
         this.createRouteManually(route);
         this.updateMapBounds(origin, destination, route);
       } else {
-
         // Add timeout to prevent infinite waiting
         const timeout = setTimeout(() => {
           this.createRouteManually(route);
           this.updateMapBounds(origin, destination, route);
         }, 3000); // 3 second timeout
 
-        this.map.on('styledata', () => {
+        this.map.on("styledata", () => {
           if (this.map.isStyleLoaded()) {
             clearTimeout(timeout);
             this.createRouteManually(route);
@@ -491,7 +502,7 @@ export default {
           this.createFallbackRoute(origin, destination);
         }, 3000); // 3 second timeout
 
-        this.map.on('styledata', () => {
+        this.map.on("styledata", () => {
           if (this.map.isStyleLoaded()) {
             clearTimeout(timeout);
             this.createFallbackRoute(origin, destination);

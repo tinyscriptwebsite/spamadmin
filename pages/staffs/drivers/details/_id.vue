@@ -855,7 +855,6 @@ export default {
       const dateWiseCancle = filterByStatuse(cancelledStatuses, currentOrders);
       const dateWiseCancleOrders = groupArrayByDate(dateWiseCancle);
       const datewiseRollOver = groupArrayByDate(currentOrders);
-      console.log(currentHistory)
       this.logActivitylist = currentHistory
 
       this.state = {

@@ -738,7 +738,7 @@ export default {
     getMessages() {
       this.messagesLoading = true;
       this.$axios({
-        url: `/api/v1/chat/messages/${this.activeChat?._id}?fields=-room,-__v,-updatedAt&sort=createdAt&limit=10000`,
+        url: `/api/v1/chat/messages/${this.activeChat?._id}?fields=-room,-__v,-updatedAt&sort=createdAt&limit='10000'`,
         method: "get",
       })
         .then((response) => {
