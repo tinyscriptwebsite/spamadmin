@@ -396,7 +396,7 @@
                     lng: data?.driver?.location?.coordinates[0],
                   },
                 ]
-                " />
+                " :orderStatus="data?.status" />
             </div>
           </div>
         </div>

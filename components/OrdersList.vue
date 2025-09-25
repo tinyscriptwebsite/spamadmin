@@ -5,8 +5,19 @@
       <div class="row align-items-center g-3">
         <div class="col-md-9">
           <div class="form-group position-relative search-input-group h-100">
-            <v-text-field outlined type="text" label="Search" persistent-placeholder class="rounded-lg"
-              background-color="white" hide-details dense prefix="🔍" placeholder="..." v-model="search" />
+            <v-text-field
+              outlined
+              type="text"
+              label="Search"
+              persistent-placeholder
+              class="rounded-lg"
+              background-color="white"
+              hide-details
+              dense
+              prefix="🔍"
+              placeholder="..."
+              v-model="search"
+            />
           </div>
         </div>
         <div class="col-md-3">
@@ -17,72 +28,131 @@
 
     <div class="col-12">
       <v-scale-transition hide-on-leave>
-        <v-progress-linear indeterminate v-if="loading" height="10" color="amber" rounded />
+        <v-progress-linear
+          indeterminate
+          v-if="loading"
+          height="10"
+          color="amber"
+          rounded
+        />
       </v-scale-transition>
-      <div v-for="item in filteredList" :key="item._id" class="card rounded-4 p-3 mb-3">
+      <div
+        v-for="item in filteredList"
+        :key="item._id"
+        class="card rounded-4 p-3 mb-3"
+      >
         <div class="row">
           <div class="col-md-5">
             <p class="cc-header-title-1">
-              <img :src="getDeliveryBadgeIcon(item.status)" width="36" height="36" alt="Truck"
-                class="mw-100 h-auto me-1" />
+              <img
+                :src="getDeliveryBadgeIcon(item.status)"
+                width="36"
+                height="36"
+                alt="Truck"
+                class="mw-100 h-auto me-1"
+              />
               {{ item.address }}
             </p>
           </div>
           <div class="col-md-7 text-end d-flex align-center justify-end">
-            <chat-with-person v-if="item.driver" :orderId="item._id" :name="item.driver.fullName" />
+            <chat-with-person
+              v-if="item.driver"
+              :orderId="item._id"
+              :name="item.driver.fullName"
+            />
 
             <complaint :defaultQuery="`?order=${item._id}`" />
-            <assign-for-collection v-if="item.unpaidCollection > 0" @update="afterRescheduleOrder"
-              :orderId="item?.orderId" :order="item" />
-            <RescheduleOrder v-if="item.status.includes('RESCHEDULE')" :id="item._id" :orderData="item"
-              @update="afterRescheduleOrder" />
-            <create-complaint :driver="item.driver?._id" :creator="item.creator?._id" :client="item.client?._id"
-              :currentDriverName="item.driver?.fullName" :orderId="item.orderId" :order="item._id" />
+            <assign-for-collection
+              v-if="item.unpaidCollection > 0"
+              @update="afterRescheduleOrder"
+              :orderId="item?.orderId"
+              :order="item"
+            />
+            <RescheduleOrder
+              v-if="item.status.includes('RESCHEDULE')"
+              :id="item._id"
+              :orderData="item"
+              @update="afterRescheduleOrder"
+            />
+            <create-complaint
+              :driver="item.driver?._id"
+              :creator="item.creator?._id"
+              :client="item.client?._id"
+              :currentDriverName="item.driver?.fullName"
+              :orderId="item.orderId"
+              :order="item._id"
+            />
 
-            <cancel-order v-if="
-              !item.status.includes('CANCELLED') &&
-              !item.status.includes('DELIVERED')
-            " :id="item._id" @update="afterCancelOrder" />
-            <EditOrder v-if="
-              item.status.includes('PENDING_ORDER') ||
-              item.status.includes('RESCHEDULE')
-            " :id="item._id">
+            <cancel-order
+              v-if="
+                !item.status.includes('CANCELLED') &&
+                !item.status.includes('DELIVERED')
+              "
+              :id="item._id"
+              @update="afterCancelOrder"
+            />
+            <EditOrder
+              v-if="
+                item.status.includes('PENDING_ORDER') ||
+                item.status.includes('RESCHEDULE')
+              "
+              :id="item._id"
+            >
               <template #trigger="{ openDrawer }">
-                <v-btn @click="openDrawer" outlined large v-if="
-                  item.status.includes('PENDING_ORDER') ||
-                  item.status.includes('RESCHEDULE')
-                " class="btn-blue-bordered-1 d-inline-block co-slider-opener mx-1">Edit Order</v-btn>
+                <v-btn
+                  @click="openDrawer"
+                  outlined
+                  large
+                  v-if="
+                    item.status.includes('PENDING_ORDER') ||
+                    item.status.includes('RESCHEDULE')
+                  "
+                  class="btn-blue-bordered-1 d-inline-block co-slider-opener mx-1"
+                  >Edit Order</v-btn
+                >
               </template>
             </EditOrder>
 
-            <reorder v-if="
-              item.status.includes('DELIVERED') &&
-              item.client &&
-              item.product &&
-              item.package
-            " :payload="{
-              client: item.client,
-              destinationLocation: item.destinationLocation,
-              product: item.product,
-              package: item.package,
-              driver: item.driver,
-            }" @update="afterReorder" />
+            <reorder
+              v-if="
+                item.status.includes('DELIVERED') &&
+                item.client &&
+                item.product &&
+                item.package
+              "
+              :payload="{
+                client: item.client,
+                destinationLocation: item.destinationLocation,
+                product: item.product,
+                package: item.package,
+                driver: item.driver,
+              }"
+              @update="afterReorder"
+            />
           </div>
         </div>
-        <p v-if="item.status.includes('RESCHEDULE')" :class="`line-height-1 text-start mt-4 badge ${item.status.includes('RESCHEDULED')
-          ? 'badge-cyan-1'
-          : 'badge-purple-1'
-          }`">
+        <p
+          v-if="item.status.includes('RESCHEDULE')"
+          :class="`line-height-1 text-start mt-4 badge ${
+            item.status.includes('RESCHEDULED')
+              ? 'badge-cyan-1'
+              : 'badge-purple-1'
+          }`"
+        >
           Reason: {{ item.rescheduleReason }}
         </p>
-        <span v-if="item.status.includes('CANCELLED')"
-          class="badge badge-red-1 w-100 py-2 my-2 rounded-2 text-start fw-medium">This order has been cancelled, {{
-            item.cancelReason }}
+        <span
+          v-if="item.status.includes('CANCELLED')"
+          class="badge badge-red-1 w-100 py-2 my-2 rounded-2 text-start fw-medium"
+          >This order has been cancelled, {{ item.cancelReason }}
         </span>
         <div class="dt-layout-row dt-layout-table my-5">
           <div class="dt-layout-cell dt-layout-full">
-            <table class="display nowrap orders-table cuotable dataTable dtr-inline" id="DataTables_Table_0"
-              style="width: 100%">
+            <table
+              class="display nowrap orders-table cuotable dataTable dtr-inline"
+              id="DataTables_Table_0"
+              style="width: 100%"
+            >
               <colgroup>
                 <col data-dt-column="0" style="width: 149.461px" />
                 <col data-dt-column="1" style="width: 285px" />
@@ -95,54 +165,123 @@
               </colgroup>
               <thead>
                 <tr role="row">
-                  <th data-dt-column="0" rowspan="1" colspan="1"
-                    class="dt-type-numeric dt-orderable-asc dt-orderable-desc" aria-label="Order ID: Activate to sort"
-                    tabindex="0">
-                    <span class="dt-column-title" role="button">Order ID</span><span class="dt-column-order"></span>
-                  </th>
-                  <th data-dt-column="1" rowspan="1" colspan="1" class="dt-orderable-asc dt-orderable-desc"
-                    aria-label="Driver: Activate to sort" tabindex="0">
-                    <span class="dt-column-title" role="button">Driver</span><span class="dt-column-order"></span>
-                  </th>
-                  <th data-dt-column="2" rowspan="1" colspan="1" class="dt-orderable-asc dt-orderable-desc"
-                    aria-label="Product: Activate to sort" tabindex="0">
-                    <span class="dt-column-title" role="button">Product</span><span class="dt-column-order"></span>
-                  </th>
-                  <th data-dt-column="3" rowspan="1" colspan="1"
+                  <th
+                    data-dt-column="0"
+                    rowspan="1"
+                    colspan="1"
                     class="dt-type-numeric dt-orderable-asc dt-orderable-desc"
-                    aria-label="Order Amount: Activate to sort" tabindex="0">
-                    <span class="dt-column-title" role="button">Order Amount</span><span class="dt-column-order"></span>
+                    aria-label="Order ID: Activate to sort"
+                    tabindex="0"
+                  >
+                    <span class="dt-column-title" role="button">Order ID</span
+                    ><span class="dt-column-order"></span>
                   </th>
-                  <th data-dt-column="4" rowspan="1" colspan="1" class="dt-orderable-asc dt-orderable-desc"
-                    aria-label="Order Quantity: Activate to sort" tabindex="0">
-                    <span class="dt-column-title" role="button">Order Quantity</span><span
-                      class="dt-column-order"></span>
+                  <th
+                    data-dt-column="1"
+                    rowspan="1"
+                    colspan="1"
+                    class="dt-orderable-asc dt-orderable-desc"
+                    aria-label="Driver: Activate to sort"
+                    tabindex="0"
+                  >
+                    <span class="dt-column-title" role="button">Driver</span
+                    ><span class="dt-column-order"></span>
                   </th>
-                  <th data-dt-column="5" rowspan="1" colspan="1" class="dt-orderable-asc dt-orderable-desc"
-                    aria-label="Order Created: Activate to sort" tabindex="0">
-                    <span class="dt-column-title" role="button">Order Created</span><span
-                      class="dt-column-order"></span>
+                  <th
+                    data-dt-column="2"
+                    rowspan="1"
+                    colspan="1"
+                    class="dt-orderable-asc dt-orderable-desc"
+                    aria-label="Product: Activate to sort"
+                    tabindex="0"
+                  >
+                    <span class="dt-column-title" role="button">Product</span
+                    ><span class="dt-column-order"></span>
                   </th>
-                  <th data-dt-column="6" rowspan="1" colspan="1" class="dt-orderable-asc dt-orderable-desc"
-                    aria-label="ETA: Activate to sort" tabindex="0">
-                    <span class="dt-column-title" role="button">ETA</span><span class="dt-column-order"></span>
+                  <th
+                    data-dt-column="3"
+                    rowspan="1"
+                    colspan="1"
+                    class="dt-type-numeric dt-orderable-asc dt-orderable-desc"
+                    aria-label="Order Amount: Activate to sort"
+                    tabindex="0"
+                  >
+                    <span class="dt-column-title" role="button"
+                      >Order Amount</span
+                    ><span class="dt-column-order"></span>
                   </th>
-                  <th data-dt-column="7" rowspan="1" colspan="1" class="dt-orderable-none" aria-label="Order Status">
-                    <span class="dt-column-title">Order Status</span><span class="dt-column-order"></span>
+                  <th
+                    data-dt-column="4"
+                    rowspan="1"
+                    colspan="1"
+                    class="dt-orderable-asc dt-orderable-desc"
+                    aria-label="Order Quantity: Activate to sort"
+                    tabindex="0"
+                  >
+                    <span class="dt-column-title" role="button"
+                      >Order Quantity</span
+                    ><span class="dt-column-order"></span>
+                  </th>
+                  <th
+                    data-dt-column="5"
+                    rowspan="1"
+                    colspan="1"
+                    class="dt-orderable-asc dt-orderable-desc"
+                    aria-label="Order Created: Activate to sort"
+                    tabindex="0"
+                  >
+                    <span class="dt-column-title" role="button"
+                      >Order Created</span
+                    ><span class="dt-column-order"></span>
+                  </th>
+                  <th
+                    data-dt-column="6"
+                    rowspan="1"
+                    colspan="1"
+                    class="dt-orderable-asc dt-orderable-desc"
+                    aria-label="ETA: Activate to sort"
+                    tabindex="0"
+                  >
+                    <span class="dt-column-title" role="button">ETA</span
+                    ><span class="dt-column-order"></span>
+                  </th>
+                  <th
+                    data-dt-column="7"
+                    rowspan="1"
+                    colspan="1"
+                    class="dt-orderable-none"
+                    aria-label="Order Status"
+                  >
+                    <span class="dt-column-title">Order Status</span
+                    ><span class="dt-column-order"></span>
                   </th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
                   <td class="dt-type-numeric dtr-control">
-                    <order-information :driverId="item.driver._id" :value="item.driver._id" :driversList="[item.driver]"
-                      :id="item._id" :text="item.orderId" @update="updateListIsRequired" />
+                    <order-information
+                      :driverId="item.driver._id"
+                      :value="item.driver._id"
+                      :driversList="[item.driver]"
+                      :id="item._id"
+                      :text="item.orderId"
+                      @update="updateListIsRequired"
+                    />
                   </td>
                   <td>
-                    <nuxt-link v-if="item.driver" :to="'/staffs/drivers/details/' + item.driver?._id"
-                      class="text-decoration-none order-id-text-1 d-block">{{ item.driver?.fullName }}</nuxt-link>
-                    <a v-if="item.driver.blocked" class="badge badge-red-2 text-decoration-none mt-1 red white--text"
-                      data-id="#blocked-list"><i class="fas fa-ban me-1"></i> Blocked</a>
+                    <nuxt-link
+                      v-if="item.driver"
+                      :to="'/staffs/drivers/details/' + item.driver?._id"
+                      class="text-decoration-none order-id-text-1 d-block"
+                      >{{ item.driver?.fullName }}</nuxt-link
+                    >
+                    <a
+                      v-if="item.driver.blocked"
+                      class="badge badge-red-2 text-decoration-none mt-1 red white--text"
+                      data-id="#blocked-list"
+                      ><i class="fas fa-ban me-1"></i> Blocked</a
+                    >
                   </td>
                   <td>{{ productName(item.product) }}</td>
                   <td class="dt-type-numeric">${{ item.orderAmount }}</td>
@@ -154,25 +293,32 @@
                   <td>
                     Approximate Arrival<br />{{
                       item.expectedDeliveryTime
-                        ? formatTime(item.status.includes("RESCHEDULED") ? item.deliveryDate : item.expectedDeliveryTime)
+                        ? formatTime(
+                            item.status.includes("RESCHEDULED")
+                              ? item.deliveryDate
+                              : item.expectedDeliveryTime
+                          )
                         : "To be calculate"
                     }}
                   </td>
                   <td class="">
-                    <span :class="{
-                      'badge badge-red-1 fw-semibold':
-                        item.status?.includes('CANCELLED'),
-                      'badge badge-purple-1 fw-semibold':
-                        item.status?.includes('RESCHEDULE_REQUEST'),
-                      'badge badge-yellow-1 fw-semibold':
-                        item.status?.includes('PROGRESS'),
-                      'badge badge-green-1 fw-semibold':
-                        item.status?.includes('DELIVERED'),
-                      'badge badge-blue-1 fw-semibold':
-                        item.status?.includes('PENDING'),
-                      'badge badge-cyan-1 fw-semibold':
-                        item.status?.includes('RESCHEDULED'),
-                    }">{{ item.status?.replaceAll("_", " ") }}</span>
+                    <span
+                      :class="{
+                        'badge badge-red-1 fw-semibold':
+                          item.status?.includes('CANCELLED'),
+                        'badge badge-purple-1 fw-semibold':
+                          item.status?.includes('RESCHEDULE_REQUEST'),
+                        'badge badge-yellow-1 fw-semibold':
+                          item.status?.includes('PROGRESS'),
+                        'badge badge-green-1 fw-semibold':
+                          item.status?.includes('DELIVERED'),
+                        'badge badge-blue-1 fw-semibold':
+                          item.status?.includes('PENDING'),
+                        'badge badge-cyan-1 fw-semibold':
+                          item.status?.includes('RESCHEDULED'),
+                      }"
+                      >{{ item.status?.replaceAll("_", " ") }}</span
+                    >
                   </td>
                 </tr>
               </tbody>
@@ -212,27 +358,35 @@
             </div>
             <div class="de-h-timeline mt-2 position-relative">
               <div class="progress-line">
-                <div class="progress-fill" :style="{
-                  width: progressPercentage(item) + '%',
-                  backgroundColor: item?.status.includes('DELIVERED')
-                    ? '#4CAF50'
-                    : item?.status.includes('PROGRESS')
+                <div
+                  class="progress-fill"
+                  :style="{
+                    width: progressPercentage(item) + '%',
+                    backgroundColor: item?.status.includes('DELIVERED')
+                      ? '#4CAF50'
+                      : item?.status.includes('PROGRESS')
                       ? '#FF9800'
                       : '#9E9E9E',
-                }"></div>
-                <div v-if="item?.status.includes('PROGRESS')" :style="{
-                  position: 'absolute',
-                  whiteSpace: 'nowrap',
-                  left: 0,
-                  width: 100 + '%',
-                  marginTop: '1.5rem',
-                  textAlign: 'center',
-                }">
+                  }"
+                ></div>
+                <div
+                  v-if="item?.status.includes('PROGRESS')"
+                  :style="{
+                    position: 'absolute',
+                    whiteSpace: 'nowrap',
+                    left: 0,
+                    width: 100 + '%',
+                    marginTop: '1.5rem',
+                    textAlign: 'center',
+                  }"
+                >
                   <p class="timeline-text-1">
                     {{ progressPercentage(item).toFixed(0) }}% Complete
-                    <span v-if="
-                      lastRemainingMinutesMap[item?.orderId] !== undefined
-                    ">
+                    <span
+                      v-if="
+                        lastRemainingMinutesMap[item?.orderId] !== undefined
+                      "
+                    >
                       (ETA:
                       {{
                         formatTimeRemaining(
@@ -248,14 +402,17 @@
                     </span>
                   </p>
                 </div>
-                <div v-else-if="item?.status.includes('DELIVERED')" :style="{
-                  position: 'absolute',
-                  whiteSpace: 'nowrap',
-                  left: 0,
-                  width: 100 + '%',
-                  marginTop: '1.5rem',
-                  textAlign: 'center',
-                }">
+                <div
+                  v-else-if="item?.status.includes('DELIVERED')"
+                  :style="{
+                    position: 'absolute',
+                    whiteSpace: 'nowrap',
+                    left: 0,
+                    width: 100 + '%',
+                    marginTop: '1.5rem',
+                    textAlign: 'center',
+                  }"
+                >
                   <p class="timeline-text-1">
                     Delivered in {{ calculateDeliveryTime(item) || "-" }}
                     {{
@@ -267,57 +424,94 @@
                 </div>
               </div>
               <div class="de-h-timeline-item">
-                <img :src="getParcleIcon(item.status)" width="40" height="40" alt="icon" class="mw-100 h-auto mb-1" />
+                <img
+                  :src="getParcleIcon(item.status)"
+                  width="40"
+                  height="40"
+                  alt="icon"
+                  class="mw-100 h-auto mb-1"
+                />
                 <p class="timeline-text-1">
                   {{
                     item?.status.includes("PENDING") ||
-                      item?.status.includes("RESCHEDULE")
+                    item?.status.includes("RESCHEDULE")
                       ? "Pending"
                       : item?.status.includes("PROGRESS")
-                        ? "Delivery Started"
-                        : item?.status.includes("DELIVERED")
-                          ? "Delivery Started"
-                          : item?.status.includes("CANCELLED")
-                            ? "Delivery Started"
-                            : "Unknown Status"
+                      ? "Delivery Started"
+                      : item?.status.includes("DELIVERED")
+                      ? "Delivery Started"
+                      : item?.status.includes("CANCELLED")
+                      ? "Delivery Started"
+                      : "Unknown Status"
                   }}
                 </p>
 
                 <p class="timeline-text-2">
                   {{
                     item?.status.includes("PENDING") ||
-                      item?.status.includes("RESCHEDULE")
+                    item?.status.includes("RESCHEDULE")
                       ? item?.createdAt
                         ? formatTime(item.createdAt, "MM/DD/YYYY, hh:mm A")
                         : "-"
                       : item?.deliveryStarted
-                        ? formatTime(item.deliveryStarted, "MM/DD/YYYY, hh:mm A")
-                        : "-"
+                      ? formatTime(item.deliveryStarted, "MM/DD/YYYY, hh:mm A")
+                      : "-"
                   }}
                 </p>
               </div>
 
               <div class="de-h-timeline-item text-end">
-                <img v-if="item?.status.includes('DELIVERED')" src="/images/delivery-icon-green.svg" width="40"
-                  height="40" alt="icon" class="mw-100 h-auto mb-1" />
-                <img v-else-if="
-                  item?.status.includes('PENDING') ||
-                  item?.status.includes('RESCHEDULE')
-                " src="/images/delivery-icon-gray.svg" width="40" height="40" alt="icon" class="mw-100 h-auto mb-1" />
-                <img v-else-if="item?.status.includes('PROGRESS')" src="/images/delivery-icon-orange.svg" width="40"
-                  height="40" alt="icon" class="mw-100 h-auto mb-1" />
-                <img v-else-if="item?.status.includes('CANCELLED')" src="/images/cancelled-icon-2.svg" width="40"
-                  height="40" alt="icon" class="mw-100 h-auto mb-1" />
-                <img v-else src="/images/delivery-icon-gray.svg" width="40" height="40" alt="icon"
-                  class="mw-100 h-auto mb-1" />
+                <img
+                  v-if="item?.status.includes('DELIVERED')"
+                  src="/images/delivery-icon-green.svg"
+                  width="40"
+                  height="40"
+                  alt="icon"
+                  class="mw-100 h-auto mb-1"
+                />
+                <img
+                  v-else-if="
+                    item?.status.includes('PENDING') ||
+                    item?.status.includes('RESCHEDULE')
+                  "
+                  src="/images/delivery-icon-gray.svg"
+                  width="40"
+                  height="40"
+                  alt="icon"
+                  class="mw-100 h-auto mb-1"
+                />
+                <img
+                  v-else-if="item?.status.includes('PROGRESS')"
+                  src="/images/delivery-icon-orange.svg"
+                  width="40"
+                  height="40"
+                  alt="icon"
+                  class="mw-100 h-auto mb-1"
+                />
+                <img
+                  v-else-if="item?.status.includes('CANCELLED')"
+                  src="/images/cancelled-icon-2.svg"
+                  width="40"
+                  height="40"
+                  alt="icon"
+                  class="mw-100 h-auto mb-1"
+                />
+                <img
+                  v-else
+                  src="/images/delivery-icon-gray.svg"
+                  width="40"
+                  height="40"
+                  alt="icon"
+                  class="mw-100 h-auto mb-1"
+                />
 
                 <p class="timeline-text-1">
                   {{
                     item?.status.includes("CANCELLED")
                       ? item?.status?.replaceAll("_", " ")
                       : item?.status.includes("DELIVERED")
-                        ? "Delivered"
-                        : "Approximate Arrival"
+                      ? "Delivered"
+                      : "Approximate Arrival"
                   }}
                 </p>
                 <p class="timeline-text-2">
@@ -325,29 +519,35 @@
                 </p>
               </div>
             </div>
-            <show-marker-in-map v-if="item.destinationLocation.coordinates.length" :locations="[
-              {
-                lat: item.destinationLocation.coordinates[1],
-                lng: item.destinationLocation.coordinates[0],
-                name: item.address,
-              },
-            ]" :driverLocation="item?.status.includes('DELIVERED')
-              ? item?.driverPointHistory &&
-                item?.driverPointHistory.length > 0
-                ? item?.driverPointHistory
-                : [
-                  {
-                    lat: item?.driver?.location?.coordinates[1],
-                    lng: item?.driver?.location?.coordinates[0],
-                  },
-                ]
-              : [
+            <show-marker-in-map
+              v-if="item.destinationLocation.coordinates.length"
+              :locations="[
                 {
-                  lat: item?.driver?.location?.coordinates[1],
-                  lng: item?.driver?.location?.coordinates[0],
+                  lat: item.destinationLocation.coordinates[1],
+                  lng: item.destinationLocation.coordinates[0],
+                  name: item.address,
                 },
-              ]
-              " />
+              ]"
+              :driverLocation="
+                item?.status.includes('DELIVERED')
+                  ? item?.driverPointHistory &&
+                    item?.driverPointHistory.length > 0
+                    ? item?.driverPointHistory
+                    : [
+                        {
+                          lat: item?.driver?.location?.coordinates[1],
+                          lng: item?.driver?.location?.coordinates[0],
+                        },
+                      ]
+                  : [
+                      {
+                        lat: item?.driver?.location?.coordinates[1],
+                        lng: item?.driver?.location?.coordinates[0],
+                      },
+                    ]
+              "
+              :orderStatus="item?.status"
+            />
           </div>
         </div>
       </div>
@@ -359,7 +559,6 @@
 </template>
 
 <script>
-import moment from "moment";
 import {
   formatTime,
   formatWeight,
@@ -462,9 +661,10 @@ export default {
         return this.formatTime(deliveryDate, format);
       }
       return (
-        `${formatTime(data?.expectedDeliveryTime || data?.updatedAt, format)} ${(data?.isScheduled === true &&
-          "(Rescheduled: " + formatTime(data?.deliveryDate) + ")") ||
-        ""
+        `${formatTime(data?.expectedDeliveryTime || data?.updatedAt, format)} ${
+          (data?.isScheduled === true &&
+            "(Rescheduled: " + formatTime(data?.deliveryDate) + ")") ||
+          ""
         }` ||
         this.formatTime(
           data?.expectedDeliveryTime || data?.updatedAt,
@@ -622,7 +822,6 @@ export default {
         // Filter lists
         this.list = filterByRange(this.allList, originalStart, originalEnd);
         const previousOrders = filterByRange(this.allList, prevStart, prevEnd);
-
 
         console.log("historyList", this.historyList);
 
