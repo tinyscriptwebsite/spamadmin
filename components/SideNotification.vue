@@ -225,7 +225,7 @@ export default {
 
         // Check if the chat is currently active/open
         const isChatActive = this.isChatCurrentlyActive(chat);
-
+        console.log(isChatActive)
         if (!isChatActive) {
           // Only increment unread count and show notification if chat is not active
           this.$store.dispatch("chat/incrementUnreadCount", chat);
@@ -318,9 +318,10 @@ export default {
     isChatCurrentlyActive(chatId) {
       try {
         // Check if we're on the messages page
-        const isOnMessagesPage = this.$nuxt.$route?.name === "messages-index";
+        const isOnMessagesPage =
+          this.$nuxt.$route?.fullPath === "/messages#" + chatId;
         console.log(
-          `[SideNotification] Checking if chat ${chatId} is active. Current route: ${this.$nuxt.$route?.name}`
+          `[SideNotification] ${this.$nuxt.$route} Checking if chat ${chatId} is active. Current route: ${this.$nuxt.$route?.name}`
         );
         if (!isOnMessagesPage) {
           return false; // Not on messages page, so no chat is active
@@ -332,7 +333,6 @@ export default {
 
         // Check if there's a global active chat ID stored
         const activeChatId = this.$nuxt.$store.state.chat.activeChatId;
-        console.log(activeChatId);
         if (activeChatId === chatId) {
           isActive = true;
         }

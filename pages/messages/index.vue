@@ -455,7 +455,7 @@ export default {
 
       // Set the active chat ID in the store for notification handling
       this.$store.dispatch("chat/setActiveChat", chat._id);
-
+      this.$router.push("/messages#" + chat._id);
       // Mark chat as read when selected
       if (chat.unRead > 0) {
         await this.markChatAsRead();
@@ -463,6 +463,7 @@ export default {
     },
 
     async markChatAsRead() {
+      console.log(this.activeChat)
       if (this.activeChat && this.activeChat.unRead > 0) {
         this.markingAsRead = true;
         try {
