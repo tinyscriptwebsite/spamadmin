@@ -147,7 +147,7 @@
                       <nuxt-link to="/orders/rescheduling-requests" style="cursor: pointer"><i
                           class="fa-solid fa-up-right-from-square" style="color: gray"></i></nuxt-link>
                     </v-btn>
-                    <v-btn icon style="cursor: pointer" @click="viewETA(item)">
+                    <v-btn icon style="cursor: pointer" @click="showRouteOnMap(item)">
                       <i class=" fa-solid fa-map"></i>
                     </v-btn>
                     <v-btn icon style="cursor: pointer">

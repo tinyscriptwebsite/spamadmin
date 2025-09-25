@@ -319,6 +319,9 @@ export default {
       try {
         // Check if we're on the messages page
         const isOnMessagesPage = this.$nuxt.$route?.name === "messages-index";
+        console.log(
+          `[SideNotification] Checking if chat ${chatId} is active. Current route: ${this.$nuxt.$route?.name}`
+        );
         if (!isOnMessagesPage) {
           return false; // Not on messages page, so no chat is active
         }
@@ -329,6 +332,7 @@ export default {
 
         // Check if there's a global active chat ID stored
         const activeChatId = this.$nuxt.$store.state.chat.activeChatId;
+        console.log(activeChatId);
         if (activeChatId === chatId) {
           isActive = true;
         }
