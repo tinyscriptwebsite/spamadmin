@@ -240,8 +240,11 @@ export default {
             this.showNotification("info", "New message received");
           }
         } else {
-          // Chat is active, don't show notification but still increment count for tracking
-          // The messages page will handle marking as read automatically
+          // Chat is active: trigger marking this chat as read immediately
+          // Messages page listens to this event and will handle API + state updates
+          if (this.$nuxt && typeof this.$nuxt.$emit === "function") {
+            this.$nuxt.$emit("mark-specific-chat-as-read", chat);
+          }
         }
       } catch (error) {
         console.error("[SideNotification] Error parsing message data:", error);

@@ -424,7 +424,8 @@ export default {
 
     $route(to, from) {
       // Clear active chat ID when navigating away from messages page
-      if (from.name === "messages-index" && to.name !== "messages-index") {
+      console.log(`Navigating from ${from.name} to ${to.name}`);
+      if (from.name === "messages" && to.name !== "messages") {
         this.$store.dispatch("chat/setActiveChat", null);
       }
     },
@@ -462,9 +463,9 @@ export default {
       }
     },
 
-    async markChatAsRead() {
+    async markChatAsRead(forceMark = false) {
       console.log(this.activeChat)
-      if (this.activeChat && this.activeChat.unRead > 0) {
+      if (this.activeChat && (this.activeChat.unRead > 0 || forceMark)) {
         this.markingAsRead = true;
         try {
           await this.$store.dispatch("chat/markChatAsRead", {
@@ -482,7 +483,9 @@ export default {
             this.myChats[chatIndex].unRead = 0;
           }
 
-          this.$root.Notification.success("Messages marked as read");
+          if (!forceMark) {
+            this.$root.Notification.success("Messages marked as read");
+          }
         } catch (error) {
           this.$root.Notification.error("Failed to mark messages as read");
         } finally {
@@ -613,8 +616,9 @@ export default {
               this.messages.push({ ...event.data, createdAt: new Date() });
               this.scrollToBottom();
 
-              // Don't increment unread count if we're in the active chat
-              // Messages are automatically marked as read when in active chat
+              // Automatically mark message as read when chat is active
+              // Use forceMark=true to ensure API call happens even if unRead count is 0
+              this.markChatAsRead(true);
             }
             break;
         }
