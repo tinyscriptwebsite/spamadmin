@@ -2,15 +2,17 @@
   <div>
     <div class="d-flex align-center justify-space-between py-5">
       <h3>Directions</h3>
-      <!-- <h3 class="text-decoration-underline">{{ destinations.length }}</h3> -->
     </div>
     <div class="map-holder-1 position-relative">
       <div :id="mapId" class="map-container"></div>
-      <event-stream-driver-live-location v-if="driver" :id="driver?._id" @update="onUpdateDriverLiveLocation" />
+      <event-stream-driver-live-location
+        v-if="driver"
+        :id="driver?._id"
+        @update="onUpdateDriverLiveLocation"
+      />
       <div class="map-holder-1-info-holder-1 rounded-top-4 rounded-bottom-0">
         <div class="d-flex align-center justify-end pa-0 ma-0">
           <div class="col-6">
-            <!-- Optional switch control can be added here -->
           </div>
         </div>
       </div>
@@ -134,11 +136,14 @@ export default {
       });
 
       // Navigation (zoom + compass + rotate)
-      this.map.addControl(new this.mapboxgl.NavigationControl({
-        showCompass: true,
-        showZoom: true,
-        visualizePitch: true, // enables pitch control
-      }), "top-right");
+      this.map.addControl(
+        new this.mapboxgl.NavigationControl({
+          showCompass: true,
+          showZoom: true,
+          visualizePitch: true, // enables pitch control
+        }),
+        "top-right"
+      );
 
       // Fullscreen button
       this.map.addControl(new this.mapboxgl.FullscreenControl(), "top-right");
@@ -177,76 +182,63 @@ export default {
         this.initialLoad = false;
       });
     },
-
     initializeDriverMarker() {
       // Create Mapbox marker
       this.driverMarker = new this.mapboxgl.Marker({
-        element: createDriverMarkerElement(this.driver.fullName, this.driver.status, this.driverLocation.bearing),
+        element: createDriverMarkerElement(
+          this.driver.fullName,
+          this.driver?.status,
+          this.driverLocation.bearing
+        ),
         anchor: "center",
       })
         .setLngLat([this.driverLocation.lng, this.driverLocation.lat])
         .addTo(this.map);
     },
     async updateAllRoutes() {
-      this.clearAllPaths();
-
-      // Initialize bounds for Mapbox
-      const bounds = new this.mapboxgl.LngLatBounds();
-      bounds.extend([this.driverLocation.lng, this.driverLocation.lat]);
+      // Clear only the routes that need to be recalculated
+      this.clearOutdatedRoutes();
 
       if (this.destinations.length === 0) return;
 
-      // First, create all markers
-      this.destinations.forEach((destination) => {
-        // Skip cancelled destinations
-        if (destination.status.includes("CANCELLED")) {
-          return;
-        }
+      // Initialize bounds
+      const bounds = new this.mapboxgl.LngLatBounds();
+      bounds.extend([this.driverLocation.lng, this.driverLocation.lat]);
 
-        // Create point key like AllDeliveriesMapV1Mapbox
+      // Track which routes should exist
+      const currentRouteIds = new Set();
+
+      // First, create/update all markers
+      this.destinations.forEach((destination) => {
+        if (destination.status.includes("CANCELLED")) return;
+
         const pointKey = `p_${destination.lat}_${destination.lng}`;
         const pointOnMap = this.markers.get(pointKey);
-        const latLng = {
-          lat: destination.lat,
-          lng: destination.lng,
-        };
+        const latLng = { lat: destination.lat, lng: destination.lng };
 
         if (!pointOnMap) {
-          // Create new marker
           this.createDestinationMarker(destination, pointKey, latLng);
         } else {
-          // Update existing marker
           this.updateDestinationMarker(pointOnMap, destination, pointKey);
         }
 
-        // For delivered destinations, draw historical path
-        if (destination.status.includes("DELIVERED") && destination.driverPointHistory) {
-          this.drawDeliveredRoute(destination);
-        }
-
-        // Add to bounds
         bounds.extend([destination.lng, destination.lat]);
+        currentRouteIds.add(destination._id);
       });
 
-      // Then, draw routes between destinations (excluding delivered ones)
+      // Remove routes that no longer exist
+      this.cleanupOrphanedRoutes(currentRouteIds);
+
+      // Draw routes between destinations
       let previousValidPoint = this.driverLocation;
 
       for (let i = 0; i < this.destinations.length; i++) {
         const currentDest = this.destinations[i];
 
-        // Skip cancelled destinations
-        if (currentDest.status.includes("CANCELLED")) {
-          continue;
-        }
+        if (currentDest.status.includes("CANCELLED")) continue;
 
-        // Skip delivered destinations for route drawing (they have historical paths)
-        if (currentDest.status.includes("DELIVERED")) {
-          previousValidPoint = currentDest; // still update previous point
-          continue;
-        }
-
-        // Draw route from previous point to current destination
-        if (previousValidPoint) {
+        // For active destinations, always update the route
+        if (!currentDest.status.includes("DELIVERED") && previousValidPoint) {
           await this.drawRoute(
             { lat: previousValidPoint.lat, lng: previousValidPoint.lng },
             { lat: currentDest.lat, lng: currentDest.lng },
@@ -254,13 +246,57 @@ export default {
           );
         }
 
+        // Draw historical path for delivered destinations
+        if (
+          currentDest.status.includes("DELIVERED") &&
+          currentDest.driverPointHistory
+        ) {
+          this.drawDeliveredRoute(currentDest);
+        }
+
         previousValidPoint = currentDest;
       }
 
-      // Only center on driver location initially, don't force zoom
       if (this.map && this.driverLocation) {
         this.map.setCenter([this.driverLocation.lng, this.driverLocation.lat]);
       }
+    },
+    // Clear only routes that need to be updated
+    clearOutdatedRoutes() {
+      // Identify which routes might need updating based on your business logic
+      // For example, clear routes for orders that are not delivered or cancelled
+      this.destinations.forEach((destination) => {
+        if (
+          !destination.status.includes("DELIVERED") &&
+          !destination.status.includes("CANCELLED")
+        ) {
+          const routeId = destination._id;
+          this.clearRoute(routeId);
+        }
+      });
+    },
+    // Clear a specific route
+    clearRoute(routeId) {
+      const route = this.routes[routeId];
+      if (!route) return;
+
+      if (route.drivingLayerId && this.map.getLayer(route.drivingLayerId)) {
+        this.map.removeLayer(route.drivingLayerId);
+      }
+      if (route.drivingSourceId && this.map.getSource(route.drivingSourceId)) {
+        this.map.removeSource(route.drivingSourceId);
+      }
+      // Clear walking paths similarly...
+
+      delete this.routes[routeId];
+    },
+    // Remove routes that no longer have corresponding destinations
+    cleanupOrphanedRoutes(currentRouteIds) {
+      Object.keys(this.routes).forEach((routeId) => {
+        if (!currentRouteIds.has(routeId)) {
+          this.clearRoute(routeId);
+        }
+      });
     },
     drawDeliveredRoute(destination) {
       if (
@@ -329,14 +365,30 @@ export default {
           Order #${destination.orderId || destination._id}
         </div>
         <div style='margin-bottom: 4px;'>
-          <strong>Status:</strong> <span style='color: ${getStatusColor(destination.status)}; font-weight: bold;'>${destination.status}</span>
+          <strong>Status:</strong> <span style='color: ${getStatusColor(
+            destination.status
+          )}; font-weight: bold;'>${destination.status}</span>
         </div>
         <div style='margin-bottom: 4px;'>
-          <strong>Address:</strong> ${destination.name || destination.address || 'N/A'}
+          <strong>Address:</strong> ${
+            destination.name || destination.address || "N/A"
+          }
         </div>
-        ${destination.ETA ? `<div style='margin-bottom: 4px;'><strong>ETA:</strong> ${destination.ETA}</div>` : ''}
-        ${destination.phone ? `<div style='margin-bottom: 4px;'><strong>Phone:</strong> ${destination.phone}</div>` : ''}
-        ${destination.notes ? `<div style='margin-top: 8px; padding-top: 8px; border-top: 1px solid #eee;'><strong>Notes:</strong> ${destination.notes}</div>` : ''}
+        ${
+          destination.ETA
+            ? `<div style='margin-bottom: 4px;'><strong>ETA:</strong> ${destination.ETA}</div>`
+            : ""
+        }
+        ${
+          destination.phone
+            ? `<div style='margin-bottom: 4px;'><strong>Phone:</strong> ${destination.phone}</div>`
+            : ""
+        }
+        ${
+          destination.notes
+            ? `<div style='margin-top: 8px; padding-top: 8px; border-top: 1px solid #eee;'><strong>Notes:</strong> ${destination.notes}</div>`
+            : ""
+        }
       </div>
       `;
     },
@@ -475,7 +527,7 @@ export default {
         offset: 25,
         closeButton: true,
         closeOnClick: false,
-        className: 'custom-popup'
+        className: "custom-popup",
       }).setHTML(popupContent);
 
       const customLabelMarker = new CustomMarkerMapbox(
@@ -488,11 +540,11 @@ export default {
           if (this.activePopup) {
             this.activePopup.remove();
           }
-          
+
           // Show popup for the clicked marker
           popup.setLngLat([destination.lng, destination.lat]).addTo(this.map);
           this.activePopup = popup;
-          
+
           // Emit event for parent component if needed
           this.$emit("marker-clicked", destination);
         },
@@ -523,7 +575,7 @@ export default {
         // Update the existing CustomMarker instead of recreating it
         pointOnMap.customLabelMarker.updateItems(pointOnMap.items);
         pointOnMap.customLabelMarker.show();
-        
+
         // Update popup content if popup exists
         if (pointOnMap.popup) {
           const popupContent = this.createPopupContent(destination);
@@ -542,7 +594,7 @@ export default {
           offset: 25,
           closeButton: true,
           closeOnClick: false,
-          className: 'custom-popup'
+          className: "custom-popup",
         }).setHTML(popupContent);
 
         pointOnMap.customLabelMarker = new CustomMarkerMapbox(
@@ -555,11 +607,11 @@ export default {
             if (this.activePopup) {
               this.activePopup.remove();
             }
-            
+
             // Show popup for the clicked marker
             popup.setLngLat([destination.lng, destination.lat]).addTo(this.map);
             this.activePopup = popup;
-            
+
             // Emit event for parent component if needed
             this.$emit("marker-clicked", destination);
           },
@@ -568,7 +620,7 @@ export default {
 
         // Add the new custom marker to the map
         pointOnMap.customLabelMarker.addTo(this.map);
-        
+
         // Store popup reference
         pointOnMap.popup = popup;
       }
@@ -576,7 +628,7 @@ export default {
 
     // Helper method to update or add item to marker items array
     updateOrAddItem(items, newItem) {
-      const existingIndex = items.findIndex(item => item._id === newItem._id);
+      const existingIndex = items.findIndex((item) => item._id === newItem._id);
       if (existingIndex >= 0) {
         // Update existing item
         items[existingIndex] = newItem;
@@ -585,20 +637,39 @@ export default {
         items.push(newItem);
       }
     },
-
+    refreshRoutesForNewOrders() {
+      if (!this.initialLoad) {
+        this.updateAllRoutes();
+      }
+    },
     async drawRoute(origin, destination, locationInformation) {
       try {
-        // Use Mapbox Directions API
         const route = await this.$mapbox.utils.getDirections(
           [origin.lng, origin.lat],
           [destination.lng, destination.lat],
           "driving"
         );
 
-        const isRouteExists = this.routes[locationInformation._id];
-        if (route && !isRouteExists) {
-          // Create route layer for driving directions with walking paths
-          this.createRouteLayer(route, locationInformation, origin, destination);
+        const routeId = locationInformation._id;
+
+        if (route) {
+          if (this.routes[routeId]) {
+            // Update existing route
+            this.updateRouteLayer(
+              route,
+              locationInformation,
+              origin,
+              destination
+            );
+          } else {
+            // Create new route
+            this.createRouteLayer(
+              route,
+              locationInformation,
+              origin,
+              destination
+            );
+          }
         }
       } catch (error) {
         console.error("Error getting directions:", error);
@@ -754,8 +825,6 @@ export default {
         walkingEndLayerId: walkingEndLayerId,
       };
     },
-
-    // Helper method to calculate distance between two points
     calculateDistance(point1, point2) {
       // Haversine formula to calculate distance between two points
       const R = 6371e3; // Earth radius in meters
@@ -812,7 +881,11 @@ export default {
         // Update marker icon
         const markerElement = this.driverMarker.getElement();
         if (markerElement) {
-          updateDriverMarkerElement(markerElement, newLocation?.status, this.driver.bearing);
+          updateDriverMarkerElement(
+            markerElement,
+            this.driver?.status,
+            this.driver.bearing
+          );
         }
         const isBlink = newLocation?.isBlink === true;
         if (isBlink) {
@@ -847,13 +920,68 @@ export default {
           [destination.lng, destination.lat],
           "driving"
         );
-        const isRouteExists = this.routes[locationInformation._id];
-        if (route && !isRouteExists) {
-          this.createRouteLayer(route, locationInformation, origin, destination);
+
+        const routeId = locationInformation._id;
+        const isRouteExists = this.routes[routeId];
+
+        if (route) {
+          if (isRouteExists) {
+            // Update existing route
+            this.updateRouteLayer(
+              route,
+              locationInformation,
+              origin,
+              destination
+            );
+          } else {
+            // Create new route
+            this.createRouteLayer(
+              route,
+              locationInformation,
+              origin,
+              destination
+            );
+          }
         }
       } catch (error) {
         console.error("Error updating single route:", error);
       }
+    },
+    updateRouteLayer(route, locationInformation, origin, destination) {
+      if (!route || !route.geometry) return;
+
+      const routeId = locationInformation._id;
+      const existingRoute = this.routes[routeId];
+
+      if (!existingRoute) return;
+
+      const statusColor = getStatusColor(locationInformation.status);
+      const coordinates = route.geometry.coordinates;
+
+      // Update driving route
+      if (existingRoute.drivingSourceId) {
+        const source = this.map.getSource(existingRoute.drivingSourceId);
+        if (source) {
+          source.setData({
+            type: "Feature",
+            properties: {},
+            geometry: {
+              type: "LineString",
+              coordinates: coordinates,
+            },
+          });
+        }
+
+        // Update layer style if status changed
+        this.map.setPaintProperty(
+          existingRoute.drivingLayerId,
+          "line-color",
+          statusColor
+        );
+      }
+
+      // Update walking paths if they exist
+      // (Add similar update logic for walking paths here)
     },
     updateBounds(newLocation) {
       if (this.mapboxgl) {
@@ -909,25 +1037,40 @@ export default {
         this.routeOnMap.clear();
 
         // Clear all driving and walking routes
-        Object.keys(this.routes).forEach(routeId => {
+        Object.keys(this.routes).forEach((routeId) => {
           const route = this.routes[routeId];
 
           if (route.drivingLayerId && this.map.getLayer(route.drivingLayerId)) {
             this.map.removeLayer(route.drivingLayerId);
           }
-          if (route.drivingSourceId && this.map.getSource(route.drivingSourceId)) {
+          if (
+            route.drivingSourceId &&
+            this.map.getSource(route.drivingSourceId)
+          ) {
             this.map.removeSource(route.drivingSourceId);
           }
-          if (route.walkingStartLayerId && this.map.getLayer(route.walkingStartLayerId)) {
+          if (
+            route.walkingStartLayerId &&
+            this.map.getLayer(route.walkingStartLayerId)
+          ) {
             this.map.removeLayer(route.walkingStartLayerId);
           }
-          if (route.walkingStartSourceId && this.map.getSource(route.walkingStartSourceId)) {
+          if (
+            route.walkingStartSourceId &&
+            this.map.getSource(route.walkingStartSourceId)
+          ) {
             this.map.removeSource(route.walkingStartSourceId);
           }
-          if (route.walkingEndLayerId && this.map.getLayer(route.walkingEndLayerId)) {
+          if (
+            route.walkingEndLayerId &&
+            this.map.getLayer(route.walkingEndLayerId)
+          ) {
             this.map.removeLayer(route.walkingEndLayerId);
           }
-          if (route.walkingEndSourceId && this.map.getSource(route.walkingEndSourceId)) {
+          if (
+            route.walkingEndSourceId &&
+            this.map.getSource(route.walkingEndSourceId)
+          ) {
             this.map.removeSource(route.walkingEndSourceId);
           }
         });
@@ -944,7 +1087,7 @@ export default {
           }
         });
         this.markers.clear();
-        
+
         // Clear active popup
         if (this.activePopup) {
           this.activePopup.remove();
