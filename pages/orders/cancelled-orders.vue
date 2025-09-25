@@ -204,13 +204,6 @@
             <template #[`item.orderAmount`]="{ item }">
               ${{ item.orderAmount }}
             </template>
-            <!-- <template #[`item.ETA`]="{ item }">
-              <div>
-                <p>Approximate Arrival</p>
-                {{ item.expectedDeliveryTime ? formatTime(item.expectedDeliveryTime) : "To be calculate" }}
-              </div>
-            </template> -->
-
             <template #[`item.customer`]="{ item }">
               <div>
                 <nuxt-link :to="`/clients/details/${item?.client?._id}`"
@@ -249,7 +242,8 @@
                     <div>
                       ETA:
                       <p>Approximate Arrival</p>
-                      {{ item.expectedDeliveryTime ? formatTime(item.expectedDeliveryTime) : "To be calculated" }}
+                      {{ item.expectedDeliveryTime ? formatTime(item.status.includes("RESCHEDULED") ?
+                        item.deliveryDate : item.expectedDeliveryTime) : "To be calculated" }}
                     </div>
                   </div>
 

@@ -154,7 +154,7 @@
                   <td>
                     Approximate Arrival<br />{{
                       item.expectedDeliveryTime
-                        ? formatTime(item.expectedDeliveryTime)
+                        ? formatTime(item.status.includes("RESCHEDULED") ? item.deliveryDate : item.expectedDeliveryTime)
                         : "To be calculate"
                     }}
                   </td>
@@ -581,7 +581,7 @@ export default {
             this.$axios.post(
               `/api/v1/order/get-driver-history?driver=${this.driverId}`,
               {
-                start:this.originalStart,
+                start: this.originalStart,
                 end: this.originalEnd,
               }
             )
@@ -623,7 +623,7 @@ export default {
         this.list = filterByRange(this.allList, originalStart, originalEnd);
         const previousOrders = filterByRange(this.allList, prevStart, prevEnd);
 
-      
+
         console.log("historyList", this.historyList);
 
         this.$emit("order-lists", {
