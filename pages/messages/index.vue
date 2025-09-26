@@ -424,7 +424,6 @@ export default {
 
     $route(to, from) {
       // Clear active chat ID when navigating away from messages page
-      console.log(`Navigating from ${from.name} to ${to.name}`);
       if (from.name === "messages" && to.name !== "messages") {
         this.$store.dispatch("chat/setActiveChat", null);
       }
@@ -468,7 +467,6 @@ export default {
       // Check if there's a chat parameter in the URL
       const chatId = this.$route.query.chat;
       if (chatId) {
-        console.log(`[Messages] URL contains chat parameter: ${chatId}`);
         this.autoLoadChat = chatId;
       }
     },
@@ -494,7 +492,6 @@ export default {
     },
 
     async markChatAsRead(forceMark = false) {
-      console.log(this.activeChat);
       if (this.activeChat && (this.activeChat.unRead > 0 || forceMark)) {
         this.markingAsRead = true;
         try {
@@ -705,19 +702,11 @@ export default {
                 if (this.activeChat?._id !== item._id) {
                   item.unRead = (item.unRead || 0) + 1;
                   this.$store.dispatch("chat/incrementUnreadCount", item._id);
-
-                  // Add visual feedback for new message - use $set for reactivity
-                  console.log(
-                    `[Messages] Adding highlight to chat ${item._id} - hasNewMessage: true`
-                  );
                   this.$set(item, "hasNewMessage", true);
 
                   // Remove the highlight after 3 seconds
                   setTimeout(() => {
                     if (item.hasNewMessage) {
-                      console.log(
-                        `[Messages] Removing highlight from chat ${item._id} - hasNewMessage: false`
-                      );
                       this.$set(item, "hasNewMessage", false);
                     }
                   }, 3000);

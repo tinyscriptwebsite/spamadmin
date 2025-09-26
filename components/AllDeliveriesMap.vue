@@ -2610,7 +2610,6 @@ export default {
       }
     },
     zoomToDriver(selectedDriver) {
-      console.log("Zooming to driver:", selectedDriver);
       if (selectedDriver) {
         // Create bounds around the single point
         const bounds = new mapboxgl.LngLatBounds().extend([

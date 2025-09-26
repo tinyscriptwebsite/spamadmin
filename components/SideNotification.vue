@@ -146,7 +146,6 @@ export default {
 
         // Store the unread count in Vuex store
         this.$store.commit("chat/setUnreadCount", unreadCount);
-        console.log(`[SideNotification] Updated total unread count: ${unreadCount}`);
       } catch (error) {
         console.error(
           "[SideNotification] Error handling unread count response:",
@@ -189,7 +188,6 @@ export default {
 
         // Store the chat-specific unread count
         this.$store.commit("chat/setChatUnreadCount", { chatId, unreadCount });
-        console.log(`[SideNotification] Updated chat ${chatId} unread count: ${unreadCount}`);
       } catch (error) {
         console.error(
           "[SideNotification] Error handling chat unread count response:",
@@ -238,8 +236,6 @@ export default {
 
         // Check if the chat is currently active/open (not on messages page will always be false)
         const isChatActive = this.isChatCurrentlyActive(chat);
-        console.log(`[SideNotification] Chat ${chat} active: ${isChatActive}`);
-        
         if (!isChatActive) {
           // Chat is not active: increment unread count and show notification
           this.$store.dispatch("chat/incrementUnreadCount", chat);
@@ -335,10 +331,6 @@ export default {
       try {
         // Check if we're on the messages page
         const isOnMessagesPage = this.$nuxt.$route?.name === "messages";
-        console.log(
-          `[SideNotification] Checking if chat ${chatId} is active. Current route: ${this.$nuxt.$route?.name}, Full path: ${this.$nuxt.$route?.fullPath}`
-        );
-        
         if (!isOnMessagesPage) {
           return false; // Not on messages page, so no chat is active
         }
@@ -346,11 +338,6 @@ export default {
         // Check if there's a global active chat ID stored
         const activeChatId = this.$nuxt.$store.state.chat.activeChatId;
         const isActive = activeChatId === chatId;
-
-        console.log(
-          `[SideNotification] Chat ${chatId} active check: ${isActive} (Active chat ID: ${activeChatId})`
-        );
-
         return isActive;
       } catch (error) {
         console.error(

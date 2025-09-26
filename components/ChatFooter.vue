@@ -368,7 +368,6 @@ export default {
           // Send socket event
           if (this.$root.socket && this.$root.socket.connected) {
             const userId = this.$auth.$storage?.state.user.data.uniqueId;
-            console.log("Emitting message event via socket", userId);
             this.$root.socket.emit(
               "message",
               JSON.stringify({
