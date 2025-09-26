@@ -146,6 +146,7 @@ export default {
 
         // Store the unread count in Vuex store
         this.$store.commit("chat/setUnreadCount", unreadCount);
+        console.log(`[SideNotification] Updated total unread count: ${unreadCount}`);
       } catch (error) {
         console.error(
           "[SideNotification] Error handling unread count response:",
@@ -188,6 +189,7 @@ export default {
 
         // Store the chat-specific unread count
         this.$store.commit("chat/setChatUnreadCount", { chatId, unreadCount });
+        console.log(`[SideNotification] Updated chat ${chatId} unread count: ${unreadCount}`);
       } catch (error) {
         console.error(
           "[SideNotification] Error handling chat unread count response:",
@@ -223,11 +225,25 @@ export default {
           return;
         }
 
-        // Check if the chat is currently active/open
+        // If we're on the messages page, let the messages page handle updates to avoid double count
+        const isOnMessagesPage = this.$nuxt?.$route?.name === "messages";
+        if (isOnMessagesPage) {
+          // Optionally: if the currently active chat is this chat, ask page to mark as read
+          const activeChatId = this.$nuxt?.$store?.state?.chat?.activeChatId;
+          if (activeChatId && activeChatId === chat && this.$nuxt && typeof this.$nuxt.$emit === "function") {
+            this.$nuxt.$emit("mark-specific-chat-as-read", chat);
+          }
+          return; // Avoid incrementing unread here to prevent double counting
+        }
+
+        // Check if the chat is currently active/open (not on messages page will always be false)
         const isChatActive = this.isChatCurrentlyActive(chat);
-        console.log(isChatActive)
+        console.log(`[SideNotification] Chat ${chat} active: ${isChatActive}`);
+        
         if (!isChatActive) {
-          // Show notification for new message (unread count is handled by messages page)
+          // Chat is not active: increment unread count and show notification
+          this.$store.dispatch("chat/incrementUnreadCount", chat);
+          
           if (sender && text) {
             this.showNotification(
               "info",
@@ -318,36 +334,22 @@ export default {
     isChatCurrentlyActive(chatId) {
       try {
         // Check if we're on the messages page
-        const isOnMessagesPage =
-          this.$nuxt.$route?.fullPath === "/messages#" + chatId;
+        const isOnMessagesPage = this.$nuxt.$route?.name === "messages";
         console.log(
-          `[SideNotification] ${this.$nuxt.$route} Checking if chat ${chatId} is active. Current route: ${this.$nuxt.$route?.name}`
+          `[SideNotification] Checking if chat ${chatId} is active. Current route: ${this.$nuxt.$route?.name}, Full path: ${this.$nuxt.$route?.fullPath}`
         );
+        
         if (!isOnMessagesPage) {
           return false; // Not on messages page, so no chat is active
         }
 
-        // Use a global event to check if the chat is active
-        // The messages page will emit this event when a chat is selected
-        let isActive = false;
-
         // Check if there's a global active chat ID stored
         const activeChatId = this.$nuxt.$store.state.chat.activeChatId;
-        if (activeChatId === chatId) {
-          isActive = true;
-        }
+        const isActive = activeChatId === chatId;
 
-        // Also check if we're on the messages page and the route has a chat parameter
-        const routeParams = this.$nuxt.$route?.params;
-        if (routeParams && routeParams.chatId === chatId) {
-          isActive = true;
-        }
-
-        if (!isActive) {
-          console.error(
-            `[SideNotification] Chat ${chatId} is not active. Active chat ID: ${activeChatId}, Route: ${this.$nuxt.$route?.name}`
-          );
-        }
+        console.log(
+          `[SideNotification] Chat ${chatId} active check: ${isActive} (Active chat ID: ${activeChatId})`
+        );
 
         return isActive;
       } catch (error) {

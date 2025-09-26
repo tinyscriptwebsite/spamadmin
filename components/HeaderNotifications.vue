@@ -159,6 +159,8 @@ export default {
       if (newVal) {
         this.getData();
         this.requestUnreadCount();
+        // Also request chat-specific unread counts
+        this.requestChatUnreadCounts();
       }
     },
     selectedType(newVal) {
@@ -170,6 +172,17 @@ export default {
       // Request total unread count
       if (this.$root.socket && this.$root.socket.connected) {
         this.$root.socket.emit('unread_count');
+      }
+    },
+    
+    requestChatUnreadCounts() {
+      // Request chat-specific unread counts
+      if (this.$root.socket && this.$root.socket.connected) {
+        // Get existing chat IDs from the store and request their unread counts
+        const existingChatIds = Object.keys(this.$store.state.chat.chatUnreadCounts);
+        existingChatIds.forEach(chatId => {
+          this.$root.socket.emit('chat_unread_count', JSON.stringify({ chatId }));
+        });
       }
     },
     OpenExternalChat(payload) {

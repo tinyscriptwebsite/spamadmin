@@ -52,6 +52,7 @@
                   'chat-item': true,
                   'chat-item-active': activeChat?._id === item._id,
                   'chat-item-unread': item.unRead > 0,
+                  'chat-item-new-message': item.hasNewMessage,
                 }"
                 @click="selectChat(item)"
               >
@@ -133,7 +134,6 @@
               </div>
             </div>
           </div>
-
           <contact-list @update="afterSelectContact" />
         </v-col>
 
@@ -428,10 +428,25 @@ export default {
       if (from.name === "messages" && to.name !== "messages") {
         this.$store.dispatch("chat/setActiveChat", null);
       }
+
+      // Handle chat parameter changes on the same page
+      if (to.name === "messages" && to.query.chat !== from.query.chat) {
+        this.checkUrlForChat();
+        if (this.autoLoadChat) {
+          // Find and select the chat
+          const chat = this.myChats.find((c) => c._id === this.autoLoadChat);
+          if (chat) {
+            this.selectChat(chat);
+            this.autoLoadChat = undefined;
+          }
+        }
+      }
     },
   },
 
   created() {
+    // Check for chat parameter in URL
+    this.checkUrlForChat();
     this.getMyChats();
 
     // Listen for global events to mark messages as read
@@ -449,6 +464,15 @@ export default {
   },
 
   methods: {
+    checkUrlForChat() {
+      // Check if there's a chat parameter in the URL
+      const chatId = this.$route.query.chat;
+      if (chatId) {
+        console.log(`[Messages] URL contains chat parameter: ${chatId}`);
+        this.autoLoadChat = chatId;
+      }
+    },
+
     async selectChat(chat) {
       this.activeChat = { ...chat, isTyping: false };
       this.renderChatHeader += 1;
@@ -456,7 +480,13 @@ export default {
 
       // Set the active chat ID in the store for notification handling
       this.$store.dispatch("chat/setActiveChat", chat._id);
-      this.$router.push("/messages#" + chat._id);
+
+      // Update URL with chat ID using query parameter format
+      this.$router.push(`/messages?chat=${chat._id}`);
+
+      // Clear the new message highlight
+      this.$set(chat, "hasNewMessage", false);
+
       // Mark chat as read when selected
       if (chat.unRead > 0) {
         await this.markChatAsRead();
@@ -464,7 +494,7 @@ export default {
     },
 
     async markChatAsRead(forceMark = false) {
-      console.log(this.activeChat)
+      console.log(this.activeChat);
       if (this.activeChat && (this.activeChat.unRead > 0 || forceMark)) {
         this.markingAsRead = true;
         try {
@@ -619,6 +649,26 @@ export default {
               // Automatically mark message as read when chat is active
               // Use forceMark=true to ensure API call happens even if unRead count is 0
               this.markChatAsRead(true);
+            } else {
+              // Message for a different chat while an active chat is open
+              this.myChats.forEach((item) => {
+                if (event.data.chat === item._id) {
+                  // Update last message preview
+                  this.$set(item, "message", {
+                    ...event.data,
+                    createdAt: new Date(),
+                  });
+                  // Increment unread count and global store
+                  this.$set(item, "unRead", (item.unRead || 0) + 1);
+                  this.$store.dispatch("chat/incrementUnreadCount", item._id);
+                  // Visual highlight for new message
+                  this.$set(item, "hasNewMessage", true);
+                  setTimeout(() => {
+                    if (item.hasNewMessage)
+                      this.$set(item, "hasNewMessage", false);
+                  }, 3000);
+                }
+              });
             }
             break;
         }
@@ -655,6 +705,22 @@ export default {
                 if (this.activeChat?._id !== item._id) {
                   item.unRead = (item.unRead || 0) + 1;
                   this.$store.dispatch("chat/incrementUnreadCount", item._id);
+
+                  // Add visual feedback for new message - use $set for reactivity
+                  console.log(
+                    `[Messages] Adding highlight to chat ${item._id} - hasNewMessage: true`
+                  );
+                  this.$set(item, "hasNewMessage", true);
+
+                  // Remove the highlight after 3 seconds
+                  setTimeout(() => {
+                    if (item.hasNewMessage) {
+                      console.log(
+                        `[Messages] Removing highlight from chat ${item._id} - hasNewMessage: false`
+                      );
+                      this.$set(item, "hasNewMessage", false);
+                    }
+                  }, 3000);
                 }
               }
             });
@@ -849,6 +915,24 @@ export default {
   border-left: 4px solid #ffc107;
 }
 
+.chat-item.chat-item-new-message {
+  background-color: #e3f2fd !important;
+  border-left: 4px solid #2196f3 !important;
+  animation: newMessagePulse 0.5s ease-in-out;
+  position: relative;
+}
+
+.new-message-indicator {
+  background-color: #2196f3;
+  color: white;
+  font-size: 10px;
+  font-weight: bold;
+  padding: 2px 6px;
+  border-radius: 10px;
+  margin-left: 8px;
+  animation: blink 1s infinite;
+}
+
 .chat-item-avatar {
   position: relative;
   margin-right: 12px;
@@ -959,6 +1043,32 @@ export default {
   }
   30% {
     opacity: 1;
+  }
+}
+
+@keyframes newMessagePulse {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(33, 150, 243, 0.4);
+  }
+  50% {
+    transform: scale(1.02);
+    box-shadow: 0 0 0 8px rgba(33, 150, 243, 0.1);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(33, 150, 243, 0);
+  }
+}
+
+@keyframes blink {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  51%,
+  100% {
+    opacity: 0.3;
   }
 }
 
