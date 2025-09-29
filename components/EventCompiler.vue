@@ -20,6 +20,12 @@ export default {
     this.$root.socket.on("order", (msg, cb) => {
       this.$emit("update", { type: "order", data: msg });
     });
+    this.$root.socket.on("remaining_minutes", (msg, cb) => {
+      this.$emit("update", {
+        type: "remaining_minutes",
+        data: JSON.parse(msg),
+      });
+    });
   },
 };
 </script>
