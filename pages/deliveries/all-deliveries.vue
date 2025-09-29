@@ -531,7 +531,6 @@ export default {
         // Don't call getData() here as it might interfere with map refresh
         // The map component will handle the refresh based on the timestamp change
       } else if (e?.type === "remaining_minutes") {
-        console.log("Received remaining_minutes event:", e.data);
         this.list = this.list.map((order) => {
           if (order.orderId === e.data.orderId) {
             return {
