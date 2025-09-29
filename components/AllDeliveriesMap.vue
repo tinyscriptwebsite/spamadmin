@@ -2635,114 +2635,104 @@ export default {
       this.showExternalChat = false;
     },
     async clearMarkersForFilterChange() {
-      // Clear all markers from the map with proper cleanup
-      this.markers.forEach((markerData) => {
-        // Clear any ongoing animations
-        if (markerData.animationFrame) {
-          cancelAnimationFrame(markerData.animationFrame);
-          markerData.animationFrame = null;
-        }
+      try {
+        // Prevent new route calculations during clearing
+        this.isClearing = true;
 
-        // Remove the marker from the map
-        if (markerData.marker) {
-          // Mapbox handles event listener cleanup automatically
-          markerData.marker.remove();
-        }
-
-        // Close and remove the info window
-        if (markerData.infoWindow) {
-          markerData.infoWindow.remove();
-        }
-
-        // Remove custom label marker if exists
-        if (markerData.customLabelMarker) {
-          // Properly clean up the CustomMarker by calling onRemove first
-          if (typeof markerData.customLabelMarker.onRemove === "function") {
-            markerData.customLabelMarker.onRemove();
+        // Clear all markers from the map
+        this.markers.forEach((markerData) => {
+          // Cancel ongoing animations
+          if (markerData.animationFrame) {
+            cancelAnimationFrame(markerData.animationFrame);
+            markerData.animationFrame = null;
           }
-          // Then remove from map
-          markerData.customLabelMarker.remove();
-        }
-      });
 
-      // Clear all routes from the map
-      this.routeOnMap.forEach((route, key) => {
-        if (route && route.layerId && route.sourceId) {
-          this.map.removeLayer(route.layerId);
-          this.map.removeSource(route.sourceId);
-        }
-      });
+          // Remove marker
+          if (markerData.marker) {
+            markerData.marker.remove();
+          }
 
-      // Clear all directions from the map
-      this.directions.forEach((direction, routeKey) => {
-        // Remove origin marker if it exists (stored in this.markers with routeKey + '-origin')
-        const originMarkerKey = routeKey + "-origin";
-        const originMarker = this.markers.get(originMarkerKey);
-        if (originMarker && originMarker.marker) {
-          originMarker.marker.remove();
-        }
-        this.markers.delete(originMarkerKey);
+          // Remove info window
+          if (markerData.infoWindow) {
+            markerData.infoWindow.remove();
+          }
 
-        if (direction.marker) {
-          direction.marker.remove();
+          // Remove custom label marker safely
+          if (markerData.customLabelMarker) {
+            if (typeof markerData.customLabelMarker.onRemove === "function") {
+              markerData.customLabelMarker.onRemove();
+            }
+            markerData.customLabelMarker.remove();
+          }
+        });
+
+        // Clear all routes on map
+        this.routeOnMap.forEach((route) => {
+          if (route?.layerId && this.map.getLayer(route.layerId)) {
+            this.map.removeLayer(route.layerId);
+          }
+          if (route?.sourceId && this.map.getSource(route.sourceId)) {
+            this.map.removeSource(route.sourceId);
+          }
+        });
+
+        // Clear directions (driving & walking polylines)
+        this.directions.forEach((direction, routeKey) => {
+          [
+            "drivingPolyline",
+            "walkingPolylineStart",
+            "walkingPolylineEnd",
+          ].forEach((key) => {
+            const poly = direction[key];
+            if (poly?.layerId && this.map.getLayer(poly.layerId)) {
+              this.map.removeLayer(poly.layerId);
+            }
+            if (poly?.sourceId && this.map.getSource(poly.sourceId)) {
+              this.map.removeSource(poly.sourceId);
+            }
+          });
+
+          // Remove origin marker
+          const originMarkerKey = routeKey + "-origin";
+          const originMarker = this.markers.get(originMarkerKey);
+          if (originMarker?.marker) {
+            originMarker.marker.remove();
+          }
+          this.markers.delete(originMarkerKey);
+
+          if (direction.marker) direction.marker.remove();
+          if (direction.infoWindow) direction.infoWindow.remove();
+        });
+
+        // Remove current popup
+        if (this.currentPopup) {
+          this.currentPopup.remove();
+          this.currentPopup = null;
         }
 
-        // Remove driving route
-        if (
-          direction.drivingPolyline &&
-          direction.drivingPolyline.layerId &&
-          direction.drivingPolyline.sourceId
-        ) {
-          this.map.removeLayer(direction.drivingPolyline.layerId);
-          this.map.removeSource(direction.drivingPolyline.sourceId);
-        }
+        // Clear previews directions
+        if (this.previewsDirections) this.previewsDirections.clear();
 
-        // Remove walking routes
-        if (
-          direction.walkingPolylineStart &&
-          direction.walkingPolylineStart.layerId &&
-          direction.walkingPolylineStart.sourceId
-        ) {
-          this.map.removeLayer(direction.walkingPolylineStart.layerId);
-          this.map.removeSource(direction.walkingPolylineStart.sourceId);
-        }
+        // Clear all data structures
+        this.markers.clear();
+        this.routeOnMap.clear();
+        this.directions.clear();
 
-        if (
-          direction.walkingPolylineEnd &&
-          direction.walkingPolylineEnd.layerId &&
-          direction.walkingPolylineEnd.sourceId
-        ) {
-          this.map.removeLayer(direction.walkingPolylineEnd.layerId);
-          this.map.removeSource(direction.walkingPolylineEnd.sourceId);
-        }
+        // Reset bounds
+        this.bounds = this.createBounds();
 
-        if (direction.infoWindow) {
-          direction.infoWindow.remove();
-        }
-      });
-      // Clear current popup if it exists
-      if (this.currentPopup) {
-        this.currentPopup.remove();
-        this.currentPopup = null;
+        // Force re-render points component
+        this.receivePoints = false;
+        await this.$nextTick();
+        this.receivePoints = true;
+        this.isInitialLoad = true;
+
+        // Update map
+        this.updateMap();
+      } finally {
+        // Allow route calculations again
+        this.isClearing = false;
       }
-      // Clear previewsDirections if it exists (declared but not used in current code)
-      if (this.previewsDirections) {
-        this.previewsDirections.clear();
-      }
-
-      // Clear all data structures
-      this.markers.clear();
-      this.routeOnMap.clear();
-      this.directions.clear();
-      // Reset bounds
-      this.bounds = this.createBounds();
-
-      // Force re-render of points component - this will trigger orders-point to refetch data
-      this.receivePoints = false;
-      await this.$nextTick();
-      this.receivePoints = true;
-      this.isInitialLoad = true;
-      this.updateMap();
     },
     activeFocus(target) {
       let bounds = this.createBounds();
@@ -3204,6 +3194,262 @@ export default {
       this.currentPopup = popup;
       return;
     },
+    // async performRouteCalculation(
+    //   origin,
+    //   destination,
+    //   driver,
+    //   routeKey,
+    //   orderStartingPoint
+    // ) {
+    //   try {
+    //     console.log(
+    //       `Checking route for driver ${driver._id} from (${origin.lng}, ${origin.lat}) to (${destination.lng}, ${destination.lat})`
+    //     );
+
+    //     const previousRoute = this.directions.get(routeKey);
+
+    //     // Determine if recalculation is needed
+    //     const hasOriginChanged =
+    //       !previousRoute ||
+    //       previousRoute.lastOrigin.lat !== origin.lat ||
+    //       previousRoute.lastOrigin.lng !== origin.lng;
+
+    //     const hasDestinationChanged =
+    //       !previousRoute ||
+    //       previousRoute.lastDestination.lat !== destination.lat ||
+    //       previousRoute.lastDestination.lng !== destination.lng;
+
+    //     const hasDriverChanged =
+    //       !previousRoute ||
+    //       previousRoute.lastDriverLat !== driver.lat ||
+    //       previousRoute.lastDriverLng !== driver.lng;
+
+    //     const MIN_UPDATE_INTERVAL = 15000; // 15 seconds
+    //     const timeSinceLastCalc = previousRoute
+    //       ? Date.now() - previousRoute.lastCalculated
+    //       : Infinity;
+
+    //     if (
+    //       !hasOriginChanged &&
+    //       !hasDestinationChanged &&
+    //       !hasDriverChanged &&
+    //       timeSinceLastCalc < MIN_UPDATE_INTERVAL
+    //     ) {
+    //       console.log(
+    //         `Skipping route calculation for driver ${driver._id}, no significant changes.`
+    //       );
+    //       return;
+    //     }
+
+    //     // ------------------------------
+    //     // MARKER SETUP
+    //     // ------------------------------
+    //     let originMarkerData = this.markers.get(routeKey + "-origin");
+    //     if (!originMarkerData) {
+    //       const originMarker = this.createMarker({
+    //         element: this.createOriginMarkerElement(true),
+    //         anchor: "bottom",
+    //       }).setLngLat([orderStartingPoint?.lng, orderStartingPoint?.lat]);
+    //       originMarker.addTo(this.map);
+
+    //       originMarkerData = { marker: originMarker, type: "origin" };
+    //       this.markers.set(routeKey + "-origin", originMarkerData);
+
+    //       originMarker.getElement().addEventListener("click", () => {
+    //         this.showOriginPopup(originMarker, driver);
+    //       });
+    //     } else {
+    //       originMarkerData.marker.setLngLat([
+    //         orderStartingPoint?.lng,
+    //         orderStartingPoint?.lat,
+    //       ]);
+    //     }
+
+    //     // ------------------------------
+    //     // ROUTE CALCULATION
+    //     // ------------------------------
+    //     const route = await this.$mapbox.utils.getDirections(
+    //       [origin.lng, origin.lat],
+    //       [destination.lng, destination.lat],
+    //       "driving"
+    //     );
+
+    //     if (!route || !route.geometry || !route.geometry.coordinates) {
+    //       console.warn("No route found for driver", driver._id);
+    //       return;
+    //     }
+
+    //     const fullPath = route.geometry.coordinates;
+    //     const firstPoint = fullPath[0];
+    //     const lastPoint = fullPath[fullPath.length - 1];
+
+    //     // Walking segments
+    //     const distanceFromOrigin = this.calculateDistance(
+    //       { lat: origin.lat, lng: origin.lng },
+    //       { lat: firstPoint[1], lng: firstPoint[0] }
+    //     );
+    //     const distanceToDest = this.calculateDistance(
+    //       { lat: lastPoint[1], lng: lastPoint[0] },
+    //       { lat: destination.lat, lng: destination.lng }
+    //     );
+
+    //     const walkFromOrigin = distanceFromOrigin > 10;
+    //     const walkToDest = distanceToDest > 10;
+
+    //     const originWalkPath = walkFromOrigin
+    //       ? [[origin.lng, origin.lat], firstPoint]
+    //       : [];
+    //     const destinationWalkPath = walkToDest
+    //       ? [lastPoint, [destination.lng, destination.lat]]
+    //       : [];
+
+    //     // ------------------------------
+    //     // REMOVE OLD LAYERS IF EXIST
+    //     // ------------------------------
+    //     if (previousRoute) {
+    //       [
+    //         "drivingPolyline",
+    //         "walkingPolylineStart",
+    //         "walkingPolylineEnd",
+    //       ].forEach((key) => {
+    //         const poly = previousRoute[key];
+    //         if (poly?.layerId) {
+    //           if (this.map.getLayer(poly.layerId))
+    //             this.map.removeLayer(poly.layerId);
+    //           if (this.map.getSource(poly.sourceId))
+    //             this.map.removeSource(poly.sourceId);
+    //         }
+    //       });
+    //     }
+
+    //     const statusColor = getStatusColor(driver.activeDriverOrder?.status);
+
+    //     // ------------------------------
+    //     // ADD DRIVING POLYLINE
+    //     // ------------------------------
+    //     const drivingSourceId = `driving-source-${routeKey}`;
+    //     this.map.addSource(drivingSourceId, {
+    //       type: "geojson",
+    //       data: {
+    //         type: "Feature",
+    //         properties: {},
+    //         geometry: { type: "LineString", coordinates: fullPath },
+    //       },
+    //     });
+
+    //     const drivingLayerId = `driving-layer-${routeKey}`;
+    //     this.map.addLayer({
+    //       id: drivingLayerId,
+    //       type: "line",
+    //       source: drivingSourceId,
+    //       layout: { "line-join": "round", "line-cap": "round" },
+    //       paint: {
+    //         "line-color": statusColor,
+    //         "line-width": 4,
+    //         "line-opacity": 1.0,
+    //       },
+    //     });
+
+    //     const drivingPolyline = {
+    //       sourceId: drivingSourceId,
+    //       layerId: drivingLayerId,
+    //     };
+
+    //     // ------------------------------
+    //     // ADD WALKING POLYLINES
+    //     // ------------------------------
+    //     let walkingPolylineStart = null,
+    //       walkingPolylineEnd = null;
+
+    //     if (originWalkPath.length === 2) {
+    //       const walkingStartSourceId = `walking-start-source-${routeKey}`;
+    //       this.map.addSource(walkingStartSourceId, {
+    //         type: "geojson",
+    //         data: {
+    //           type: "Feature",
+    //           properties: {},
+    //           geometry: { type: "LineString", coordinates: originWalkPath },
+    //         },
+    //       });
+
+    //       const walkingStartLayerId = `walking-start-layer-${routeKey}`;
+    //       this.map.addLayer({
+    //         id: walkingStartLayerId,
+    //         type: "line",
+    //         source: walkingStartSourceId,
+    //         layout: { "line-join": "round", "line-cap": "round" },
+    //         paint: {
+    //           "line-color": statusColor,
+    //           "line-width": 4,
+    //           "line-opacity": 0.8,
+    //           "line-dasharray": [2, 2],
+    //         },
+    //       });
+
+    //       walkingPolylineStart = {
+    //         sourceId: walkingStartSourceId,
+    //         layerId: walkingStartLayerId,
+    //       };
+    //     }
+
+    //     if (destinationWalkPath.length === 2) {
+    //       const walkingEndSourceId = `walking-end-source-${routeKey}`;
+    //       this.map.addSource(walkingEndSourceId, {
+    //         type: "geojson",
+    //         data: {
+    //           type: "Feature",
+    //           properties: {},
+    //           geometry: {
+    //             type: "LineString",
+    //             coordinates: destinationWalkPath,
+    //           },
+    //         },
+    //       });
+
+    //       const walkingEndLayerId = `walking-end-layer-${routeKey}`;
+    //       this.map.addLayer({
+    //         id: walkingEndLayerId,
+    //         type: "line",
+    //         source: walkingEndSourceId,
+    //         layout: { "line-join": "round", "line-cap": "round" },
+    //         paint: {
+    //           "line-color": statusColor,
+    //           "line-width": 4,
+    //           "line-opacity": 0.8,
+    //           "line-dasharray": [2, 2],
+    //         },
+    //       });
+
+    //       walkingPolylineEnd = {
+    //         sourceId: walkingEndSourceId,
+    //         layerId: walkingEndLayerId,
+    //       };
+    //     }
+
+    //     // ------------------------------
+    //     // SAVE CACHE
+    //     // ------------------------------
+    //     this.directions.set(routeKey, {
+    //       drivingPolyline,
+    //       walkingPolylineStart,
+    //       walkingPolylineEnd,
+    //       lastCalculated: Date.now(),
+    //       lastOrigin: { lat: origin.lat, lng: origin.lng },
+    //       lastDestination: { lat: destination.lat, lng: destination.lng },
+    //       lastDriverLat: driver.lat,
+    //       lastDriverLng: driver.lng,
+    //     });
+
+    //     // Update driver order status
+    //     this.updatePointStatus(
+    //       driver?.activeDriverOrder?._id,
+    //       driver?.activeDriverOrder?.status
+    //     );
+    //   } catch (error) {
+    //     console.warn("Error calculating route:", error);
+    //   }
+    // },
+
     async performRouteCalculation(
       origin,
       destination,
@@ -3212,29 +3458,29 @@ export default {
       orderStartingPoint
     ) {
       try {
+        // Skip if clearing in progress
+        if (this.isClearing) return;
+
         console.log(
           `Checking route for driver ${driver._id} from (${origin.lng}, ${origin.lat}) to (${destination.lng}, ${destination.lat})`
         );
 
         const previousRoute = this.directions.get(routeKey);
 
-        // Determine if recalculation is needed
         const hasOriginChanged =
           !previousRoute ||
           previousRoute.lastOrigin.lat !== origin.lat ||
           previousRoute.lastOrigin.lng !== origin.lng;
-
         const hasDestinationChanged =
           !previousRoute ||
           previousRoute.lastDestination.lat !== destination.lat ||
           previousRoute.lastDestination.lng !== destination.lng;
-
         const hasDriverChanged =
           !previousRoute ||
           previousRoute.lastDriverLat !== driver.lat ||
           previousRoute.lastDriverLng !== driver.lng;
 
-        const MIN_UPDATE_INTERVAL = 15000; // 15 seconds
+        const MIN_UPDATE_INTERVAL = 15000;
         const timeSinceLastCalc = previousRoute
           ? Date.now() - previousRoute.lastCalculated
           : Infinity;
@@ -3252,7 +3498,7 @@ export default {
         }
 
         // ------------------------------
-        // MARKER SETUP
+        // ORIGIN MARKER
         // ------------------------------
         let originMarkerData = this.markers.get(routeKey + "-origin");
         if (!originMarkerData) {
@@ -3284,7 +3530,7 @@ export default {
           "driving"
         );
 
-        if (!route || !route.geometry || !route.geometry.coordinates) {
+        if (!route?.geometry?.coordinates) {
           console.warn("No route found for driver", driver._id);
           return;
         }
@@ -3303,18 +3549,15 @@ export default {
           { lat: destination.lat, lng: destination.lng }
         );
 
-        const walkFromOrigin = distanceFromOrigin > 10;
-        const walkToDest = distanceToDest > 10;
-
-        const originWalkPath = walkFromOrigin
-          ? [[origin.lng, origin.lat], firstPoint]
-          : [];
-        const destinationWalkPath = walkToDest
-          ? [lastPoint, [destination.lng, destination.lat]]
-          : [];
+        const originWalkPath =
+          distanceFromOrigin > 10 ? [[origin.lng, origin.lat], firstPoint] : [];
+        const destinationWalkPath =
+          distanceToDest > 10
+            ? [lastPoint, [destination.lng, destination.lat]]
+            : [];
 
         // ------------------------------
-        // REMOVE OLD LAYERS IF EXIST
+        // REMOVE OLD POLYLINES
         // ------------------------------
         if (previousRoute) {
           [
@@ -3323,12 +3566,10 @@ export default {
             "walkingPolylineEnd",
           ].forEach((key) => {
             const poly = previousRoute[key];
-            if (poly?.layerId) {
-              if (this.map.getLayer(poly.layerId))
-                this.map.removeLayer(poly.layerId);
-              if (this.map.getSource(poly.sourceId))
-                this.map.removeSource(poly.sourceId);
-            }
+            if (poly?.layerId && this.map.getLayer(poly.layerId))
+              this.map.removeLayer(poly.layerId);
+            if (poly?.sourceId && this.map.getSource(poly.sourceId))
+              this.map.removeSource(poly.sourceId);
           });
         }
 
@@ -3342,8 +3583,8 @@ export default {
           type: "geojson",
           data: {
             type: "Feature",
-            properties: {},
             geometry: { type: "LineString", coordinates: fullPath },
+            properties: {},
           },
         });
 
@@ -3368,25 +3609,22 @@ export default {
         // ------------------------------
         // ADD WALKING POLYLINES
         // ------------------------------
-        let walkingPolylineStart = null,
-          walkingPolylineEnd = null;
-
-        if (originWalkPath.length === 2) {
-          const walkingStartSourceId = `walking-start-source-${routeKey}`;
-          this.map.addSource(walkingStartSourceId, {
+        const createWalkingPolyline = (path, type) => {
+          if (path.length !== 2) return null;
+          const sourceId = `${type}-source-${routeKey}`;
+          this.map.addSource(sourceId, {
             type: "geojson",
             data: {
               type: "Feature",
+              geometry: { type: "LineString", coordinates: path },
               properties: {},
-              geometry: { type: "LineString", coordinates: originWalkPath },
             },
           });
-
-          const walkingStartLayerId = `walking-start-layer-${routeKey}`;
+          const layerId = `${type}-layer-${routeKey}`;
           this.map.addLayer({
-            id: walkingStartLayerId,
+            id: layerId,
             type: "line",
-            source: walkingStartSourceId,
+            source: sourceId,
             layout: { "line-join": "round", "line-cap": "round" },
             paint: {
               "line-color": statusColor,
@@ -3395,49 +3633,20 @@ export default {
               "line-dasharray": [2, 2],
             },
           });
+          return { sourceId, layerId };
+        };
 
-          walkingPolylineStart = {
-            sourceId: walkingStartSourceId,
-            layerId: walkingStartLayerId,
-          };
-        }
-
-        if (destinationWalkPath.length === 2) {
-          const walkingEndSourceId = `walking-end-source-${routeKey}`;
-          this.map.addSource(walkingEndSourceId, {
-            type: "geojson",
-            data: {
-              type: "Feature",
-              properties: {},
-              geometry: {
-                type: "LineString",
-                coordinates: destinationWalkPath,
-              },
-            },
-          });
-
-          const walkingEndLayerId = `walking-end-layer-${routeKey}`;
-          this.map.addLayer({
-            id: walkingEndLayerId,
-            type: "line",
-            source: walkingEndSourceId,
-            layout: { "line-join": "round", "line-cap": "round" },
-            paint: {
-              "line-color": statusColor,
-              "line-width": 4,
-              "line-opacity": 0.8,
-              "line-dasharray": [2, 2],
-            },
-          });
-
-          walkingPolylineEnd = {
-            sourceId: walkingEndSourceId,
-            layerId: walkingEndLayerId,
-          };
-        }
+        const walkingPolylineStart = createWalkingPolyline(
+          originWalkPath,
+          "walking-start"
+        );
+        const walkingPolylineEnd = createWalkingPolyline(
+          destinationWalkPath,
+          "walking-end"
+        );
 
         // ------------------------------
-        // SAVE CACHE
+        // SAVE ROUTE
         // ------------------------------
         this.directions.set(routeKey, {
           drivingPolyline,
@@ -3450,7 +3659,7 @@ export default {
           lastDriverLng: driver.lng,
         });
 
-        // Update driver order status
+        // Update point status
         this.updatePointStatus(
           driver?.activeDriverOrder?._id,
           driver?.activeDriverOrder?.status
