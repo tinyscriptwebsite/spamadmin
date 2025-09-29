@@ -668,24 +668,24 @@ export default {
         this.clearMarkersForFilterChange();
       }
     },
-    orders: {
-      handler(newOrders) {
-        // When orders data is updated from parent component, update local copy
-        if (newOrders && newOrders.length > 0) {
-          this.localOrders = [...newOrders]; // Create a copy of the orders
+    // orders: {
+    //   handler(newOrders) {
+    //     // When orders data is updated from parent component, update local copy
+    //     if (newOrders && newOrders.length > 0) {
+    //       this.localOrders = [...newOrders]; // Create a copy of the orders
 
-          // If dialog is open and we have a current marker, update dialog with filtered data
-          if (this.dialog && this.currentMarkerKey) {
-            this.updateDialogWithFreshData(
-              this.localOrders,
-              this.currentMarkerKey
-            );
-          }
-        }
-      },
-      immediate: true, // Run immediately when component is created
-      deep: false, // Changed from true to false to prevent recursive calls
-    },
+    //       // If dialog is open and we have a current marker, update dialog with filtered data
+    //       if (this.dialog && this.currentMarkerKey) {
+    //         this.updateDialogWithFreshData(
+    //           this.localOrders,
+    //           this.currentMarkerKey
+    //         );
+    //       }
+    //     }
+    //   },
+    //   immediate: true, // Run immediately when component is created
+    //   deep: false, // Changed from true to false to prevent recursive calls
+    // },
   },
   methods: {
     // Load Mapbox GL JS
@@ -2041,7 +2041,11 @@ export default {
           const exist = this.orders.find(
             (order) => order.orderId === item.order.orderId
           );
-          if (todayInProgress && exist) {
+          // ADD THIS CHECK: Skip if order is delivered/completed
+          const isOrderCompleted =
+            item.order.status?.includes("DELIVERED") ||
+            item.order.status?.includes("CANCELLED");
+          if (todayInProgress && exist && !isOrderCompleted) {
             const driverLocation = {
               lat: item.driver.lat,
               lng: item.driver.lng,
@@ -2057,6 +2061,10 @@ export default {
                 ? item.order.driverPointHistory[0]
                 : driverLocation
             );
+          } else if (isOrderCompleted) {
+            // Explicitly remove route for completed orders
+            const routeKey = `driver_${item.driver._id}`;
+            this.removeSpecificRoute(routeKey);
           }
         }
       }
@@ -2064,6 +2072,34 @@ export default {
         this.isInitialLoad = false;
         this.toggleOnlineMarkers(true);
       }
+    },
+    removeSpecificRoute(routeKey) {
+      // Remove from directions
+      const direction = this.directions.get(routeKey);
+      if (direction) {
+        [
+          "drivingPolyline",
+          "walkingPolylineStart",
+          "walkingPolylineEnd",
+        ].forEach((key) => {
+          const poly = direction[key];
+          if (poly?.layerId && this.map.getLayer(poly.layerId)) {
+            this.map.removeLayer(poly.layerId);
+          }
+          if (poly?.sourceId && this.map.getSource(poly.sourceId)) {
+            this.map.removeSource(poly.sourceId);
+          }
+        });
+        this.directions.delete(routeKey);
+      }
+
+      // Remove origin marker
+      const originMarkerKey = routeKey + "-origin";
+      const originMarker = this.markers.get(originMarkerKey);
+      if (originMarker?.marker) {
+        originMarker.marker.remove();
+      }
+      this.markers.delete(originMarkerKey);
     },
 
     // Setup global event delegation (call this once in mounted())
@@ -2639,15 +2675,23 @@ export default {
         // Prevent new route calculations during clearing
         this.isClearing = true;
 
-        // Clear all markers from the map
-        this.markers.forEach((markerData) => {
+        // 1. Clear all route calculation timeouts first
+        if (this.routeCalculationTimeouts) {
+          this.routeCalculationTimeouts.forEach((timeoutId, routeKey) => {
+            clearTimeout(timeoutId);
+          });
+          this.routeCalculationTimeouts.clear();
+        }
+
+        // 2. Clear all markers from the map
+        this.markers.forEach((markerData, markerId) => {
           // Cancel ongoing animations
           if (markerData.animationFrame) {
             cancelAnimationFrame(markerData.animationFrame);
             markerData.animationFrame = null;
           }
 
-          // Remove marker
+          // Remove marker from map
           if (markerData.marker) {
             markerData.marker.remove();
           }
@@ -2666,7 +2710,7 @@ export default {
           }
         });
 
-        // Clear all routes on map
+        // 3. Clear all routes on map
         this.routeOnMap.forEach((route) => {
           if (route?.layerId && this.map.getLayer(route.layerId)) {
             this.map.removeLayer(route.layerId);
@@ -2676,62 +2720,101 @@ export default {
           }
         });
 
-        // Clear directions (driving & walking polylines)
+        // 4. Clear directions (driving & walking polylines) MORE THOROUGHLY
         this.directions.forEach((direction, routeKey) => {
-          [
+          // Remove all polyline types
+          const polylineTypes = [
             "drivingPolyline",
             "walkingPolylineStart",
             "walkingPolylineEnd",
-          ].forEach((key) => {
+            "polyline", // fallback
+            "route", // fallback
+          ];
+
+          polylineTypes.forEach((key) => {
             const poly = direction[key];
-            if (poly?.layerId && this.map.getLayer(poly.layerId)) {
-              this.map.removeLayer(poly.layerId);
-            }
-            if (poly?.sourceId && this.map.getSource(poly.sourceId)) {
-              this.map.removeSource(poly.sourceId);
+            if (poly) {
+              if (poly.layerId && this.map.getLayer(poly.layerId)) {
+                this.map.removeLayer(poly.layerId);
+              }
+              if (poly.sourceId && this.map.getSource(poly.sourceId)) {
+                this.map.removeSource(poly.sourceId);
+              }
             }
           });
 
-          // Remove origin marker
-          const originMarkerKey = routeKey + "-origin";
-          const originMarker = this.markers.get(originMarkerKey);
-          if (originMarker?.marker) {
-            originMarker.marker.remove();
-          }
-          this.markers.delete(originMarkerKey);
+          // Remove origin marker more thoroughly
+          const originMarkerKeys = [
+            routeKey + "-origin",
+            routeKey + "_origin",
+            "origin_" + routeKey,
+          ];
 
-          if (direction.marker) direction.marker.remove();
-          if (direction.infoWindow) direction.infoWindow.remove();
+          originMarkerKeys.forEach((originKey) => {
+            const originMarker = this.markers.get(originKey);
+            if (originMarker?.marker) {
+              originMarker.marker.remove();
+            }
+            this.markers.delete(originKey);
+          });
+
+          // Remove any additional marker references
+          if (direction.marker) {
+            direction.marker.remove();
+          }
+          if (direction.infoWindow) {
+            direction.infoWindow.remove();
+          }
         });
 
-        // Remove current popup
+        // 5. Remove current popup
         if (this.currentPopup) {
           this.currentPopup.remove();
           this.currentPopup = null;
         }
 
-        // Clear previews directions
-        if (this.previewsDirections) this.previewsDirections.clear();
+        // 6. Clear previews directions
+        if (this.previewsDirections) {
+          this.previewsDirections.forEach((preview) => {
+            if (preview.layerId && this.map.getLayer(preview.layerId)) {
+              this.map.removeLayer(preview.layerId);
+            }
+            if (preview.sourceId && this.map.getSource(preview.sourceId)) {
+              this.map.removeSource(preview.sourceId);
+            }
+          });
+          this.previewsDirections.clear();
+        }
 
-        // Clear all data structures
+        // 7. Clear all data structures COMPLETELY
         this.markers.clear();
         this.routeOnMap.clear();
         this.directions.clear();
+        this.lastPopupOpened.clear();
 
-        // Reset bounds
+        // 8. Reset bounds
         this.bounds = this.createBounds();
 
-        // Force re-render points component
+        // 9. Force re-render points component
         this.receivePoints = false;
         await this.$nextTick();
         this.receivePoints = true;
         this.isInitialLoad = true;
 
-        // Update map
+        // 10. Update map and force a repaint
         this.updateMap();
+
+        // Force map refresh
+        if (this.map) {
+          this.map.repaint = true;
+        }
+      } catch (error) {
+        console.error("Error during cleanup:", error);
       } finally {
-        // Allow route calculations again
-        this.isClearing = false;
+        // Allow route calculations again after a brief delay
+        setTimeout(() => {
+          this.isClearing = false;
+        }, 100);
       }
     },
     activeFocus(target) {
@@ -3194,262 +3277,6 @@ export default {
       this.currentPopup = popup;
       return;
     },
-    // async performRouteCalculation(
-    //   origin,
-    //   destination,
-    //   driver,
-    //   routeKey,
-    //   orderStartingPoint
-    // ) {
-    //   try {
-    //     console.log(
-    //       `Checking route for driver ${driver._id} from (${origin.lng}, ${origin.lat}) to (${destination.lng}, ${destination.lat})`
-    //     );
-
-    //     const previousRoute = this.directions.get(routeKey);
-
-    //     // Determine if recalculation is needed
-    //     const hasOriginChanged =
-    //       !previousRoute ||
-    //       previousRoute.lastOrigin.lat !== origin.lat ||
-    //       previousRoute.lastOrigin.lng !== origin.lng;
-
-    //     const hasDestinationChanged =
-    //       !previousRoute ||
-    //       previousRoute.lastDestination.lat !== destination.lat ||
-    //       previousRoute.lastDestination.lng !== destination.lng;
-
-    //     const hasDriverChanged =
-    //       !previousRoute ||
-    //       previousRoute.lastDriverLat !== driver.lat ||
-    //       previousRoute.lastDriverLng !== driver.lng;
-
-    //     const MIN_UPDATE_INTERVAL = 15000; // 15 seconds
-    //     const timeSinceLastCalc = previousRoute
-    //       ? Date.now() - previousRoute.lastCalculated
-    //       : Infinity;
-
-    //     if (
-    //       !hasOriginChanged &&
-    //       !hasDestinationChanged &&
-    //       !hasDriverChanged &&
-    //       timeSinceLastCalc < MIN_UPDATE_INTERVAL
-    //     ) {
-    //       console.log(
-    //         `Skipping route calculation for driver ${driver._id}, no significant changes.`
-    //       );
-    //       return;
-    //     }
-
-    //     // ------------------------------
-    //     // MARKER SETUP
-    //     // ------------------------------
-    //     let originMarkerData = this.markers.get(routeKey + "-origin");
-    //     if (!originMarkerData) {
-    //       const originMarker = this.createMarker({
-    //         element: this.createOriginMarkerElement(true),
-    //         anchor: "bottom",
-    //       }).setLngLat([orderStartingPoint?.lng, orderStartingPoint?.lat]);
-    //       originMarker.addTo(this.map);
-
-    //       originMarkerData = { marker: originMarker, type: "origin" };
-    //       this.markers.set(routeKey + "-origin", originMarkerData);
-
-    //       originMarker.getElement().addEventListener("click", () => {
-    //         this.showOriginPopup(originMarker, driver);
-    //       });
-    //     } else {
-    //       originMarkerData.marker.setLngLat([
-    //         orderStartingPoint?.lng,
-    //         orderStartingPoint?.lat,
-    //       ]);
-    //     }
-
-    //     // ------------------------------
-    //     // ROUTE CALCULATION
-    //     // ------------------------------
-    //     const route = await this.$mapbox.utils.getDirections(
-    //       [origin.lng, origin.lat],
-    //       [destination.lng, destination.lat],
-    //       "driving"
-    //     );
-
-    //     if (!route || !route.geometry || !route.geometry.coordinates) {
-    //       console.warn("No route found for driver", driver._id);
-    //       return;
-    //     }
-
-    //     const fullPath = route.geometry.coordinates;
-    //     const firstPoint = fullPath[0];
-    //     const lastPoint = fullPath[fullPath.length - 1];
-
-    //     // Walking segments
-    //     const distanceFromOrigin = this.calculateDistance(
-    //       { lat: origin.lat, lng: origin.lng },
-    //       { lat: firstPoint[1], lng: firstPoint[0] }
-    //     );
-    //     const distanceToDest = this.calculateDistance(
-    //       { lat: lastPoint[1], lng: lastPoint[0] },
-    //       { lat: destination.lat, lng: destination.lng }
-    //     );
-
-    //     const walkFromOrigin = distanceFromOrigin > 10;
-    //     const walkToDest = distanceToDest > 10;
-
-    //     const originWalkPath = walkFromOrigin
-    //       ? [[origin.lng, origin.lat], firstPoint]
-    //       : [];
-    //     const destinationWalkPath = walkToDest
-    //       ? [lastPoint, [destination.lng, destination.lat]]
-    //       : [];
-
-    //     // ------------------------------
-    //     // REMOVE OLD LAYERS IF EXIST
-    //     // ------------------------------
-    //     if (previousRoute) {
-    //       [
-    //         "drivingPolyline",
-    //         "walkingPolylineStart",
-    //         "walkingPolylineEnd",
-    //       ].forEach((key) => {
-    //         const poly = previousRoute[key];
-    //         if (poly?.layerId) {
-    //           if (this.map.getLayer(poly.layerId))
-    //             this.map.removeLayer(poly.layerId);
-    //           if (this.map.getSource(poly.sourceId))
-    //             this.map.removeSource(poly.sourceId);
-    //         }
-    //       });
-    //     }
-
-    //     const statusColor = getStatusColor(driver.activeDriverOrder?.status);
-
-    //     // ------------------------------
-    //     // ADD DRIVING POLYLINE
-    //     // ------------------------------
-    //     const drivingSourceId = `driving-source-${routeKey}`;
-    //     this.map.addSource(drivingSourceId, {
-    //       type: "geojson",
-    //       data: {
-    //         type: "Feature",
-    //         properties: {},
-    //         geometry: { type: "LineString", coordinates: fullPath },
-    //       },
-    //     });
-
-    //     const drivingLayerId = `driving-layer-${routeKey}`;
-    //     this.map.addLayer({
-    //       id: drivingLayerId,
-    //       type: "line",
-    //       source: drivingSourceId,
-    //       layout: { "line-join": "round", "line-cap": "round" },
-    //       paint: {
-    //         "line-color": statusColor,
-    //         "line-width": 4,
-    //         "line-opacity": 1.0,
-    //       },
-    //     });
-
-    //     const drivingPolyline = {
-    //       sourceId: drivingSourceId,
-    //       layerId: drivingLayerId,
-    //     };
-
-    //     // ------------------------------
-    //     // ADD WALKING POLYLINES
-    //     // ------------------------------
-    //     let walkingPolylineStart = null,
-    //       walkingPolylineEnd = null;
-
-    //     if (originWalkPath.length === 2) {
-    //       const walkingStartSourceId = `walking-start-source-${routeKey}`;
-    //       this.map.addSource(walkingStartSourceId, {
-    //         type: "geojson",
-    //         data: {
-    //           type: "Feature",
-    //           properties: {},
-    //           geometry: { type: "LineString", coordinates: originWalkPath },
-    //         },
-    //       });
-
-    //       const walkingStartLayerId = `walking-start-layer-${routeKey}`;
-    //       this.map.addLayer({
-    //         id: walkingStartLayerId,
-    //         type: "line",
-    //         source: walkingStartSourceId,
-    //         layout: { "line-join": "round", "line-cap": "round" },
-    //         paint: {
-    //           "line-color": statusColor,
-    //           "line-width": 4,
-    //           "line-opacity": 0.8,
-    //           "line-dasharray": [2, 2],
-    //         },
-    //       });
-
-    //       walkingPolylineStart = {
-    //         sourceId: walkingStartSourceId,
-    //         layerId: walkingStartLayerId,
-    //       };
-    //     }
-
-    //     if (destinationWalkPath.length === 2) {
-    //       const walkingEndSourceId = `walking-end-source-${routeKey}`;
-    //       this.map.addSource(walkingEndSourceId, {
-    //         type: "geojson",
-    //         data: {
-    //           type: "Feature",
-    //           properties: {},
-    //           geometry: {
-    //             type: "LineString",
-    //             coordinates: destinationWalkPath,
-    //           },
-    //         },
-    //       });
-
-    //       const walkingEndLayerId = `walking-end-layer-${routeKey}`;
-    //       this.map.addLayer({
-    //         id: walkingEndLayerId,
-    //         type: "line",
-    //         source: walkingEndSourceId,
-    //         layout: { "line-join": "round", "line-cap": "round" },
-    //         paint: {
-    //           "line-color": statusColor,
-    //           "line-width": 4,
-    //           "line-opacity": 0.8,
-    //           "line-dasharray": [2, 2],
-    //         },
-    //       });
-
-    //       walkingPolylineEnd = {
-    //         sourceId: walkingEndSourceId,
-    //         layerId: walkingEndLayerId,
-    //       };
-    //     }
-
-    //     // ------------------------------
-    //     // SAVE CACHE
-    //     // ------------------------------
-    //     this.directions.set(routeKey, {
-    //       drivingPolyline,
-    //       walkingPolylineStart,
-    //       walkingPolylineEnd,
-    //       lastCalculated: Date.now(),
-    //       lastOrigin: { lat: origin.lat, lng: origin.lng },
-    //       lastDestination: { lat: destination.lat, lng: destination.lng },
-    //       lastDriverLat: driver.lat,
-    //       lastDriverLng: driver.lng,
-    //     });
-
-    //     // Update driver order status
-    //     this.updatePointStatus(
-    //       driver?.activeDriverOrder?._id,
-    //       driver?.activeDriverOrder?.status
-    //     );
-    //   } catch (error) {
-    //     console.warn("Error calculating route:", error);
-    //   }
-    // },
-
     async performRouteCalculation(
       origin,
       destination,
@@ -3460,11 +3287,6 @@ export default {
       try {
         // Skip if clearing in progress
         if (this.isClearing) return;
-
-        console.log(
-          `Checking route for driver ${driver._id} from (${origin.lng}, ${origin.lat}) to (${destination.lng}, ${destination.lat})`
-        );
-
         const previousRoute = this.directions.get(routeKey);
 
         const hasOriginChanged =
@@ -3491,9 +3313,6 @@ export default {
           !hasDriverChanged &&
           timeSinceLastCalc < MIN_UPDATE_INTERVAL
         ) {
-          console.log(
-            `Skipping route calculation for driver ${driver._id}, no significant changes.`
-          );
           return;
         }
 
