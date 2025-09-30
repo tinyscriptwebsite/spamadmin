@@ -2070,7 +2070,7 @@ export default {
       }
       if (this.isInitialLoad) {
         this.isInitialLoad = false;
-        this.toggleOnlineMarkers(true);
+        this.toggleOnlineMarkers(this.showOnlineMarkers);
       }
     },
     removeSpecificRoute(routeKey) {
@@ -2487,6 +2487,7 @@ export default {
           });
         }
       }
+      this.showOnlineMarkers = onlineIsActive;
     },
 
     toggleOfflineMarkers(offlineIsActive) {
