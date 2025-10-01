@@ -15,7 +15,7 @@
     </v-list-item-avatar>
     <v-list-item-content>
       <v-list-item-title class="font-weight-bold">
-        {{ item?.fullname }}
+        {{ item?.fullname + " " + item?.lastName }}
       </v-list-item-title>
       <v-list-item-subtitle>{{ item?.role }} </v-list-item-subtitle>
     </v-list-item-content>

@@ -56,7 +56,7 @@
         </div>
       </div>
     </div>
-    
+
     <div class="col-12 mb-4">
       <div class="card rounded-4 overflow-hidden">
         <div class="map-holder-1 position-relative">
@@ -283,23 +283,23 @@
 
 <script>
 export default {
-  layout: 'dashboard',
+  layout: "dashboard",
   beforeCreate() {
-    this.$store.commit('page/updateTitle', 'Monitoring / Delivered');
+    this.$store.commit("page/updateTitle", "Monitoring / Delivered");
   },
   data() {
     return {
-      search: '',
+      search: "",
       list: [
         {
-          _id: '1',
-          fullName: 'John Henry',
-          device: 'Samsun galaxy 10',
+          _id: "1",
+          fullName: "John Henry",
+          device: "Samsun galaxy 10",
         },
         {
-          _id: '2',
-          fullName: 'Noah John',
-          device: 'Google Pixels',
+          _id: "2",
+          fullName: "Noah John",
+          device: "Google Pixels",
         },
       ],
     };

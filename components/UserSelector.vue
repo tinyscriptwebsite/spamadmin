@@ -1,15 +1,32 @@
 <template>
   <div>
-    <v-autocomplete :label="label" :placeholder="`Please select your ${label}`" outlined class="rounded-lg"
-      v-model="selected" :loading="loading" item-value="_id" clearable background-color="white" item-text="fullName"
-      dense hide-details :items="onlineDriversList" :menu-props="{
+    <v-autocomplete
+      :label="label"
+      :placeholder="`Please select your ${label}`"
+      outlined
+      class="rounded-lg"
+      v-model="selected"
+      :loading="loading"
+      item-value="_id"
+      clearable
+      background-color="white"
+      item-text="fullName"
+      dense
+      hide-details
+      :items="onlineDriversList"
+      :menu-props="{
         zIndex: 999,
         rounded: 'lg',
-      }" @change="onDriverChange">
+      }"
+      @change="onDriverChange"
+    >
       <template v-slot:item="data">
         <template>
           <v-list-item-content>
-            <v-list-item-title>{{ data.item.fullName }}</v-list-item-title>
+            <v-list-item-title
+              >{{ data.item.fullName }}  {{ data.item.lastName }}
+             </v-list-item-title
+            >
             <v-list-item-subtitle>
               {{ data.item.isOnline ? "Online" : "Offline" }} -
               {{ data.item.isLive ? "Connected" : "Disconnected" }}
@@ -27,9 +44,9 @@
         </v-card-title>
         <v-card-text>
           Are you sure you want to change the driver for this order?
-          <br><br>
+          <br /><br />
           <strong>Current Driver:</strong> {{ currentDriverName }}
-          <br>
+          <br />
           <strong>New Driver:</strong> {{ newDriverName }}
         </v-card-text>
         <v-card-actions>
@@ -102,7 +119,7 @@ export default {
     onlineDriversList() {
       // When order mode is enabled, show only online drivers
       if (this.isOrderMode) {
-        return this.list.filter(driver => driver.isOnline === true);
+        return this.list.filter((driver) => driver.isOnline === true);
       }
       // When not in order mode, show all drivers
       return this.list;
@@ -134,10 +151,22 @@ export default {
       );
 
       // If order mode is enabled and this is a driver change (not initial selection)
-      if (this.isOrderMode && this.orderId && this.currentDriverId && selectedDriver && selectedDriver._id !== this.currentDriverId) {
+      if (
+        this.isOrderMode &&
+        this.orderId &&
+        this.currentDriverId &&
+        selectedDriver &&
+        selectedDriver._id !== this.currentDriverId
+      ) {
         this.pendingDriverChange = selectedDriver;
-        this.currentDriverName = this.onlineDriversList.find(d => d._id === this.currentDriverId)?.fullName || "Unknown";
-        this.newDriverName = selectedDriver.fullName;
+        this.currentDriverName =
+          this.onlineDriversList.find((d) => d._id === this.currentDriverId)
+            ?.fullName +
+            " " +
+            this.onlineDriversList.find((d) => d._id === this.currentDriverId)
+              ?.lastName || "Unknown";
+        this.newDriverName =
+          selectedDriver.fullName + " " + selectedDriver.lastName;
         this.showConfirmation = true;
         // Revert the selection until confirmed
         this.selected = this.currentDriverId;
@@ -163,8 +192,8 @@ export default {
           method: "put",
           data: {
             orderId: this.orderId,
-            newDriverId: this.pendingDriverChange._id
-          }
+            newDriverId: this.pendingDriverChange._id,
+          },
         });
 
         this.loading = false;
@@ -176,11 +205,15 @@ export default {
           this.$emit("driverChanged", this.pendingDriverChange);
           this.$root.Notification.success("Driver changed successfully");
         } else {
-          this.$root.Notification.error(response.data.message || "Failed to change driver");
+          this.$root.Notification.error(
+            response.data.message || "Failed to change driver"
+          );
         }
       } catch (e) {
         this.loading = false;
-        this.$root.Notification.error(e?.response?.data?.message || "Failed to change driver");
+        this.$root.Notification.error(
+          e?.response?.data?.message || "Failed to change driver"
+        );
       }
     },
 
@@ -196,7 +229,7 @@ export default {
         // If order mode is enabled and postal code is provided, use the nearest driver API
         if (this.isOrderMode && this.postalCode) {
           const response = await this.$axios({
-            url: `/api/v1/customer?page=1&limit=500&deleted=false&fields=fullName,isOnline,isLive,activeOrder,workingArea,${this.defaultQuery}&postalCode=${this.postalCode}&currentDriverId=${this.currentDriverId}`,
+            url: `/api/v1/customer?page=1&limit=500&deleted=false&fields=fullName,lastName,isOnline,isLive,activeOrder,workingArea,${this.defaultQuery}&postalCode=${this.postalCode}&currentDriverId=${this.currentDriverId}`,
             method: "get",
           });
 
@@ -210,7 +243,7 @@ export default {
         } else {
           // Regular driver loading
           const response = await this.$axios({
-            url: `/api/v1/customer?page=1&limit=500&deleted=false&fields=fullName,isOnline,isLive,activeOrder,workingArea${this.defaultQuery}`,
+            url: `/api/v1/customer?page=1&limit=500&deleted=false&fields=fullName,lastName,isOnline,isLive,activeOrder,workingArea${this.defaultQuery}`,
             method: "get",
           });
 

@@ -138,7 +138,7 @@
                     <nuxt-link
                       :to="`/staffs/drivers/details/${item?.driver?._id}`"
                     >
-                      {{ item?.driver?.fullName }}
+                      {{ item?.driver?.fullName }} {{ item?.driver?.lastName }}
                     </nuxt-link>
                   </td>
                   <td class="fw-medium text-no-wrap">
@@ -546,7 +546,9 @@ export default {
           const groups = {};
 
           for (const item of this.dialogData) {
-            const driverName = item.driver?.fullName || "Unassigned Driver";
+            const driverName =
+              item.driver?.fullName + " " + item.driver?.lastName ||
+              "Unassigned Driver";
 
             if (!groups[driverName]) {
               groups[driverName] = [];
@@ -1529,7 +1531,7 @@ export default {
           const marker = this.$mapbox.utils
             .createMarker({
               element: createDriverMarkerElement(
-                item.driver.fullName,
+                item.driver.fullName + " " + item.driver.lastName,
                 item.order?.status,
                 item.driver.bearing
               ),
@@ -2655,7 +2657,7 @@ export default {
                 : "/images/user-placeholder.webp"
             }"
               width="40" height="40" alt="${
-                driver?.fullName
+                driver?.fullName + " " + driver?.lastName
               }" class="object-fit-cover w-100 h-100">
           </div>
           <div class="map-pop-cntnt-holder">
@@ -2664,7 +2666,9 @@ export default {
             }">
               ${driver?.isOnline ? "Online" : "Offline"}
             </span>
-            <p class="map-pop-text-1">${driver?.fullName}</p>
+            <p class="map-pop-text-1">${
+              driver?.fullName + " " + driver?.lastName
+            }</p>
         <button id="${uniqueId}" class="close-popup-btn" data-driver-id="${
         driver._id
       }"
@@ -2837,7 +2841,9 @@ export default {
       <h6>Origin Point</h6>
     </div>
     <div class="popup-content">
-      <p><strong>Driver:</strong> ${driver?.fullName || "Unknown"}</p>
+      <p><strong>Driver:</strong> ${
+        driver?.fullName + " " + driver?.lastName || "Unknown"
+      }</p>
       <p><strong>Start At:</strong> ${this.formatTime(
         driver.activeDriverOrder.deliveryStarted,
         "hh:mm a"

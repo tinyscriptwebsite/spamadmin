@@ -222,8 +222,8 @@ LazyHydrate
                   <nuxt-link
                     :to="`/clients/details/${item?.client?._id}`"
                     class="text-black fw-medium text-decoration-underline mb-1 d-block text-center opacity-75"
-                    >{{ item?.client?.fullName }}</nuxt-link
-                  >
+                    >{{ item?.client?.fullName }}
+                  </nuxt-link>
                   <v-tooltip top>
                     <template v-slot:activator="{ on, attrs }">
                       <span
@@ -297,7 +297,6 @@ LazyHydrate
 </template>
 <script>
 import LazyHydrate from "vue-lazy-hydration";
-import moment from "moment";
 import {
   calculateLateTime,
   formatDelay,

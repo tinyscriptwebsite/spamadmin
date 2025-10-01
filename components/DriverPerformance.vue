@@ -38,7 +38,9 @@
           />
         </div>
         <div class="drper-item-cntnt-holder-1">
-          <p class="text-3 drper-item-title-1">{{ item?.driver?.fullName }}</p>
+          <p class="text-3 drper-item-title-1">
+            {{ item?.driver?.fullName }} {{ item?.driver?.lastName }}
+          </p>
           <p class="drper-item-title-2">
             {{ formatTimeWithMoment(item.taskTimeInSeconds) }} online
           </p>

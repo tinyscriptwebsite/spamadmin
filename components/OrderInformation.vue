@@ -83,7 +83,7 @@
                   "
                   class="timeline-text-1 w-full"
                 >
-                  {{ data?.driver?.fullName }}
+                  {{ data?.driver?.fullName }} {{ data?.driver?.lastName }}
                 </p>
                 <UserSelector
                   v-if="
@@ -158,7 +158,9 @@
               :driver="data?.driver?._id"
               :creator="data?.creator?._id"
               :client="data?.client?._id"
-              :currentDriverName="data?.driver?.fullName"
+              :currentDriverName="
+                data?.driver?.fullName + ' ' + data?.driver?.lastName
+              "
               :orderId="data?.orderId"
               :order="data?._id"
             />
@@ -360,7 +362,8 @@
                 <img
                   v-else-if="
                     data?.status.includes('PENDING') ||
-                    data?.status === 'RESCHEDULED' || data?.status === 'RESCHEDULE_REQUEST'
+                    data?.status === 'RESCHEDULED' ||
+                    data?.status === 'RESCHEDULE_REQUEST'
                   "
                   :src="getDeliveryBadgeIcon(data?.status)"
                   width="40"
@@ -389,7 +392,8 @@
                 <p class="timeline-text-1">
                   {{
                     data?.status.includes("PENDING") ||
-                    data?.status === "RESCHEDULED" || data?.status === "RESCHEDULE_REQUEST"
+                    data?.status === "RESCHEDULED" ||
+                    data?.status === "RESCHEDULE_REQUEST"
                       ? "Pending" +
                         (data?.status.includes("ROLL_OVER")
                           ? "(Roll Over)"
@@ -415,7 +419,8 @@
                 <p class="timeline-text-2">
                   {{
                     data?.status.includes("PENDING") ||
-                    data?.status === "RESCHEDULED" || data?.status === "RESCHEDULE_REQUEST"
+                    data?.status === "RESCHEDULED" ||
+                    data?.status === "RESCHEDULE_REQUEST"
                       ? data?.createdAt
                         ? formatTime(data.createdAt, "MM/DD/YYYY, hh:mm A")
                         : "-"
@@ -580,7 +585,7 @@
           :driver="{
             lat: data?.driver?.location?.coordinates[1],
             lng: data?.driver?.location?.coordinates[0],
-            name: data?.driver?.fullName,
+            name: data?.driver?.fullName + ' ' + data?.driver?.lastName,
             _id: data?.driver?._id,
             bearing: data?.driver?.bearing,
             status: data?.status,
@@ -912,7 +917,7 @@ export default {
             driver: {
               lat: order.driver.location.coordinates[1],
               lng: order.driver.location.coordinates[0],
-              name: order.driver.fullName,
+              name: order.driver.fullName + " " + order.driver.lastName,
               _id: order.driver._id,
               bearing: order.driver.bearing,
               isBlink: order.driver?.isBlink || false,
@@ -1016,30 +1021,30 @@ export default {
             if (statusChanged && majorStatusChange) {
               this.previousStatus = newData.status;
               this.getData(); // Full refresh for major status changes
-              const driverId = this.driver
-              this.driver = null
+              const driverId = this.driver;
+              this.driver = null;
               this.$nextTick(() => {
-                this.driver = driverId
-              })
+                this.driver = driverId;
+              });
               return;
             }
           }
 
           // Update timeline-related properties
           this.previousStatus = newData?.status;
-          
+
           // Only update data properties if this.data exists
           if (this.data) {
             this.data.status = newData?.status;
             this.data.deliveryStarted = newData.deliveryStarted;
-            
+
             // Ensure driver object exists before setting properties
             if (!this.data.driver) {
               this.data.driver = {};
             }
             this.data.driver.isBlink = newData.driver?.isBlink || false;
             this.data.driver.blinkingDate = newData?.driver?.blinkingDate;
-            
+
             this.data.ETAValue = newData.ETAValue;
             this.data.ETADelay = newData.ETADelay;
             this.data.startingDelay = newData.startingDelay;

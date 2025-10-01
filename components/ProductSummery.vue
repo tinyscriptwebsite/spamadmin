@@ -444,7 +444,7 @@ export default {
                           order.client.fullName
                         } - at ${moment(order.createdAt).format("hh:mma")} by ${
                           order.driver.fullName
-                        }`,
+                        } ${order.driver.lastName}`,
                         second: `$${order.orderAmount} (qty: ${formatWeight(
                           order.orderQuantity
                         )})`,
@@ -474,7 +474,7 @@ export default {
                           order.client.fullName
                         } - at ${moment(order.createdAt).format("hh:mma")} by ${
                           order.driver.fullName
-                        }`,
+                        } ${order.driver.lastName}`,
                         second: `${formatWeight(order.orderQuantity)} (cost: $${
                           order.receivedAmount
                         })`,

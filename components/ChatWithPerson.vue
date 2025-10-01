@@ -44,7 +44,11 @@
             </div>
             <div class="d-flex align-start px-1 flex-column justify-end">
               <p class="font-weight-bold white--text">
-                {{ chatInformation?.personInformation?.fullName }}
+                {{
+                  chatInformation?.personInformation?.fullName +
+                  " " +
+                  chatInformation?.personInformation?.lastName
+                }}
               </p>
               <p class="white--text text-left">{{ personState }}</p>
             </div>

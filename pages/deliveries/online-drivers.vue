@@ -171,7 +171,7 @@
             <tbody>
               <tr v-for="item in list" :key="item._id">
                 <td>
-                  <p class="order-id-text-1">{{ item.fullName }}</p>
+                  <p class="order-id-text-1">{{ item.fullName }} {{ item.lastName }}</p>
                 </td>
                 <td>{{ item.device }}</td>
                 <td>

@@ -6,8 +6,11 @@
         <!-- <user-selector /> -->
         <v-divider vertical class="px-1" />
         <!-- <add-driver @update="getData" /> -->
-        <nuxt-link to="/staffs/drivers/adddriver"
-          class="btn-blue-1 text-decoration-none d-table ms-auto white--text">Add Driver</nuxt-link>
+        <nuxt-link
+          to="/staffs/drivers/adddriver"
+          class="btn-blue-1 text-decoration-none d-table ms-auto white--text"
+          >Add Driver</nuxt-link
+        >
       </div>
     </div>
     <div class="row gx-3">
@@ -15,23 +18,42 @@
         <div class="card rounded-4 p-3">
           <div class="card-header-1 row align-items-center">
             <p class="card-header-text-1 text-dark mb-2">Total Salary</p>
-            <div class="card-header-img-holder col-6 d-inline-flex align-items-center">
+            <div
+              class="card-header-img-holder col-6 d-inline-flex align-items-center"
+            >
               <p class="title-1">${{ state?.totalSalary?.value || 0 }}</p>
             </div>
             <div class="card-header-cntnt-holder col-6 text-end">
-              <p :class="`card-header-text-2 ${getGrowthColor(state?.totalSalary?.growth)}`">
-                {{ state?.totalSalary?.growth }}%</p>
+              <p
+                :class="`card-header-text-2 ${getGrowthColor(
+                  state?.totalSalary?.growth
+                )}`"
+              >
+                {{ state?.totalSalary?.growth }}%
+              </p>
             </div>
           </div>
           <div class="card-body-1 row">
             <div class="col-6">
-              <a href="javascript:" class="text-link-1 ao-analytics-opener opacity-75"
-                @click="openTabsTimeline('Total Salary', state.totalSalary?.value, state.totalSalary?.timeline)">View</a>
-
-
+              <a
+                href="javascript:"
+                class="text-link-1 ao-analytics-opener opacity-75"
+                @click="
+                  openTabsTimeline(
+                    'Total Salary',
+                    state.totalSalary?.value,
+                    state.totalSalary?.timeline
+                  )
+                "
+                >View</a
+              >
             </div>
             <div class="col-6 text-end">
-              <ReusableAnalytics title="Total Salary" :data="customerList" calcKey="salary" />
+              <ReusableAnalytics
+                title="Total Salary"
+                :data="customerList"
+                calcKey="salary"
+              />
             </div>
           </div>
         </div>
@@ -39,22 +61,45 @@
       <div class="col-md-3 mb-3">
         <div class="card rounded-4 p-3">
           <div class="card-header-1 row align-items-center">
-            <p class="card-header-text-1 text-dark mb-2">Total Order Delivered</p>
-            <div class="card-header-img-holder col-6 d-inline-flex align-items-center">
+            <p class="card-header-text-1 text-dark mb-2">
+              Total Order Delivered
+            </p>
+            <div
+              class="card-header-img-holder col-6 d-inline-flex align-items-center"
+            >
               <p class="title-1">{{ state?.totalOrderDeliverd?.value || 0 }}</p>
             </div>
             <div class="card-header-cntnt-holder col-6 text-end">
-              <p :class="`card-header-text-2 ${getGrowthColor(state?.totalOrderDeliverd?.growth)}`">
-                {{ state?.totalOrderDeliverd?.growth }}%</p>
+              <p
+                :class="`card-header-text-2 ${getGrowthColor(
+                  state?.totalOrderDeliverd?.growth
+                )}`"
+              >
+                {{ state?.totalOrderDeliverd?.growth }}%
+              </p>
             </div>
           </div>
           <div class="card-body-1 row">
             <div class="col-6">
-              <a href="javascript:" class="text-link-1 ao-analytics-opener opacity-75"
-                @click="openTimeline('Total Order Delivered', state?.totalOrderDeliverd?.value, state.totalOrderDeliverd?.timeline)">View</a>
+              <a
+                href="javascript:"
+                class="text-link-1 ao-analytics-opener opacity-75"
+                @click="
+                  openTimeline(
+                    'Total Order Delivered',
+                    state?.totalOrderDeliverd?.value,
+                    state.totalOrderDeliverd?.timeline
+                  )
+                "
+                >View</a
+              >
             </div>
             <div class="col-6 text-end">
-              <ReusableAnalytics title="Total Order Delivered" :data="analytics" calcKey="order" />
+              <ReusableAnalytics
+                title="Total Order Delivered"
+                :data="analytics"
+                calcKey="order"
+              />
             </div>
           </div>
         </div>
@@ -62,22 +107,45 @@
       <div class="col-md-3 mb-3">
         <div class="card rounded-4 p-3">
           <div class="card-header-1 row align-items-center">
-            <p class="card-header-text-1 text-dark mb-2">Total Received Amount</p>
-            <div class="card-header-img-holder col-6 d-inline-flex align-items-center">
+            <p class="card-header-text-1 text-dark mb-2">
+              Total Received Amount
+            </p>
+            <div
+              class="card-header-img-holder col-6 d-inline-flex align-items-center"
+            >
               <p class="title-1">${{ state?.totalReceivable?.value || 0 }}</p>
             </div>
             <div class="card-header-cntnt-holder col-6 text-end">
-              <p :class="`card-header-text-2 ${getGrowthColor(state?.totalReceivable?.growth)}`">
-                {{ state?.totalReceivable?.growth }}%</p>
+              <p
+                :class="`card-header-text-2 ${getGrowthColor(
+                  state?.totalReceivable?.growth
+                )}`"
+              >
+                {{ state?.totalReceivable?.growth }}%
+              </p>
             </div>
           </div>
           <div class="card-body-1 row">
             <div class="col-6">
-              <a href="javascript:" class="text-link-1 ao-analytics-opener opacity-75"
-                @click="openTimeline('Total Received Amount', state?.totalReceivable?.value, state?.totalReceivable?.timeline)">View</a>
+              <a
+                href="javascript:"
+                class="text-link-1 ao-analytics-opener opacity-75"
+                @click="
+                  openTimeline(
+                    'Total Received Amount',
+                    state?.totalReceivable?.value,
+                    state?.totalReceivable?.timeline
+                  )
+                "
+                >View</a
+              >
             </div>
             <div class="col-6 text-end">
-              <ReusableAnalytics title="Total Received Amount" :data="analytics" calcKey="receivedAmount" />
+              <ReusableAnalytics
+                title="Total Received Amount"
+                :data="analytics"
+                calcKey="receivedAmount"
+              />
             </div>
           </div>
         </div>
@@ -86,38 +154,71 @@
         <div class="card rounded-4 p-3">
           <div class="card-header-1 row align-items-center">
             <p class="card-header-text-1 text-dark mb-2">Product Quantity</p>
-            <div class="card-header-img-holder col-6 d-inline-flex align-items-center">
-              <p class="title-1">{{ formatWeight(state?.totalProductQuantity?.value || 0) }}</p>
+            <div
+              class="card-header-img-holder col-6 d-inline-flex align-items-center"
+            >
+              <p class="title-1">
+                {{ formatWeight(state?.totalProductQuantity?.value || 0) }}
+              </p>
             </div>
             <div class="card-header-cntnt-holder col-6 text-end">
-              <p :class="`card-header-text-2 ${getGrowthColor(state?.totalProductQuantity?.growth)}`">
-                {{ state?.totalProductQuantity?.growth }}%</p>
+              <p
+                :class="`card-header-text-2 ${getGrowthColor(
+                  state?.totalProductQuantity?.growth
+                )}`"
+              >
+                {{ state?.totalProductQuantity?.growth }}%
+              </p>
             </div>
           </div>
           <div class="card-body-1 row">
             <div class="col-6">
-              <a href="javascript:" class="text-link-1 ao-analytics-opener opacity-75"
-                @click="openTimeline('Product Quantity', state?.totalProductQuantity?.value, state?.totalProductQuantity?.timeline)">View</a>
+              <a
+                href="javascript:"
+                class="text-link-1 ao-analytics-opener opacity-75"
+                @click="
+                  openTimeline(
+                    'Product Quantity',
+                    state?.totalProductQuantity?.value,
+                    state?.totalProductQuantity?.timeline
+                  )
+                "
+                >View</a
+              >
             </div>
             <div class="col-6 text-end">
-              <ReusableAnalytics title="Product Quantity" :data="analytics" calcKey="productSold" />
+              <ReusableAnalytics
+                title="Product Quantity"
+                :data="analytics"
+                calcKey="productSold"
+              />
             </div>
           </div>
         </div>
       </div>
       <div class="col-4 mb-3">
-        <Timeline title="Unpaid Collection" :items="state?.TotalUnpaidCollection?.timeline">
+        <Timeline
+          title="Unpaid Collection"
+          :items="state?.TotalUnpaidCollection?.timeline"
+        >
           <template #trigger="{ openDrawer }">
-            <div @click="openDrawer" class="card rounded-4 p-4 cursor-pointer ao-analytics-opener"
-              data-id="#oq-timeline">
+            <div
+              @click="openDrawer"
+              class="card rounded-4 p-4 cursor-pointer ao-analytics-opener"
+              data-id="#oq-timeline"
+            >
               <div class="card-body-1 row align-items-center">
                 <div class="col-7 pe-0">
-                  <p class="card-header-text-2 fw-semibold text-dark text-decoration-underline">
+                  <p
+                    class="card-header-text-2 fw-semibold text-dark text-decoration-underline"
+                  >
                     Unpaid Collection
                   </p>
                 </div>
                 <div class="col-5 ps-2 text-end">
-                  <p class="card-header-text-2 fw-bold">${{ state?.TotalUnpaidCollection?.value }}</p>
+                  <p class="card-header-text-2 fw-bold">
+                    ${{ state?.TotalUnpaidCollection?.value }}
+                  </p>
                 </div>
               </div>
             </div>
@@ -125,18 +226,28 @@
         </Timeline>
       </div>
       <div class="col-4 mb-3">
-        <Timeline title="Received Collection" :items="state?.TotalReceivedCollection?.timeline">
+        <Timeline
+          title="Received Collection"
+          :items="state?.TotalReceivedCollection?.timeline"
+        >
           <template #trigger="{ openDrawer }">
-            <div @click="openDrawer" class="card rounded-4 p-4 cursor-pointer ao-analytics-opener"
-              data-id="#oq-timeline">
+            <div
+              @click="openDrawer"
+              class="card rounded-4 p-4 cursor-pointer ao-analytics-opener"
+              data-id="#oq-timeline"
+            >
               <div class="card-body-1 row align-items-center">
                 <div class="col-7 pe-0">
-                  <p class="card-header-text-2 fw-semibold text-dark text-decoration-underline">
+                  <p
+                    class="card-header-text-2 fw-semibold text-dark text-decoration-underline"
+                  >
                     Received Collection
                   </p>
                 </div>
                 <div class="col-5 ps-2 text-end">
-                  <p class="card-header-text-2 fw-bold">${{ state?.TotalReceivedCollection?.value }}</p>
+                  <p class="card-header-text-2 fw-bold">
+                    ${{ state?.TotalReceivedCollection?.value }}
+                  </p>
                 </div>
               </div>
             </div>
@@ -146,16 +257,23 @@
       <div class="col-4 mb-3">
         <Timeline title="Roll-Over" :items="state?.TotalRollOver?.timeline">
           <template #trigger="{ openDrawer }">
-            <div @click="openDrawer" class="card rounded-4 p-4 cursor-pointer ao-analytics-opener"
-              data-id="#oq-timeline">
+            <div
+              @click="openDrawer"
+              class="card rounded-4 p-4 cursor-pointer ao-analytics-opener"
+              data-id="#oq-timeline"
+            >
               <div class="card-body-1 row align-items-center">
                 <div class="col-7 pe-0">
-                  <p class="card-header-text-2 fw-semibold text-dark text-decoration-underline">
+                  <p
+                    class="card-header-text-2 fw-semibold text-dark text-decoration-underline"
+                  >
                     Rollover
                   </p>
                 </div>
                 <div class="col-5 ps-2 text-end">
-                  <p class="card-header-text-2 fw-bold">${{ state?.TotalRollOver?.value }}</p>
+                  <p class="card-header-text-2 fw-bold">
+                    ${{ state?.TotalRollOver?.value }}
+                  </p>
                 </div>
               </div>
             </div>
@@ -168,25 +286,57 @@
         <div class="cc-header-1 row align-items-center">
           <div class="cc-header-1-col col-6">
             <div class="form-group position-relative search-input-group h-100">
-              <input type="text" class="form-control shadow-none search-input h-100" placeholder="Search..."
-                id="to-search" v-model="search" />
-              <img src="/images/Icon-search.svg" width="15" height="16" alt="🔍" class="search-input-icon" />
+              <input
+                type="text"
+                class="form-control shadow-none search-input h-100"
+                placeholder="Search..."
+                id="to-search"
+                v-model="search"
+              />
+              <img
+                src="/images/Icon-search.svg"
+                width="15"
+                height="16"
+                alt="🔍"
+                class="search-input-icon"
+              />
             </div>
           </div>
           <div class="cc-header-1-col col-6">
             <v-card outlined rounded="lg" class="pa-1">
-              <v-tabs v-model="querySwitch" hide-slider fixed-tabs :show-arrows="false" height="38"
-                active-class="blue white--text rounded-lg" class="primary--text">
+              <v-tabs
+                v-model="querySwitch"
+                hide-slider
+                fixed-tabs
+                :show-arrows="false"
+                height="38"
+                active-class="blue white--text rounded-lg"
+                class="primary--text"
+              >
                 <v-tab v-for="item in tabs" :key="item">{{ item }}</v-tab>
               </v-tabs>
             </v-card>
           </div>
         </div>
-        <v-data-table :headers="headers" hide-default-footer :items="customerList" :items-per-page="20"
-          :mobile-breakpoint="0" class="elevation-0" :search="search" :page.sync="page" :loading="loading"
-          item-key="_id" @page-count="pageCount = $event">
-          <template #[`item.delivered`]="{ item }"> {{ formatWeight(item.delivered) }} </template>
-          <template #[`item.revenue`]="{ item }"> ${{ item.collected }} </template>
+        <v-data-table
+          :headers="headers"
+          hide-default-footer
+          :items="customerList"
+          :items-per-page="20"
+          :mobile-breakpoint="0"
+          class="elevation-0"
+          :search="search"
+          :page.sync="page"
+          :loading="loading"
+          item-key="_id"
+          @page-count="pageCount = $event"
+        >
+          <template #[`item.delivered`]="{ item }">
+            {{ formatWeight(item.delivered) }}
+          </template>
+          <template #[`item.revenue`]="{ item }">
+            ${{ item.collected }}
+          </template>
           <template #[`item.paidCollection`]="{ item }">
             ${{ item.paidCollection }}
           </template>
@@ -196,20 +346,29 @@
           <template #[`item.workingArea`]="{ item }">
             <div>
               <span class="font-weight-bold grey--text">{{
-                item.workingArea?.length > 0 ? `${item.workingArea?.length}+` : 0
+                item.workingArea?.length > 0
+                  ? `${item.workingArea?.length}+`
+                  : 0
               }}</span>
-              <area-code-review :area="item.workingArea" :mapKey="`map${item._id}`" />
+              <area-code-review
+                :area="item.workingArea"
+                :mapKey="`map${item._id}`"
+              />
             </div>
           </template>
           <template #[`item.fullName`]="{ item }">
             <div>
-              <span class="font-weight-bold black--text">{{ item.fullName }}</span><br />
+              <span class="font-weight-bold black--text"
+                >{{ item.fullName }} {{ item.lastName }}</span
+              ><br />
               {{ item.phone }}
             </div>
           </template>
           <template #[`item.status`]="{ item }">
             <div>
-              <span v-if="item.isOnline" class="badge badge-green-1">Online</span>
+              <span v-if="item.isOnline" class="badge badge-green-1"
+                >Online</span
+              >
               <span v-else class="badge badge-red-1">Offline</span>
             </div>
           </template>
@@ -220,62 +379,102 @@
           </template>
           <template #[`item.actions`]="{ item }">
             <div class="list-actions">
-              <a href="/app-release-asdsdsdsd2133423434(16_04_04).apk" class="list-action-1" title="View Docs"><img
-                  src="/images/doc-view-icon-1.png" width="24" height="24" alt="View Docs"
-                  class="d-block mw-100 h-auto" /></a>
+              <a
+                href="/app-release-asdsdsdsd2133423434(16_04_04).apk"
+                class="list-action-1"
+                title="View Docs"
+                ><img
+                  src="/images/doc-view-icon-1.png"
+                  width="24"
+                  height="24"
+                  alt="View Docs"
+                  class="d-block mw-100 h-auto"
+              /></a>
 
-              <nuxt-link :to="`/staffs/drivers/details/${item._id}`" class="text-blue-1 mx-1 mt-1" title="View"><i
-                  class="fas fa-eye"></i></nuxt-link>
-              <nuxt-link :to="`/staffs/drivers/edit/${item?._id}`" class="text-blue-1 mx-1 mt-1" title="Edit"><i
-                  class="fas fa-pencil"></i></nuxt-link>
+              <nuxt-link
+                :to="`/staffs/drivers/details/${item._id}`"
+                class="text-blue-1 mx-1 mt-1"
+                title="View"
+                ><i class="fas fa-eye"></i
+              ></nuxt-link>
+              <nuxt-link
+                :to="`/staffs/drivers/edit/${item?._id}`"
+                class="text-blue-1 mx-1 mt-1"
+                title="Edit"
+                ><i class="fas fa-pencil"></i
+              ></nuxt-link>
               <delete-driver :id="item._id" @update="getData" />
             </div>
           </template>
         </v-data-table>
         <div class="d-flex align-center justify-end">
-          <v-pagination v-model="page" class="elevation-0" color="primary" circle total-visible="5"
-            prev-icon="mdi-menu-left" next-icon="mdi-menu-right" :length="pageCount"></v-pagination>
+          <v-pagination
+            v-model="page"
+            class="elevation-0"
+            color="primary"
+            circle
+            total-visible="5"
+            prev-icon="mdi-menu-left"
+            next-icon="mdi-menu-right"
+            :length="pageCount"
+          ></v-pagination>
         </div>
       </v-card>
     </div>
 
+    <TabsTimeline
+      ref="tabsTimelineRef"
+      :title="timelineTitle"
+      :items="timelineItems"
+      :tabs="['Paid Salary', 'Unpaid Salary']"
+      :statusKeys="['Paid', 'Unpaid']"
+    />
 
-    <TabsTimeline ref="tabsTimelineRef" :title="timelineTitle" :items="timelineItems"
-      :tabs="['Paid Salary', 'Unpaid Salary']" :statusKeys="['Paid', 'Unpaid']" />
-
-    <Timeline2 ref="timelineRef" :title="timelineTitle" :state="timelineState" :items="timelineItems" />
+    <Timeline2
+      ref="timelineRef"
+      :title="timelineTitle"
+      :state="timelineState"
+      :items="timelineItems"
+    />
   </div>
 </template>
 
 <script>
-import moment from 'moment';
-import { ref } from 'vue';
-import { EOrderStatus } from '~/utils/tyeps';
-import { calculateGrowth, deliveredStatuses, filterByStatuse, formatWeight, groupArrayByDate, growthColor, productName } from '~/utils/utils';
+import moment from "moment";
+import { ref } from "vue";
+import { EOrderStatus } from "~/utils/tyeps";
+import {
+  calculateGrowth,
+  deliveredStatuses,
+  filterByStatuse,
+  formatWeight,
+  groupArrayByDate,
+  growthColor,
+  productName,
+} from "~/utils/utils";
 export default {
   components: {
-    ReusableAnalytics: () => import('~/components/ReusableAnalytics.vue'),
-    TabsTimeline: () => import('~/components/TabsTimeline.vue'),
-    Timeline: () => import('~/components/Timeline.vue'),
-    Timeline2: () => import('~/components/Timeline2.vue')
+    ReusableAnalytics: () => import("~/components/ReusableAnalytics.vue"),
+    TabsTimeline: () => import("~/components/TabsTimeline.vue"),
+    Timeline: () => import("~/components/Timeline.vue"),
+    Timeline2: () => import("~/components/Timeline2.vue"),
   },
 
   setup() {
-    const timelineRef = ref(null)
-    const timelineTitle = ref('')
-    const timelineState = ref('')
-    const timelineItems = ref([])
+    const timelineRef = ref(null);
+    const timelineTitle = ref("");
+    const timelineState = ref("");
+    const timelineItems = ref([]);
     const tabsTimelineRef = ref(null);
 
     function openTimeline(title, stateValue, items) {
-
-      timelineTitle.value = title
-      timelineState.value = `$${stateValue}`
-      timelineItems.value = items
+      timelineTitle.value = title;
+      timelineState.value = `$${stateValue}`;
+      timelineItems.value = items;
       if (timelineRef.value?.openDrawer) {
-        timelineRef.value.openDrawer()
+        timelineRef.value.openDrawer();
       } else {
-        console.warn('timelineRef or openDrawer method not found')
+        console.warn("timelineRef or openDrawer method not found");
       }
     }
     return {
@@ -285,7 +484,7 @@ export default {
       timelineState,
       timelineItems,
       openTimeline,
-    }
+    };
   },
   layout: "dashboard",
   beforeCreate() {
@@ -305,35 +504,35 @@ export default {
         totalSalary: {
           value: 0,
           growth: "",
-          timeline: []
+          timeline: [],
         },
         totalOrderDeliverd: {
           value: 0,
           growth: "",
-          timeline: []
+          timeline: [],
         },
         totalReceivable: {
           value: 0,
           growth: "",
-          timeline: []
+          timeline: [],
         },
         totalProductQuantity: {
           value: 0,
           growth: "",
-          timeline: []
+          timeline: [],
         },
         TotalUnpaidCollection: {
           value: 0,
-          timeline: []
+          timeline: [],
         },
         TotalReceivedCollection: {
           value: 0,
-          timeline: []
+          timeline: [],
         },
         TotalRollOver: {
           value: 0,
-          timeline: []
-        }
+          timeline: [],
+        },
       },
       query: "",
       loading: false,
@@ -481,105 +680,145 @@ export default {
       this.getData();
     },
 
-
     async getData() {
       if (process.client) {
         try {
           this.loading = true;
           const [driverData, paymentData] = await Promise.all([
-            this.$axios.get(`/api/v1/customer/driver?page=${this.page}&limit=${this.limit}&deleted=false${this.query}&createdAt[gte]=${this.start}&createdAt[lte]=${this.end}`),
+            this.$axios.get(
+              `/api/v1/customer/driver?page=${this.page}&limit=${this.limit}&deleted=false${this.query}&createdAt[gte]=${this.start}&createdAt[lte]=${this.end}`
+            ),
             this.$axios.get(
               `/api/v1/payment?page=${this.page}&limit=${this.limit}${this.query}&createdAt[gte]=${this.start}&createdAt[lte]=${this.end}`
             ),
           ]);
-          this.orderAllList = driverData?.data?.data?.orderDocs || []
-          this.customerAllList = driverData?.data?.data?.customerDocs || []
-          this.paymentAllList = paymentData?.data?.data || []
+          this.orderAllList = driverData?.data?.data?.orderDocs || [];
+          this.customerAllList = driverData?.data?.data?.customerDocs || [];
+          this.paymentAllList = paymentData?.data?.data || [];
           // Filter to show only orders within original selected range
           const originalStart = new Date(this.originalStart);
           const originalEnd = new Date(this.originalEnd);
           originalStart.setHours(0, 0, 0, 0);
           originalEnd.setHours(23, 59, 59, 999);
 
-          this.orderlist = this.orderAllList.filter(order => {
+          this.orderlist = this.orderAllList.filter((order) => {
             const createdAt = new Date(order.createdAt);
             return createdAt >= originalStart && createdAt <= originalEnd;
           });
-          this.customerList = this.customerAllList.filter(order => {
+          this.customerList = this.customerAllList.filter((order) => {
             const createdAt = new Date(order.createdAt);
             return createdAt >= originalStart && createdAt <= originalEnd;
-          })
-          this.paymentList = this.paymentAllList.filter(payment => {
+          });
+          this.paymentList = this.paymentAllList.filter((payment) => {
             const createdAt = new Date(payment.createdAt);
             return createdAt >= originalStart && createdAt <= originalEnd;
           });
           // Filter data for the previous same-sized range
           const previousStart = new Date(originalStart);
-          previousStart.setDate(originalStart.getDate() - (originalEnd - originalStart) / (1000 * 60 * 60 * 24));
+          previousStart.setDate(
+            originalStart.getDate() -
+              (originalEnd - originalStart) / (1000 * 60 * 60 * 24)
+          );
 
           const previousEnd = new Date(originalStart);
           previousEnd.setDate(originalStart.getDate() - 1);
           previousStart.setHours(0, 0, 0, 0);
           previousEnd.setHours(23, 59, 59, 999);
-          const previousPeriodOrders = this.orderAllList.filter(order => {
+          const previousPeriodOrders = this.orderAllList.filter((order) => {
             const createdAt = new Date(order.createdAt);
 
             return createdAt >= previousStart && createdAt <= previousEnd;
           });
-          const previousPeriodCustomers = this.customerAllList.filter(order => {
-            const createdAt = new Date(order.createdAt);
-            return createdAt >= previousStart && createdAt <= previousEnd;
-          });
-          const sumByKey = (key, list) => list.reduce((total, date) => total + (date[key] || 0), 0);
+          const previousPeriodCustomers = this.customerAllList.filter(
+            (order) => {
+              const createdAt = new Date(order.createdAt);
+              return createdAt >= previousStart && createdAt <= previousEnd;
+            }
+          );
+          const sumByKey = (key, list) =>
+            list.reduce((total, date) => total + (date[key] || 0), 0);
           const customers = this.customerList;
-          const orders = this.orderlist
+          const orders = this.orderlist;
 
           const Receivable = filterByStatuse(deliveredStatuses, orders);
           const orderDeliverd = filterByStatuse(deliveredStatuses, orders);
-          this.analytics = orderDeliverd.map(item => {
+          this.analytics = orderDeliverd.map((item) => {
             return {
               ...item,
-              productSold: item?.product.reduce((total, prd) => total + (prd?.soldQuantity || 0), 0),
+              productSold: item?.product.reduce(
+                (total, prd) => total + (prd?.soldQuantity || 0),
+                0
+              ),
             };
           });
-          const Salary = sumByKey('salary', customers);
-          const ReceivableAmount = sumByKey('receivedAmount', Receivable);
+          const Salary = sumByKey("salary", customers);
+          const ReceivableAmount = sumByKey("receivedAmount", Receivable);
           const ProductQuantity = orderDeliverd.reduce((total, order) => {
-            const orderTotal = order.product.reduce((ttl, prd) => ttl + (prd?.soldQuantity || 0), 0);
+            const orderTotal = order.product.reduce(
+              (ttl, prd) => ttl + (prd?.soldQuantity || 0),
+              0
+            );
             return total + orderTotal;
           }, 0);
-          const unpaidCollection = sumByKey('unpaidCollection', orders);
-          const reciveCollection = sumByKey('paidCollection', orders);
-          const totalRecivecollection = unpaidCollection + reciveCollection
+          const unpaidCollection = sumByKey("unpaidCollection", orders);
+          const reciveCollection = sumByKey("paidCollection", orders);
+          const totalRecivecollection = unpaidCollection + reciveCollection;
 
           const rollOverOrders = this.orderlist.filter(
-            (order) => order.rollOver || order.status.includes(EOrderStatus.RESCHEDULED
-            ))
+            (order) =>
+              order.rollOver || order.status.includes(EOrderStatus.RESCHEDULED)
+          );
 
           const rollOverAmount = rollOverOrders.reduce(
             (total, order) => total + order.orderAmount,
             0
-          )
-          const prevReceivableList = filterByStatuse(deliveredStatuses, previousPeriodOrders);
-          const prevOrderDeliverdList = filterByStatuse(deliveredStatuses, previousPeriodOrders);
+          );
+          const prevReceivableList = filterByStatuse(
+            deliveredStatuses,
+            previousPeriodOrders
+          );
+          const prevOrderDeliverdList = filterByStatuse(
+            deliveredStatuses,
+            previousPeriodOrders
+          );
 
-          const prevTotalSalary = sumByKey('salary', previousPeriodCustomers);
-          const prevReceivable = sumByKey('receivedAmount', prevReceivableList);
-          const prevtotalProductQuantity = prevOrderDeliverdList.reduce((total, order) => {
-            const orderTotal = order.product.reduce((ttl, prd) => ttl + (prd?.soldQuantity || 0), 0);
-            return total + orderTotal;
-          }, 0);
+          const prevTotalSalary = sumByKey("salary", previousPeriodCustomers);
+          const prevReceivable = sumByKey("receivedAmount", prevReceivableList);
+          const prevtotalProductQuantity = prevOrderDeliverdList.reduce(
+            (total, order) => {
+              const orderTotal = order.product.reduce(
+                (ttl, prd) => ttl + (prd?.soldQuantity || 0),
+                0
+              );
+              return total + orderTotal;
+            },
+            0
+          );
 
           const SalaryGrowth = calculateGrowth(Salary, prevTotalSalary);
-          const OrderDeliverdGrowth = calculateGrowth(orderDeliverd.length, prevOrderDeliverdList.length);
-          const receivableGrowth = calculateGrowth(ReceivableAmount, prevReceivable);
-          const ProductQuantityGrowth = calculateGrowth(ProductQuantity, prevtotalProductQuantity);
-
+          const OrderDeliverdGrowth = calculateGrowth(
+            orderDeliverd.length,
+            prevOrderDeliverdList.length
+          );
+          const receivableGrowth = calculateGrowth(
+            ReceivableAmount,
+            prevReceivable
+          );
+          const ProductQuantityGrowth = calculateGrowth(
+            ProductQuantity,
+            prevtotalProductQuantity
+          );
 
           const dateWiseToalOrdersDeliverd = groupArrayByDate(orderDeliverd);
-          const filterRecieveAmount = filterByStatuse(deliveredStatuses, this.orderlist);
-          const dateWiseOrdersTotalRecieveAmount = groupArrayByDate(filterRecieveAmount);
-          const dateWiseOrdersProductQuantity = groupArrayByDate(this.analytics);
+          const filterRecieveAmount = filterByStatuse(
+            deliveredStatuses,
+            this.orderlist
+          );
+          const dateWiseOrdersTotalRecieveAmount =
+            groupArrayByDate(filterRecieveAmount);
+          const dateWiseOrdersProductQuantity = groupArrayByDate(
+            this.analytics
+          );
           const dateWiseUnpaidCollection = groupArrayByDate(this.orderlist);
           const dateWiseRecieveCollection = groupArrayByDate(this.orderlist);
           const dateWiseRollOver = groupArrayByDate(this.orderlist);
@@ -598,7 +837,7 @@ export default {
 
                 // First pass: Calculate total paid per customer and collect salaries
                 dateWiseOrder.orders.forEach((order) => {
-                  const customerName = order.customer?.fullName || 'N/A';
+                  const customerName = order.customer?.fullName || "N/A";
                   const salary = order.customer?.salary || 0;
                   const amount = order.amount || 0;
 
@@ -606,19 +845,22 @@ export default {
 
                   if (amount > 0) {
                     paidDetails.push({
-                      first: `${customerName} - paid by ${order?.creator?.fullName || 'N/A'} at ${moment(order.createdAt).format("hh:mma")}`,
+                      first: `${customerName} - paid by ${
+                        order?.creator?.fullName || "N/A"
+                      } at ${moment(order.createdAt).format("hh:mma")}`,
                       second: `$${amount}`,
-                      status: 'Paid',
+                      status: "Paid",
                     });
 
                     // Accumulate paid amount per customer
-                    paidAmounts[customerName] = (paidAmounts[customerName] || 0) + amount;
+                    paidAmounts[customerName] =
+                      (paidAmounts[customerName] || 0) + amount;
                     paidTotal += amount;
                   }
                 });
 
                 // Second pass: Calculate unpaid amounts (only once per customer)
-                Object.keys(customerSalaries).forEach(customerName => {
+                Object.keys(customerSalaries).forEach((customerName) => {
                   const salary = customerSalaries[customerName];
                   const paid = paidAmounts[customerName] || 0;
                   const unpaid = salary - paid;
@@ -627,7 +869,7 @@ export default {
                     unpaidDetails.push({
                       first: `${customerName} - payment pending`,
                       second: `$${unpaid}`,
-                      status: 'Unpaid',
+                      status: "Unpaid",
                     });
                     unpaidTotal += unpaid;
                   }
@@ -639,7 +881,7 @@ export default {
                   unpaidTotal,
                   details: [...paidDetails, ...unpaidDetails],
                 };
-              })
+              }),
             },
             totalOrderDeliverd: {
               value: orderDeliverd.length,
@@ -650,49 +892,103 @@ export default {
                   second: `$${dateWiseOrder.orders.reduce(
                     (total, order) =>
                       total +
-                      order.product.reduce((sum, product) => sum + (product?.soldAmount || 0), 0),
+                      order.product.reduce(
+                        (sum, product) => sum + (product?.soldAmount || 0),
+                        0
+                      ),
                     0
                   )}`,
                   details: dateWiseOrder.orders.map((order) => {
-                    const totalOrderAmount = order.product.reduce((sum, p) => sum + (p?.soldAmount || 0), 0);
+                    const totalOrderAmount = order.product.reduce(
+                      (sum, p) => sum + (p?.soldAmount || 0),
+                      0
+                    );
                     return {
-                      first: `#${order.orderId} - ${productName(order.product)} - at ${moment(order.createdAt).format("hh:mma")}`,
-                      second: `$${totalOrderAmount}`
+                      first: `#${order.orderId} - ${productName(
+                        order.product
+                      )} - at ${moment(order.createdAt).format("hh:mma")}`,
+                      second: `$${totalOrderAmount}`,
                     };
-                  })
+                  }),
                 };
-              })
+              }),
             },
             totalProductQuantity: {
               value: ProductQuantity,
               growth: ProductQuantityGrowth,
               timeline: dateWiseOrdersProductQuantity.map((dateWiseOrder) => {
                 return {
-                  first: dateWiseOrder.date, second: `${formatWeight(dateWiseOrder.orders.reduce((total, order) => total + order.productSold, 0) || 0)}`,
-                  details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${productName(order.product)} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName}`, second: `${formatWeight(order.product.reduce((total, prd) => total + prd.soldQuantity, 0))}` } })
-                }
-              }
-              )
+                  first: dateWiseOrder.date,
+                  second: `${formatWeight(
+                    dateWiseOrder.orders.reduce(
+                      (total, order) => total + order.productSold,
+                      0
+                    ) || 0
+                  )}`,
+                  details: dateWiseOrder.orders.map((order) => {
+                    return {
+                      first: `#${order.orderId} - ${productName(
+                        order.product
+                      )} - at ${moment(order.createdAt).format("hh:mma")} by ${
+                        order.driver.fullName
+                      } ${order.driver.lastName}`,
+                      second: `${formatWeight(
+                        order.product.reduce(
+                          (total, prd) => total + prd.soldQuantity,
+                          0
+                        )
+                      )}`,
+                    };
+                  }),
+                };
+              }),
             },
             totalReceivable: {
               value: ReceivableAmount,
               growth: receivableGrowth,
-              timeline: dateWiseOrdersTotalRecieveAmount.map((dateWiseOrder) => {
-                return {
-                  first: dateWiseOrder.date, second: `$${dateWiseOrder.orders.reduce((total, order) => total + order.receivedAmount, 0)}`,
-                  details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.client.fullName} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName}`, second: `$${order.receivedAmount}` } })
+              timeline: dateWiseOrdersTotalRecieveAmount.map(
+                (dateWiseOrder) => {
+                  return {
+                    first: dateWiseOrder.date,
+                    second: `$${dateWiseOrder.orders.reduce(
+                      (total, order) => total + order.receivedAmount,
+                      0
+                    )}`,
+                    details: dateWiseOrder.orders.map((order) => {
+                      return {
+                        first: `#${order.orderId} - ${
+                          order.client.fullName
+                        } - at ${moment(order.createdAt).format("hh:mma")} by ${
+                          order.driver.fullName
+                        } ${order.driver.lastName}`,
+                        second: `$${order.receivedAmount}`,
+                      };
+                    }),
+                  };
                 }
-              }
-              )
+              ),
             },
             TotalUnpaidCollection: {
               value: unpaidCollection,
               timeline: dateWiseUnpaidCollection.map((dateWiseOrder) => {
                 return {
-                  first: dateWiseOrder.date, second: `$${dateWiseOrder.orders.reduce((total, order) => total + order.unpaidCollection, 0)}`, details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${order.client.fullName} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName}`, second: `$${order.unpaidCollection}` } })
-                }
-              }
-              )
+                  first: dateWiseOrder.date,
+                  second: `$${dateWiseOrder.orders.reduce(
+                    (total, order) => total + order.unpaidCollection,
+                    0
+                  )}`,
+                  details: dateWiseOrder.orders.map((order) => {
+                    return {
+                      first: `#${order.orderId} - ${
+                        order.client.fullName
+                      } - at ${moment(order.createdAt).format("hh:mma")} by ${
+                        order.driver.fullName
+                      } ${order.driver.lastName}`,
+                      second: `$${order.unpaidCollection}`,
+                    };
+                  }),
+                };
+              }),
             },
             TotalReceivedCollection: {
               value: totalRecivecollection,
@@ -700,37 +996,62 @@ export default {
                 return {
                   first: dateWiseOrder.date,
                   second: `$${dateWiseOrder.orders.reduce(
-                    (total, order) => total + (order.unpaidCollection || 0) + (order.paidCollection || 0),
+                    (total, order) =>
+                      total +
+                      (order.unpaidCollection || 0) +
+                      (order.paidCollection || 0),
                     0
                   )}`,
                   details: dateWiseOrder.orders.map((order) => {
                     return {
-                      first: `#${order.orderId} - ${order.client.fullName} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName}`,
-                      second: `$${order.unpaidCollection + order.paidCollection}`
-                    }
-                  })
-                }
-              }
-              )
+                      first: `#${order.orderId} - ${
+                        order.client.fullName
+                      } - at ${moment(order.createdAt).format("hh:mma")} by ${
+                        order.driver.fullName
+                      } ${order.driver.lastName}`,
+                      second: `$${
+                        order.unpaidCollection + order.paidCollection
+                      }`,
+                    };
+                  }),
+                };
+              }),
             },
             TotalRollOver: {
               value: rollOverAmount,
               timeline: dateWiseRollOver.map((dateWiseOrder) => {
-                dateWiseOrder.orders = dateWiseOrder.orders.filter((order) => order.rollOver || order.status.includes(EOrderStatus.RESCHEDULED));
+                dateWiseOrder.orders = dateWiseOrder.orders.filter(
+                  (order) =>
+                    order.rollOver ||
+                    order.status.includes(EOrderStatus.RESCHEDULED)
+                );
                 return {
-                  first: dateWiseOrder.date, second: `${formatWeight(dateWiseOrder.orders.reduce((total, order) => total + order.orderQuantity, 0))}`, details: dateWiseOrder.orders.map((order) => { return { first: `#${order.orderId} - ${productName(order.product)} - at ${moment(order.createdAt).format("hh:mma")}`, second: `${formatWeight(order.orderQuantity)}` } })
-                }
-              }
-              )
+                  first: dateWiseOrder.date,
+                  second: `${formatWeight(
+                    dateWiseOrder.orders.reduce(
+                      (total, order) => total + order.orderQuantity,
+                      0
+                    )
+                  )}`,
+                  details: dateWiseOrder.orders.map((order) => {
+                    return {
+                      first: `#${order.orderId} - ${productName(
+                        order.product
+                      )} - at ${moment(order.createdAt).format("hh:mma")}`,
+                      second: `${formatWeight(order.orderQuantity)}`,
+                    };
+                  }),
+                };
+              }),
             },
           };
         } catch (error) {
-          console.error('Failed to fetch finance chart data:', error);
+          console.error("Failed to fetch finance chart data:", error);
         } finally {
           this.loading = false;
         }
       }
-    }
-  }
+    },
+  },
 };
 </script>

@@ -3697,3 +3697,7 @@ th .v-data-table-header__icon {
   bottom: 10rem;
   right: 0.5rem;
 }
+
+td {
+  padding: 0.1rem !important;
+}

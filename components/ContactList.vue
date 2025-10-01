@@ -54,7 +54,7 @@ export default {
     getData() {
       this.loading = true;
       this.$axios({
-        url: `/api/v1/chat/contacts?page=1&limit=500&fields=fullName,role,isLive`,
+        url: `/api/v1/chat/contacts?page=1&limit=500&fields=fullName,lastName,role,isLive`,
         method: "get",
       })
         .then((response) => {

@@ -1,14 +1,30 @@
 <template>
-  <v-autocomplete :label="label" :placeholder="`Please select your client`" outlined class="rounded-lg"
-    v-model="selected" :loading="loading" item-value="_id" clearable background-color="white" item-text="fullName" dense
-    hide-details :items="list" :menu-props="{
+  <v-autocomplete
+    :label="label"
+    :placeholder="`Please select your client`"
+    outlined
+    class="rounded-lg"
+    v-model="selected"
+    :loading="loading"
+    item-value="_id"
+    clearable
+    background-color="white"
+    item-text="fullName"
+    dense
+    hide-details
+    :items="list"
+    :menu-props="{
       zIndex: 999,
       rounded: 'lg',
-    }" @change="onDriverChange">
+    }"
+    @change="onDriverChange"
+  >
     <template v-slot:item="data">
       <template>
         <v-list-item-content>
-          <v-list-item-title>{{ data.item.fullName }}</v-list-item-title>
+          <v-list-item-title>{{
+            data.item.fullName + " " + data.item.lastName
+          }}</v-list-item-title>
           <v-list-item-subtitle>
             {{ data.item.postalCode }} -
             {{ data.item.phone }}
@@ -56,12 +72,14 @@ export default {
         if (newVal.length) {
           this.list = newVal;
         }
-      }
-    }
+      },
+    },
   },
   methods: {
     onDriverChange() {
-      const selectedClient = this.list.find(client => client._id === this.selected);
+      const selectedClient = this.list.find(
+        (client) => client._id === this.selected
+      );
       this.$emit("update", selectedClient);
     },
     async loadInfo() {
@@ -75,7 +93,7 @@ export default {
         }
 
         const response = await this.$axios({
-          url: `/api/v1/customer?page=1&limit=500&deleted=false&fields=fullName,phone,address,postalCode${this.defaultQuery}`,
+          url: `/api/v1/customer?page=1&limit=500&deleted=false&fields=fullName,lastName,phone,address,postalCode${this.defaultQuery}`,
           method: "get",
         });
 
@@ -92,7 +110,9 @@ export default {
         if (e?.response?.data?.message) {
           this.$root.Notification.error(e.response.data.message);
         } else {
-          this.$root.Notification.error("An unexpected error occurred in User Selector");
+          this.$root.Notification.error(
+            "An unexpected error occurred in User Selector"
+          );
         }
       }
     },

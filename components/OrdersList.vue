@@ -58,7 +58,7 @@
             <chat-with-person
               v-if="item.driver"
               :orderId="item._id"
-              :name="item.driver.fullName"
+              :name="item.driver.fullName + ' ' + item.driver.lastName"
             />
 
             <complaint :defaultQuery="`?order=${item._id}`" />
@@ -78,7 +78,9 @@
               :driver="item.driver?._id"
               :creator="item.creator?._id"
               :client="item.client?._id"
-              :currentDriverName="item.driver?.fullName"
+              :currentDriverName="
+                item.driver?.fullName + ' ' + item.driver?.lastName
+              "
               :orderId="item.orderId"
               :order="item._id"
             />
@@ -274,7 +276,8 @@
                       v-if="item.driver"
                       :to="'/staffs/drivers/details/' + item.driver?._id"
                       class="text-decoration-none order-id-text-1 d-block"
-                      >{{ item.driver?.fullName }}</nuxt-link
+                      >{{ item.driver?.fullName }}
+                      {{ item.driver?.lastName }}</nuxt-link
                     >
                     <a
                       v-if="item.driver.blocked"
@@ -822,7 +825,6 @@ export default {
         // Filter lists
         this.list = filterByRange(this.allList, originalStart, originalEnd);
         const previousOrders = filterByRange(this.allList, prevStart, prevEnd);
-
 
         this.$emit("order-lists", {
           order: {

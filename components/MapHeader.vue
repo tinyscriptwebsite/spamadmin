@@ -62,7 +62,7 @@
                     <nuxt-link
                       :to="`/staffs/drivers/details/${item?.driver?._id}`"
                     >
-                      {{ item?.driver?.fullName }}
+                      {{ item?.driver?.fullName }} {{ item?.driver?.lastName }}
                     </nuxt-link>
                   </td>
                   <td class="fw-medium text-no-wrap">

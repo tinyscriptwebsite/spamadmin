@@ -659,7 +659,9 @@
                           <chat-with-person
                             v-if="item.driver"
                             :orderId="item._id"
-                            :name="item.driver.fullName"
+                            :name="
+                              item.driver.fullName + ' ' + item.driver.lastName
+                            "
                             class="ml-2"
                           />
                         </div>
@@ -1056,7 +1058,8 @@ export default {
             this.list = this.allList
               .filter((order) => {
                 const conditionDate =
-                  order.status === "RESCHEDULED" || order.status === "RESCHEDULE_REQUEST"
+                  order.status === "RESCHEDULED" ||
+                  order.status === "RESCHEDULE_REQUEST"
                     ? new Date(order.deliveryDate)
                     : order.status.includes("DELIVERED")
                     ? new Date(order.deliveredAt)
@@ -1084,7 +1087,8 @@ export default {
 
             const previousPeriodOrders = this.allList.filter((order) => {
               const conditionDate =
-              order.status === "RESCHEDULED" || order.status === "RESCHEDULE_REQUEST"
+                order.status === "RESCHEDULED" ||
+                order.status === "RESCHEDULE_REQUEST"
                   ? new Date(order.deliveryDate)
                   : order.status.includes("DELIVERED")
                   ? new Date(order.deliveredAt)
@@ -1319,7 +1323,7 @@ export default {
                           order.client.fullName
                         } - at ${moment(order.createdAt).format("hh:mma")} by ${
                           order.driver.fullName
-                        }`,
+                        } ${order.driver.lastName}`,
                         second: `$${order.orderAmount}`,
                       };
                     }),
@@ -1344,7 +1348,7 @@ export default {
                           order.client.fullName
                         } - at ${moment(order.createdAt).format("hh:mma")} by ${
                           order.driver.fullName
-                        }`,
+                        } ${order.driver.lastName}`,
                         second: `$${order.receivedAmount}`,
                       };
                     }),

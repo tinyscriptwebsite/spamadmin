@@ -79,6 +79,7 @@
                   <div class="chat-item-header">
                     <h4 class="chat-item-name">
                       {{ item.participants?.fullName }}
+                      {{ item.participants?.lastName }}
                     </h4>
                     <div class="chat-item-meta">
                       <span class="chat-item-time">{{

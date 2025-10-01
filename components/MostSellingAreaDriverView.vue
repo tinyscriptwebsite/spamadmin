@@ -7,7 +7,11 @@
         v-on="on"
         class="order-id-text-1 text-decoration-none"
       >
-        {{ `${items[0]?.fullName} +${items.length - 1}` }}
+        {{
+          `${items[0]?.fullName + " " + items[0]?.lastName}"} +${
+            items.length - 1
+          }`
+        }}
       </a>
       <a
         v-else-if="items.length === 1"
@@ -15,9 +19,14 @@
         v-on="on"
         class="order-id-text-1 text-decoration-none"
       >
-        {{ `${items[0].fullName}` }}
+        {{ `${items[0].fullName} ${items[0].lastName}` }}
       </a>
-      <a v-else v-bind="attrs" v-on="on" class="order-id-text-1 text-decoration-none">
+      <a
+        v-else
+        v-bind="attrs"
+        v-on="on"
+        class="order-id-text-1 text-decoration-none"
+      >
         Drivers
       </a>
     </template>
@@ -37,7 +46,7 @@
         >
           <v-list-item-content>
             <v-list-item-title>
-              {{ driver.fullName }}
+              {{ driver.fullName }} {{ driver.lastName }}
             </v-list-item-title>
           </v-list-item-content>
           <v-list-item-action>

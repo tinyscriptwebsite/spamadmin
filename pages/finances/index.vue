@@ -717,7 +717,7 @@ export default {
                   second: `$${dateWiseOrder.orders.reduce((total, order) => total + (order.receivedAmount || 0), 0)}`,
                   details: dateWiseOrder.orders.map((order) => { 
                     return { 
-                      first: `#${order.orderId} - ${order.client.fullName} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName}`, 
+                      first: `#${order.orderId} - ${order.client.fullName} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName +' '+ order.driver.lastName}`, 
                       second: `$${order.receivedAmount || 0}` 
                     } 
                   })
@@ -825,7 +825,7 @@ export default {
                   second: `$${dateWiseOrder.orders.reduce((total, order) => total + (order.receivedAmount || 0), 0)} (qty: ${formatWeight(dateWiseOrder.orders.reduce((total, order) => total + (order.orderQuantity || 0), 0))})`,
                   details: dateWiseOrder.orders.map((order) => {
                     return {
-                      first: `#${order.orderId} - ${order.client.fullName} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName} `, 
+                      first: `#${order.orderId} - ${order.client.fullName} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName} ${order.driver.lastName}`, 
                       second: `$${order.receivedAmount || 0} (qty: ${formatWeight(order.orderQuantity || 0)})`
                     }
                   })
@@ -841,7 +841,7 @@ export default {
                   second: `${formatWeight(dateWiseOrder.orders.reduce((total, order) => total + (order.orderQuantity || 0), 0))} (cost: $${dateWiseOrder.orders.reduce((total, order) => total + (order.receivedAmount || 0), 0)})`,
                   details: dateWiseOrder.orders.map((order) => { 
                     return { 
-                      first: `#${order.orderId} - ${order.client.fullName} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName} `, 
+                      first: `#${order.orderId} - ${order.client.fullName} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName} ${order.driver.lastName}`, 
                       second: `${formatWeight(order.orderQuantity || 0)} (cost: $${order.receivedAmount || 0})` 
                     } 
                   }) 
@@ -857,7 +857,7 @@ export default {
                   second: `$${dateWiseOrder.orders.reduce((total, order) => total + (order.unpaidCollection || 0), 0)} `,
                   details: dateWiseOrder.orders.map((order) => { 
                     return { 
-                      first: `#${order.orderId} - ${order.client.fullName} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName} `, 
+                      first: `#${order.orderId} - ${order.client.fullName} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName} ${order.driver.lastName}`, 
                       second: `$${order.unpaidCollection || 0} ` 
                     } 
                   })

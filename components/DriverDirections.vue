@@ -186,7 +186,7 @@ export default {
       // Create Mapbox marker
       this.driverMarker = new this.mapboxgl.Marker({
         element: createDriverMarkerElement(
-          this.driver.fullName,
+          this.driver.fullName + " " + this.driver.lastName,
           this.driver?.status,
           this.driverLocation.bearing
         ),
