@@ -254,6 +254,29 @@ export const calculatePackageDistribution = (totalWeightInGrams = 0, from) => {
 
 export const fixedQuantity = (num) => Number(num / 1000).toFixed(2);
 export const fixed4Quantity = (num) => Number(num / 1000).toFixed(4);
+export const formatAddress = (address) => {
+  if (!address) return { line1: "", line2: "" };
+
+  // Split into words
+  const words = address.split(" ");
+  let line1 = "";
+  let line2 = "";
+
+  for (const word of words) {
+    if ((line1 + " " + word).trim().length <= 25) {
+      line1 = (line1 + " " + word).trim();
+    } else {
+      line2 = (line2 + " " + word).trim();
+    }
+  }
+
+  // If line2 is still too long, cut and add "..."
+  if (line2.length > 30) {
+    line2 = line2.slice(0, 27) + "...";
+  }
+
+  return { line1, line2 };
+};
 
 export const formatWeight = (weight) => {
   if (weight < 1000) {

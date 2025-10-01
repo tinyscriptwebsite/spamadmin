@@ -72,7 +72,7 @@ export default {
   methods: {
     async getData() {
       try {
-        let url = `/api/v1/order?${this.defaultQuery}&deleted=false&orderSequence=true&page=${this.page}&limit=${this.limit}&sort=createdAt&fields=expectedDeliveryTime,startingDelay,destinationLocation,status,destination,order,orderSequence,orderId,address,ETA,ETADuration,ETAValue,createdAt,driverPointHistory,deliveredAt,deliveryStarted,city,remainingMinutes`;
+        let url = `/api/v1/order?${this.defaultQuery}&deleted=false&orderSequence=true&page=${this.page}&limit=${this.limit}&sort=createdAt&fields=expectedDeliveryTime,startingDelay,destinationLocation,status,destination,order,orderSequence,orderId,address,ETA,ETADuration,ETAValue,createdAt,driverPointHistory,deliveredAt,deliveryStarted,city,remainingMinutes,orderQuantity`;
         if (this.driver?.length > 0) url += `&driver=${this.driver}`;
         if (this.city?.length > 0) url += `&city=${this.city}`;
         if (this.postalCode?.length > 0)

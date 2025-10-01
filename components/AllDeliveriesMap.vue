@@ -25,7 +25,12 @@
         />
         <div
           class="map-holder-1-info-holder-1"
-          style="max-width: none; margin-right: -0.5rem; margin-top: 1rem"
+          style="
+            max-width: none;
+            margin-right: -0.5rem;
+            margin-top: 1rem;
+            z-index: inherit;
+          "
         >
           <toggle-online-markers
             v-if="showDriver"
@@ -84,7 +89,7 @@
     </div>
     <v-dialog
       v-model="dialog"
-      max-width="1200"
+      max-width="1300"
       persistent
       @click:outside="closeDialog"
       @keydown.esc="closeDialog"
@@ -107,6 +112,8 @@
                   <th class="text-center font-weight-bold">Driver</th>
                   <th class="text-center font-weight-bold">Stop</th>
                   <th class="text-center font-weight-bold">Destination</th>
+                  <th class="text-center font-weight-bold">Quantity</th>
+                  <th class="text-center font-weight-bold">Phone</th>
                   <th class="text-center font-weight-bold">ETA</th>
                   <th class="text-center font-weight-bold">Delay</th>
                   <th class="text-center font-weight-bold">Status</th>
@@ -144,21 +151,18 @@
                     <v-tooltip top>
                       <template v-slot:activator="{ on, attrs }">
                         <span v-bind="attrs" v-on="on">
-                          {{
-                            item?.address?.length > 20
-                              ? item.address.slice(0, 20)
-                              : ""
-                          }}
-                          <br />
-                          {{
-                            item?.address?.length > 20
-                              ? item.address.slice(20, 40) + "..."
-                              : item.address
-                          }}
+                          {{ formatAddress(item.address).line1 }}<br />
+                          {{ formatAddress(item.address).line2 }}
                         </span>
                       </template>
                       {{ item?.address }}
                     </v-tooltip>
+                  </td>
+                  <td class="fw-medium text-no-wrap">
+                    {{ formatWeight(item.orderQuantity) }}
+                  </td>
+                  <td class="fw-medium text-no-wrap">
+                    {{ item.client.phone }}
                   </td>
                   <td class="fw-medium text-no-wrap">
                     <span v-if="item.status !== 'RESCHEDULE_REQUEST'">
@@ -281,8 +285,10 @@ import {
 import {
   createDriverMarkerElement,
   CustomMarkerMapbox,
+  formatAddress,
   formatDelay,
   formatTime,
+  formatWeight,
   getMarkerIconByStatus,
   getPriority,
   getStatusColor,
@@ -351,6 +357,8 @@ export default {
       mdiCrosshairsGps,
       formatTime,
       formatDelay,
+      formatAddress,
+      formatWeight,
       isDelayed,
       intialLoad: true,
       showMarkerInfoInDialog: undefined,
@@ -664,24 +672,6 @@ export default {
         this.clearMarkersForFilterChange();
       }
     },
-    // orders: {
-    //   handler(newOrders) {
-    //     // When orders data is updated from parent component, update local copy
-    //     if (newOrders && newOrders.length > 0) {
-    //       this.localOrders = [...newOrders]; // Create a copy of the orders
-
-    //       // If dialog is open and we have a current marker, update dialog with filtered data
-    //       if (this.dialog && this.currentMarkerKey) {
-    //         this.updateDialogWithFreshData(
-    //           this.localOrders,
-    //           this.currentMarkerKey
-    //         );
-    //       }
-    //     }
-    //   },
-    //   immediate: true, // Run immediately when component is created
-    //   deep: false, // Changed from true to false to prevent recursive calls
-    // },
   },
   methods: {
     // Load Mapbox GL JS
@@ -934,407 +924,6 @@ export default {
         }
       });
     },
-
-    // async showRouteOnMap(item) {
-    //   try {
-    //     // Set loading state
-    //     this.$set(item, "_isShowingRoute", true);
-
-    //     // Close dialog directly without calling closeDialog to avoid circular dependency
-    //     if (this.dialogData) {
-    //       this.dialogData.forEach((dialogItem) => {
-    //         this.$delete(dialogItem, "_isShowingRoute");
-    //       });
-    //     }
-    //     this.dialog = false;
-    //     this.dialogData = null;
-    //     this.currentMarkerKey = null;
-    //     this.showMarkerInfoInDialog = undefined;
-    //     // Get driver's current location (last point in history)
-    //     const driverPoints = item.driverPointHistory || [];
-
-    //     const origin = {
-    //       lat:
-    //         driverPoints.length > 0
-    //           ? driverPoints[0].lat
-    //           : item.driver.location.coordinates[1],
-    //       lng:
-    //         driverPoints.length > 0
-    //           ? driverPoints[0].lng
-    //           : item.driver.location.coordinates[0],
-    //     };
-
-    //     const destination = {
-    //       lat: item.destinationLocation.coordinates[1],
-    //       lng: item.destinationLocation.coordinates[0],
-    //     };
-
-    //     // Clear any existing route for this item
-    //     if (item._directionsRenderer) {
-    //       // Remove Mapbox layers and sources
-    //       const { sourceId, layerId } = item._directionsRenderer;
-    //       if (this.map.getLayer(layerId)) {
-    //         this.map.removeLayer(layerId);
-    //       }
-    //       if (this.map.getSource(sourceId)) {
-    //         this.map.removeSource(sourceId);
-    //       }
-    //     }
-    //     if (item._actualPathRenderer) {
-    //       // Remove Mapbox layers and sources
-    //       const { sourceId, layerId } = item._actualPathRenderer;
-    //       if (this.map.getLayer(layerId)) {
-    //         this.map.removeLayer(layerId);
-    //       }
-    //       if (this.map.getSource(sourceId)) {
-    //         this.map.removeSource(sourceId);
-    //       }
-    //     }
-    //     // Clear any existing origin marker for this item
-    //     if (item._originMarker) {
-    //       item._originMarker.remove();
-    //     }
-
-    //     // Add origin marker if order status includes "DELIVERED"
-    //     if (item.status && item.status.includes("DELIVERED")) {
-    //       const originMarker = this.createMarker({
-    //         element: this.createOriginMarkerElement(),
-    //         anchor: "bottom",
-    //       }).setLngLat([origin.lng, origin.lat]);
-
-    //       originMarker.addTo(this.map);
-
-    //       // Store the marker reference on the item
-    //       this.$set(item, "_originMarker", originMarker);
-    //     }
-
-    //     // Check if we have driver point history
-    //     const hasDriverHistory = driverPoints.length > 1;
-
-    //     if (hasDriverHistory) {
-    //       // Only show actual path when driver history exists using Mapbox
-    //       const sourceId = `actual-path-${item._id}`;
-    //       const layerId = `actual-path-layer-${item._id}`;
-
-    //       // Add source for actual path
-    //       this.map.addSource(sourceId, {
-    //         type: "geojson",
-    //         data: {
-    //           type: "Feature",
-    //           properties: {},
-    //           geometry: {
-    //             type: "LineString",
-    //             coordinates: driverPoints.map((p) => [p.lng, p.lat]),
-    //           },
-    //         },
-    //       });
-
-    //       // Add layer for actual path
-    //       this.map.addLayer({
-    //         id: layerId,
-    //         type: "line",
-    //         source: sourceId,
-    //         layout: {
-    //           "line-join": "round",
-    //           "line-cap": "round",
-    //         },
-    //         paint: {
-    //           "line-color": getStatusColor(item.status),
-    //           "line-opacity": 0.8,
-    //           "line-width": 4,
-    //         },
-    //       });
-
-    //       this.$set(item, "_actualPathRenderer", { sourceId, layerId });
-
-    //       // Add walking paths for better visualization
-    //       const firstPoint = driverPoints[0];
-    //       const lastPoint = driverPoints[driverPoints.length - 1];
-
-    //       // Walking path from origin to first driver point (if they're different)
-    //       const distanceFromOrigin = this.calculateDistance(
-    //         { lat: origin.lat, lng: origin.lng },
-    //         { lat: firstPoint.lat, lng: firstPoint.lng }
-    //       );
-
-    //       if (distanceFromOrigin > 10) {
-    //         // Only show if distance is more than 10 meters using Mapbox
-    //         const originWalkSourceId = `origin-walk-${item._id}`;
-    //         const originWalkLayerId = `origin-walk-layer-${item._id}`;
-
-    //         // Add source for origin walk path
-    //         this.map.addSource(originWalkSourceId, {
-    //           type: "geojson",
-    //           data: {
-    //             type: "Feature",
-    //             properties: {},
-    //             geometry: {
-    //               type: "LineString",
-    //               coordinates: [
-    //                 [origin.lng, origin.lat],
-    //                 [firstPoint.lng, firstPoint.lat],
-    //               ],
-    //             },
-    //           },
-    //         });
-
-    //         // Add layer for origin walk path with dotted style
-    //         this.map.addLayer({
-    //           id: originWalkLayerId,
-    //           type: "line",
-    //           source: originWalkSourceId,
-    //           layout: {
-    //             "line-join": "round",
-    //             "line-cap": "round",
-    //           },
-    //           paint: {
-    //             "line-color": getStatusColor(item.status),
-    //             "line-opacity": 0.6,
-    //             "line-width": 3,
-    //             "line-dasharray": [2, 2],
-    //           },
-    //         });
-
-    //         this.$set(item, "_originWalkPath", {
-    //           sourceId: originWalkSourceId,
-    //           layerId: originWalkLayerId,
-    //         });
-    //       }
-
-    //       // Walking path from last driver point to destination (if they're different)
-    //       const distanceToDest = this.calculateDistance(
-    //         { lat: lastPoint.lat, lng: lastPoint.lng },
-    //         { lat: destination.lat, lng: destination.lng }
-    //       );
-
-    //       if (distanceToDest > 10) {
-    //         // Only show if distance is more than 10 meters using Mapbox
-    //         const destWalkSourceId = `dest-walk-${item._id}`;
-    //         const destWalkLayerId = `dest-walk-layer-${item._id}`;
-
-    //         // Add source for destination walk path
-    //         this.map.addSource(destWalkSourceId, {
-    //           type: "geojson",
-    //           data: {
-    //             type: "Feature",
-    //             properties: {},
-    //             geometry: {
-    //               type: "LineString",
-    //               coordinates: [
-    //                 [lastPoint.lng, lastPoint.lat],
-    //                 [destination.lng, destination.lat],
-    //               ],
-    //             },
-    //           },
-    //         });
-
-    //         // Add layer for destination walk path with dotted style
-    //         this.map.addLayer({
-    //           id: destWalkLayerId,
-    //           type: "line",
-    //           source: destWalkSourceId,
-    //           layout: {
-    //             "line-join": "round",
-    //             "line-cap": "round",
-    //           },
-    //           paint: {
-    //             "line-color": getStatusColor(item.status),
-    //             "line-opacity": 0.6,
-    //             "line-width": 3,
-    //             "line-dasharray": [2, 2],
-    //           },
-    //         });
-
-    //         this.$set(item, "_destWalkPath", {
-    //           sourceId: destWalkSourceId,
-    //           layerId: destWalkLayerId,
-    //         });
-    //       }
-
-    //       // Fit bounds to show actual path using Mapbox
-    //       const bounds = this.createBounds();
-
-    //       // Include all driver points in bounds
-    //       driverPoints.forEach((point) => {
-    //         bounds.extend([point.lng, point.lat]);
-    //       });
-
-    //       // Also include destination and origin
-    //       bounds.extend([destination.lng, destination.lat]);
-    //       bounds.extend([origin.lng, origin.lat]);
-
-    //       this.map.fitBounds(bounds, { padding: 100, duration: this.boundsDuration });
-    //     } else {
-    //       // Show planned route only when no driver history exists using Mapbox Directions API
-    //       try {
-    //         const response = await fetch(
-    //           `https://api.mapbox.com/directions/v5/mapbox/driving/${origin.lng},${origin.lat};${destination.lng},${destination.lat}?geometries=geojson&access_token=${mapboxAccessToken}`
-    //         );
-
-    //         if (response.ok) {
-    //           const data = await response.json();
-
-    //           if (data.routes && data.routes.length > 0) {
-    //             const route = data.routes[0];
-    //             const sourceId = `planned-route-${item._id}`;
-    //             const layerId = `planned-route-layer-${item._id}`;
-
-    //             // Add source for planned route
-    //             this.map.addSource(sourceId, {
-    //               type: "geojson",
-    //               data: route.geometry,
-    //             });
-
-    //             // Add layer for planned route
-    //             this.map.addLayer({
-    //               id: layerId,
-    //               type: "line",
-    //               source: sourceId,
-    //               layout: {
-    //                 "line-join": "round",
-    //                 "line-cap": "round",
-    //               },
-    //               paint: {
-    //                 "line-color": getStatusColor(item.status),
-    //                 "line-opacity": 1.0,
-    //                 "line-width": 5,
-    //               },
-    //             });
-
-    //             this.$set(item, "_directionsRenderer", { sourceId, layerId });
-    //             // Add walking paths for better visualization
-    //             const firstPoint = driverPoints[0];
-    //             const lastPoint = driverPoints[driverPoints.length - 1];
-
-    //             // Walking path from origin to first driver point (if they're different)
-    //             const distanceFromOrigin = this.calculateDistance(
-    //               { lat: origin.lat, lng: origin.lng },
-    //               { lat: firstPoint.lat, lng: firstPoint.lng }
-    //             );
-
-    //             if (distanceFromOrigin > 10) {
-    //               // Only show if distance is more than 10 meters using Mapbox
-    //               const originWalkSourceId = `planned-origin-walk-${item._id}`;
-    //               const originWalkLayerId = `planned-origin-walk-layer-${item._id}`;
-
-    //               // Add source for origin walk path
-    //               this.map.addSource(originWalkSourceId, {
-    //                 type: "geojson",
-    //                 data: {
-    //                   type: "Feature",
-    //                   properties: {},
-    //                   geometry: {
-    //                     type: "LineString",
-    //                     coordinates: [
-    //                       [origin.lng, origin.lat],
-    //                       [firstPoint.lng, firstPoint.lat],
-    //                     ],
-    //                   },
-    //                 },
-    //               });
-
-    //               // Add layer for origin walk path with dotted style
-    //               this.map.addLayer({
-    //                 id: originWalkLayerId,
-    //                 type: "line",
-    //                 source: originWalkSourceId,
-    //                 layout: {
-    //                   "line-join": "round",
-    //                   "line-cap": "round",
-    //                 },
-    //                 paint: {
-    //                   "line-color": getStatusColor(item.status),
-    //                   "line-opacity": 0.6,
-    //                   "line-width": 3,
-    //                   "line-dasharray": [2, 2],
-    //                 },
-    //               });
-
-    //               this.$set(item, "_originWalkPath", {
-    //                 sourceId: originWalkSourceId,
-    //                 layerId: originWalkLayerId,
-    //               });
-    //             }
-
-    //             // Walking path from last driver point to destination (if they're different)
-    //             const distanceToDest = this.calculateDistance(
-    //               { lat: lastPoint.lat, lng: lastPoint.lng },
-    //               { lat: destination.lat, lng: destination.lng }
-    //             );
-
-    //             if (distanceToDest > 10) {
-    //               // Only show if distance is more than 10 meters using Mapbox
-    //               const destWalkSourceId = `planned-dest-walk-${item._id}`;
-    //               const destWalkLayerId = `planned-dest-walk-layer-${item._id}`;
-
-    //               // Add source for destination walk path
-    //               this.map.addSource(destWalkSourceId, {
-    //                 type: "geojson",
-    //                 data: {
-    //                   type: "Feature",
-    //                   properties: {},
-    //                   geometry: {
-    //                     type: "LineString",
-    //                     coordinates: [
-    //                       [lastPoint.lng, lastPoint.lat],
-    //                       [destination.lng, destination.lat],
-    //                     ],
-    //                   },
-    //                 },
-    //               });
-
-    //               // Add layer for destination walk path with dotted style
-    //               this.map.addLayer({
-    //                 id: destWalkLayerId,
-    //                 type: "line",
-    //                 source: destWalkSourceId,
-    //                 layout: {
-    //                   "line-join": "round",
-    //                   "line-cap": "round",
-    //                 },
-    //                 paint: {
-    //                   "line-color": getStatusColor(item.status),
-    //                   "line-opacity": 0.6,
-    //                   "line-width": 3,
-    //                   "line-dasharray": [2, 2],
-    //                 },
-    //               });
-
-    //               this.$set(item, "_destWalkPath", {
-    //                 sourceId: destWalkSourceId,
-    //                 layerId: destWalkLayerId,
-    //               });
-    //             }
-    //             // Fit bounds to show planned route using Mapbox
-    //             const bounds = this.createBounds();
-    //             bounds.extend([origin.lng, origin.lat]);
-    //             bounds.extend([destination.lng, destination.lat]);
-
-    //             this.map.fitBounds(bounds, { padding: 100, duration: this.boundsDuration });
-    //           }
-    //         }
-    //       } catch (error) {
-    //         console.error("Error fetching planned route:", error);
-    //       }
-
-    //       // Store the renderer reference on the item (already done above)
-    //     }
-
-    //     // Ensure map click events are properly set up after showing route
-    //     this.ensureMapClickEvents();
-
-    //     // Automatically remove after 10 seconds
-    //     setTimeout(() => {
-    //       this.removeRouteFromMap(item);
-    //     }, 10000);
-    //   } catch (error) {
-    //     console.error("Error showing route:", error);
-    //     this.$root.Notification.error("Could not display route");
-    //   } finally {
-    //     this.$set(item, "_isShowingRoute", false);
-    //   }
-    // },
-
     async showRouteOnMap(item) {
       try {
         // Set loading state
