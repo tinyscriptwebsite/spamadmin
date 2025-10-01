@@ -207,7 +207,7 @@
           <template #[`item.actions`]="{ item }">
             <div class="list-actions">
               <nuxt-link
-                :to="`/staffs/drivers/details/${item._id}`"
+                :to="`/staffs/dispatchers/details/${item._id}`"
                 class="list-action-1"
                 title="View"
                 ><i class="fas fa-eye"></i
