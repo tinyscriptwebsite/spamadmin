@@ -2,7 +2,7 @@
   <div :class="{
     'map-holder-1-info-holder-2-item mb-1 dr-on-map-toggle-1 ': true,
     active: offlineIsActive,
-  }" @click="toggleOfflineMarkers">
+  }" style="flex-basis: none ! important; width: fit-content;" @click="toggleOfflineMarkers">
     <div class="map-holder-1-info-holder-2-item-dp-holder">
       <img v-if="offlineIsActive" src="/images/offline-icon-1-bright.webp" width="40" height="40" alt="offline"
         class="d-block mw-100 h-auto me-3" />

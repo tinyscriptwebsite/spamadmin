@@ -23,21 +23,10 @@
           @update="activeFocus"
           @open-map="showRouteOnMap"
         />
-        <div class="map-holder-1-info-holder-2">
-          <!-- Center Icon Button -->
-          <v-btn
-            v-if="map"
-            icon
-            class="center-icon-btn grey--text mb-2"
-            style="background: white; margin-left: 0.5rem"
-            @click="centerMapToCurrentView"
-            title="Center map to all car and delivery markers"
-            elevation="2"
-            color="white"
-          >
-            <v-icon>{{ mdiCrosshairsGps }}</v-icon>
-          </v-btn>
-
+        <div
+          class="map-holder-1-info-holder-1"
+          style="max-width: none; margin-right: -0.5rem; margin-top: 1rem"
+        >
           <toggle-online-markers
             v-if="showDriver"
             :total="onlineTotal || 0"
@@ -50,6 +39,8 @@
             :total="offlineTotal || 0"
             :key="renderMarkerControllers + 'ofm'"
           />
+        </div>
+        <div class="map-holder-1-info-holder-2">
           <DialogBox
             v-model="showDialog"
             :title="dialogTitle"
@@ -57,16 +48,21 @@
             :keys="{ idKey: 'id', firstKey: 'fullName', secondKey: 'phone' }"
             @select="zoomToDriver"
           />
-          <!-- <search-address-on-map v-if="geocoder" :geocoder="geocoder" @update="afterSearchAddress" /> -->
-          <!-- <v-card class="d-flex white align-start justify-center flex-column pa-1 rounded-xl pt-2 mb-1" outlined flat
-            max-width="200">
-            <v-checkbox v-model="enableDirections" hide-details class="rounded-xl" background-color="white"
-              label="Directions" :on-icon="mdiCheck" :off-icon="mdiCircleOutline" />
-            <v-checkbox v-model="enableTrafficLayer" hide-details class="rounded-xl" background-color="white"
-              label="Traffic" :on-icon="mdiCheck" :off-icon="mdiCircleOutline" />
-          </v-card> -->
         </div>
       </div>
+      <!-- Center Icon Button -->
+      <v-btn
+        v-if="map"
+        icon
+        class="center-icon-btn grey--text mb-2"
+        style="background: white; margin-left: 0.5rem"
+        @click="centerMapToCurrentView"
+        title="Center map to all car and delivery markers"
+        elevation="2"
+        color="white"
+      >
+        <v-icon>{{ mdiCrosshairsGps }}</v-icon>
+      </v-btn>
       <OrderInformation
         v-if="orderInfo !== null && orderInfo?._id && orderInfo?.orderId"
         :key="orderInfo?._id"
