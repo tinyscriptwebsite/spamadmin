@@ -92,7 +92,6 @@ export default {
       rounded: 'lg',
     }"
   >
-    >
     <template v-slot:item="data">
       <v-list-item-content>
         <v-list-item-title>{{ data.item.place_name }}</v-list-item-title>
