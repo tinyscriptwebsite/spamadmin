@@ -1,8 +1,14 @@
 <template>
   <v-dialog v-model="dialog" fullscreen>
     <template v-slot:activator="{ on, attrs }">
-      <v-btn large depressed v-bind="attrs" v-on="on" class="blue d-table ms-auto white--text rounded-lg"><i
-          class="fas fa-plus me-1"></i> Create Order</v-btn>
+      <v-btn
+        large
+        depressed
+        v-bind="attrs"
+        v-on="on"
+        class="blue d-table ms-auto white--text rounded-lg"
+        ><i class="fas fa-plus me-1"></i> Create Order</v-btn
+      >
     </template>
     <v-card class="pa-10" rounded="xl">
       <div class="pa-10">
@@ -12,10 +18,19 @@
               <p class="co-title-1">Add Order</p>
             </div>
             <div class="col-md-6 text-end">
-              <a class="btn-bordered-1 me-2 d-inline-block" @click="dialog = false"><i class="fas fa-times me-1"></i>
-                Close</a>
-              <v-btn class="btn-blue-1 blue white--text d-inline-block" @click="submit" :loading="loading" large
-                depressed><i class="fas fa-save me-1"></i> Save</v-btn>
+              <a
+                class="btn-bordered-1 me-2 d-inline-block"
+                @click="dialog = false"
+                ><i class="fas fa-times me-1"></i> Close</a
+              >
+              <v-btn
+                class="btn-blue-1 blue white--text d-inline-block"
+                @click="submit"
+                :loading="loading"
+                large
+                depressed
+                ><i class="fas fa-save me-1"></i> Save</v-btn
+              >
             </div>
           </div>
         </div>
@@ -25,23 +40,41 @@
 
         <form action="" class="row g-3">
           <div class="col-md-6">
-            <div class="form-group" style="position: relative;">
-              <label class="fw-semibold" for="">First Name <span class="text-danger">*</span></label>
-              <input v-model="client.fullName" type="text" class="form-control shadow-none"
+            <div class="form-group" style="position: relative">
+              <label class="fw-semibold" for=""
+                >First Name <span class="text-danger">*</span></label
+              >
+              <input
+                v-model="client.fullName"
+                type="text"
+                class="form-control shadow-none"
                 :class="{ 'field-error': validationErrors.fullName }"
-                placeholder="Enter Full Name" @focus="showClientSuggestions = clientSuggestions.length > 0"
-                @blur="hideSuggestionsWithDelay()" />
+                placeholder="Enter Full Name"
+                @focus="showClientSuggestions = clientSuggestions.length > 0"
+                @blur="hideSuggestionsWithDelay()"
+              />
 
-              <div v-if="showClientSuggestions" class="client-suggestions-dropdown">
+              <div
+                v-if="showClientSuggestions"
+                class="client-suggestions-dropdown"
+              >
                 <div v-if="isFetchingClients" class="suggestion-item">
                   Loading...
                 </div>
                 <div v-else>
-                  <div v-for="client in clientSuggestions" :key="client._id" class="suggestion-item"
-                    @mousedown.prevent="selectClient(client)">
-                    {{ client.fullName }} {{ client.lastName }} - {{ client.phone }}
+                  <div
+                    v-for="client in clientSuggestions"
+                    :key="client._id"
+                    class="suggestion-item"
+                    @mousedown.prevent="selectClient(client)"
+                  >
+                    {{ client.fullName }} {{ client.lastName }} -
+                    {{ client.phone }}
                   </div>
-                  <div v-if="clientSuggestions.length === 0" class="suggestion-item">
+                  <div
+                    v-if="clientSuggestions.length === 0"
+                    class="suggestion-item"
+                  >
                     No clients found
                   </div>
                 </div>
@@ -50,27 +83,38 @@
           </div>
           <div class="col-md-6">
             <div class="form-group">
-              <label class="fw-semibold" for="">Last Name <span class="text-danger">*</span></label>
-              <input v-model="client.lastName" type="text" class="form-control shadow-none"
+              <label class="fw-semibold" for=""
+                >Last Name <span class="text-danger">*</span></label
+              >
+              <input
+                v-model="client.lastName"
+                type="text"
+                class="form-control shadow-none"
                 :class="{ 'field-error': validationErrors.lastName }"
-                placeholder="Enter Last Name" />
+                placeholder="Enter Last Name"
+              />
             </div>
           </div>
           <div class="col-md-6">
             <div class="form-group">
-              <label class="fw-semibold" for="">Phone Number <span class="text-danger">*</span></label>
+              <label class="fw-semibold" for=""
+                >Phone Number <span class="text-danger">*</span></label
+              >
               <div class="input-group ao-input-group">
-                <input 
-                  v-model="client.phone" 
-                  type="tel" 
+                <input
+                  v-model="client.phone"
+                  type="tel"
                   class="form-control shadow-none"
                   :class="{ 'field-error': validationErrors.phone }"
-                  placeholder="(555) 123-4567" 
+                  placeholder="(555) 123-4567"
                   @input="formatPhoneNumber"
                   @blur="validatePhoneNumber"
                   maxlength="14"
                 />
-                <div v-if="validationErrors.phone" class="invalid-feedback d-block">
+                <div
+                  v-if="validationErrors.phone"
+                  class="invalid-feedback d-block"
+                >
                   Please enter a valid Canadian phone number
                 </div>
               </div>
@@ -78,16 +122,33 @@
           </div>
           <div class="col-md-6">
             <div class="form-group">
-              <label class="fw-semibold" for="">Home Address <span class="text-danger">*</span></label>
-              <auto-complete-google :key="addressKey" id="address" :defaultValue="client.address"
-                :class="{ 'field-error': validationErrors.address || validationErrors.addressLocation }"
-                placeholder="Enter Home address" @update="
+              <label class="fw-semibold" for=""
+                >Home Address <span class="text-danger">*</span></label
+              >
+              <auto-complete-google
+                :key="addressKey"
+                id="address"
+                :defaultValue="client.address"
+                :class="{
+                  'field-error':
+                    validationErrors.address ||
+                    validationErrors.addressLocation,
+                }"
+                placeholder="Enter Home address"
+                @update="
                   (e) => {
                     client.address = e;
                   }
-                " @updateT="afterUpdateT" />
-              <div v-if="validationErrors.addressLocation" class="invalid-feedback d-block">
-                <span v-if="!selectedAddressFromMapbox && client.address">Please enter a valid address.</span>
+                "
+                @updateT="afterUpdateT"
+              />
+              <div
+                v-if="validationErrors.addressLocation"
+                class="invalid-feedback d-block"
+              >
+                <span v-if="!selectedAddressFromMapbox && client.address"
+                  >Please enter a valid address.</span
+                >
                 <span v-else>Please enter a valid address.</span>
               </div>
             </div>
@@ -95,28 +156,50 @@
 
           <div class="col-md-6">
             <div class="form-group">
-              <label class="fw-semibold" for="">City <span class="text-danger">*</span></label>
-              <input type="text" v-model="client.city" class="form-control shadow-none" 
+              <label class="fw-semibold" for=""
+                >City <span class="text-danger">*</span></label
+              >
+              <input
+                type="text"
+                v-model="client.city"
+                class="form-control shadow-none"
                 :class="{ 'field-error': validationErrors.city }"
-                placeholder="Enter City" />
+                placeholder="Enter City"
+              />
             </div>
           </div>
           <div class="col-md-6">
             <div class="form-group">
-              <label class="fw-semibold" for="">Postal Code <span class="text-danger">*</span></label>
-              <input type="text" v-model="client.postalCode" class="form-control shadow-none"
+              <label class="fw-semibold" for=""
+                >Postal Code <span class="text-danger">*</span></label
+              >
+              <input
+                type="text"
+                v-model="client.postalCode"
+                class="form-control shadow-none"
                 :class="{ 'field-error': validationErrors.postalCode }"
-                placeholder="Enter Postal Code" />
+                placeholder="Enter Postal Code"
+              />
             </div>
           </div>
           <div class="col-md-6">
             <div class="form-group">
-              <label class="fw-semibold" for="">Country <span class="text-danger">*</span></label>
-              <select v-model="client.country" class="form-control select-control-1 shadow-none" 
+              <label class="fw-semibold" for=""
+                >Country <span class="text-danger">*</span></label
+              >
+              <select
+                v-model="client.country"
+                class="form-control select-control-1 shadow-none"
                 :class="{ 'field-error': validationErrors.country }"
-                name="country" id="countries">
+                name="country"
+                id="countries"
+              >
                 <option value="">Select Country</option>
-                <option v-for="country in countries" :key="country.code" :value="country.code">
+                <option
+                  v-for="country in countries"
+                  :key="country.code"
+                  :value="country.code"
+                >
                   {{ country.name }}
                 </option>
               </select>
@@ -125,12 +208,22 @@
 
           <div class="col-md-6">
             <div class="form-group">
-              <label class="fw-semibold" for="">Province <span class="text-danger">*</span></label>
-              <select v-model="client.province" class="form-control select-control-1 shadow-none" 
+              <label class="fw-semibold" for=""
+                >Province <span class="text-danger">*</span></label
+              >
+              <select
+                v-model="client.province"
+                class="form-control select-control-1 shadow-none"
                 :class="{ 'field-error': validationErrors.province }"
-                name="province" id="province1">
+                name="province"
+                id="province1"
+              >
                 <option value="">Select Province</option>
-                <option v-for="province in proviances" :key="province.state_code" :value="province.state_code">
+                <option
+                  v-for="province in proviances"
+                  :key="province.state_code"
+                  :value="province.state_code"
+                >
                   {{ province.name }}
                 </option>
               </select>
@@ -156,27 +249,53 @@
                 </div>
                 <div class="col-6 text-end">
                   <div class="d-flex align-items-center">
-                    <a href="javascript:" @click="() => { if (payingCollection > 0) payingCollection -= 10 }"
+                    <a
+                      href="javascript:"
+                      @click="
+                        () => {
+                          if (payingCollection > 0) payingCollection -= 10;
+                        }
+                      "
                       class="ado-package-btn-1 ado-package-btn-1-decrease me-2"
                       :class="{ 'disabled-btn': unpaidCollection <= 0 }"
-                      :style="{ pointerEvents: unpaidCollection <= 0 ? 'none' : 'auto', opacity: unpaidCollection <= 0 ? 0.5 : 1 }">
+                      :style="{
+                        pointerEvents: unpaidCollection <= 0 ? 'none' : 'auto',
+                        opacity: unpaidCollection <= 0 ? 0.5 : 1,
+                      }"
+                    >
                       <i class="fas fa-minus"></i>
                     </a>
 
                     <div class="input-group ado-package-item-input-group">
-                      <div class="input-group-text border-dark-subtle border-end-0">
+                      <div
+                        class="input-group-text border-dark-subtle border-end-0"
+                      >
                         <p class="fw-semibold">$</p>
                       </div>
-                      <input type="text" v-model="payingCollection"
+                      <input
+                        type="text"
+                        v-model="payingCollection"
                         class="form-control shadow-none px-3 ado-package-item-input border-dark-subtle"
-                        placeholder="Enter Amount" :disabled="unpaidCollection <= 0" />
+                        placeholder="Enter Amount"
+                        :disabled="unpaidCollection <= 0"
+                      />
                     </div>
 
-                    <a href="javascript:"
-                      @click="() => { if (payingCollection < unpaidCollection) payingCollection += 10 }"
+                    <a
+                      href="javascript:"
+                      @click="
+                        () => {
+                          if (payingCollection < unpaidCollection)
+                            payingCollection += 10;
+                        }
+                      "
                       class="ado-package-btn-1 ado-package-btn-1-increase ms-2"
                       :class="{ 'disabled-btn': unpaidCollection <= 0 }"
-                      :style="{ pointerEvents: unpaidCollection <= 0 ? 'none' : 'auto', opacity: unpaidCollection <= 0 ? 0.5 : 1 }">
+                      :style="{
+                        pointerEvents: unpaidCollection <= 0 ? 'none' : 'auto',
+                        opacity: unpaidCollection <= 0 ? 0.5 : 1,
+                      }"
+                    >
                       <i class="fas fa-plus"></i>
                     </a>
                   </div>
@@ -184,24 +303,51 @@
               </div>
             </div>
           </div>
-
         </form>
         <v-row>
-          <v-col cols="12" sm="6" v-if="this.payingCollection == 0 || this.payingCollection == undefined">
-            <p class="co-title-2">Products <span class="text-danger">*</span></p>
-            <div v-for="(entry, index) in productEntries" :key="index" class="mb-4">
-              <add-order-product-info :dialog="dialog" :ref="`productEntry_${index}`" ref="productRef"
-                @update="(data) => updateProductEntry(index, data)" @remove="() => removeProductEntry(index)"
+          <v-col
+            cols="12"
+            sm="6"
+            v-if="
+              this.payingCollection == 0 || this.payingCollection == undefined
+            "
+          >
+            <p class="co-title-2">
+              Products <span class="text-danger">*</span>
+            </p>
+            <div
+              v-for="(entry, index) in productEntries"
+              :key="index"
+              class="mb-4"
+            >
+              <add-order-product-info
+                :dialog="dialog"
+                :ref="`productEntry_${index}`"
+                ref="productRef"
+                @update="(data) => updateProductEntry(index, data)"
+                @remove="() => removeProductEntry(index)"
                 :showRemove="productEntries.length > 1"
-                :hasError="validationErrors.products || validationErrors.packages" />
+                :hasError="
+                  validationErrors.products || validationErrors.packages
+                "
+              />
             </div>
-            <v-btn class="btn-blue-1 blue white--text" @click="addProductEntry" :loading="loading" large depressed><i
-                class="fas fa-save me-1"></i>Add Product</v-btn>
+            <v-btn
+              class="btn-blue-1 blue white--text"
+              @click="addProductEntry"
+              :loading="loading"
+              large
+              depressed
+              ><i class="fas fa-save me-1"></i>Add Product</v-btn
+            >
           </v-col>
           <v-col cols="12" sm="6">
-            <driver-suggest :key="driverSuggestKey" :postalCode="client.postalCode" @update="afterSelectDriver" />
+            <driver-suggest
+              :key="driverSuggestKey"
+              :postalCode="client.postalCode"
+              @update="afterSelectDriver"
+            />
           </v-col>
-
         </v-row>
       </div>
     </v-card>
@@ -209,9 +355,9 @@
 </template>
 
 <script>
-import { orderProvinces, countriesList } from '../utils/tyeps';
+import { orderProvinces, countriesList } from "../utils/tyeps";
 import { mapboxAccessToken } from "~/config";
-import _ from 'lodash';
+import _ from "lodash";
 export default {
   data() {
     return {
@@ -243,10 +389,12 @@ export default {
         phone: "",
       },
       selectedProduct: [], // Add these if missing
-      productEntries: [{
-        product: null,
-        package: null
-      }],
+      productEntries: [
+        {
+          product: null,
+          package: null,
+        },
+      ],
       driver: undefined,
       validationErrors: {
         fullName: false,
@@ -259,7 +407,7 @@ export default {
         country: false,
         province: false,
         products: false,
-        packages: false
+        packages: false,
       },
     };
   },
@@ -268,7 +416,9 @@ export default {
   },
   watch: {
     "client.country"(newVal) {
-      this.proviances = orderProvinces.filter((province) => province.country_code === newVal);
+      this.proviances = orderProvinces.filter(
+        (province) => province.country_code === newVal
+      );
     },
     "client.postalCode": {
       handler(newVal, oldVal) {
@@ -281,10 +431,11 @@ export default {
           this.debouncedFetchPostalData(newVal);
         }
       },
-      immediate: false
+      immediate: false,
     },
     "client.fullName"(newVal) {
-      if (newVal && newVal.length > 2) { // Only search when at least 3 characters are entered
+      if (newVal && newVal.length > 2) {
+        // Only search when at least 3 characters are entered
         this.debouncedSearchClients(newVal);
       } else {
         this.clientSuggestions = [];
@@ -293,7 +444,10 @@ export default {
     },
     "client.address"(newVal) {
       // Check if the address was manually edited after being selected from Mapbox
-      if (this.selectedAddressFromMapbox && newVal !== this.selectedAddressFromMapbox) {
+      if (
+        this.selectedAddressFromMapbox &&
+        newVal !== this.selectedAddressFromMapbox
+      ) {
         // Clear location data when address is manually edited
         this.client.location = null;
         this.selectedAddressFromMapbox = null;
@@ -305,7 +459,7 @@ export default {
       if (!newVal) {
         this.resetForm();
       }
-    }
+    },
   },
   methods: {
     resetForm() {
@@ -318,7 +472,7 @@ export default {
         city: "",
         postalCode: "",
         province: "",
-        country: ""
+        country: "",
       };
 
       // Reset order data
@@ -328,10 +482,12 @@ export default {
       this.selectedAddressFromMapbox = null;
 
       // Reset products
-      this.productEntries = [{
-        product: null,
-        package: null
-      }];
+      this.productEntries = [
+        {
+          product: null,
+          package: null,
+        },
+      ];
       this.selectedProduct = [];
       this.selectedPackage = undefined;
 
@@ -349,7 +505,7 @@ export default {
           const refs = Array.isArray(this.$refs.productRef)
             ? this.$refs.productRef
             : [this.$refs.productRef];
-          refs.forEach(ref => ref?.resetSelections());
+          refs.forEach((ref) => ref?.resetSelections());
         }
       });
       this.validationErrors = {
@@ -363,13 +519,13 @@ export default {
         country: false,
         province: false,
         products: false,
-        packages: false
+        packages: false,
       };
     },
     addProductEntry() {
       this.productEntries.push({
         product: null,
-        package: null
+        package: null,
       });
     },
     removeProductEntry(index) {
@@ -379,7 +535,7 @@ export default {
     updateProductEntry(index, data) {
       this.productEntries[index] = {
         ...this.productEntries[index],
-        ...data
+        ...data,
       };
       this.updateSelectedProducts();
       if (data.product || data.package) {
@@ -390,10 +546,10 @@ export default {
 
     updateSelectedProducts() {
       this.selectedProduct = this.productEntries
-        .filter(entry => entry.product && entry.package)
-        .map(entry => ({
+        .filter((entry) => entry.product && entry.package)
+        .map((entry) => ({
           product: entry.product,
-          package: entry.package
+          package: entry.package,
         }));
     },
     // Determine if we should fetch based on postal code length rules
@@ -427,7 +583,9 @@ export default {
       try {
         // Use Mapbox Geocoding API instead of Google Maps
         const response = await fetch(
-          `https://api.mapbox.com/geocoding/v5/mapbox.places/${encodeURIComponent(postalCode)}.json?access_token=${mapboxAccessToken}&types=postcode&limit=1`
+          `https://api.mapbox.com/geocoding/v5/mapbox.places/${encodeURIComponent(
+            postalCode
+          )}.json?access_token=${mapboxAccessToken}&types=postcode&limit=1`
         );
         const data = await response.json();
 
@@ -435,7 +593,7 @@ export default {
           this.processMapboxGeocodeResponse(data.features[0]);
         }
       } catch (error) {
-        console.error('Geocoding error:', error);
+        console.error("Geocoding error:", error);
       } finally {
         this.isFetchingPostalData = false;
       }
@@ -446,55 +604,54 @@ export default {
 
       // Helper function to find address component from Mapbox context
       const getComponent = (types) => {
-        const component = context.find(comp =>
-          types.some(type => comp.id.startsWith(type))
+        const component = context.find((comp) =>
+          types.some((type) => comp.id.startsWith(type))
         );
-        return component ? component.text : '';
+        return component ? component.text : "";
       };
 
       // Set city
-      this.client.city = getComponent(['place', 'locality', 'district']);
+      this.client.city = getComponent(["place", "locality", "district"]);
 
       // Set postal code (in case the API corrected it) - only if we get a valid result
-      const apiPostalCode = getComponent(['postcode']);
+      const apiPostalCode = getComponent(["postcode"]);
       if (apiPostalCode) {
         this.client.postalCode = apiPostalCode;
       }
 
       // Set country
-      const countryName = getComponent(['country']);
+      const countryName = getComponent(["country"]);
       if (countryName) {
-        const country = this.countries.find(c =>
-          c.name.toLowerCase() === countryName.toLowerCase()
+        const country = this.countries.find(
+          (c) => c.name.toLowerCase() === countryName.toLowerCase()
         );
         if (country) {
           this.client.country = country.code;
 
           // Update provinces list for the selected country
           this.proviances = orderProvinces.filter(
-            province => province.country_code === country.code
+            (province) => province.country_code === country.code
           );
         }
       }
 
       // Set province/state based on country
       if (this.client.country) {
-        const provinceName = getComponent(['region']);
+        const provinceName = getComponent(["region"]);
 
-        if (this.client.country === 'CA') {
+        if (this.client.country === "CA") {
           // For Canada, find by state code (e.g., "ON")
-          const province = this.proviances.find(p =>
-            p.state_code === provinceName ||
-            p.name === provinceName
+          const province = this.proviances.find(
+            (p) => p.state_code === provinceName || p.name === provinceName
           );
           if (province) this.client.province = province.state_code;
         } else {
           // For other countries, use the name
-          const province = this.proviances.find(p =>
-            p.name === provinceName ||
-            p.state_code === provinceName
+          const province = this.proviances.find(
+            (p) => p.name === provinceName || p.state_code === provinceName
           );
-          if (province) this.client.province = province.state_code || province.name;
+          if (province)
+            this.client.province = province.state_code || province.name;
         }
       }
     },
@@ -505,33 +662,38 @@ export default {
 
       // Helper function to find address component
       const getComponent = (types) => {
-        const component = addressComponents.find(comp =>
-          types.some(type => comp.types.includes(type))
+        const component = addressComponents.find((comp) =>
+          types.some((type) => comp.types.includes(type))
         );
-        return component ? component.long_name : '';
+        return component ? component.long_name : "";
       };
 
       // Set city
-      this.client.city = getComponent(['locality', 'sublocality', 'administrative_area_level_2', 'postal_town']);
+      this.client.city = getComponent([
+        "locality",
+        "sublocality",
+        "administrative_area_level_2",
+        "postal_town",
+      ]);
 
       // Set postal code (in case the API corrected it) - only if we get a valid result
-      const apiPostalCode = getComponent(['postal_code']);
+      const apiPostalCode = getComponent(["postal_code"]);
       if (apiPostalCode) {
         this.client.postalCode = apiPostalCode;
       }
 
       // Set country
-      const countryName = getComponent(['country']);
+      const countryName = getComponent(["country"]);
       if (countryName) {
-        const country = this.countries.find(c =>
-          c.name.toLowerCase() === countryName.toLowerCase()
+        const country = this.countries.find(
+          (c) => c.name.toLowerCase() === countryName.toLowerCase()
         );
         if (country) {
           this.client.country = country.code;
 
           // Update provinces list for the selected country
           this.proviances = orderProvinces.filter(
-            province => province.country_code === country.code
+            (province) => province.country_code === country.code
           );
         }
       }
@@ -539,24 +701,23 @@ export default {
       // Set province/state based on country
       if (this.client.country) {
         const provinceName = getComponent([
-          'administrative_area_level_1',
-          'administrative_area_level_2'
+          "administrative_area_level_1",
+          "administrative_area_level_2",
         ]);
 
-        if (this.client.country === 'CA') {
+        if (this.client.country === "CA") {
           // For Canada, find by state code (e.g., "ON")
-          const province = this.proviances.find(p =>
-            p.state_code === provinceName ||
-            p.name === provinceName
+          const province = this.proviances.find(
+            (p) => p.state_code === provinceName || p.name === provinceName
           );
           if (province) this.client.province = province.state_code;
         } else {
           // For other countries, use the name
-          const province = this.proviances.find(p =>
-            p.name === provinceName ||
-            p.state_code === provinceName
+          const province = this.proviances.find(
+            (p) => p.name === provinceName || p.state_code === provinceName
           );
-          if (province) this.client.province = province.state_code || province.name;
+          if (province)
+            this.client.province = province.state_code || province.name;
         }
       }
     },
@@ -565,13 +726,17 @@ export default {
       this.client.city = e.city;
       this.client.postalCode = e.postalCode;
       this.gAddressPostalCode = e.postalCode;
-      this.client.country = this.countries.find((country) => country.name === e.country)?.code;
-      this.client.province = this.proviances.find((province) => province.name === e.province)?.state_code;
+      this.client.country = this.countries.find(
+        (country) => country.name === e.country
+      )?.code;
+      this.client.province = this.proviances.find(
+        (province) => province.name === e.province
+      )?.state_code;
       this.client.location = e.location;
-      
+
       // Store the original address selected from Mapbox
       this.selectedAddressFromMapbox = e.address;
-      
+
       // Clear address location validation error when a valid location is selected
       if (e.location && e.location.coordinates) {
         this.validationErrors.addressLocation = false;
@@ -597,63 +762,67 @@ export default {
         country: false,
         province: false,
         products: false,
-        packages: false
+        packages: false,
       };
 
       let hasErrors = false;
 
       // Validate client fields
-      if (!this.client.fullName || this.client.fullName.trim() === '') {
+      if (!this.client.fullName || this.client.fullName.trim() === "") {
         this.validationErrors.fullName = true;
         hasErrors = true;
       }
-      
-      if (!this.client.lastName || this.client.lastName.trim() === '') {
+
+      if (!this.client.lastName || this.client.lastName.trim() === "") {
         this.validationErrors.lastName = true;
         hasErrors = true;
       }
-      
+
       // Validate phone number
-      const phone = this.client.phone.replace(/\D/g, ''); // Remove all non-digits
-      if (!this.client.phone || this.client.phone.trim() === '' || phone.length !== 10) {
+      const phone = this.client.phone.replace(/\D/g, ""); // Remove all non-digits
+      if (
+        !this.client.phone ||
+        this.client.phone.trim() === "" ||
+        phone.length !== 10
+      ) {
         this.validationErrors.phone = true;
         hasErrors = true;
       } else {
         // Check if it's a valid Canadian area code (starts with 2-9, not 0 or 1)
         const areaCode = phone.substring(0, 3);
-        if (areaCode.startsWith('0') || areaCode.startsWith('1')) {
+        if (areaCode.startsWith("0") || areaCode.startsWith("1")) {
           this.validationErrors.phone = true;
           hasErrors = true;
         }
       }
-      
-      if (!this.client.address || this.client.address.trim() === '') {
+
+      if (!this.client.address || this.client.address.trim() === "") {
         this.validationErrors.address = true;
         hasErrors = true;
       }
-      
+
       // Validate that a location was selected from Mapbox suggestions
       if (!this.client.location || !this.client.location.coordinates) {
         this.validationErrors.addressLocation = true;
         hasErrors = true;
       }
-      
-      if (!this.client.city || this.client.city.trim() === '') {
+
+      if (!this.client.city || this.client.city.trim() === "") {
         this.validationErrors.city = true;
         hasErrors = true;
       }
-      
-      if (!this.client.postalCode || this.client.postalCode.trim() === '') {
+
+      if (!this.client.postalCode || this.client.postalCode.trim() === "") {
         this.validationErrors.postalCode = true;
         hasErrors = true;
       }
-      
-      if (!this.client.country || this.client.country.trim() === '') {
+
+      if (!this.client.country || this.client.country.trim() === "") {
         this.validationErrors.country = true;
         hasErrors = true;
       }
-      
-      if (!this.client.province || this.client.province.trim() === '') {
+
+      if (!this.client.province || this.client.province.trim() === "") {
         this.validationErrors.province = true;
         hasErrors = true;
       }
@@ -666,20 +835,27 @@ export default {
           this.validationErrors.products = true;
           hasErrors = true;
         }
-        if (!entry.package || (Array.isArray(entry.package) && entry.package.length === 0)) {
+        if (
+          !entry.package ||
+          (Array.isArray(entry.package) && entry.package.length === 0)
+        ) {
           this.validationErrors.packages = true;
           hasErrors = true;
         }
       }
 
-      if (this.gAddressPostalCode && this.gAddressPostalCode !== this.client.postalCode) {
-        this.$root.Notification.error("Please enter correct postal code according to the address.");
-        return
+      if (
+        this.gAddressPostalCode &&
+        this.gAddressPostalCode !== this.client.postalCode
+      ) {
+        this.$root.Notification.error(
+          "Please enter correct postal code according to the address."
+        );
+        return;
       }
-      
+
       // Prevent form submission if there are validation errors
       if (hasErrors) {
-        this.$root.Notification.error("Please fix all validation errors before submitting the form.");
         return;
       }
       this.loading = true;
@@ -687,7 +863,7 @@ export default {
         product: this.selectedProduct,
         package: this.selectedPackage,
         clientDocument: this.client,
-        payingCollection: this.payingCollection
+        payingCollection: this.payingCollection,
       };
       if (this.driver) body.driver = this.driver;
       if (this.clientId) body.client = this.clientId;
@@ -727,7 +903,7 @@ export default {
           url: `/api/v1/order/client-search`,
           method: "post",
           data: {
-            fullName: searchTerm
+            fullName: searchTerm,
           },
         });
 
@@ -757,7 +933,7 @@ export default {
         city: client.city || this.client.city,
         province: client.province || this.client.province,
         country: client.country || this.client.country,
-        postalCode: client.postalCode || this.client.postalCode
+        postalCode: client.postalCode || this.client.postalCode,
       };
 
       // Hide dropdown after small delay
@@ -765,7 +941,6 @@ export default {
         this.clientSuggestions = [];
         this.showClientSuggestions = false;
       }, 200);
-
     },
     hideSuggestionsWithDelay() {
       setTimeout(() => {
@@ -773,8 +948,8 @@ export default {
       }, 200);
     },
     formatPhoneNumber(event) {
-      let input = event.target.value.replace(/\D/g, ''); // Remove non-digits
-      let output = '';
+      let input = event.target.value.replace(/\D/g, ""); // Remove non-digits
+      let output = "";
 
       // Limit to 10 digits for Canadian phone numbers
       if (input.length > 10) {
@@ -783,32 +958,38 @@ export default {
 
       if (input.length > 0) {
         if (input.length <= 3) {
-          output = '(' + input;
+          output = "(" + input;
         } else if (input.length <= 6) {
-          output = '(' + input.substring(0, 3) + ')\n' + input.substring(3);
+          output = "(" + input.substring(0, 3) + ")\n" + input.substring(3);
         } else {
-          output = '(' + input.substring(0, 3) + ')\n' + input.substring(3, 6) + '-' + input.substring(6);
+          output =
+            "(" +
+            input.substring(0, 3) +
+            ")\n" +
+            input.substring(3, 6) +
+            "-" +
+            input.substring(6);
         }
       }
-      
+
       this.client.phone = output;
     },
     validatePhoneNumber() {
-      const phone = this.client.phone.replace(/\D/g, ''); // Remove all non-digits
-      
+      const phone = this.client.phone.replace(/\D/g, ""); // Remove all non-digits
+
       // Canadian phone number validation: exactly 10 digits
       if (phone.length !== 10) {
         this.validationErrors.phone = true;
         return;
       }
-      
+
       // Check if it's a valid Canadian area code (starts with 2-9, not 0 or 1)
       const areaCode = phone.substring(0, 3);
-      if (areaCode.startsWith('0') || areaCode.startsWith('1')) {
+      if (areaCode.startsWith("0") || areaCode.startsWith("1")) {
         this.validationErrors.phone = true;
         return;
       }
-      
+
       this.validationErrors.phone = false;
     },
     findUnpaidCollection() {
@@ -825,7 +1006,7 @@ export default {
         .then((response) => {
           this.loading = false;
           if (response.data.status) {
-            this.unpaidCollection = response.data.data.totalUnpaidCollection
+            this.unpaidCollection = response.data.data.totalUnpaidCollection;
             this.client.fullName = response.data.data.fullName;
             this.client.lastName = response.data.data.lastName;
             this.client.phone = response.data.data.phone;
@@ -840,15 +1021,15 @@ export default {
         });
     },
     formatPhoneNumber(event) {
-      let input = event.target.value.replace(/\D/g, ''); // Remove non-digits
-      let output = '';
+      let input = event.target.value.replace(/\D/g, ""); // Remove non-digits
+      let output = "";
 
       if (input.length > 0) {
-        output = '(';
+        output = "(";
         output += input.substring(0, 3);
-        output += ') ';
+        output += ") ";
         output += input.substring(3, 6);
-        output += '-';
+        output += "-";
         output += input.substring(6, 10);
       }
       this.$nextTick(() => {
@@ -856,14 +1037,14 @@ export default {
       });
     },
     validatePhoneNumber() {
-      const phone = this.client.phone.replace(/\D/g, ''); // Remove all non-digits
+      const phone = this.client.phone.replace(/\D/g, ""); // Remove all non-digits
       const regex = /^(\+?1[\s.-]?)?\(?(\d{3})\)?[\s.-]?(\d{3})[\s.-]?(\d{4})$/;
       if (!regex.test(phone)) {
         this.validationErrors.phone = true;
       } else {
         this.validationErrors.phone = false;
       }
-    }
+    },
   },
 };
 </script>
