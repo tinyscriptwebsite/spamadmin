@@ -81,11 +81,13 @@
         </div>
         <div class="col-md-6">
           <div class="form-group">
-            <label class="fw-medium opacity-50 mb-1" for="">Driver Name</label>
+            <label class="fw-medium opacity-50 mb-1" for="fullName">Driver Name</label>
             <input
               required
               v-model="body.fullName"
               type="text"
+              id="fullName"
+              name="fullName"
               class="form-control shadow-none"
               placeholder="Enter full name"
             />
@@ -93,11 +95,13 @@
         </div>
         <div class="col-md-6">
           <div class="form-group">
-            <label class="fw-medium opacity-50 mb-1" for="">Phone Number</label>
+            <label class="fw-medium opacity-50 mb-1" for="phone">Phone Number</label>
             <input
               v-model="body.phone"
               required
               type="text"
+              id="phone"
+              name="phone"
               class="form-control shadow-none"
               placeholder="Enter your number"
               inputmode="numeric"
@@ -106,13 +110,15 @@
         </div>
         <div class="col-md-6">
           <div class="form-group">
-            <label class="fw-medium opacity-50 mb-1" for=""
+            <label class="fw-medium opacity-50 mb-1" for="email"
               >Email Address</label
             >
             <input
               type="email"
               required
               v-model="body.email"
+              id="email"
+              name="email"
               class="form-control shadow-none"
               placeholder="Enter your email address"
               inputmode="email"
@@ -121,10 +127,12 @@
         </div>
         <div class="col-md-6">
           <div class="form-group">
-            <label class="fw-medium opacity-50 mb-1" for="">Salary</label>
+            <label class="fw-medium opacity-50 mb-1" for="salary">Salary</label>
             <input
               type="number"
               v-model="body.salary"
+              id="salary"
+              name="salary"
               class="form-control shadow-none"
               placeholder="Enter Salary"
               inputmode="numeric"
@@ -133,7 +141,7 @@
         </div>
         <div class="col-md-6">
           <div class="form-group">
-            <label class="fw-medium opacity-50 mb-1" for="">Home Address</label>
+            <label class="fw-medium opacity-50 mb-1" for="address">Home Address</label>
             <auto-complete-google
               id="address"
               placeholder="Enter your address"
@@ -149,10 +157,12 @@
         </div>
         <div class="col-md-6">
           <div class="form-group">
-            <label class="fw-medium opacity-50 mb-1" for="">City</label>
+            <label class="fw-medium opacity-50 mb-1" for="city">City</label>
             <input
               v-model="body.city"
               type="text"
+              id="city"
+              name="city"
               class="form-control shadow-none"
               placeholder="Enter your city name"
             />
@@ -160,7 +170,7 @@
         </div>
         <div class="col-md-6">
           <div class="form-group">
-            <label class="fw-medium opacity-50 mb-1" for="">Postal Code</label>
+            <label class="fw-medium opacity-50 mb-1" for="postalCode">Postal Code</label>
             <!-- <input
                 v-model="body.postalCode"
                 type="text"
@@ -181,7 +191,7 @@
         </div>
         <div class="col-md-6">
           <div class="form-group">
-            <label class="fw-medium opacity-50 mb-1" for="">Country</label>
+            <label class="fw-medium opacity-50 mb-1" for="countries">Country</label>
             <select
               v-model="body.country"
               class="form-control select-control-1 shadow-none"
@@ -201,7 +211,7 @@
         </div>
         <div class="col-md-6">
           <div class="form-group">
-            <label class="fw-medium opacity-50 mb-1" for="">Province</label>
+            <label class="fw-medium opacity-50 mb-1" for="province1">Province</label>
             <select
               v-model="body.province"
               class="form-control select-control-1 shadow-none"
@@ -262,7 +272,7 @@
       <div class="row">
         <div class="col-md-12">
           <div class="form-group">
-            <label class="fw-medium opacity-50 mb-1" for=""
+            <label class="fw-medium opacity-50 mb-1" for="working-days"
               >Select Working Days</label
             >
             <div class="row g-3">
@@ -376,662 +386,268 @@
         </div>
         <div v-if="sunday" class="col-md-6 py-0 my-0">
           <div class="form-group">
-            <label class="fw-medium opacity-50"
+            <label class="fw-medium opacity-50" for="sunday-start"
               >Working Hours (Sunday) Start</label
             >
-            <v-menu
-              ref="sundayMenuStart"
-              :close-on-content-click="false"
-              :nudge-right="40"
-              :return-value.sync="sundayPayload.start"
-              transition="scale-transition"
-              offset-y
-              max-width="290px"
-              min-width="290px"
-            >
-              <template v-slot:activator="{ on, attrs }">
-                <v-text-field
+            <input
                   v-model="sundayPayload.start"
-                  label=""
-                  outlined
-                  class="rounded-lg mt-2"
-                  dense
-                  placeholder="Please select"
-                  persistent-placeholder
-                  readonly
-                  v-bind="attrs"
-                  v-on="on"
-                  :error="isTimeFieldError('Sunday', 'start')"
-                  :error-messages="
-                    isTimeFieldError('Sunday', 'start')
-                      ? 'Invalid time format (must be 00:00 to 23:59)'
-                      : ''
-                  "
+              type="time"
+              id="sunday-start"
+              name="sunday-start"
+              class="form-control mt-2"
+              placeholder="Select time"
+              step="60"
+              min="00:00"
+              max="23:59"
+              required
                   @input="validateTime(sundayPayload.start, 'Sunday', 'start')"
-                ></v-text-field>
-              </template>
-              <v-time-picker
-                v-model="sundayPayload.start"
-                full-width
-                format="24hr"
-                @click:minute="$refs.sundayMenuStart.save(sundayPayload.start)"
-                @click:hour="$refs.sundayMenuStart.save(sundayPayload.start)"
-              ></v-time-picker>
-            </v-menu>
+            />
           </div>
         </div>
         <div v-if="sunday" class="col-md-6 py-0 my-0">
           <div class="form-group">
-            <label class="fw-medium opacity-50 mb-1" for="">End</label>
-            <v-menu
-              ref="sundayMenuEnd"
-              :close-on-content-click="false"
-              :nudge-right="40"
-              :return-value.sync="sundayPayload.end"
-              transition="scale-transition"
-              offset-y
-              max-width="290px"
-              min-width="290px"
-            >
-              <template v-slot:activator="{ on, attrs }">
-                <v-text-field
+            <label class="fw-medium opacity-50 mb-1" for="sunday-end">End</label>
+            <input
                   v-model="sundayPayload.end"
-                  label=""
-                  outlined
-                  class="rounded-lg mt-2"
-                  dense
-                  readonly
-                  placeholder="Please select"
-                  persistent-placeholder
-                  v-bind="attrs"
-                  v-on="on"
-                  :error="isTimeFieldError('Sunday', 'end')"
-                  :error-messages="
-                    isTimeFieldError('Sunday', 'end')
-                      ? 'End time must be after start time (cross-midnight not allowed)'
-                      : ''
-                  "
+              type="time"
+              id="sunday-end"
+              name="sunday-end"
+              class="form-control mt-2"
+              placeholder="Select time"
+              step="60"
+              min="00:00"
+              max="23:59"
+              required
                   @input="validateTime(sundayPayload.end, 'Sunday', 'end')"
-                ></v-text-field>
-              </template>
-              <v-time-picker
-                v-model="sundayPayload.end"
-                full-width
-                format="24hr"
-                @click:minute="$refs.sundayMenuEnd.save(sundayPayload.end)"
-                @click:hour="$refs.sundayMenuEnd.save(sundayPayload.end)"
-              ></v-time-picker>
-            </v-menu>
+            />
           </div>
         </div>
         <div v-if="thursday" class="col-md-6 py-0 my-0">
           <div class="form-group">
-            <label class="fw-medium opacity-50 mb-1" for=""
+            <label class="fw-medium opacity-50 mb-1" for="thursday-start"
               >Working Hours (Thursday) Start</label
             >
-            <v-menu
-              ref="thursdayMenuStart"
-              :close-on-content-click="false"
-              :nudge-right="40"
-              :return-value.sync="thursdayPayload.start"
-              transition="scale-transition"
-              offset-y
-              max-width="290px"
-              min-width="290px"
-            >
-              <template v-slot:activator="{ on, attrs }">
-                <v-text-field
+            <input
                   v-model="thursdayPayload.start"
-                  label=""
-                  outlined
-                  class="rounded-lg mt-2"
-                  dense
-                  placeholder="Please select"
-                  persistent-placeholder
-                  readonly
-                  v-bind="attrs"
-                  v-on="on"
-                  :error="isTimeFieldError('Thursday', 'start')"
-                  :error-messages="
-                    isTimeFieldError('Thursday', 'start')
-                      ? 'Invalid time format (must be 00:00 to 23:59)'
-                      : ''
-                  "
-                  @input="
-                    validateTime(thursdayPayload.start, 'Thursday', 'start')
-                  "
-                ></v-text-field>
-              </template>
-              <v-time-picker
-                v-model="thursdayPayload.start"
-                full-width
-                format="24hr"
-                @click:minute="
-                  $refs.thursdayMenuStart.save(thursdayPayload.start)
-                "
-                @click:hour="
-                  $refs.thursdayMenuStart.save(thursdayPayload.start)
-                "
-              ></v-time-picker>
-            </v-menu>
+              type="time"
+              id="thursday-start"
+              name="thursday-start"
+              class="form-control mt-2"
+              placeholder="Select time"
+              step="60"
+              min="00:00"
+              max="23:59"
+              required
+              @input="validateTime(thursdayPayload.start, 'Thursday', 'start')"
+            />
           </div>
         </div>
         <div v-if="thursday" class="col-md-6 py-0 my-0">
           <div class="form-group">
-            <label class="fw-medium opacity-50 mb-1" for="">End</label>
-            <v-menu
-              ref="thursdayMenuEnd"
-              :close-on-content-click="false"
-              :nudge-right="40"
-              :return-value.sync="thursdayPayload.end"
-              transition="scale-transition"
-              offset-y
-              max-width="290px"
-              min-width="290px"
-            >
-              <template v-slot:activator="{ on, attrs }">
-                <v-text-field
+            <label class="fw-medium opacity-50 mb-1" for="thursday-end">End</label>
+            <input
                   v-model="thursdayPayload.end"
-                  label=""
-                  outlined
-                  class="rounded-lg mt-2"
-                  dense
-                  readonly
-                  placeholder="Please select"
-                  persistent-placeholder
-                  v-bind="attrs"
-                  v-on="on"
-                  :error="isTimeFieldError('Thursday', 'end')"
-                  :error-messages="
-                    isTimeFieldError('Thursday', 'end')
-                      ? 'End time must be after start time (cross-midnight not allowed)'
-                      : ''
-                  "
+              type="time"
+              id="thursday-end"
+              name="thursday-end"
+              class="form-control mt-2"
+              placeholder="Select time"
+              step="60"
+              min="00:00"
+              max="23:59"
+              required
                   @input="validateTime(thursdayPayload.end, 'Thursday', 'end')"
-                ></v-text-field>
-              </template>
-              <v-time-picker
-                v-model="thursdayPayload.end"
-                full-width
-                format="24hr"
-                @click:minute="$refs.thursdayMenuEnd.save(thursdayPayload.end)"
-                @click:hour="$refs.thursdayMenuEnd.save(thursdayPayload.end)"
-              ></v-time-picker>
-            </v-menu>
+            />
           </div>
         </div>
         <div v-if="friday" class="col-md-6 py-0 my-0">
           <div class="form-group">
-            <label class="fw-medium opacity-50 mb-1" for=""
+            <label class="fw-medium opacity-50 mb-1" for="friday-start"
               >Working Hours (Friday) Start</label
             >
-            <v-menu
-              ref="fridayMenuStart"
-              :close-on-content-click="false"
-              :nudge-right="40"
-              :return-value.sync="fridayPayload.start"
-              transition="scale-transition"
-              offset-y
-              max-width="290px"
-              min-width="290px"
-            >
-              <template v-slot:activator="{ on, attrs }">
-                <v-text-field
+            <input
                   v-model="fridayPayload.start"
-                  label=""
-                  outlined
-                  class="rounded-lg mt-2"
-                  dense
-                  placeholder="Please select"
-                  persistent-placeholder
-                  readonly
-                  v-bind="attrs"
-                  v-on="on"
-                  :error="isTimeFieldError('Friday', 'start')"
-                  :error-messages="
-                    isTimeFieldError('Friday', 'start')
-                      ? 'Invalid time format (must be 00:00 to 23:59)'
-                      : ''
-                  "
+              type="time"
+              id="friday-start"
+              name="friday-start"
+              class="form-control mt-2"
+              placeholder="Select time"
+              step="60"
+              min="00:00"
+              max="23:59"
+              required
                   @input="validateTime(fridayPayload.start, 'Friday', 'start')"
-                ></v-text-field>
-              </template>
-              <v-time-picker
-                v-model="fridayPayload.start"
-                full-width
-                format="24hr"
-                @click:minute="$refs.fridayMenuStart.save(fridayPayload.start)"
-                @click:hour="$refs.fridayMenuStart.save(fridayPayload.start)"
-              ></v-time-picker>
-            </v-menu>
+            />
           </div>
         </div>
         <div v-if="friday" class="col-md-6 py-0 my-0">
           <div class="form-group">
-            <label class="fw-medium opacity-50 mb-1" for="">End</label>
-            <v-menu
-              ref="fridayMenuEnd"
-              :close-on-content-click="false"
-              :nudge-right="40"
-              :return-value.sync="fridayPayload.end"
-              transition="scale-transition"
-              offset-y
-              max-width="290px"
-              min-width="290px"
-            >
-              <template v-slot:activator="{ on, attrs }">
-                <v-text-field
+            <label class="fw-medium opacity-50 mb-1" for="friday-end">End</label>
+            <input
                   v-model="fridayPayload.end"
-                  label=""
-                  outlined
-                  class="rounded-lg mt-2"
-                  dense
-                  readonly
-                  placeholder="Please select"
-                  persistent-placeholder
-                  v-bind="attrs"
-                  v-on="on"
-                  :error="isTimeFieldError('Friday', 'end')"
-                  :error-messages="
-                    isTimeFieldError('Friday', 'end')
-                      ? 'End time must be after start time (cross-midnight not allowed)'
-                      : ''
-                  "
+              type="time"
+              id="friday-end"
+              name="friday-end"
+              class="form-control mt-2"
+              placeholder="Select time"
+              step="60"
+              min="00:00"
+              max="23:59"
+              required
                   @input="validateTime(fridayPayload.end, 'Friday', 'end')"
-                ></v-text-field>
-              </template>
-              <v-time-picker
-                v-model="fridayPayload.end"
-                full-width
-                format="24hr"
-                @click:minute="$refs.fridayMenuEnd.save(fridayPayload.end)"
-                @click:hour="$refs.fridayMenuEnd.save(fridayPayload.end)"
-              ></v-time-picker>
-            </v-menu>
+            />
           </div>
         </div>
         <div v-if="monday" class="col-md-6 py-0 my-0">
           <div class="form-group">
-            <label class="fw-medium opacity-50 mb-1" for=""
+            <label class="fw-medium opacity-50 mb-1" for="monday-start"
               >Working Hours (Monday) Start</label
             >
-            <v-menu
-              ref="mondayMenuStart"
-              :close-on-content-click="false"
-              :nudge-right="40"
-              :return-value.sync="mondayPayload.start"
-              transition="scale-transition"
-              offset-y
-              max-width="290px"
-              min-width="290px"
-            >
-              <template v-slot:activator="{ on, attrs }">
-                <v-text-field
+            <input
                   v-model="mondayPayload.start"
-                  label=""
-                  outlined
-                  class="rounded-lg mt-2"
-                  dense
-                  placeholder="Please select"
-                  persistent-placeholder
-                  readonly
-                  v-bind="attrs"
-                  v-on="on"
-                  :error="isTimeFieldError('Monday', 'start')"
-                  :error-messages="
-                    isTimeFieldError('Monday', 'start')
-                      ? 'Invalid time format (must be 00:00 to 23:59)'
-                      : ''
-                  "
+              type="time"
+              id="monday-start"
+              name="monday-start"
+              class="form-control mt-2"
+              placeholder="Select time"
+              step="60"
+              min="00:00"
+              max="23:59"
+              required
                   @input="validateTime(mondayPayload.start, 'Monday', 'start')"
-                ></v-text-field>
-              </template>
-              <v-time-picker
-                v-model="mondayPayload.start"
-                full-width
-                format="24hr"
-                @click:minute="$refs.mondayMenuStart.save(mondayPayload.start)"
-                @click:hour="$refs.mondayMenuStart.save(mondayPayload.start)"
-              ></v-time-picker>
-            </v-menu>
+            />
           </div>
         </div>
         <div v-if="monday" class="col-md-6 py-0 my-0">
           <div class="form-group">
-            <label class="fw-medium opacity-50 mb-1" for="">End</label>
-            <v-menu
-              ref="mondayMenuEnd"
-              :close-on-content-click="false"
-              :nudge-right="40"
-              :return-value.sync="mondayPayload.end"
-              transition="scale-transition"
-              offset-y
-              max-width="290px"
-              min-width="290px"
-            >
-              <template v-slot:activator="{ on, attrs }">
-                <v-text-field
+            <label class="fw-medium opacity-50 mb-1" for="monday-end">End</label>
+            <input
                   v-model="mondayPayload.end"
-                  label=""
-                  outlined
-                  class="rounded-lg mt-2"
-                  dense
-                  readonly
-                  placeholder="Please select"
-                  persistent-placeholder
-                  v-bind="attrs"
-                  v-on="on"
-                  :error="isTimeFieldError('Monday', 'end')"
-                  :error-messages="
-                    isTimeFieldError('Monday', 'end')
-                      ? 'End time must be after start time (cross-midnight not allowed)'
-                      : ''
-                  "
+              type="time"
+              id="monday-end"
+              name="monday-end"
+              class="form-control mt-2"
+              placeholder="Select time"
+              step="60"
+              min="00:00"
+              max="23:59"
+              required
                   @input="validateTime(mondayPayload.end, 'Monday', 'end')"
-                ></v-text-field>
-              </template>
-              <v-time-picker
-                v-model="mondayPayload.end"
-                full-width
-                format="24hr"
-                @click:minute="$refs.mondayMenuEnd.save(mondayPayload.end)"
-                @click:hour="$refs.mondayMenuEnd.save(mondayPayload.end)"
-              ></v-time-picker>
-            </v-menu>
+            />
           </div>
         </div>
         <div v-if="tuesday" class="col-md-6 py-0 my-0">
           <div class="form-group">
-            <label class="fw-medium opacity-50 mb-1" for=""
+            <label class="fw-medium opacity-50 mb-1" for="tuesday-start"
               >Working Hours (Tuesday) Start</label
             >
-            <v-menu
-              ref="tuesdayMenuStart"
-              :close-on-content-click="false"
-              :nudge-right="40"
-              :return-value.sync="tuesdayPayload.start"
-              transition="scale-transition"
-              offset-y
-              max-width="290px"
-              min-width="290px"
-            >
-              <template v-slot:activator="{ on, attrs }">
-                <v-text-field
+            <input
                   v-model="tuesdayPayload.start"
-                  label=""
-                  outlined
-                  class="rounded-lg mt-2"
-                  dense
-                  placeholder="Please select"
-                  persistent-placeholder
-                  readonly
-                  v-bind="attrs"
-                  v-on="on"
-                  :error="isTimeFieldError('Tuesday', 'start')"
-                  :error-messages="
-                    isTimeFieldError('Tuesday', 'start')
-                      ? 'Invalid time format (must be 00:00 to 23:59)'
-                      : ''
-                  "
-                  @input="
-                    validateTime(tuesdayPayload.start, 'Tuesday', 'start')
-                  "
-                ></v-text-field>
-              </template>
-              <v-time-picker
-                v-model="tuesdayPayload.start"
-                full-width
-                format="24hr"
-                @click:minute="
-                  $refs.tuesdayMenuStart.save(tuesdayPayload.start)
-                "
-                @click:hour="
-                  $refs.tuesdayMenuStart.save(tuesdayPayload.start)
-                "
-              ></v-time-picker>
-            </v-menu>
+              type="time"
+              id="tuesday-start"
+              name="tuesday-start"
+              class="form-control mt-2"
+              placeholder="Select time"
+              step="60"
+              min="00:00"
+              max="23:59"
+              required
+              @input="validateTime(tuesdayPayload.start, 'Tuesday', 'start')"
+            />
           </div>
         </div>
         <div v-if="tuesday" class="col-md-6 py-0 my-0">
           <div class="form-group">
-            <label class="fw-medium opacity-50 mb-1" for="">End</label>
-            <v-menu
-              ref="tuesdayMenuEnd"
-              :close-on-content-click="false"
-              :nudge-right="40"
-              :return-value.sync="tuesdayPayload.end"
-              transition="scale-transition"
-              offset-y
-              max-width="290px"
-              min-width="290px"
-            >
-              <template v-slot:activator="{ on, attrs }">
-                <v-text-field
+            <label class="fw-medium opacity-50 mb-1" for="tuesday-end">End</label>
+            <input
                   v-model="tuesdayPayload.end"
-                  label=""
-                  outlined
-                  class="rounded-lg mt-2"
-                  dense
-                  readonly
-                  placeholder="Please select"
-                  persistent-placeholder
-                  v-bind="attrs"
-                  v-on="on"
-                  :error="isTimeFieldError('Tuesday', 'end')"
-                  :error-messages="
-                    isTimeFieldError('Tuesday', 'end')
-                      ? 'End time must be after start time (cross-midnight not allowed)'
-                      : ''
-                  "
+              type="time"
+              id="tuesday-end"
+              name="tuesday-end"
+              class="form-control mt-2"
+              placeholder="Select time"
+              step="60"
+              min="00:00"
+              max="23:59"
+              required
                   @input="validateTime(tuesdayPayload.end, 'Tuesday', 'end')"
-                ></v-text-field>
-              </template>
-              <v-time-picker
-                v-model="tuesdayPayload.end"
-                full-width
-                format="24hr"
-                @click:minute="$refs.tuesdayMenuEnd.save(tuesdayPayload.end)"
-                @click:hour="$refs.tuesdayMenuEnd.save(tuesdayPayload.end)"
-              ></v-time-picker>
-            </v-menu>
+            />
           </div>
         </div>
         <div v-if="wednesday" class="col-md-6 py-0 my-0">
           <div class="form-group">
-            <label class="fw-medium opacity-50 mb-1" for=""
+            <label class="fw-medium opacity-50 mb-1" for="wednesday-start"
               >Working Hours (Wednesday) Start</label
             >
-            <v-menu
-              ref="wednesdayMenuStart"
-              :close-on-content-click="false"
-              :nudge-right="40"
-              :return-value.sync="wednesdayPayload.start"
-              transition="scale-transition"
-              offset-y
-              max-width="290px"
-              min-width="290px"
-            >
-              <template v-slot:activator="{ on, attrs }">
-                <v-text-field
+            <input
                   v-model="wednesdayPayload.start"
-                  label=""
-                  outlined
-                  class="rounded-lg mt-2"
-                  dense
-                  placeholder="Please select"
-                  persistent-placeholder
-                  readonly
-                  v-bind="attrs"
-                  v-on="on"
-                  :error="isTimeFieldError('Wednesday', 'start')"
-                  :error-messages="
-                    isTimeFieldError('Wednesday', 'start')
-                      ? 'Invalid time format (must be 00:00 to 23:59)'
-                      : ''
-                  "
-                  @input="
-                    validateTime(wednesdayPayload.start, 'Wednesday', 'start')
-                  "
-                ></v-text-field>
-              </template>
-              <v-time-picker
-                v-model="wednesdayPayload.start"
-                full-width
-                format="24hr"
-                @click:minute="
-                  $refs.wednesdayMenuStart.save(wednesdayPayload.start)
-                "
-                @click:hour="
-                  $refs.wednesdayMenuStart.save(wednesdayPayload.start)
-                "
-              ></v-time-picker>
-            </v-menu>
+              type="time"
+              id="wednesday-start"
+              name="wednesday-start"
+              class="form-control mt-2"
+              placeholder="Select time"
+              step="60"
+              min="00:00"
+              max="23:59"
+              required
+              @input="validateTime(wednesdayPayload.start, 'Wednesday', 'start')"
+            />
           </div>
         </div>
         <div v-if="wednesday" class="col-md-6 py-0 my-0">
           <div class="form-group">
-            <label class="fw-medium opacity-50 mb-1" for="">End</label>
-            <v-menu
-              ref="wednesdayMenuEnd"
-              :close-on-content-click="false"
-              :nudge-right="40"
-              :return-value.sync="wednesdayPayload.end"
-              transition="scale-transition"
-              offset-y
-              max-width="290px"
-              min-width="290px"
-            >
-              <template v-slot:activator="{ on, attrs }">
-                <v-text-field
+            <label class="fw-medium opacity-50 mb-1" for="wednesday-end">End</label>
+            <input
                   v-model="wednesdayPayload.end"
-                  label=""
-                  outlined
-                  class="rounded-lg mt-2"
-                  dense
-                  readonly
-                  :error="isTimeFieldError('Wednesday', 'end')"
-                  :error-messages="
-                    isTimeFieldError('Wednesday', 'end')
-                      ? 'End time must be after start time (cross-midnight not allowed)'
-                      : ''
-                  "
-                  @input="
-                    validateTime(wednesdayPayload.end, 'Wednesday', 'end')
-                  "
-                  placeholder="Please select"
-                  persistent-placeholder
-                  v-bind="attrs"
-                  v-on="on"
-                ></v-text-field>
-              </template>
-              <v-time-picker
-                v-model="wednesdayPayload.end"
-                full-width
-                format="24hr"
-                @click:minute="
-                  $refs.wednesdayMenuEnd.save(wednesdayPayload.end)
-                "
-                @click:hour="
-                  $refs.wednesdayMenuEnd.save(wednesdayPayload.end)
-                "
-              ></v-time-picker>
-            </v-menu>
+              type="time"
+              id="wednesday-end"
+              name="wednesday-end"
+              class="form-control mt-2"
+              placeholder="Select time"
+              step="60"
+              min="00:00"
+              max="23:59"
+              required
+              @input="validateTime(wednesdayPayload.end, 'Wednesday', 'end')"
+            />
           </div>
         </div>
         <div v-if="saturday" class="col-md-6 py-0 my-0">
           <div class="form-group">
-            <label class="fw-medium opacity-50 mb-1" for=""
+            <label class="fw-medium opacity-50 mb-1" for="saturday-start"
               >Working Hours (Saturday) Start</label
             >
-            <v-menu
-              ref="saturdayMenuStart"
-              :close-on-content-click="false"
-              :nudge-right="40"
-              :return-value.sync="saturdayPayload.start"
-              transition="scale-transition"
-              offset-y
-              max-width="290px"
-              min-width="290px"
-            >
-              <template v-slot:activator="{ on, attrs }">
-                <v-text-field
+            <input
                   v-model="saturdayPayload.start"
-                  label=""
-                  outlined
-                  class="rounded-lg mt-2"
-                  dense
-                  placeholder="Please select"
-                  persistent-placeholder
-                  readonly
-                  v-bind="attrs"
-                  v-on="on"
-                  :error="isTimeFieldError('Saturday', 'start')"
-                  :error-messages="
-                    isTimeFieldError('Saturday', 'start')
-                      ? 'Invalid time format (must be 00:00 to 23:59)'
-                      : ''
-                  "
-                  @input="
-                    validateTime(saturdayPayload.start, 'Saturday', 'start')
-                  "
-                ></v-text-field>
-              </template>
-              <v-time-picker
-                v-model="saturdayPayload.start"
-                full-width
-                format="24hr"
-                @click:minute="
-                  $refs.saturdayMenuStart.save(saturdayPayload.start)
-                "
-                @click:hour="
-                  $refs.saturdayMenuStart.save(saturdayPayload.start)
-                "
-              ></v-time-picker>
-            </v-menu>
+              type="time"
+              id="saturday-start"
+              name="saturday-start"
+              class="form-control mt-2"
+              placeholder="Select time"
+              step="60"
+              min="00:00"
+              max="23:59"
+              required
+              @input="validateTime(saturdayPayload.start, 'Saturday', 'start')"
+            />
           </div>
         </div>
         <div v-if="saturday" class="col-md-6 py-0 my-0">
           <div class="form-group">
-            <label class="fw-medium opacity-50 mb-1" for="">End</label>
-            <v-menu
-              ref="saturdayMenuEnd"
-              :close-on-content-click="false"
-              :nudge-right="40"
-              :return-value.sync="saturdayPayload.end"
-              transition="scale-transition"
-              offset-y
-              max-width="290px"
-              min-width="290px"
-            >
-              <template v-slot:activator="{ on, attrs }">
-                <v-text-field
+            <label class="fw-medium opacity-50 mb-1" for="saturday-end">End</label>
+            <input
                   v-model="saturdayPayload.end"
-                  label=""
-                  outlined
-                  class="rounded-lg mt-2"
-                  dense
-                  readonly
-                  placeholder="Please select"
-                  persistent-placeholder
-                  v-bind="attrs"
-                  v-on="on"
-                  :error="isTimeFieldError('Saturday', 'end')"
-                  :error-messages="
-                    isTimeFieldError('Saturday', 'end')
-                      ? 'End time must be after start time (cross-midnight not allowed)'
-                      : ''
-                  "
+              type="time"
+              id="saturday-end"
+              name="saturday-end"
+              class="form-control mt-2"
+              placeholder="Select time"
+              step="60"
+              min="00:00"
+              max="23:59"
+              required
                   @input="validateTime(saturdayPayload.end, 'Saturday', 'end')"
-                ></v-text-field>
-              </template>
-              <v-time-picker
-                v-model="saturdayPayload.end"
-                full-width
-                format="24hr"
-                @click:minute="$refs.saturdayMenuEnd.save(saturdayPayload.end)"
-                @click:hour="$refs.saturdayMenuEnd.save(saturdayPayload.end)"
-              ></v-time-picker>
-            </v-menu>
+            />
           </div>
         </div>
         <div class="col-md-12">
