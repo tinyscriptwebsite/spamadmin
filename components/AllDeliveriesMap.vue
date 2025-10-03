@@ -965,7 +965,7 @@ export default {
         const addWalkingPath = (from, to, prefix, aboveLayerId) => {
           const distance = this.calculateDistance(from, to);
 
-          if (distance > 10) {
+          if (distance > 5) {
             const sourceId = `${prefix}-walk-${item._id}`;
             const layerId = `${prefix}-walk-layer-${item._id}`;
 
