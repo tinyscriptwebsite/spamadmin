@@ -1,5 +1,5 @@
 <template v-slot:activator="{ on, attrs }">
-    <v-btn class="red white--text d-inline-block rounded-lg" depressed large v-bind="attrs" v-on="on" @click="doJob"
+    <v-btn class="red white--text d-inline-block rounded-lg" depressed large @click="doJob"
         :loading="loading" :disabled="loading">
         Notify Driver
     </v-btn>
