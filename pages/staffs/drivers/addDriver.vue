@@ -19,7 +19,9 @@
     <div class="row">
       <div class="col-md-6">
         <div class="form-group mb-3">
-          <label class="fw-medium opacity-50 mb-1" for="fullName">First Name</label>
+          <label class="fw-medium opacity-50 mb-1" for="fullName"
+            >First Name</label
+          >
           <input
             required
             v-model="body.fullName"
@@ -33,7 +35,9 @@
       </div>
       <div class="col-md-6">
         <div class="form-group mb-3">
-          <label class="fw-medium opacity-50 mb-1" for="lastName">Last Name</label>
+          <label class="fw-medium opacity-50 mb-1" for="lastName"
+            >Last Name</label
+          >
           <input
             required
             v-model="body.lastName"
@@ -47,7 +51,9 @@
       </div>
       <div class="col-md-6">
         <div class="form-group mb-3">
-          <label class="fw-medium opacity-50 mb-1" for="phone">Phone Number</label>
+          <label class="fw-medium opacity-50 mb-1" for="phone"
+            >Phone Number</label
+          >
           <input
             v-model="body.phone"
             required
@@ -62,7 +68,9 @@
       </div>
       <div class="col-md-6">
         <div class="form-group mb-3">
-          <label class="fw-medium opacity-50 mb-1" for="email">Email Address</label>
+          <label class="fw-medium opacity-50 mb-1" for="email"
+            >Email Address</label
+          >
           <input
             type="email"
             required
@@ -91,7 +99,9 @@
       </div>
       <div class="col-md-6">
         <div class="form-group mb-3">
-          <label class="fw-medium opacity-50 mb-1" for="address">Home Address</label>
+          <label class="fw-medium opacity-50 mb-1" for="address"
+            >Home Address</label
+          >
           <auto-complete-google
             id="address"
             placeholder="Enter your address"
@@ -119,7 +129,9 @@
       </div>
       <div class="col-md-6">
         <div class="form-group mb-3">
-          <label class="fw-medium opacity-50 mb-1" for="postalCode">Postal Code</label>
+          <label class="fw-medium opacity-50 mb-1" for="postalCode"
+            >Postal Code</label
+          >
           <input
             type="text"
             v-model="body.postalCode"
@@ -132,7 +144,9 @@
       </div>
       <div class="col-md-6">
         <div class="form-group mb-3">
-          <label class="fw-medium opacity-50 mb-1" for="countries">Country</label>
+          <label class="fw-medium opacity-50 mb-1" for="countries"
+            >Country</label
+          >
           <select
             v-model="body.country"
             class="form-control select-control-1 shadow-none"
@@ -152,7 +166,9 @@
       </div>
       <div class="col-md-6">
         <div class="form-group mb-3">
-          <label class="fw-medium opacity-50 mb-1" for="province1">Province</label>
+          <label class="fw-medium opacity-50 mb-1" for="province1"
+            >Province</label
+          >
           <select
             v-model="body.province"
             class="form-control select-control-1 shadow-none"
@@ -320,7 +336,7 @@
       <div v-if="sunday" class="col-md-6">
         <div class="form-group mb-3">
           <label class="fw-medium opacity-50 mb-1" for="sunday-start"
-            >Working Hours (Sunday) Start</label
+            >Working Hours (Sunday) Start ({{ timezoneAbbr }})</label
           >
           <input
             v-model="sundayPayload.start"
@@ -358,7 +374,7 @@
       <div v-if="thursday" class="col-md-6">
         <div class="form-group mb-3">
           <label class="fw-medium opacity-50 mb-1" for="thursday-start"
-            >Working Hours (Thursday) Start</label
+            >Working Hours (Thursday) Start ({{ timezoneAbbr }})</label
           >
           <input
             v-model="thursdayPayload.start"
@@ -377,7 +393,9 @@
       </div>
       <div v-if="thursday" class="col-md-6">
         <div class="form-group mb-3">
-          <label class="fw-medium opacity-50 mb-1" for="thursday-end">End</label>
+          <label class="fw-medium opacity-50 mb-1" for="thursday-end"
+            >End</label
+          >
           <input
             v-model="thursdayPayload.end"
             type="time"
@@ -396,7 +414,7 @@
       <div v-if="friday" class="col-md-6">
         <div class="form-group mb-3">
           <label class="fw-medium opacity-50 mb-1" for="friday-start"
-            >Working Hours (Friday) Start</label
+            >Working Hours (Friday) Start ({{ timezoneAbbr }})</label
           >
           <input
             v-model="fridayPayload.start"
@@ -434,7 +452,7 @@
       <div v-if="monday" class="col-md-6">
         <div class="form-group mb-3">
           <label class="fw-medium opacity-50 mb-1" for="monday-start"
-            >Working Hours (Monday) Start</label
+            >Working Hours (Monday) Start ({{ timezoneAbbr }})</label
           >
           <input
             v-model="mondayPayload.start"
@@ -472,7 +490,7 @@
       <div v-if="tuesday" class="col-md-6">
         <div class="form-group mb-3">
           <label class="fw-medium opacity-50 mb-1" for="tuesday-start"
-            >Working Hours (Tuesday) Start</label
+            >Working Hours (Tuesday) Start ({{ timezoneAbbr }})</label
           >
           <input
             v-model="tuesdayPayload.start"
@@ -510,7 +528,7 @@
       <div v-if="wednesday" class="col-md-6">
         <div class="form-group mb-3">
           <label class="fw-medium opacity-50 mb-1" for="wednesday-start"
-            >Working Hours (Wednesday) Start</label
+            >Working Hours (Wednesday) Start ({{ timezoneAbbr }})</label
           >
           <input
             v-model="wednesdayPayload.start"
@@ -529,7 +547,9 @@
       </div>
       <div v-if="wednesday" class="col-md-6">
         <div class="form-group mb-3">
-          <label class="fw-medium opacity-50 mb-1" for="wednesday-end">End</label>
+          <label class="fw-medium opacity-50 mb-1" for="wednesday-end"
+            >End</label
+          >
           <input
             v-model="wednesdayPayload.end"
             type="time"
@@ -548,7 +568,7 @@
       <div v-if="saturday" class="col-md-6">
         <div class="form-group mb-3">
           <label class="fw-medium opacity-50 mb-1" for="saturday-start"
-            >Working Hours (Saturday) Start</label
+            >Working Hours (Saturday) Start ({{ timezoneAbbr }})</label
           >
           <input
             v-model="saturdayPayload.start"
@@ -567,7 +587,9 @@
       </div>
       <div v-if="saturday" class="col-md-6">
         <div class="form-group mb-3">
-          <label class="fw-medium opacity-50 mb-1" for="saturday-end">End</label>
+          <label class="fw-medium opacity-50 mb-1" for="saturday-end"
+            >End</label
+          >
           <input
             v-model="saturdayPayload.end"
             type="time"
@@ -647,7 +669,7 @@ export default {
       isFetchingPostalData: false,
       postalCodeDebounce: null, // Add this line
       timeValidationErrors: {}, // Add validation errors tracking
-
+      timezoneAbbr: "",
       body: {
         fullName: "",
         lastName: "",
@@ -679,6 +701,19 @@ export default {
         this.timePickersReady = true;
       }, 100);
     });
+
+    const now = new Date();
+    // This gives full string with abbreviation (like "3:02 AM EDT")
+    const formatter = new Intl.DateTimeFormat([], {
+      hour: "2-digit",
+      minute: "2-digit",
+      timeZoneName: "short",
+    });
+    const parts = formatter.formatToParts(now);
+
+    // Extract the abbreviation part only
+    this.timezoneAbbr =
+      parts.find((p) => p.type === "timeZoneName")?.value || "";
   },
   beforeDestroy() {
     // Clean up error handler
@@ -858,14 +893,16 @@ export default {
       )?.code;
       console.log(this.body.country);
       console.log(this.proviances);
-      if(this.proviances && this.proviances.length === 0) {
+      if (this.proviances && this.proviances.length === 0) {
         this.proviances = orderProvinces.filter(
           (province) => province.country_code === this.body.country
         );
       }
       this.body.province = this.proviances.find((province) => {
         console.log(province);
-        return province.name === e.province || province.state_code === e.province;
+        return (
+          province.name === e.province || province.state_code === e.province
+        );
       })?.state_code;
       console.log(this.body.province);
     },

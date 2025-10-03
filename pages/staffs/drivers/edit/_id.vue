@@ -81,7 +81,9 @@
         </div>
         <div class="col-md-6">
           <div class="form-group">
-            <label class="fw-medium opacity-50 mb-1" for="fullName">Driver Name</label>
+            <label class="fw-medium opacity-50 mb-1" for="fullName"
+              >Driver Name</label
+            >
             <input
               required
               v-model="body.fullName"
@@ -95,7 +97,9 @@
         </div>
         <div class="col-md-6">
           <div class="form-group">
-            <label class="fw-medium opacity-50 mb-1" for="phone">Phone Number</label>
+            <label class="fw-medium opacity-50 mb-1" for="phone"
+              >Phone Number</label
+            >
             <input
               v-model="body.phone"
               required
@@ -141,7 +145,9 @@
         </div>
         <div class="col-md-6">
           <div class="form-group">
-            <label class="fw-medium opacity-50 mb-1" for="address">Home Address</label>
+            <label class="fw-medium opacity-50 mb-1" for="address"
+              >Home Address</label
+            >
             <auto-complete-google
               id="address"
               placeholder="Enter your address"
@@ -170,7 +176,9 @@
         </div>
         <div class="col-md-6">
           <div class="form-group">
-            <label class="fw-medium opacity-50 mb-1" for="postalCode">Postal Code</label>
+            <label class="fw-medium opacity-50 mb-1" for="postalCode"
+              >Postal Code</label
+            >
             <!-- <input
                 v-model="body.postalCode"
                 type="text"
@@ -191,7 +199,9 @@
         </div>
         <div class="col-md-6">
           <div class="form-group">
-            <label class="fw-medium opacity-50 mb-1" for="countries">Country</label>
+            <label class="fw-medium opacity-50 mb-1" for="countries"
+              >Country</label
+            >
             <select
               v-model="body.country"
               class="form-control select-control-1 shadow-none"
@@ -211,7 +221,9 @@
         </div>
         <div class="col-md-6">
           <div class="form-group">
-            <label class="fw-medium opacity-50 mb-1" for="province1">Province</label>
+            <label class="fw-medium opacity-50 mb-1" for="province1"
+              >Province</label
+            >
             <select
               v-model="body.province"
               class="form-control select-control-1 shadow-none"
@@ -387,10 +399,10 @@
         <div v-if="sunday" class="col-md-6 py-0 my-0">
           <div class="form-group">
             <label class="fw-medium opacity-50" for="sunday-start"
-              >Working Hours (Sunday) Start</label
+              >Working Hours (Sunday) Start ({{ timezoneAbbr}})</label
             >
             <input
-                  v-model="sundayPayload.start"
+              v-model="sundayPayload.start"
               type="time"
               id="sunday-start"
               name="sunday-start"
@@ -400,15 +412,17 @@
               min="00:00"
               max="23:59"
               required
-                  @input="validateTime(sundayPayload.start, 'Sunday', 'start')"
+              @input="validateTime(sundayPayload.start, 'Sunday', 'start')"
             />
           </div>
         </div>
         <div v-if="sunday" class="col-md-6 py-0 my-0">
           <div class="form-group">
-            <label class="fw-medium opacity-50 mb-1" for="sunday-end">End</label>
+            <label class="fw-medium opacity-50 mb-1" for="sunday-end"
+              >End</label
+            >
             <input
-                  v-model="sundayPayload.end"
+              v-model="sundayPayload.end"
               type="time"
               id="sunday-end"
               name="sunday-end"
@@ -418,17 +432,17 @@
               min="00:00"
               max="23:59"
               required
-                  @input="validateTime(sundayPayload.end, 'Sunday', 'end')"
+              @input="validateTime(sundayPayload.end, 'Sunday', 'end')"
             />
           </div>
         </div>
         <div v-if="thursday" class="col-md-6 py-0 my-0">
           <div class="form-group">
             <label class="fw-medium opacity-50 mb-1" for="thursday-start"
-              >Working Hours (Thursday) Start</label
+              >Working Hours (Thursday) Start ({{ timezoneAbbr}})</label
             >
             <input
-                  v-model="thursdayPayload.start"
+              v-model="thursdayPayload.start"
               type="time"
               id="thursday-start"
               name="thursday-start"
@@ -444,9 +458,11 @@
         </div>
         <div v-if="thursday" class="col-md-6 py-0 my-0">
           <div class="form-group">
-            <label class="fw-medium opacity-50 mb-1" for="thursday-end">End</label>
+            <label class="fw-medium opacity-50 mb-1" for="thursday-end"
+              >End</label
+            >
             <input
-                  v-model="thursdayPayload.end"
+              v-model="thursdayPayload.end"
               type="time"
               id="thursday-end"
               name="thursday-end"
@@ -456,17 +472,17 @@
               min="00:00"
               max="23:59"
               required
-                  @input="validateTime(thursdayPayload.end, 'Thursday', 'end')"
+              @input="validateTime(thursdayPayload.end, 'Thursday', 'end')"
             />
           </div>
         </div>
         <div v-if="friday" class="col-md-6 py-0 my-0">
           <div class="form-group">
             <label class="fw-medium opacity-50 mb-1" for="friday-start"
-              >Working Hours (Friday) Start</label
+              >Working Hours (Friday) Start ({{ timezoneAbbr}})</label
             >
             <input
-                  v-model="fridayPayload.start"
+              v-model="fridayPayload.start"
               type="time"
               id="friday-start"
               name="friday-start"
@@ -476,15 +492,17 @@
               min="00:00"
               max="23:59"
               required
-                  @input="validateTime(fridayPayload.start, 'Friday', 'start')"
+              @input="validateTime(fridayPayload.start, 'Friday', 'start')"
             />
           </div>
         </div>
         <div v-if="friday" class="col-md-6 py-0 my-0">
           <div class="form-group">
-            <label class="fw-medium opacity-50 mb-1" for="friday-end">End</label>
+            <label class="fw-medium opacity-50 mb-1" for="friday-end"
+              >End</label
+            >
             <input
-                  v-model="fridayPayload.end"
+              v-model="fridayPayload.end"
               type="time"
               id="friday-end"
               name="friday-end"
@@ -494,17 +512,17 @@
               min="00:00"
               max="23:59"
               required
-                  @input="validateTime(fridayPayload.end, 'Friday', 'end')"
+              @input="validateTime(fridayPayload.end, 'Friday', 'end')"
             />
           </div>
         </div>
         <div v-if="monday" class="col-md-6 py-0 my-0">
           <div class="form-group">
             <label class="fw-medium opacity-50 mb-1" for="monday-start"
-              >Working Hours (Monday) Start</label
+              >Working Hours (Monday) Start ({{ timezoneAbbr}})</label
             >
             <input
-                  v-model="mondayPayload.start"
+              v-model="mondayPayload.start"
               type="time"
               id="monday-start"
               name="monday-start"
@@ -514,15 +532,17 @@
               min="00:00"
               max="23:59"
               required
-                  @input="validateTime(mondayPayload.start, 'Monday', 'start')"
+              @input="validateTime(mondayPayload.start, 'Monday', 'start')"
             />
           </div>
         </div>
         <div v-if="monday" class="col-md-6 py-0 my-0">
           <div class="form-group">
-            <label class="fw-medium opacity-50 mb-1" for="monday-end">End</label>
+            <label class="fw-medium opacity-50 mb-1" for="monday-end"
+              >End</label
+            >
             <input
-                  v-model="mondayPayload.end"
+              v-model="mondayPayload.end"
               type="time"
               id="monday-end"
               name="monday-end"
@@ -532,17 +552,17 @@
               min="00:00"
               max="23:59"
               required
-                  @input="validateTime(mondayPayload.end, 'Monday', 'end')"
+              @input="validateTime(mondayPayload.end, 'Monday', 'end')"
             />
           </div>
         </div>
         <div v-if="tuesday" class="col-md-6 py-0 my-0">
           <div class="form-group">
             <label class="fw-medium opacity-50 mb-1" for="tuesday-start"
-              >Working Hours (Tuesday) Start</label
+              >Working Hours (Tuesday) Start ({{ timezoneAbbr}})</label
             >
             <input
-                  v-model="tuesdayPayload.start"
+              v-model="tuesdayPayload.start"
               type="time"
               id="tuesday-start"
               name="tuesday-start"
@@ -558,9 +578,11 @@
         </div>
         <div v-if="tuesday" class="col-md-6 py-0 my-0">
           <div class="form-group">
-            <label class="fw-medium opacity-50 mb-1" for="tuesday-end">End</label>
+            <label class="fw-medium opacity-50 mb-1" for="tuesday-end"
+              >End</label
+            >
             <input
-                  v-model="tuesdayPayload.end"
+              v-model="tuesdayPayload.end"
               type="time"
               id="tuesday-end"
               name="tuesday-end"
@@ -570,17 +592,17 @@
               min="00:00"
               max="23:59"
               required
-                  @input="validateTime(tuesdayPayload.end, 'Tuesday', 'end')"
+              @input="validateTime(tuesdayPayload.end, 'Tuesday', 'end')"
             />
           </div>
         </div>
         <div v-if="wednesday" class="col-md-6 py-0 my-0">
           <div class="form-group">
             <label class="fw-medium opacity-50 mb-1" for="wednesday-start"
-              >Working Hours (Wednesday) Start</label
+              >Working Hours (Wednesday) Start ({{ timezoneAbbr}})</label
             >
             <input
-                  v-model="wednesdayPayload.start"
+              v-model="wednesdayPayload.start"
               type="time"
               id="wednesday-start"
               name="wednesday-start"
@@ -590,15 +612,19 @@
               min="00:00"
               max="23:59"
               required
-              @input="validateTime(wednesdayPayload.start, 'Wednesday', 'start')"
+              @input="
+                validateTime(wednesdayPayload.start, 'Wednesday', 'start')
+              "
             />
           </div>
         </div>
         <div v-if="wednesday" class="col-md-6 py-0 my-0">
           <div class="form-group">
-            <label class="fw-medium opacity-50 mb-1" for="wednesday-end">End</label>
+            <label class="fw-medium opacity-50 mb-1" for="wednesday-end"
+              >End</label
+            >
             <input
-                  v-model="wednesdayPayload.end"
+              v-model="wednesdayPayload.end"
               type="time"
               id="wednesday-end"
               name="wednesday-end"
@@ -615,10 +641,10 @@
         <div v-if="saturday" class="col-md-6 py-0 my-0">
           <div class="form-group">
             <label class="fw-medium opacity-50 mb-1" for="saturday-start"
-              >Working Hours (Saturday) Start</label
+              >Working Hours (Saturday) Start ({{ timezoneAbbr}})</label
             >
             <input
-                  v-model="saturdayPayload.start"
+              v-model="saturdayPayload.start"
               type="time"
               id="saturday-start"
               name="saturday-start"
@@ -634,9 +660,11 @@
         </div>
         <div v-if="saturday" class="col-md-6 py-0 my-0">
           <div class="form-group">
-            <label class="fw-medium opacity-50 mb-1" for="saturday-end">End</label>
+            <label class="fw-medium opacity-50 mb-1" for="saturday-end"
+              >End</label
+            >
             <input
-                  v-model="saturdayPayload.end"
+              v-model="saturdayPayload.end"
               type="time"
               id="saturday-end"
               name="saturday-end"
@@ -646,7 +674,7 @@
               min="00:00"
               max="23:59"
               required
-                  @input="validateTime(saturdayPayload.end, 'Saturday', 'end')"
+              @input="validateTime(saturdayPayload.end, 'Saturday', 'end')"
             />
           </div>
         </div>
@@ -730,6 +758,7 @@ export default {
         start: undefined,
         end: undefined,
       },
+      timezoneAbbr: "",
       body: {
         fullName: "",
         address: "",
@@ -753,6 +782,20 @@ export default {
   created() {
     this.getData();
     this.countries = countriesList;
+  },
+  mounted() {
+    const now = new Date();
+    // This gives full string with abbreviation (like "3:02 AM EDT")
+    const formatter = new Intl.DateTimeFormat([], {
+      hour: "2-digit",
+      minute: "2-digit",
+      timeZoneName: "short",
+    });
+    const parts = formatter.formatToParts(now);
+
+    // Extract the abbreviation part only
+    this.timezoneAbbr =
+      parts.find((p) => p.type === "timeZoneName")?.value || "";
   },
   watch: {
     "body.country"(newVal) {
@@ -868,7 +911,7 @@ export default {
 
     processMapboxGeocodeResponse(feature) {
       const context = feature.context || [];
-      
+
       // Helper function to find address component from Mapbox context
       const getComponent = (types) => {
         const component = context.find((comp) =>
@@ -882,26 +925,27 @@ export default {
 
       // Set postal code - try multiple approaches
       let postalCode = getComponent(["postcode"]);
-      
+
       // If not found in context, try to extract from the feature's text or place_name
       if (!postalCode) {
         // Check if the feature itself is a postcode
-        if (feature.place_type && feature.place_type.includes('postcode')) {
+        if (feature.place_type && feature.place_type.includes("postcode")) {
           postalCode = feature.text || feature.place_name;
         }
         // Try to extract postal code from place_name using regex
         else if (feature.place_name) {
           // Common postal code patterns
-          const postalCodeRegex = /[A-Za-z]\d[A-Za-z][ -]?\d[A-Za-z]\d|\d{5}(-\d{4})?|[A-Z]{1,2}\d[A-Z\d]? \d[A-Z]{2}/i;
+          const postalCodeRegex =
+            /[A-Za-z]\d[A-Za-z][ -]?\d[A-Za-z]\d|\d{5}(-\d{4})?|[A-Z]{1,2}\d[A-Z\d]? \d[A-Z]{2}/i;
           const match = feature.place_name.match(postalCodeRegex);
           if (match) {
             postalCode = match[0];
           }
         }
       }
-      
+
       this.body.postalCode = postalCode;
-      
+
       // Set country
       const countryName = getComponent(["country"]);
       if (countryName) {
