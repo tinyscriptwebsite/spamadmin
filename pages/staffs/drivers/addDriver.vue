@@ -345,6 +345,7 @@
               full-width
               format="24hr"
               @click:minute="$refs.sundayMenuStart.save(sundayPayload.start)"
+              @click:hour="$refs.sundayMenuStart.save(sundayPayload.start)"
             ></v-time-picker>
           </v-menu>
         </div>
@@ -388,6 +389,7 @@
               full-width
               format="24hr"
               @click:minute="$refs.sundayMenuEnd.save(sundayPayload.end)"
+              @click:hour="$refs.sundayMenuEnd.save(sundayPayload.end)"
             ></v-time-picker>
           </v-menu>
         </div>
@@ -435,6 +437,9 @@
               @click:minute="
                 $refs.thursdayMenuStart.save(thursdayPayload.start)
               "
+              @click:hour="
+                $refs.thursdayMenuStart.save(thursdayPayload.start)
+              "
             ></v-time-picker>
           </v-menu>
         </div>
@@ -478,6 +483,7 @@
               full-width
               format="24hr"
               @click:minute="$refs.thursdayMenuEnd.save(thursdayPayload.end)"
+              @click:hour="$refs.thursdayMenuEnd.save(thursdayPayload.end)"
             ></v-time-picker>
           </v-menu>
         </div>
@@ -523,6 +529,7 @@
               full-width
               format="24hr"
               @click:minute="$refs.fridayMenuStart.save(fridayPayload.start)"
+              @click:hour="$refs.fridayMenuStart.save(fridayPayload.start)"
             ></v-time-picker>
           </v-menu>
         </div>
@@ -566,6 +573,7 @@
               full-width
               format="24hr"
               @click:minute="$refs.fridayMenuEnd.save(fridayPayload.end)"
+              @click:hour="$refs.fridayMenuEnd.save(fridayPayload.end)"
             ></v-time-picker>
           </v-menu>
         </div>
@@ -611,6 +619,7 @@
               full-width
               format="24hr"
               @click:minute="$refs.mondayMenuStart.save(mondayPayload.start)"
+              @click:hour="$refs.mondayMenuStart.save(mondayPayload.start)"
             ></v-time-picker>
           </v-menu>
         </div>
@@ -654,6 +663,7 @@
               full-width
               format="24hr"
               @click:minute="$refs.mondayMenuEnd.save(mondayPayload.end)"
+              @click:hour="$refs.mondayMenuEnd.save(mondayPayload.end)"
             ></v-time-picker>
           </v-menu>
         </div>
@@ -699,6 +709,7 @@
               full-width
               format="24hr"
               @click:minute="$refs.tuesdayMenuStart.save(tuesdayPayload.start)"
+              @click:hour="$refs.tuesdayMenuStart.save(tuesdayPayload.start)"
             ></v-time-picker>
           </v-menu>
         </div>
@@ -742,6 +753,7 @@
               full-width
               format="24hr"
               @click:minute="$refs.tuesdayMenuEnd.save(tuesdayPayload.end)"
+              @click:hour="$refs.tuesdayMenuEnd.save(tuesdayPayload.end)"
             ></v-time-picker>
           </v-menu>
         </div>
@@ -789,6 +801,9 @@
               @click:minute="
                 $refs.wednesdayMenuStart.save(wednesdayPayload.start)
               "
+              @click:hour="
+                $refs.wednesdayMenuStart.save(wednesdayPayload.start)
+              "
             ></v-time-picker>
           </v-menu>
         </div>
@@ -832,6 +847,7 @@
               full-width
               format="24hr"
               @click:minute="$refs.wednesdayMenuEnd.save(wednesdayPayload.end)"
+              @click:hour="$refs.wednesdayMenuEnd.save(wednesdayPayload.end)"
             ></v-time-picker>
           </v-menu>
         </div>
@@ -881,6 +897,9 @@
               @click:minute="
                 $refs.saturdayMenuStart.save(saturdayPayload.start)
               "
+              @click:hour="
+                $refs.saturdayMenuStart.save(saturdayPayload.start)
+              "
             ></v-time-picker>
           </v-menu>
         </div>
@@ -924,6 +943,7 @@
               full-width
               format="24hr"
               @click:minute="$refs.saturdayMenuEnd.save(saturdayPayload.end)"
+              @click:hour="$refs.saturdayMenuEnd.save(saturdayPayload.end)"
             ></v-time-picker>
           </v-menu>
         </div>
