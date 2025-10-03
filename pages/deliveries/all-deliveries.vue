@@ -123,6 +123,13 @@ LazyHydrate
               @page-count="pageCount = $event"
               :item-class="(item) => (shouldBlinkRow(item) ? 'blink-row' : '')"
             >
+              <template #[`item.orderId`]="{ item }">
+                <nuxt-link
+                  :to="`/orders/details/${item._id}`"
+                  class="text-black fw-semibold text-decoration-underline"
+                  >#{{ item.orderId }}</nuxt-link
+                >
+              </template>
               <template #[`item.status`]="{ item }">
                 <span
                   :class="{
@@ -213,12 +220,6 @@ LazyHydrate
               </template>
               <template #[`item.orderInformation`]="{ item }">
                 <div>
-                  <nuxt-link
-                    :to="`/orders/details/${item._id}`"
-                    class="text-black fw-semibold text-decoration-underline"
-                    >#{{ item.orderId }}</nuxt-link
-                  >
-                  <br />
                   <nuxt-link
                     :to="`/clients/details/${item?.client?._id}`"
                     class="text-black fw-medium text-decoration-underline mb-1 d-block text-center opacity-75"
@@ -355,6 +356,16 @@ export default {
       orderStatusQuery: "",
 
       headers: [
+        {
+          text: "OrderId",
+          value: "orderId",
+          align: "center",
+          sortable: true,
+          class: "text-no-wrap subtitle-1 px-0",
+          groupable: true,
+          filterable: true,
+          cellClass: ["text-no-wrap px-1"],
+        },
         {
           text: "Driver",
           value: "driver.fullName",
