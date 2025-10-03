@@ -41,12 +41,13 @@
         <form action="" class="row g-3">
           <div class="col-md-6">
             <div class="form-group" style="position: relative">
-              <label class="fw-semibold" for=""
+              <label class="fw-semibold" for="firstName"
                 >First Name <span class="text-danger">*</span></label
               >
               <input
                 v-model="client.fullName"
                 type="text"
+                id="firstName"
                 class="form-control shadow-none"
                 :class="{ 'field-error': validationErrors.fullName }"
                 placeholder="Enter Full Name"
@@ -83,12 +84,13 @@
           </div>
           <div class="col-md-6">
             <div class="form-group">
-              <label class="fw-semibold" for=""
+              <label class="fw-semibold" for="lastName"
                 >Last Name <span class="text-danger">*</span></label
               >
               <input
                 v-model="client.lastName"
                 type="text"
+                id="lastName"
                 class="form-control shadow-none"
                 :class="{ 'field-error': validationErrors.lastName }"
                 placeholder="Enter Last Name"
@@ -97,13 +99,14 @@
           </div>
           <div class="col-md-6">
             <div class="form-group">
-              <label class="fw-semibold" for=""
+              <label class="fw-semibold" for="phone"
                 >Phone Number <span class="text-danger">*</span></label
               >
               <div class="input-group ao-input-group">
                 <input
                   v-model="client.phone"
                   type="tel"
+                  id="phone"
                   class="form-control shadow-none"
                   :class="{ 'field-error': validationErrors.phone }"
                   placeholder="(555) 123-4567"
@@ -122,7 +125,7 @@
           </div>
           <div class="col-md-6">
             <div class="form-group">
-              <label class="fw-semibold" for=""
+              <label class="fw-semibold" for="address"
                 >Home Address <span class="text-danger">*</span></label
               >
               <auto-complete-google
@@ -156,12 +159,13 @@
 
           <div class="col-md-6">
             <div class="form-group">
-              <label class="fw-semibold" for=""
+              <label class="fw-semibold" for="city"
                 >City <span class="text-danger">*</span></label
               >
               <input
                 type="text"
                 v-model="client.city"
+                id="city"
                 class="form-control shadow-none"
                 :class="{ 'field-error': validationErrors.city }"
                 placeholder="Enter City"
@@ -170,12 +174,13 @@
           </div>
           <div class="col-md-6">
             <div class="form-group">
-              <label class="fw-semibold" for=""
+              <label class="fw-semibold" for="postalCode"
                 >Postal Code <span class="text-danger">*</span></label
               >
               <input
                 type="text"
                 v-model="client.postalCode"
+                id="postalCode"
                 class="form-control shadow-none"
                 :class="{ 'field-error': validationErrors.postalCode }"
                 placeholder="Enter Postal Code"
@@ -184,7 +189,7 @@
           </div>
           <div class="col-md-6">
             <div class="form-group">
-              <label class="fw-semibold" for=""
+              <label class="fw-semibold" for="countries"
                 >Country <span class="text-danger">*</span></label
               >
               <select
@@ -208,7 +213,7 @@
 
           <div class="col-md-6">
             <div class="form-group">
-              <label class="fw-semibold" for=""
+              <label class="fw-semibold" for="province1"
                 >Province <span class="text-danger">*</span></label
               >
               <select
@@ -342,6 +347,12 @@
             >
           </v-col>
           <v-col cols="12" sm="6">
+            <div
+              v-if="validationErrors.driver"
+              class="invalid-feedback d-block mb-2"
+            >
+              Please select a driver
+            </div>
             <driver-suggest
               :key="driverSuggestKey"
               :postalCode="client.postalCode"
@@ -408,6 +419,7 @@ export default {
         province: false,
         products: false,
         packages: false,
+        driver: false,
       },
     };
   },
@@ -520,6 +532,7 @@ export default {
         province: false,
         products: false,
         packages: false,
+        driver: false,
       };
     },
     addProductEntry() {
@@ -763,6 +776,7 @@ export default {
         province: false,
         products: false,
         packages: false,
+        driver: false,
       };
 
       let hasErrors = false;
@@ -852,6 +866,12 @@ export default {
           "Please enter correct postal code according to the address."
         );
         return;
+      }
+
+      // Validate driver selection
+      if (!this.driver) {
+        this.validationErrors.driver = true;
+        hasErrors = true;
       }
 
       // Prevent form submission if there are validation errors

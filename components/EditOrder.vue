@@ -1,9 +1,6 @@
 <template>
   <v-dialog v-model="dialog" fullscreen>
     <template v-slot:activator="{ on, attrs }">
-      <!-- <v-btn outlined large depressed v-bind="attrs" v-on="on"
-                class="btn-blue-bordered-1 d-inline-block co-slider-opener mx-1">Edit
-                Order</v-btn> -->
       <v-btn
         outlined
         large
@@ -45,33 +42,54 @@
         <form action="" class="row g-3">
           <div class="col-md-6">
             <div class="form-group" style="position: relative">
-              <label class="fw-semibold" for="">First Name</label>
+              <label class="fw-semibold" for="firstName"
+                >First Name <span class="text-danger">*</span></label
+              >
               <input
                 v-model="client.fullName"
                 type="text"
+                id="firstName"
                 class="form-control shadow-none"
+                :class="{ 'field-error': validationErrors.fullName }"
                 placeholder="Enter Fisrt Name"
               />
+              <div
+                v-if="validationErrors.fullName"
+                class="invalid-feedback d-block"
+              >
+                First name is required
+              </div>
             </div>
           </div>
           <div class="col-md-6">
             <div class="form-group">
-              <label class="fw-semibold" for="">Last Name</label>
+              <label class="fw-semibold" for="lastName"
+                >Last Name <span class="text-danger">*</span></label
+              >
               <input
                 v-model="client.lastName"
                 type="text"
+                id="lastName"
                 class="form-control shadow-none"
+                :class="{ 'field-error': validationErrors.lastName }"
                 placeholder="Enter Last Name"
               />
+              <div
+                v-if="validationErrors.lastName"
+                class="invalid-feedback d-block"
+              >
+                Last name is required
+              </div>
             </div>
           </div>
           <div class="col-md-6">
             <div class="form-group">
-              <label class="fw-semibold" for=""
+              <label class="fw-semibold" for="phone"
                 >Phone Number <span class="text-danger">*</span></label
               >
               <div class="input-group ao-input-group">
                 <input
+                  id="phone"
                   v-model="client.phone"
                   type="tel"
                   class="form-control shadow-none"
@@ -92,11 +110,14 @@
           </div>
           <div class="col-md-6">
             <div class="form-group">
-              <label class="fw-semibold" for="">Home Address</label>
+              <label class="fw-semibold" for="address"
+                >Home Address <span class="text-danger">*</span></label
+              >
               <auto-complete-google
                 id="address"
                 :defaultValue="client.address"
                 placeholder="Enter Home address"
+                :class="{ 'field-error': validationErrors.address }"
                 @update="
                   (e) => {
                     client.address = e;
@@ -104,40 +125,81 @@
                 "
                 @updateT="afterUpdateT"
               />
+              <div
+                v-if="validationErrors.address"
+                class="invalid-feedback d-block"
+              >
+                Address is required
+              </div>
+              <div
+                v-if="validationErrors.addressLocation"
+                class="invalid-feedback d-block"
+              >
+                Please select an address from the suggestions
+              </div>
             </div>
           </div>
 
           <div class="col-md-6">
             <div class="form-group">
-              <label class="fw-semibold" for="">City</label>
+              <label class="fw-semibold" for="city"
+                >City <span class="text-danger">*</span></label
+              >
               <input
                 type="text"
                 v-model="client.city"
+                id="city"
                 class="form-control shadow-none"
+                :class="{ 'field-error': validationErrors.city }"
                 placeholder="Enter City"
               />
+              <div
+                v-if="validationErrors.city"
+                class="invalid-feedback d-block"
+              >
+                City is required
+              </div>
             </div>
           </div>
           <div class="col-md-6">
             <div class="form-group">
-              <label class="fw-semibold" for="">Postal Code</label>
+              <label class="fw-semibold" for="postalCode"
+                >Postal Code <span class="text-danger">*</span></label
+              >
               <input
                 type="text"
                 v-model="client.postalCode"
+                id="postalCode"
                 class="form-control shadow-none"
+                :class="{ 'field-error': validationErrors.postalCode }"
                 placeholder="Enter Postal Code"
               />
+              <div
+                v-if="validationErrors.postalCode"
+                class="invalid-feedback d-block"
+              >
+                Postal code is required
+              </div>
             </div>
           </div>
           <div class="col-md-6">
             <div class="form-group">
-              <label class="fw-semibold" for="">Country</label>
+              <label class="fw-semibold" for="countries"
+                >Country <span class="text-danger">*</span></label
+              >
               <select
                 v-model="client.country"
                 class="form-control select-control-1 shadow-none"
+                :class="{ 'field-error': validationErrors.country }"
                 name="country"
                 id="countries"
               >
+              <div
+                v-if="validationErrors.country"
+                class="invalid-feedback d-block"
+              >
+                Country is required
+              </div>
                 <option value="">Select Country</option>
                 <option
                   v-for="country in countries"
@@ -152,13 +214,22 @@
 
           <div class="col-md-6">
             <div class="form-group">
-              <label class="fw-semibold" for="">Province</label>
+              <label class="fw-semibold" for="province1"
+                >Province <span class="text-danger">*</span></label
+              >
               <select
                 v-model="client.province"
                 class="form-control select-control-1 shadow-none"
+                :class="{ 'field-error': validationErrors.province }"
                 name="province"
                 id="province1"
               >
+              <div
+                v-if="validationErrors.province"
+                class="invalid-feedback d-block"
+              >
+                Province is required
+              </div>
                 <option value="">Select Province</option>
                 <option
                   v-for="province in proviances"
@@ -232,7 +303,21 @@
         </form>
         <v-row>
           <v-col cols="12" sm="6">
-            <p class="co-title-2">Products</p>
+            <p class="co-title-2">
+              Products <span class="text-danger">*</span>
+            </p>
+            <div
+              v-if="validationErrors.products"
+              class="invalid-feedback d-block mb-2"
+            >
+              Please select at least one product
+            </div>
+            <div
+              v-if="validationErrors.packages"
+              class="invalid-feedback d-block mb-2"
+            >
+              Please select packages for all products
+            </div>
             <div
               v-for="(entry, index) in productEntries"
               :key="index"
@@ -266,8 +351,16 @@
               </div>
               <div v-else>
                 <div class="d-flex align-center justify-space-between">
-                  <p class="co-title-2">Drivers</p>
+                  <p class="co-title-2">
+                    Drivers <span class="text-danger">*</span>
+                  </p>
                   <p>{{ list.length }}</p>
+                </div>
+                <div
+                  v-if="validationErrors.driver"
+                  class="invalid-feedback d-block mb-2"
+                >
+                  Please select a driver
                 </div>
                 <v-row>
                   <v-col cols="12">
@@ -276,6 +369,7 @@
                       :items="list"
                       outlined
                       class="rounded-lg mt-3"
+                      :class="{ 'field-error': validationErrors.driver }"
                       color="blue-grey lighten-2"
                       placeholder="Please select the driver"
                       item-text="fullName"
@@ -412,7 +506,18 @@ export default {
       list: [],
       debouncedFindBestDriver: null, // Will hold our debounced function
       validationErrors: {
+        fullName: false,
+        lastName: false,
         phone: false,
+        address: false,
+        addressLocation: false,
+        city: false,
+        postalCode: false,
+        country: false,
+        province: false,
+        products: false,
+        packages: false,
+        driver: false,
       },
     };
   },
@@ -489,6 +594,7 @@ export default {
         postalCode: "",
         province: "",
         country: "",
+        location: null,
       };
       this.driver = undefined;
       this.unpaidCollection = 0;
@@ -502,6 +608,21 @@ export default {
       this.list = [];
       this.selectedProduct = [];
       this.selectedPackage = undefined;
+      // Reset validation errors
+      this.validationErrors = {
+        fullName: false,
+        lastName: false,
+        phone: false,
+        address: false,
+        addressLocation: false,
+        city: false,
+        postalCode: false,
+        country: false,
+        province: false,
+        products: false,
+        packages: false,
+        driver: false,
+      };
     },
     findBestDriver() {
       // Use this.client.postalCode instead of this.postalCode
@@ -793,27 +914,103 @@ export default {
     submit() {
       // Reset validation errors
       this.validationErrors = {
+        fullName: false,
+        lastName: false,
         phone: false,
+        address: false,
+        addressLocation: false,
+        city: false,
+        postalCode: false,
+        country: false,
+        province: false,
+        products: false,
+        packages: false,
+        driver: false,
       };
+
+      let hasErrors = false;
+
+      // Validate client fields
+      if (!this.client.fullName || this.client.fullName.trim() === "") {
+        this.validationErrors.fullName = true;
+        hasErrors = true;
+      }
+
+      if (!this.client.lastName || this.client.lastName.trim() === "") {
+        this.validationErrors.lastName = true;
+        hasErrors = true;
+      }
 
       // Validate phone number
       const phone = this.client.phone.replace(/\D/g, ""); // Remove all non-digits
+      const phoneRegex = /^(\+?1[\s.-]?)?\(?(\d{3})\)?[\s.-]?(\d{3})[\s.-]?(\d{4})$/;
       if (
         !this.client.phone ||
         this.client.phone.trim() === "" ||
-        phone.length !== 10
+        !phoneRegex.test(phone)
       ) {
         this.validationErrors.phone = true;
+        hasErrors = true;
+      }
+
+      if (!this.client.address || this.client.address.trim() === "") {
+        this.validationErrors.address = true;
+        hasErrors = true;
+      }
+
+      // Validate that a location was selected from Mapbox suggestions
+      if (!this.client.location || !this.client.location.coordinates) {
+        this.validationErrors.addressLocation = true;
+        hasErrors = true;
+      }
+
+      if (!this.client.city || this.client.city.trim() === "") {
+        this.validationErrors.city = true;
+        hasErrors = true;
+      }
+
+      if (!this.client.postalCode || this.client.postalCode.trim() === "") {
+        this.validationErrors.postalCode = true;
+        hasErrors = true;
+      }
+
+      if (!this.client.country || this.client.country.trim() === "") {
+        this.validationErrors.country = true;
+        hasErrors = true;
+      }
+
+      if (!this.client.province || this.client.province.trim() === "") {
+        this.validationErrors.province = true;
+        hasErrors = true;
+      }
+
+      // Validate products and packages
+      // Check if any product entry has missing product or package
+      for (let i = 0; i < this.productEntries.length; i++) {
+        const entry = this.productEntries[i];
+        if (!entry.product) {
+          this.validationErrors.products = true;
+          hasErrors = true;
+        }
+        if (
+          !entry.package ||
+          (Array.isArray(entry.package) && entry.package.length === 0)
+        ) {
+          this.validationErrors.packages = true;
+          hasErrors = true;
+        }
+      }
+
+      // Validate driver selection
+      if (!this.driver) {
+        this.validationErrors.driver = true;
+        hasErrors = true;
+      }
+
+      // Prevent form submission if there are validation errors
+      if (hasErrors) {
         this.loading = false;
         return;
-      } else {
-        // Check if it's a valid Canadian area code (starts with 2-9, not 0 or 1)
-        const areaCode = phone.substring(0, 3);
-        if (areaCode.startsWith("0") || areaCode.startsWith("1")) {
-          this.validationErrors.phone = true;
-          this.loading = false;
-          return;
-        }
       }
 
       this.loading = true;
@@ -878,21 +1075,12 @@ export default {
     },
     validatePhoneNumber() {
       const phone = this.client.phone.replace(/\D/g, ""); // Remove all non-digits
-
-      // Canadian phone number validation: exactly 10 digits
-      if (phone.length !== 10) {
+      const regex = /^(\+?1[\s.-]?)?\(?(\d{3})\)?[\s.-]?(\d{3})[\s.-]?(\d{4})$/;
+      if (!regex.test(phone)) {
         this.validationErrors.phone = true;
-        return;
+      } else {
+        this.validationErrors.phone = false;
       }
-
-      // Check if it's a valid Canadian area code (starts with 2-9, not 0 or 1)
-      const areaCode = phone.substring(0, 3);
-      if (areaCode.startsWith("0") || areaCode.startsWith("1")) {
-        this.validationErrors.phone = true;
-        return;
-      }
-
-      this.validationErrors.phone = false;
     },
     findUnpaidCollection() {
       this.loading = true;

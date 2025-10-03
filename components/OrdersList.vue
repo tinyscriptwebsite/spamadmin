@@ -96,8 +96,10 @@
             <EditOrder
               v-if="
                 item.status.includes('PENDING_ORDER') ||
-                item.status.includes('RESCHEDULE')
+                item.status === 'RESCHEDULED' ||
+                item.status === 'RESCHEDULE_REQUEST'
               "
+              :orderData="item"
               :id="item._id"
             >
               <template #trigger="{ openDrawer }">
@@ -107,7 +109,8 @@
                   large
                   v-if="
                     item.status.includes('PENDING_ORDER') ||
-                    item.status.includes('RESCHEDULE')
+                    item.status === 'RESCHEDULED' ||
+                    item.status === 'RESCHEDULE_REQUEST'
                   "
                   class="btn-blue-bordered-1 d-inline-block co-slider-opener mx-1"
                   >Edit Order</v-btn
