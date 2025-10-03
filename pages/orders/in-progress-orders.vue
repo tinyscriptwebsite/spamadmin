@@ -706,7 +706,7 @@ export default {
   },
   methods: {
     formatTime(time) {
-      return moment(time).format("hh:mm:ss A");
+      return moment(time).format("hh:mm A");
     },
     getGrowthColor(value) {
       return growthColor(value);

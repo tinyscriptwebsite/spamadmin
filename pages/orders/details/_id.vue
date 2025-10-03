@@ -777,7 +777,7 @@ export default {
       if (format) {
         return moment(time).format(format);
       }
-      return moment(time).format("hh:mm:ss A");
+      return moment(time).format("hh:mm A");
     },
     formatTimeRemaining(minutes) {
       if (minutes <= 0) return "0m";
@@ -805,7 +805,7 @@ export default {
       if (format) {
         return moment(time).format(format);
       }
-      return moment(time).format("hh:mm:ss A");
+      return moment(time).format("hh:mm A");
     },
     getGrowthColor(value) {
       return growthColor(value);

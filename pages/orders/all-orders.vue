@@ -586,12 +586,12 @@
               </template>
               <template #[`item.createdAt`]="{ item }">
                 {{ formatTime(item.createdAt, "MM/DD/YYYY") }}<br />
-                {{ formatTime(item.createdAt, "hh:mm:ss A") }}
+                {{ formatTime(item.createdAt, "hh:mm A") }}
               </template>
 
               <template #[`item.updatedAt`]="{ item }">
                 {{ formatTime(item.updatedAt, "MM/DD/YYYY") }} <br />
-                {{ formatTime(item.updatedAt, "hh:mm:ss A") }}
+                {{ formatTime(item.updatedAt, "hh:mm A") }}
               </template>
 
               <template #[`item.orderQuantity`]="{ item }">

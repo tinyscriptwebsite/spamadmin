@@ -11,10 +11,10 @@
       <h4>Converted to Local Time:</h4>
       <div class="row">
         <div class="col-md-6">
-          <p><strong>Created At (Local):</strong> {{ formatUtcToLocal(originalData.createdAt, 'MM/DD/YYYY, hh:mm:ss A') }}</p>
-          <p><strong>Expected Delivery Time (Local):</strong> {{ formatUtcToLocal(originalData.expectedDeliveryTime, 'MM/DD/YYYY, hh:mm:ss A') }}</p>
-          <p><strong>Reschedule Time (Local):</strong> {{ formatUtcToLocal(originalData.rescheduleTime, 'MM/DD/YYYY, hh:mm:ss A') }}</p>
-          <p><strong>Updated At (Local):</strong> {{ formatUtcToLocal(originalData.updatedAt, 'MM/DD/YYYY, hh:mm:ss A') }}</p>
+          <p><strong>Created At (Local):</strong> {{ formatUtcToLocal(originalData.createdAt, 'MM/DD/YYYY, hh:mm A') }}</p>
+          <p><strong>Expected Delivery Time (Local):</strong> {{ formatUtcToLocal(originalData.expectedDeliveryTime, 'MM/DD/YYYY, hh:mm A') }}</p>
+          <p><strong>Reschedule Time (Local):</strong> {{ formatUtcToLocal(originalData.rescheduleTime, 'MM/DD/YYYY, hh:mm A') }}</p>
+          <p><strong>Updated At (Local):</strong> {{ formatUtcToLocal(originalData.updatedAt, 'MM/DD/YYYY, hh:mm A') }}</p>
         </div>
         <div class="col-md-6">
           <p><strong>Date for Reschedule:</strong> {{ utcToLocalDateString(originalData.rescheduleTime) }}</p>

@@ -34,13 +34,13 @@
         <div class="col-md-6">
           <h5>Order with UTC time 18:30</h5>
           <p><strong>UTC Time:</strong> 2025-08-07T18:30:00.000Z</p>
-          <p><strong>Local Time (India):</strong> {{ formatUtcToLocal('2025-08-07T18:30:00.000Z', 'MM/DD/YYYY, hh:mm:ss A') }}</p>
+          <p><strong>Local Time (India):</strong> {{ formatUtcToLocal('2025-08-07T18:30:00.000Z', 'MM/DD/YYYY, hh:mm A') }}</p>
           <p><strong>Is in today's range?</strong> {{ isInTodayRange('2025-08-07T18:30:00.000Z') ? '✅ YES' : '❌ NO' }}</p>
         </div>
         <div class="col-md-6">
           <h5>Order with UTC time 00:00</h5>
           <p><strong>UTC Time:</strong> 2025-08-08T00:00:00.000Z</p>
-          <p><strong>Local Time (India):</strong> {{ formatUtcToLocal('2025-08-08T00:00:00.000Z', 'MM/DD/YYYY, hh:mm:ss A') }}</p>
+          <p><strong>Local Time (India):</strong> {{ formatUtcToLocal('2025-08-08T00:00:00.000Z', 'MM/DD/YYYY, hh:mm A') }}</p>
           <p><strong>Is in today's range?</strong> {{ isInTodayRange('2025-08-08T00:00:00.000Z') ? '✅ YES' : '❌ NO' }}</p>
         </div>
       </div>

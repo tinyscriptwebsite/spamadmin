@@ -295,7 +295,7 @@ export const formatTime = (time, format) => {
   if (format) {
     return moment(time).format(format);
   }
-  return moment(time).format("hh:mm:ss A");
+  return moment(time).format("hh:mm A");
 };
 
 // Utility function to convert UTC date to local date string (YYYY-MM-DD)
@@ -332,7 +332,7 @@ export const localToUtcISOString = (dateString, timeString) => {
 };
 
 // Utility function to format UTC date for display in local timezone
-export const formatUtcToLocal = (utcDate, format = "hh:mm:ss A") => {
+export const formatUtcToLocal = (utcDate, format = "hh:mm A") => {
   if (!utcDate) return "-";
   const localDate = new Date(utcDate);
   return moment(localDate).format(format);

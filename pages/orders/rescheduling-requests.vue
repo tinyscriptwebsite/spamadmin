@@ -285,7 +285,7 @@ export default {
       this.getData();
     },
     formatTime(time) {
-      return moment(time).format("hh:mm:ss A");
+      return moment(time).format("hh:mm A");
     },
     afterUpdateDate(selectedDate) {
       const end = new Date(selectedDate.end);
