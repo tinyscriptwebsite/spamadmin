@@ -392,7 +392,7 @@ export default {
       boundsDuration: 500,
       map: undefined,
       isInitialLoad: true,
-      center: { lat: 23.0225, lng: 72.5714 }, // Default center (Ahmedabad, India)
+      center: { lat: 43.648002, lng: -79.564002 }, // Default center (Ahmedabad, India)
       zoom: 20, // Default zoom level
       postalCodePolygon: null,
       cityPolygon: null,

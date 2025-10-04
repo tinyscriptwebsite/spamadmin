@@ -54,7 +54,7 @@ export default {
       active: offlineIsActive,
     }"
     :style="{
-      background: offlineIsActive ? '#e62e2e' : 'white',
+      background: offlineIsActive ? '#292b29' : 'white',
       color: offlineIsActive ? 'white' : 'black',
       width: 'fit-content !important',
       padding: '4px 8px',
