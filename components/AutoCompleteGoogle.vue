@@ -1,19 +1,23 @@
 <template>
   <div class="autocomplete-container">
-    <input 
-      v-model="text" 
-      :id="id" 
-      type="text" 
-      class="form-control shadow-none" 
+    <input
+      v-model="text"
+      :id="id"
+      type="text"
+      :class="{ 'is-invalid': validationErrors.address }"
+      class="form-control shadow-none"
       :placeholder="placeholder"
       @input="handleInput"
       @focus="showSuggestions = true"
       @blur="hideSuggestions"
       autocomplete="off"
     />
-    <div v-if="showSuggestions && suggestions.length > 0" class="suggestions-dropdown">
-      <div 
-        v-for="(suggestion, index) in suggestions" 
+    <div
+      v-if="showSuggestions && suggestions.length > 0"
+      class="suggestions-dropdown"
+    >
+      <div
+        v-for="(suggestion, index) in suggestions"
         :key="index"
         class="suggestion-item"
         @mousedown="selectSuggestion(suggestion)"
@@ -37,6 +41,10 @@ export default {
     placeholder: {
       type: String,
       default: "",
+    },
+    validationErrors: {
+      type: Object,
+      default: () => ({}),
     },
     fields: {
       type: Array,
@@ -94,15 +102,17 @@ export default {
 
       try {
         const response = await fetch(
-          `https://api.mapbox.com/geocoding/v5/mapbox.places/${encodeURIComponent(this.text)}.json?access_token=${mapboxAccessToken}&country=in,ca&types=address,poi,place,locality,neighborhood,postcode&limit=5`
+          `https://api.mapbox.com/geocoding/v5/mapbox.places/${encodeURIComponent(
+            this.text
+          )}.json?access_token=${mapboxAccessToken}&country=in,ca&types=address,poi,place,locality,neighborhood,postcode&limit=5`
         );
         const data = await response.json();
-        
+
         if (data.features) {
           this.suggestions = data.features;
         }
       } catch (error) {
-        console.error('Error searching places:', error);
+        console.error("Error searching places:", error);
         this.suggestions = [];
       }
     },
@@ -111,18 +121,18 @@ export default {
       this.text = suggestion.place_name;
       this.showSuggestions = false;
       this.suggestions = [];
-      
+
       // Parse address components from Mapbox response
       const context = suggestion.context || [];
       const getComponent = (type) => {
-        const component = context.find(comp => comp.id.startsWith(type));
-        return component ? component.text : '';
+        const component = context.find((comp) => comp.id.startsWith(type));
+        return component ? component.text : "";
       };
 
-      const city = getComponent('place') || getComponent('locality');
-      const province = getComponent('region');
-      const country = getComponent('country');
-      const postalCode = getComponent('postcode');
+      const city = getComponent("place") || getComponent("locality");
+      const province = getComponent("region");
+      const country = getComponent("country");
+      const postalCode = getComponent("postcode");
 
       // Emit the selected place data
       this.$emit("updateT", {

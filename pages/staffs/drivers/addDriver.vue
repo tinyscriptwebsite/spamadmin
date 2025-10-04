@@ -16,6 +16,7 @@
         >
       </div>
     </div>
+
     <div class="row">
       <div class="col-md-6">
         <div class="form-group mb-3">
@@ -23,14 +24,20 @@
             >First Name</label
           >
           <input
-            required
             v-model="body.fullName"
             type="text"
             id="fullName"
             name="fullName"
             class="form-control shadow-none"
+            :class="{ 'is-invalid': validationErrors.fullName }"
             placeholder="Enter first name"
           />
+          <div
+            v-if="validationErrors.fullName"
+            class="invalid-feedback d-block"
+          >
+            {{ validationErrors.fullName }}
+          </div>
         </div>
       </div>
       <div class="col-md-6">
@@ -39,14 +46,20 @@
             >Last Name</label
           >
           <input
-            required
             v-model="body.lastName"
             type="text"
             id="lastName"
             name="lastName"
             class="form-control shadow-none"
+            :class="{ 'is-invalid': validationErrors.lastName }"
             placeholder="Enter last name"
           />
+          <div
+            v-if="validationErrors.lastName"
+            class="invalid-feedback d-block"
+          >
+            {{ validationErrors.lastName }}
+          </div>
         </div>
       </div>
       <div class="col-md-6">
@@ -56,14 +69,17 @@
           >
           <input
             v-model="body.phone"
-            required
             type="text"
             id="phone"
             name="phone"
             class="form-control shadow-none"
+            :class="{ 'is-invalid': validationErrors.phone }"
             placeholder="Enter your number"
             inputmode="numeric"
           />
+          <div v-if="validationErrors.phone" class="invalid-feedback d-block">
+            {{ validationErrors.phone }}
+          </div>
         </div>
       </div>
       <div class="col-md-6">
@@ -73,14 +89,17 @@
           >
           <input
             type="email"
-            required
             v-model="body.email"
             id="email"
             name="email"
             class="form-control shadow-none"
+            :class="{ 'is-invalid': validationErrors.email }"
             placeholder="Enter your email address"
             inputmode="email"
           />
+          <div v-if="validationErrors.email" class="invalid-feedback d-block">
+            {{ validationErrors.email }}
+          </div>
         </div>
       </div>
       <div class="col-md-6">
@@ -92,9 +111,13 @@
             id="salary"
             name="salary"
             class="form-control shadow-none"
+            :class="{ 'is-invalid': validationErrors.salary }"
             placeholder="Enter Salary"
             inputmode="numeric"
           />
+          <div v-if="validationErrors.salary" class="invalid-feedback d-block">
+            {{ validationErrors.salary }}
+          </div>
         </div>
       </div>
       <div class="col-md-6">
@@ -105,6 +128,8 @@
           <auto-complete-google
             id="address"
             placeholder="Enter your address"
+            :class="{ 'is-invalid': validationErrors.address }"
+            :validationErrors="validationErrors"
             @update="
               (e) => {
                 body.address = e;
@@ -112,6 +137,9 @@
             "
             @updateT="afterUpdateT"
           />
+          <div v-if="validationErrors.address" class="invalid-feedback d-block">
+            {{ validationErrors.address }}
+          </div>
         </div>
       </div>
       <div class="col-md-6">
@@ -123,8 +151,12 @@
             id="city"
             name="city"
             class="form-control shadow-none"
+            :class="{ 'is-invalid': validationErrors.city }"
             placeholder="Enter your city name"
           />
+          <div v-if="validationErrors.city" class="invalid-feedback d-block">
+            {{ validationErrors.city }}
+          </div>
         </div>
       </div>
       <div class="col-md-6">
@@ -138,8 +170,15 @@
             id="postalCode"
             name="postalCode"
             class="form-control shadow-none"
+            :class="{ 'is-invalid': validationErrors.postalCode }"
             placeholder="Enter Postal Code"
           />
+          <div
+            v-if="validationErrors.postalCode"
+            class="invalid-feedback d-block"
+          >
+            {{ validationErrors.postalCode }}
+          </div>
         </div>
       </div>
       <div class="col-md-6">
@@ -150,6 +189,7 @@
           <select
             v-model="body.country"
             class="form-control select-control-1 shadow-none"
+            :class="{ 'is-invalid': validationErrors.country }"
             name="country"
             id="countries"
           >
@@ -162,6 +202,9 @@
               {{ country.name }}
             </option>
           </select>
+          <div v-if="validationErrors.country" class="invalid-feedback d-block">
+            {{ validationErrors.country }}
+          </div>
         </div>
       </div>
       <div class="col-md-6">
@@ -172,6 +215,7 @@
           <select
             v-model="body.province"
             class="form-control select-control-1 shadow-none"
+            :class="{ 'is-invalid': validationErrors.province }"
             name="province"
             id="province1"
           >
@@ -183,6 +227,12 @@
               {{ province.name }}
             </option>
           </select>
+          <div
+            v-if="validationErrors.province"
+            class="invalid-feedback d-block"
+          >
+            {{ validationErrors.province }}
+          </div>
         </div>
       </div>
     </div>
@@ -196,14 +246,20 @@
             >Username</label
           >
           <input
-            required
             v-model="body.userName"
             type="text"
             id="userName"
             name="userName"
             class="form-control shadow-none"
+            :class="{ 'is-invalid': validationErrors.userName }"
             placeholder="Enter Username"
           />
+          <div
+            v-if="validationErrors.userName"
+            class="invalid-feedback d-block"
+          >
+            {{ validationErrors.userName }}
+          </div>
         </div>
       </div>
       <div class="col-md-6">
@@ -212,14 +268,20 @@
             >Password</label
           >
           <input
-            required
             v-model="body.password"
             type="text"
             id="password"
             name="password"
             class="form-control shadow-none"
+            :class="{ 'is-invalid': validationErrors.password }"
             placeholder="Enter Password"
           />
+          <div
+            v-if="validationErrors.password"
+            class="invalid-feedback d-block"
+          >
+            {{ validationErrors.password }}
+          </div>
         </div>
       </div>
       <div class="d-flex flex-wrap justify-content-between">
@@ -266,6 +328,10 @@
       class="text-link-2 text-blue-1 border-0 my-3 d-table postal-area-adder-1"
       ><i class="fas fa-plus me-1"></i> Add more...</a
     >
+    
+    <div v-if="validationErrors.workingArea" class="invalid-feedback d-block">
+      {{ validationErrors.workingArea }}
+    </div>
 
     <v-divider />
     <p class="co-title-1 mb-3">Work Schedule</p>
@@ -383,6 +449,9 @@
             </div>
           </div>
         </div>
+        <div v-if="validationErrors.workingSchedule" class="invalid-feedback d-block">
+          {{ validationErrors.workingSchedule }}
+        </div>
       </div>
       <div v-if="sunday" class="col-md-6">
         <div class="form-group mb-3">
@@ -396,7 +465,6 @@
             class="custom-time-picker"
             :show-second="false"
             :minute-step="1"
-            @change="validateTime(sundayPayload.start, 'Sunday', 'start')"
           />
         </div>
       </div>
@@ -410,7 +478,6 @@
             class="custom-time-picker"
             :show-second="false"
             :minute-step="1"
-            @change="validateTime(sundayPayload.end, 'Sunday', 'end')"
           />
         </div>
       </div>
@@ -426,7 +493,6 @@
             class="custom-time-picker"
             :show-second="false"
             :minute-step="1"
-            @change="validateTime(thursdayPayload.start, 'Thursday', 'start')"
           />
         </div>
       </div>
@@ -442,7 +508,6 @@
             class="custom-time-picker"
             :show-second="false"
             :minute-step="1"
-            @change="validateTime(thursdayPayload.end, 'Thursday', 'end')"
           />
         </div>
       </div>
@@ -458,7 +523,6 @@
             class="custom-time-picker"
             :show-second="false"
             :minute-step="1"
-            @change="validateTime(fridayPayload.start, 'Friday', 'start')"
           />
         </div>
       </div>
@@ -472,7 +536,6 @@
             class="custom-time-picker"
             :show-second="false"
             :minute-step="1"
-            @change="validateTime(fridayPayload.end, 'Friday', 'end')"
           />
         </div>
       </div>
@@ -488,7 +551,6 @@
             class="custom-time-picker"
             :show-second="false"
             :minute-step="1"
-            @change="validateTime(mondayPayload.start, 'Monday', 'start')"
           />
         </div>
       </div>
@@ -502,7 +564,6 @@
             class="custom-time-picker"
             :show-second="false"
             :minute-step="1"
-            @change="validateTime(mondayPayload.end, 'Monday', 'end')"
           />
         </div>
       </div>
@@ -518,7 +579,6 @@
             class="custom-time-picker"
             :show-second="false"
             :minute-step="1"
-            @change="validateTime(tuesdayPayload.start, 'Tuesday', 'start')"
           />
         </div>
       </div>
@@ -532,7 +592,6 @@
             class="custom-time-picker"
             :show-second="false"
             :minute-step="1"
-            @change="validateTime(tuesdayPayload.end, 'Tuesday', 'end')"
           />
         </div>
       </div>
@@ -548,7 +607,6 @@
             class="custom-time-picker"
             :show-second="false"
             :minute-step="1"
-            @change="validateTime(wednesdayPayload.start, 'Wednesday', 'start')"
           />
         </div>
       </div>
@@ -564,7 +622,6 @@
             class="custom-time-picker"
             :show-second="false"
             :minute-step="1"
-            @change="validateTime(wednesdayPayload.end, 'Wednesday', 'end')"
           />
         </div>
       </div>
@@ -580,7 +637,6 @@
             class="custom-time-picker"
             :show-second="false"
             :minute-step="1"
-            @change="validateTime(saturdayPayload.start, 'Saturday', 'start')"
           />
         </div>
       </div>
@@ -596,7 +652,6 @@
             class="custom-time-picker"
             :show-second="false"
             :minute-step="1"
-            @change="validateTime(saturdayPayload.end, 'Saturday', 'end')"
           />
         </div>
       </div>
@@ -663,9 +718,9 @@ export default {
       countries: [],
       isFetchingPostalData: false,
       postalCodeDebounce: null, // Add this line
-      timeValidationErrors: {}, // Add validation errors tracking
       timezoneAbbr: "",
       autoGenerateButtonLoading: false,
+      validationErrors: {},
       body: {
         fullName: "",
         lastName: "",
@@ -738,49 +793,6 @@ export default {
       },
       immediate: false,
     },
-    // Watch for time changes to trigger validation
-    "sundayPayload.start"() {
-      this.validateTime(this.sundayPayload.start, "Sunday", "start");
-    },
-    "sundayPayload.end"() {
-      this.validateTime(this.sundayPayload.end, "Sunday", "end");
-    },
-    "mondayPayload.start"() {
-      this.validateTime(this.mondayPayload.start, "Monday", "start");
-    },
-    "mondayPayload.end"() {
-      this.validateTime(this.mondayPayload.end, "Monday", "end");
-    },
-    "tuesdayPayload.start"() {
-      this.validateTime(this.tuesdayPayload.start, "Tuesday", "start");
-    },
-    "tuesdayPayload.end"() {
-      this.validateTime(this.tuesdayPayload.end, "Tuesday", "end");
-    },
-    "wednesdayPayload.start"() {
-      this.validateTime(this.wednesdayPayload.start, "Wednesday", "start");
-    },
-    "wednesdayPayload.end"() {
-      this.validateTime(this.wednesdayPayload.end, "Wednesday", "end");
-    },
-    "thursdayPayload.start"() {
-      this.validateTime(this.thursdayPayload.start, "Thursday", "start");
-    },
-    "thursdayPayload.end"() {
-      this.validateTime(this.thursdayPayload.end, "Thursday", "end");
-    },
-    "fridayPayload.start"() {
-      this.validateTime(this.fridayPayload.start, "Friday", "start");
-    },
-    "fridayPayload.end"() {
-      this.validateTime(this.fridayPayload.end, "Friday", "end");
-    },
-    "saturdayPayload.start"() {
-      this.validateTime(this.saturdayPayload.start, "Saturday", "start");
-    },
-    "saturdayPayload.end"() {
-      this.validateTime(this.saturdayPayload.end, "Saturday", "end");
-    },
   },
   methods: {
     autoGenerateButton() {
@@ -805,7 +817,7 @@ export default {
           this.drawer = false;
         });
     },
-       async copyToClipboard() {
+    async copyToClipboard() {
       try {
         await navigator.clipboard.writeText(
           `user name : ${this.body.userName} \npassword : ${this.body.password}`
@@ -935,7 +947,7 @@ export default {
       if (!timeValue) {
         return 0; // Return 0 for null/undefined values
       }
-      
+
       let timeString;
 
       // Handle moment object from Ant Design TimePicker
@@ -944,7 +956,11 @@ export default {
       } else if (typeof timeValue === "string") {
         timeString = timeValue;
       } else {
-        console.warn("Unexpected time value type:", typeof timeValue, timeValue);
+        console.warn(
+          "Unexpected time value type:",
+          typeof timeValue,
+          timeValue
+        );
         return 0; // Return 0 for unexpected types instead of throwing error
       }
 
@@ -984,11 +1000,145 @@ export default {
         .toString()
         .padStart(2, "0")}`;
     },
+    // Validation methods
+    validateCanadianPhone(phone) {
+      if (!phone) return false;
+
+      // Remove all non-digits
+      const cleanPhone = phone.replace(/\D/g, "");
+
+      // Canadian phone number validation: exactly 10 digits
+      if (cleanPhone.length !== 10) return false;
+
+      // Check if it's a valid Canadian area code (starts with 2-9, not 0 or 1)
+      const areaCode = cleanPhone.substring(0, 3);
+      return !areaCode.startsWith("0") && !areaCode.startsWith("1");
+    },
+
+    validateEmail(email) {
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      return emailRegex.test(email);
+    },
+
+    validateForm() {
+      let isValid = true;
+
+      // Clear previous errors
+      this.validationErrors = {};
+
+      // Validate required fields
+      const requiredFields = [
+        "fullName",
+        "lastName",
+        "phone",
+        "salary",
+        "address",
+        "email",
+        "city",
+        "postalCode",
+        "country",
+        "province",
+        "userName",
+        "password",
+      ];
+
+      requiredFields.forEach((field) => {
+        const value = this.body[field];
+        if (!value || (typeof value === 'string' && value.trim() === "")) {
+          this.$set(
+            this.validationErrors,
+            field,
+            `${this.getFieldLabel(field)} is required`
+          );
+          isValid = false;
+        }
+      });
+
+      // Validate phone number
+      if (this.body.phone && !this.validateCanadianPhone(this.body.phone)) {
+        this.$set(
+          this.validationErrors,
+          "phone",
+          "Please enter a valid Canadian phone number"
+        );
+        isValid = false;
+      }
+
+      // Validate email
+      if (this.body.email && !this.validateEmail(this.body.email)) {
+        this.$set(
+          this.validationErrors,
+          "email",
+          "Please enter a valid email address"
+        );
+        isValid = false;
+      }
+
+       // Validate salary
+       if (
+         this.body.salary &&
+         (isNaN(this.body.salary) || this.body.salary < 0)
+       ) {
+         this.$set(
+           this.validationErrors,
+           "salary",
+           "Salary must be a positive number"
+         );
+         isValid = false;
+       }
+
+      // Validate working area - at least one working area must be defined
+      const hasValidWorkingArea = this.body.workingArea.some(area => 
+        area && area !== '' && (typeof area === 'string' ? area.trim() !== '' : true)
+      );
+       if (!hasValidWorkingArea) {
+         this.$set(
+           this.validationErrors,
+           "workingArea",
+           "At least one working area is required"
+         );
+         isValid = false;
+       }
+
+       // Validate work schedule - at least one working day must be selected
+       const hasWorkingDay = this.sunday || this.monday || this.tuesday || 
+                            this.wednesday || this.thursday || this.friday || this.saturday;
+       if (!hasWorkingDay) {
+         this.$set(
+           this.validationErrors,
+           "workingSchedule",
+           "At least one working day must be selected"
+         );
+         isValid = false;
+       }
+
+       return isValid;
+    },
+
+    getFieldLabel(field) {
+       const labels = {
+         fullName: "First Name",
+         lastName: "Last Name",
+         phone: "Phone Number",
+         email: "Email Address",
+         city: "City",
+         address: "Home Address",
+         postalCode: "Postal Code",
+         country: "Country",
+         province: "Province",
+         userName: "Username",
+         password: "Password",
+         workingArea: "Working Area",
+         workingSchedule: "Work Schedule",
+       };
+      return labels[field] || field;
+    },
+
     submit() {
-      // Validate all times before submission
-      if (!this.validateAllTimes()) {
+      // Use custom validation to validate the entire form
+      if (!this.validateForm()) {
         this.$root.Notification.error(
-          "Please fix the time validation errors before submitting"
+          "Please fix the validation errors before submitting"
         );
         return;
       }
@@ -1013,13 +1163,21 @@ export default {
           start: this.convertTimeStringToNumber(this.tuesdayPayload.start),
           end: this.convertTimeStringToNumber(this.tuesdayPayload.end),
         });
-      if (this.wednesday && this.wednesdayPayload.start && this.wednesdayPayload.end)
+      if (
+        this.wednesday &&
+        this.wednesdayPayload.start &&
+        this.wednesdayPayload.end
+      )
         this.body.workingSchedule.push({
           dayOfWeek: 3,
           start: this.convertTimeStringToNumber(this.wednesdayPayload.start),
           end: this.convertTimeStringToNumber(this.wednesdayPayload.end),
         });
-      if (this.thursday && this.thursdayPayload.start && this.thursdayPayload.end)
+      if (
+        this.thursday &&
+        this.thursdayPayload.start &&
+        this.thursdayPayload.end
+      )
         this.body.workingSchedule.push({
           dayOfWeek: 4,
           start: this.convertTimeStringToNumber(this.thursdayPayload.start),
@@ -1031,7 +1189,11 @@ export default {
           start: this.convertTimeStringToNumber(this.fridayPayload.start),
           end: this.convertTimeStringToNumber(this.fridayPayload.end),
         });
-      if (this.saturday && this.saturdayPayload.start && this.saturdayPayload.end)
+      if (
+        this.saturday &&
+        this.saturdayPayload.start &&
+        this.saturdayPayload.end
+      )
         this.body.workingSchedule.push({
           dayOfWeek: 6,
           start: this.convertTimeStringToNumber(this.saturdayPayload.start),
@@ -1061,154 +1223,6 @@ export default {
             this.dialog = false;
           }
         });
-    },
-    // Time validation method - updated for Ant Design TimePicker (moment objects)
-    validateTime(timeValue, dayName, field) {
-      if (!timeValue) return true;
-
-      let hours, minutes;
-
-      // Handle moment object from Ant Design TimePicker
-      if (timeValue && typeof timeValue.format === "function") {
-        const timeString = timeValue.format("HH:mm");
-        [hours, minutes] = timeString.split(":").map(Number);
-      } else if (typeof timeValue === "string") {
-        // Fallback for string format
-        [hours, minutes] = timeValue.split(":").map(Number);
-      } else {
-        return true; // Skip validation if format is unexpected
-      }
-
-      // Check if time format is valid (hours: 0-23, minutes: 0-59)
-      if (hours < 0 || hours > 23 || minutes < 0 || minutes > 59) {
-        const errorKey = `${dayName}_${field}`;
-        this.$set(this.timeValidationErrors, errorKey, true);
-        this.$root.Notification.error(
-          `${dayName} ${field} time format is invalid (must be 00:00 to 23:59)`
-        );
-        return false;
-      }
-
-      // For end time, check if it's less than start time (cross-midnight not allowed)
-      if (field === "end") {
-        const startTime = this.getTimeInMinutes(dayName, "start");
-        const endTime = hours * 60 + minutes;
-
-        if (endTime <= startTime) {
-          const errorKey = `${dayName}_${field}`;
-          this.$set(this.timeValidationErrors, errorKey, true);
-          this.$root.Notification.error(
-            `${dayName} end time cannot be earlier than or equal to start time (cross-midnight not allowed)`
-          );
-          return false;
-        }
-      }
-
-      const errorKey = `${dayName}_${field}`;
-      this.$set(this.timeValidationErrors, errorKey, false);
-      return true;
-    },
-
-    getTimeInMinutes(dayName, field) {
-      let payload;
-      switch (dayName) {
-        case "Sunday":
-          payload = this.sundayPayload;
-          break;
-        case "Monday":
-          payload = this.mondayPayload;
-          break;
-        case "Tuesday":
-          payload = this.tuesdayPayload;
-          break;
-        case "Wednesday":
-          payload = this.wednesdayPayload;
-          break;
-        case "Thursday":
-          payload = this.thursdayPayload;
-          break;
-        case "Friday":
-          payload = this.fridayPayload;
-          break;
-        case "Saturday":
-          payload = this.saturdayPayload;
-          break;
-        default:
-          return 0;
-      }
-
-      if (!payload[field]) return 0;
-
-      let hours, minutes;
-
-      // Handle moment object from Ant Design TimePicker
-      if (payload[field] && typeof payload[field].format === "function") {
-        const timeString = payload[field].format("HH:mm");
-        [hours, minutes] = timeString.split(":").map(Number);
-      } else if (typeof payload[field] === "string") {
-        // Fallback for string format
-        [hours, minutes] = payload[field].split(":").map(Number);
-      } else {
-        return 0;
-      }
-
-      return hours * 60 + minutes;
-    },
-
-    validateAllTimes() {
-      let isValid = true;
-
-      // Validate all selected days
-      if (this.sunday) {
-        if (!this.validateTime(this.sundayPayload.start, "Sunday", "start"))
-          isValid = false;
-        if (!this.validateTime(this.sundayPayload.end, "Sunday", "end"))
-          isValid = false;
-      }
-      if (this.monday) {
-        if (!this.validateTime(this.mondayPayload.start, "Monday", "start"))
-          isValid = false;
-        if (!this.validateTime(this.mondayPayload.end, "Monday", "end"))
-          isValid = false;
-      }
-      if (this.tuesday) {
-        if (!this.validateTime(this.tuesdayPayload.start, "Tuesday", "start"))
-          isValid = false;
-        if (!this.validateTime(this.tuesdayPayload.end, "Tuesday", "end"))
-          isValid = false;
-      }
-      if (this.wednesday) {
-        if (
-          !this.validateTime(this.wednesdayPayload.start, "Wednesday", "start")
-        )
-          isValid = false;
-        if (!this.validateTime(this.wednesdayPayload.end, "Wednesday", "end"))
-          isValid = false;
-      }
-      if (this.thursday) {
-        if (!this.validateTime(this.thursdayPayload.start, "Thursday", "start"))
-          isValid = false;
-        if (!this.validateTime(this.thursdayPayload.end, "Thursday", "end"))
-          isValid = false;
-      }
-      if (this.friday) {
-        if (!this.validateTime(this.fridayPayload.start, "Friday", "start"))
-          isValid = false;
-        if (!this.validateTime(this.fridayPayload.end, "Friday", "end"))
-          isValid = false;
-      }
-      if (this.saturday) {
-        if (!this.validateTime(this.saturdayPayload.start, "Saturday", "start"))
-          isValid = false;
-        if (!this.validateTime(this.saturdayPayload.end, "Saturday", "end"))
-          isValid = false;
-      }
-
-      return isValid;
-    },
-
-    isTimeFieldError(dayName, field) {
-      return this.timeValidationErrors[`${dayName}_${field}`] || false;
     },
 
     // Initialize time pickers after DOM is ready
