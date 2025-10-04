@@ -1468,7 +1468,6 @@ export default {
           lat: item.driver.lat,
           lng: item.driver.lng,
         };
-
         const isBlink = item.driver?.isBlink === true;
 
         // Get or create marker info
