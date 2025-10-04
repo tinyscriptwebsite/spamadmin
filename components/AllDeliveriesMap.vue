@@ -30,6 +30,8 @@
             margin-right: -0.5rem;
             margin-top: 1rem;
             z-index: inherit;
+            display: flex;
+            gap: 0.5rem;
           "
         >
           <toggle-online-markers
