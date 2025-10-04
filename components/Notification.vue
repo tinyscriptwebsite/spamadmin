@@ -9,7 +9,7 @@
     center
     class="pa-4"
   >
-    <h3 class="font-weight-bold text-h5">{{ message }}</h3>
+    <h3 class="font-weight-bold text-h5 text-white">{{ message }}</h3>
     <template #action="{ attrs }">
       <v-btn icon v-bind="attrs" @click="showSnackbar = false">
         <v-icon>{{ mdiClose }}</v-icon>
