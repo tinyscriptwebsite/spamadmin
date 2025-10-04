@@ -392,7 +392,7 @@ export default {
       boundsDuration: 500,
       map: undefined,
       isInitialLoad: true,
-      center: { lat: 43.648002, lng: -79.564002 }, // Default center (Ahmedabad, India)
+      center: { lat: 43.648002, lng: -79.564002 }, // Default center (Toronto)
       zoom: 20, // Default zoom level
       postalCodePolygon: null,
       cityPolygon: null,
@@ -1523,11 +1523,11 @@ export default {
               markerInfo.marker.remove();
             }
           } else {
-            if (this.showOfflineMarkers) {
-              markerInfo.marker.addTo(this.map);
-            } else {
-              markerInfo.marker.remove();
-            }
+            // if (this.showOfflineMarkers) {
+            //   markerInfo.marker.addTo(this.map);
+            // } else {
+            //   markerInfo.marker.remove();
+            // }
           }
         } else {
           const marker = this.$mapbox.utils
@@ -1616,9 +1616,9 @@ export default {
             markerInfo.marker.addTo(this.map);
           }
         } else {
-          if (this.showOfflineMarkers) {
-            markerInfo.marker.addTo(this.map);
-          }
+          // if (this.showOfflineMarkers) {
+          //   markerInfo.marker.addTo(this.map);
+          // }
         }
 
         // Route calculation (only in-progress orders)
@@ -2096,17 +2096,16 @@ export default {
                 m._id === driver.driver?._id
             );
 
-            // Show the offline marker if it exists
-            if (markerInfo?.marker) {
-              markerInfo.marker.addTo(this.map);
-            }
+            // // Show the offline marker if it exists
+            // if (markerInfo?.marker) {
+            //   markerInfo.marker.addTo(this.map);
+            // }
 
             return {
               ...driver.driver,
               _marker: markerInfo,
             };
           });
-
         this.showDialog = true;
       } else {
         // Close dialog, hide offline markers, show online ones
@@ -2143,6 +2142,9 @@ export default {
     zoomToDriver(selectedDriver) {
       if (selectedDriver) {
         // Create bounds around the single point
+        if(selectedDriver._marker.marker) {
+          selectedDriver._marker.marker.addTo(this.map);
+        }
         const bounds = new mapboxgl.LngLatBounds().extend([
           selectedDriver.lng,
           selectedDriver.lat,
@@ -2150,7 +2152,7 @@ export default {
 
         // Fit map to that bound with some padding
         this.map.fitBounds(bounds, {
-          padding: 100, // adjust to taste
+          padding: 10, // adjust to taste
           duration: this.boundsDuration, // smooth animation
         });
 
