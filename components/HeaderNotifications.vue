@@ -1,8 +1,16 @@
 <template>
   <div>
     <a class="header-link-1" @click="drawer = true">
-      <img src="/images/bell-icon-1.webp" width="20" height="21" alt="🔔" class="d-block mw-100 h-auto" />
-      <span v-if="totalCounter > 0" class="header-noti-counter blink-active">{{ totalCounter }}</span>
+      <img
+        src="/images/bell-icon-1.webp"
+        width="20"
+        height="21"
+        alt="🔔"
+        class="d-block mw-100 h-auto"
+      />
+      <span v-if="totalCounter > 0" class="header-noti-counter blink-active">{{
+        totalCounter
+      }}</span>
     </a>
     <v-navigation-drawer v-model="drawer" fixed right width="450" app>
       <div class="text-start pa-4">
@@ -10,12 +18,19 @@
           <p class="di-title-1">Notifications</p>
 
           <div class="d-flex align-center justify-center">
-            <a href="javascript:" @click="drawer = false" title="Close"><i class="fas fa-times"></i></a>
+            <a href="javascript:" @click="drawer = false" title="Close"
+              ><i class="fas fa-times"></i
+            ></a>
           </div>
         </div>
 
         <!-- Tabs for different notification types -->
-        <v-tabs v-model="activeTab" background-color="transparent" color="primary" grow>
+        <v-tabs
+          v-model="activeTab"
+          background-color="transparent"
+          color="primary"
+          grow
+        >
           <v-tab>General</v-tab>
           <v-tab>Messages</v-tab>
         </v-tabs>
@@ -24,13 +39,23 @@
 
         <!-- General Notifications Tab -->
         <div v-else-if="activeTab === 0" class="my-5">
-          <a v-for="item in items" :key="item._id" :class="{
-            'noti-item': true,
-            'grey lighten-4 rounded-lg py-4': item.hasRead,
-          }" @click="updateHasReadProperty(item)">
+          <a
+            v-for="item in items"
+            :key="item._id"
+            :class="{
+              'noti-item': true,
+              'grey lighten-4 rounded-lg py-4': item.hasRead,
+            }"
+            @click="updateHasReadProperty(item)"
+          >
             <div class="noti-item-left">
-              <img :src="`/images/${item.icon}`" alt="ETA" width="42" height="42"
-                class="object-fit-cover w-100 h-100 rounded" />
+              <img
+                :src="`/images/${item.icon}`"
+                alt="ETA"
+                width="42"
+                height="42"
+                class="object-fit-cover w-100 h-100 rounded"
+              />
             </div>
             <div class="noti-item-middle">
               <div class="noti-item-middle-header">
@@ -38,7 +63,9 @@
                   <p class="nimh-text-1">{{ item.title }}</p>
                 </div>
                 <div class="nimh-right text-end">
-                  <p class="nimh-text-2">{{ new Date(item.createdAt).toDateString() }}</p>
+                  <p class="nimh-text-2">
+                    {{ new Date(item.createdAt).toDateString() }}
+                  </p>
                 </div>
               </div>
               <div class="noti-item-middle-body mt-1">
@@ -63,17 +90,26 @@
 
         <!-- Messages Tab -->
         <div v-else-if="activeTab === 1" class="my-5">
-          <div v-if="chatUnreadCounts && Object.keys(chatUnreadCounts).length > 0">
-            <div v-for="(count, chatId) in chatUnreadCounts" :key="chatId"
+          <div
+            v-if="chatUnreadCounts && Object.keys(chatUnreadCounts).length > 0"
+          >
+            <div
+              v-for="(count, chatId) in chatUnreadCounts"
+              :key="chatId"
               class="chat-notification-item d-flex align-center justify-space-between pa-3 mb-2 rounded-lg"
-              :class="{ 'grey lighten-4': count === 0 }">
+              :class="{ 'grey lighten-4': count === 0 }"
+            >
               <div class="d-flex align-center">
                 <div class="chat-icon mr-3">
                   <i class="fas fa-comments text-primary"></i>
                 </div>
                 <div>
-                  <p class="font-weight-medium mb-1">Chat #{{ chatId.slice(-6) }}</p>
-                  <p class="text-caption text-muted">{{ count }} unread message{{ count !== 1 ? 's' : '' }}</p>
+                  <p class="font-weight-medium mb-1">
+                    Chat #{{ chatId.slice(-6) }}
+                  </p>
+                  <p class="text-caption text-muted">
+                    {{ count }} unread message{{ count !== 1 ? "s" : "" }}
+                  </p>
                 </div>
               </div>
               <div class="d-flex align-center">
@@ -92,20 +128,32 @@
       </div>
     </v-navigation-drawer>
     <div v-if="drawer" @click="drawer = false" class="backdrop"></div>
-    <order-information v-if="id && orderId" :key="id" :useSingleDrawer="true" :id="id" :text="orderId"
-      @close="clearOrderInfo" :driverId="driverId" @open-chat="OpenExternalChat" />
+    <order-information
+      v-if="id && orderId"
+      :key="id"
+      :useSingleDrawer="true"
+      :id="id"
+      :text="orderId"
+      @close="clearOrderInfo"
+      :driverId="driverId"
+      @open-chat="OpenExternalChat"
+    />
 
-    <external-chat v-model="showExternalChat" :orderId="currentChatOrderId" :driverName="currentChatDriverName" />
+    <external-chat
+      v-model="showExternalChat"
+      :orderId="currentChatOrderId"
+      :driverName="currentChatDriverName"
+    />
   </div>
 </template>
 
 <script>
-import { mapGetters } from 'vuex';
-import UnreadCountBadge from './UnreadCountBadge.vue';
+import { mapGetters } from "vuex";
+import UnreadCountBadge from "./UnreadCountBadge.vue";
 
 export default {
   components: {
-    UnreadCountBadge
+    UnreadCountBadge,
   },
   data() {
     return {
@@ -124,10 +172,7 @@ export default {
     };
   },
   computed: {
-    ...mapGetters('chat', [
-      'getTotalUnreadCount',
-      'getChatUnreadCounts'
-    ]),
+    ...mapGetters("chat", ["getTotalUnreadCount", "getChatUnreadCounts"]),
 
     chatUnreadCounts() {
       return this.getChatUnreadCounts;
@@ -139,7 +184,7 @@ export default {
 
     totalCounter() {
       return this.counter + this.chatCounter;
-    }
+    },
   },
   created() {
     this.getData();
@@ -171,17 +216,22 @@ export default {
     requestUnreadCount() {
       // Request total unread count
       if (this.$root.socket && this.$root.socket.connected) {
-        this.$root.socket.emit('unread_count');
+        this.$root.socket.emit("unread_count");
       }
     },
-    
+
     requestChatUnreadCounts() {
       // Request chat-specific unread counts
       if (this.$root.socket && this.$root.socket.connected) {
         // Get existing chat IDs from the store and request their unread counts
-        const existingChatIds = Object.keys(this.$store.state.chat.chatUnreadCounts);
-        existingChatIds.forEach(chatId => {
-          this.$root.socket.emit('chat_unread_count', JSON.stringify({ chatId }));
+        const existingChatIds = Object.keys(
+          this.$store.state.chat.chatUnreadCounts
+        );
+        existingChatIds.forEach((chatId) => {
+          this.$root.socket.emit(
+            "chat_unread_count",
+            JSON.stringify({ chatId })
+          );
         });
       }
     },
@@ -211,8 +261,13 @@ export default {
         .then((response) => {
           this.loading = false;
           if (response.data.status) {
-            if (!item.metadata?.url.startsWith("/orders")) this.$router.push(item.metadata?.url);
-            else {
+            if (!item.metadata?.url.startsWith("/orders"))
+              this.$router.push(item.metadata?.url);
+            else if (item.title.includes("minutes Delivery in progress")) {
+              this.$router.push(
+                "/deliveries/all-deliveries?driverId=" + item.metadata?.driverId
+              );
+            } else {
               this.id = item.metadata?._id;
               this.orderId = item.metadata?.orderId;
               this.driverId = item.metadata?.driverId;

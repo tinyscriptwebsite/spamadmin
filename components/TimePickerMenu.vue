@@ -85,8 +85,6 @@ export default {
       }
     },
     currentValue(newVal, oldVal) {
-      console.log(`TimePickerMenu ${this.day} ${this.field}:`, oldVal, '->', newVal);
-      console.log('Payload after change:', this.payload);
     },
   },
   methods: {

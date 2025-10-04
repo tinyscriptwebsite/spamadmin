@@ -788,7 +788,6 @@ export default {
         // 1. Not a collection order
         // 2. Postal code has changed
         // 3. Postal code meets minimum length for the country
-        console.log(newVal);
         if (newVal && this.shouldFetchPostalCode(newVal)) {
           this.debouncedFetchPostalData(newVal);
         }
@@ -951,47 +950,38 @@ export default {
       // Set province/state based on country
       if (this.body.country) {
         const provinceName = getComponent(["region"]);
-        console.log(provinceName);
         if (this.body.country === "CA") {
           // For Canada, find by state code (e.g., "ON")
           const province = this.proviances.find(
             (p) => p.state_code === provinceName || p.name === provinceName
           );
-          console.log(province);
           if (province) this.body.province = province.state_code;
         } else {
           // For other countries, use the name
           const province = this.proviances.find(
             (p) => p.name === provinceName || p.state_code === provinceName
           );
-          console.log(province);
           if (province)
             this.body.province = province.state_code || province.name;
         }
       }
     },
     afterUpdateT(e) {
-      console.log(e);
       this.body.city = e.city;
       this.body.postalCode = e.postalCode;
-      console.log(e.country);
       this.body.country = this.countries.find(
         (country) => country.name === e.country
       )?.code;
-      console.log(this.body.country);
-      console.log(this.proviances);
       if (this.proviances && this.proviances.length === 0) {
         this.proviances = orderProvinces.filter(
           (province) => province.country_code === this.body.country
         );
       }
       this.body.province = this.proviances.find((province) => {
-        console.log(province);
         return (
           province.name === e.province || province.state_code === e.province
         );
       })?.state_code;
-      console.log(this.body.province);
     },
     convertTimeStringToNumber(timeString) {
       if (typeof timeString !== "string") {

@@ -406,6 +406,7 @@ export default {
       drivers: [],
       driversList: [],
       showDialog: false,
+      driverIdParams: null,
       dialogTitle: "",
       driverOnlineOfflineList: [],
       showExternalChat: false,
@@ -442,6 +443,11 @@ export default {
     }
     this.loadMapbox();
     this.setupGlobalEventDelegation();
+    if (this.$route.query.driverId) {
+      setTimeout(() => {
+        this.driverIdParams = this.$route.query.driverId;
+      }, 5000);
+    }
   },
   beforeDestroy() {
     // Clear all routes from the map
@@ -490,6 +496,18 @@ export default {
     }
   },
   watch: {
+    "$route.query": {
+      handler(newQuery) {
+        if (!newQuery.driverId) return;
+        this.zoomToETADriver(newQuery.driverId);
+      },
+      deep: true,
+    },
+    driverIdParams: function (newVal) {
+      if (newVal) {
+        this.zoomToETADriver(newVal);
+      }
+    },
     async showMarkerInfoInDialog(newVal) {
       if (newVal) {
         // Handle both string (legacy) and object (new) formats
@@ -770,7 +788,25 @@ export default {
         }, this.refreshIntervalMs);
       }
     },
-
+    zoomToETADriver(driverId) {
+      if (this.drivers.length === 0) {
+        setTimeout(() => this.zoomToETADriver(driverId), 2000);
+        return;
+      }
+      const driver = this.drivers.find(
+        (item) => item.driver._id === driverId
+      )?.driver;
+      const bounds = new mapboxgl.LngLatBounds().extend([
+        driver.lng,
+        driver.lat,
+      ]);
+      // Fit map to that bound with some padding
+      this.map.fitBounds(bounds, {
+        padding: 10, // adjust to taste
+        duration: this.boundsDuration, // smooth animation
+      });
+      this.$router.push({ query: {} });
+    },
     // Stop refreshing
     stopAutoRefresh() {
       if (this.interval) {
@@ -2141,7 +2177,7 @@ export default {
     zoomToDriver(selectedDriver) {
       if (selectedDriver) {
         // Create bounds around the single point
-        if(selectedDriver._marker.marker) {
+        if (selectedDriver._marker.marker) {
           selectedDriver._marker.marker.addTo(this.map);
         }
         const bounds = new mapboxgl.LngLatBounds().extend([
