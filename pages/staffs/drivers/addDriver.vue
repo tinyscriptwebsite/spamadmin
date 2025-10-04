@@ -222,6 +222,19 @@
           />
         </div>
       </div>
+      <div class="d-flex flex-wrap justify-content-between">
+        <a class="btn-blue-1 white--text" @click="copyToClipboard"
+          >Copy Details</a
+        >
+        <v-btn
+          :loading="autoGenerateButtonLoading"
+          class="blue white--text rounded-lg"
+          outlined
+          large
+          @click="autoGenerateButton"
+          >Auto Generate</v-btn
+        >
+      </div>
     </div>
     <v-divider />
 
@@ -708,6 +721,7 @@ export default {
       postalCodeDebounce: null, // Add this line
       timeValidationErrors: {}, // Add validation errors tracking
       timezoneAbbr: "",
+      autoGenerateButtonLoading: false,
       body: {
         fullName: "",
         lastName: "",
@@ -826,6 +840,39 @@ export default {
     },
   },
   methods: {
+    autoGenerateButton() {
+      this.autoGenerateButtonLoading = true;
+      this.$axios({
+        url: `/api/v1/customer/new-credentials/DRIVER`,
+        method: "get",
+      })
+        .then((response) => {
+          this.autoGenerateButtonLoading = false;
+          if (response.data.status) {
+            this.body.userName = response.data.data.userName;
+            this.body.password = response.data.data.password;
+          } else if (response.data.message) {
+            this.$root.Notification.error(response.data.message);
+          }
+        })
+        .catch((e) => {
+          if (e?.response?.data?.message)
+            this.$root.Notification.error(e.response.data.message);
+          this.autoGenerateButtonLoading = false;
+          this.drawer = false;
+        });
+    },
+       async copyToClipboard() {
+      try {
+        await navigator.clipboard.writeText(
+          `user name : ${this.body.userName} \npassword : ${this.body.password}`
+        );
+        this.$root.Notification.info("Copied to clipboard");
+        // this.drawer = false;
+      } catch (err) {
+        this.$root.Notification.error("Failed to copy text to clipboard: ", err);
+      }
+    },
     shouldFetchPostalCode(postalCode) {
       // Basic length checks for different countries
       if (!postalCode) return false;

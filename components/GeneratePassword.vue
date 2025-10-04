@@ -95,7 +95,7 @@ export default {
     autoGenerateButton() {
       this.autoGenerateButtonLoading = true;
       this.$axios({
-        url: `/api/v1/customer/new-credentials/${this.id}`,
+        url: `/api/v1/customer/new-credentials/DRIVER`,
         method: "get",
       })
         .then((response) => {
