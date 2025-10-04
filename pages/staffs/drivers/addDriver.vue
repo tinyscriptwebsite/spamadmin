@@ -186,6 +186,44 @@
         </div>
       </div>
     </div>
+    <!-- Username and password -->
+    <v-divider />
+    <p class="co-title-1 mb-3">Credentials</p>
+    <div class="row">
+      <div class="col-md-6">
+        <div class="form-group mb-3">
+          <label class="fw-medium opacity-50 mb-1" for="userName"
+            >Username</label
+          >
+          <input
+            required
+            v-model="body.userName"
+            type="text"
+            id="userName"
+            name="userName"
+            class="form-control shadow-none"
+            placeholder="Enter Username"
+          />
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="form-group mb-3">
+          <label class="fw-medium opacity-50 mb-1" for="password"
+            >Password</label
+          >
+          <input
+            required
+            v-model="body.password"
+            type="text"
+            id="password"
+            name="password"
+            class="form-control shadow-none"
+            placeholder="Enter Password"
+          />
+        </div>
+      </div>
+    </div>
+    <v-divider />
 
     <p class="co-title-1 mb-3">Working Area</p>
     <div
@@ -604,41 +642,6 @@
             @input="validateTime(saturdayPayload.end, 'Saturday', 'end')"
           />
         </div>
-      </div>
-    </div>
-    <!-- Username and password -->
-    <v-divider />
-    <p class="co-title-1 mb-3">Credentials</p>
-    <div class="col-md-6">
-      <div class="form-group mb-3">
-        <label class="fw-medium opacity-50 mb-1" for="userName"
-          >Username</label
-        >
-        <input
-          required
-          v-model="body.userName"
-          type="text"
-          id="userName"
-          name="userName"
-          class="form-control shadow-none"
-          placeholder="Enter Username"
-        />
-      </div>
-    </div>
-    <div class="col-md-6">
-      <div class="form-group mb-3">
-        <label class="fw-medium opacity-50 mb-1" for="password"
-          >Password</label
-        >
-        <input
-          required
-          v-model="body.password"
-          type="text"
-          id="password"
-          name="password"
-          class="form-control shadow-none"
-          placeholder="Enter Password"
-        />
       </div>
     </div>
   </div>
