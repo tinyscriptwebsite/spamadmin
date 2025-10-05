@@ -171,6 +171,7 @@ export default {
         address: this.order?.client?.address,
         city: this.order?.client?.city,
         province: this.order?.client?.province,
+        location: this.order?.destinationLocation,
         country: this.order?.client?.country,
         postalCode: this.order?.client?.postalCode,
         phone: this.order?.client?.phone,
