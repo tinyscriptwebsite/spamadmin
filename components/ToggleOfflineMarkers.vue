@@ -46,7 +46,6 @@ export default {
 };
 </script> -->
 
-
 <template>
   <div
     :class="{
@@ -57,6 +56,7 @@ export default {
       background: offlineIsActive ? '#292b29' : 'white',
       color: offlineIsActive ? 'white' : 'black',
       width: 'fit-content !important',
+      cursor: 'pointer',
       padding: '4px 8px',
       borderRadius: '4px',
     }"

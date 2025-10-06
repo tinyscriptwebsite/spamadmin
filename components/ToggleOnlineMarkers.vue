@@ -58,6 +58,7 @@ export default {
       background: onlineIsActive ? '#2db53f' : 'white',
       color: onlineIsActive ? 'white' : 'black',
       width: 'fit-content !important',
+      cursor: 'pointer',
       padding: '4px 8px',
       borderRadius: '4px',
     }"
