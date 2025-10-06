@@ -998,7 +998,7 @@ export default {
       }
     },
     async refreshTimelineData() {
-      if (!this.order) return;
+      if (!this.order || this.order === "-") return;
 
       try {
         const response = await this.$axios({
