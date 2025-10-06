@@ -79,7 +79,7 @@ export default {
           url += `&destination=${this.postalCode}`;
         if (this.client?.length > 0) url += `&client=${this.client}`;
         if (this.orderId !== null) url += `&orderId=${this.orderId}`;
-        if (this.id?.length > 0) url += `&_id=${this.id}`;
+        if (this.id?.length > 0 && this.id !== "-") url += `&_id=${this.id}`;
 
         const { data } = await this.$axios({
           url,

@@ -616,7 +616,7 @@ export default {
       let url = `/api/v1/order?page=1&limit=${this.limit}&deleted=false${this.orderStatusQuery}${dateFilter}`;
       if (this.driver) url += `&driver=${this.driver}`;
       if (this.city) url += `&city=${this.city}`;
-      if (this.id) url += `&_id=${this.id}`;
+      if (this.id && this.id !== "-") url += `&_id=${this.id}`;
       if (this.orderId) url += `&orderId=${this.orderId}`;
       if (this.client) url += `&client=${this.client}`;
       if (this.postalCodes) url += `&destination=${this.postalCodes}`;
