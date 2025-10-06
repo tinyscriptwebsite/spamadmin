@@ -9,7 +9,7 @@
     right
     class="pa-1 px-0"
   >
-    <h6 class="font-weight-semibold text-h6">{{ message }}</h6>
+    <h6 class="font-weight-semibold text-h6 text-white">{{ message }}</h6>
     <template #action="{ attrs }">
       <v-btn icon v-bind="attrs" @click="showSnackbar = false">
         <v-icon>{{ mdiClose }}</v-icon>

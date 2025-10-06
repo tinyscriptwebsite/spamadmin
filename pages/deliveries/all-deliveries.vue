@@ -65,6 +65,7 @@ LazyHydrate
         :updateMapContent="updateMapContent"
         @openChat="openChat"
         @openOrder="openOrder"
+        @updatedOrders="updatedOrders"
         :showDriver="date.showDriver"
         @driversList="afterDriversList"
         @refresh-data="handleRefreshData"
@@ -523,6 +524,9 @@ export default {
     OpenExternalChat(payload) {
       this.currentChatOrderId = payload?._id;
       this.showExternalChat = true;
+    },
+    updatedOrders(newOrders) {
+      this.list = newOrders;
     },
     handleSocketEvent(e) {
       if (e?.type === "City") {

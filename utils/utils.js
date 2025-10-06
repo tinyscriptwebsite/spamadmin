@@ -19,9 +19,8 @@ export const calculateLateTime = (minute) => {
 };
 
 export const isDelayed = (order) => {
-  if (order?.startingDelay + order?.ETADelay > 0) {
-    if (order.status.includes("DELIVERED") || order.status.includes("PROGRESS"))
-      return true;
+  if (order.status.includes("DELIVERED") || order.status.includes("PROGRESS")) {
+    if (order?.startingDelay > 0 || order?.ETADelay > 0) return true;
   } else if (
     order?.status?.includes("PENDING") ||
     order?.status === "RESCHEDULED"
@@ -40,8 +39,8 @@ export const isDelayed = (order) => {
 
 export const formatDelay = (item, items) => {
   if (!item) return "";
-  if (item.startingDelay + item.ETADelay > 0) {
-    if (item.status.includes("DELIVERED") || item.status.includes("PROGRESS")) {
+  if (item.status.includes("DELIVERED") || item.status.includes("PROGRESS")) {
+    if (item.startingDelay > 0 || item.ETADelay > 0) {
       return calculateLateTime(item.ETADelay);
     }
   } else if (item.status.includes("PENDING") || item.status === "RESCHEDULED") {
@@ -263,7 +262,7 @@ export const formatAddress = (address) => {
   let line2 = "";
 
   for (const word of words) {
-    if ((line1 + " " + word).trim().length <= 25) {
+    if ((line1 + " " + word).trim().length <= 20) {
       line1 = (line1 + " " + word).trim();
     } else {
       line2 = (line2 + " " + word).trim();
@@ -271,8 +270,8 @@ export const formatAddress = (address) => {
   }
 
   // If line2 is still too long, cut and add "..."
-  if (line2.length > 30) {
-    line2 = line2.slice(0, 27) + "...";
+  if (line2.length > 25) {
+    line2 = line2.slice(0, 22) + "...";
   }
 
   return { line1, line2 };

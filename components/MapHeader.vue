@@ -102,16 +102,9 @@
                       isDelayed(item) && item.status !== 'RESCHEDULE_REQUEST'
                     "
                   >
-                    {{ item.status.includes("DELIVERED") ? "🔴" : "" }}
-                    {{
-                      item.status.includes("PROGRESS") ||
-                      item.status.includes("PENDING") ||
-                      item.status === "RESCHEDULED"
-                        ? "🟡 Due in"
-                        : ""
-                    }}
+                    {{ item.status ? "🔴" : "" }}
                     {{ formatDelay(item, orders) }} <br />
-                    {{ item.status.includes("DELIVERED") ? "Late" : "" }}
+                    {{ item.status ? "Late" : "" }}
                   </td>
                   <td v-else-if="item.status === 'RESCHEDULE_REQUEST'">N/A</td>
                   <td class="fw-medium text-no-wrap" v-else>🟢 On Time</td>

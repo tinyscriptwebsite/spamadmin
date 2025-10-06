@@ -18,7 +18,7 @@
         <map-header
           :driversList="driversList"
           :lastTotalMinutesMap="lastTotalMinutesMap"
-          :orders="orders"
+          :orders="localOrders"
           :total="total"
           @update="activeFocus"
           @open-map="showRouteOnMap"
@@ -180,16 +180,9 @@
                       isDelayed(item) && item.status !== 'RESCHEDULE_REQUEST'
                     "
                   >
-                    {{ item.status.includes("DELIVERED") ? "🔴" : "" }}
-                    {{
-                      item.status.includes("PROGRESS") ||
-                      item.status.includes("PENDING") ||
-                      item.status === "RESCHEDULED"
-                        ? "🟡 Due in"
-                        : ""
-                    }}
+                    {{ item ? "🔴" : "" }}
                     {{ formatDelay(item, orders) }} <br />
-                    {{ item.status.includes("DELIVERED") ? "Late" : "" }}
+                    {{ item ? "Late" : "" }}
                   </td>
                   <td v-else-if="item.status === 'RESCHEDULE_REQUEST'">N/A</td>
                   <td class="fw-medium text-no-wrap" v-else>🟢 On Time</td>
@@ -532,7 +525,6 @@ export default {
 
           // Filter fresh orders based on the clicked marker's location
           let ordersToUse = x.items; // Default to cached data
-
           if (
             this.localOrders &&
             this.localOrders.length > 0 &&
@@ -543,12 +535,9 @@ export default {
               (order) =>
                 order.destinationLocation &&
                 order.destinationLocation.coordinates &&
-                Math.abs(
-                  order.destinationLocation.coordinates[1] - markerLocation[1]
-                ) < 0.001 &&
-                Math.abs(
-                  order.destinationLocation.coordinates[0] - markerLocation[0]
-                ) < 0.001
+                order.destinationLocation.coordinates[1] ===
+                  markerLocation[1] &&
+                order.destinationLocation.coordinates[0] === markerLocation[0]
             );
 
             // Use fresh matching orders if found, otherwise use cached data
@@ -693,6 +682,16 @@ export default {
       if (newVal !== oldVal) {
         this.clearMarkersForFilterChange();
       }
+    },
+    orders: {
+      handler(newOrders) {
+        // When orders data is updated from parent component, update local copy
+        if (newOrders && newOrders.length > 0) {
+          this.localOrders = [...newOrders]; // Create a copy of the orders
+        }
+      },
+      immediate: true, // Run immediately when component is created
+      deep: true,
     },
   },
   methods: {
@@ -1485,6 +1484,25 @@ export default {
     async processDriverBatch(driverBatch) {
       for (const item of driverBatch) {
         // Skip if driver has no valid coordinates
+
+        if (item.order && item.order.status.includes("PROGRESS")) {
+          this.localOrders = this.orders.map((order) => {
+            return order.orderId === item.order.orderId
+              ? {
+                  ...order,
+                  destinationLocation: {
+                    coordinates: [item.order.lng, item.order.lat],
+                  },
+                  ETADelay: item.order.ETADelay,
+                  remainingMinutes: item.order.remainingMinutes,
+                  startingDelay: item.order.startingDelay,
+                  status: item.order.status,
+                }
+              : order;
+          });
+          this.$emit("updatedOrders", this.localOrders);
+        }
+
         if (
           !item.driver.lat ||
           !item.driver.lng ||
@@ -1650,10 +1668,6 @@ export default {
           if (this.showOnlineMarkers) {
             markerInfo.marker.addTo(this.map);
           }
-        } else {
-          // if (this.showOfflineMarkers) {
-          //   markerInfo.marker.addTo(this.map);
-          // }
         }
 
         // Route calculation (only in-progress orders)
