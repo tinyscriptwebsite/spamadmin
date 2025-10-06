@@ -1006,7 +1006,7 @@ export default {
           method: "get",
           params: {
             fields:
-              "status,deliveryStarted,ETAValue,ETADelay,startingDelay,remainingMinutes,updatedAt,expectedDeliveryTime,deliveryDate,deliveredAt", // Only request needed fields
+              "status,deliveryStarted,ETAValue,ETADelay,startingDelay,remainingMinutes,rescheduledAt,updatedAt,expectedDeliveryTime,deliveryDate,deliveredAt", // Only request needed fields
           },
         });
 

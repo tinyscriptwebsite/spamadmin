@@ -25,14 +25,17 @@ export const isDelayed = (order) => {
     order?.status?.includes("PENDING") ||
     order?.status === "RESCHEDULED"
   ) {
-    if (order?.driver?.blinkingDate) {
-      const diffInMinutes = Math.floor(
-        (new Date().getTime() - new Date(order.driver.blinkingDate).getTime()) /
-          60000
-      );
-      if (diffInMinutes <= 0 || diffInMinutes === 0) return false;
-      return true;
-    }
+    const diffInMinutes = Math.floor(
+      (new Date().getTime() -
+        new Date(
+          order?.status === "RESCHEDULED"
+            ? order.rescheduledAt
+            : order.createdAt
+        ).getTime()) /
+        60000
+    );
+    if (diffInMinutes <= 0 || diffInMinutes === 0) return false;
+    return true;
   }
   return false;
 };
@@ -51,9 +54,9 @@ export const formatDelay = (item, items) => {
     );
     if (inProgress) {
       return calculateLateTime(inProgress?.ETADelay);
-    } else if (item?.driver?.blinkingDate) {
+    } else {
       const diffMs =
-        new Date().getTime() - new Date(item?.driver?.blinkingDate).getTime();
+        new Date().getTime() - new Date(item?.status === "RESCHEDULED" ? item.rescheduledAt : item.createdAt).getTime();
       if (diffMs <= 0) return "";
       const totalMinutes = Math.floor(diffMs / 60000);
       const hours = Math.floor(totalMinutes / 60);
