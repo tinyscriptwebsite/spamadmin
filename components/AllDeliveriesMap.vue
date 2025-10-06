@@ -412,6 +412,8 @@ export default {
       updateTimeout: null, // For debounced updates
       _mapClickListener: null, // Store map click listener reference
       refreshIntervalMs: 2000, // Increased from 2s to 10s
+      autoRefreshCheckInterval: null, // Track auto-refresh check interval
+      lastModalState: false, // Track previous modal state to detect changes
     };
   },
   computed: {
@@ -441,6 +443,10 @@ export default {
         this.driverIdParams = this.$route.query.driverId;
       }, 5000);
     }
+    // Set up periodic check to ensure auto-refresh is running when needed
+    this.autoRefreshCheckInterval = setInterval(() => {
+      this.restartAutoRefreshIfNeeded();
+    }, 3000); // Check every 1 second for faster response
   },
   beforeDestroy() {
     // Clear all routes from the map
@@ -481,6 +487,12 @@ export default {
     // Clear route calculation queue
     if (this.routeCalculationQueue) {
       this.routeCalculationQueue.clear();
+    }
+
+    // Clear auto-refresh check interval
+    if (this.autoRefreshCheckInterval) {
+      clearInterval(this.autoRefreshCheckInterval);
+      this.autoRefreshCheckInterval = null;
     }
 
     // Clear order status history
@@ -781,11 +793,16 @@ export default {
     },
 
     startAutoRefresh() {
-      if (!this.interval) {
-        this.interval = setInterval(() => {
-          this.updateMap();
-        }, this.refreshIntervalMs);
+      // Clear existing interval if any
+      if (this.interval) {
+        clearInterval(this.interval);
       }
+      // Start new interval
+      this.interval = setInterval(() => {
+        if (!this.isAnyModalOpen()) {
+          this.updateMap();
+        }
+      }, this.refreshIntervalMs);
     },
     zoomToETADriver(driverId) {
       if (this.drivers.length === 0) {
@@ -3181,6 +3198,29 @@ export default {
             duration: this.boundsDuration,
           });
         }
+      }
+    },
+    isAnyModalOpen() {
+      // Check if any modal or dialog is open by looking for common modal classes
+      const modals = document.querySelectorAll(".v-dialog__content--active");
+      return modals.length > 0;
+    },
+
+    restartAutoRefreshIfNeeded() {
+      const currentModalState = this.isAnyModalOpen();
+
+      // Detect if modal was just closed (was open, now closed)
+      if (this.lastModalState && !currentModalState) {
+        // Modal was just closed, restart auto-refresh immediately
+        this.startAutoRefresh();
+      }
+
+      // Update the last modal state
+      this.lastModalState = currentModalState;
+
+      // Also check if auto-refresh should be running but isn't
+      if (!this.interval && !currentModalState) {
+        this.startAutoRefresh();
       }
     },
   },

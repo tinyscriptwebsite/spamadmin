@@ -606,9 +606,9 @@
           :hovered-order="hoveredOrderId"
           @open-chat="openChat"
         />
-      </div>
-      <div class="pa-2">
-        <create-order />
+        <div class="pa-2">
+          <create-order />
+        </div>
       </div>
     </v-navigation-drawer>
     <div v-if="drawer" @click="drawer = false" class="backdrop"></div>
@@ -685,6 +685,8 @@ export default {
       otherOrders: null,
       remainingMinutes: 0,
       allowedState: EOrderStatus,
+      autoRefreshCheckInterval: null, // Track auto-refresh check interval
+      lastModalState: false, // Track previous modal state to detect changes
     };
   },
   computed: {
@@ -771,9 +773,18 @@ export default {
       this.drawer = true;
     }
     this.fetchDriver(this.driverId);
+    // // Set up periodic check to ensure auto-refresh is running when needed
+    // this.autoRefreshCheckInterval = setInterval(() => {
+    //   this.restartAutoRefreshIfNeeded();
+    // }, 3000); // Check every 1 second for faster response
   },
   beforeDestroy() {
     this.stopAutoRefresh();
+    // // Clear auto-refresh check interval
+    // if (this.autoRefreshCheckInterval) {
+    //   clearInterval(this.autoRefreshCheckInterval);
+    //   this.autoRefreshCheckInterval = null;
+    // }
   },
   methods: {
     fetchDriver(driverId) {
@@ -1069,9 +1080,14 @@ export default {
       }
       // Start new interval
       this.refreshInterval = setInterval(() => {
-        if (this.drawer && this.data && !this.loading) {
+        // if (
+        //   this.drawer &&
+        //   this.data &&
+        //   !this.loading &&
+        //   !this.isAnyModalOpen()
+        // ) {
           this.refreshTimelineData();
-        }
+        // }
       }, 2000);
     },
 
@@ -1091,6 +1107,38 @@ export default {
       );
       return localDateRangeToUtc(start, end);
     },
+    // isAnyModalOpen() {
+    //   // Check if any modal or dialog is open by looking for common modal classes
+    //   const modals = document.querySelectorAll(
+    //     ".v-dialog__content, .v-dialog__content--active"
+    //   );
+    //   return modals.length > 0;
+    // },
+    // restartAutoRefreshIfNeeded() {
+    //   const currentModalState = this.isAnyModalOpen();
+      
+    //   // Detect if modal was just closed (was open, now closed)
+    //   if (this.lastModalState && !currentModalState) {
+    //     // Modal was just closed, restart auto-refresh immediately
+    //     if (this.drawer && this.data && !this.loading) {
+    //       this.startAutoRefresh();
+    //     }
+    //   }
+      
+    //   // Update the last modal state
+    //   this.lastModalState = currentModalState;
+      
+    //   // Also check if auto-refresh should be running but isn't
+    //   if (
+    //     !this.refreshInterval &&
+    //     this.drawer &&
+    //     this.data &&
+    //     !this.loading &&
+    //     !currentModalState
+    //   ) {
+    //     this.startAutoRefresh();
+    //   }
+    // },
   },
 };
 </script>
