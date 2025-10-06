@@ -92,7 +92,11 @@
                     <span v-if="item.status !== 'RESCHEDULE_REQUEST'">
                       {{ formatTime(item.expectedDeliveryTime, "hh:mm A") }}
                       <br />
-                      (in {{ item.remainingMinutes }} min)
+                      {{
+                        !item.status.includes("DELIVERED")
+                          ? "(in" + item.remainingMinutes + "min)"
+                          : ""
+                      }}
                     </span>
                     <span v-else>N/A</span>
                   </td>
