@@ -606,6 +606,8 @@
           :hovered-order="hoveredOrderId"
           @open-chat="openChat"
         />
+      </div>
+      <div class="pa-2">
         <create-order />
       </div>
     </v-navigation-drawer>
