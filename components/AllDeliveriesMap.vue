@@ -1514,6 +1514,10 @@ export default {
                   destinationLocation: {
                     coordinates: [item.order.lng, item.order.lat],
                   },
+                  expectedDeliveryDate: item.order.expectedDeliveryDate,
+                  orderSequence: item.order.orderSequence,
+                  updatedTotalMinutes: item.order.updatedTotalMinutes,
+                  ETAValue: item.order.ETAValue,
                   ETADelay: item.order.ETADelay,
                   remainingMinutes: item.order.remainingMinutes,
                   startingDelay: item.order.startingDelay,
