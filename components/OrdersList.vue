@@ -323,7 +323,12 @@
                         'badge badge-cyan-1 fw-semibold':
                           item.status?.includes('RESCHEDULED'),
                       }"
-                      >{{ item.status?.replaceAll("_", " ") }}</span
+                      >{{
+                        isDelayed(item).isDelay &&
+                        item.status === EOrderStatus?.PENDING_ORDER
+                          ? "PENDING DELAY"
+                          : item.status?.replaceAll("_", " ")
+                      }}</span
                     >
                   </td>
                 </tr>
@@ -572,8 +577,10 @@ import {
   calculateLateTime,
   getDeliveryBadgeIcon,
   getParcleIcon,
+  isDelayed,
 } from "~/utils/utils";
 import RescheduleOrder from "./RescheduleOrder.vue";
+import { EOrderStatus } from "~/utils/tyeps";
 
 export default {
   props: {
@@ -612,6 +619,8 @@ export default {
       formatWeight,
       calculateLateTime,
       getDeliveryBadgeIcon,
+      EOrderStatus,
+      isDelayed,
       loading: false,
       lastTotalMinutesMap: {},
       lastRemainingMinutesMap: {},

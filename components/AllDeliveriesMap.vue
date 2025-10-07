@@ -181,7 +181,8 @@
                   <td
                     class="fw-medium text-no-wrap"
                     v-if="
-                      isDelayed(item) && item.status !== 'RESCHEDULE_REQUEST'
+                      isDelayed(item).isDelay &&
+                      item.status !== 'RESCHEDULE_REQUEST'
                     "
                   >
                     {{ item ? "🔴" : "" }}
@@ -206,7 +207,12 @@
                             item.status?.includes('RESCHEDULED'),
                         }"
                       >
-                        {{ item.status?.replaceAll("_", " ") }}
+                        {{
+                          isDelayed(item).isDelay &&
+                          item.status === EOrderStatus?.PENDING_ORDER
+                            ? "PENDING DELAY"
+                            : item.status?.replaceAll("_", " ")
+                        }}
                       </span>
                     </template>
 
@@ -233,7 +239,12 @@
                                 style="cursor: pointer; max-width: 100%"
                                 @click="open"
                               >
-                                {{ item?.status?.replaceAll("_", " ") }}
+                                {{
+                                  isDelayed(item).isDelay &&
+                                  item.status === EOrderStatus?.PENDING_ORDER
+                                    ? "PENDING DELAY"
+                                    : item?.status?.replaceAll("_", " ")
+                                }}
                               </span>
                             </template>
                             <span>{{
@@ -318,6 +329,7 @@ import {
 import OrderInformation from "./OrderInformation.vue";
 import ExternalChat from "./ExternalChat.vue";
 import { mapboxAccessToken } from "~/config";
+import { EOrderStatus } from "~/utils/tyeps";
 
 export default {
   props: {
@@ -378,6 +390,7 @@ export default {
       formatTime,
       formatDelay,
       formatAddress,
+      EOrderStatus,
       formatWeight,
       isDelayed,
       intialLoad: true,
@@ -2717,7 +2730,7 @@ export default {
           progressBarContent = `<div class="progress-bar rounded-4" style="width: 0%"></div>`;
           progressBarActivity = `<p class="order-status-text-2 ${
             order?.status === "RESCHEDULED" ? "text-cyan-1" : "text-blue-1"
-          }">${order?.status}</p>`;
+          }">${order?.status.replaceAll("_", " ")}</p>`;
         } else if (order?.status?.includes("IN_PROGRESS")) {
           progressBarContent = `<div class="progress-bar rounded-4 bg-orange-1" style="width: ${progressPercentage}%"></div>`;
           progressBarActivity = `<p class="order-status-text-2 text-orange-1">${order?.status}</p>`;

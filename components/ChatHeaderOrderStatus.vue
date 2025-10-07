@@ -3,19 +3,36 @@
     <v-progress-circular v-if="loading" indeterminate />
     <div v-else-if="data" class="mcph-right">
       <p class="mcph-right-text-1">
-        <order-information :driverId="data.driver._id" :value="data.driver._id" :driversList="[data.driver]"
-          :id="data._id" :text="data.orderId" @update="afterUpdate" />
-        <span :class="`${data.status.includes('PROGRESS') ? 'text-orange-1' : ''} ms-1`">{{
-          data?.status?.replaceAll("_", " ") }}</span>
+        <order-information
+          :driverId="data.driver._id"
+          :value="data.driver._id"
+          :driversList="[data.driver]"
+          :id="data._id"
+          :text="data.orderId"
+          @update="afterUpdate"
+        />
+        <span
+          :class="`${
+            data.status.includes('PROGRESS') ? 'text-orange-1' : ''
+          } ms-1`"
+          >{{
+            isDelayed(data).isDelay &&
+            data.status === EOrderStatus?.PENDING_ORDER
+              ? "PENDING DELAY"
+              : data?.status?.replaceAll("_", " ")
+          }}</span
+        >
       </p>
-      <p class="mcph-right-text-1 opacity-75">ETA: {{ formatTime(data?.expectedDeliveryTime) || "-" }}</p>
+      <p class="mcph-right-text-1 opacity-75">
+        ETA: {{ formatTime(data?.expectedDeliveryTime) || "-" }}
+      </p>
     </div>
   </div>
 </template>
 
 <script>
-import { formatTime } from '~/utils/utils';
-
+import { EOrderStatus } from "~/utils/tyeps";
+import { formatTime, isDelayed } from "~/utils/utils";
 
 export default {
   props: {
@@ -29,6 +46,7 @@ export default {
       formatTime,
       loading: false,
       data: undefined,
+      EOrderStatus,
     };
   },
   created() {

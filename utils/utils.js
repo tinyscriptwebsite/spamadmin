@@ -25,19 +25,20 @@ export const isDelayed = (order) => {
     order?.status?.includes("PENDING") ||
     order?.status === "RESCHEDULED"
   ) {
-    const diffInMinutes = Math.floor(
-      (new Date().getTime() -
-        new Date(
-          order?.status === "RESCHEDULED"
-            ? order.rescheduledAt
-            : order.createdAt
-        ).getTime()) /
-        60000
-    );
-    if (diffInMinutes <= 0 || diffInMinutes === 0) return false;
-    return true;
+    const diffInMinutes =
+      Math.floor(
+        (new Date().getTime() -
+          new Date(
+            order?.status === "RESCHEDULED"
+              ? order.rescheduledAt
+              : order.createdAt
+          ).getTime()) /
+          60000
+      ) || 0;
+    if (diffInMinutes <= 0 || diffInMinutes === 0) return { isDelay: false };
+    return { isDelay: true, diffInMinutes };
   }
-  return false;
+  return { isDelay: false };
 };
 
 export const formatDelay = (item) => {

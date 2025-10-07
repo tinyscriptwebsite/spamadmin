@@ -103,7 +103,7 @@
                   <td
                     class="fw-medium text-no-wrap"
                     v-if="
-                      isDelayed(item) && item.status !== 'RESCHEDULE_REQUEST'
+                      isDelayed(item).isDelay && item.status !== 'RESCHEDULE_REQUEST'
                     "
                   >
                     {{ item.status ? "🔴" : "" }}
@@ -128,7 +128,10 @@
                             item.status?.includes('RESCHEDULED'),
                         }"
                       >
-                        {{ item.status?.replaceAll("_", " ") }}
+                        {{  isDelayed(item).isDelay &&
+                        item.status === EOrderStatus?.PENDING_ORDER
+                          ? "PENDING DELAY"
+                          : item.status?.replaceAll("_", " ") }}
                       </span>
                     </template>
 
@@ -231,6 +234,7 @@
 
 <script>
 import { mdiClose, mdiMap } from "@mdi/js";
+import { EOrderStatus } from "~/utils/tyeps";
 import {
   formatAddress,
   formatDelay,
@@ -265,6 +269,7 @@ export default {
       orderInfo: null,
       formatTime,
       formatDelay,
+      EOrderStatus,
       formatAddress,
       isDelayed,
       formatWeight,

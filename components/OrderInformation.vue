@@ -480,14 +480,14 @@
                   >
                     {{ formatTimeRemaining(lastRemainingMinutes) }} remaining
                     {{
-                      isDelayed(data) && data.ETADelay > 0
+                      isDelayed(data).isDelay && data.ETADelay > 0
                         ? "(Late by " + calculateLateTime(data.ETADelay) + ")"
                         : ""
                     }}
                   </span>
                   <span
                     v-else-if="
-                      isDelayed(data) && data.status.includes('DELIVERED')
+                      isDelayed(data).isDelay && data.status.includes('DELIVERED')
                     "
                     style="font-weight: 700"
                   >
