@@ -41,7 +41,7 @@
                 <v-list-item-title>
                   <p class="pd-title-1">
                     {{
-                      isDelayed(item).isDelay &&
+                      isDelayed(item) &&
                       item.status === EOrderStatus?.PENDING_ORDER
                         ? "PENDING DELAY"
                         : item.status?.replaceAll("_", " ")

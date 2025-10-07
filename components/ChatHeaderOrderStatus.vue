@@ -16,7 +16,7 @@
             data.status.includes('PROGRESS') ? 'text-orange-1' : ''
           } ms-1`"
           >{{
-            isDelayed(data).isDelay &&
+            isDelayed(data) &&
             data.status === EOrderStatus?.PENDING_ORDER
               ? "PENDING DELAY"
               : data?.status?.replaceAll("_", " ")

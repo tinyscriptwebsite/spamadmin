@@ -324,7 +324,7 @@
                           item.status?.includes('RESCHEDULED'),
                       }"
                       >{{
-                        isDelayed(item).isDelay &&
+                        isDelayed(item) &&
                         item.status === EOrderStatus?.PENDING_ORDER
                           ? "PENDING DELAY"
                           : item.status?.replaceAll("_", " ")

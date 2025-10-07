@@ -181,7 +181,7 @@
                   <td
                     class="fw-medium text-no-wrap"
                     v-if="
-                      isDelayed(item).isDelay &&
+                      isDelayed(item) &&
                       item.status !== 'RESCHEDULE_REQUEST'
                     "
                   >
@@ -208,7 +208,7 @@
                         }"
                       >
                         {{
-                          isDelayed(item).isDelay &&
+                          isDelayed(item) &&
                           item.status === EOrderStatus?.PENDING_ORDER
                             ? "PENDING DELAY"
                             : item.status?.replaceAll("_", " ")
@@ -240,7 +240,7 @@
                                 @click="open"
                               >
                                 {{
-                                  isDelayed(item).isDelay &&
+                                  isDelayed(item) &&
                                   item.status === EOrderStatus?.PENDING_ORDER
                                     ? "PENDING DELAY"
                                     : item?.status?.replaceAll("_", " ")
@@ -2730,7 +2730,7 @@ export default {
           progressBarContent = `<div class="progress-bar rounded-4" style="width: 0%"></div>`;
           progressBarActivity = `<p class="order-status-text-2 ${
             order?.status === "RESCHEDULED" ? "text-cyan-1" : "text-blue-1"
-          }">${order?.status.replaceAll("_", " ")}</p>`;
+          }">${this.isDelayed(order) && order?.status === "PENDING_ORDER" ? "PENDING DELAY" : order?.status.replaceAll("_", " ")}</p>`;
         } else if (order?.status?.includes("IN_PROGRESS")) {
           progressBarContent = `<div class="progress-bar rounded-4 bg-orange-1" style="width: ${progressPercentage}%"></div>`;
           progressBarActivity = `<p class="order-status-text-2 text-orange-1">${order?.status}</p>`;

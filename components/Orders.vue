@@ -154,7 +154,7 @@
           <p class="pd-title-1">
             #{{ item.orderId }}
             {{
-              isDelayed(item).isDelay &&
+              isDelayed(item) &&
               item.status === EOrderStatus?.PENDING_ORDER
                 ? "PENDING DELAY"
                 : item.status?.replaceAll("_", " ") +
@@ -163,7 +163,7 @@
                     ? "(Late Deliveries)"
                     : "")
             }}
-            <span v-if="isDelayed(item).isDelay">
+            <span v-if="isDelayed(item)">
               (Late by {{ formatDelay(item) }})
             </span>
           </p>

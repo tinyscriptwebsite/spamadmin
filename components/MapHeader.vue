@@ -103,7 +103,7 @@
                   <td
                     class="fw-medium text-no-wrap"
                     v-if="
-                      isDelayed(item).isDelay && item.status !== 'RESCHEDULE_REQUEST'
+                      isDelayed(item) && item.status !== 'RESCHEDULE_REQUEST'
                     "
                   >
                     {{ item.status ? "🔴" : "" }}
@@ -128,7 +128,7 @@
                             item.status?.includes('RESCHEDULED'),
                         }"
                       >
-                        {{  isDelayed(item).isDelay &&
+                        {{  isDelayed(item) &&
                         item.status === EOrderStatus?.PENDING_ORDER
                           ? "PENDING DELAY"
                           : item.status?.replaceAll("_", " ") }}

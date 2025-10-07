@@ -35,10 +35,10 @@ export const isDelayed = (order) => {
           ).getTime()) /
           60000
       ) || 0;
-    if (diffInMinutes <= 0 || diffInMinutes === 0) return { isDelay: false };
-    return { isDelay: true, diffInMinutes };
+    if (diffInMinutes <= 0 || diffInMinutes === 0) return false;
+    return true;
   }
-  return { isDelay: false };
+  return false;
 };
 
 export const formatDelay = (item) => {
