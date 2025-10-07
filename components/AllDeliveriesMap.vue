@@ -172,7 +172,7 @@
                       <br />
                       {{
                         !item.status.includes("DELIVERED")
-                          ? "(in" + item.remainingMinutes + "min)"
+                          ? "(in " + item.remainingMinutes + " min)"
                           : ""
                       }}
                     </span>
