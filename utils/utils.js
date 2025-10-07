@@ -44,7 +44,9 @@ export const formatDelay = (item) => {
   if (!item) return "";
   if (item.status.includes("DELIVERED") || item.status.includes("PROGRESS")) {
     if (item.startingDelay > 0 || item.ETADelay > 0) {
-      return calculateLateTime(item.ETADelay);
+      return calculateLateTime(
+        item.ETADelay === 0 ? item.startingDelay : item.ETADelay
+      );
     }
   } else if (item.status.includes("PENDING") || item.status === "RESCHEDULED") {
     const diffMs =

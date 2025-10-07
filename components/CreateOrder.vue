@@ -845,13 +845,14 @@ export default {
       // Check if any product entry has missing product or package
       for (let i = 0; i < this.productEntries.length; i++) {
         const entry = this.productEntries[i];
-        if (!entry.product) {
+        if (!entry.product && this.payingCollection === 0) {
           this.validationErrors.products = true;
           hasErrors = true;
         }
         if (
-          !entry.package ||
-          (Array.isArray(entry.package) && entry.package.length === 0)
+          (!entry.package ||
+            (Array.isArray(entry.package) && entry.package.length === 0)) &&
+          this.payingCollection === 0
         ) {
           this.validationErrors.packages = true;
           hasErrors = true;
@@ -879,9 +880,12 @@ export default {
         return;
       }
       this.loading = true;
-      const body = {
+      const product = {
         product: this.selectedProduct,
         package: this.selectedPackage,
+      };
+      const body = {
+        ...(this.payingCollection === 0 ? {} : product),
         clientDocument: this.client,
         payingCollection: this.payingCollection,
       };
@@ -950,6 +954,7 @@ export default {
         lastName: client.lastName || this.client.lastName,
         phone: client.phone || this.client.phone,
         address: client.address || this.client.address,
+        location: client.location || this.client.location,
         city: client.city || this.client.city,
         province: client.province || this.client.province,
         country: client.country || this.client.country,

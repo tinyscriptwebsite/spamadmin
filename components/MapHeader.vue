@@ -113,38 +113,59 @@
                   <td v-else-if="item.status === 'RESCHEDULE_REQUEST'">N/A</td>
                   <td class="fw-medium text-no-wrap" v-else>🟢 On Time</td>
                   <td class="fw-medium text-no-wrap">
-                    <span
-                      v-if="item.status !== 'RESCHEDULE_REQUEST'"
-                      :class="{
-                        'badge badge-red-1': item.status?.includes('CANCELLED'),
-                        'badge badge-yellow-1':
-                          item.status?.includes('PROGRESS'),
-                        'badge badge-green-1':
-                          item.status?.includes('DELIVERED'),
-                        'badge badge-blue-1': item.status?.includes('PENDING'),
-                        'badge badge-cyan-1':
-                          item.status?.includes('RESCHEDULED'),
-                      }"
-                    >
-                      {{ item.status?.replaceAll("_", " ") }}</span
-                    >
-                    <v-tooltip v-if="item.status === 'RESCHEDULE_REQUEST'" top>
-                      <template v-slot:activator="{ on, attrs }">
-                        <span
-                          style="max-width: 100%"
-                          v-bind="attrs"
-                          v-on="on"
-                          :class="{
-                            'badge badge-purple-1':
-                              item.status?.includes('RESCHEDULE_REQUEST'),
-                          }"
-                          >{{ item?.status?.replaceAll("_", " ") }}
-                        </span>
-                      </template>
-                      <span class="d-inline-block text-truncate">
-                        {{ item?.rescheduleReason }}
+                    <template v-if="item.status !== 'RESCHEDULE_REQUEST'">
+                      <span
+                        :class="{
+                          'badge badge-red-1':
+                            item.status?.includes('CANCELLED'),
+                          'badge badge-yellow-1':
+                            item.status?.includes('PROGRESS'),
+                          'badge badge-green-1':
+                            item.status?.includes('DELIVERED'),
+                          'badge badge-blue-1':
+                            item.status?.includes('PENDING'),
+                          'badge badge-cyan-1':
+                            item.status?.includes('RESCHEDULED'),
+                        }"
+                      >
+                        {{ item.status?.replaceAll("_", " ") }}
                       </span>
-                    </v-tooltip>
+                    </template>
+
+                    <template v-else>
+                      <reschedule-order
+                        @update="closeDialog"
+                        :id="item?._id"
+                        :orderData="item"
+                        @rescheduleDate="closeDialog"
+                        :showDefaultButton="false"
+                      >
+                        <template #trigger="{ open }">
+                          <v-tooltip top>
+                            <template
+                              v-slot:activator="{
+                                on: tooltipOn,
+                                attrs: tooltipAttrs,
+                              }"
+                            >
+                              <span
+                                v-bind="tooltipAttrs"
+                                v-on="tooltipOn"
+                                class="badge badge-purple-1 clickable-badge"
+                                style="cursor: pointer; max-width: 100%"
+                                @click="open"
+                              >
+                                {{ item?.status?.replaceAll("_", " ") }}
+                              </span>
+                            </template>
+                            <span>{{
+                              item?.rescheduleReason ||
+                              "Click to handle reschedule request"
+                            }}</span>
+                          </v-tooltip>
+                        </template>
+                      </reschedule-order>
+                    </template>
                   </td>
                   <td class="fw-medium text-no-wrap">
                     <span v-if="item.status.includes('DELIVERED')">
@@ -316,6 +337,10 @@ export default {
       };
       this.dialogData = null;
       this.dialog = false;
+    },
+    onRescheduleDate(rescheduleData) {
+      // Handle the reschedule date event
+      console.log("Reschedule date selected:", rescheduleData);
     },
     clearOrderInfo(item) {
       this.orderInfo = null;
