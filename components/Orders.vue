@@ -109,7 +109,7 @@
               (item?.status.includes("ROLL_OVER") ? "(Late Deliveries)" : "")
             }}
             <span v-if="isDelayed(item)">
-              (Late by {{ formatDelay(item, items) }})
+              (Late by {{ formatDelay(item) }})
             </span>
           </p>
           <p class="pd-text-1">{{ item.address }}</p>

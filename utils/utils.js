@@ -40,33 +40,26 @@ export const isDelayed = (order) => {
   return false;
 };
 
-export const formatDelay = (item, items) => {
+export const formatDelay = (item) => {
   if (!item) return "";
   if (item.status.includes("DELIVERED") || item.status.includes("PROGRESS")) {
     if (item.startingDelay > 0 || item.ETADelay > 0) {
       return calculateLateTime(item.ETADelay);
     }
   } else if (item.status.includes("PENDING") || item.status === "RESCHEDULED") {
-    const inProgress = items.find(
-      (order) =>
-        order.status.includes("PROGRESS") &&
-        order.driver._id === item.driver._id
-    );
-    if (inProgress) {
-      return calculateLateTime(inProgress?.ETADelay);
-    } else {
-      const diffMs =
-        new Date().getTime() - new Date(item?.status === "RESCHEDULED" ? item.rescheduledAt : item.createdAt).getTime();
-      if (diffMs <= 0) return "";
-      const totalMinutes = Math.floor(diffMs / 60000);
-      const hours = Math.floor(totalMinutes / 60);
-      const minutes = totalMinutes % 60;
-      let result = "";
-      if (hours > 0) result += `${hours} hr `;
-      if (minutes > 0) result += `${minutes} min`;
-      return result.trim();
-    }
-    return "";
+    const diffMs =
+      new Date().getTime() -
+      new Date(
+        item?.status === "RESCHEDULED" ? item.rescheduledAt : item.createdAt
+      ).getTime();
+    if (diffMs <= 0) return "";
+    const totalMinutes = Math.floor(diffMs / 60000);
+    const hours = Math.floor(totalMinutes / 60);
+    const minutes = totalMinutes % 60;
+    let result = "";
+    if (hours > 0) result += `${hours} hr `;
+    if (minutes > 0) result += `${minutes} min`;
+    return result.trim();
   }
   return ""; // fallback
 };

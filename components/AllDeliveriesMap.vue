@@ -185,7 +185,7 @@
                     "
                   >
                     {{ item ? "🔴" : "" }}
-                    {{ formatDelay(item, orders) }} <br />
+                    {{ formatDelay(item) }} <br />
                     {{ item ? "Late" : "" }}
                   </td>
                   <td v-else-if="item.status === 'RESCHEDULE_REQUEST'">N/A</td>

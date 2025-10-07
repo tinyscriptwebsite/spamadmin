@@ -200,7 +200,7 @@ LazyHydrate
                     item.status.includes('PENDING') ||
                     item.status === 'RESCHEDULED'
                   "
-                  >{{ formatDelay(item, list) }}</span
+                  >{{ formatDelay(item) }}</span
                 >
                 <span v-else>-</span>
               </template>
