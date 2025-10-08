@@ -50,7 +50,7 @@
             :defaultQuery="`?people=${data?._id}`"
             showingStyle="showWithText"
           />
-          <a
+          <!-- <a
             class="btn-blue-1 me-1 d-inline-block white--text"
             @click="showAverage = !showAverage"
           >
@@ -62,7 +62,7 @@
               class="mw-100 h-auto me-1"
             />
             {{ showAverage ? "Hide" : "View" }} Average Orders</a
-          >
+          > -->
           <delete-client
             :id="data?._id"
             :showAsBtn="true"
@@ -275,7 +275,7 @@
         </div>
 
         <!-- Timeline Cards for Order Status -->
-        <div class="col-12 mb-3">
+        <!-- <div class="col-12 mb-3">
           <div class="row gx-3 row-cols-lg-6">
             <div class="col mb-3">
               <Timeline
@@ -493,7 +493,7 @@
               </Timeline>
             </div>
           </div>
-        </div>
+        </div> -->
 
         <div class="col-12 mb-3">
           <div class="card d-flex rounded-4 p-3">
@@ -596,20 +596,14 @@
                         aria-controls="client-tab-item-3"
                         aria-selected="false"
                       >
-                        <svg
-                          width="24"
-                          height="24"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          xmlns="http://www.w3.org/2000/svg"
-                          class="me-1"
-                        >
-                          <path
-                            d="M3 22V8H7V22H3ZM10 22V2H14V22H10ZM17 22V14H21V22H17Z"
-                            fill="#1E1E1E"
-                          />
-                        </svg>
-                        Performance
+                        <img
+                          src="/images/orders-icon-1.webp"
+                          alt="order"
+                          width="16"
+                          height="18"
+                          class="mw-100 h-auto me-1"
+                        />
+                        Average Orders
                       </button>
                     </li>
                   </ul>
@@ -674,6 +668,16 @@
                   </div>
                 </div>
 
+                <!-- <div
+                  class="tab-pane fade py-3"
+                  id="client-tab-item-3"
+                  role="tabpanel"
+                  aria-labelledby="client-tab-3"
+                  tabindex="0"
+                >
+                   Performance Chart 
+                  <div id="clientPerformance" class="mt-3"></div>
+                </div> -->
                 <div
                   class="tab-pane fade py-3"
                   id="client-tab-item-3"
@@ -681,8 +685,7 @@
                   aria-labelledby="client-tab-3"
                   tabindex="0"
                 >
-                  <!-- Performance Chart -->
-                  <div id="clientPerformance" class="mt-3"></div>
+                  <average-orders :defaultQuery="`&client=${data?._id}`" />
                 </div>
               </div>
             </div>
