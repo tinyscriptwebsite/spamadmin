@@ -885,7 +885,7 @@ export default {
         package: this.selectedPackage,
       };
       const body = {
-        ...(this.payingCollection === 0 ? {} : product),
+        ...(this.payingCollection > 0 ? {} : product),
         clientDocument: this.client,
         payingCollection: this.payingCollection,
       };

@@ -957,6 +957,8 @@ export const iconSelector = (status) => {
     return { primary: "#15DA57", secondary: "#7BE69F", accent: "#45474A" };
   } else if (status === "RESCHEDULED") {
     return { primary: "#3EBBBF", secondary: "#79FFFF", accent: "#45474A" };
+  } else if (status === "RESCHEDULE_REQUEST") {
+    return { primary: "#5D116A", secondary: "#800080", accent: "#45474A" };
   } else if (status?.includes("PENDING")) {
     return { primary: "#0952E3", secondary: "#0066FF", accent: "#45474A" };
   }

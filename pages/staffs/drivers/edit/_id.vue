@@ -472,6 +472,7 @@
               class="custom-time-picker"
               :show-second="false"
               :minute-step="1"
+              @change="validateWorkingDayTiming"
             />
           </div>
         </div>
@@ -485,9 +486,17 @@
               format="HH:mm"
               placeholder="Select end time"
               class="custom-time-picker"
+              :class="{ 'is-invalid': validationErrors.timing_sunday }"
               :show-second="false"
               :minute-step="1"
+              @change="validateWorkingDayTiming"
             />
+            <div
+              v-if="validationErrors.timing_sunday"
+              class="invalid-feedback d-block"
+            >
+              {{ validationErrors.timing_sunday }}
+            </div>
           </div>
         </div>
         <div v-if="thursday" class="col-md-6 py-0 my-0">
@@ -502,6 +511,7 @@
               class="custom-time-picker"
               :show-second="false"
               :minute-step="1"
+              @change="validateWorkingDayTiming"
             />
           </div>
         </div>
@@ -515,9 +525,17 @@
               format="HH:mm"
               placeholder="Select end time"
               class="custom-time-picker"
+              :class="{ 'is-invalid': validationErrors.timing_thursday }"
               :show-second="false"
               :minute-step="1"
+              @change="validateWorkingDayTiming"
             />
+            <div
+              v-if="validationErrors.timing_thursday"
+              class="invalid-feedback d-block"
+            >
+              {{ validationErrors.timing_thursday }}
+            </div>
           </div>
         </div>
         <div v-if="friday" class="col-md-6 py-0 my-0">
@@ -532,6 +550,7 @@
               class="custom-time-picker"
               :show-second="false"
               :minute-step="1"
+              @change="validateWorkingDayTiming"
             />
           </div>
         </div>
@@ -545,9 +564,17 @@
               format="HH:mm"
               placeholder="Select end time"
               class="custom-time-picker"
+              :class="{ 'is-invalid': validationErrors.timing_friday }"
               :show-second="false"
               :minute-step="1"
+              @change="validateWorkingDayTiming"
             />
+            <div
+              v-if="validationErrors.timing_friday"
+              class="invalid-feedback d-block"
+            >
+              {{ validationErrors.timing_friday }}
+            </div>
           </div>
         </div>
         <div v-if="monday" class="col-md-6 py-0 my-0">
@@ -562,6 +589,7 @@
               class="custom-time-picker"
               :show-second="false"
               :minute-step="1"
+              @change="validateWorkingDayTiming"
             />
           </div>
         </div>
@@ -575,9 +603,17 @@
               format="HH:mm"
               placeholder="Select end time"
               class="custom-time-picker"
+              :class="{ 'is-invalid': validationErrors.timing_monday }"
               :show-second="false"
               :minute-step="1"
+              @change="validateWorkingDayTiming"
             />
+            <div
+              v-if="validationErrors.timing_monday"
+              class="invalid-feedback d-block"
+            >
+              {{ validationErrors.timing_monday }}
+            </div>
           </div>
         </div>
         <div v-if="tuesday" class="col-md-6 py-0 my-0">
@@ -592,6 +628,7 @@
               class="custom-time-picker"
               :show-second="false"
               :minute-step="1"
+              @change="validateWorkingDayTiming"
             />
           </div>
         </div>
@@ -605,9 +642,17 @@
               format="HH:mm"
               placeholder="Select end time"
               class="custom-time-picker"
+              :class="{ 'is-invalid': validationErrors.timing_tuesday }"
               :show-second="false"
               :minute-step="1"
+              @change="validateWorkingDayTiming"
             />
+            <div
+              v-if="validationErrors.timing_tuesday"
+              class="invalid-feedback d-block"
+            >
+              {{ validationErrors.timing_tuesday }}
+            </div>
           </div>
         </div>
         <div v-if="wednesday" class="col-md-6 py-0 my-0">
@@ -622,6 +667,7 @@
               class="custom-time-picker"
               :show-second="false"
               :minute-step="1"
+              @change="validateWorkingDayTiming"
             />
           </div>
         </div>
@@ -635,9 +681,17 @@
               format="HH:mm"
               placeholder="Select end time"
               class="custom-time-picker"
+              :class="{ 'is-invalid': validationErrors.timing_wednesday }"
               :show-second="false"
               :minute-step="1"
+              @change="validateWorkingDayTiming"
             />
+            <div
+              v-if="validationErrors.timing_wednesday"
+              class="invalid-feedback d-block"
+            >
+              {{ validationErrors.timing_wednesday }}
+            </div>
           </div>
         </div>
         <div v-if="saturday" class="col-md-6 py-0 my-0">
@@ -652,6 +706,7 @@
               class="custom-time-picker"
               :show-second="false"
               :minute-step="1"
+              @change="validateWorkingDayTiming"
             />
           </div>
         </div>
@@ -665,9 +720,17 @@
               format="HH:mm"
               placeholder="Select end time"
               class="custom-time-picker"
+              :class="{ 'is-invalid': validationErrors.timing_saturday }"
               :show-second="false"
               :minute-step="1"
+              @change="validateWorkingDayTiming"
             />
+            <div
+              v-if="validationErrors.timing_saturday"
+              class="invalid-feedback d-block"
+            >
+              {{ validationErrors.timing_saturday }}
+            </div>
           </div>
         </div>
         <div class="col-md-12">
@@ -766,7 +829,6 @@ export default {
       },
       isFetchingPostalData: false,
       postalCodeDebounce: null, // Add this line
-      timeValidationErrors: {}, // Add validation errors tracking
       validationErrors: {}, // Add form validation errors
       proviances: [],
       countries: [],
@@ -1180,162 +1242,84 @@ export default {
       }
     },
 
-    // Time validation method
-    validateTime(timeValue, dayName, field) {
-      if (!timeValue) return true;
+    // Validate timing to prevent cross-midnight scenarios
+    validateTiming(startTime, endTime) {
+      if (!startTime || !endTime) return true; // Allow empty times during input
 
-      let timeString;
+      let startTimeString, endTimeString;
 
       // Handle moment object from Ant Design TimePicker
-      if (timeValue && typeof timeValue.format === "function") {
-        timeString = timeValue.format("HH:mm");
-      } else if (typeof timeValue === "string") {
-        timeString = timeValue;
+      if (startTime && typeof startTime.format === "function") {
+        startTimeString = startTime.format("HH:mm");
+      } else if (typeof startTime === "string") {
+        startTimeString = startTime;
       } else {
-        return true; // Skip validation for unexpected types
+        return true; // Skip validation for invalid start time
       }
 
-      // Ensure we have a valid time string before splitting
-      if (!timeString || typeof timeString !== "string") {
-        return true;
+      if (endTime && typeof endTime.format === "function") {
+        endTimeString = endTime.format("HH:mm");
+      } else if (typeof endTime === "string") {
+        endTimeString = endTime;
+      } else {
+        return true; // Skip validation for invalid end time
       }
 
+      // Convert time strings to minutes for comparison
+      const startMinutes = this.timeStringToMinutes(startTimeString);
+      const endMinutes = this.timeStringToMinutes(endTimeString);
+
+      // Check if end time is before start time (cross-midnight scenario)
+      return endMinutes > startMinutes;
+    },
+
+    // Convert time string (HH:mm) to total minutes
+    timeStringToMinutes(timeString) {
+      if (!timeString) return 0;
       const [hours, minutes] = timeString.split(":").map(Number);
+      return (hours || 0) * 60 + (minutes || 0);
+    },
 
-      // Check if time format is valid (hours: 0-23, minutes: 0-59)
-      if (hours < 0 || hours > 23 || minutes < 0 || minutes > 59) {
-        const errorKey = `${dayName}_${field}`;
-        this.$set(this.timeValidationErrors, errorKey, true);
-        this.$root.Notification.error(
-          `${dayName} ${field} time format is invalid (must be 00:00 to 23:59)`
-        );
-        return false;
+    // Get timing validation error message for a specific day
+    getTimingValidationError(dayName, startTime, endTime) {
+      if (!this.validateTiming(startTime, endTime)) {
+        return `${dayName} end time must be after start time`;
       }
+      return null;
+    },
 
-      // For end time, check if it's less than start time (cross-midnight not allowed)
-      if (field === "end") {
-        const startTime = this.getTimeInMinutes(dayName, "start");
-        const endTime = hours * 60 + minutes;
+    // Validate timing for all selected working days
+    validateWorkingDayTiming() {
+      const workingDays = [
+        { name: "Sunday", selected: this.sunday, payload: this.sundayPayload },
+        { name: "Monday", selected: this.monday, payload: this.mondayPayload },
+        { name: "Tuesday", selected: this.tuesday, payload: this.tuesdayPayload },
+        { name: "Wednesday", selected: this.wednesday, payload: this.wednesdayPayload },
+        { name: "Thursday", selected: this.thursday, payload: this.thursdayPayload },
+        { name: "Friday", selected: this.friday, payload: this.fridayPayload },
+        { name: "Saturday", selected: this.saturday, payload: this.saturdayPayload },
+      ];
 
-        if (endTime <= startTime) {
-          const errorKey = `${dayName}_${field}`;
-          this.$set(this.timeValidationErrors, errorKey, true);
-          this.$root.Notification.error(
-            `${dayName} end time cannot be earlier than or equal to start time (cross-midnight not allowed)`
+      workingDays.forEach((day) => {
+        if (day.selected && day.payload.start && day.payload.end) {
+          const errorMessage = this.getTimingValidationError(
+            day.name,
+            day.payload.start,
+            day.payload.end
           );
-          return false;
+          
+          if (errorMessage) {
+            this.$set(
+              this.validationErrors,
+              `timing_${day.name.toLowerCase()}`,
+              errorMessage
+            );
+          } else {
+            // Clear any existing timing error for this day
+            this.$delete(this.validationErrors, `timing_${day.name.toLowerCase()}`);
+          }
         }
-      }
-
-      const errorKey = `${dayName}_${field}`;
-      this.$set(this.timeValidationErrors, errorKey, false);
-      return true;
-    },
-
-    getTimeInMinutes(dayName, field) {
-      let payload;
-      switch (dayName) {
-        case "Sunday":
-          payload = this.sundayPayload;
-          break;
-        case "Monday":
-          payload = this.mondayPayload;
-          break;
-        case "Tuesday":
-          payload = this.tuesdayPayload;
-          break;
-        case "Wednesday":
-          payload = this.wednesdayPayload;
-          break;
-        case "Thursday":
-          payload = this.thursdayPayload;
-          break;
-        case "Friday":
-          payload = this.fridayPayload;
-          break;
-        case "Saturday":
-          payload = this.saturdayPayload;
-          break;
-        default:
-          return 0;
-      }
-
-      if (!payload[field]) return 0;
-
-      let timeString;
-
-      // Handle moment object from Ant Design TimePicker
-      if (payload[field] && typeof payload[field].format === "function") {
-        timeString = payload[field].format("HH:mm");
-      } else if (typeof payload[field] === "string") {
-        timeString = payload[field];
-      } else {
-        return 0; // Return 0 for unexpected types
-      }
-
-      // Ensure we have a valid time string before splitting
-      if (!timeString || typeof timeString !== "string") {
-        return 0;
-      }
-
-      const [hours, minutes] = timeString.split(":").map(Number);
-      return hours * 60 + minutes;
-    },
-
-    validateAllTimes() {
-      let isValid = true;
-
-      // Validate all selected days
-      if (this.sunday) {
-        if (!this.validateTime(this.sundayPayload.start, "Sunday", "start"))
-          isValid = false;
-        if (!this.validateTime(this.sundayPayload.end, "Sunday", "end"))
-          isValid = false;
-      }
-      if (this.monday) {
-        if (!this.validateTime(this.mondayPayload.start, "Monday", "start"))
-          isValid = false;
-        if (!this.validateTime(this.mondayPayload.end, "Monday", "end"))
-          isValid = false;
-      }
-      if (this.tuesday) {
-        if (!this.validateTime(this.tuesdayPayload.start, "Tuesday", "start"))
-          isValid = false;
-        if (!this.validateTime(this.tuesdayPayload.end, "Tuesday", "end"))
-          isValid = false;
-      }
-      if (this.wednesday) {
-        if (
-          !this.validateTime(this.wednesdayPayload.start, "Wednesday", "start")
-        )
-          isValid = false;
-        if (!this.validateTime(this.wednesdayPayload.end, "Wednesday", "end"))
-          isValid = false;
-      }
-      if (this.thursday) {
-        if (!this.validateTime(this.thursdayPayload.start, "Thursday", "start"))
-          isValid = false;
-        if (!this.validateTime(this.thursdayPayload.end, "Thursday", "end"))
-          isValid = false;
-      }
-      if (this.friday) {
-        if (!this.validateTime(this.fridayPayload.start, "Friday", "start"))
-          isValid = false;
-        if (!this.validateTime(this.fridayPayload.end, "Friday", "end"))
-          isValid = false;
-      }
-      if (this.saturday) {
-        if (!this.validateTime(this.saturdayPayload.start, "Saturday", "start"))
-          isValid = false;
-        if (!this.validateTime(this.saturdayPayload.end, "Saturday", "end"))
-          isValid = false;
-      }
-
-      return isValid;
-    },
-
-    isTimeFieldError(dayName, field) {
-      return this.timeValidationErrors[`${dayName}_${field}`] || false;
+      });
     },
 
     // Validation methods
@@ -1456,6 +1440,9 @@ export default {
         isValid = false;
       }
 
+      // Validate timing for each selected working day
+      this.validateWorkingDayTiming();
+
       return isValid;
     },
 
@@ -1480,14 +1467,6 @@ export default {
       if (!this.validateForm()) {
         this.$root.Notification.error(
           "Please fix the validation errors before submitting"
-        );
-        return;
-      }
-
-      // Validate all times before submission
-      if (!this.validateAllTimes()) {
-        this.$root.Notification.error(
-          "Please fix the time validation errors before submitting"
         );
         return;
       }
@@ -1656,47 +1635,3 @@ export default {
   },
 };
 </script>
-
-<style scoped>
-/* Custom Time Picker Styling for Ant Design */
-.custom-time-picker {
-  position: relative;
-  width: 100%;
-}
-
-/* Ant Design TimePicker styling - Professional Design */
-.custom-time-picker >>> .ant-time-picker {
-  width: 100%;
-  border: 2px solid #e9ecef !important;
-  border-radius: 8px !important;
-  background: #ffffff !important;
-  transition: all 0.3s ease !important;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05) !important;
-  height: 48px !important;
-}
-
-.custom-time-picker >>> .ant-time-picker:hover {
-  border-color: #007bff !important;
-  box-shadow: 0 4px 12px rgba(0, 123, 255, 0.15) !important;
-}
-
-.custom-time-picker >>> .ant-time-picker:focus-within,
-.custom-time-picker >>> .ant-time-picker.ant-time-picker-focused {
-  border-color: #007bff !important;
-  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1) !important;
-  outline: none !important;
-}
-
-/* Input field styling */
-.custom-time-picker >>> .ant-time-picker-input {
-  border: none !important;
-  background: transparent !important;
-  padding: 12px 16px !important;
-  font-size: 16px !important;
-  font-weight: 500 !important;
-  text-align: left !important;
-  width: 100% !important;
-  height: 44px !important;
-  line-height: 1.5 !important;
-}
-</style>

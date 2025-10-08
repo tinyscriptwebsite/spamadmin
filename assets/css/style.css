@@ -3701,3 +3701,50 @@ th .v-data-table-header__icon {
 td {
   padding: 0.1rem !important;
 }
+
+/* Custom Time Picker Styling for Ant Design */
+.custom-time-picker {
+  position: relative !important;
+  border-radius: 5px !important;
+  border: 1px solid #d9d9d9 !important;
+  width: 100% !important;
+}
+/* Custom Time Picker Styling for Ant Design */
+.custom-time-picker input {
+  padding-block: 1.3rem;
+}
+
+/* Ant Design TimePicker styling - Professional Design */
+.custom-time-picker >>> .ant-time-picker {
+  width: 100%;
+  border: 2px solid #e9ecef !important;
+  border-radius: 8px !important;
+  background: #ffffff !important;
+  transition: all 0.3s ease !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05) !important;
+  height: 48px !important;
+}
+
+.custom-time-picker >>> .ant-time-picker:hover {
+  border-color: #007bff !important;
+  box-shadow: 0 4px 12px rgba(0, 123, 255, 0.15) !important;
+}
+
+.custom-time-picker >>> .ant-time-picker:focus-within,
+.custom-time-picker >>> .ant-time-picker.ant-time-picker-focused {
+  border-color: #007bff !important;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1) !important;
+  outline: none !important;
+}
+
+/* Input field styling */
+.custom-time-picker >>> .ant-time-picker-input {
+  border: none !important;
+  background: transparent !important;
+  font-size: 16px !important;
+  font-weight: 500 !important;
+  text-align: left !important;
+  width: 100% !important;
+  height: 44px !important;
+  line-height: 1.5 !important;
+}
