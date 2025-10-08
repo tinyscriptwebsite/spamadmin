@@ -201,10 +201,10 @@ export const growthColor = (growth) => {
 
 export const calculatePackageDistribution = (totalWeightInGrams = 0, from) => {
   const packages = [
-    { name: "$500", cost: 500, weight: 6.3 },
-    { name: "$300", cost: 300, weight: 3.2 },
-    { name: "$100", cost: 100, weight: 0.9 },
-    { name: "$50", cost: 50, weight: 0.4 },
+    { name: "$500 (6.3gm)", cost: 500, weight: 6.3 },
+    { name: "$300 (3.2gm)", cost: 300, weight: 3.2 },
+    { name: "$100 (0.9gm)", cost: 100, weight: 0.9 },
+    { name: "$50 (0.4gm)", cost: 50, weight: 0.4 },
   ];
 
   let remainingWeight = totalWeightInGrams || 0;
