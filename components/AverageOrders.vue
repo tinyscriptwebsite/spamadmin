@@ -1,14 +1,7 @@
 <template>
   <div class="col-12 mb-3">
     <div class="card rounded-4 p-3 h-100">
-      <div class="d-flex align-center justify-space-between">
-        <p class="cc-header-title-1">Average Orders</p>
-        <datepicker-component @update="afterUpdateDate" />
-      </div>
-      <div class="cc-body-1 ad-to-table-holder mt-5">
-        <loading-card v-if="loading" />
-        <apexchart v-else :options="options" :series="series"></apexchart>
-      </div>
+      <apexchart :options="options" :series="series"></apexchart>
     </div>
   </div>
 </template>
@@ -23,7 +16,6 @@ export default {
   },
   data() {
     return {
-      date: undefined,
       loading: true,
       series: [],
       customValue0: " (-) ",
@@ -78,7 +70,11 @@ export default {
           },
           formatter: (seriesName, opts) => {
             // Append custom text to each series name
-            let customValues = [this.customValue0, this.customValue1, this.customValue2]; // Define your custom values
+            let customValues = [
+              this.customValue0,
+              this.customValue1,
+              this.customValue2,
+            ]; // Define your custom values
             return `${seriesName} ${customValues[opts.seriesIndex]}`;
           },
         },
@@ -88,17 +84,16 @@ export default {
       },
     };
   },
+  mounted() {
+    this.getData();
+  },
   methods: {
-    afterUpdateDate(e) {
-      this.date = e;
-      this.getData();
-    },
     getData() {
       this.loading = true;
       this.series = [];
       this.options.xaxis.categories = [];
       this.$axios({
-        url: `/api/v1/order/average-orders?deleted=false&createdAt[gte]=${this.date.start}&createdAt[lte]=${this.date.end}${this.defaultQuery}`,
+        url: `/api/v1/order/average-orders?deleted=false&${this.defaultQuery}`,
         method: "get",
       })
         .then((response) => {
@@ -115,7 +110,8 @@ export default {
               name: "Average Purchase",
               data: response.data.data.series.seriesAverageAmount,
             });
-            this.options.xaxis.categories = response.data.data.series.categories;
+            this.options.xaxis.categories =
+              response.data.data.series.categories;
             this.customValue0 = ` (${response.data.data?.totalAverage?.avgDayOfYear}) `;
             this.customValue1 = ` (${response.data.data?.totalAverage?.avgQuantity} gm) `;
             this.customValue2 = ` ($${response.data.data?.totalAverage?.avgReceivedAmount}) `;

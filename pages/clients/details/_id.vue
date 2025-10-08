@@ -50,19 +50,6 @@
             :defaultQuery="`?people=${data?._id}`"
             showingStyle="showWithText"
           />
-          <!-- <a
-            class="btn-blue-1 me-1 d-inline-block white--text"
-            @click="showAverage = !showAverage"
-          >
-            <img
-              src="/images/orders-icon-1.webp"
-              alt="order"
-              width="16"
-              height="18"
-              class="mw-100 h-auto me-1"
-            />
-            {{ showAverage ? "Hide" : "View" }} Average Orders</a
-          > -->
           <delete-client
             :id="data?._id"
             :showAsBtn="true"
@@ -273,228 +260,6 @@
             </div>
           </div>
         </div>
-
-        <!-- Timeline Cards for Order Status -->
-        <!-- <div class="col-12 mb-3">
-          <div class="row gx-3 row-cols-lg-6">
-            <div class="col mb-3">
-              <Timeline
-                title="Orders Pending"
-                :items="state.ordersPending?.timeline"
-              >
-                <template #trigger="{ openDrawer }">
-                  <div
-                    @click="
-                      openTimeline(
-                        'Orders Pending',
-                        state.ordersPending.value,
-                        state.ordersPending.timeline
-                      )
-                    "
-                    class="card rounded-4 p-4 cursor-pointer ao-analytics-opener"
-                    data-id="#oq-timeline"
-                  >
-                    <div class="card-body-1 row align-items-center">
-                      <div class="col-7 pe-0">
-                        <p
-                          class="card-header-text-2 fw-semibold text-dark text-decoration-underline"
-                        >
-                          Orders Pending
-                        </p>
-                      </div>
-                      <div class="col-5 ps-2 text-end">
-                        <p class="card-header-text-2 fw-bold">
-                          {{ state.ordersPending?.value }}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </template>
-              </Timeline>
-            </div>
-
-            <div class="col mb-3">
-              <Timeline
-                title="Orders In-progress"
-                :items="state.ordersInProgress?.timeline"
-              >
-                <template #trigger="{ openDrawer }">
-                  <div
-                    @click="
-                      openTimeline(
-                        'Orders In-progress',
-                        state.ordersInProgress.value,
-                        state.ordersInProgress.timeline
-                      )
-                    "
-                    class="card rounded-4 p-4 cursor-pointer ao-analytics-opener"
-                    data-id="#oq-timeline"
-                  >
-                    <div class="card-body-1 row align-items-center">
-                      <div class="col-7 pe-0">
-                        <p
-                          class="card-header-text-2 fw-semibold text-dark text-decoration-underline"
-                        >
-                          Orders In-progress
-                        </p>
-                      </div>
-                      <div class="col-5 ps-2 text-end">
-                        <p class="card-header-text-2 fw-bold">
-                          {{ state.ordersInProgress?.value }}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </template>
-              </Timeline>
-            </div>
-
-            <div class="col mb-3">
-              <Timeline
-                title="Orders Delivered"
-                :items="state.ordersDelivered?.timeline"
-              >
-                <template #trigger="{ openDrawer }">
-                  <div
-                    @click="
-                      openTimeline(
-                        'Orders Delivered',
-                        state.ordersDelivered.value,
-                        state.ordersDelivered.timeline
-                      )
-                    "
-                    class="card rounded-4 p-4 cursor-pointer ao-analytics-opener"
-                    data-id="#oq-timeline"
-                  >
-                    <div class="card-body-1 row align-items-center">
-                      <div class="col-7 pe-0">
-                        <p
-                          class="card-header-text-2 fw-semibold text-dark text-decoration-underline"
-                        >
-                          Orders Delivered
-                        </p>
-                      </div>
-                      <div class="col-5 ps-2 text-end">
-                        <p class="card-header-text-2 fw-bold">
-                          {{ state.ordersDelivered?.value }}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </template>
-              </Timeline>
-            </div>
-
-            <div class="col mb-3">
-              <Timeline
-                title="Orders Cancelled"
-                :items="state.ordersCancelled?.timeline"
-              >
-                <template #trigger="{ openDrawer }">
-                  <div
-                    @click="
-                      openTimeline(
-                        'Orders Cancelled',
-                        state.ordersCancelled.value,
-                        state.ordersCancelled.timeline
-                      )
-                    "
-                    class="card rounded-4 p-4 cursor-pointer ao-analytics-opener"
-                    data-id="#oq-timeline"
-                  >
-                    <div class="card-body-1 row align-items-center">
-                      <div class="col-7 pe-0">
-                        <p
-                          class="card-header-text-2 fw-semibold text-dark text-decoration-underline"
-                        >
-                          Orders Cancelled
-                        </p>
-                      </div>
-                      <div class="col-5 ps-2 text-end">
-                        <p class="card-header-text-2 fw-bold">
-                          {{ state.ordersCancelled?.value }}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </template>
-              </Timeline>
-            </div>
-
-            <div class="col mb-3">
-              <Timeline
-                title="Unpaid Collections"
-                :items="state.unpaidCollection?.timeline"
-              >
-                <template #trigger="{ openDrawer }">
-                  <div
-                    @click="
-                      openTimeline(
-                        'Unpaid Collections',
-                        state.unpaidCollection.value,
-                        state.unpaidCollection.timeline
-                      )
-                    "
-                    class="card rounded-4 p-4 cursor-pointer ao-analytics-opener"
-                    data-id="#oq-timeline"
-                  >
-                    <div class="card-body-1 row align-items-center">
-                      <div class="col-7 pe-0">
-                        <p
-                          class="card-header-text-2 fw-semibold text-dark text-decoration-underline"
-                        >
-                          Unpaid Collections
-                        </p>
-                      </div>
-                      <div class="col-5 ps-2 text-end">
-                        <p class="card-header-text-2 fw-bold">
-                          ${{ state.unpaidCollection?.value }}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </template>
-              </Timeline>
-            </div>
-
-            <div class="col mb-3">
-              <Timeline
-                title="Average Order Value"
-                :items="state.averageOrderValue?.timeline"
-              >
-                <template #trigger="{ openDrawer }">
-                  <div
-                    @click="
-                      openTimeline(
-                        'Average Order Value',
-                        state.averageOrderValue.value,
-                        state.averageOrderValue.timeline
-                      )
-                    "
-                    class="card rounded-4 p-4 cursor-pointer ao-analytics-opener"
-                    data-id="#oq-timeline"
-                  >
-                    <div class="card-body-1 row align-items-center">
-                      <div class="col-7 pe-0">
-                        <p
-                          class="card-header-text-2 fw-semibold text-dark text-decoration-underline"
-                        >
-                          Avg Order Value
-                        </p>
-                      </div>
-                      <div class="col-5 ps-2 text-end">
-                        <p class="card-header-text-2 fw-bold">
-                          ${{ state.averageOrderValue?.value }}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </template>
-              </Timeline>
-            </div>
-          </div>
-        </div> -->
-
         <div class="col-12 mb-3">
           <div class="card d-flex rounded-4 p-3">
             <nuxt-link
@@ -667,17 +432,6 @@
                     <hr />
                   </div>
                 </div>
-
-                <!-- <div
-                  class="tab-pane fade py-3"
-                  id="client-tab-item-3"
-                  role="tabpanel"
-                  aria-labelledby="client-tab-3"
-                  tabindex="0"
-                >
-                   Performance Chart 
-                  <div id="clientPerformance" class="mt-3"></div>
-                </div> -->
                 <div
                   class="tab-pane fade py-3"
                   id="client-tab-item-3"
@@ -685,25 +439,14 @@
                   aria-labelledby="client-tab-3"
                   tabindex="0"
                 >
-                  <average-orders :defaultQuery="`&client=${data?._id}`" />
+                  <average-orders 
+                    v-if="data && this.originalStart && this.originalEnd"
+                    :defaultQuery="`createdAt[gte]=${this.originalStart}&createdAt[lte]=${this.originalEnd}&client=${data?._id}`"
+                  />
                 </div>
               </div>
             </div>
           </div>
-        </div>
-
-        <v-scale-transition hide-on-leave>
-          <average-orders
-            v-if="showAverage"
-            :defaultQuery="`&client=${data?._id}`"
-          />
-        </v-scale-transition>
-
-        <v-divider />
-        <div class="col-12">
-          <p class="text-center mt-3 line-height-1">
-            <small>Copyright @ 2025 SpamFolder</small>
-          </p>
         </div>
       </div>
     </div>
@@ -809,7 +552,7 @@ export default {
       },
     };
   },
-  created() {
+  mounted() {
     this.loadData();
   },
   methods: {
@@ -1053,55 +796,6 @@ export default {
           createdAt: order.createdAt,
         }))
         .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
-
-      // Initialize performance chart
-      this.$nextTick(() => {
-        this.initializePerformanceChart();
-      });
-    },
-    initializePerformanceChart() {
-      if (typeof ApexCharts !== "undefined" && this.list.length > 0) {
-        const chartOptions = {
-          series: [
-            {
-              name: "Total Orders",
-              data: this.list.map(
-                (_, index) => Math.floor(Math.random() * 50) + 10
-              ),
-            },
-            {
-              name: "Total Spending",
-              data: this.list.map(
-                (_, index) => Math.floor(Math.random() * 1000) + 100
-              ),
-            },
-          ],
-          chart: {
-            type: "line",
-            height: 350,
-            toolbar: { show: false },
-          },
-          colors: ["#00B159", "#0066FF"],
-          xaxis: {
-            categories: this.list.map((_, index) => `Day ${index + 1}`),
-          },
-          yaxis: [
-            {
-              title: { text: "Orders" },
-            },
-            {
-              opposite: true,
-              title: { text: "Spending ($)" },
-            },
-          ],
-        };
-
-        const chart = new ApexCharts(
-          document.querySelector("#clientPerformance"),
-          chartOptions
-        );
-        chart.render();
-      }
     },
     afterCancelOrder() {
       this.loadData();

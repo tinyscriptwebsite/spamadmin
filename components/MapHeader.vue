@@ -343,10 +343,6 @@ export default {
       this.dialogData = null;
       this.dialog = false;
     },
-    onRescheduleDate(rescheduleData) {
-      // Handle the reschedule date event
-      console.log("Reschedule date selected:", rescheduleData);
-    },
     clearOrderInfo(item) {
       this.orderInfo = null;
       this.dialogData = null;

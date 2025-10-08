@@ -50,12 +50,7 @@
           </div>
         </div>
       </div>
-      <v-scale-transition hide-on-leave>
-        <average-orders
-          v-if="showAverage"
-          :defaultQuery="`&client=${data?.client._id}`"
-        />
-      </v-scale-transition>
+      <v-scale-transition hide-on-leave> </v-scale-transition>
       <div class="col-12 row">
         <div class="card rounded-4 p-4 mb-4 shadow-sm">
           <div class="row">
@@ -628,7 +623,6 @@ export default {
       calculateLateTime,
       getParcleIcon,
       getDeliveryBadgeIcon,
-      showAverage: false,
       start: null,
       end: null,
       originalStart: null,

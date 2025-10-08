@@ -360,6 +360,8 @@
             />
           </v-col>
         </v-row>
+        <v-divider />
+        <client-detail :key="driverSuggestKey" :id="clientId" />
       </div>
     </v-card>
   </v-dialog>
@@ -379,10 +381,12 @@ export default {
       proviances: [],
       countries: [],
       products: [],
+      clientDetailKey: 0,
       isFetchingPostalData: false,
       postalCodeDebounce: null, // Add this line
       payingCollection: 0,
       unpaidCollection: 0,
+      clientId: null,
       clientSuggestions: [],
       showClientSuggestions: false,
       isFetchingClients: false,
@@ -470,8 +474,15 @@ export default {
     dialog(newVal) {
       if (!newVal) {
         this.resetForm();
+        this.clientDetailKey += 1;
+        this.clientId = null;
       }
     },
+  },
+  beforeDestroy() {
+    // Reset when component is destroyed (dialog closes)
+    this.clientDetailKey += 1;
+    this.clientId = null;
   },
   methods: {
     resetForm() {
@@ -960,7 +971,7 @@ export default {
         country: client.country || this.client.country,
         postalCode: client.postalCode || this.client.postalCode,
       };
-
+      this.clientId = client._id;
       // Hide dropdown after small delay
       setTimeout(() => {
         this.clientSuggestions = [];
@@ -1073,58 +1084,3 @@ export default {
   },
 };
 </script>
-
-<style scoped>
-.client-suggestions-dropdown {
-  position: absolute;
-  width: 100%;
-  max-height: 200px;
-  overflow-y: auto;
-  background: white;
-  border: 1px solid #ddd;
-  border-radius: 4px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  z-index: 1000;
-}
-
-.suggestion-item {
-  padding: 8px 12px;
-  cursor: pointer;
-  border-bottom: 1px solid #eee;
-}
-
-.suggestion-item:hover {
-  background-color: #f5f5f5;
-}
-
-.form-group {
-  position: relative;
-}
-
-.field-error {
-  border-color: #dc3545 !important;
-  box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25) !important;
-}
-
-.field-error:focus {
-  border-color: #dc3545 !important;
-  box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25) !important;
-}
-
-.text-danger {
-  color: #dc3545 !important;
-}
-
-.invalid-feedback {
-  display: block;
-  width: 100%;
-  margin-top: 0.25rem;
-  font-size: 0.875em;
-  color: #dc3545;
-}
-
-input[type="tel"] {
-  font-family: monospace;
-  letter-spacing: 0.5px;
-}
-</style>
