@@ -2259,7 +2259,8 @@ export default {
 
         // Fit map to that bound with some padding
         this.map.fitBounds(bounds, {
-          padding: 10, // adjust to taste
+          padding: 100, // adjust to taste
+          zoom: 17,
           duration: this.boundsDuration, // smooth animation
         });
 
