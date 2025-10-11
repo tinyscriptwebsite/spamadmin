@@ -3,7 +3,7 @@
     <div class="row gx-3 align-items-center">
       <div class="col-3 mb-3">
         <div class="form-group h-100">
-          <datepicker-component @update="afterUpdateDate" />
+          <DatePickerMap  @update="afterUpdateDate" />
         </div>
       </div>
     </div>
@@ -198,7 +198,7 @@
         <div class="card rounded-4 p-3">
           <div class="card-header-1 row align-items-center">
             <div class="col-9">
-              <p class="card-header-text-1 text-dark mb-2">Total Collection</p>
+              <p class="card-header-text-1 text-dark mb-2">Total Unpaid Collection</p>
             </div>
             <div class="col-3 text-end">
               <a href="javascript:" class="text-link-1 ao-analytics-opener opacity-75"
@@ -296,8 +296,7 @@
 <script>
 import moment from 'moment';
 import { ref } from 'vue';
-import { EOrderStatus } from '~/utils/tyeps';
-import { calculateGrowth, deliveredStatuses, filterByStatuse, formatWeight, groupArrayByDate, growthColor, productName, sumByKey } from '~/utils/utils';
+import { calculateGrowth, formatWeight, groupArrayByDate, growthColor, productName, sumByKey } from '~/utils/utils';
 export default {
   components: {
     Timeline2: () => import('~/components/Timeline2.vue')
@@ -547,7 +546,7 @@ export default {
       this.getData();
     },
     getData: async function () {
-      if (process.client) {
+      // if (process.client) {
         const ApexCharts = require('apexcharts');
         try {
           const { data } = await this.$axios.get(
@@ -625,10 +624,9 @@ export default {
             // for received amount and unpaid collection
             const deliveredOrderWithoutCollectionOrders = orders.filter(
               (order) =>
-                order.status.includes("DELIVERED") && order.orderQuantity > 0
+                order.status.includes("DELIVERED")
             );
-
-            const totalReceivedAmount = sumByKey('receivedAmount', deliveredOrderWithoutCollectionOrders);
+            const totalReceivedAmount = sumByKey('receivedAmount', deliveredOrderWithoutCollectionOrders) 
             const dateWiseReceivedAmountOrders = groupArrayByDate(
               deliveredOrderWithoutCollectionOrders.filter(
                 (order) => order.receivedAmount > 0
@@ -649,16 +647,16 @@ export default {
           const totalDriverCost = sumByKey('amount', DriverCost);
           const purchasedCostValue = sumByKey('stockCost', Inventory);
           const purchasedQuantityValue = sumByKey('addStock', Inventory);
-          const soldCostValue = sumByKey('receivedAmount', deliveredOrderWithoutCollectionOrders);
+          const soldCostValue = sumByKey('orderAmount', deliveredOrderWithoutCollectionOrders);
           const soldQuantityValue = sumByKey('orderQuantity', deliveredOrderWithoutCollectionOrders);
           const subscriptionCostValue = sumByKey('amount', subscriptionCostList);
 
           // PREVIOUS PERIOD
           const prevDeliveredOrderWithoutCollectionOrders = previousPeriodOrders.filter(
               (order) =>
-                order.status.includes("DELIVERED") && order.orderQuantity > 0
+                order.status.includes("DELIVERED") 
             );
-          const prevReceivedAmount = sumByKey('receivedAmount', prevDeliveredOrderWithoutCollectionOrders);
+          const prevReceivedAmount = sumByKey('receivedAmount', prevDeliveredOrderWithoutCollectionOrders)
           const prevUnpaidCollection = sumByKey('unpaidCollection', prevDeliveredOrderWithoutCollectionOrders);
           const prevInventoryCost = sumByKey('stockCost', previousPeriodInventories);
           const prevPaymentCost = sumByKey('amount', previousPeriodPayments);
@@ -667,7 +665,7 @@ export default {
 
           const purchasedCostValuePre = sumByKey('stockCost', previousPeriodInventories);
           const purchasedQuantityValuePre = sumByKey('addStock', previousPeriodInventories);
-          const soldCostValuePre = sumByKey('receivedAmount', previousPeriodOrders);
+          const soldCostValuePre = sumByKey('orderAmount', previousPeriodOrders);
           const soldQuantityValuePre = sumByKey('orderQuantity', previousPeriodOrders);
 
           // Revenue / Profit
@@ -714,11 +712,20 @@ export default {
               timeline: dateWiseReceivedAmountOrders.map((dateWiseOrder) => {
                 return {
                   first: dateWiseOrder.date, 
-                  second: `$${dateWiseOrder.orders.reduce((total, order) => total + (order.receivedAmount || 0), 0)}`,
+                  second: `$${dateWiseOrder.orders.reduce((sum, order) => {
+                    const revenue = order.receivedAmount > order.orderAmount ?  order.orderAmount+order.paidCollection : order.receivedAmount + order.paidCollection || 0;
+                    return sum + revenue;
+                  }, 0)}`,
                   details: dateWiseOrder.orders.map((order) => { 
+                     const message = order.receivedAmount > order.orderAmount && order.paidCollection > 0? "Extra Collection" : "Pending Collection received ";
+                     const third = {
+                      third: `${message} on ${moment(order.updatedAt).format("hh:mma")}`,
+                      fourth: `$${order.paidCollection}`,
+                    }
                     return { 
-                      first: `#${order.orderId} - ${order.client.fullName} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName +' '+ order.driver.lastName}`, 
-                      second: `$${order.receivedAmount || 0}` 
+                      first: `#${order.orderId} - ${order.client.fullName} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName +' '+ order.driver.lastName}`,
+                      ...(order.paidCollection > 0 && order.orderAmount > order.receivedAmount ? third : {}), 
+                      second: `$${order.receivedAmount > order.orderAmount ? order.orderAmount : order.receivedAmount}` 
                     } 
                   })
                 }
@@ -769,13 +776,20 @@ export default {
                 return {
                   first: dateWiseOrder.date,
                   second: `$${dateWiseOrder.orders.reduce((sum, order) => {
-                    const revenue = order.receivedAmount || 0;
+                    const revenue = order.receivedAmount > order.orderAmount ?  order.orderAmount+order.paidCollection : order.receivedAmount + order.paidCollection || 0;
                     return sum + revenue;
                   }, 0)}`,
                   details: dateWiseOrder.orders.map((order) => {
+                    const message = order.receivedAmount > order.orderAmount && order.paidCollection > 0? "Extra Collection" : "Pending Collection received ";
+                     const third = {
+                      third: `${message} on ${moment(order.updatedAt).format("hh:mma")}`,
+                      fourth: `$${order.paidCollection}`,
+                    }
                     return {
                       first: ` ${productName(order.product)} - at ${moment(order.createdAt).format("hh:mma")} by ${order.creator.fullName} `, 
-                      second: `$${order.receivedAmount || 0}`
+                      ...(order.paidCollection > 0 ? third : {}), 
+                      second: `$${order.receivedAmount > order.orderAmount ? order.orderAmount : order.receivedAmount}` 
+
                     }
                   })
                 }
@@ -789,13 +803,13 @@ export default {
                 return {
                   first: dateWiseOrder.date,
                   second: `$${dateWiseOrder.orders.reduce((sum, order) => {
-                    const revenue = order.receivedAmount || 0;
+                    const revenue = order.receivedAmount > order.orderAmount ?  order.orderAmount+order.paidCollection : order.receivedAmount + order.paidCollection || 0;
                     return sum + revenue;
                   }, 0) - expenses}`,
                   details: dateWiseOrder.orders.map((order) => {
                     if (order.amount) return { first: "Salary Expense", second: "-" + order.amount || 0 }
                     else if (order.stockCost) return { first: "Inventory Expense", second: "-" + order.stockCost || 0 }
-                    else return { first: "Gross Profit", second: order.receivedAmount || 0 }
+                    else return { first: "Gross Profit", second: order.receivedAmount > order.orderAmount ?  order.orderAmount+order.paidCollection : order.receivedAmount + order.paidCollection }
                   })
                 }
               })
@@ -822,11 +836,11 @@ export default {
               timeline: dateWiseSold.map((dateWiseOrder) => {
                 return {
                   first: dateWiseOrder.date,
-                  second: `$${dateWiseOrder.orders.reduce((total, order) => total + (order.receivedAmount || 0), 0)} (qty: ${formatWeight(dateWiseOrder.orders.reduce((total, order) => total + (order.orderQuantity || 0), 0))})`,
+                  second: `$${sumByKey("orderAmount",dateWiseOrder.orders)} (qty: ${formatWeight(sumByKey("orderQuantity",dateWiseOrder.orders))}`,
                   details: dateWiseOrder.orders.map((order) => {
                     return {
                       first: `#${order.orderId} - ${order.client.fullName} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName} ${order.driver.lastName}`, 
-                      second: `$${order.receivedAmount || 0} (qty: ${formatWeight(order.orderQuantity || 0)})`
+                      second: `$${order.orderAmount || 0} (qty: ${formatWeight(order.orderQuantity || 0)})`
                     }
                   })
                 }
@@ -993,7 +1007,7 @@ export default {
         } catch (error) {
           console.error('Failed to fetch finance chart data:', error);
         }
-      }
+      // }
     }
   },
 };

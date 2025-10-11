@@ -1539,7 +1539,7 @@ export default {
       for (const item of driverBatch) {
         // Skip if driver has no valid coordinates
 
-        if (item.order && item.order.status.includes("PROGRESS")) {
+        if (item.order) {
           this.localOrders = this.orders.map((order) => {
             return order.orderId === item.order.orderId
               ? {
@@ -1547,7 +1547,8 @@ export default {
                   destinationLocation: {
                     coordinates: [item.order.lng, item.order.lat],
                   },
-                  expectedDeliveryDate: item.order.expectedDeliveryDate,
+                  expectedDeliveryTime: item.order.expectedDeliveryTime,
+                  orderQuantity: item.order.orderQuantity,
                   orderSequence: item.order.orderSequence,
                   updatedTotalMinutes: item.order.updatedTotalMinutes,
                   ETAValue: item.order.ETAValue,
@@ -2743,7 +2744,10 @@ export default {
           progressBarActivity = `<p class="order-status-text-2 text-red-1">${order?.status}</p>`;
         } else if (order?.status === "RESCHEDULE_REQUEST") {
           progressBarContent = `<div class="progress-bar rounded-4 bg-purple-1" style="width: 0%"></div>`;
-          progressBarActivity = `<p class="order-status-text-2 text-purple-1">${order?.status.replaceAll("_", " ")}</p>`;
+          progressBarActivity = `<p class="order-status-text-2 text-purple-1">${order?.status.replaceAll(
+            "_",
+            " "
+          )}</p>`;
         }
       }
 

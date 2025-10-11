@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="d-flex align-center justify-space-between">
-      <datepicker-component @update="afterUpdateDate" />
+      <DatePickerMap :defaultItem="2" @update="afterUpdateDate" />
       <add-expenses @update="getData" />
     </div>
     <div class="row gx-3">

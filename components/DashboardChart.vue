@@ -1,6 +1,9 @@
 <template>
-  <div class="card rounded-4 overflow-hidden text-decoration-none slider-1-opener" data-id="#tmr-chart"
-    @click="dialog = true">
+  <div
+    class="card rounded-4 overflow-hidden text-decoration-none slider-1-opener"
+    data-id="#tmr-chart"
+    @click="dialog = true"
+  >
     <div v-if="loading" class="d-flex align-center justify-center">
       <v-progress-circular color="amber" indeterminate />
     </div>
@@ -10,13 +13,23 @@
           <div class="slider-1 large-chart-slider active" id="rc-chart">
             <div class="charts-header mb-3">
               <p class="charts-title-1">{{ title }}</p>
-              <a @click="dialog = false" title="Close"><i class="fas fa-times"></i></a>
+              <a @click="dialog = false" title="Close"
+                ><i class="fas fa-times"></i
+              ></a>
             </div>
             <div class="large-chart-holder-1 border rounded-3 p-3">
               <div class="d-flex align-center justify-end">
-                <datepicker-component :defaultItem="defaultDatePickerItem" @update="afterUpdateDate" />
+                <DatePickerMap
+                  :defaultItem="defaultDatePickerItem"
+                  @update="afterUpdateDate"
+                />
               </div>
-              <apexchart id="lo" v-if="!loadingLargeOptions" :options="largeOptions" :series="largeSeries"></apexchart>
+              <apexchart
+                id="lo"
+                v-if="!loadingLargeOptions"
+                :options="largeOptions"
+                :series="largeSeries"
+              ></apexchart>
             </div>
           </div>
         </v-card>
@@ -24,12 +37,20 @@
       <div class="card-body-1 row">
         <div class="col-8 py-2 px-4">
           <p class="card-header-text-1">{{ title }}</p>
-          <p class="title-1">{{ isCurrency ? `$${total}` : isQuantity ? formatWeight(total) : total }}</p>
-
+          <p class="title-1">
+            {{
+              isCurrency
+                ? `$${total}`
+                : isQuantity
+                ? formatWeight(total)
+                : total
+            }}
+          </p>
         </div>
         <div class="col-4 py-2 px-4 text-end">
           <p :class="`card-header-text-2 ${getGrowthColor(growth)}`">
-            {{ growth }}%</p>
+            {{ growth }}%
+          </p>
         </div>
         <div class="col-12">
           <div class="custom-chart-holder1">
@@ -42,7 +63,7 @@
 </template>
 
 <script>
-import { calculateGrowth, formatWeight, growthColor } from '~/utils/utils';
+import { calculateGrowth, formatWeight, growthColor } from "~/utils/utils";
 
 export default {
   props: {
@@ -151,7 +172,10 @@ export default {
           toolbar: { show: false },
           padding: { top: 0, right: 0, bottom: 0, left: 0 },
         },
-        grid: { padding: { top: 0, right: -10, bottom: -10, left: -10 }, show: false },
+        grid: {
+          padding: { top: 0, right: -10, bottom: -10, left: -10 },
+          show: false,
+        },
         dataLabels: { enabled: false },
         stroke: { curve: "straight", width: 1 },
         colors: this.colors,
@@ -233,7 +257,9 @@ export default {
           const previousSeries = [];
 
           // Calculate current period duration in days
-          const daysDiff = Math.ceil((originalEnd - originalStart) / (1000 * 60 * 60 * 24));
+          const daysDiff = Math.ceil(
+            (originalEnd - originalStart) / (1000 * 60 * 60 * 24)
+          );
 
           // Setup previous period range
           const previousEnd = new Date(originalStart);
@@ -262,12 +288,18 @@ export default {
           }
 
           // Compute total for current and previous
-          const currentTotal = filteredSeries.reduce((sum, val) => sum + val, 0);
-          const previousTotal = previousSeries.reduce((sum, val) => sum + val, 0);
+          const currentTotal = filteredSeries.reduce(
+            (sum, val) => sum + val,
+            0
+          );
+          const previousTotal = previousSeries.reduce(
+            (sum, val) => sum + val,
+            0
+          );
 
           // Calculate growth
-          const calculate = calculateGrowth(currentTotal, previousTotal)
-          this.growth = calculate
+          const calculate = calculateGrowth(currentTotal, previousTotal);
+          this.growth = calculate;
 
           // Chart binding
           this.series.push({
@@ -281,11 +313,7 @@ export default {
           this.total = currentTotal;
           this.growth = growth;
           this.loading = false;
-        }
-
-
-
-        else if (data.message) {
+        } else if (data.message) {
           this.$root.Notification.error(data.message);
         }
       } catch (e) {
@@ -311,7 +339,8 @@ export default {
           this.largeOptions.labels = data.data.labels;
           this.largeOptions.xaxis.categories = data.data.labels;
           this.loadingLargeOptions = false;
-        } else if (data.message) this.$root.Notification.error(response.data.message);
+        } else if (data.message)
+          this.$root.Notification.error(response.data.message);
       } catch (e) {
         this.loadingLargeOptions = false;
         if (e?.response?.data?.message)

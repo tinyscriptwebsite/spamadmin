@@ -3,7 +3,7 @@
     <div class="row gx-3 align-items-center">
       <div class="col-3 mb-3">
         <div class="form-group h-100">
-          <datepicker-component @update="afterUpdateDate" />
+          <DatePickerMap :defaultItem="2" @update="afterUpdateDate" />
         </div>
       </div>
       <div class="col-9 mb-3 text-end">
@@ -1338,18 +1338,40 @@ export default {
                 timeline: dateWiseReceivedAmountOrders.map((dateWiseOrder) => {
                   return {
                     first: dateWiseOrder.date,
-                    second: `$${dateWiseOrder.orders.reduce(
-                      (total, order) => total + order.receivedAmount,
-                      0
-                    )}`,
+                    second: `$${dateWiseOrder.orders.reduce((sum, order) => {
+                      const revenue =
+                        order.receivedAmount > order.orderAmount
+                          ? order.orderAmount + order.paidCollection
+                          : order.receivedAmount + order.paidCollection || 0;
+                      return sum + revenue;
+                    }, 0)}`,
                     details: dateWiseOrder.orders.map((order) => {
+                      const message =
+                        order.receivedAmount > order.orderAmount &&
+                        order.paidCollection > 0
+                          ? "Extra Collection"
+                          : "Pending Collection received ";
+                      const third = {
+                        third: `${message} on ${moment(order.updatedAt).format(
+                          "hh:mma"
+                        )}`,
+                        fourth: `$${order.paidCollection}`,
+                      };
                       return {
                         first: `#${order.orderId} - ${
                           order.client.fullName
                         } - at ${moment(order.createdAt).format("hh:mma")} by ${
                           order.driver.fullName
                         } ${order.driver.lastName}`,
-                        second: `$${order.receivedAmount}`,
+                        ...(order.paidCollection > 0 &&
+                        order.orderAmount > order.receivedAmount
+                          ? third
+                          : {}),
+                        second: `$${
+                          order.receivedAmount > order.orderAmount
+                            ? order.orderAmount
+                            : order.receivedAmount
+                        }`,
                       };
                     }),
                   };

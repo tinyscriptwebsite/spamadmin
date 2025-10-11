@@ -25,12 +25,15 @@ export const isDelayed = (order) => {
     order?.status?.includes("PENDING") ||
     order?.status === "RESCHEDULED"
   ) {
+    console.log(order.assignForCollectionAt);
     const diffInMinutes =
       Math.floor(
         (new Date().getTime() -
           new Date(
             order?.status === "RESCHEDULED"
               ? order.rescheduledAt
+              : order?.status?.includes("COLLECTION")
+              ? order.assignForCollectionAt
               : order.createdAt
           ).getTime()) /
           60000
@@ -53,7 +56,11 @@ export const formatDelay = (item) => {
     const diffMs =
       new Date().getTime() -
       new Date(
-        item?.status === "RESCHEDULED" ? item.rescheduledAt : item.createdAt
+        item?.status === "RESCHEDULED"
+          ? item.rescheduledAt
+          : item?.status?.includes("COLLECTION")
+          ? item.assignForCollectionAt
+          : item.createdAt
       ).getTime();
     if (diffMs <= 0) return "";
     const totalMinutes = Math.floor(diffMs / 60000);
@@ -193,7 +200,16 @@ export const cancelledStatuses = [
 ];
 
 export const sumByKey = (key, list) =>
-  list?.reduce((total, order) => total + (order[key] || 0), 0);
+  list?.reduce(
+    (total, order) =>
+      total +
+      (key === "receivedAmount"
+        ? order[key] > order.orderAmount
+          ? order.orderAmount + order.paidCollection
+          : order[key] + order.paidCollection
+        : order[key]),
+    0
+  );
 
 export const growthColor = (growth) => {
   return String(growth)?.startsWith("-") ? "text-red-1" : "text-green-1";

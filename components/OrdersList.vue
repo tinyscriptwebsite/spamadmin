@@ -63,7 +63,9 @@
 
             <complaint :defaultQuery="`?order=${item._id}`" />
             <assign-for-collection
-              v-if="item.unpaidCollection > 0"
+              v-if="
+                item.unpaidCollection > 0 && item?.status.includes('DELIVERED')
+              "
               @update="afterRescheduleOrder"
               :orderId="item?.orderId"
               :order="item"
@@ -125,13 +127,7 @@
                 item.product &&
                 item.package
               "
-              :payload="{
-                client: item.client,
-                destinationLocation: item.destinationLocation,
-                product: item.product,
-                package: item.package,
-                driver: item.driver,
-              }"
+              :payload="item"
               @update="afterReorder"
             />
           </div>
@@ -634,6 +630,7 @@ export default {
   },
   watch: {
     defaultQuery(newVal) {
+      console.log(newVal);
       this.getData();
     },
   },

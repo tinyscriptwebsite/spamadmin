@@ -9,7 +9,7 @@
       <p class="mt-3">Loading product data...</p>
     </div>
     <div class="d-flex align-center justify-space-between">
-      <datepicker-component :default-item="3" @update="afterUpdateDate" />
+      <DatePickerMap :defaultItem="2" :default-item="3" @update="afterUpdateDate" />
       <add-inventory @update="getData" />
     </div>
     <div>

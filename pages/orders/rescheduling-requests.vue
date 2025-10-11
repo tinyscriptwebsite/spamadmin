@@ -3,7 +3,7 @@
     <div class="row gx-3 align-items-center">
       <div class="col-3 mb-3">
         <div class="form-group h-100">
-          <datepicker-component @update="afterUpdateDate" />
+          <DatePickerMap :defaultItem="2" @update="afterUpdateDate" />
         </div>
       </div>
     </div>

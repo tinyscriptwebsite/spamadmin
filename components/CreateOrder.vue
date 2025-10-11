@@ -262,11 +262,6 @@
                         }
                       "
                       class="ado-package-btn-1 ado-package-btn-1-decrease me-2"
-                      :class="{ 'disabled-btn': unpaidCollection <= 0 }"
-                      :style="{
-                        pointerEvents: unpaidCollection <= 0 ? 'none' : 'auto',
-                        opacity: unpaidCollection <= 0 ? 0.5 : 1,
-                      }"
                     >
                       <i class="fas fa-minus"></i>
                     </a>
@@ -282,7 +277,6 @@
                         v-model="payingCollection"
                         class="form-control shadow-none px-3 ado-package-item-input border-dark-subtle"
                         placeholder="Enter Amount"
-                        :disabled="unpaidCollection <= 0"
                       />
                     </div>
 
@@ -290,16 +284,10 @@
                       href="javascript:"
                       @click="
                         () => {
-                          if (payingCollection < unpaidCollection)
-                            payingCollection += 10;
+                          payingCollection += 10;
                         }
                       "
                       class="ado-package-btn-1 ado-package-btn-1-increase ms-2"
-                      :class="{ 'disabled-btn': unpaidCollection <= 0 }"
-                      :style="{
-                        pointerEvents: unpaidCollection <= 0 ? 'none' : 'auto',
-                        opacity: unpaidCollection <= 0 ? 0.5 : 1,
-                      }"
                     >
                       <i class="fas fa-plus"></i>
                     </a>
@@ -310,13 +298,7 @@
           </div>
         </form>
         <v-row>
-          <v-col
-            cols="12"
-            sm="6"
-            v-if="
-              this.payingCollection == 0 || this.payingCollection == undefined
-            "
-          >
+          <v-col cols="12" sm="6">
             <p class="co-title-2">
               Products <span class="text-danger">*</span>
             </p>
@@ -891,14 +873,12 @@ export default {
         return;
       }
       this.loading = true;
-      const product = {
+
+      const body = {
         product: this.selectedProduct,
         package: this.selectedPackage,
-      };
-      const body = {
-        ...(this.payingCollection > 0 ? {} : product),
         clientDocument: this.client,
-        payingCollection: this.payingCollection,
+        unpaidCollection: this.payingCollection,
       };
       if (this.driver) body.driver = this.driver;
       if (this.clientId) body.client = this.clientId;

@@ -147,7 +147,11 @@
               @rescheduleDate="onRescheduleDate"
             />
             <assign-for-collection
-              v-if="data && data?.unpaidCollection > 0"
+              v-if="
+                data &&
+                data.status.includes('DELIVERED') &&
+                data?.unpaidCollection > 0
+              "
               @update="afterEditOrder"
               :orderId="data?.orderId"
               :order="data"
@@ -1006,7 +1010,7 @@ export default {
           method: "get",
           params: {
             fields:
-              "status,deliveryStarted,ETAValue,ETADelay,startingDelay,remainingMinutes,rescheduledAt,updatedAt,expectedDeliveryTime,deliveryDate,deliveredAt", // Only request needed fields
+              "status,deliveryStarted,ETAValue,ETADelay,assignForCollectionAt,startingDelay,remainingMinutes,rescheduledAt,updatedAt,expectedDeliveryTime,deliveryDate,deliveredAt", // Only request needed fields
           },
         });
 
@@ -1086,7 +1090,7 @@ export default {
         //   !this.loading &&
         //   !this.isAnyModalOpen()
         // ) {
-          this.refreshTimelineData();
+        this.refreshTimelineData();
         // }
       }, 2000);
     },
@@ -1116,7 +1120,7 @@ export default {
     // },
     // restartAutoRefreshIfNeeded() {
     //   const currentModalState = this.isAnyModalOpen();
-      
+
     //   // Detect if modal was just closed (was open, now closed)
     //   if (this.lastModalState && !currentModalState) {
     //     // Modal was just closed, restart auto-refresh immediately
@@ -1124,10 +1128,10 @@ export default {
     //       this.startAutoRefresh();
     //     }
     //   }
-      
+
     //   // Update the last modal state
     //   this.lastModalState = currentModalState;
-      
+
     //   // Also check if auto-refresh should be running but isn't
     //   if (
     //     !this.refreshInterval &&

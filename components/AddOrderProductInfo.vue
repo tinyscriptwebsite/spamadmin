@@ -101,7 +101,17 @@ export default {
       this.selectedProducts = this.productData.product._id;
       await this.loadPackages();
       if (this.productData?.package?.length > 0) {
-        this.selectedPackages = this.productData.package.map((pkg) => pkg.name); // or pkg._id
+        this.selectedPackages = this.productData.package.map((pkg) =>
+          pkg.name === "$500"
+            ? "$500 (6.3gm)"
+            : pkg.name === "$300"
+            ? "$300 (3.2gm)"
+            : pkg.name === "$100"
+            ? "$100 (0.9gm)"
+            : pkg.name === "$50"
+            ? "$50 (0.4gm)"
+            : pkg.name
+        ); // or pkg._id
       }
       this.emitUpdate();
     }

@@ -2,7 +2,7 @@
   <div>
     <div>
       <div class="d-flex align-center justify-space-between">
-        <datepicker-component @update="afterUpdateDate" />
+        <DatePickerMap :defaultItem="2" @update="afterUpdateDate" />
         <add-inventory @update="getData" />
       </div>
       <ProductSummery :date="date" />

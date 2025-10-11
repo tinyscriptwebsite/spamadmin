@@ -194,12 +194,12 @@
                 name="country"
                 id="countries"
               >
-              <div
-                v-if="validationErrors.country"
-                class="invalid-feedback d-block"
-              >
-                Country is required
-              </div>
+                <div
+                  v-if="validationErrors.country"
+                  class="invalid-feedback d-block"
+                >
+                  Country is required
+                </div>
                 <option value="">Select Country</option>
                 <option
                   v-for="country in countries"
@@ -224,12 +224,12 @@
                 name="province"
                 id="province1"
               >
-              <div
-                v-if="validationErrors.province"
-                class="invalid-feedback d-block"
-              >
-                Province is required
-              </div>
+                <div
+                  v-if="validationErrors.province"
+                  class="invalid-feedback d-block"
+                >
+                  Province is required
+                </div>
                 <option value="">Select Province</option>
                 <option
                   v-for="province in proviances"
@@ -288,8 +288,7 @@
                       href="javascript:"
                       @click="
                         () => {
-                          if (payingCollection < unpaidCollection)
-                            payingCollection += 10;
+                          payingCollection += 10;
                         }
                       "
                       class="ado-package-btn-1 ado-package-btn-1-increase ms-2"
@@ -669,9 +668,7 @@ export default {
       };
       // Set the driver object if it exists
       this.driver = order?.driver?._id || undefined;
-
-      this.unpaidCollection = order.unpaidCollection || 0;
-      this.payingCollection = order.payingCollection || 0;
+      this.payingCollection = order.unpaidCollection;
       this.productEntries = (order.product || []).map((product) => {
         const productId = product._id;
         const matchingPackages = (order.package || []).filter(
@@ -682,7 +679,7 @@ export default {
           package: matchingPackages, // always an array
         };
       });
-
+      this.findUnpaidCollection()
       // If we have a driver but no list yet, find the driver
       if (
         this.driver?._id &&
@@ -943,7 +940,8 @@ export default {
 
       // Validate phone number
       const phone = this.client.phone.replace(/\D/g, ""); // Remove all non-digits
-      const phoneRegex = /^(\+?1[\s.-]?)?\(?(\d{3})\)?[\s.-]?(\d{3})[\s.-]?(\d{4})$/;
+      const phoneRegex =
+        /^(\+?1[\s.-]?)?\(?(\d{3})\)?[\s.-]?(\d{3})[\s.-]?(\d{4})$/;
       if (
         !this.client.phone ||
         this.client.phone.trim() === "" ||
@@ -1019,7 +1017,7 @@ export default {
         product: this.selectedProduct,
         package: this.selectedPackage,
         clientDocument: this.client,
-        payingCollection: this.payingCollection,
+        unpaidCollection: this.payingCollection,
       };
       if (this.driver) body.driver = this.driver._id || this.driver;
       if (this.clientId) body.client = this.clientId;

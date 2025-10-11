@@ -59,7 +59,7 @@
                 min="0"
                 :max="order.unpaidCollection"
                 class="form-control rounded fw-medium"
-                v-model="body.payingCollection"
+                v-model="body.unpaidCollection"
               />
             </div>
             <small class="text-muted"
@@ -111,42 +111,42 @@ export default {
       dialog: false,
       loading: false,
       body: {
-        payingCollection: 0,
+        unpaidCollection: 0,
       },
     };
   },
   mounted() {
     // Set initial paying collection to unpaid collection amount
-    this.body.payingCollection = this.order?.unpaidCollection || 0;
+    this.body.unpaidCollection = this.order?.unpaidCollection || 0;
   },
   watch: {
     order(newValue) {
       // Update paying collection when order changes
       if (newValue && newValue.unpaidCollection) {
-        this.body.payingCollection = newValue.unpaidCollection;
+        this.body.unpaidCollection = newValue.unpaidCollection;
       }
     },
-    "body.payingCollection": {
-      handler(newValue) {
-        // Convert to number and validate
-        const amount = parseFloat(newValue) || 0;
-        const unpaidCollection = parseFloat(this.order?.unpaidCollection) || 0;
+    // "body.unpaidCollection": {
+    //   handler(newValue) {
+    //     // Convert to number and validate
+    //     const amount = parseFloat(newValue) || 0;
+    //     const unpaidCollection = parseFloat(this.order?.unpaidCollection) || 0;
 
-        // If amount exceeds unpaid collection, set it to unpaid collection
-        if (amount > unpaidCollection) {
-          this.body.payingCollection = unpaidCollection;
-          this.$root.Notification.error(
-            `Amount cannot exceed unpaid collection of $${unpaidCollection}`
-          );
-        }
-      },
-      immediate: false,
-    },
+    //     // If amount exceeds unpaid collection, set it to unpaid collection
+    //     if (amount > unpaidCollection) {
+    //       this.body.unpaidCollection = unpaidCollection;
+    //       this.$root.Notification.error(
+    //         `Amount cannot exceed unpaid collection of $${unpaidCollection}`
+    //       );
+    //     }
+    //   },
+    //   immediate: false,
+    // },
   },
   methods: {
     submit() {
       // Validate amount before submitting
-      const amount = parseFloat(this.body.payingCollection) || 0;
+      const amount = parseFloat(this.body.unpaidCollection) || 0;
       const unpaidCollection = parseFloat(this.order?.unpaidCollection) || 0;
 
       if (amount > unpaidCollection) {
@@ -160,7 +160,6 @@ export default {
         this.$root.Notification.error("Amount must be greater than 0");
         return;
       }
-
       this.loading = true;
       this.body.client = this.order?.client?._id;
       this.body.driver = this.order?.driver?._id;

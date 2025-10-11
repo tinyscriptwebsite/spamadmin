@@ -1,6 +1,12 @@
 <template>
-  <v-btn :loading="loading" class="blue white--text rounded-lg font-weight-bold" depressed large @click="submit"><i
-      class="fas fa-rotate-right me-1"></i> Reorder</v-btn>
+  <v-btn
+    :loading="loading"
+    class="blue white--text rounded-lg font-weight-bold"
+    depressed
+    large
+    @click="submit"
+    ><i class="fas fa-rotate-right me-1"></i> Reorder</v-btn
+  >
 </template>
 
 <script>
@@ -21,18 +27,17 @@ export default {
   methods: {
     submit() {
       this.loading = true;
-      delete this.payload.client?._id
-      delete this.payload.client?.createdAt
-      delete this.payload?.client?.creator
-      const product = this.payload.product.map(p => {
+      delete this.payload.client?._id;
+      delete this.payload.client?.createdAt;
+      delete this.payload?.client?.creator;
+      const product = this.payload.product.map((p) => {
         return {
           product: p._id,
           package: this.payload.package.map((ppackage) => {
-            const isPackage = p._id === ppackage.product
-            if (isPackage)
-              return ppackage.name
-          })
-        }
+            const isPackage = p._id === ppackage.product;
+            if (isPackage) return ppackage.name;
+          }),
+        };
       });
 
       this.$axios({
@@ -40,9 +45,11 @@ export default {
         method: "post",
         data: {
           product,
-          clientDocument: {...this.payload?.client, location: this.payload.destinationLocation},
+          clientDocument: {
+            ...this.payload?.client,
+            location: this.payload.destinationLocation,
+          },
           driver: this.payload.driver?._id,
-          payingCollection: 0
         },
       })
         .then((response) => {

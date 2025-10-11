@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="d-flex align-center justify-space-between mb-3">
-      <datepicker-component @update="afterUpdateDate" />
+      <DatePickerMap :defaultItem="2" @update="afterUpdateDate" />
       <div class="d-flex align-center justify-space-between">
         <!-- <user-selector /> -->
         <v-divider vertical class="px-1" />

@@ -71,7 +71,7 @@
             v-if="driver.hasAccess"
             :id="driver._id"
           />
-          <datepicker-component @update="afterUpdateDate" />
+          <DatePickerMap :defaultItem="2" @update="afterUpdateDate" />
         </div>
       </div>
       <div class="d-flex gap-3 justify-between align-items-center">

@@ -517,11 +517,7 @@ export default {
       const { current, prev, all } = orders.order;
 
       const isOrderDelivered = (order) => {
-        return (
-          deliveredStatuses.includes(order.status) ||
-          (order.status.toLowerCase().includes("collection") &&
-            (order.orderQuantity || 0) > 0)
-        );
+        return deliveredStatuses.includes(order.status);
       };
 
       this.list = all?.map((item) => {
@@ -536,7 +532,7 @@ export default {
           cancelledCount: isCancelled ? 1 : 0,
           orderCount: 1,
           totalSpending:
-            (item.paidCollection || 0) + (item.unpaidCollection || 0),
+            (item.receivedAmount || 0) + (item.paidCollection || 0),
           unpaidCollection: item.unpaidCollection || 0,
         };
       });
@@ -548,7 +544,8 @@ export default {
       const totalQuantity = sumByKey("orderQuantity", Receivable) || 0;
       const unpaidCollection = sumByKey("unpaidCollection", current) || 0;
       const paidCollection = sumByKey("paidCollection", Receivable) || 0;
-      const totalSpending = unpaidCollection + paidCollection;
+      const totalSpending =
+        sumByKey("receivedAmount", Receivable) || 0 + paidCollection;
       const cancelOrders =
         current?.filter((order) => order?.status?.includes("CANCELLED"))
           ?.length || 0;
@@ -571,7 +568,8 @@ export default {
       const preTotalOrders = prev?.length || 0;
       const preUnpaidCollection = sumByKey("unpaidCollection", prev) || 0;
       const prePaidCollection = sumByKey("paidCollection", prevReceivable) || 0;
-      const preTotalSpending = preUnpaidCollection + prePaidCollection;
+      const preTotalSpending =
+        sumByKey("receivedAmount", prevReceivable) + prePaidCollection;
       const preTotalQuantity = sumByKey("orderQuantity", prevReceivable) || 0;
       const preCancelOrders =
         prev?.filter((order) => order?.status?.includes("CANCELLED"))?.length ||
@@ -636,76 +634,76 @@ export default {
           value: cancelOrders,
           growth: cancelOrdersGrowth,
         },
-        ordersPending: {
-          value: pendingOrders.length,
-          timeline: dateWisePending.map((day) => ({
-            first: day.date,
-            second: `${day.orders.length} pending`,
-            details: day.orders.map((order) => ({
-              first: `#${order.orderId} - ${productName(
-                order.product
-              )} - at ${moment(order.createdAt).format("hh:mma")}`,
-              second: `$${order.orderAmount || 0}`,
-            })),
-          })),
-        },
-        ordersInProgress: {
-          value: inProgressOrders.length,
-          timeline: dateWiseInProgress.map((day) => ({
-            first: day.date,
-            second: `${day.orders.length} in progress`,
-            details: day.orders.map((order) => ({
-              first: `#${order.orderId} - ${productName(
-                order.product
-              )} - at ${moment(order.createdAt).format("hh:mma")}`,
-              second: `$${order.orderAmount || 0}`,
-            })),
-          })),
-        },
-        ordersDelivered: {
-          value: deliveredOrders.length,
-          timeline: dateWiseDelivered.map((day) => ({
-            first: day.date,
-            second: `${day.orders.length} delivered`,
-            details: day.orders.map((order) => ({
-              first: `#${order.orderId} - ${productName(
-                order.product
-              )} - at ${moment(order.createdAt).format("hh:mma")}`,
-              second: `$${order.orderAmount || 0}`,
-            })),
-          })),
-        },
-        ordersCancelled: {
-          value: cancelledOrders.length,
-          timeline: dateWiseCancelled.map((day) => ({
-            first: day.date,
-            second: `${day.orders.length} cancelled`,
-            details: day.orders.map((order) => ({
-              first: `#${order.orderId} - ${productName(
-                order.product
-              )} - at ${moment(order.createdAt).format("hh:mma")}`,
-              second: `$${order.orderAmount || 0}`,
-            })),
-          })),
-        },
-        averageOrderValue: {
-          value: averageOrderValue.toFixed(2),
-          timeline: dateWiseDelivered.map((day) => ({
-            first: day.date,
-            second: `$${(
-              day.orders.reduce(
-                (sum, order) => sum + (order.orderAmount || 0),
-                0
-              ) / day.orders.length
-            ).toFixed(2)}`,
-            details: day.orders.map((order) => ({
-              first: `#${order.orderId} - ${productName(
-                order.product
-              )} - at ${moment(order.createdAt).format("hh:mma")}`,
-              second: `$${order.orderAmount || 0}`,
-            })),
-          })),
-        },
+        // ordersPending: {
+        //   value: pendingOrders.length,
+        //   timeline: dateWisePending.map((day) => ({
+        //     first: day.date,
+        //     second: `${day.orders.length} pending`,
+        //     details: day.orders.map((order) => ({
+        //       first: `#${order.orderId} - ${productName(
+        //         order.product
+        //       )} - at ${moment(order.createdAt).format("hh:mma")}`,
+        //       second: `$${order.orderAmount || 0}`,
+        //     })),
+        //   })),
+        // },
+        // ordersInProgress: {
+        //   value: inProgressOrders.length,
+        //   timeline: dateWiseInProgress.map((day) => ({
+        //     first: day.date,
+        //     second: `${day.orders.length} in progress`,
+        //     details: day.orders.map((order) => ({
+        //       first: `#${order.orderId} - ${productName(
+        //         order.product
+        //       )} - at ${moment(order.createdAt).format("hh:mma")}`,
+        //       second: `$${order.orderAmount || 0}`,
+        //     })),
+        //   })),
+        // },
+        // ordersDelivered: {
+        //   value: deliveredOrders.length,
+        //   timeline: dateWiseDelivered.map((day) => ({
+        //     first: day.date,
+        //     second: `${day.orders.length} delivered`,
+        //     details: day.orders.map((order) => ({
+        //       first: `#${order.orderId} - ${productName(
+        //         order.product
+        //       )} - at ${moment(order.createdAt).format("hh:mma")}`,
+        //       second: `$${order.orderAmount || 0}`,
+        //     })),
+        //   })),
+        // },
+        // ordersCancelled: {
+        //   value: cancelledOrders.length,
+        //   timeline: dateWiseCancelled.map((day) => ({
+        //     first: day.date,
+        //     second: `${day.orders.length} cancelled`,
+        //     details: day.orders.map((order) => ({
+        //       first: `#${order.orderId} - ${productName(
+        //         order.product
+        //       )} - at ${moment(order.createdAt).format("hh:mma")}`,
+        //       second: `$${order.orderAmount || 0}`,
+        //     })),
+        //   })),
+        // },
+        // averageOrderValue: {
+        //   value: averageOrderValue.toFixed(2),
+        //   timeline: dateWiseDelivered.map((day) => ({
+        //     first: day.date,
+        //     second: `$${(
+        //       day.orders.reduce(
+        //         (sum, order) => sum + (order.orderAmount || 0),
+        //         0
+        //       ) / day.orders.length
+        //     ).toFixed(2)}`,
+        //     details: day.orders.map((order) => ({
+        //       first: `#${order.orderId} - ${productName(
+        //         order.product
+        //       )} - at ${moment(order.createdAt).format("hh:mma")}`,
+        //       second: `$${order.orderAmount || 0}`,
+        //     })),
+        //   })),
+        // },
       };
 
       // Generate payment history
@@ -713,16 +711,11 @@ export default {
         ?.map((order) => ({
           orderId: order.orderId,
           productName: productName(order.product),
-          amount: (order.paidCollection || 0) + (order.unpaidCollection || 0),
-          status: order.paidCollection > 0 ? "paid" : "unpaid",
+          amount: (order.receivedAmount || 0) + (order.unpaidCollection || 0),
+          status: order.receivedAmount > 0 ? "paid" : "unpaid",
           createdAt: order.createdAt,
         }))
         .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
-
-      // Initialize performance chart
-      this.$nextTick(() => {
-        this.initializePerformanceChart();
-      });
     },
     initializePerformanceChart() {
       if (typeof ApexCharts !== "undefined" && this.list.length > 0) {

@@ -65,6 +65,15 @@ export default {
         },
         {
           item: {
+            title: "This Month",
+            value: {
+              start: moment().startOf("month").toISOString(),
+              end: moment().endOf("month").toISOString(),
+            },
+          },
+        },
+        {
+          item: {
             title: "Last Week",
             value: {
               start: moment().subtract(7, "days").startOf("day").toISOString(),
@@ -85,7 +94,10 @@ export default {
           item: {
             title: "Last Month",
             value: {
-              start: moment().subtract(1, "month").startOf("month").toISOString(),
+              start: moment()
+                .subtract(1, "month")
+                .startOf("month")
+                .toISOString(),
               end: moment().subtract(1, "month").endOf("month").toISOString(),
             },
           },
@@ -94,7 +106,10 @@ export default {
           item: {
             title: "Last 3 Months",
             value: {
-              start: moment().subtract(3, "months").startOf("month").toISOString(),
+              start: moment()
+                .subtract(3, "months")
+                .startOf("month")
+                .toISOString(),
               end: moment().subtract(1, "months").endOf("month").toISOString(),
             },
           },

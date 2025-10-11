@@ -55,7 +55,7 @@
               <v-list-item-content>
                 <v-list-item-title>
                   <p class="ado-driver-name1 mb-1">
-                    {{ data.item.fullName + " " + data.item.lastName }}
+                    {{ data.item.fullName }}
                     <span
                       v-if="data.item.status === 'Online'"
                       class="badge badge-green-1 ms-2"
