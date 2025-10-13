@@ -25,7 +25,6 @@ export const isDelayed = (order) => {
     order?.status?.includes("PENDING") ||
     order?.status === "RESCHEDULED"
   ) {
-    console.log(order.assignForCollectionAt);
     const diffInMinutes =
       Math.floor(
         (new Date().getTime() -

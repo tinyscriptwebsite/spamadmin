@@ -587,7 +587,6 @@ export default {
       end.setHours(23, 59, 59, 999);
       this.start = newStart;
       this.end = end;
-      console.log(this.start, this.end);
     },
     afterReorder() {
       this.loadData();

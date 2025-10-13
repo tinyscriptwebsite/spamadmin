@@ -630,7 +630,6 @@ export default {
   },
   watch: {
     defaultQuery(newVal) {
-      console.log(newVal);
       this.getData();
     },
   },

@@ -595,7 +595,6 @@ export default {
       this.getData();
     },
     afterUpdateDate(e) {
-      console.log(e)
       this.date = e;
       this.getData();
     },
