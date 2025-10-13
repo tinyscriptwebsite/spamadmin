@@ -87,6 +87,17 @@
                       {{ detail.fourth }}
                     </p>
                   </div>
+                  <div
+                    v-if="detail.fifth"
+                    class="d-flex justify-space-between align-lg-center py-0 my-0"
+                  >
+                    <p class="pq-title-2 py-0 my-0">
+                      {{ detail.fifth }}
+                    </p>
+                    <p class="pq-title-2 fw-semibold py-0 my-0 relative mr-7 right-10">
+                      {{ detail.sixth }}
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>

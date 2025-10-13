@@ -200,16 +200,7 @@ export const cancelledStatuses = [
 ];
 
 export const sumByKey = (key, list) =>
-  list?.reduce(
-    (total, order) =>
-      total +
-      (key === "receivedAmount"
-        ? order[key] > order.orderAmount
-          ? order.orderAmount + order.paidCollection
-          : order[key] + order.paidCollection
-        : order[key]),
-    0
-  );
+  list?.reduce((total, order) => total + (order[key] || 0), 0);
 
 export const growthColor = (growth) => {
   return String(growth)?.startsWith("-") ? "text-red-1" : "text-green-1";

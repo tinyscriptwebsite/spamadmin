@@ -38,10 +38,6 @@ export default {
   },
   data() {
     return {
-      date: undefined,
-      modal: false,
-      active: "",
-      customRange: [],
       items: [
         {
           item: {
@@ -115,11 +111,25 @@ export default {
           },
         },
       ],
+      date: null, // initialize later
+      active: "", // initialize later
+      modal: false,
+      customRange: [],
     };
   },
   created() {
-    let value = localStorage.getItem(this.keyName);
-    this.date = this.items[value ? value : this.defaultItem].item;
+    // safely set default item
+    const defaultItem =
+      this.items[this.defaultItem]?.item || this.items[0].item;
+    this.date = defaultItem;
+    this.active = defaultItem.title;
+
+    // emit default selection
+    this.$emit("update", {
+      start: defaultItem.value.start,
+      end: defaultItem.value.end,
+      showDriver: defaultItem.showDriver,
+    });
   },
   watch: {
     date(newVal) {
@@ -127,7 +137,6 @@ export default {
       this.items.map((p, index) => {
         if (p.item.title === newVal.title) ind = index;
       });
-      if (ind != undefined) localStorage.setItem(this.keyName, ind);
       this.active = newVal.title;
       this.$emit("update", {
         start: newVal.value.start,

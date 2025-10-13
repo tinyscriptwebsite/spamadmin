@@ -531,9 +531,10 @@ export default {
           name: productName,
           cancelledCount: isCancelled ? 1 : 0,
           orderCount: 1,
-          totalSpending:
-            (item.receivedAmount || 0) + (item.paidCollection || 0),
+          totalSpending: item.receivedAmount,
           unpaidCollection: item.unpaidCollection || 0,
+          paidCollection: item.paidCollection || 0,
+          orderQuantity: Number(item.orderQuantity).toFixed(2) || 0,
         };
       });
 
@@ -544,32 +545,17 @@ export default {
       const totalQuantity = sumByKey("orderQuantity", Receivable) || 0;
       const unpaidCollection = sumByKey("unpaidCollection", current) || 0;
       const paidCollection = sumByKey("paidCollection", Receivable) || 0;
-      const totalSpending =
-        sumByKey("receivedAmount", Receivable) || 0 + paidCollection;
+      const totalSpending = sumByKey("receivedAmount", Receivable);
       const cancelOrders =
         current?.filter((order) => order?.status?.includes("CANCELLED"))
           ?.length || 0;
-
-      const pendingOrders = filterByStatuse(pendingStatuses, current);
-      const inProgressOrders = filterByStatuse(inProgressStatuses, current);
-      const deliveredOrders = current.filter(isOrderDelivered);
-      const cancelledOrders = filterByStatuse(cancelledStatuses, current);
-
-      const averageOrderValue =
-        totalOrders > 0 ? totalSpending / totalOrders : 0;
-
-      const dateWisePending = groupArrayByDate(pendingOrders);
-      const dateWiseInProgress = groupArrayByDate(inProgressOrders);
-      const dateWiseDelivered = groupArrayByDate(deliveredOrders);
-      const dateWiseCancelled = groupArrayByDate(cancelledOrders);
       const dateWiseAllOrders = groupArrayByDate(current);
 
       // Previous period calculations (using same logic as current)
       const preTotalOrders = prev?.length || 0;
       const preUnpaidCollection = sumByKey("unpaidCollection", prev) || 0;
       const prePaidCollection = sumByKey("paidCollection", prevReceivable) || 0;
-      const preTotalSpending =
-        sumByKey("receivedAmount", prevReceivable) + prePaidCollection;
+      const preTotalSpending = sumByKey("receivedAmount", prevReceivable);
       const preTotalQuantity = sumByKey("orderQuantity", prevReceivable) || 0;
       const preCancelOrders =
         prev?.filter((order) => order?.status?.includes("CANCELLED"))?.length ||
@@ -711,7 +697,7 @@ export default {
         ?.map((order) => ({
           orderId: order.orderId,
           productName: productName(order.product),
-          amount: (order.receivedAmount || 0) + (order.unpaidCollection || 0),
+          amount: order.receivedAmount || 0,
           status: order.receivedAmount > 0 ? "paid" : "unpaid",
           createdAt: order.createdAt,
         }))

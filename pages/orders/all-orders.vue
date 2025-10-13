@@ -1114,8 +1114,7 @@ export default {
 
             // for received amount and unpaid collection
             const deliveredOrderWithoutCollectionOrders = this.list.filter(
-              (order) =>
-                order.status.includes("DELIVERED") && order.orderQuantity > 0
+              (order) => order.status.includes("DELIVERED")
             );
 
             const dateWiseReceivedAmountOrders = groupArrayByDate(
@@ -1148,9 +1147,6 @@ export default {
 
             // --- Stats ---
             const deliveredList = filterByStatuse(deliveredStatuses, this.list);
-            const dateWiseDeliveredList = groupArrayByDate(
-              deliveredList.filter((order) => order.unpaidCollection > 0)
-            );
 
             const pendingList = filterByStatuse(pendingStatuses, this.list);
             const inProgressList = filterByStatuse(
@@ -1338,40 +1334,49 @@ export default {
                 timeline: dateWiseReceivedAmountOrders.map((dateWiseOrder) => {
                   return {
                     first: dateWiseOrder.date,
-                    second: `$${dateWiseOrder.orders.reduce((sum, order) => {
-                      const revenue =
-                        order.receivedAmount > order.orderAmount
-                          ? order.orderAmount + order.paidCollection
-                          : order.receivedAmount + order.paidCollection || 0;
-                      return sum + revenue;
-                    }, 0)}`,
+                    second: `$${dateWiseOrder.orders.reduce(
+                      (sum, order) => sum + (order.receivedAmount || 0),
+                      0
+                    )}`,
                     details: dateWiseOrder.orders.map((order) => {
-                      const message =
-                        order.receivedAmount > order.orderAmount &&
-                        order.paidCollection > 0
-                          ? "Extra Collection"
-                          : "Pending Collection received ";
-                      const third = {
-                        third: `${message} on ${moment(order.updatedAt).format(
-                          "hh:mma"
-                        )}`,
-                        fourth: `$${order.paidCollection}`,
-                      };
+                      let message1 = "";
+                      let extraOrPendingAmount1 = 0;
+                      let message2 = "";
+                      let extraOrPendingAmount2 = 0;
+                      if (order.receivedAmount > order.orderAmount) {
+                        const extraAmount =
+                          order.receivedAmount -
+                          (order.orderAmount + order.paidCollection);
+                        if (order.paidCollection) {
+                          message1 = "Extra Collection";
+                          extraOrPendingAmount1 = order.paidCollection; // leftover extra for this order
+                        }
+                        if (extraAmount > 0) {
+                          message2 = "Pending Collection Received";
+                          extraOrPendingAmount2 = extraAmount;
+                        }
+                      }
                       return {
                         first: `#${order.orderId} - ${
                           order.client.fullName
                         } - at ${moment(order.createdAt).format("hh:mma")} by ${
                           order.driver.fullName
                         } ${order.driver.lastName}`,
-                        ...(order.paidCollection > 0 &&
-                        order.orderAmount > order.receivedAmount
-                          ? third
-                          : {}),
-                        second: `$${
-                          order.receivedAmount > order.orderAmount
-                            ? order.orderAmount
-                            : order.receivedAmount
-                        }`,
+                        second: `$${order.receivedAmount || 0}`,
+                        ...(message1 &&
+                          extraOrPendingAmount1 && {
+                            third: `${message1} on ${moment(
+                              order.updatedAt
+                            ).format("hh:mma")}`,
+                            fourth: `$${extraOrPendingAmount1}`,
+                          }),
+                        ...(message2 &&
+                          extraOrPendingAmount2 && {
+                            fifth: `${message2} on ${moment(
+                              order.updatedAt
+                            ).format("hh:mma")}`,
+                            sixth: `$${extraOrPendingAmount2}`,
+                          }),
                       };
                     }),
                   };
