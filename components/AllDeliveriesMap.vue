@@ -1534,6 +1534,43 @@ export default {
         await new Promise((resolve) => setTimeout(resolve, 10));
       }
     },
+    checkAndFitOpenPopupsIfOutOfView() {
+      const mapBounds = this.map.getBounds();
+      const openMarkers = [];
+
+      // Collect all open popup markers
+      for (const markerInfo of this.markers.values()) {
+        if (markerInfo.infoWindow?.isOpen()) {
+          const { lat, lng } = markerInfo.driver || {};
+          if (
+            lat !== undefined &&
+            lng !== undefined &&
+            !isNaN(lat) &&
+            !isNaN(lng)
+          ) {
+            openMarkers.push([lng, lat]);
+          }
+        }
+      }
+
+      if (openMarkers.length === 0) return; // nothing to do
+
+      // Check if any of the open markers are out of current view
+      const anyOutOfView = openMarkers.some(
+        ([lng, lat]) => !mapBounds.contains([lng, lat])
+      );
+
+      if (anyOutOfView) {
+        // Build bounds including all open popup markers
+        const bounds = new mapboxgl.LngLatBounds();
+        openMarkers.forEach((coord) => bounds.extend(coord));
+
+        this.map.fitBounds(bounds, {
+          padding: { top: 350, bottom: 50, left: 200, right: 200 },
+          duration: 500,
+        });
+      }
+    },
     // 🚀 NEW: Process a batch of drivers
     async processDriverBatch(driverBatch) {
       for (const item of driverBatch) {
@@ -1617,6 +1654,14 @@ export default {
           // Update markerInfo data
           markerInfo.isOnline = item.driver.isOnline;
           markerInfo.driver = item.driver;
+
+          if (
+            !this.lastPopupFitUpdate ||
+            Date.now() - this.lastPopupFitUpdate > 3000
+          ) {
+            this.lastPopupFitUpdate = Date.now();
+            this.checkAndFitOpenPopupsIfOutOfView();
+          }
 
           // Reset animation
           this.clearMarkerAnimation(markerInfo);
