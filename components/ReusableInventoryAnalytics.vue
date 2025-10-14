@@ -415,7 +415,7 @@ export default {
         return "";
       };
       const secondUnit = getUnit(secondKeyLower);
-      const thirdUnit = getUnit(thirdKeyLower, data[0].thirdKey);
+      const thirdUnit = getUnit(thirdKeyLower, data[0]?.thirdKey);
 
       data.forEach((item) => {
         const productId = item[idKey];
