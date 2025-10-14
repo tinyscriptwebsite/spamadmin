@@ -937,39 +937,5 @@ export default {
 
 <style scoped>
 /* Optional: Add pointer cursor to rows */
-.v-data-table tbody tr {
-  cursor: pointer;
-}
 
-/* Table responsive styles to prevent horizontal scrolling */
-.table-responsive {
-  overflow-x: auto;
-  max-width: 100%;
-}
-
-.table-responsive .v-data-table {
-  min-width: 100%;
-}
-
-/* Ensure table cells don't wrap unnecessarily */
-.v-data-table th,
-.v-data-table td {
-  white-space: nowrap;
-  max-width: 200px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  text-align: center !important;
-}
-
-/* Center table headers */
-.v-data-table th {
-  text-align: center !important;
-  justify-content: center !important;
-}
-
-/* Center table cells */
-.v-data-table td {
-  text-align: center !important;
-  justify-content: center !important;
-}
 </style>

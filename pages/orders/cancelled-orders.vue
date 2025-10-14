@@ -274,109 +274,110 @@
               <all-order-status-selector @update="afterSelectOrderStatus" />
             </div> -->
           </div>
-          <v-data-table
-            :headers="headers"
-            ref="dataTable"
-            multi-sort
-            :page.sync="page"
-            hide-default-footer
-            :items="list"
-            :items-per-page="10"
-            show-expand
-            single-expand
-            :mobile-breakpoint="0"
-            class="elevation-0"
-            :search="search"
-            :loading="loading"
-            item-key="_id"
-            @page-count="pageCount = $event"
-          >
-            <template #[`item.status`]="{ item }">
-              <span
-                :class="{
-                  'badge badge-red-1': item.status.includes('CANCELLED'),
-                  'badge badge-yellow-1': item.status.includes('PROGRESS'),
-                  'badge badge-green-1': item.status.includes('DELIVERED'),
-                  'badge badge-blue-1':
-                    item.status.includes('PENDING') ||
-                    item.status.includes('RESCHEDULE'),
-                }"
-              >
-                {{ item.status.replaceAll("_", " ") }}
-              </span>
-            </template>
-            <template #[`item.product`]="{ item }">
-              <div>
-                {{ item.product?.map((p) => p.name).join(", ") }}
-                <br />
-                {{ formatWeight(item.orderQuantity) }}
-              </div>
-            </template>
-            <template #[`item.createdAt`]="{ item }">
-              {{ new Date(item.createdAt).toDateString("ca") }} <br />
-              <!-- {{ $timeAgo.format(new Date(item.updatedAt)) }} -->
-            </template>
-            <template #[`item.orderQuantity`]="{ item }">
-              {{ formatWeight(item.orderQuantity) }}
-            </template>
-            <template #[`item.orderId`]="{ item }">
-              <div class="dt-type-numeric dtr-control">
-                <nuxt-link
-                  :to="`/orders/details/${item._id}`"
-                  class="order-id-text-1 text-decoration-none d-block"
-                  >{{ item.orderId }}</nuxt-link
+          <div class="table-responsive">
+            <v-data-table
+              :headers="headers"
+              ref="dataTable"
+              multi-sort
+              :page.sync="page"
+              hide-default-footer
+              :items="list"
+              :items-per-page="10"
+              show-expand
+              single-expand
+              :mobile-breakpoint="0"
+              class="elevation-0"
+              :search="search"
+              :loading="loading"
+              item-key="_id"
+              @page-count="pageCount = $event"
+            >
+              <template #[`item.status`]="{ item }">
+                <span
+                  :class="{
+                    'badge badge-red-1': item.status.includes('CANCELLED'),
+                    'badge badge-yellow-1': item.status.includes('PROGRESS'),
+                    'badge badge-green-1': item.status.includes('DELIVERED'),
+                    'badge badge-blue-1':
+                      item.status.includes('PENDING') ||
+                      item.status.includes('RESCHEDULE'),
+                  }"
                 >
-                <div class="d-flex align-center justify-start pa-1">
-                  <blocked-history
-                    v-if="item.driver && item.driver?.blocked"
-                    :items="item.driver.blockHistory"
-                  />
-
-                  <complaint
-                    v-if="item.hasComplaint"
-                    showingStyle="icon"
-                    :defaultQuery="`?order=${item._id}`"
-                  />
+                  {{ item.status.replaceAll("_", " ") }}
+                </span>
+              </template>
+              <template #[`item.product`]="{ item }">
+                <div>
+                  {{ item.product?.map((p) => p.name).join(", ") }}
+                  <br />
+                  {{ formatWeight(item.orderQuantity) }}
                 </div>
-              </div>
-            </template>
-            <template #[`item.orderAmount`]="{ item }">
-              ${{ item.orderAmount }}
-            </template>
-            <template #[`item.customer`]="{ item }">
-              <div>
-                <nuxt-link
-                  :to="`/clients/details/${item?.client?._id}`"
-                  class="text-black fw-medium text-decoration-underline mb-1 d-table opacity-75"
-                  >{{ item?.client?.fullName }}</nuxt-link
-                >
-                <v-tooltip top>
-                  <template v-slot:activator="{ on, attrs }">
-                    <span
-                      class="d-inline-block text-truncate"
-                      style="max-width: 100px"
-                      v-bind="attrs"
-                      v-on="on"
-                    >
-                      {{ item?.client?.address }}
-                    </span>
-                  </template>
-                  <span> Address :{{ item?.client?.address }} </span>
-                </v-tooltip>
-                <!-- {{ item?.client?.address }} -->
-              </div>
-            </template>
-            <template #[`item.creator`]="{ item }">
-              <div>
-                <a
-                  href="javascript:"
-                  class="text-black fw-medium mb-1 d-table opacity-75"
-                  >{{ item?.creator?.role }}</a
-                >
-                {{ item?.creator?.fullName }}
-              </div>
-            </template>
-            <!-- <template #[`item.actions`]="{ item }">
+              </template>
+              <template #[`item.createdAt`]="{ item }">
+                {{ new Date(item.createdAt).toDateString("ca") }} <br />
+                <!-- {{ $timeAgo.format(new Date(item.updatedAt)) }} -->
+              </template>
+              <template #[`item.orderQuantity`]="{ item }">
+                {{ formatWeight(item.orderQuantity) }}
+              </template>
+              <template #[`item.orderId`]="{ item }">
+                <div class="dt-type-numeric dtr-control">
+                  <nuxt-link
+                    :to="`/orders/details/${item._id}`"
+                    class="order-id-text-1 text-decoration-none d-block"
+                    >{{ item.orderId }}</nuxt-link
+                  >
+                  <div class="d-flex align-center justify-start pa-1">
+                    <blocked-history
+                      v-if="item.driver && item.driver?.blocked"
+                      :items="item.driver.blockHistory"
+                    />
+
+                    <complaint
+                      v-if="item.hasComplaint"
+                      showingStyle="icon"
+                      :defaultQuery="`?order=${item._id}`"
+                    />
+                  </div>
+                </div>
+              </template>
+              <template #[`item.orderAmount`]="{ item }">
+                ${{ item.orderAmount }}
+              </template>
+              <template #[`item.customer`]="{ item }">
+                <div>
+                  <nuxt-link
+                    :to="`/clients/details/${item?.client?._id}`"
+                    class="text-black fw-medium text-decoration-underline mb-1 d-table opacity-75"
+                    >{{ item?.client?.fullName }}</nuxt-link
+                  >
+                  <v-tooltip top>
+                    <template v-slot:activator="{ on, attrs }">
+                      <span
+                        class="d-inline-block text-truncate"
+                        style="max-width: 100px"
+                        v-bind="attrs"
+                        v-on="on"
+                      >
+                        {{ item?.client?.address }}
+                      </span>
+                    </template>
+                    <span> Address :{{ item?.client?.address }} </span>
+                  </v-tooltip>
+                  <!-- {{ item?.client?.address }} -->
+                </div>
+              </template>
+              <template #[`item.creator`]="{ item }">
+                <div>
+                  <a
+                    href="javascript:"
+                    class="text-black fw-medium mb-1 d-table opacity-75"
+                    >{{ item?.creator?.role }}</a
+                  >
+                  {{ item?.creator?.fullName }}
+                </div>
+              </template>
+              <!-- <template #[`item.actions`]="{ item }">
               <div class="d-flex align-center justify-space-between">
                 <chat-with-person v-if="item.driver" :orderId="item._id" :name="item.driver.fullName" />
                 <nuxt-link :to="'/orders/details/' + item._id" class="list-action-1 mx-1" title="View"><i
@@ -384,57 +385,58 @@
                 <delete-order :id="item._id" :reloadRequired="false" @update="getData" />
               </div>
             </template> -->
-            <template #expanded-item="{ headers, item }">
-              <td :colspan="headers.length">
-                <div class="px-10 py-2 expanded-content">
-                  <!-- ETA Column Content -->
-                  <div class="mb-2">
-                    <div>
-                      ETA:
-                      <p>Approximate Arrival</p>
-                      {{
-                        item.expectedDeliveryTime
-                          ? formatTime(
-                              item.status.includes("RESCHEDULED")
-                                ? item.deliveryDate
-                                : item.expectedDeliveryTime
-                            )
-                          : "To be calculated"
-                      }}
+              <template #expanded-item="{ headers, item }">
+                <td :colspan="headers.length">
+                  <div class="px-10 py-2 expanded-content">
+                    <!-- ETA Column Content -->
+                    <div class="mb-2">
+                      <div>
+                        ETA:
+                        <p>Approximate Arrival</p>
+                        {{
+                          item.expectedDeliveryTime
+                            ? formatTime(
+                                item.status.includes("RESCHEDULED")
+                                  ? item.deliveryDate
+                                  : item.expectedDeliveryTime
+                              )
+                            : "To be calculated"
+                        }}
+                      </div>
                     </div>
-                  </div>
 
-                  <!-- Actions Column Content -->
-                  <div>
-                    Actions:
-                    <div class="d-flex align-center">
-                      <chat-with-person
-                        v-if="item.driver"
-                        :orderId="item._id"
-                        :name="
-                          item.driver.fullName + ' ' + item.driver.lastName
-                        "
-                        class="mr-2"
-                      />
-                      <nuxt-link
-                        :to="'/orders/details/' + item._id"
-                        class="list-action-1 mx-1"
-                        title="View"
-                      >
-                        <i class="fas fa-eye"></i>
-                      </nuxt-link>
-                      <delete-order
-                        :id="item._id"
-                        :reloadRequired="false"
-                        @update="getData"
-                        class="ml-2"
-                      />
+                    <!-- Actions Column Content -->
+                    <div>
+                      Actions:
+                      <div class="d-flex align-center">
+                        <chat-with-person
+                          v-if="item.driver"
+                          :orderId="item._id"
+                          :name="
+                            item.driver.fullName + ' ' + item.driver.lastName
+                          "
+                          class="mr-2"
+                        />
+                        <nuxt-link
+                          :to="'/orders/details/' + item._id"
+                          class="list-action-1 mx-1"
+                          title="View"
+                        >
+                          <i class="fas fa-eye"></i>
+                        </nuxt-link>
+                        <delete-order
+                          :id="item._id"
+                          :reloadRequired="false"
+                          @update="getData"
+                          class="ml-2"
+                        />
+                      </div>
                     </div>
                   </div>
-                </div>
-              </td>
-            </template>
-          </v-data-table>
+                </td>
+              </template>
+            </v-data-table>
+          </div>
           <div class="d-flex align-center justify-end">
             <v-pagination
               v-model="page"
@@ -515,7 +517,7 @@ export default {
           text: "Order No.",
           value: "orderId",
           sortable: true,
-          align: "start",
+          align: "center",
           sortable: true,
           class: "text-no-wrap subtitle-1 px-0",
           groupable: true,
@@ -526,7 +528,7 @@ export default {
           text: "Product",
           value: "product",
           sortable: true,
-          align: "start",
+          align: "center",
           sortable: true,
           class: "text-no-wrap subtitle-1 px-0",
           groupable: true,
@@ -537,7 +539,7 @@ export default {
           text: "Order Date",
           value: "createdAt",
           sortable: true,
-          align: "start",
+          align: "center",
           sortable: true,
           class: "text-no-wrap subtitle-1 px-0",
           groupable: true,
@@ -548,7 +550,7 @@ export default {
           text: "Created By",
           value: "creator",
           sortable: true,
-          align: "start",
+          align: "center",
           sortable: true,
           class: "text-no-wrap subtitle-1 px-0",
           groupable: true,
@@ -559,7 +561,7 @@ export default {
           text: "Customer",
           value: "customer",
           sortable: true,
-          align: "start",
+          align: "center",
           sortable: true,
           class: "text-no-wrap subtitle-1 px-0",
           groupable: true,
@@ -570,7 +572,7 @@ export default {
           text: "Driver",
           value: "driver.fullName",
           sortable: true,
-          align: "start",
+          align: "center",
           sortable: true,
           class: "text-no-wrap subtitle-1 px-0",
           groupable: true,
@@ -581,7 +583,7 @@ export default {
           text: "Price",
           value: "orderAmount",
           sortable: true,
-          align: "start",
+          align: "center",
           sortable: true,
           class: "text-no-wrap subtitle-1 px-0",
           groupable: true,
@@ -592,7 +594,7 @@ export default {
           text: "Received",
           value: "paidCollection",
           sortable: true,
-          align: "start",
+          align: "center",
           sortable: true,
           class: "text-no-wrap subtitle-1 px-0",
           groupable: true,
@@ -603,7 +605,7 @@ export default {
           text: "Collection",
           value: "unpaidCollection",
           sortable: true,
-          align: "start",
+          align: "center",
           sortable: true,
           class: "text-no-wrap subtitle-1 px-0",
           groupable: true,
@@ -614,7 +616,7 @@ export default {
           text: "Status",
           value: "status",
           sortable: true,
-          align: "start",
+          align: "center",
           sortable: true,
           class: "text-no-wrap subtitle-1 mx-0 px-0",
           groupable: true,
@@ -625,7 +627,7 @@ export default {
         //   text: "ETA",
         //   value: "ETA",
         //   sortable: true,
-        //   align: "start",
+        //   align: "center",
         //   sortable: true,
         //   class: "text-no-wrap subtitle-1 px-0",
         //   groupable: true,

@@ -131,91 +131,92 @@
             </v-card>
           </div>
         </div>
-
-        <v-data-table
-          :headers="headers"
-          hide-default-footer
-          :items="list"
-          :items-per-page="20"
-          :mobile-breakpoint="0"
-          class="elevation-0"
-          :search="search"
-          :page.sync="page"
-          :loading="loading"
-          item-key="_id"
-          @page-count="pageCount = $event"
-        >
-          <template #[`item.workingArea`]="{ item }">
-            <div>
-              <span class="font-weight-bold grey--text">{{
-                item.workingArea?.length > 0
-                  ? `${item.workingArea?.length}+`
-                  : 0
-              }}</span>
-              <area-code-review
-                :area="item.workingArea"
-                :mapKey="`map${item._id}`"
-              />
-            </div>
-          </template>
-          <template #[`item.fullName`]="{ item }">
-            <div>
-              <span class="font-weight-bold black--text">{{
-                item.fullName
-              }}</span
-              ><br />
-              {{ item.phone }}
-            </div>
-          </template>
-          <template #[`item.status`]="{ item }">
-            <div>
-              <span
-                v-if="!item.hasAccess"
-                :class="{
-                  badge: true,
-                  'badge-red-1': !item.hasAccess,
-                }"
-                >Suspended</span
-              >
-              <span
-                v-else
-                :class="{
-                  badge: true,
-                  'badge-green-1': item.isLive,
-                  'badge-red-1': !item.isLive,
-                }"
-                >{{ item.isLive ? "Available" : "Unavailable" }}</span
-              >
-            </div>
-          </template>
-          <template #[`item.createdAt`]="{ item }">
-            <div>
-              {{ new Date(item.createdAt).toDateString("ca") }}
-            </div>
-          </template>
-          <template #[`item.drivers`]="{ item }">
-            <dispatcher-drivers :despatcherId="item._id" />
-          </template>
-          <template #[`item.lastActivity`]="{ item }">
-            <!-- <div>
+        <div class="table-responsive">
+          <v-data-table
+            :headers="headers"
+            hide-default-footer
+            :items="list"
+            :items-per-page="20"
+            :mobile-breakpoint="0"
+            class="elevation-0"
+            :search="search"
+            :page.sync="page"
+            :loading="loading"
+            item-key="_id"
+            @page-count="pageCount = $event"
+          >
+            <template #[`item.workingArea`]="{ item }">
+              <div>
+                <span class="font-weight-bold grey--text">{{
+                  item.workingArea?.length > 0
+                    ? `${item.workingArea?.length}+`
+                    : 0
+                }}</span>
+                <area-code-review
+                  :area="item.workingArea"
+                  :mapKey="`map${item._id}`"
+                />
+              </div>
+            </template>
+            <template #[`item.fullName`]="{ item }">
+              <div>
+                <span class="font-weight-bold black--text">{{
+                  item.fullName
+                }}</span
+                ><br />
+                {{ item.phone }}
+              </div>
+            </template>
+            <template #[`item.status`]="{ item }">
+              <div>
+                <span
+                  v-if="!item.hasAccess"
+                  :class="{
+                    badge: true,
+                    'badge-red-1': !item.hasAccess,
+                  }"
+                  >Suspended</span
+                >
+                <span
+                  v-else
+                  :class="{
+                    badge: true,
+                    'badge-green-1': item.isLive,
+                    'badge-red-1': !item.isLive,
+                  }"
+                  >{{ item.isLive ? "Available" : "Unavailable" }}</span
+                >
+              </div>
+            </template>
+            <template #[`item.createdAt`]="{ item }">
+              <div>
+                {{ new Date(item.createdAt).toDateString("ca") }}
+              </div>
+            </template>
+            <template #[`item.drivers`]="{ item }">
+              <dispatcher-drivers :despatcherId="item._id" />
+            </template>
+            <template #[`item.lastActivity`]="{ item }">
+              <!-- <div>
               {{
                 item.updatedAt ? item.updatedAt formatDate(item.updatedAt) : "-"
               }}
             </div> -->
-            <div v-html="formatFullDateTime(item.updatedAt)" />
-          </template>
-          <template #[`item.actions`]="{ item }">
-            <div class="list-actions">
-              <nuxt-link
-                :to="`/staffs/dispatchers/details/${item._id}`"
-                class="list-action-1"
-                title="View"
-                ><i class="fas fa-eye"></i
-              ></nuxt-link>
-              <delete-dispatcher :id="item._id" @update="getData" />
-            </div>
-          </template>
-        </v-data-table>
+              <div v-html="formatFullDateTime(item.updatedAt)" />
+            </template>
+            <template #[`item.actions`]="{ item }">
+              <div class="list-actions">
+                <nuxt-link
+                  :to="`/staffs/dispatchers/details/${item._id}`"
+                  class="list-action-1"
+                  title="View"
+                  ><i class="fas fa-eye"></i
+                ></nuxt-link>
+                <delete-dispatcher :id="item._id" @update="getData" />
+              </div>
+            </template>
+          </v-data-table>
+        </div>
         <div class="d-flex align-center justify-end">
           <v-pagination
             v-model="page"
@@ -344,7 +345,7 @@ export default {
       headers: [
         {
           text: "Name",
-          align: "start",
+          align: "center",
           value: "fullName",
           sortable: true,
           class: "text-no-wrap subtitle-1 ",
@@ -355,6 +356,7 @@ export default {
         {
           text: "Area Code",
           value: "workingArea",
+          align: "center",
           sortable: true,
           class: "text-no-wrap subtitle-1 ",
           groupable: true,
@@ -362,6 +364,7 @@ export default {
           cellClass: ["text-no-wrap"],
         },
         {
+          align: "center",
           text: "Drivers",
           value: "drivers",
           sortable: true,
@@ -373,6 +376,7 @@ export default {
         {
           text: "Last Activity",
           value: "lastActivity",
+          align: "center",
           sortable: true,
           class: "text-no-wrap subtitle-1 ",
           groupable: true,
@@ -381,6 +385,7 @@ export default {
         },
         {
           text: "Starting Date",
+          align: "center",
           value: "createdAt",
           sortable: true,
           class: "text-no-wrap subtitle-1 ",
@@ -391,6 +396,7 @@ export default {
         {
           text: "Total Hours",
           value: "totalHours",
+          align: "center",
           sortable: true,
           class: "text-no-wrap subtitle-1 ",
           groupable: true,
@@ -400,6 +406,7 @@ export default {
         {
           text: "Salary",
           value: "salary",
+          align: "center",
           sortable: true,
           class: "text-no-wrap subtitle-1 ",
           groupable: true,
@@ -410,6 +417,7 @@ export default {
         {
           text: "Paid Salary",
           value: "paidSalary",
+          align: "center",
           sortable: true,
           class: "text-no-wrap subtitle-1 ",
           groupable: true,
@@ -423,12 +431,14 @@ export default {
           sortable: true,
           class: "text-no-wrap subtitle-1 ",
           groupable: true,
+          align: "center",
           filterable: true,
           cellClass: ["text-no-wrap"],
         },
 
         {
           text: "Status",
+          align: "center",
           value: "status",
           sortable: true,
           groupable: true,

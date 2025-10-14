@@ -318,95 +318,97 @@
             </v-card>
           </div>
         </div>
-        <v-data-table
-          :headers="headers"
-          hide-default-footer
-          :items="customerList"
-          :items-per-page="20"
-          :mobile-breakpoint="0"
-          class="elevation-0"
-          :search="search"
-          :page.sync="page"
-          :loading="loading"
-          item-key="_id"
-          @page-count="pageCount = $event"
-        >
-          <template #[`item.delivered`]="{ item }">
-            {{ formatWeight(item.delivered) }}
-          </template>
-          <template #[`item.revenue`]="{ item }">
-            ${{ item.collected }}
-          </template>
-          <template #[`item.paidCollection`]="{ item }">
-            ${{ item.paidCollection }}
-          </template>
-          <template #[`item.unpaidCollection`]="{ item }">
-            ${{ item.unpaidCollection }}
-          </template>
-          <template #[`item.workingArea`]="{ item }">
-            <div>
-              <span class="font-weight-bold grey--text">{{
-                item.workingArea?.length > 0
-                  ? `${item.workingArea?.length}+`
-                  : 0
-              }}</span>
-              <area-code-review
-                :area="item.workingArea"
-                :mapKey="`map${item._id}`"
-              />
-            </div>
-          </template>
-          <template #[`item.fullName`]="{ item }">
-            <div>
-              <span class="font-weight-bold black--text"
-                >{{ item.fullName }} {{ item.lastName }}</span
-              ><br />
-              {{ item.phone }}
-            </div>
-          </template>
-          <template #[`item.status`]="{ item }">
-            <div>
-              <span v-if="item.isOnline" class="badge badge-green-1"
-                >Online</span
-              >
-              <span v-else class="badge badge-red-1">Offline</span>
-            </div>
-          </template>
-          <template #[`item.createdAt`]="{ item }">
-            <div>
-              {{ new Date(item.createdAt).toDateString("ca") }}
-            </div>
-          </template>
-          <template #[`item.actions`]="{ item }">
-            <div class="list-actions">
-              <a
-                href="/app-release-asdsdsdsd2133423434(16_04_04).apk"
-                class="list-action-1"
-                title="View Docs"
-                ><img
-                  src="/images/doc-view-icon-1.png"
-                  width="24"
-                  height="24"
-                  alt="View Docs"
-                  class="d-block mw-100 h-auto"
-              /></a>
+        <div class="table-responsive">
+          <v-data-table
+            :headers="headers"
+            hide-default-footer
+            :items="customerList"
+            :items-per-page="20"
+            :mobile-breakpoint="0"
+            class="elevation-0"
+            :search="search"
+            :page.sync="page"
+            :loading="loading"
+            item-key="_id"
+            @page-count="pageCount = $event"
+          >
+            <template #[`item.delivered`]="{ item }">
+              {{ formatWeight(item.delivered) }}
+            </template>
+            <template #[`item.revenue`]="{ item }">
+              ${{ item.collected }}
+            </template>
+            <template #[`item.paidCollection`]="{ item }">
+              ${{ item.paidCollection }}
+            </template>
+            <template #[`item.unpaidCollection`]="{ item }">
+              ${{ item.unpaidCollection }}
+            </template>
+            <template #[`item.workingArea`]="{ item }">
+              <div>
+                <span class="font-weight-bold grey--text">{{
+                  item.workingArea?.length > 0
+                    ? `${item.workingArea?.length}+`
+                    : 0
+                }}</span>
+                <area-code-review
+                  :area="item.workingArea"
+                  :mapKey="`map${item._id}`"
+                />
+              </div>
+            </template>
+            <template #[`item.fullName`]="{ item }">
+              <div>
+                <span class="font-weight-bold black--text"
+                  >{{ item.fullName }} {{ item.lastName }}</span
+                ><br />
+                {{ item.phone }}
+              </div>
+            </template>
+            <template #[`item.status`]="{ item }">
+              <div>
+                <span v-if="item.isOnline" class="badge badge-green-1"
+                  >Online</span
+                >
+                <span v-else class="badge badge-red-1">Offline</span>
+              </div>
+            </template>
+            <template #[`item.createdAt`]="{ item }">
+              <div>
+                {{ new Date(item.createdAt).toDateString("ca") }}
+              </div>
+            </template>
+            <template #[`item.actions`]="{ item }">
+              <div class="list-actions">
+                <a
+                  href="/app-release-asdsdsdsd2133423434(16_04_04).apk"
+                  class="list-action-1"
+                  title="View Docs"
+                  ><img
+                    src="/images/doc-view-icon-1.png"
+                    width="24"
+                    height="24"
+                    alt="View Docs"
+                    class="d-block mw-100 h-auto"
+                /></a>
 
-              <nuxt-link
-                :to="`/staffs/drivers/details/${item._id}`"
-                class="text-blue-1 mx-1 mt-1"
-                title="View"
-                ><i class="fas fa-eye"></i
-              ></nuxt-link>
-              <nuxt-link
-                :to="`/staffs/drivers/edit/${item?._id}`"
-                class="text-blue-1 mx-1 mt-1"
-                title="Edit"
-                ><i class="fas fa-pencil"></i
-              ></nuxt-link>
-              <delete-driver :id="item._id" @update="getData" />
-            </div>
-          </template>
-        </v-data-table>
+                <nuxt-link
+                  :to="`/staffs/drivers/details/${item._id}`"
+                  class="text-blue-1 mx-1 mt-1"
+                  title="View"
+                  ><i class="fas fa-eye"></i
+                ></nuxt-link>
+                <nuxt-link
+                  :to="`/staffs/drivers/edit/${item?._id}`"
+                  class="text-blue-1 mx-1 mt-1"
+                  title="Edit"
+                  ><i class="fas fa-pencil"></i
+                ></nuxt-link>
+                <delete-driver :id="item._id" @update="getData" />
+              </div>
+            </template>
+          </v-data-table>
+        </div>
         <div class="d-flex align-center justify-end">
           <v-pagination
             v-model="page"
@@ -550,10 +552,9 @@ export default {
       headers: [
         {
           text: "Name",
-          align: "start",
+          align: "center",
           sortable: false,
           value: "fullName",
-
           sortable: false,
           class: "text-no-wrap subtitle-1 ",
           groupable: false,
@@ -563,6 +564,7 @@ export default {
         {
           text: "Area Code",
           value: "workingArea",
+          align: "center",
           sortable: false,
           class: "text-no-wrap subtitle-1 ",
           groupable: false,
@@ -571,6 +573,7 @@ export default {
         },
         {
           text: "Starting Date",
+          align: "center",
           value: "createdAt",
           sortable: true,
           class: "text-no-wrap subtitle-1 ",
@@ -579,6 +582,7 @@ export default {
           cellClass: ["text-no-wrap"],
         },
         {
+          align: "center",
           text: "Delivered",
           value: "delivered",
           sortable: true,
@@ -589,6 +593,7 @@ export default {
         },
         {
           text: "Revenue",
+          align: "center",
           value: "revenue",
           sortable: true,
           class: "text-no-wrap subtitle-1 ",
@@ -597,6 +602,7 @@ export default {
           cellClass: ["text-no-wrap"],
         },
         {
+          align: "center",
           text: "Unpaid Collection",
           value: "unpaidCollection",
           sortable: true,
@@ -608,6 +614,7 @@ export default {
         {
           text: "Paid Collection",
           value: "paidCollection",
+          align: "center",
           sortable: true,
           class: "text-no-wrap subtitle-1 ",
           groupable: true,
@@ -617,6 +624,7 @@ export default {
         {
           text: "Status",
           value: "status",
+          align: "center",
           sortable: true,
           groupable: true,
           filterable: true,

@@ -114,9 +114,9 @@
               </tbody>
               <!-- <tbody>
                                 <tr v-for="(item, index) in topProducts" :key="index">
-                                    <td class='text-start'>{{ item.firstValue }}</td>
-                                    <td class='text-start'>{{ item.secondValue }}</td>
-                                    <td class='text-start'>{{ item.thirdValue / 1000 }}kg</td>
+                                    <td class='text-center'>{{ item.firstValue }}</td>
+                                    <td class='text-center'>{{ item.secondValue }}</td>
+                                    <td class='text-center'>{{ item.thirdValue / 1000 }}kg</td>
                                 </tr>
                             </tbody> -->
             </table>

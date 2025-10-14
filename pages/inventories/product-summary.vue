@@ -9,7 +9,11 @@
       <p class="mt-3">Loading product data...</p>
     </div>
     <div class="d-flex align-center justify-space-between">
-      <DatePickerMap :defaultItem="2" :default-item="3" @update="afterUpdateDate" />
+      <DatePickerMap
+        :defaultItem="2"
+        :default-item="3"
+        @update="afterUpdateDate"
+      />
       <add-inventory @update="getData" />
     </div>
     <div>
@@ -201,66 +205,70 @@
             </v-card>
           </div>
         </div>
-        <v-data-table
-          :headers="headers"
-          hide-default-footer
-          :items="list"
-          :items-per-page="20"
-          :mobile-breakpoint="0"
-          class="elevation-0"
-          :search="search"
-          :page.sync="page"
-          :loading="loading"
-          item-key="_id"
-          @page-count="pageCount = $event"
-        >
-          <template #[`item.soldAmount`]="{ item }">
-            ${{ item?.soldAmount }}
-          </template>
-          <template #[`item.soldQuantity`]="{ item }">
-            {{ formatWeight(item?.soldQuantity) }}
-          </template>
-          <template #[`item.addedBy`]="{ item }">
-            {{ item?.creator?.fullName }}
-          </template>
-          <template #[`item.newStockAlert`]="{ item }">
-            {{ formatWeight(item.lowStockAlert) }}
-          </template>
-          <template #[`item.totalStock`]="{ item }">
-            {{ formatWeight(item.totalStock) }}
-          </template>
-          <template #[`item.status`]="{ item }">
-            <span v-if="item?.status === 'IN_STOCK'" class="badge badge-green-1"
-              >In Stock</span
-            >
-            <span
-              v-if="item?.status === 'LOW_STOCK'"
-              class="badge badge-orange-1"
-              >Low Stock</span
-            >
-            <span
-              v-if="item?.status === 'OUT_OF_STOCK'"
-              class="badge badge-red-1"
-              >Out of Stock</span
-            >
-          </template>
-          <template #[`item.createdAt`]="{ item }">
-            <div>
-              {{ new Date(item.createdAt).toDateString("ca") }}
-            </div>
-          </template>
-          <template #[`item.actions`]="{ item }">
-            <div class="list-actions">
-              <nuxt-link
-                :to="`/inventories/view-inventory/${item._id}`"
-                class="list-action-1"
-                title="View"
-                ><i class="fas fa-eye"></i
-              ></nuxt-link>
-              <delete-inventory :id="item._id" @update="getData" />
-            </div>
-          </template>
-        </v-data-table>
+        <div class="table-responsive">
+          <v-data-table
+            :headers="headers"
+            hide-default-footer
+            :items="list"
+            :items-per-page="20"
+            :mobile-breakpoint="0"
+            class="elevation-0"
+            :search="search"
+            :page.sync="page"
+            :loading="loading"
+            item-key="_id"
+            @page-count="pageCount = $event"
+          >
+            <template #[`item.soldAmount`]="{ item }">
+              ${{ item?.soldAmount }}
+            </template>
+            <template #[`item.soldQuantity`]="{ item }">
+              {{ formatWeight(item?.soldQuantity) }}
+            </template>
+            <template #[`item.addedBy`]="{ item }">
+              {{ item?.creator?.fullName }}
+            </template>
+            <template #[`item.newStockAlert`]="{ item }">
+              {{ formatWeight(item.lowStockAlert) }}
+            </template>
+            <template #[`item.totalStock`]="{ item }">
+              {{ formatWeight(item.totalStock) }}
+            </template>
+            <template #[`item.status`]="{ item }">
+              <span
+                v-if="item?.status === 'IN_STOCK'"
+                class="badge badge-green-1"
+                >In Stock</span
+              >
+              <span
+                v-if="item?.status === 'LOW_STOCK'"
+                class="badge badge-orange-1"
+                >Low Stock</span
+              >
+              <span
+                v-if="item?.status === 'OUT_OF_STOCK'"
+                class="badge badge-red-1"
+                >Out of Stock</span
+              >
+            </template>
+            <template #[`item.createdAt`]="{ item }">
+              <div>
+                {{ new Date(item.createdAt).toDateString("ca") }}
+              </div>
+            </template>
+            <template #[`item.actions`]="{ item }">
+              <div class="list-actions">
+                <nuxt-link
+                  :to="`/inventories/view-inventory/${item._id}`"
+                  class="list-action-1"
+                  title="View"
+                  ><i class="fas fa-eye"></i
+                ></nuxt-link>
+                <delete-inventory :id="item._id" @update="getData" />
+              </div>
+            </template>
+          </v-data-table>
+        </div>
         <div class="d-flex align-center justify-end">
           <v-pagination
             v-model="page"
@@ -353,7 +361,7 @@ export default {
         {
           text: "Product",
           value: "name",
-          align: "start",
+          align: "center",
           sortable: false,
           sortable: false,
           class: "text-no-wrap subtitle-1 ",
@@ -364,7 +372,7 @@ export default {
         {
           text: "Added By",
           value: "addedBy",
-          align: "start",
+          align: "center",
           sortable: false,
           sortable: false,
           class: "text-no-wrap subtitle-1 ",
@@ -375,7 +383,7 @@ export default {
         {
           text: "Added Date",
           value: "createdAt",
-          align: "start",
+          align: "center",
           sortable: false,
           sortable: false,
           class: "text-no-wrap subtitle-1 ",
@@ -386,7 +394,7 @@ export default {
         {
           text: "Total Stock",
           value: "totalStock",
-          align: "start",
+          align: "center",
           sortable: false,
           sortable: false,
           class: "text-no-wrap subtitle-1 ",
@@ -397,7 +405,7 @@ export default {
         {
           text: "New Stock Alert",
           value: "newStockAlert",
-          align: "start",
+          align: "center",
           sortable: false,
           sortable: false,
           class: "text-no-wrap subtitle-1 ",
@@ -408,7 +416,7 @@ export default {
         {
           text: "Sold Quantity",
           value: "soldQuantity",
-          align: "start",
+          align: "center",
           sortable: false,
           sortable: false,
           class: "text-no-wrap subtitle-1 ",
@@ -419,7 +427,7 @@ export default {
         {
           text: "Sold Amount",
           value: "soldAmount",
-          align: "start",
+          align: "center",
           sortable: false,
           sortable: false,
           class: "text-no-wrap subtitle-1 ",
@@ -430,6 +438,7 @@ export default {
 
         {
           text: "Status",
+          align: "center",
           value: "status",
           sortable: true,
           groupable: true,
@@ -441,6 +450,7 @@ export default {
           text: "Action",
           value: "actions",
           sortable: true,
+          align: "center",
           groupable: true,
           filterable: true,
           class: "text-no-wrap subtitle-1 ",

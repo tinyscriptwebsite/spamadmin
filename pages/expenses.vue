@@ -9,7 +9,9 @@
         <v-card flat rounded="xl" class="pa-4 my-10">
           <div class="cc-header-1 row align-items-center">
             <div class="cc-header-1-col col-6">
-              <div class="form-group position-relative search-input-group h-100">
+              <div
+                class="form-group position-relative search-input-group h-100"
+              >
                 <input
                   type="text"
                   class="form-control shadow-none search-input h-100"
@@ -42,30 +44,31 @@
               </v-card>
             </div>
           </div>
+          <div class="table-responsive">
+            <v-data-table
+              :headers="headers"
+              hide-default-footer
+              :items="list"
+              :items-per-page="20"
+              :mobile-breakpoint="0"
+              class="elevation-0"
+              :search="search"
+              :page.sync="page"
+              :loading="loading"
+              item-key="_id"
+              @page-count="pageCount = $event"
+            >
+              <template #[`item.amount`]="{ item }">
+                ${{ Number(item?.amount).toFixed(3) }}
+              </template>
 
-          <v-data-table
-            :headers="headers"
-            hide-default-footer
-            :items="list"
-            :items-per-page="20"
-            :mobile-breakpoint="0"
-            class="elevation-0"
-            :search="search"
-            :page.sync="page"
-            :loading="loading"
-            item-key="_id"
-            @page-count="pageCount = $event"
-          >
-            <template #[`item.amount`]="{ item }">
-              ${{ Number(item?.amount).toFixed(3) }}
-            </template>
-
-            <template #[`item.createdAt`]="{ item }">
-              <div>
-                {{ $timeAgo.format(new Date(item.createdAt)) }}
-              </div>
-            </template>
-          </v-data-table>
+              <template #[`item.createdAt`]="{ item }">
+                <div>
+                  {{ $timeAgo.format(new Date(item.createdAt)) }}
+                </div>
+              </template>
+            </v-data-table>
+          </div>
           <div class="d-flex align-center justify-end">
             <v-pagination
               v-model="page"
@@ -87,7 +90,7 @@
 <script>
 export default {
   components: {
-    AddInventory: () => import("~/components/AddInventory.vue")
+    AddInventory: () => import("~/components/AddInventory.vue"),
   },
   layout: "dashboard",
   beforeCreate() {
@@ -113,7 +116,7 @@ export default {
         {
           text: "Amount",
           value: "amount",
-          align: "start",
+          align: "center",
           sortable: true,
           class: "text-no-wrap subtitle-1 ",
           groupable: true,
@@ -123,6 +126,7 @@ export default {
 
         {
           text: "Tag",
+          align: "center",
           value: "tag",
           sortable: true,
           groupable: true,
@@ -133,6 +137,7 @@ export default {
         {
           text: "Description",
           value: "description",
+          align: "center",
           sortable: true,
           groupable: true,
           filterable: true,
@@ -143,6 +148,7 @@ export default {
           text: "User",
           value: "customer.fullName",
           sortable: true,
+          align: "center",
           groupable: true,
           filterable: true,
           class: "text-no-wrap subtitle-1 ",
@@ -151,6 +157,7 @@ export default {
         {
           text: "Creator",
           value: "creator.fullName",
+          align: "center",
           sortable: true,
           groupable: true,
           filterable: true,
@@ -161,6 +168,7 @@ export default {
           text: "",
           value: "createdAt",
           sortable: true,
+          align: "center",
           groupable: true,
           filterable: true,
           class: "text-no-wrap subtitle-1 ",

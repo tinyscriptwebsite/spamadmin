@@ -86,18 +86,18 @@
             <table class="table table-borderless">
               <thead>
                 <tr>
-                  <th class="text-start">Client Name</th>
-                  <th class="text-start">{{ statusType }}</th>
-                  <th class="text-start">Quantity</th>
+                  <th class="">Client Name</th>
+                  <th class="">{{ statusType }}</th>
+                  <th class="">Quantity</th>
                 </tr>
               </thead>
               <tbody>
                 <tr v-for="(item, index) in topProducts" :key="index">
-                  <td class="text-start">
+                  <td class="">
                     {{ item.fullName + " " + item.lastName }}
                   </td>
-                  <td class="text-start">{{ getDate(item.updatedAt) }}</td>
-                  <td class="text-start">{{ item.totalQuantity }}kg</td>
+                  <td class="">{{ getDate(item.updatedAt) }}</td>
+                  <td class="">{{ item.totalQuantity }}kg</td>
                 </tr>
               </tbody>
             </table>

@@ -50,16 +50,16 @@
                         <table class="table table-borderless">
                             <thead>
                                 <tr>
-                                    <th class='text-start'>Product Name</th>
-                                    <th class='text-start'>Date & Time</th>
-                                    <th class='text-start'>Quantity</th>
+                                    <th class='text-center'>Product Name</th>
+                                    <th class='text-center'>Date & Time</th>
+                                    <th class='text-center'>Quantity</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <tr v-for="(item, index) in topProducts" :key="index">
-                                    <td class='text-start'>{{ item.name }}</td>
-                                    <td class='text-start'>{{ item.timestamp }}</td>
-                                    <td class='text-start'>{{ (item.totalStock / 1000).toFixed(4) }}kg</td>
+                                    <td class='text-center'>{{ item.name }}</td>
+                                    <td class='text-center'>{{ item.timestamp }}</td>
+                                    <td class='text-center'>{{ (item.totalStock / 1000).toFixed(4) }}kg</td>
                                 </tr>
                             </tbody>
                         </table>
