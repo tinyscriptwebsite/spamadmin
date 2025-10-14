@@ -66,7 +66,7 @@
                 {{ data?.address }}
               </p>
             </div>
-            <div class="col-md-7 text-end d-flex align-center justify-end">
+            <div class="col-md-7 text-end d-flex align-start justify-end">
               <chat-with-person
                 v-if="data?.driver"
                 :orderId="data?._id"

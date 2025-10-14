@@ -1,5 +1,9 @@
 <template>
-  <v-btn class="btn-red-1 m-0 text-center green white--text mx-1" depressed large @click="unsuspendDriver">
+  <v-btn
+    class="btn-red-1 m-0 text-center green white--text mx-1 py-5"
+    depressed
+    @click="unsuspendDriver"
+  >
     <i class="fas fa-check me-1"></i> Unsuspend Driver
   </v-btn>
 </template>

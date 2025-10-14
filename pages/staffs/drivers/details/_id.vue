@@ -3,7 +3,7 @@
     <loading-card v-if="loading" />
     <div v-else>
       <div class="row gx-3 align-items-center">
-        <div class="col-7 mb-2 d-inline-flex align-items-center">
+        <div class="col-6 mb-2 d-inline-flex align-items-center">
           <v-btn
             icon
             @click="$router.go(-1)"
@@ -34,23 +34,19 @@
               />
             </div>
             <div class="od-driver-card-cntnt-holder">
-              <p class="od-driver-card-name d-flex align-center">
-                {{ driver?.fullName }} {{ driver?.lastName }} (<span
-                  class="px-2 text-uppercase"
-                  >{{ driver?.workingArea?.join(", ") }}</span
-                >)
-
-                <chat-with-person
-                  v-if="driver && driver.activeOrder"
-                  :orderId="driver.activeOrder"
-                  :name="driver.fullName + ' ' + driver.lastName"
-                />
-              </p>
+              <div class="od-driver-card-name d-flex align-center">
+                <p class="me-3">
+                  {{ driver?.fullName }} {{ driver?.lastName }} (<span
+                    class="px-2 text-uppercase"
+                    >{{ driver?.workingArea?.join(", ") }}</span
+                  >)
+                </p>
+              </div>
               <div class="d-flex flex-wrap">
                 <contact-info v-if="driver" :driver="driver" />
                 <a
                   href="/app-release-asdsdsdsd2133423434(16_04_04).apk"
-                  class="text-link-2 text-blue-1 border-blue-1 me-4 d-table"
+                  class="text-link-2 text-blue-1 border-blue-1 me-2 d-table"
                   ><i class="fas fa-download me-1"></i> Download APK</a
                 >
                 <generate-password v-if="driver" :id="driver._id" />
@@ -58,7 +54,7 @@
             </div>
           </div>
         </div>
-        <div class="col-5 d-flex justify-end align-center gap-2">
+        <div class="col-6 d-flex justify-end align-center gap-2">
           <complaint v-if="driver" :defaultQuery="`?people=${driver._id}`" />
           <pay-salary v-if="driver" :id="driver._id" />
           <UnSuspension
