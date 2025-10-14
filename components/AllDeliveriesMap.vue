@@ -1535,12 +1535,17 @@ export default {
       }
     },
     checkAndFitOpenPopupsIfOutOfView() {
-      const mapBounds = this.map.getBounds();
       const openMarkers = [];
+      const mapCanvas = this.map.getCanvas();
+      const mapWidth = mapCanvas.clientWidth;
+      const mapHeight = mapCanvas.clientHeight;
+      const popupMargin = 200;
 
-      // Collect all open popup markers
+      let anyOutOfView = false;
+
       for (const markerInfo of this.markers.values()) {
-        if (markerInfo.infoWindow?.isOpen()) {
+        const popup = markerInfo.infoWindow;
+        if (popup?.isOpen()) {
           const { lat, lng } = markerInfo.driver || {};
           if (
             lat !== undefined &&
@@ -1548,28 +1553,32 @@ export default {
             !isNaN(lat) &&
             !isNaN(lng)
           ) {
-            openMarkers.push([lng, lat]);
+            const pixelPos = this.map.project([lng, lat]);
+            openMarkers.push([lng, lat]); // ✅ always collect
+
+            // check visibility
+            const outOfView =
+              pixelPos.x < popupMargin ||
+              pixelPos.x > mapWidth - popupMargin ||
+              pixelPos.y < popupMargin ||
+              pixelPos.y > mapHeight - popupMargin;
+
+            if (outOfView) anyOutOfView = true;
           }
         }
       }
 
-      if (openMarkers.length === 0) return; // nothing to do
+      console.log("openMarkers:", openMarkers);
 
-      // Check if any of the open markers are out of current view
-      const anyOutOfView = openMarkers.some(
-        ([lng, lat]) => !mapBounds.contains([lng, lat])
-      );
+      if (!anyOutOfView || openMarkers.length === 0) return;
 
-      if (anyOutOfView) {
-        // Build bounds including all open popup markers
-        const bounds = new mapboxgl.LngLatBounds();
-        openMarkers.forEach((coord) => bounds.extend(coord));
+      const bounds = new mapboxgl.LngLatBounds();
+      openMarkers.forEach((coord) => bounds.extend(coord));
 
-        this.map.fitBounds(bounds, {
-          padding: { top: 350, bottom: 50, left: 200, right: 200 },
-          duration: 500,
-        });
-      }
+      this.map.fitBounds(bounds, {
+        padding: { top: 350, bottom: 50, left: 200, right: 200 },
+        duration: 500,
+      });
     },
     // 🚀 NEW: Process a batch of drivers
     async processDriverBatch(driverBatch) {
@@ -1598,7 +1607,6 @@ export default {
           });
           this.$emit("updatedOrders", this.localOrders);
         }
-
         if (
           !item.driver.lat ||
           !item.driver.lng ||
@@ -1608,6 +1616,7 @@ export default {
           console.warn(
             "⚠️ Invalid coordinates → Skipping driver:",
             item.driver._id,
+            item.driver.fullName,
             item.driver.lat,
             item.driver.lng
           );
@@ -1651,10 +1660,6 @@ export default {
             markerInfo.infoWindow.addTo(this.map);
           }
 
-          // Update markerInfo data
-          markerInfo.isOnline = item.driver.isOnline;
-          markerInfo.driver = item.driver;
-
           if (
             !this.lastPopupFitUpdate ||
             Date.now() - this.lastPopupFitUpdate > 3000
@@ -1663,6 +1668,9 @@ export default {
             this.checkAndFitOpenPopupsIfOutOfView();
           }
 
+          // Update markerInfo data
+          markerInfo.isOnline = item.driver.isOnline;
+          markerInfo.driver = item.driver;
           // Reset animation
           this.clearMarkerAnimation(markerInfo);
           if (isBlink) {
