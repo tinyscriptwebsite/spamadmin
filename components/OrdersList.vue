@@ -61,7 +61,7 @@
               :name="item.driver.fullName + ' ' + item.driver.lastName"
             />
 
-            <complaint :data="data" :defaultQuery="`?order=${item._id}`" />
+            <complaint :data="item" :defaultQuery="`?order=${item._id}`" />
             <assign-for-collection
               v-if="
                 item.unpaidCollection > 0 && item?.status.includes('DELIVERED')

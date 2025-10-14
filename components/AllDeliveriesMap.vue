@@ -1658,14 +1658,6 @@ export default {
             markerInfo.infoWindow.addTo(this.map);
           }
 
-          if (
-            !this.lastPopupFitUpdate ||
-            Date.now() - this.lastPopupFitUpdate > 3000
-          ) {
-            this.lastPopupFitUpdate = Date.now();
-            this.checkAndFitOpenPopupsIfOutOfView();
-          }
-
           // Update markerInfo data
           markerInfo.isOnline = item.driver.isOnline;
           markerInfo.driver = item.driver;
