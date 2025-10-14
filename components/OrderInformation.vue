@@ -119,6 +119,7 @@
                   <complaint
                     v-if="data"
                     @update="afterEditOrder"
+                    :data="data"
                     :defaultQuery="`?order=${data?._id}`"
                   />
                   <div
@@ -155,18 +156,6 @@
               @update="afterEditOrder"
               :orderId="data?.orderId"
               :order="data"
-            />
-            <create-complaint
-              v-if="data"
-              @update="afterEditOrder"
-              :driver="data?.driver?._id"
-              :creator="data?.creator?._id"
-              :client="data?.client?._id"
-              :currentDriverName="
-                data?.driver?.fullName + ' ' + data?.driver?.lastName
-              "
-              :orderId="data?.orderId"
-              :order="data?._id"
             />
             <div class="mr-1">
               <reorder

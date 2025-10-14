@@ -61,7 +61,7 @@
               :name="item.driver.fullName + ' ' + item.driver.lastName"
             />
 
-            <complaint :defaultQuery="`?order=${item._id}`" />
+            <complaint :data="data" :defaultQuery="`?order=${item._id}`" />
             <assign-for-collection
               v-if="
                 item.unpaidCollection > 0 && item?.status.includes('DELIVERED')
@@ -76,7 +76,7 @@
               :orderData="item"
               @update="afterRescheduleOrder"
             />
-            <create-complaint
+            <!-- <create-complaint
               :driver="item.driver?._id"
               :creator="item.creator?._id"
               :client="item.client?._id"
@@ -85,7 +85,7 @@
               "
               :orderId="item.orderId"
               :order="item._id"
-            />
+            /> -->
 
             <cancel-order
               v-if="

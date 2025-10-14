@@ -105,6 +105,7 @@ export default {
           this.loading = false;
           if (response.data.status) {
             this.dialog = false;
+            this.$emit("update", response.data.data);
           } else if (response.data.message)
             this.$root.Notification.error(response.data.message);
         })

@@ -11,7 +11,9 @@
             !orderData?.status?.includes('DELIVERED'))
         "
         class="btn-blue-1 d-inline-block me-1 white--text !w-fit"
-        >Reschedule</a
+      >
+        <i class="fas fa-rotate me-1"></i>
+        Reschedule</a
       >
     </slot>
     <v-dialog v-model="dialog" max-width="500">
@@ -66,7 +68,9 @@
           >
             Request Reason:
           </p>
-          <span class="text-red font-weight-medium">{{ orderData?.rescheduleReason }}</span>
+          <span class="text-red font-weight-medium">{{
+            orderData?.rescheduleReason
+          }}</span>
         </v-card-text>
         <v-card-actions>
           <v-spacer></v-spacer>
@@ -84,6 +88,7 @@ import {
   utcToLocalTimeString,
   localToUtcISOString,
 } from "~/utils/utils.js";
+import {} from "@mdi/js";
 
 export default {
   props: {

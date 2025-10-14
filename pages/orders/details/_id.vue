@@ -74,6 +74,7 @@
               />
               <complaint
                 @update="afterEditOrder"
+                :data="data"
                 :defaultQuery="`?order=${data?._id}`"
               />
               <RescheduleOrder
@@ -94,7 +95,7 @@
                 :orderId="data?.orderId"
                 :order="data"
               />
-              <create-complaint
+              <!-- <create-complaint
                 @update="afterEditOrder"
                 :driver="data?.driver?._id"
                 :creator="data?.creator?._id"
@@ -104,7 +105,7 @@
                 "
                 :orderId="data?.orderId"
                 :order="data?._id"
-              />
+              /> -->
 
               <cancel-order
                 v-if="
