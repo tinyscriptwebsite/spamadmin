@@ -1568,8 +1568,6 @@ export default {
         }
       }
 
-      console.log("openMarkers:", openMarkers);
-
       if (!anyOutOfView || openMarkers.length === 0) return;
 
       const bounds = new mapboxgl.LngLatBounds();
