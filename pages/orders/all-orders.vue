@@ -321,10 +321,7 @@
         </div>
       </div>
       <div class="col-2 mb-3">
-        <Timeline
-          title="Order Quantity"
-          :items="state.orderQuantity?.timeline || []"
-        >
+        <Timeline title="Quantity" :items="state.orderQuantity?.timeline || []">
           <template #trigger="{ openDrawer }">
             <div
               @click="openDrawer"
@@ -336,7 +333,7 @@
                   <p
                     class="card-header-text-1 fw-medium text-dark text-decoration-underline"
                   >
-                    Order Quantity
+                    Quantity
                   </p>
                 </div>
                 <div class="col-5 ps-2 text-end">
@@ -350,10 +347,7 @@
         </Timeline>
       </div>
       <div class="col-2 mb-3">
-        <Timeline
-          title="Order Amount"
-          :items="state.orderAmount?.timeline || []"
-        >
+        <Timeline title="Amount" :items="state.orderAmount?.timeline || []">
           <template #trigger="{ openDrawer }">
             <div
               @click="openDrawer"
@@ -365,7 +359,7 @@
                   <p
                     class="card-header-text-1 fw-medium text-dark text-decoration-underline"
                   >
-                    Order Amount
+                    Amount
                   </p>
                 </div>
                 <div class="col-5 ps-2 text-end">
@@ -380,7 +374,7 @@
       </div>
       <div class="col-2 mb-3">
         <Timeline
-          title="Received Amount"
+          title="Received"
           :items="state.receivedAmount?.timeline || []"
         >
           <template #trigger="{ openDrawer }">
@@ -394,7 +388,7 @@
                   <p
                     class="card-header-text-1 fw-medium text-dark text-decoration-underline"
                   >
-                    Received Amount
+                    Received
                   </p>
                 </div>
                 <div class="col-5 ps-2 text-end">
@@ -409,7 +403,7 @@
       </div>
       <div class="col-2 mb-3">
         <Timeline
-          title="Collection Amount"
+          title="Unpaid Collection"
           :items="state.collectionAmount?.timeline || []"
         >
           <template #trigger="{ openDrawer }">
@@ -423,12 +417,41 @@
                   <p
                     class="card-header-text-1 fw-medium text-dark text-decoration-underline"
                   >
-                    Collection Amount
+                    Unpaid Collection
                   </p>
                 </div>
                 <div class="col-5 ps-2 text-end">
                   <p class="card-header-text-2 fw-bold">
                     ${{ state.collectionAmount?.value }}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </template>
+        </Timeline>
+      </div>
+      <div class="col-2 mb-3">
+        <Timeline
+          title="Paid Collection"
+          :items="state.paidCollectionAmount?.timeline || []"
+        >
+          <template #trigger="{ openDrawer }">
+            <div
+              @click="openDrawer"
+              class="card rounded-4 p-3 cursor-pointer ao-analytics-opener"
+              data-id="#oq-timeline"
+            >
+              <div class="card-body-1 row align-items-center">
+                <div class="col-7 pe-0">
+                  <p
+                    class="card-header-text-1 fw-medium text-dark text-decoration-underline"
+                  >
+                    Paid Collection
+                  </p>
+                </div>
+                <div class="col-5 ps-2 text-end">
+                  <p class="card-header-text-2 fw-bold">
+                    ${{ state.paidCollectionAmount?.value }}
                   </p>
                 </div>
               </div>
@@ -452,7 +475,7 @@
                   <p
                     class="card-header-text-1 fw-medium text-dark text-decoration-underline"
                   >
-                    Rescheduled Amount
+                    Rescheduled
                   </p>
                 </div>
                 <div class="col-5 ps-2 text-end">
@@ -803,6 +826,10 @@ export default {
           value: 0,
           timeline: [],
         },
+        paidCollectionAmount: {
+          value: 0,
+          timeline: [],
+        },
       },
       headers: [
         {
@@ -1099,18 +1126,10 @@ export default {
             });
 
             // for order quantity
-            const orderQuanity = sumByKey(
-              "orderQuantity",
-              this.list.filter((order) => order.orderQuantity > 0)
-            );
+            const orderQuanity = sumByKey("orderQuantity", this.list);
             // for order amount
-            const orderAmount = sumByKey(
-              "orderAmount",
-              this.list.filter((order) => order.orderQuantity > 0)
-            );
-            const dateWiseOrders = groupArrayByDate(
-              this.list.filter((order) => order.orderQuantity > 0)
-            );
+            const orderAmount = sumByKey("orderAmount", this.list);
+            const dateWiseOrders = groupArrayByDate(this.list);
 
             // for received amount and unpaid collection
             const deliveredOrderWithoutCollectionOrders = this.list.filter(
@@ -1126,6 +1145,11 @@ export default {
             const dateWiseUnpaidCollectionOrders = groupArrayByDate(
               deliveredOrderWithoutCollectionOrders.filter(
                 (order) => order.unpaidCollection > 0
+              )
+            );
+            const dateWisePaidCollectionOrders = groupArrayByDate(
+              deliveredOrderWithoutCollectionOrders.filter(
+                (order) => order.paidCollection > 0
               )
             );
 
@@ -1412,6 +1436,31 @@ export default {
                     };
                   }
                 ),
+              },
+              paidCollectionAmount: {
+                value: sumByKey(
+                  "paidCollection",
+                  deliveredOrderWithoutCollectionOrders
+                ),
+                timeline: dateWisePaidCollectionOrders.map((dateWiseOrder) => {
+                  return {
+                    first: dateWiseOrder.date,
+                    second: `$${dateWiseOrder.orders.reduce(
+                      (total, order) => total + order.paidCollection,
+                      0
+                    )}`,
+                    details: dateWiseOrder.orders.map((order) => {
+                      return {
+                        first: `#${order.orderId} - ${
+                          order.client.fullName
+                        } - at ${moment(order.createdAt).format("hh:mma")} by ${
+                          order.driver.fullName
+                        }`,
+                        second: `$${order.paidCollection}`,
+                      };
+                    }),
+                  };
+                }),
               },
               rollOverAmount: {
                 value: rollOverAmount,
