@@ -166,16 +166,8 @@
             </v-data-table>
           </div>
           <div class="d-flex align-center justify-end">
-            <v-pagination
-              v-model="page"
-              class="elevation-0"
-              color="primary"
-              circle
-              total-visible="5"
-              prev-icon="mdi-menu-left"
-              next-icon="mdi-menu-right"
-              :length="pageCount"
-            ></v-pagination>
+            <v-pagination v-model="page" class="elevation-0" color="primary" circle total-visible="5"
+              prev-icon="mdi-menu-left" next-icon="mdi-menu-right" :length="pageCount"></v-pagination>
           </div>
         </div>
       </div>
@@ -190,11 +182,11 @@ import { formatWeight } from "~/utils/utils";
 export default {
   layout: "dashboard",
   beforeCreate() {
-    this.$store.commit("page/updateTitle", "Orders / Rescheduling Requests");
+    this.$store.commit("page/updateTitle", "Orders / Reschedule");
   },
   head() {
     return {
-      title: "Rescheduling Requests",
+      title: "Reschedule",
     };
   },
   data() {

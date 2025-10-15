@@ -1,6 +1,6 @@
 <template>
     <div>
-        <a @click="drawer = true" class="d-table ms-auto me-0 text-link-1 opacity-75 border-0 mb-1">
+        <a @click="drawer = true" class="d-table ms-auto me-0 text-link-1 opacity-75 border-0 mb-1 fw-bold">
             <div class="d-flex"><i class="fas fa-chart-simple me-1"></i> Analytics</div>
         </a>
 
@@ -352,7 +352,7 @@ td {
 }
 
 .text-link-1 {
-    color: #0033cc;
+    color: #1e1e1e;
     text-decoration: none;
 }
 

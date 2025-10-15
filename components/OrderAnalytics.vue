@@ -1,6 +1,7 @@
 <template>
     <div>
-        <a @click="drawer = true" class="d-table ms-auto me-0 text-link-1 opacity-75 ao-analytics-opener border-0 mb-1">
+        <a @click="drawer = true"
+            class="d-table ms-auto me-0 text-link-1  black--text opacity-75 text-decoration-none fw-bold text-decoration text-black cursor-pointer ao-analytics-opener border-0 mb-1">
             <i class="fas fa-chart-simple me-1"></i> <span>Analytics</span>
         </a>
 

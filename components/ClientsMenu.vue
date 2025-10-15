@@ -1,4 +1,4 @@
-<template>
+<!-- <template>
   <div :class="{
     'sidebar-link-item has-submenu my-1': true,
     active: active,
@@ -20,14 +20,14 @@
       'd-block': paths.includes($route.path) || active,
     }">
       <nuxt-link to="/clients/all-clients" :class="{ active: $route.path === '/clients/all-clients' }"
-        class="sidebar-sublink white--text">All Clients</nuxt-link>
+        class="sidebar-sublink white--text">Clients</nuxt-link>
       <nuxt-link to="/clients/add-client" :class="{ active: $route.path === '/clients/add-client' }"
         class="sidebar-sublink white--text">New Clients</nuxt-link>
     </div>
   </div>
-</template>
+</template> -->
 
-<script>
+<!-- <script>
 export default {
   data() {
     return {
@@ -49,4 +49,4 @@ export default {
     },
   },
 };
-</script>
+</script> -->
