@@ -1,8 +1,8 @@
 <template>
     <div>
         <a @click="drawer = true"
-            class="d-table ms-auto me-0 text-link-1  black--text opacity-75 text-decoration-none fw-bold text-decoration text-black cursor-pointer ao-analytics-opener border-0 mb-1">
-            <i class="fas fa-chart-simple me-1"></i> <span>Analytics</span>
+                class="d-table ms-auto me-0 text-link-1  black--text text-decoration text-decoration cursor-pointer ao-analytics-opener border-0 mb-1">
+            <i class="fas fa-chart-simple me-1"></i> <span class="fw-semibold">Analytics</span>
         </a>
 
         <v-navigation-drawer v-model="drawer" fixed right width="550" app>

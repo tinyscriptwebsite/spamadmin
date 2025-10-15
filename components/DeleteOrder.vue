@@ -1,7 +1,7 @@
 <template>
   <v-dialog v-model="dialog" max-width="350">
     <template v-slot:activator="{ on, attrs }">
-      <a class="list-action-1 text-red-1" title="Delete" v-bind="attrs" v-on="on"><i class="fas fa-trash-alt"></i></a>
+      <a class="list-action-1 text-black" title="Delete" v-bind="attrs" v-on="on"><i class="fas fa-trash-alt"></i></a>
     </template>
     <v-card class="pa-4" rounded="xl">
       <div class="modal-dialog modal-dialog-centered modal-sm" role="document">

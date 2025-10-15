@@ -92,15 +92,15 @@ body {
 .sidebar {
   display: flex;
   flex-direction: column;
-  max-width: 255px;
+  max-width: 230px;
   overflow: hidden;
   height: 100vh;
-  flex-basis: 255px;
+  flex-basis: 230px;
   flex-grow: 0;
 }
 .crm-right-area {
-  flex-basis: calc(100% - 255px);
-  max-width: calc(100% - 255px);
+  flex-basis: calc(100% - 230px);
+  max-width: calc(100% - 230px);
   flex-grow: 0;
   overflow: hidden;
   overflow-y: auto;
