@@ -11,7 +11,7 @@
       <div class="col-12">
         <div class="card rounded-4 p-3 h-100">
           <div class="cc-header-1 row align-items-center">
-            <div class="cc-header-1-col col-3">
+            <div class="cc-header-1-col col-6">
               <v-text-field
                 type="text"
                 prefix="🔍"
@@ -24,124 +24,147 @@
                 v-model="search"
               />
             </div>
+            <div class="cc-header-1-col col-6">
+              <v-card outlined rounded="lg" class="pa-1">
+                <v-tabs
+                  v-model="querySwitch"
+                  hide-slider
+                  fixed-tabs
+                  :show-arrows="false"
+                  height="38"
+                  active-class="blue white--text rounded-lg"
+                  class="primary--text"
+                >
+                  <v-tab v-for="item in tabs" :key="item">{{ item }}</v-tab>
+                </v-tabs>
+              </v-card>
+            </div>
           </div>
-          <v-data-table
-            ref="dataTable"
-            :headers="headers"
-            multi-sort
-            :page.sync="page"
-            hide-default-footer
-            :items="list"
-            :items-per-page="10"
-            :mobile-breakpoint="0"
-            class="elevation-0"
-            :search="search"
-            :loading="loading"
-            item-key="_id"
-            @page-count="pageCount = $event"
-          >
-            <template #[`item.status`]="{ item }">
-              <span class="badge badge-purple-1">
-                {{ item.status.replaceAll("_", " ") }}
-              </span>
-            </template>
-            <template #[`item.product`]="{ item }">
-              <div>
-                {{ item.product?.map((p) => p.name).join(", ") }}
-                <br />
-                {{ formatWeight(item.orderQuantity) }}
-              </div>
-            </template>
-            <template #[`item.createdAt`]="{ item }">
-              {{ new Date(item.createdAt).toDateString("ca") }} <br />
-            </template>
-            <template #[`item.orderQuantity`]="{ item }">
-              {{ formatWeight(item.orderQuantity) }}
-            </template>
-            <template #[`item.orderId`]="{ item }">
-              <div class="dt-type-numeric dtr-control">
-                <nuxt-link
-                  :to="`/orders/details/${item._id}`"
-                  class="order-id-text-1 text-decoration-none d-block"
-                  >{{ item.orderId }}</nuxt-link
+          <div class="table-responsive">
+            <v-data-table
+              ref="dataTable"
+              :headers="headers"
+              multi-sort
+              :page.sync="page"
+              hide-default-footer
+              :items="filteredList"
+              :items-per-page="10"
+              :mobile-breakpoint="0"
+              class="elevation-0"
+              :search="search"
+              :loading="loading"
+              item-key="_id"
+              @page-count="pageCount = $event"
+            >
+              <template #[`item.status`]="{ item }">
+                <span
+                  v-if="item.status === 'RESCHEDULED'"
+                  class="badge badge-cyan-1"
                 >
-                <div class="d-flex align-center justify-start pa-1">
-                  <blocked-history
-                    v-if="item.driver && item.driver?.blocked"
-                    :items="item.driver.blockHistory"
-                  />
-
-                  <complaint
-                    v-if="item.hasComplaint"
-                    showingStyle="icon"
-                    :defaultQuery="`?order=${item._id}`"
-                  />
+                  {{ item.status.replaceAll("_", " ") }}
+                </span>
+                <span v-else class="badge badge-purple-1">
+                  {{ item.status.replaceAll("_", " ") }}
+                </span>
+              </template>
+              <template #[`item.product`]="{ item }">
+                <div>
+                  {{ item.product?.map((p) => p.name).join(", ") }}
+                  <br />
+                  {{ formatWeight(item.orderQuantity) }}
                 </div>
-              </div>
-            </template>
-            <template #[`item.orderAmount`]="{ item }">
-              ${{ item.orderAmount }}
-            </template>
-            <template #[`item.customer`]="{ item }">
-              <div>
-                <nuxt-link
-                  :to="`/clients/details/${item?.client?._id}`"
-                  class="text-black fw-medium text-decoration-underline mb-1 d-table opacity-75"
-                  >{{ item?.client?.fullName }}</nuxt-link
-                >
-                <v-tooltip top>
-                  <template v-slot:activator="{ on, attrs }">
-                    <span
-                      class="d-inline-block text-truncate"
-                      style="max-width: 100px"
-                      v-bind="attrs"
-                      v-on="on"
-                    >
-                      {{ item?.client?.address }}
-                    </span>
-                  </template>
-                  <span> Address :{{ item?.client?.address }} </span>
-                </v-tooltip>
-                <!-- {{ item?.client?.address }} -->
-              </div>
-            </template>
-            <template #[`item.creator`]="{ item }">
-              <div>
-                <a
-                  href="javascript:"
-                  class="text-black fw-medium mb-1 d-table opacity-75"
-                  >{{ item?.creator?.role }}</a
-                >
-                {{ item?.creator?.fullName }}
-              </div>
-            </template>
-            <template #[`item.confirm`]="{ item }">
-              <div>
-                <reschedule-order
-                  @update="getData"
-                  :id="item?._id"
-                  :orderData="item"
-                  @rescheduleDate="onRescheduleDate"
-                  :showDefaultButton="false"
-                >
-                  <template #trigger="{ open, orderData }">
-                    <v-btn
-                      @click="open"
-                      color="primary"
-                      small
-                      v-if="
-                        !orderData?.isScheduled ||
-                        orderData?.status?.includes('RESCHEDULE_REQUEST')
-                      "
-                    >
-                      <i class="fas fa-clock me-1"></i>
-                      Confirm
-                    </v-btn>
-                  </template>
-                </reschedule-order>
-              </div>
-            </template>
-          </v-data-table>
+              </template>
+              <template #[`item.createdAt`]="{ item }">
+                {{ new Date(item.createdAt).toDateString("ca") }} <br />
+              </template>
+              <template #[`item.orderQuantity`]="{ item }">
+                {{ formatWeight(item.orderQuantity) }}
+              </template>
+              <template #[`item.orderId`]="{ item }">
+                <div class="dt-type-numeric dtr-control">
+                  <nuxt-link
+                    :to="`/orders/details/${item._id}`"
+                    class="order-id-text-1 text-decoration-none d-block"
+                    >{{ item.orderId }}</nuxt-link
+                  >
+                  <div class="d-flex align-center justify-start pa-1">
+                    <blocked-history
+                      v-if="item.driver && item.driver?.blocked"
+                      :items="item.driver.blockHistory"
+                    />
+
+                    <complaint
+                      v-if="item.hasComplaint"
+                      showingStyle="icon"
+                      :defaultQuery="`?order=${item._id}`"
+                    />
+                  </div>
+                </div>
+              </template>
+              <template #[`item.orderAmount`]="{ item }">
+                ${{ item.orderAmount }}
+              </template>
+              <template #[`item.customer`]="{ item }">
+                <div>
+                  <nuxt-link
+                    :to="`/clients/details/${item?.client?._id}`"
+                    style="margin-inline: auto"
+                    class="text-black fw-medium text-decoration-underline mb-1 d-table opacity-75"
+                    >{{ item?.client?.fullName }}</nuxt-link
+                  >
+                  <v-tooltip top>
+                    <template v-slot:activator="{ on, attrs }">
+                      <span
+                        class="d-inline-block text-truncate"
+                        style="max-width: 100px"
+                        v-bind="attrs"
+                        v-on="on"
+                      >
+                        {{ item?.client?.address }}
+                      </span>
+                    </template>
+                    <span> Address :{{ item?.client?.address }} </span>
+                  </v-tooltip>
+                  <!-- {{ item?.client?.address }} -->
+                </div>
+              </template>
+              <template #[`item.creator`]="{ item }">
+                <div>
+                  <span
+                    class="text-black mx-auto fw-medium mb-1 d-table opacity-75"
+                    >{{ item?.creator?.role }}
+                  </span>
+                  {{ item?.creator?.fullName }}
+                </div>
+              </template>
+              <template #[`item.confirm`]="{ item }">
+                <div>
+                  <reschedule-order
+                    @update="getData"
+                    :id="item?._id"
+                    :orderData="item"
+                    @rescheduleDate="onRescheduleDate"
+                    :showDefaultButton="false"
+                  >
+                    <template #trigger="{ open, orderData }">
+                      <v-btn
+                        @click="open"
+                        color="primary"
+                        small
+                        v-if="
+                          !orderData?.isScheduled ||
+                          orderData?.status?.includes('RESCHEDULE_REQUEST')
+                        "
+                      >
+                        <i class="fas fa-clock me-1"></i>
+                        Confirm
+                      </v-btn>
+                    </template>
+                  </reschedule-order>
+                </div>
+              </template>
+            </v-data-table>
+          </div>
           <div class="d-flex align-center justify-end">
             <v-pagination
               v-model="page"
@@ -179,9 +202,13 @@ export default {
       formatWeight,
       loading: false,
       list: [],
+      filteredList: [],
+      tabs: ["All", "Requested", "Approved"],
+      querySwitch: 0,
       allList: [],
       page: 1,
       limit: 500,
+      query: "",
       pageCount: 0,
       date: undefined,
       orderStatusQuery: "",
@@ -268,7 +295,7 @@ export default {
           cellClass: ["text-no-wrap px-0"],
         },
         {
-          text: "Confirm",
+          text: "Action",
           value: "confirm",
           sortable: false,
           align: "center",
@@ -280,8 +307,30 @@ export default {
       ],
     };
   },
+  watch: {
+    querySwitch(newVal) {
+      switch (newVal) {
+        case 0:
+          this.query = ""; // "All"
+          break;
+        case 1:
+          this.query = "RESCHEDULE_REQUEST"; // "Requested"
+          break;
+        case 2:
+          this.query = "RESCHEDULED"; // "Approved"
+          break;
+      }
+      this.updateList();
+    },
+  },
+
   methods: {
-    onRescheduleDate(newDate) {
+    updateList() {
+      this.filteredList = this.list.filter(
+        (item) => !this.query || item.status === this.query
+      );
+    },
+    onRescheduleDate() {
       this.getData();
     },
     formatTime(time) {
@@ -329,8 +378,11 @@ export default {
 
             this.list = this.allList.filter((order) => {
               const deliveryDate = new Date(order.deliveryDate);
-              return deliveryDate >= originalStart && deliveryDate <= originalEnd;
+              return (
+                deliveryDate >= originalStart && deliveryDate <= originalEnd
+              );
             });
+            this.filteredList = this.list;
           } else if (response.data.message)
             this.$root.Notification.error(response.data.message);
         })
