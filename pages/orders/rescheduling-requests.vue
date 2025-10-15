@@ -12,34 +12,13 @@
         <div class="card rounded-4 p-3 h-100">
           <div class="cc-header-1 row align-items-center">
             <div class="cc-header-1-col col-3">
-              <v-text-field
-                type="text"
-                prefix="🔍"
-                placeholder="Search..."
-                id="to-search"
-                outlined
-                hide-details
-                dense
-                class="rounded-lg"
-                v-model="search"
-              />
+              <v-text-field type="text" prefix="🔍" placeholder="Search..." id="to-search" outlined hide-details dense
+                class="rounded-lg" v-model="search" />
             </div>
           </div>
-          <v-data-table
-            ref="dataTable"
-            :headers="headers"
-            multi-sort
-            :page.sync="page"
-            hide-default-footer
-            :items="list"
-            :items-per-page="10"
-            :mobile-breakpoint="0"
-            class="elevation-0"
-            :search="search"
-            :loading="loading"
-            item-key="_id"
-            @page-count="pageCount = $event"
-          >
+          <v-data-table ref="dataTable" :headers="headers" multi-sort :page.sync="page" hide-default-footer
+            :items="list" :items-per-page="10" :mobile-breakpoint="0" class="elevation-0" :search="search"
+            :loading="loading" item-key="_id" @page-count="pageCount = $event">
             <template #[`item.status`]="{ item }">
               <span class="badge badge-purple-1">
                 {{ item.status.replaceAll("_", " ") }}
@@ -47,7 +26,7 @@
             </template>
             <template #[`item.product`]="{ item }">
               <div>
-                {{ item.product?.map((p) => p.name).join(", ") }}
+                {{item.product?.map((p) => p.name).join(", ")}}
                 <br />
                 {{ formatWeight(item.orderQuantity) }}
               </div>
@@ -60,22 +39,12 @@
             </template>
             <template #[`item.orderId`]="{ item }">
               <div class="dt-type-numeric dtr-control">
-                <nuxt-link
-                  :to="`/orders/details/${item._id}`"
-                  class="order-id-text-1 text-decoration-none d-block"
-                  >{{ item.orderId }}</nuxt-link
-                >
+                <nuxt-link :to="`/orders/details/${item._id}`" class="order-id-text-1 text-decoration-none d-block">{{
+                  item.orderId }}</nuxt-link>
                 <div class="d-flex align-center justify-start pa-1">
-                  <blocked-history
-                    v-if="item.driver && item.driver?.blocked"
-                    :items="item.driver.blockHistory"
-                  />
+                  <blocked-history v-if="item.driver && item.driver?.blocked" :items="item.driver.blockHistory" />
 
-                  <complaint
-                    v-if="item.hasComplaint"
-                    showingStyle="icon"
-                    :defaultQuery="`?order=${item._id}`"
-                  />
+                  <complaint v-if="item.hasComplaint" showingStyle="icon" :defaultQuery="`?order=${item._id}`" />
                 </div>
               </div>
             </template>
@@ -84,19 +53,12 @@
             </template>
             <template #[`item.customer`]="{ item }">
               <div>
-                <nuxt-link
-                  :to="`/clients/details/${item?.client?._id}`"
-                  class="text-black fw-medium text-decoration-underline mb-1 d-table opacity-75"
-                  >{{ item?.client?.fullName }}</nuxt-link
-                >
+                <nuxt-link :to="`/clients/details/${item?.client?._id}`"
+                  class="text-black fw-medium text-decoration-underline mb-1 d-table opacity-75">{{
+                    item?.client?.fullName }}</nuxt-link>
                 <v-tooltip top>
                   <template v-slot:activator="{ on, attrs }">
-                    <span
-                      class="d-inline-block text-truncate"
-                      style="max-width: 100px"
-                      v-bind="attrs"
-                      v-on="on"
-                    >
+                    <span class="d-inline-block text-truncate" style="max-width: 100px" v-bind="attrs" v-on="on">
                       {{ item?.client?.address }}
                     </span>
                   </template>
@@ -107,33 +69,19 @@
             </template>
             <template #[`item.creator`]="{ item }">
               <div>
-                <a
-                  href="javascript:"
-                  class="text-black fw-medium mb-1 d-table opacity-75"
-                  >{{ item?.creator?.role }}</a
-                >
+                <a href="javascript:" class="text-black fw-medium mb-1 d-table opacity-75">{{ item?.creator?.role }}</a>
                 {{ item?.creator?.fullName }}
               </div>
             </template>
             <template #[`item.confirm`]="{ item }">
               <div>
-                <reschedule-order
-                  @update="getData"
-                  :id="item?._id"
-                  :orderData="item"
-                  @rescheduleDate="onRescheduleDate"
-                  :showDefaultButton="false"
-                >
+                <reschedule-order @update="getData" :id="item?._id" :orderData="item" @rescheduleDate="onRescheduleDate"
+                  :showDefaultButton="false">
                   <template #trigger="{ open, orderData }">
-                    <v-btn
-                      @click="open"
-                      color="primary"
-                      small
-                      v-if="
-                        !orderData?.isScheduled ||
-                        orderData?.status?.includes('RESCHEDULE_REQUEST')
-                      "
-                    >
+                    <v-btn @click="open" color="primary" small v-if="
+                      !orderData?.isScheduled ||
+                      orderData?.status?.includes('RESCHEDULE_REQUEST')
+                    ">
                       <i class="fas fa-clock me-1"></i>
                       Confirm
                     </v-btn>
@@ -143,16 +91,8 @@
             </template>
           </v-data-table>
           <div class="d-flex align-center justify-end">
-            <v-pagination
-              v-model="page"
-              class="elevation-0"
-              color="primary"
-              circle
-              total-visible="5"
-              prev-icon="mdi-menu-left"
-              next-icon="mdi-menu-right"
-              :length="pageCount"
-            ></v-pagination>
+            <v-pagination v-model="page" class="elevation-0" color="primary" circle total-visible="5"
+              prev-icon="mdi-menu-left" next-icon="mdi-menu-right" :length="pageCount"></v-pagination>
           </div>
         </div>
       </div>
@@ -167,11 +107,11 @@ import { formatWeight } from "~/utils/utils";
 export default {
   layout: "dashboard",
   beforeCreate() {
-    this.$store.commit("page/updateTitle", "Orders / Rescheduling Requests");
+    this.$store.commit("page/updateTitle", "Orders / Reschedule");
   },
   head() {
     return {
-      title: "Rescheduling Requests",
+      title: "Reschedule",
     };
   },
   data() {

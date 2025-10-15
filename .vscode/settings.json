@@ -48,5 +48,28 @@
     "xaxis",
     "yaxis"
   ],
-  "vue3snippets.enable-compile-vue-file-on-did-save-code": false
+  "vue3snippets.enable-compile-vue-file-on-did-save-code": false,
+  "terminal.integrated.profiles.windows": {
+        "Git Bash": {
+            "path": "C:\\Users\\bhavyta.savliya\\AppData\\Local\\Programs\\Git\\bin\\bash.exe",
+            "args": ["--login"],
+            "icon": "terminal-bash"
+        },
+        
+        "PowerShell": {
+            "source": "PowerShell",
+            "icon": "terminal-powershell"
+        },
+        "Command Prompt": {
+            "path": "C:\\Windows\\System32\\cmd.exe",
+            "args": [],
+            "icon": "terminal-cmd"
+        },
+        "WSL": {
+            "path": "C:\\Windows\\System32\\wsl.exe",
+            "args": [],
+            "icon": "terminal-linux"
+        }
+    },
+    "terminal.integrated.defaultProfile.windows": "Git Bash"
 }

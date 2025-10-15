@@ -15,47 +15,37 @@
         <div class="card rounded-4 p-3">
           <div class="d-flex justify-content-between align-items-center">
             <p class="card-header-text-1 text-blue-1 mb-2">Pending Delivery</p>
-            <p
-              :class="`card-header-text-2 ${getGrowthColor(
-                state?.pending?.growth
-              )}`"
-            >
+            <p :class="`card-header-text-2 ${getGrowthColor(
+              state?.pending?.growth
+            )}`">
               {{ state.pending.growth }}%
             </p>
           </div>
           <p class="mt-2 d-flex justify-content-between my-1">
             <span class="card-header-text-1 text-black"> Pending </span>
-            <router-link
-              :to="`/orders/pending-orders`"
-              class="text-decoration-none fw-bold text-decoration text-black cursor-pointer"
-            >
+            <router-link :to="`/orders/pending-orders`"
+              class="text-decoration-none fw-bold text-decoration text-black cursor-pointer">
               {{ state.pending?.value || 0 }}
             </router-link>
           </p>
           <p class="mt-0 d-flex justify-content-between my-1">
             <span class="card-header-text-1 text-black"> Delay </span>
-            <router-link
-              :to="`/orders/pending-orders`"
-              class="text-decoration-none text-black fw-bold text-decoration cursor-pointer"
-            >
+            <router-link :to="`/orders/pending-orders`"
+              class="text-decoration-none text-black fw-bold text-decoration cursor-pointer">
               {{ state.pending.delay || 0 }}
             </router-link>
           </p>
           <p class="mt-0 d-flex justify-content-between my-1">
             <span class="card-header-text-1 text-black"> Collection </span>
-            <router-link
-              :to="`/orders/pending-orders`"
-              class="text-decoration-none text-black fw-bold text-decoration cursor-pointer"
-            >
+            <router-link :to="`/orders/pending-orders`"
+              class="text-decoration-none text-black fw-bold text-decoration cursor-pointer">
               {{ state.pending.collection || 0 }}
             </router-link>
           </p>
           <p class="mt-0 d-flex justify-content-between my-1">
             <span class="card-header-text-1 text-black"> Rescheduled </span>
-            <router-link
-              :to="`/orders/pending-orders`"
-              class="text-decoration-none text-black fw-bold text-decoration cursor-pointer"
-            >
+            <router-link :to="`/orders/pending-orders`"
+              class="text-decoration-none text-black fw-bold text-decoration cursor-pointer">
               {{ state.pending.reschedule || 0 }}
             </router-link>
           </p>
@@ -63,35 +53,26 @@
             <span class="card-header-text-1 text-black">
               Reschedule Requests
             </span>
-            <router-link
-              :to="`/orders/rescheduling-requests`"
-              class="text-decoration-none text-black fw-bold text-decoration cursor-pointer"
-            >
+            <router-link :to="`/orders/rescheduling-requests`"
+              class="text-decoration-none text-black fw-bold text-decoration cursor-pointer">
               {{ state.pending.rescheduleRequests || 0 }}
             </router-link>
           </p>
           <div class="card-body-1 row">
             <div class="col-6">
-              <router-link
-                to="/orders/pending-orders"
-                class="text-link-1 opacity-75"
-              >
+              <router-link to="/orders/pending-orders"
+                class="text-link-1  black--text opacity-75 text-decoration-none fw-bold text-decoration text-black cursor-pointer">
                 View Products
               </router-link>
             </div>
             <div class="col-6 text-end">
-              <OrderAnalytics
-                id="ao-pending"
-                title="Pending"
-                :data="this.pending"
-                :headers="['Order Id', 'Pending At', '	Amount']"
-                :keys="{
+              <OrderAnalytics id="ao-pending" title="Pending" :data="this.pending"
+                :headers="['Order Id', 'Pending At', '	Amount']" :keys="{
                   idKey: '_id',
                   firstKey: 'orderId',
                   secondKey: 'updatedAt',
                   thirdKey: 'orderAmount',
-                }"
-              />
+                }" />
             </div>
           </div>
         </div>
@@ -102,72 +83,55 @@
             <p class="card-header-text-1 text-orange-1 mb-2">
               In-progress Delivery
             </p>
-            <p
-              :class="`card-header-text-2 ${getGrowthColor(
-                state?.inProgress?.growth
-              )}`"
-            >
+            <p :class="`card-header-text-2 ${getGrowthColor(
+              state?.inProgress?.growth
+            )}`">
               {{ state.inProgress.growth }}%
             </p>
           </div>
           <p class="mt-2 d-flex justify-content-between my-1">
             <span class="card-header-text-1 text-black"> In-Progress </span>
-            <router-link
-              :to="`/orders/in-progress-orders`"
-              class="text-decoration-none text-black fw-bold text-decoration cursor-pointer"
-            >
+            <router-link :to="`/orders/in-progress-orders`"
+              class="text-decoration-none text-black fw-bold text-decoration cursor-pointer">
               {{ state.inProgress?.value || 0 }}
             </router-link>
           </p>
           <p class="mt-0 d-flex justify-content-between my-1">
             <span class="card-header-text-1 text-black"> Delay </span>
-            <router-link
-              :to="`/orders/in-progress-orders`"
-              class="text-decoration-none text-black fw-bold text-decoration cursor-pointer"
-            >
+            <router-link :to="`/orders/in-progress-orders`"
+              class="text-decoration-none text-black fw-bold text-decoration cursor-pointer">
               {{ state.inProgress.delay || 0 }}
             </router-link>
           </p>
           <p class="mt-0 d-flex justify-content-between my-1">
             <span class="card-header-text-1 text-black"> Collection </span>
-            <router-link
-              :to="`/orders/in-progress-orders`"
-              class="text-decoration-none text-black fw-bold text-decoration cursor-pointer"
-            >
+            <router-link :to="`/orders/in-progress-orders`"
+              class="text-decoration-none text-black fw-bold text-decoration cursor-pointer">
               {{ state.inProgress.collection || 0 }}
             </router-link>
           </p>
           <p class="mt-0 d-flex justify-content-between my-1">
             <span class="card-header-text-1 text-black"> Reschedule </span>
-            <router-link
-              :to="`/orders/in-progress-orders`"
-              class="text-decoration-none text-black fw-bold text-decoration cursor-pointer"
-            >
+            <router-link :to="`/orders/in-progress-orders`"
+              class="text-decoration-none text-black fw-bold text-decoration cursor-pointer">
               {{ state.inProgress.reschedule || 0 }}
             </router-link>
           </p>
           <div class="card-body-1 row">
             <div class="col-6">
-              <router-link
-                to="/orders/in-progress-orders"
-                class="text-link-1 opacity-75"
-              >
+              <router-link to="/orders/in-progress-orders"
+                class="text-link-1  black--text opacity-75 text-decoration-none fw-bold text-decoration text-black cursor-pointer">
                 View Products
               </router-link>
             </div>
             <div class="col-6 text-end">
-              <OrderAnalytics
-                id="ao-pending"
-                title="In Progress Delivery"
-                :data="this.inProgress"
-                :headers="['Order Id', 'In Progress At', '	Amount']"
-                :keys="{
+              <OrderAnalytics id="ao-pending" title="In Progress Delivery" :data="this.inProgress"
+                :headers="['Order Id', 'In Progress At', '	Amount']" :keys="{
                   idKey: '_id',
                   firstKey: 'orderId',
                   secondKey: 'updatedAt',
                   thirdKey: 'orderAmount',
-                }"
-              />
+                }" />
             </div>
           </div>
         </div>
@@ -176,72 +140,55 @@
         <div class="card rounded-4 p-3">
           <div class="d-flex justify-content-between align-items-center">
             <p class="card-header-text-1 text-green-1 mb-2">Delivered</p>
-            <p
-              :class="`card-header-text-2 ${getGrowthColor(
-                state?.delivered?.growth
-              )}`"
-            >
+            <p :class="`card-header-text-2 ${getGrowthColor(
+              state?.delivered?.growth
+            )}`">
               {{ state.delivered.growth }}%
             </p>
           </div>
           <p class="mt-2 d-flex justify-content-between my-1">
             <span class="card-header-text-1 text-black"> On Time </span>
-            <router-link
-              :to="`/orders/delivered-orders`"
-              class="text-decoration-none text-black fw-bold text-decoration cursor-pointer"
-            >
+            <router-link :to="`/orders/delivered-orders`"
+              class="text-decoration-none text-black fw-bold text-decoration cursor-pointer">
               {{ state.delivered.onTime || 0 }}
             </router-link>
           </p>
           <p class="mt-0 d-flex justify-content-between my-1">
             <span class="card-header-text-1 text-black"> Delay </span>
-            <router-link
-              :to="`/orders/delivered-orders`"
-              class="text-decoration-none text-black fw-bold text-decoration cursor-pointer"
-            >
+            <router-link :to="`/orders/delivered-orders`"
+              class="text-decoration-none text-black fw-bold text-decoration cursor-pointer">
               {{ state.delivered.delay || 0 }}
             </router-link>
           </p>
           <p class="mt-0 d-flex justify-content-between my-1">
             <span class="card-header-text-1 text-black"> Collection </span>
-            <router-link
-              :to="`/orders/delivered-orders`"
-              class="text-decoration-none text-black fw-bold text-decoration cursor-pointer"
-            >
+            <router-link :to="`/orders/delivered-orders`"
+              class="text-decoration-none text-black fw-bold text-decoration cursor-pointer">
               {{ state.delivered.collection || 0 }}
             </router-link>
           </p>
           <p class="mt-0 d-flex justify-content-between my-1">
             <span class="card-header-text-1 text-black"> Reschedule </span>
-            <router-link
-              :to="`/orders/delivered-orders`"
-              class="text-decoration-none text-black fw-bold text-decoration cursor-pointer"
-            >
+            <router-link :to="`/orders/delivered-orders`"
+              class="text-decoration-none text-black fw-bold text-decoration cursor-pointer">
               {{ state.delivered.reschedule || 0 }}
             </router-link>
           </p>
           <div class="card-body-1 row">
             <div class="col-6">
-              <router-link
-                to="/orders/delivered-orders"
-                class="text-link-1 opacity-75"
-              >
+              <router-link to="/orders/delivered-orders"
+                class="text-link-1  black--text opacity-75 text-decoration-none fw-bold text-decoration text-black cursor-pointer">
                 View Products
               </router-link>
             </div>
             <div class="col-6 text-end">
-              <OrderAnalytics
-                id="ao-pending"
-                title="Delivered"
-                :data="delivered"
-                :headers="['Order Id', 'Delivered At', 'Amount']"
-                :keys="{
+              <OrderAnalytics id="ao-pending" title="Delivered" :data="delivered"
+                :headers="['Order Id', 'Delivered At', 'Amount']" :keys="{
                   idKey: '_id',
                   firstKey: 'orderId',
                   secondKey: 'deliveredAt',
                   thirdKey: 'receivedAmount',
-                }"
-              />
+                }" />
             </div>
           </div>
         </div>
@@ -250,92 +197,67 @@
         <div class="card rounded-4 p-3">
           <div class="d-flex justify-content-between align-items-center">
             <p class="card-header-text-1 text-red-1 mb-2">Cancelled Delivery</p>
-            <p
-              :class="`card-header-text-2 ${getGrowthColor(
-                state?.cancle?.growth
-              )}`"
-            >
+            <p :class="`card-header-text-2 ${getGrowthColor(
+              state?.cancle?.growth
+            )}`">
               {{ state.cancle.growth }}%
             </p>
           </div>
           <p class="mt-2 d-flex justify-content-between my-1">
             <span class="card-header-text-1 text-black"> By Client </span>
-            <router-link
-              :to="`/orders/cancelled-orders`"
-              class="text-decoration-none text-black fw-bold text-decoration cursor-pointer"
-            >
+            <router-link :to="`/orders/cancelled-orders`"
+              class="text-decoration-none text-black fw-bold text-decoration cursor-pointer">
               {{ state.cancle.client || 0 }}
             </router-link>
           </p>
           <p class="mt-0 d-flex justify-content-between my-1">
             <span class="card-header-text-1 text-black"> By Driver </span>
-            <router-link
-              :to="`/orders/cancelled-orders`"
-              class="text-decoration-none text-black fw-bold text-decoration cursor-pointer"
-            >
+            <router-link :to="`/orders/cancelled-orders`"
+              class="text-decoration-none text-black fw-bold text-decoration cursor-pointer">
               {{ state.cancle.driver || 0 }}
             </router-link>
           </p>
           <p class="mt-0 d-flex justify-content-between my-1">
             <span class="card-header-text-1 text-black"> By Dispatcher </span>
-            <router-link
-              :to="`/orders/cancelled-orders`"
-              class="text-decoration-none fw-bold text-black text-decoration cursor-pointer"
-            >
+            <router-link :to="`/orders/cancelled-orders`"
+              class="text-decoration-none fw-bold text-black text-decoration cursor-pointer">
               {{ state.cancle.dispatcher || 0 }}
             </router-link>
           </p>
           <p class="mt-0 d-flex justify-content-between my-1">
             <span class="card-header-text-1 text-black"> By System </span>
-            <router-link
-              :to="`/orders/cancelled-orders`"
-              class="text-decoration-none fw-bold text-black text-decoration cursor-pointer"
-            >
+            <router-link :to="`/orders/cancelled-orders`"
+              class="text-decoration-none fw-bold text-black text-decoration cursor-pointer">
               {{ state.cancle.system || 0 }}
             </router-link>
           </p>
           <div class="card-body-1 row">
             <div class="col-6">
-              <router-link
-                to="/orders/cancelled-orders"
-                class="text-link-1 opacity-75"
-              >
+              <router-link to="/orders/cancelled-orders"
+                class="text-link-1  black--text opacity-75 text-decoration-none fw-bold text-decoration text-black cursor-pointer">
                 View Products
               </router-link>
             </div>
             <div class="col-6 text-end">
-              <OrderAnalytics
-                id="ao-pending"
-                title="Cancelled"
-                :data="this.cancelled"
-                :headers="['Order Id', 'Cancelled At', 'Amount']"
-                :keys="{
+              <OrderAnalytics id="ao-pending" title="Cancelled" :data="this.cancelled"
+                :headers="['Order Id', 'Cancelled At', 'Amount']" :keys="{
                   idKey: '_id',
                   firstKey: 'orderId',
                   secondKey: 'updatedAt',
                   thirdKey: 'orderAmount',
-                }"
-              />
+                }" />
             </div>
           </div>
         </div>
       </div>
       <div class="col-2 mb-3">
-        <Timeline
-          title="Order Quantity"
-          :items="state.orderQuantity?.timeline || []"
-        >
+        <Timeline title="Order Quantity" :items="state.orderQuantity?.timeline || []">
           <template #trigger="{ openDrawer }">
-            <div
-              @click="openDrawer"
-              class="card rounded-4 p-3 cursor-pointer ao-analytics-opener"
-              data-id="#oq-timeline"
-            >
+            <div @click="openDrawer" class="card rounded-4 p-3 cursor-pointer ao-analytics-opener"
+              data-id="#oq-timeline">
               <div class="card-body-1 row align-items-center">
                 <div class="col-7 pe-0">
-                  <p
-                    class="card-header-text-1 fw-medium text-dark text-decoration-underline"
-                  >
+                  <p class="card-header-text-1 fw-medium text-dark text-decoration-underline">
                     Order Quantity
                   </p>
                 </div>
@@ -350,21 +272,13 @@
         </Timeline>
       </div>
       <div class="col-2 mb-3">
-        <Timeline
-          title="Order Amount"
-          :items="state.orderAmount?.timeline || []"
-        >
+        <Timeline title="Order Amount" :items="state.orderAmount?.timeline || []">
           <template #trigger="{ openDrawer }">
-            <div
-              @click="openDrawer"
-              class="card rounded-4 p-3 cursor-pointer ao-analytics-opener"
-              data-id="#oq-timeline"
-            >
+            <div @click="openDrawer" class="card rounded-4 p-3 cursor-pointer ao-analytics-opener"
+              data-id="#oq-timeline">
               <div class="card-body-1 row align-items-center">
                 <div class="col-7 pe-0">
-                  <p
-                    class="card-header-text-1 fw-medium text-dark text-decoration-underline"
-                  >
+                  <p class="card-header-text-1 fw-medium text-dark text-decoration-underline">
                     Order Amount
                   </p>
                 </div>
@@ -379,21 +293,13 @@
         </Timeline>
       </div>
       <div class="col-2 mb-3">
-        <Timeline
-          title="Received Amount"
-          :items="state.receivedAmount?.timeline || []"
-        >
+        <Timeline title="Received Amount" :items="state.receivedAmount?.timeline || []">
           <template #trigger="{ openDrawer }">
-            <div
-              @click="openDrawer"
-              class="card rounded-4 p-3 cursor-pointer ao-analytics-opener"
-              data-id="#oq-timeline"
-            >
+            <div @click="openDrawer" class="card rounded-4 p-3 cursor-pointer ao-analytics-opener"
+              data-id="#oq-timeline">
               <div class="card-body-1 row align-items-center">
                 <div class="col-7 pe-0">
-                  <p
-                    class="card-header-text-1 fw-medium text-dark text-decoration-underline"
-                  >
+                  <p class="card-header-text-1 fw-medium text-dark text-decoration-underline">
                     Received Amount
                   </p>
                 </div>
@@ -408,21 +314,13 @@
         </Timeline>
       </div>
       <div class="col-2 mb-3">
-        <Timeline
-          title="Collection Amount"
-          :items="state.collectionAmount?.timeline || []"
-        >
+        <Timeline title="Collection Amount" :items="state.collectionAmount?.timeline || []">
           <template #trigger="{ openDrawer }">
-            <div
-              @click="openDrawer"
-              class="card rounded-4 p-3 cursor-pointer ao-analytics-opener"
-              data-id="#oq-timeline"
-            >
+            <div @click="openDrawer" class="card rounded-4 p-3 cursor-pointer ao-analytics-opener"
+              data-id="#oq-timeline">
               <div class="card-body-1 row align-items-center">
                 <div class="col-7 pe-0">
-                  <p
-                    class="card-header-text-1 fw-medium text-dark text-decoration-underline"
-                  >
+                  <p class="card-header-text-1 fw-medium text-dark text-decoration-underline">
                     Collection Amount
                   </p>
                 </div>
@@ -437,21 +335,13 @@
         </Timeline>
       </div>
       <div class="col-2 mb-3">
-        <Timeline
-          title="Rescheduled"
-          :items="state.rollOverAmount?.timeline || []"
-        >
+        <Timeline title="Rescheduled" :items="state.rollOverAmount?.timeline || []">
           <template #trigger="{ openDrawer }">
-            <div
-              @click="openDrawer"
-              class="card rounded-4 p-3 cursor-pointer ao-analytics-opener"
-              data-id="#oq-timeline"
-            >
+            <div @click="openDrawer" class="card rounded-4 p-3 cursor-pointer ao-analytics-opener"
+              data-id="#oq-timeline">
               <div class="card-body-1 row align-items-center">
                 <div class="col-7 pe-0">
-                  <p
-                    class="card-header-text-1 fw-medium text-dark text-decoration-underline"
-                  >
+                  <p class="card-header-text-1 fw-medium text-dark text-decoration-underline">
                     Rescheduled Amount
                   </p>
                 </div>
@@ -468,16 +358,11 @@
       <div class="col-2 mb-3">
         <AllComplaints title="Notes" :items="state.complaints?.timeline || []">
           <template #trigger="{ openDrawer }">
-            <div
-              @click="openDrawer"
-              class="card rounded-4 p-3 cursor-pointer ao-analytics-opener"
-              data-id="#oq-timeline"
-            >
+            <div @click="openDrawer" class="card rounded-4 p-3 cursor-pointer ao-analytics-opener"
+              data-id="#oq-timeline">
               <div class="card-body-1 row align-items-center">
                 <div class="col-7 pe-0">
-                  <p
-                    class="card-header-text-1 fw-medium text-dark text-decoration-underline"
-                  >
+                  <p class="card-header-text-1 fw-medium text-dark text-decoration-underline">
                     Notes
                   </p>
                 </div>
@@ -495,80 +380,48 @@
         <div class="card rounded-4 p-3 h-100">
           <div class="cc-header-1 row align-items-center">
             <div class="cc-header-1-col col-9">
-              <v-text-field
-                type="text"
-                prefix="🔍"
-                placeholder="Search..."
-                id="to-search"
-                outlined
-                hide-details
-                dense
-                class="rounded-lg"
-                v-model="search"
-              />
+              <v-text-field type="text" prefix="🔍" placeholder="Search..." id="to-search" outlined hide-details dense
+                class="rounded-lg" v-model="search" />
             </div>
             <div class="cc-header-1-col col-3">
               <all-order-status-selector @update="afterSelectOrderStatus" />
             </div>
           </div>
           <div class="table-responsive">
-            <v-data-table
-              :custom-sort="customSort"
-              :headers="headers"
-              ref="dataTable"
-              multi-sort
-              :page.sync="page"
-              hide-default-footer
-              :items="list"
-              :sort-by.sync="sortBy"
-              :sort-desc.sync="sortDesc"
-              :items-per-page="10"
-              :mobile-breakpoint="0"
-              class="elevation-0"
-              single-expand
-              show-expand
-              :search="search"
-              :loading="loading"
-              item-key="_id"
-              @page-count="pageCount = $event"
-            >
+            <v-data-table :custom-sort="customSort" :headers="headers" ref="dataTable" multi-sort :page.sync="page"
+              hide-default-footer :items="list" :sort-by.sync="sortBy" :sort-desc.sync="sortDesc" :items-per-page="10"
+              :mobile-breakpoint="0" class="elevation-0" single-expand show-expand :search="search" :loading="loading"
+              item-key="_id" @page-count="pageCount = $event">
               <template #[`item.status`]="{ item }" class="">
-                <span
-                  :class="{
-                    'badge badge-red-1': item.status.includes('CANCELLED'),
-                    'badge badge-yellow-1': item.status.includes('PROGRESS'),
-                    'badge badge-green-1': item.status.includes('DELIVERED'),
-                    'badge badge-purple-1':
-                      item.status.includes('RESCHEDULE_REQUEST'),
-                    'badge badge-blue-1': item.status.includes('PENDING'),
-                    'badge badge-cyan-1': item.status.includes('RESCHEDULED'),
-                  }"
-                >
+                <span :class="{
+                  'badge badge-red-1': item.status.includes('CANCELLED'),
+                  'badge badge-yellow-1': item.status.includes('PROGRESS'),
+                  'badge badge-green-1': item.status.includes('DELIVERED'),
+                  'badge badge-purple-1':
+                    item.status.includes('RESCHEDULE_REQUEST'),
+                  'badge badge-blue-1': item.status.includes('PENDING'),
+                  'badge badge-cyan-1': item.status.includes('RESCHEDULED'),
+                }">
                   {{ item.status.replaceAll("_", " ") }}
                 </span>
               </template>
               <template #[`item.ETADelay`]="{ item }">
-                <span
-                  v-if="
-                    item.ETADelay &&
-                    (item.status.includes('DELIVERED') ||
-                      item.status.includes('PROGRESS'))
-                  "
-                >
+                <span v-if="
+                  item.ETADelay &&
+                  (item.status.includes('DELIVERED') ||
+                    item.status.includes('PROGRESS'))
+                ">
                   {{
                     item.ETADelay > 0
                       ? `${calculateLateTime(item.ETADelay)}`
                       : "On time"
                   }}
                 </span>
-                <span
-                  v-else-if="
-                    item.status.includes('PENDING') ||
-                    item.status === 'RESCHEDULED'
-                  "
-                >
-                  {{ formatDelay(item) }}</span
-                >
+                <span v-else-if="
+                  item.status.includes('PENDING') ||
+                  item.status === 'RESCHEDULED'
+                ">
+                  {{ formatDelay(item) }}</span>
                 <span v-else>-</span>
               </template>
               <template #[`item.expectedDeliveryTime`]="{ item }">
@@ -579,7 +432,7 @@
               </template>
               <template #[`item.product`]="{ item }">
                 <div>
-                  {{ item.product?.map((p) => p.name).join(", ") }}
+                  {{item.product?.map((p) => p.name).join(", ")}}
                   <br />
                   {{ formatWeight(item.orderQuantity) }}
                 </div>
@@ -599,37 +452,20 @@
               </template>
               <template #[`item.orderId`]="{ item }">
                 <div class="d-flex align-center justify-center pa-1">
-                  <nuxt-link
-                    :to="`/orders/details/${item._id}`"
-                    class="order-id-text-1 text-decoration-none d-block"
-                    >{{ item.orderId }}</nuxt-link
-                  >
-                  <blocked-history
-                    v-if="item.driver && item.driver?.blocked"
-                    :items="item.driver.blockHistory"
-                  />
-                  <complaint
-                    v-if="item.hasComplaint"
-                    showingStyle="icon"
-                    :defaultQuery="`?order=${item._id}`"
-                  />
+                  <nuxt-link :to="`/orders/details/${item._id}`" class="order-id-text-1 text-decoration-none d-block">{{
+                    item.orderId }}</nuxt-link>
+                  <blocked-history v-if="item.driver && item.driver?.blocked" :items="item.driver.blockHistory" />
+                  <complaint v-if="item.hasComplaint" showingStyle="icon" :defaultQuery="`?order=${item._id}`" />
                 </div>
               </template>
               <template #[`item.customer`]="{ item }">
                 <div>
-                  <nuxt-link
-                    :to="`/clients/details/${item?.client?._id}`"
-                    class="text-black fw-medium text-decoration-underline mb-1 d-block text-center opacity-75"
-                    >{{ item?.client?.fullName }}</nuxt-link
-                  >
+                  <nuxt-link :to="`/clients/details/${item?.client?._id}`"
+                    class="text-black fw-medium text-decoration-underline mb-1 d-block text-center opacity-75">{{
+                      item?.client?.fullName }}</nuxt-link>
                   <v-tooltip top>
                     <template v-slot:activator="{ on, attrs }">
-                      <span
-                        class="d-inline-block text-truncate"
-                        style="max-width: 100px"
-                        v-bind="attrs"
-                        v-on="on"
-                      >
+                      <span class="d-inline-block text-truncate" style="max-width: 100px" v-bind="attrs" v-on="on">
                         {{ item?.client?.address }}
                       </span>
                     </template>
@@ -639,9 +475,7 @@
               </template>
               <template #expanded-item="{ headers, item }">
                 <td :colspan="headers.length">
-                  <div
-                    class="px-10 py-2 expanded-content d-flex justify-start align-start flex-column"
-                  >
+                  <div class="px-10 py-2 expanded-content d-flex justify-start align-start flex-column">
                     <!-- created By Column Content -->
                     <div class="mb-2">
                       <div class="d-flex align-center ga-8">
@@ -656,28 +490,13 @@
                       <span class="font-weight-medium"> Actions: </span>
                       <div class="d-flex align-center">
                         <div style="width: 26px; height: 20px">
-                          <chat-with-person
-                            v-if="item.driver"
-                            :orderId="item._id"
-                            :name="
-                              item.driver.fullName + ' ' + item.driver.lastName
-                            "
-                            class="ml-2"
-                          />
+                          <chat-with-person v-if="item.driver" :orderId="item._id" :name="item.driver.fullName + ' ' + item.driver.lastName
+                            " class="ml-2" />
                         </div>
-                        <nuxt-link
-                          :to="'/orders/details/' + item._id"
-                          class="list-action-1 mx-1"
-                          title="View"
-                        >
+                        <nuxt-link :to="'/orders/details/' + item._id" class="list-action-1 mx-1" title="View">
                           <i class="fas fa-eye"></i>
                         </nuxt-link>
-                        <delete-order
-                          :id="item._id"
-                          :reloadRequired="false"
-                          @update="getData"
-                          class="ml-2"
-                        />
+                        <delete-order :id="item._id" :reloadRequired="false" @update="getData" class="ml-2" />
                       </div>
                     </div>
                   </div>
@@ -686,16 +505,8 @@
             </v-data-table>
           </div>
           <div class="d-flex align-center justify-end">
-            <v-pagination
-              v-model="page"
-              class="elevation-0"
-              color="primary"
-              circle
-              total-visible="5"
-              prev-icon="mdi-menu-left"
-              next-icon="mdi-menu-right"
-              :length="pageCount"
-            ></v-pagination>
+            <v-pagination v-model="page" class="elevation-0" color="primary" circle total-visible="5"
+              prev-icon="mdi-menu-left" next-icon="mdi-menu-right" :length="pageCount"></v-pagination>
           </div>
         </div>
       </div>
@@ -1059,11 +870,11 @@ export default {
               .filter((order) => {
                 const conditionDate =
                   order.status === "RESCHEDULED" ||
-                  order.status === "RESCHEDULE_REQUEST"
+                    order.status === "RESCHEDULE_REQUEST"
                     ? new Date(order.deliveryDate)
                     : order.status.includes("DELIVERED")
-                    ? new Date(order.deliveredAt)
-                    : new Date(order.createdAt);
+                      ? new Date(order.deliveredAt)
+                      : new Date(order.createdAt);
                 return (
                   conditionDate >= originalStart && conditionDate <= originalEnd
                 );
@@ -1075,7 +886,7 @@ export default {
             const previousStart = new Date(originalStart);
             const daysDiff = Math.ceil(
               (originalEnd.getTime() - originalStart.getTime()) /
-                (1000 * 60 * 60 * 24)
+              (1000 * 60 * 60 * 24)
             );
             previousStart.setDate(originalStart.getDate() - daysDiff);
 
@@ -1088,11 +899,11 @@ export default {
             const previousPeriodOrders = this.allList.filter((order) => {
               const conditionDate =
                 order.status === "RESCHEDULED" ||
-                order.status === "RESCHEDULE_REQUEST"
+                  order.status === "RESCHEDULE_REQUEST"
                   ? new Date(order.deliveryDate)
                   : order.status.includes("DELIVERED")
-                  ? new Date(order.deliveredAt)
-                  : new Date(order.createdAt);
+                    ? new Date(order.deliveredAt)
+                    : new Date(order.createdAt);
               return (
                 conditionDate >= previousStart && conditionDate <= previousEnd
               );
@@ -1315,11 +1126,9 @@ export default {
                     )}`,
                     details: dateWiseOrder.orders.map((order) => {
                       return {
-                        first: `#${order.orderId} - ${
-                          order.client.fullName
-                        } - at ${moment(order.createdAt).format("hh:mma")} by ${
-                          order.driver.fullName
-                        } ${order.driver.lastName}`,
+                        first: `#${order.orderId} - ${order.client.fullName
+                          } - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName
+                          } ${order.driver.lastName}`,
                         second: `$${order.orderAmount}`,
                       };
                     }),
@@ -1357,30 +1166,27 @@ export default {
                         }
                       }
                       return {
-                        first: `#${order.orderId} - ${
-                          order.client.fullName
-                        } - at ${moment(order.createdAt).format("hh:mma")} by ${
-                          order.driver.fullName
-                        } ${order.driver.lastName}`,
-                        second: `$${
-                          order.receivedAmount > order.orderAmount
-                            ? order.orderAmount
-                            : order.receivedAmount || 0
-                        }`,
+                        first: `#${order.orderId} - ${order.client.fullName
+                          } - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName
+                          } ${order.driver.lastName}`,
+                        second: `$${order.receivedAmount > order.orderAmount
+                          ? order.orderAmount
+                          : order.receivedAmount || 0
+                          }`,
                         ...(message1 &&
                           extraOrPendingAmount1 && {
-                            third: `${message1} on ${moment(
-                              order.updatedAt
-                            ).format("hh:mma")}`,
-                            fourth: `$${extraOrPendingAmount1}`,
-                          }),
+                          third: `${message1} on ${moment(
+                            order.updatedAt
+                          ).format("hh:mma")}`,
+                          fourth: `$${extraOrPendingAmount1}`,
+                        }),
                         ...(message2 &&
                           extraOrPendingAmount2 && {
-                            fifth: `${message2} on ${moment(
-                              order.updatedAt
-                            ).format("hh:mma")}`,
-                            sixth: `$${extraOrPendingAmount2}`,
-                          }),
+                          fifth: `${message2} on ${moment(
+                            order.updatedAt
+                          ).format("hh:mma")}`,
+                          sixth: `$${extraOrPendingAmount2}`,
+                        }),
                       };
                     }),
                   };
@@ -1401,11 +1207,10 @@ export default {
                       )}`,
                       details: dateWiseOrder.orders.map((order) => {
                         return {
-                          first: `#${order.orderId} - ${
-                            order.client.fullName
-                          } - at ${moment(order.createdAt).format(
-                            "hh:mma"
-                          )} by ${order.driver.fullName}`,
+                          first: `#${order.orderId} - ${order.client.fullName
+                            } - at ${moment(order.createdAt).format(
+                              "hh:mma"
+                            )} by ${order.driver.fullName}`,
                           second: `$${order.unpaidCollection}`,
                         };
                       }),

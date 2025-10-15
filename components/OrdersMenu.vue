@@ -30,7 +30,7 @@
       <nuxt-link to="/orders/cancelled-orders" :class="{ active: $route.path === '/orders/cancelled-orders' }"
         class="sidebar-sublink white--text">Cancelled</nuxt-link>
       <nuxt-link to="/orders/rescheduling-requests" :class="{ active: $route.path === '/orders/rescheduling-requests' }"
-        class="sidebar-sublink white--text">Rescheduling Requests</nuxt-link>
+        class="sidebar-sublink white--text">Reschedule</nuxt-link>
     </div>
   </div>
 </template>
