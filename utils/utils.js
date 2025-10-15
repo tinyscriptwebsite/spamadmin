@@ -202,7 +202,11 @@ export const sumByKey = (key, list) =>
   list?.reduce((total, order) => total + (order[key] || 0), 0);
 
 export const growthColor = (growth) => {
-  return String(growth)?.startsWith("-") ? "text-red-1" : "text-green-1";
+  return String(growth)?.startsWith("-")
+    ? "text-red-1"
+    : growth == 0
+    ? "text-black-1"
+    : "text-green-1";
 };
 
 export const calculatePackageDistribution = (totalWeightInGrams = 0, from) => {
