@@ -1362,7 +1362,11 @@ export default {
                         } - at ${moment(order.createdAt).format("hh:mma")} by ${
                           order.driver.fullName
                         } ${order.driver.lastName}`,
-                        second: `$${order.receivedAmount || 0}`,
+                        second: `$${
+                          order.receivedAmount > order.orderAmount
+                            ? order.orderAmount
+                            : order.receivedAmount || 0
+                        }`,
                         ...(message1 &&
                           extraOrPendingAmount1 && {
                             third: `${message1} on ${moment(
