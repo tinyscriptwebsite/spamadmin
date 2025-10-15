@@ -1,17 +1,23 @@
 <template>
   <div>
-    <a
-      v-if="!useSingleDrawer"
+    <v-btn
+      :loading="loading"
+      style="border: 1px solid black !important;"
+      color="transparent"
+      class="border-black border black--text rounded-lg me-1 py-5"
+      depressed
       @click="drawer = true"
-      class="me-1 d-inline-block"
       title="Chat with Driver"
-      ><img
+    >
+      <img
         src="/images/chat-icon.svg"
         alt="complaint"
-        width="24"
-        height="24"
-        class="mw-100 h-auto"
-    /></a>
+        width="20"
+        height="19"
+        class="mw-100 h-auto me-1"
+      />
+      <span class="font-weight-medium"> Chat</span>
+    </v-btn>
     <v-navigation-drawer
       :hide-overlay="false"
       v-model="drawer"
@@ -92,6 +98,7 @@
         />
       </div>
     </v-navigation-drawer>
+    <div v-if="drawer" @click="drawer = false" class="backdrop"></div>
   </div>
 </template>
 

@@ -2,19 +2,23 @@
   <div>
     <!-- Custom button slot or default button -->
     <slot name="trigger" :open="open" :orderData="orderData">
-      <a
-        @click="open"
+      <v-btn
         v-if="
           showDefaultButton &&
           orderData &&
           (!orderData?.status?.includes('CANCELLED') ||
             !orderData?.status?.includes('DELIVERED'))
         "
-        class="btn-blue-1 d-inline-block me-1 white--text !w-fit"
+        style="border: 1px solid black !important"
+        color="transparent"
+        class="black--text transparent border-black border rounded-lg font-weight-bold me-1 !w-fit py-5"
+        depressed
+        @click="open"
+        title="Reschedule Order"
       >
-        <i class="fas fa-rotate me-1"></i>
-        Reschedule</a
-      >
+        <v-icon left>mdi-rotate-right</v-icon>
+        <span class="font-weight-medium"> Reschedule</span>
+      </v-btn>
     </slot>
     <v-dialog v-model="dialog" max-width="500">
       <v-card>

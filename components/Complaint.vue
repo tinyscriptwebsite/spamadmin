@@ -1,60 +1,66 @@
 <template>
   <div>
-    <a
+    <v-btn
       v-if="showingStyle === 'showWithText'"
+      class="black--text border-black border me-1 rounded-lg d-inline-flex align-items-center font-weight-bold py-5"
+      color="transparent"
+      depressed
       @click="drawer = true"
-      class="btn-orange-1 me-1 d-inline-flex align-items-center justify-content-center p-2 white--text"
-      ><img
-        src="/images/complaint-icon-3.svg"
-        alt="complaint"
-        width="24"
-        height="24"
-        class="mw-100 h-auto me-1"
-      />
-      All Notes</a
-    >
-    <a
-      v-if="showingStyle === 'normal'"
-      class="btn-orange-1 me-1 d-inline-block p-2 position-relative"
-      title="Notes"
-      @click="drawer = true"
-      ><img
-        src="/images/complaint-icon-3.svg"
-        alt="complaint"
-        width="24"
-        height="24"
-        class="mw-100 h-auto"
-      />
-      <div
-        v-if="items.length"
-        style="
-          width: 1.5rem;
-          height: 1.5rem;
-          display: grid;
-          place-items: center;
-          margin-top: -8px;
-          margin-left: 18px;
-        "
-        class="bg-white shadow rounded-circle position-absolute top-0"
-      >
-        <p>
-          {{ items.length }}
-        </p>
-      </div>
-    </a>
-    <a
-      v-if="showingStyle === 'icon'"
-      class="order-id-text-1 text-decoration-none d-inline-flex mt-1"
-      title="View Notes"
-      @click="drawer = true"
+      title="All Notes"
     >
       <img
-        src="/images/complaint-icon-2.svg"
-        width="20"
-        height="20"
+        src="/images/note-icon.svg"
         alt="complaint"
+        width="24"
+        height="24"
+        class="me-2"
       />
-    </a>
+      <span class="font-weight-medium"> All Notes</span>
+    </v-btn>
+
+    <v-btn
+      v-if="showingStyle === 'normal'"
+      class="black--text me-1 border-black border d-inline-flex rounded-lg py-5 align-items-center justify-content-center position-relative font-weight-bold"
+      style="border: 1px solid black !important;"
+      depressed
+      color="transparent"
+      @click="drawer = true"
+      title="Notes"
+    >
+      <img
+        src="/images/note-icon.svg"
+        alt="complaint"
+        width="24"
+        height="24"
+        class="me-2"
+      />
+      <span class="font-weight-medium"> Notes</span>
+      <div
+        v-if="items.length"
+        class="bg-white shadow rounded-circle text-black d-flex align-items-center justify-content-center position-absolute"
+        style="
+          top: -1.3rem;
+          right: -1.3rem;
+          width: 22px;
+          height: 22px;
+          font-size: 0.8rem;
+        "
+      >
+        <p class="mb-0">{{ items.length }}</p>
+      </div>
+    </v-btn>
+
+    <v-btn
+      v-if="showingStyle === 'icon'"
+      icon
+      color="transparent"
+      style="border: 1px solid black !important;"
+      class="me-1 border-black border rounded-lg py-5"
+      @click="drawer = true"
+      title="View Notes"
+    >
+      <img src="/images/note-icon.svg" width="20" height="20" alt="complaint" />
+    </v-btn>
     <v-navigation-drawer
       :hide-overlay="false"
       v-model="drawer"
@@ -181,6 +187,7 @@
 
 <script>
 import { formatTime } from "~/utils/utils";
+import { mdiCommentQuestionOutline } from "@mdi/js";
 
 export default {
   props: {
@@ -199,6 +206,7 @@ export default {
   },
   data() {
     return {
+      mdiCommentQuestionOutline,
       drawer: false,
       activeTab: 0,
       formatTime,

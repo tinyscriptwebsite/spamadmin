@@ -311,6 +311,7 @@ import {
   mdiCrosshairsGps,
   mdiPlay,
   mdiStop,
+  mdiChat,
 } from "@mdi/js";
 import {
   createDriverMarkerElement,
@@ -1534,14 +1535,14 @@ export default {
         await new Promise((resolve) => setTimeout(resolve, 10));
       }
     },
-    checkAndFitOpenPopupsIfOutOfView() {
-      const openMarkers = [];
+    checkAndPanOpenPopupsIntoView() {
       const mapCanvas = this.map.getCanvas();
       const mapWidth = mapCanvas.clientWidth;
       const mapHeight = mapCanvas.clientHeight;
-      const popupMargin = 200;
+      const popupMargin = 300;
 
-      let anyOutOfView = false;
+      let dx = 0;
+      let dy = 0;
 
       for (const markerInfo of this.markers.values()) {
         const popup = markerInfo.infoWindow;
@@ -1554,29 +1555,34 @@ export default {
             !isNaN(lng)
           ) {
             const pixelPos = this.map.project([lng, lat]);
-            openMarkers.push([lng, lat]); // ✅ always collect
 
-            // check visibility
-            const outOfView =
-              pixelPos.x < popupMargin ||
-              pixelPos.x > mapWidth - popupMargin ||
-              pixelPos.y < popupMargin ||
-              pixelPos.y > mapHeight - popupMargin;
-
-            if (outOfView) anyOutOfView = true;
+            // Check how far out of view it is
+            if (pixelPos.x < popupMargin) dx += popupMargin - pixelPos.x;
+            if (pixelPos.x > mapWidth - popupMargin)
+              dx -= pixelPos.x - (mapWidth - popupMargin);
+            if (pixelPos.y < popupMargin) dy += popupMargin - pixelPos.y;
+            if (pixelPos.y > mapHeight - popupMargin)
+              dy -= pixelPos.y - (mapHeight - popupMargin);
           }
         }
       }
 
-      if (!anyOutOfView || openMarkers.length === 0) return;
+      // if we need to move at all
+      if (dx !== 0 || dy !== 0) {
+        // Convert pixel delta to lng/lat delta
+        const currentCenter = this.map.getCenter();
+        const centerPoint = this.map.project(currentCenter);
+        const newCenterPoint = {
+          x: centerPoint.x - dx, // full delta
+          y: centerPoint.y - dy,
+        };
+        const newCenter = this.map.unproject(newCenterPoint);
 
-      const bounds = new mapboxgl.LngLatBounds();
-      openMarkers.forEach((coord) => bounds.extend(coord));
-
-      this.map.fitBounds(bounds, {
-        padding: { top: 350, bottom: 50, left: 200, right: 200 },
-        duration: 500,
-      });
+        this.map.easeTo({
+          center: newCenter,
+          duration: 200,
+        });
+      }
     },
     // 🚀 NEW: Process a batch of drivers
     async processDriverBatch(driverBatch) {
@@ -1657,6 +1663,14 @@ export default {
           if (wasOpen && !markerInfo.infoWindow.isOpen()) {
             markerInfo.infoWindow.addTo(this.map);
           }
+
+          // if (
+          //   !this.lastPopupFitUpdate ||
+          //   Date.now() - this.lastPopupFitUpdate > 3000
+          // ) {
+          //   this.lastPopupFitUpdate = Date.now();
+          //   this.checkAndPanOpenPopupsIntoView();
+          // }
 
           // Update markerInfo data
           markerInfo.isOnline = item.driver.isOnline;

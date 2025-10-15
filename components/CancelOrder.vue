@@ -2,18 +2,23 @@
   <v-dialog v-model="dialog" max-width="450">
     <template v-slot:activator="{ on, attrs }">
       <v-btn
-        large
         v-bind="attrs"
         v-on="on"
-        class="red rounded-lg my-1 white--text"
+        style="border: 1px solid black !important"
+        color="transparent"
+        class="border-black transparent border rounded-lg black--text py-5"
         depressed
-        >Cancel Order</v-btn
       >
+        <v-icon size="18" class="me-1">mdi-close</v-icon>
+        <span class="font-weight-medium">Cancle Order</span>
+      </v-btn>
     </template>
     <v-card class="pa-4">
       <div class="modal-content">
         <div class="modal-header">
-          <h5 class="modal-title fw-semibold" id="modalTitleId">Cancel Reason</h5>
+          <h5 class="modal-title fw-semibold" id="modalTitleId">
+            Cancel Reason
+          </h5>
         </div>
         <v-divider />
         <div class="modal-body my-2">

@@ -2,14 +2,16 @@
   <v-dialog v-model="dialog" fullscreen>
     <template v-slot:activator="{ on, attrs }">
       <v-btn
-        outlined
-        large
         depressed
         v-bind="attrs"
         v-on="on"
-        class="btn-blue-bordered-1 d-inline-block co-slider-opener mx-1"
-        >Edit Order</v-btn
+        style="border: 1px solid black !important"
+        color="transparent"
+        class="border-black transparent border black--text rounded-lg ml-1 py-5"
       >
+        <v-icon size="18" class="me-1">mdi-pencil</v-icon>
+        <span class="font-weight-medium"> Edit Order</span>
+      </v-btn>
     </template>
     <v-card class="pa-10" rounded="xl" v-if="dialog">
       <div class="pa-10">
@@ -679,7 +681,7 @@ export default {
           package: matchingPackages, // always an array
         };
       });
-      this.findUnpaidCollection()
+      this.findUnpaidCollection();
       // If we have a driver but no list yet, find the driver
       if (
         this.driver?._id &&

@@ -1,8 +1,21 @@
 <template>
   <v-dialog v-model="dialog" max-width="500">
     <template v-slot:activator="{ on, attrs }">
-      <v-btn class="red white--text d-inline-block rounded-lg " depressed large v-bind="attrs" v-on="on">
-        <img src="/images/suspend-driver-icon.svg" alt="order" width="16" height="18" class="mw-100 h-auto me-1" />
+      <v-btn
+        v-bind="attrs"
+        v-on="on"
+        color="red"
+        class="white--text d-inline-flex align-items-center rounded-lg font-weight-bold me-1 py-5"
+        depressed
+        title="Suspend Driver"
+      >
+        <img
+          src="/images/suspend-driver-icon.svg"
+          alt="Suspend"
+          width="18"
+          height="16"
+          class="mw-100 h-auto me-2"
+        />
         Suspend Driver
       </v-btn>
     </template>
@@ -10,22 +23,41 @@
       <div role="document">
         <div class="modal-content">
           <div class="modal-header">
-            <h5 class="modal-title fw-semibold d-table mx-auto" id="modalTitleId">
+            <h5
+              class="modal-title fw-semibold d-table mx-auto"
+              id="modalTitleId"
+            >
               Suspension Reason
             </h5>
           </div>
           <div class="modal-body text-center">
-            <textarea rows="4" name="" id="" v-model="reason" class="form-control shadow-none"
-              placeholder="Please enter Suspension Reason"></textarea>
+            <textarea
+              rows="4"
+              name=""
+              id=""
+              v-model="reason"
+              class="form-control shadow-none"
+              placeholder="Please enter Suspension Reason"
+            ></textarea>
             <div class="row mt-3 gx-2">
               <div class="col-6">
-                <v-btn :loading="loading" class="btn-green-1 m-0 w-100 text-center green white--text" depressed large
-                  @click="doJob">
+                <v-btn
+                  :loading="loading"
+                  class="btn-green-1 m-0 w-100 text-center green white--text"
+                  depressed
+                  large
+                  @click="doJob"
+                >
                   <i class="fas fa-check me-1"></i> Yes Suspend
                 </v-btn>
               </div>
               <div class="col-6">
-                <v-btn depressed large class="red white--text w-100 text-center rounded-lg" @click="dialog = !dialog">
+                <v-btn
+                  depressed
+                  large
+                  class="red white--text w-100 text-center rounded-lg"
+                  @click="dialog = !dialog"
+                >
                   <i class="fas fa-times me-1"></i> Cancel
                 </v-btn>
               </div>

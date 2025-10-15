@@ -105,17 +105,15 @@
                   v-if="data"
                   class="d-flex align-items-center gap-2 ml-auto mb-2"
                 >
-                  <a
+                  <v-btn
+                    class="blue white--text rounded-lg font-weight-bold me-1 py-5"
+                    depressed
                     @click="openChat(data)"
-                    class="me-1 d-inline-block"
                     title="Chat with Driver"
-                    ><img
-                      src="/images/chat-icon.svg"
-                      alt="complaint"
-                      width="24"
-                      height="24"
-                      class="mw-100 h-auto"
-                  /></a>
+                  >
+                    <v-icon class="me-1">{{ mdiChatOutline }}</v-icon>
+                    Chat</v-btn
+                  >
                   <complaint
                     v-if="data"
                     @update="afterEditOrder"
@@ -172,13 +170,13 @@
               />
             </div>
             <UnSuspension
-              @update="afterUnsuspend"
+              @update="fetchDriver"
               v-if="!driver?.hasAccess"
               :id="driver?._id"
             />
             <div>
               <suspension
-                @update="afterSuspend"
+                @update="fetchDriver"
                 v-if="driver?.hasAccess"
                 :id="driver?._id"
               />
@@ -604,6 +602,11 @@
         </div>
       </div>
     </v-navigation-drawer>
+    <ExternalChat
+      v-model="showExternalChat"
+      :orderId="currentChatOrderId"
+      :driverName="currentChatDriverName"
+    />
     <div v-if="drawer" @click="drawer = false" class="backdrop"></div>
   </div>
 </template>
@@ -621,6 +624,7 @@ import {
 import UnSuspension from "./UnSuspension.vue";
 import UserSelector from "./UserSelector.vue";
 import { EOrderStatus } from "~/utils/tyeps";
+import { mdiChatOutline } from "@mdi/js";
 
 export default {
   components: {
@@ -658,10 +662,14 @@ export default {
       formatTime,
       isDelayed,
       calculateLateTime,
+      mdiChatOutline,
       getDeliveryBadgeIcon,
+      showExternalChat: false,
       renderMap: 1,
       progressKey: 0,
       refreshTimer: null,
+      currentChatOrderId: null,
+      currentChatDriverName: null,
       initialLoad: true,
       drawer: false,
       label: "driver",
@@ -765,7 +773,7 @@ export default {
     if (this.useSingleDrawer) {
       this.drawer = true;
     }
-    this.fetchDriver(this.driverId);
+    this.fetchDriver();
     // // Set up periodic check to ensure auto-refresh is running when needed
     // this.autoRefreshCheckInterval = setInterval(() => {
     //   this.restartAutoRefreshIfNeeded();
@@ -780,10 +788,10 @@ export default {
     // }
   },
   methods: {
-    fetchDriver(driverId) {
+    fetchDriver() {
       this.loading = true;
       this.$axios({
-        url: `/api/v1/customer/${driverId}`,
+        url: `/api/v1/customer/${this.driverId}`,
         method: "get",
       })
         .then((response) => {
@@ -834,7 +842,9 @@ export default {
       );
     },
     openChat(payload) {
-      this.$emit("open-chat", payload);
+      this.currentChatOrderId = payload?._id;
+      this.currentChatDriverName = payload?.driverName;
+      this.showExternalChat = true;
     },
     calculateDeliveryTime(item) {
       const deliveryTime = new Date(item.deliveryStarted).getTime() / 60000;

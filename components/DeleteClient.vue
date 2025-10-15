@@ -1,31 +1,65 @@
 <template>
   <v-dialog v-model="dialog" max-width="350">
     <template v-slot:activator="{ on, attrs }">
-      <a v-bind="attrs" v-on="on" v-if="showAsBtn" class="btn-red-1 opacity-1 d-inline-block me-1 white--text"><i
-          class="fas fa-trash-alt me-1"></i> Delete Client</a>
-      <a v-else v-bind="attrs" v-on="on" class="list-action-1 text-red-1" title="Delete"><i
-          class="fas fa-trash-alt"></i></a>
+      <v-btn
+        v-if="showAsBtn"
+        v-bind="attrs"
+        v-on="on"
+        color="red darken-1"
+        class="white--text rounded-lg font-weight-bold me-1 opacity-1 py-5"
+        depressed
+        title="Delete Client"
+      >
+        <v-icon left>mdi-trash-can-outline</v-icon>
+        Delete Client
+      </v-btn>
+
+      <v-btn
+        v-else
+        v-bind="attrs"
+        v-on="on"
+        icon
+        color="red"
+        class="list-action-1 py-5"
+        title="Delete"
+      >
+        <v-icon>mdi-trash-can-outline</v-icon>
+      </v-btn>
     </template>
     <v-card class="pa-4" rounded="xl">
       <div role="document">
         <div class="modal-content">
           <div class="modal-header">
-            <h5 class="modal-title fw-semibold d-table mx-auto" id="modalTitleId">
+            <h5
+              class="modal-title fw-semibold d-table mx-auto"
+              id="modalTitleId"
+            >
               Delete Client
             </h5>
           </div>
           <div class="modal-body text-center">
             <i class="fas fa-exclamation-triangle fa-2x mb-2 text-danger"></i>
-            <p class="fw-medium">Are you sure,<br />you want to delete this client?</p>
+            <p class="fw-medium">
+              Are you sure,<br />you want to delete this client?
+            </p>
             <div class="row mt-3 gx-2">
               <div class="col-6">
-                <button type="button" class="btn btn-secondary m-0 w-100 text-center" @click="dialog = false">
+                <button
+                  type="button"
+                  class="btn btn-secondary m-0 w-100 text-center"
+                  @click="dialog = false"
+                >
                   No
                 </button>
               </div>
               <div class="col-6">
-                <v-btn type="button" class="red white--text m-0 w-100 text-center" depressed @click="submit"
-                  :loading="loading">
+                <v-btn
+                  type="button"
+                  class="red white--text m-0 w-100 text-center"
+                  depressed
+                  @click="submit"
+                  :loading="loading"
+                >
                   Yes
                 </v-btn>
               </div>
@@ -55,8 +89,7 @@ export default {
       loading: false,
     };
   },
-  mounted() {
-  },
+  mounted() {},
 
   methods: {
     submit() {
