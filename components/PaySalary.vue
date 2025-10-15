@@ -1,16 +1,30 @@
 <template>
   <v-dialog v-model="dialog" width="500">
     <template v-slot:activator="{ on, attrs }">
-      <a class="btn-blue-1 me-1 white--text d-inline-block" v-bind="attrs" v-on="on"
-        ><i class="fas fa-coins me-1"></i> Pay Salary</a
+      <v-btn
+        :loading="loading"
+        style="border: 1px solid black !important"
+        color="transparent"
+        class="rounded-lg font-weight-bold py-5"
+        depressed
+        v-bind="attrs"
+        v-on="on"
       >
+        <i class="fas fa-coins me-1"></i>
+        <span class="font-weight-medium"> Pay Salary</span>
+      </v-btn>
     </template>
 
     <v-card class="pa-4" rounded="xl">
       <div role="document">
         <div class="modal-content">
           <div class="modal-header">
-            <h5 class="modal-title fw-semibold d-table mx-auto" id="modalTitleId">Pay</h5>
+            <h5
+              class="modal-title fw-semibold d-table mx-auto"
+              id="modalTitleId"
+            >
+              Pay
+            </h5>
           </div>
           <div class="modal-body text-center">
             <div class="d-flex align-items-center">

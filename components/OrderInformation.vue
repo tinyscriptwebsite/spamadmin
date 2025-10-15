@@ -106,14 +106,22 @@
                   class="d-flex align-items-center gap-2 ml-auto mb-2"
                 >
                   <v-btn
-                    class="blue white--text rounded-lg font-weight-bold me-1 py-5"
+                    style="border: 1px solid black !important"
+                    color="transparent"
+                    class="rounded-lg font-weight-bold me-1 py-5"
                     depressed
                     @click="openChat(data)"
                     title="Chat with Driver"
                   >
-                    <v-icon class="me-1">{{ mdiChatOutline }}</v-icon>
-                    Chat</v-btn
-                  >
+                    <img
+                      src="/images/chat-icon.svg"
+                      alt="complaint"
+                      width="20"
+                      height="19"
+                      class="mw-100 h-auto me-1"
+                    />
+                    <span class="font-weight-medium"> Chat</span>
+                  </v-btn>
                   <complaint
                     v-if="data"
                     @update="afterEditOrder"

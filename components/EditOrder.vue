@@ -10,7 +10,7 @@
         class="border-black transparent border black--text rounded-lg ml-1 py-5"
       >
         <v-icon size="18" class="me-1">mdi-pencil</v-icon>
-        <span class="font-weight-medium"> Edit Order</span>
+        <span class="font-weight-medium"> Edit</span>
       </v-btn>
     </template>
     <v-card class="pa-10" rounded="xl" v-if="dialog">

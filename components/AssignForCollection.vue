@@ -1,12 +1,17 @@
 <template>
   <v-dialog v-model="dialog" max-width="750">
     <template v-slot:activator="{ on, attrs }">
-      <a
+      <v-btn
+        depressed
         v-bind="attrs"
         v-on="on"
-        class="btn-blue-1 d-inline-block me-1 white--text"
-        >Assign Collection</a
+        style="border: 1px solid black !important"
+        color="transparent"
+        class="border-black transparent border black--text rounded-lg ml-1 py-5"
       >
+        <v-icon size="18" class="mx-1">mdi-pencil</v-icon>
+        <span class="font-weight-medium"> Assign Collection</span>
+      </v-btn>
     </template>
     <v-card class="pa-4">
       <div class="modal-content">

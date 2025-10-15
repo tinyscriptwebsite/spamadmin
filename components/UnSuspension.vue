@@ -1,10 +1,16 @@
 <template>
   <v-btn
-    class="btn-red-1 m-0 text-center green white--text mx-1 py-5"
+    v-bind="attrs"
+    v-on="on"
+    style="border: 1px solid black !important"
+    color="transparent"
+    class="border-black border black--text rounded-lg me-1 py-5"
     depressed
+    title="Suspend Driver"
     @click="unsuspendDriver"
   >
-    <i class="fas fa-check me-1"></i> Unsuspend Driver
+    <i class="fa-regular fa-user me-1"></i>
+    <span class="font-weight-medium"> UnSuspend</span>
   </v-btn>
 </template>
 

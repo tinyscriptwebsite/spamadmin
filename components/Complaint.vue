@@ -3,6 +3,7 @@
     <v-btn
       v-if="showingStyle === 'showWithText'"
       class="black--text border-black border me-1 rounded-lg d-inline-flex align-items-center font-weight-bold py-5"
+      style="border: 1px solid black !important;"
       color="transparent"
       depressed
       @click="drawer = true"

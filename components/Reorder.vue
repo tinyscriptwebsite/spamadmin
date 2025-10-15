@@ -1,11 +1,14 @@
 <template>
   <v-btn
     :loading="loading"
-    class="blue white--text rounded-lg font-weight-bold py-5"
+    style="border: 1px solid black !important"
+    color="transparent"
+    class="rounded-lg font-weight-bold py-5"
     depressed
     @click="submit"
-    ><i class="fas fa-rotate-right me-1 size-8"></i> Reorder</v-btn
-  >
+    ><i class="fas fa-rotate-right me-1 size-8"></i>
+    <span class="font-weight-medium"> Reorder</span>
+  </v-btn>
 </template>
 
 <script>

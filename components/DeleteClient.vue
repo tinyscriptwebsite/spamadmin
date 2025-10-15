@@ -5,13 +5,14 @@
         v-if="showAsBtn"
         v-bind="attrs"
         v-on="on"
-        color="red darken-1"
-        class="white--text rounded-lg font-weight-bold me-1 opacity-1 py-5"
+        color="transparent"
+        style="border: 1px solid black !important"
+        class="rounded-lg font-weight-bold me-1 opacity-1 py-5"
         depressed
         title="Delete Client"
       >
         <v-icon left>mdi-trash-can-outline</v-icon>
-        Delete Client
+        <span class="font-weight-medium">Delete</span>
       </v-btn>
 
       <v-btn

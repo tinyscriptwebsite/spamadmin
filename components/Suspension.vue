@@ -4,19 +4,20 @@
       <v-btn
         v-bind="attrs"
         v-on="on"
-        color="red"
-        class="white--text d-inline-flex align-items-center rounded-lg font-weight-bold me-1 py-5"
+        style="border: 1px solid black !important"
+        color="transparent"
+        class="border-black border black--text rounded-lg me-1 py-5"
         depressed
         title="Suspend Driver"
       >
         <img
-          src="/images/suspend-driver-icon.svg"
+          src="/images/suspend.svg"
           alt="Suspend"
           width="18"
           height="16"
           class="mw-100 h-auto me-2"
         />
-        Suspend Driver
+        <span class="font-weight-medium"> Suspend</span>
       </v-btn>
     </template>
     <v-card class="pa-4" rounded="xl">

@@ -10,7 +10,7 @@
         depressed
       >
         <v-icon size="18" class="me-1">mdi-close</v-icon>
-        <span class="font-weight-medium">Cancle Order</span>
+        <span class="font-weight-medium"> Cancle</span>
       </v-btn>
     </template>
     <v-card class="pa-4">
