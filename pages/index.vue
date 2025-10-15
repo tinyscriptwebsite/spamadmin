@@ -1,5 +1,5 @@
 <template>
-  <v-card max-height="450" outlined flat rounded="xl" class="d-flex align-center justify-center flex-column pa-4 py-10">
+  <v-card style="padding-block: 2rem; border-radius: 1rem;" max-height="450" outlined flat rounded="xl" class="d-flex align-center justify-center flex-column pa-4 py-10">
     <img src="/images/logo.webp" width="161" height="26" alt="SpamFolder" class="d-block mw-100 h-auto mx-auto" />
     <h1 class="login-title-1 text-center">Login</h1>
     <form ref="form" class="px-4" @submit.prevent="login()">
