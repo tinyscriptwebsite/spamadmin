@@ -17,7 +17,7 @@
           height="16"
           class="mw-100 h-auto me-2"
         />
-        <span class="font-weight-medium"> Suspend</span>
+        <!-- <span class="font-weight-medium"> Suspend</span> -->
       </v-btn>
     </template>
     <v-card class="pa-4" rounded="xl">

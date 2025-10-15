@@ -5,12 +5,13 @@
         depressed
         v-bind="attrs"
         v-on="on"
+        title="Edit Order"
         style="border: 1px solid black !important"
         color="transparent"
         class="border-black transparent border black--text rounded-lg ml-1 py-5"
       >
-        <v-icon size="18" class="me-1">mdi-pencil</v-icon>
-        <span class="font-weight-medium"> Edit</span>
+        <i class="fa-solid fa-pen fa-xl"></i>
+        <!-- <span class="font-weight-medium"> Edit</span> -->
       </v-btn>
     </template>
     <v-card class="pa-10" rounded="xl" v-if="dialog">

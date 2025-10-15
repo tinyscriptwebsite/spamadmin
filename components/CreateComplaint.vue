@@ -1,7 +1,22 @@
 <template>
   <v-dialog v-model="dialog" max-width="450">
     <template v-slot:activator="{ on, attrs }">
-      <a v-bind="attrs" v-on="on" class="btn-orange-1 me-1 white--text w-fit">Note</a>
+      <v-btn
+      class="black--text !px-1 me-1 d-inline-flex rounded-lg align-items-center justify-content-center position-relative font-weight-bold"
+      depressed
+      v-bind="attrs"
+      v-on="on"
+      color="transparent"
+      style="border: 1px solid black !important; min-width: 45px; padding-inline: 8px;"
+      title="Create Note"
+    >
+      <img
+        src="/images/note-icon.svg"
+        alt="complaint"
+        width="24"
+        height="24"
+      />
+    </v-btn>
     </template>
     <v-card class="pa-4">
       <div class="modal-content">

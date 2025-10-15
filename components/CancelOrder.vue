@@ -9,8 +9,8 @@
         class="border-black transparent border rounded-lg black--text py-5"
         depressed
       >
-        <v-icon size="18" class="me-1">mdi-close</v-icon>
-        <span class="font-weight-medium"> Cancle</span>
+      <i class="fa-solid fa-xmark fa-xl"></i>
+        <!-- <span class="font-weight-medium"> Cancle</span> -->
       </v-btn>
     </template>
     <v-card class="pa-4">

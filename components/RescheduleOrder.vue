@@ -11,13 +11,13 @@
         "
         style="border: 1px solid black !important"
         color="transparent"
-        class="black--text transparent border-black border rounded-lg font-weight-bold me-1 !w-fit py-5"
+        class="black--text transparent border-black border rounded-lg font-weight-bold !w-fit mr-1 py-5"
         depressed
         @click="open"
         title="Reschedule Order"
       >
-        <v-icon left>mdi-rotate-right</v-icon>
-        <span class="font-weight-medium"> Reschedule</span>
+        <i class="fa-solid fa-clock-rotate-left fa-xl"></i>
+        <!-- <span class="font-weight-medium"> Reschedule</span> -->
       </v-btn>
     </slot>
     <v-dialog v-model="dialog" max-width="500">

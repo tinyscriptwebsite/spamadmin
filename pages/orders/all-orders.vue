@@ -488,7 +488,7 @@
           </template>
         </Timeline>
       </div>
-      <div class="col-2 mb-3">
+      <!-- <div class="col-2 mb-3">
         <AllComplaints title="Notes" :items="state.complaints?.timeline || []">
           <template #trigger="{ openDrawer }">
             <div
@@ -513,7 +513,7 @@
             </div>
           </template>
         </AllComplaints>
-      </div>
+      </div> -->
       <div class="col-12">
         <div class="card rounded-4 p-3 h-100">
           <div class="cc-header-1 row align-items-center">
@@ -1383,7 +1383,7 @@ export default {
                       return {
                         first: `#${order.orderId} - ${
                           order.client.fullName
-                        } - at ${moment(order.createdAt).format("hh:mma")} by ${
+                        } - at ${moment(order.updatedAt).format("hh:mma")} by ${
                           order.driver.fullName
                         } ${order.driver.lastName}`,
                         second: `$${
