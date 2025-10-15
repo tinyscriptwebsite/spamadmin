@@ -1740,7 +1740,7 @@ div.dt-container .dt-paging .dt-paging-button.disabled {
 }
 .map-holder-1-info-holder-1 {
   position: absolute;
-  top: 0;
+  top: -12px;
   right: 0px;
   width: 100%;
   max-width: calc(100% - 10px - 200px);

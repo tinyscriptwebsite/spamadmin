@@ -118,9 +118,9 @@
                       alt="complaint"
                       width="20"
                       height="19"
-                      class="mw-100 h-auto me-1"
+                      class="mw-100 h-auto"
                     />
-                    <span class="font-weight-medium"> Chat</span>
+                    <!-- <span class="font-weight-medium"> Chat</span> -->
                   </v-btn>
                   <complaint
                     v-if="data"

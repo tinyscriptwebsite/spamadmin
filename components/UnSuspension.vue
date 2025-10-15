@@ -10,7 +10,7 @@
     @click="unsuspendDriver"
   >
     <i class="fa-regular fa-user me-1"></i>
-    <span class="font-weight-medium"> UnSuspend</span>
+    <!-- <span class="font-weight-medium"> UnSuspend</span> -->
   </v-btn>
 </template>
 

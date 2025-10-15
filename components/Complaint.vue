@@ -3,7 +3,7 @@
     <v-btn
       v-if="showingStyle === 'showWithText'"
       class="black--text border-black border me-1 rounded-lg d-inline-flex align-items-center font-weight-bold py-5"
-      style="border: 1px solid black !important;"
+      style="border: 1px solid black !important"
       color="transparent"
       depressed
       @click="drawer = true"
@@ -21,21 +21,15 @@
 
     <v-btn
       v-if="showingStyle === 'normal'"
-      class="black--text me-1 border-black border d-inline-flex rounded-lg py-5 align-items-center justify-content-center position-relative font-weight-bold"
-      style="border: 1px solid black !important;"
+      class="black--text me-1 d-inline-flex rounded-lg py-5 align-items-center justify-content-center position-relative font-weight-bold"
       depressed
       color="transparent"
+      style="border: 1px solid black !important"
       @click="drawer = true"
       title="Notes"
     >
-      <img
-        src="/images/note-icon.svg"
-        alt="complaint"
-        width="24"
-        height="24"
-        class="me-2"
-      />
-      <span class="font-weight-medium"> Notes</span>
+      <img src="/images/note-icon.svg" alt="complaint" width="24" height="24" />
+      <!-- <span class="font-weight-medium"> Notes</span> -->
       <div
         v-if="items.length"
         class="bg-white shadow rounded-circle text-black d-flex align-items-center justify-content-center position-absolute"
@@ -55,8 +49,7 @@
       v-if="showingStyle === 'icon'"
       icon
       color="transparent"
-      style="border: 1px solid black !important;"
-      class="me-1 border-black border rounded-lg py-5"
+      class="me-1 rounded-lg py-5"
       @click="drawer = true"
       title="View Notes"
     >
@@ -82,21 +75,34 @@
             />
             Notes <span class="px-1">({{ items.length }})</span>
           </p>
-          <create-complaint
-            v-if="data"
-            @update="getData"
-            :driver="data?.driver?._id"
-            :creator="data?.creator?._id"
-            :client="data?.client?._id"
-            :currentDriverName="
-              data?.driver?.fullName + ' ' + data?.driver?.lastName
-            "
-            :orderId="data?.orderId"
-            :order="data?._id"
-          />
-          <a class="slider-1-closer" title="Close" @click="drawer = false"
-            ><i class="fas fa-times"></i
-          ></a>
+          <div>
+            <create-complaint
+              v-if="data"
+              @update="getData"
+              :driver="data?.driver?._id"
+              :creator="data?.creator?._id"
+              :client="data?.client?._id"
+              :currentDriverName="
+                data?.driver?.fullName + ' ' + data?.driver?.lastName
+              "
+              :orderId="data?.orderId"
+              :order="data?._id"
+            />
+            <v-btn
+              depressed
+              title="Edit Order"
+              @click="drawer = false"
+              style="
+                border: 1px solid black !important;
+                min-width: 45px;
+                padding-inline: 8px;
+              "
+              color="transparent"
+              class="border-black transparent border black--text rounded-lg ml-1"
+            >
+              <i class="fas fa-times fa-xl"></i>
+            </v-btn>
+          </div>
         </div>
         <!-- Tabs for different notification types -->
         <v-tabs

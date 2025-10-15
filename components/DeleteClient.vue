@@ -11,7 +11,7 @@
         depressed
         title="Delete Client"
       >
-        <v-icon left>mdi-trash-can-outline</v-icon>
+        <i class="fa-solid fa-trash-can fa-xl me-1"></i>
         <span class="font-weight-medium">Delete</span>
       </v-btn>
 
