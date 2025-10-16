@@ -20,20 +20,20 @@
       'd-block': paths.includes($route.path) || active,
     }">
       <nuxt-link to="/inventories/product-summary" :class="{ active: $route.path === '/inventories/product-summary' }"
-        class="sidebar-sublink white--text">Product Summary</nuxt-link>
+        class="sidebar-sublink">Product Summary</nuxt-link>
       <nuxt-link to="/inventories/in-stock-products" :class="{
         active: $route.path === '/inventories/in-stock-products'
-      }" class="sidebar-sublink white--text">In-Stock
+      }" class="sidebar-sublink">In-Stock
         Products</nuxt-link>
       <nuxt-link to="/inventories/low-stock-products"
         :class="{ active: $route.path === '/inventories/low-stock-products' }"
-        class="sidebar-sublink white--text">Low-Stock Products</nuxt-link>
+        class="sidebar-sublink">Low-Stock Products</nuxt-link>
       <nuxt-link to="/inventories/out-stock-products"
         :class="{ active: $route.path === '/inventories/out-stock-products' }"
-        class="sidebar-sublink white--text">Out-of-Stock
+        class="sidebar-sublink">Out-of-Stock
         Products</nuxt-link>
       <nuxt-link to="/inventories/inventory" :class="{ active: $route.path === '/inventories/inventory' }"
-        class="sidebar-sublink white--text">History</nuxt-link>
+        class="sidebar-sublink">History</nuxt-link>
     </div>
   </div>
 </template>

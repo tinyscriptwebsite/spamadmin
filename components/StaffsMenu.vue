@@ -20,8 +20,8 @@
       'd-block': paths.includes($route.path) || active,
     }">
       <nuxt-link to="/staffs/drivers" :class="{ active: $route.path === '/staffs/drivers' }"
-        class="sidebar-sublink white--text">Drivers</nuxt-link>
-      <nuxt-link to="/staffs/dispatchers" class="sidebar-sublink white--text">Dispatchers</nuxt-link>
+        class="sidebar-sublink">Drivers</nuxt-link>
+      <nuxt-link to="/staffs/dispatchers" class="sidebar-sublink">Dispatchers</nuxt-link>
     </div>
   </div>
 </template>
