@@ -319,8 +319,8 @@
                 <div class="dt-type-numeric dtr-control">
                   <nuxt-link
                     :to="`/orders/details/${item._id}`"
-                    class="order-id-text-1 text-decoration-none d-block"
-                    >{{ item.orderId }}</nuxt-link
+                    class="order-id-text-1 text-decoration-underline d-block"
+                    >#{{ item.orderId }}</nuxt-link
                   >
                   <div class="d-flex align-center justify-start pa-1">
                     <blocked-history

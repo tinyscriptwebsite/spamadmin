@@ -12,24 +12,55 @@
         <div class="card rounded-4 p-3 h-100">
           <div class="cc-header-1 row align-items-center">
             <div class="cc-header-1-col col-6">
-              <v-text-field type="text" prefix="🔍" placeholder="Search..." id="to-search" outlined hide-details dense
-                class="rounded-lg" v-model="search" />
+              <v-text-field
+                type="text"
+                prefix="🔍"
+                placeholder="Search..."
+                id="to-search"
+                outlined
+                hide-details
+                dense
+                class="rounded-lg"
+                v-model="search"
+              />
             </div>
             <div class="cc-header-1-col col-6">
               <v-card outlined rounded="lg" class="pa-1">
-                <v-tabs v-model="querySwitch" hide-slider fixed-tabs :show-arrows="false" height="38"
-                  active-class="black white--text rounded-lg" class="primary--text">
+                <v-tabs
+                  v-model="querySwitch"
+                  hide-slider
+                  fixed-tabs
+                  :show-arrows="false"
+                  height="38"
+                  active-class="black white--text rounded-lg"
+                  class="primary--text"
+                >
                   <v-tab v-for="item in tabs" :key="item">{{ item }}</v-tab>
                 </v-tabs>
               </v-card>
             </div>
           </div>
           <div class="table-responsive">
-            <v-data-table ref="dataTable" :headers="headers" multi-sort :page.sync="page" hide-default-footer
-              :items="filteredList" :items-per-page="10" :mobile-breakpoint="0" class="elevation-0" :search="search"
-              :loading="loading" item-key="_id" @page-count="pageCount = $event">
+            <v-data-table
+              ref="dataTable"
+              :headers="headers"
+              multi-sort
+              :page.sync="page"
+              hide-default-footer
+              :items="filteredList"
+              :items-per-page="10"
+              :mobile-breakpoint="0"
+              class="elevation-0"
+              :search="search"
+              :loading="loading"
+              item-key="_id"
+              @page-count="pageCount = $event"
+            >
               <template #[`item.status`]="{ item }">
-                <span v-if="item.status === 'RESCHEDULED'" class="badge badge-cyan-1">
+                <span
+                  v-if="item.status === 'RESCHEDULED'"
+                  class="badge badge-cyan-1"
+                >
                   {{ item.status.replaceAll("_", " ") }}
                 </span>
                 <span v-else class="badge badge-purple-1">
@@ -38,7 +69,7 @@
               </template>
               <template #[`item.product`]="{ item }">
                 <div>
-                  {{item.product?.map((p) => p.name).join(", ")}}
+                  {{ item.product?.map((p) => p.name).join(", ") }}
                   <br />
                   {{ formatWeight(item.orderQuantity) }}
                 </div>
@@ -51,12 +82,22 @@
               </template>
               <template #[`item.orderId`]="{ item }">
                 <div class="dt-type-numeric dtr-control">
-                  <nuxt-link :to="`/orders/details/${item._id}`" class="order-id-text-1 text-decoration-none d-block">{{
-                    item.orderId }}</nuxt-link>
+                  <nuxt-link
+                    :to="`/orders/details/${item._id}`"
+                    class="order-id-text-1 text-decoration-underline d-block"
+                    >#{{ item.orderId }}</nuxt-link
+                  >
                   <div class="d-flex align-center justify-start pa-1">
-                    <blocked-history v-if="item.driver && item.driver?.blocked" :items="item.driver.blockHistory" />
+                    <blocked-history
+                      v-if="item.driver && item.driver?.blocked"
+                      :items="item.driver.blockHistory"
+                    />
 
-                    <complaint v-if="item.hasComplaint" showingStyle="icon" :defaultQuery="`?order=${item._id}`" />
+                    <complaint
+                      v-if="item.hasComplaint"
+                      showingStyle="icon"
+                      :defaultQuery="`?order=${item._id}`"
+                    />
                   </div>
                 </div>
               </template>
@@ -65,12 +106,20 @@
               </template>
               <template #[`item.customer`]="{ item }">
                 <div>
-                  <nuxt-link :to="`/clients/details/${item?.client?._id}`" style="margin-inline: auto"
-                    class="text-black fw-medium text-decoration-underline mb-1 d-table opacity-75">{{
-                      item?.client?.fullName }}</nuxt-link>
+                  <nuxt-link
+                    :to="`/clients/details/${item?.client?._id}`"
+                    style="margin-inline: auto"
+                    class="text-black fw-medium text-decoration-underline mb-1 d-table opacity-75"
+                    >{{ item?.client?.fullName }}</nuxt-link
+                  >
                   <v-tooltip top>
                     <template v-slot:activator="{ on, attrs }">
-                      <span class="d-inline-block text-truncate" style="max-width: 100px" v-bind="attrs" v-on="on">
+                      <span
+                        class="d-inline-block text-truncate"
+                        style="max-width: 100px"
+                        v-bind="attrs"
+                        v-on="on"
+                      >
                         {{ item?.client?.address }}
                       </span>
                     </template>
@@ -81,20 +130,32 @@
               </template>
               <template #[`item.creator`]="{ item }">
                 <div>
-                  <span class="text-black mx-auto fw-medium mb-1 d-table opacity-75">{{ item?.creator?.role }}
+                  <span
+                    class="text-black mx-auto fw-medium mb-1 d-table opacity-75"
+                    >{{ item?.creator?.role }}
                   </span>
                   {{ item?.creator?.fullName }}
                 </div>
               </template>
               <template #[`item.confirm`]="{ item }">
                 <div>
-                  <reschedule-order @update="getData" :id="item?._id" :orderData="item"
-                    @rescheduleDate="onRescheduleDate" :showDefaultButton="false">
+                  <reschedule-order
+                    @update="getData"
+                    :id="item?._id"
+                    :orderData="item"
+                    @rescheduleDate="onRescheduleDate"
+                    :showDefaultButton="false"
+                  >
                     <template #trigger="{ open, orderData }">
-                      <v-btn @click="open" color="primary" small v-if="
-                        !orderData?.isScheduled ||
-                        orderData?.status?.includes('RESCHEDULE_REQUEST')
-                      ">
+                      <v-btn
+                        @click="open"
+                        color="primary"
+                        small
+                        v-if="
+                          !orderData?.isScheduled ||
+                          orderData?.status?.includes('RESCHEDULE_REQUEST')
+                        "
+                      >
                         <i class="fas fa-clock me-1"></i>
                         Confirm
                       </v-btn>
@@ -105,8 +166,16 @@
             </v-data-table>
           </div>
           <div class="d-flex align-center justify-end">
-            <v-pagination v-model="page" class="elevation-0" color="primary" circle total-visible="5"
-              prev-icon="mdi-menu-left" next-icon="mdi-menu-right" :length="pageCount"></v-pagination>
+            <v-pagination
+              v-model="page"
+              class="elevation-0"
+              color="primary"
+              circle
+              total-visible="5"
+              prev-icon="mdi-menu-left"
+              next-icon="mdi-menu-right"
+              :length="pageCount"
+            ></v-pagination>
           </div>
         </div>
       </div>
