@@ -2491,8 +2491,9 @@ div.dt-container .dt-paging .dt-paging-button.disabled {
   visibility: hidden;
 }
 .swd-check:checked + .swd-item-left::before {
-  background: #0a0a0a;
-  border-color: #0c0c0c;
+  background: #000;
+  /* background: #0066ff; */
+  border-color: #000;
 }
 .swd-check:checked + .swd-item-left::after {
   opacity: 1;

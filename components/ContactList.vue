@@ -3,7 +3,7 @@
     <template v-slot:activator="{ on, attrs }">
       <v-speed-dial bottom right absolute class="ma-15">
         <template v-slot:activator>
-          <v-btn color="blue darken-2" dark fab v-bind="attrs" v-on="on">
+          <v-btn color=" darken-2" dark fab v-bind="attrs" v-on="on">
             <v-icon> {{ mdiPlus }} </v-icon>
           </v-btn>
         </template>
@@ -17,12 +17,7 @@
       <v-divider />
       <loading-card v-if="loading" />
       <v-list v-else>
-        <contact-list-item
-          v-for="item in items"
-          :key="item._id"
-          :item="item"
-          @update="afterSelectContact"
-        />
+        <contact-list-item v-for="item in items" :key="item._id" :item="item" @update="afterSelectContact" />
       </v-list>
     </v-card>
   </v-dialog>
