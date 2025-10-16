@@ -48,10 +48,22 @@ export default {
       this.$emit("update", newVal);
     },
     search(newVal) {
+      if (newVal) {
+        // Format the search input based on postal code type
+        const formattedSearch = this.formatPostalCode(newVal);
+        if (formattedSearch !== newVal) {
+          // Update the search input with formatted value
+          this.search = formattedSearch;
+          return;
+        }
+      }
+      
       if (newVal && newVal.length > 2) {
         clearTimeout(this.searchTimeout);
         this.searchTimeout = setTimeout(() => {
-          this.searchPostalCodes(newVal);
+          // Remove spaces before searching
+          const cleanSearch = String(newVal).replace(/\s/g, '').trim();
+          this.searchPostalCodes(cleanSearch);
         }, 400);
       } else {
         // show only API data if nothing typed
@@ -63,6 +75,33 @@ export default {
     await this.loadApiPostalCodes();
   },
   methods: {
+    // 🔹 Detect if input looks like Canadian postal code
+    isCanadianPostalCode(input) {
+      const cleanInput = input.replace(/\s/g, '').toUpperCase();
+      // Canadian postal code pattern: A1A1A1 (letter-number-letter-number-letter-number)
+      const canadianPattern = /^[A-Z]\d[A-Z]\d[A-Z]\d$/;
+      return canadianPattern.test(cleanInput) && cleanInput.length === 6;
+    },
+
+    // 🔹 Format postal code based on type
+    formatPostalCode(postalCode) {
+      // Remove all existing spaces
+      const cleanCode = postalCode.replace(/\s/g, '').toUpperCase();
+      
+      if (this.isCanadianPostalCode(cleanCode)) {
+        // Canadian format: A1A 1A1 (3 chars + space + 3 chars)
+        if (cleanCode.length <= 3) {
+          return cleanCode;
+        } else {
+          return cleanCode.substring(0, 3) + ' ' + cleanCode.substring(3, 6);
+        }
+      } else {
+        // Regular numeric postal code: add space after every 3 characters
+        const formatted = cleanCode.replace(/(.{3})/g, '$1 ').trim();
+        return formatted;
+      }
+    },
+
     // 🔹 Load initial postal codes from API
     async loadApiPostalCodes() {
       try {
@@ -85,10 +124,14 @@ export default {
 
     // 🔹 Search API first, fallback to Mapbox if no matches
     async searchPostalCodes(query) {
-      // filter API postal codes
-      const filtered = this.apiPostalCodes.filter((p) =>
-        p.place_name.toLowerCase().includes(query.toLowerCase())
-      );
+      // Remove spaces from query before filtering API postal codes
+      const cleanQuery = query.replace(/\s/g, '');
+      
+      // filter API postal codes (also compare without spaces)
+      const filtered = this.apiPostalCodes.filter((p) => {
+        const cleanPlaceName = p.place_name.replace(/\s/g, '');
+        return cleanPlaceName.toLowerCase().includes(cleanQuery.toLowerCase());
+      });
 
       if (filtered.length) {
         this.list = filtered;
@@ -100,13 +143,14 @@ export default {
         this.loading = true;
         const response = await this.$axios.get(
           `https://api.mapbox.com/geocoding/v5/mapbox.places/${encodeURIComponent(
-            query
+            cleanQuery
           )}.json`,
           {
             params: {
               access_token: this.mapboxAccessToken,
               types: "postcode",
               limit: 5,
+              country: "CA", // Focus on Canada for Canadian postal codes
             },
           }
         );
