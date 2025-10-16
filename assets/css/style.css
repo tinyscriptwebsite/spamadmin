@@ -358,13 +358,6 @@ body {
 .text-link-1:hover {
   text-decoration: underline;
 }
-
-/* Override Bootstrap pill active color globally to black */
-.nav-pills {
-  --bs-nav-pills-link-active-bg: #000000;
-  --bs-nav-pills-link-active-color: #ffffff;
-}
-
 /* Vuetify v-tabs active background if used */
 .v-tab--active {
   background-color: #000000 !important;
@@ -617,6 +610,7 @@ body {
 }
 .list-actions {
   display: flex;
+  align-items: center;
   gap: 5px;
 }
 .list-action-1 {
@@ -967,18 +961,18 @@ div.dt-container .dt-paging .dt-paging-button.disabled {
 .btn-blue-bordered-1 {
   padding: 10px 14px;
   border-radius: 8px;
-  background: #e3eeff;
-  border: solid 1px #0066ff;
+  background: #e7e7e7;
+  border: solid 1px #303843;
   text-decoration: none;
   font-size: 14px;
   font-weight: 600;
-  color: #0066ff;
+  color: #000000 !important;
   transition: all 0.3s;
 }
 .btn-blue-bordered-1:hover {
   background: #000000;
   /* background: #0066ff; */
-  color: #fff;
+  color: #fff !important;
   transition: all 0.3s;
 }
 .di-card-2-header-left {
@@ -2473,7 +2467,7 @@ div.dt-container .dt-paging .dt-paging-button.disabled {
   height: 20px;
   top: 50%;
   left: 0;
-  border: solid 2px #0066ff;
+  border: solid 2px #242424;
   border-radius: 100%;
   right: 0;
   margin: 0px auto;
@@ -2497,8 +2491,8 @@ div.dt-container .dt-paging .dt-paging-button.disabled {
   visibility: hidden;
 }
 .swd-check:checked + .swd-item-left::before {
-  background: #0066ff;
-  border-color: #0066ff;
+  background: #0a0a0a;
+  border-color: #0c0c0c;
 }
 .swd-check:checked + .swd-item-left::after {
   opacity: 1;
@@ -2717,7 +2711,7 @@ div.dt-container .dt-paging .dt-paging-button.disabled {
   color: #808080;
 }
 .disd-tabs-btns-holder .nav-item .nav-link.active {
-  background: #0066ff;
+  background: #0a0a0a;
   color: #fff;
 }
 .disd-tabs-btns-holder .nav-item .nav-link.active svg path[fill] {

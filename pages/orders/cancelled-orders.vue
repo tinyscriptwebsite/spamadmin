@@ -15,36 +15,58 @@
         <div class="card rounded-4 p-3">
           <div class="card-header-1 row align-items-center">
             <p class="card-header-text-1 text-dark mb-2">Cancelled by Client</p>
-            <div class="card-header-img-holder col-6 d-inline-flex align-items-center">
-              <img src="/images/drivers-icon-1.webp" width="40" height="40" alt="Pending Order"
-                class="d-block mw-100 h-auto" />
+            <div
+              class="card-header-img-holder col-6 d-inline-flex align-items-center"
+            >
+              <img
+                src="/images/drivers-icon-1.webp"
+                width="40"
+                height="40"
+                alt="Pending Order"
+                class="d-block mw-100 h-auto"
+              />
               <p class="title-1 ms-3">{{ state.client.value }}</p>
             </div>
             <div class="card-header-cntnt-holder col-6 text-end">
-              <p :class="`card-header-text-2 ${getGrowthColor(
-                state?.client?.growth
-              )}`">
+              <p
+                :class="`card-header-text-2 ${getGrowthColor(
+                  state?.client?.growth
+                )}`"
+              >
                 {{ state.client.growth }}%
               </p>
             </div>
           </div>
           <div class="card-body-1 row">
             <div class="col-6">
-              <Timeline :items="state.client.timeline" title="Cancelled by Client">
+              <Timeline
+                :items="state.client.timeline"
+                title="Cancelled by Client"
+              >
                 <template #trigger="{ openDrawer }">
-                  <a href="javascript:" @click="openDrawer" class="text-link-1 text-black opacity-75 fw-bold border-0">
-                    <i class="fas fa-eye me-1"></i> View</a>
+                  <a
+                    href="javascript:"
+                    @click="openDrawer"
+                    class="text-link-1 text-black opacity-75 fw-bold border-0"
+                  >
+                    <i class="fas fa-eye me-1"></i> View</a
+                  >
                 </template>
               </Timeline>
             </div>
             <div class="col-6 text-end">
-              <OrderAnalytics id="ao-pending" title="Cancelled by Client" :data="this.client"
-                :headers="['Order Id', 'Cancelled At', 'Amount']" :keys="{
+              <OrderAnalytics
+                id="ao-pending"
+                title="Cancelled by Client"
+                :data="this.client"
+                :headers="['Order Id', 'Cancelled At', 'Amount']"
+                :keys="{
                   idKey: '_id',
                   firstKey: 'orderId',
                   secondKey: 'updatedAt',
                   thirdKey: 'orderAmount',
-                }" />
+                }"
+              />
             </div>
           </div>
         </div>
@@ -53,36 +75,58 @@
         <div class="card rounded-4 p-3">
           <div class="card-header-1 row align-items-center">
             <p class="card-header-text-1 text-dark mb-2">Cancelled by Driver</p>
-            <div class="card-header-img-holder col-6 d-inline-flex align-items-center">
-              <img src="/images/drivers-icon-1.webp" width="40" height="40" alt="Pending Delay"
-                class="d-block mw-100 h-auto" />
+            <div
+              class="card-header-img-holder col-6 d-inline-flex align-items-center"
+            >
+              <img
+                src="/images/drivers-icon-1.webp"
+                width="40"
+                height="40"
+                alt="Pending Delay"
+                class="d-block mw-100 h-auto"
+              />
               <p class="title-1 ms-3">{{ state.driver.value }}</p>
             </div>
             <div class="card-header-cntnt-holder col-6 text-end">
-              <p :class="`card-header-text-2 ${getGrowthColor(
-                state?.driver?.growth
-              )}`">
+              <p
+                :class="`card-header-text-2 ${getGrowthColor(
+                  state?.driver?.growth
+                )}`"
+              >
                 {{ state.driver.growth }}%
               </p>
             </div>
           </div>
           <div class="card-body-1 row">
             <div class="col-6">
-              <Timeline :items="state.driver.timeline" title="Cancelled by Driver">
+              <Timeline
+                :items="state.driver.timeline"
+                title="Cancelled by Driver"
+              >
                 <template #trigger="{ openDrawer }">
-                  <a href="javascript:" @click="openDrawer" class="text-link-1 text-black opacity-75 border-0">
-                    <i class="fas fa-eye me-1"></i> View</a>
+                  <a
+                    href="javascript:"
+                    @click="openDrawer"
+                    class="text-link-1 text-black opacity-75 border-0"
+                  >
+                    <i class="fas fa-eye me-1"></i> View</a
+                  >
                 </template>
               </Timeline>
             </div>
             <div class="col-6 text-end">
-              <OrderAnalytics id="ao-pending" title="Cancelled by Driver" :data="this.driver"
-                :headers="['Order Id', 'Cancelled At', 'Amount']" :keys="{
+              <OrderAnalytics
+                id="ao-pending"
+                title="Cancelled by Driver"
+                :data="this.driver"
+                :headers="['Order Id', 'Cancelled At', 'Amount']"
+                :keys="{
                   idKey: '_id',
                   firstKey: 'orderId',
                   secondKey: 'updatedAt',
                   thirdKey: 'orderAmount',
-                }" />
+                }"
+              />
             </div>
           </div>
         </div>
@@ -93,36 +137,58 @@
             <p class="card-header-text-1 text-dark mb-2">
               Cancelled by Dispatcher
             </p>
-            <div class="card-header-img-holder col-6 d-inline-flex align-items-center">
-              <img src="/images/drivers-icon-1.webp" width="40" height="40" alt="Pending Roll-over"
-                class="d-block mw-100 h-auto" />
+            <div
+              class="card-header-img-holder col-6 d-inline-flex align-items-center"
+            >
+              <img
+                src="/images/drivers-icon-1.webp"
+                width="40"
+                height="40"
+                alt="Pending Roll-over"
+                class="d-block mw-100 h-auto"
+              />
               <p class="title-1 ms-3">{{ state.dispatcher.value }}</p>
             </div>
             <div class="card-header-cntnt-holder col-6 text-end">
-              <p :class="`card-header-text-2 ${getGrowthColor(
-                state?.dispatcher?.growth
-              )}`">
+              <p
+                :class="`card-header-text-2 ${getGrowthColor(
+                  state?.dispatcher?.growth
+                )}`"
+              >
                 {{ state.dispatcher.growth }}%
               </p>
             </div>
           </div>
           <div class="card-body-1 row">
             <div class="col-6">
-              <Timeline :items="state.dispatcher.timeline" title="Cancelled by Dispatcher">
+              <Timeline
+                :items="state.dispatcher.timeline"
+                title="Cancelled by Dispatcher"
+              >
                 <template #trigger="{ openDrawer }">
-                  <a href="javascript:" @click="openDrawer" class="text-link-1 text-black opacity-75 border-0">
-                    <i class="fas fa-eye me-1"></i> View</a>
+                  <a
+                    href="javascript:"
+                    @click="openDrawer"
+                    class="text-link-1 text-black opacity-75 border-0"
+                  >
+                    <i class="fas fa-eye me-1"></i> View</a
+                  >
                 </template>
               </Timeline>
             </div>
             <div class="col-6 text-end">
-              <OrderAnalytics id="ao-pending" title="Cancelled by Dispatcher" :data="this.dispatcher"
-                :headers="['Order Id', 'Cancelled At', 'Amount']" :keys="{
+              <OrderAnalytics
+                id="ao-pending"
+                title="Cancelled by Dispatcher"
+                :data="this.dispatcher"
+                :headers="['Order Id', 'Cancelled At', 'Amount']"
+                :keys="{
                   idKey: '_id',
                   firstKey: 'orderId',
                   secondKey: 'updatedAt',
                   thirdKey: 'orderAmount',
-                }" />
+                }"
+              />
             </div>
           </div>
         </div>
@@ -131,36 +197,58 @@
         <div class="card rounded-4 p-3">
           <div class="card-header-1 row align-items-center">
             <p class="card-header-text-1 text-dark mb-2">Cancelled by System</p>
-            <div class="card-header-img-holder col-6 d-inline-flex align-items-center">
-              <img src="/images/drivers-icon-1.webp" width="40" height="40" alt="Pending Roll-over"
-                class="d-block mw-100 h-auto" />
+            <div
+              class="card-header-img-holder col-6 d-inline-flex align-items-center"
+            >
+              <img
+                src="/images/drivers-icon-1.webp"
+                width="40"
+                height="40"
+                alt="Pending Roll-over"
+                class="d-block mw-100 h-auto"
+              />
               <p class="title-1 ms-3">{{ state.system.value }}</p>
             </div>
             <div class="card-header-cntnt-holder col-6 text-end">
-              <p :class="`card-header-text-2 ${getGrowthColor(
-                state?.system?.growth
-              )}`">
+              <p
+                :class="`card-header-text-2 ${getGrowthColor(
+                  state?.system?.growth
+                )}`"
+              >
                 {{ state.system.growth }}%
               </p>
             </div>
           </div>
           <div class="card-body-1 row">
             <div class="col-6">
-              <Timeline :items="state.system.timeline" title="Cancelled by System">
+              <Timeline
+                :items="state.system.timeline"
+                title="Cancelled by System"
+              >
                 <template #trigger="{ openDrawer }">
-                  <a href="javascript:" @click="openDrawer" class="text-link-1 text-black opacity-75 border-0">
-                    <i class="fas fa-eye me-1"></i> View</a>
+                  <a
+                    href="javascript:"
+                    @click="openDrawer"
+                    class="text-link-1 text-black opacity-75 border-0"
+                  >
+                    <i class="fas fa-eye me-1"></i> View</a
+                  >
                 </template>
               </Timeline>
             </div>
             <div class="col-6 text-end">
-              <OrderAnalytics id="ao-pending" title="Cancelled by system" :data="this.system"
-                :headers="['Order Id', 'Cancelled At', 'Amount']" :keys="{
+              <OrderAnalytics
+                id="ao-pending"
+                title="Cancelled by system"
+                :data="this.system"
+                :headers="['Order Id', 'Cancelled At', 'Amount']"
+                :keys="{
                   idKey: '_id',
                   firstKey: 'orderId',
                   secondKey: 'updatedAt',
                   thirdKey: 'orderAmount',
-                }" />
+                }"
+              />
             </div>
           </div>
         </div>
@@ -170,51 +258,81 @@
         <div class="card rounded-4 p-3 h-100">
           <div class="cc-header-1 row align-items-center">
             <div class="cc-header-1-col col-3">
-              <v-text-field type="text" prefix="🔍" placeholder="Search..." id="to-search" outlined hide-details dense
-                class="rounded-lg" v-model="search" />
+              <v-text-field
+                type="text"
+                prefix="🔍"
+                placeholder="Search..."
+                id="to-search"
+                outlined
+                hide-details
+                dense
+                class="rounded-lg"
+                v-model="search"
+              />
             </div>
-            <!-- <div class="cc-header-1-col col-3">
-              <all-order-status-selector @update="afterSelectOrderStatus" />
-            </div> -->
           </div>
           <div class="table-responsive">
-            <v-data-table :headers="headers" ref="dataTable" multi-sort :page.sync="page" hide-default-footer
-              :items="list" :items-per-page="10" show-expand single-expand :mobile-breakpoint="0" class="elevation-0"
-              :search="search" :loading="loading" item-key="_id" @page-count="pageCount = $event">
+            <v-data-table
+              :headers="headers"
+              ref="dataTable"
+              multi-sort
+              :page.sync="page"
+              hide-default-footer
+              :items="list"
+              :items-per-page="10"
+              :mobile-breakpoint="0"
+              class="elevation-0"
+              :search="search"
+              :loading="loading"
+              item-key="_id"
+              @page-count="pageCount = $event"
+            >
               <template #[`item.status`]="{ item }">
-                <span :class="{
-                  'badge badge-red-1': item.status.includes('CANCELLED'),
-                  'badge badge-yellow-1': item.status.includes('PROGRESS'),
-                  'badge badge-green-1': item.status.includes('DELIVERED'),
-                  'badge badge-blue-1':
-                    item.status.includes('PENDING') ||
-                    item.status.includes('RESCHEDULE'),
-                }">
+                <span
+                  :class="{
+                    'badge badge-red-1': item.status.includes('CANCELLED'),
+                    'badge badge-yellow-1': item.status.includes('PROGRESS'),
+                    'badge badge-green-1': item.status.includes('DELIVERED'),
+                    'badge badge-blue-1':
+                      item.status.includes('PENDING') ||
+                      item.status.includes('RESCHEDULE'),
+                  }"
+                >
                   {{ item.status.replaceAll("_", " ") }}
                 </span>
               </template>
               <template #[`item.product`]="{ item }">
                 <div>
-                  {{item.product?.map((p) => p.name).join(", ")}}
+                  {{ item.product?.map((p) => p.name).join(", ") }}
                   <br />
                   {{ formatWeight(item.orderQuantity) }}
                 </div>
               </template>
               <template #[`item.createdAt`]="{ item }">
-                {{ new Date(item.createdAt).toDateString("ca") }} <br />
-                <!-- {{ $timeAgo.format(new Date(item.updatedAt)) }} -->
+                {{ formatTime(item.createdAt, "MM/DD/YYYY") }}<br />
+                {{ formatTime(item.createdAt, "hh:mm A") }}
               </template>
               <template #[`item.orderQuantity`]="{ item }">
                 {{ formatWeight(item.orderQuantity) }}
               </template>
               <template #[`item.orderId`]="{ item }">
                 <div class="dt-type-numeric dtr-control">
-                  <nuxt-link :to="`/orders/details/${item._id}`" class="order-id-text-1 text-decoration-none d-block">{{
-                    item.orderId }}</nuxt-link>
+                  <nuxt-link
+                    :to="`/orders/details/${item._id}`"
+                    class="order-id-text-1 text-decoration-none d-block"
+                    >{{ item.orderId }}</nuxt-link
+                  >
                   <div class="d-flex align-center justify-start pa-1">
-                    <blocked-history v-if="item.driver && item.driver?.blocked" :items="item.driver.blockHistory" />
+                    <blocked-history
+                      v-if="item.driver && item.driver?.blocked"
+                      :items="item.driver.blockHistory"
+                    />
 
-                    <complaint v-if="item.hasComplaint" showingStyle="icon" :defaultQuery="`?order=${item._id}`" />
+                    <complaint
+                      v-if="item.hasComplaint"
+                      showingStyle="icon"
+                      :defaultQuery="`?order=${item._id}`"
+                    />
                   </div>
                 </div>
               </template>
@@ -223,12 +341,19 @@
               </template>
               <template #[`item.customer`]="{ item }">
                 <div>
-                  <nuxt-link :to="`/clients/details/${item?.client?._id}`"
-                    class="text-black fw-medium text-decoration-underline mb-1 d-table opacity-75">{{
-                      item?.client?.fullName }}</nuxt-link>
+                  <nuxt-link
+                    :to="`/clients/details/${item?.client?._id}`"
+                    class="text-black fw-medium text-decoration-underline mb-1 d-table opacity-75"
+                    >{{ item?.client?.fullName }}</nuxt-link
+                  >
                   <v-tooltip top>
                     <template v-slot:activator="{ on, attrs }">
-                      <span class="d-inline-block text-truncate" style="max-width: 100px" v-bind="attrs" v-on="on">
+                      <span
+                        class="d-inline-block text-truncate"
+                        style="max-width: 100px"
+                        v-bind="attrs"
+                        v-on="on"
+                      >
                         {{ item?.client?.address }}
                       </span>
                     </template>
@@ -239,59 +364,73 @@
               </template>
               <template #[`item.creator`]="{ item }">
                 <div>
-                  <a href="javascript:" class="text-black fw-medium mb-1 d-table opacity-75">{{ item?.creator?.role
-                  }}</a>
+                  <a
+                    href="javascript:"
+                    class="text-black fw-medium mb-1 d-table opacity-75"
+                    >{{ item?.creator?.role }}</a
+                  >
                   {{ item?.creator?.fullName }}
                 </div>
               </template>
-              <!-- <template #[`item.actions`]="{ item }">
-              <div class="d-flex align-center justify-space-between">
-                <chat-with-person v-if="item.driver" :orderId="item._id" :name="item.driver.fullName" />
-                <nuxt-link :to="'/orders/details/' + item._id" class="list-action-1 mx-1" title="View"><i
-                    class="fas fa-eye"></i></nuxt-link>
-                <delete-order :id="item._id" :reloadRequired="false" @update="getData" />
-              </div>
-            </template> -->
-              <template #expanded-item="{ headers, item }">
-                <td :colspan="headers.length">
-                  <div class="px-10 py-2 expanded-content">
-                    <!-- ETA Column Content -->
-                    <div class="mb-2">
-                      <div>
-                        ETA:
-                        <p>Approximate Arrival</p>
-                        {{
-                          item.expectedDeliveryTime
-                            ? formatTime(
-                              item.status.includes("RESCHEDULED")
-                                ? item.deliveryDate
-                                : item.expectedDeliveryTime
-                            )
-                            : "To be calculated"
-                        }}
-                      </div>
-                    </div>
-
-                    <!-- Actions Column Content -->
-                    <div>
-                      Actions:
-                      <div class="d-flex align-center">
-                        <chat-with-person v-if="item.driver" :orderId="item._id" :name="item.driver.fullName + ' ' + item.driver.lastName
-                          " class="mr-2" />
-                        <nuxt-link :to="'/orders/details/' + item._id" class="list-action-1 mx-1" title="View">
-                          <i class="fas fa-eye"></i>
-                        </nuxt-link>
-                        <delete-order :id="item._id" :reloadRequired="false" @update="getData" class="ml-2" />
-                      </div>
-                    </div>
+              <template #[`item.ETAValue`]="{ item }">
+                <div>
+                  <div>
+                    {{
+                      item.expectedDeliveryTime
+                        ? formatTime(
+                            item.status.includes("RESCHEDULED")
+                              ? item.deliveryDate
+                              : item.expectedDeliveryTime
+                          )
+                        : "To be calculated"
+                    }}
                   </div>
-                </td>
+                </div>
+              </template>
+              <template #[`item.actions`]="{ item }">
+                <div class="mb-2">
+                  <div class="d-flex align-center ga-8">
+                    <nuxt-link
+                      :to="'/orders/details/' + item._id"
+                      class="list-action-1 mx-1 black--text"
+                      title="View"
+                    >
+                      <i class="fas fa-eye"></i>
+                    </nuxt-link>
+                    <delete-order
+                      :id="item._id"
+                      :reloadRequired="false"
+                      @update="getData"
+                      class="ml-2"
+                    />
+                    <chat-with-person
+                      v-if="item.driver"
+                      :orderId="item._id"
+                      showingStyle="icon"
+                      :name="item.driver.fullName"
+                      class="ml-2"
+                    />
+                    <complaint
+                      v-if="item.hasComplaint"
+                      showingStyle="icon"
+                      :defaultQuery="`?order=${item._id}`"
+                    />
+                  </div>
+                </div>
               </template>
             </v-data-table>
           </div>
           <div class="d-flex align-center justify-end">
-            <v-pagination v-model="page" class="elevation-0" color="primary" circle total-visible="5"
-              prev-icon="mdi-menu-left" next-icon="mdi-menu-right" :length="pageCount"></v-pagination>
+            <v-pagination
+              v-model="page"
+              class="elevation-0"
+              color="primary"
+              circle
+              total-visible="5"
+              prev-icon="mdi-menu-left"
+              next-icon="mdi-menu-right"
+              :length="pageCount"
+            ></v-pagination>
           </div>
         </div>
       </div>
@@ -467,27 +606,26 @@ export default {
           filterable: true,
           cellClass: ["text-no-wrap px-0"],
         },
-        // {
-        //   text: "ETA",
-        //   value: "ETA",
-        //   sortable: true,
-        //   align: "center",
-        //   sortable: true,
-        //   class: "text-no-wrap subtitle-1 px-0",
-        //   groupable: true,
-        //   filterable: true,
-        //   cellClass: ["text-no-wrap px-1"],
-        // },
-        // {
-        //   text: "Actions",
-        //   value: "actions",
-        //   sortable: false,
-        //   sortable: false,
-        //   class: "text-no-wrap subtitle-1 px-0",
-        //   groupable: false,
-        //   filterable: false,
-        //   cellClass: ["text-no-wrap px-1"],
-        // },
+        {
+          text: "ETA",
+          value: "ETAValue",
+          align: "center",
+          sortable: true,
+          class: "text-no-wrap subtitle-1 px-0",
+          groupable: true,
+          filterable: true,
+          cellClass: ["text-no-wrap px-1"],
+        },
+        {
+          text: "Actions",
+          value: "actions",
+          align: "center",
+          sortable: false,
+          class: "text-no-wrap subtitle-1 px-0",
+          groupable: false,
+          filterable: false,
+          cellClass: ["text-no-wrap px-1"],
+        },
       ],
     };
   },
@@ -568,7 +706,7 @@ export default {
             const previousStart = new Date(originalStart);
             previousStart.setDate(
               originalStart.getDate() -
-              (originalEnd - originalStart) / (1000 * 60 * 60 * 24)
+                (originalEnd - originalStart) / (1000 * 60 * 60 * 24)
             );
 
             const previousEnd = new Date(originalStart);

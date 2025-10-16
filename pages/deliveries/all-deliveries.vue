@@ -147,7 +147,7 @@ LazyHydrate
               </template>
               <template #[`item.actions`]="{ item }">
                 <div class="list-actions">
-                  <nuxt-link :to="'/orders/details/' + item._id" class="di-opener list-action-1" title="View"><i
+                  <nuxt-link :to="'/orders/details/' + item._id" class="di-opener list-action-1 black--text"  title="View"><i
                       class="fas fa-eye"></i></nuxt-link>
                   <delete-order :id="item._id" @update="getData" :reloadRequired="false" />
                 </div>

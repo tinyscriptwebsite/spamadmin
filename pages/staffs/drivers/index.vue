@@ -6,8 +6,11 @@
         <!-- <user-selector /> -->
         <v-divider vertical class="px-1" />
         <!-- <add-driver @update="getData" /> -->
-        <nuxt-link to="/staffs/drivers/adddriver"
-          class="btn-blue-1 text-decoration-none d-table ms-auto white--text">Add Driver</nuxt-link>
+        <nuxt-link
+          to="/staffs/drivers/adddriver"
+          class="btn-blue-1 text-decoration-none d-table ms-auto white--text"
+          >Add Driver</nuxt-link
+        >
       </div>
     </div>
     <div class="row gx-3">
@@ -15,30 +18,41 @@
         <div class="card rounded-4 p-3">
           <div class="card-header-1 row align-items-center">
             <p class="card-header-text-1 text-dark mb-2">Total Salary</p>
-            <div class="card-header-img-holder col-6 d-inline-flex align-items-center">
+            <div
+              class="card-header-img-holder col-6 d-inline-flex align-items-center"
+            >
               <p class="title-1">${{ state?.totalSalary?.value || 0 }}</p>
             </div>
             <div class="card-header-cntnt-holder col-6 text-end">
-              <p :class="`card-header-text-2 ${getGrowthColor(
-                state?.totalSalary?.growth
-              )}`">
+              <p
+                :class="`card-header-text-2 ${getGrowthColor(
+                  state?.totalSalary?.growth
+                )}`"
+              >
                 {{ state?.totalSalary?.growth }}%
               </p>
             </div>
           </div>
           <div class="card-body-1 row">
             <div class="col-6">
-              <a href="javascript:" class="text-link-1 text-black opacity-75 border-0 ao-analytics-opener opacity-75"
+              <a
+                class="text-link-1 text-black border-0 ao-analytics-opener border-b text-decoration"
                 @click="
                   openTabsTimeline(
                     'Total Salary',
                     state.totalSalary?.value,
                     state.totalSalary?.timeline
                   )
-                  ">View</a>
+                "
+                >View</a
+              >
             </div>
             <div class="col-6 text-end">
-              <ReusableAnalytics title="Total Salary" :data="customerList" calcKey="salary" />
+              <ReusableAnalytics
+                title="Total Salary"
+                :data="customerList"
+                calcKey="salary"
+              />
             </div>
           </div>
         </div>
@@ -49,30 +63,42 @@
             <p class="card-header-text-1 text-dark mb-2">
               Total Order Delivered
             </p>
-            <div class="card-header-img-holder col-6 d-inline-flex align-items-center">
+            <div
+              class="card-header-img-holder col-6 d-inline-flex align-items-center"
+            >
               <p class="title-1">{{ state?.totalOrderDeliverd?.value || 0 }}</p>
             </div>
             <div class="card-header-cntnt-holder col-6 text-end">
-              <p :class="`card-header-text-2 ${getGrowthColor(
-                state?.totalOrderDeliverd?.growth
-              )}`">
+              <p
+                :class="`card-header-text-2 ${getGrowthColor(
+                  state?.totalOrderDeliverd?.growth
+                )}`"
+              >
                 {{ state?.totalOrderDeliverd?.growth }}%
               </p>
             </div>
           </div>
           <div class="card-body-1 row">
             <div class="col-6">
-              <a href="javascript:" class="text-link-1 text-black opacity-75 border-0 ao-analytics-opener opacity-75"
+              <a
+                href="javascript:"
+                class="text-link-1 text-black border-0 ao-analytics-opener border-b text-decoration"
                 @click="
                   openTimeline(
                     'Total Order Delivered',
                     state?.totalOrderDeliverd?.value,
                     state.totalOrderDeliverd?.timeline
                   )
-                  ">View</a>
+                "
+                >View</a
+              >
             </div>
             <div class="col-6 text-end">
-              <ReusableAnalytics title="Total Order Delivered" :data="analytics" calcKey="order" />
+              <ReusableAnalytics
+                title="Total Order Delivered"
+                :data="analytics"
+                calcKey="order"
+              />
             </div>
           </div>
         </div>
@@ -83,30 +109,42 @@
             <p class="card-header-text-1 text-dark mb-2">
               Total Received Amount
             </p>
-            <div class="card-header-img-holder col-6 d-inline-flex align-items-center">
+            <div
+              class="card-header-img-holder col-6 d-inline-flex align-items-center"
+            >
               <p class="title-1">${{ state?.totalReceivable?.value || 0 }}</p>
             </div>
             <div class="card-header-cntnt-holder col-6 text-end">
-              <p :class="`card-header-text-2 ${getGrowthColor(
-                state?.totalReceivable?.growth
-              )}`">
+              <p
+                :class="`card-header-text-2 ${getGrowthColor(
+                  state?.totalReceivable?.growth
+                )}`"
+              >
                 {{ state?.totalReceivable?.growth }}%
               </p>
             </div>
           </div>
           <div class="card-body-1 row">
             <div class="col-6">
-              <a href="javascript:" class="text-link-1 text-black opacity-75 border-0 ao-analytics-opener opacity-75"
+              <a
+                href="javascript:"
+                class="text-link-1 text-black border-0 ao-analytics-opener border-b text-decoration"
                 @click="
                   openTimeline(
                     'Total Received Amount',
                     state?.totalReceivable?.value,
                     state?.totalReceivable?.timeline
                   )
-                  ">View</a>
+                "
+                >View</a
+              >
             </div>
             <div class="col-6 text-end">
-              <ReusableAnalytics title="Total Received Amount" :data="analytics" calcKey="receivedAmount" />
+              <ReusableAnalytics
+                title="Total Received Amount"
+                :data="analytics"
+                calcKey="receivedAmount"
+              />
             </div>
           </div>
         </div>
@@ -115,44 +153,64 @@
         <div class="card rounded-4 p-3">
           <div class="card-header-1 row align-items-center">
             <p class="card-header-text-1 text-dark mb-2">Product Quantity</p>
-            <div class="card-header-img-holder col-6 d-inline-flex align-items-center">
+            <div
+              class="card-header-img-holder col-6 d-inline-flex align-items-center"
+            >
               <p class="title-1">
                 {{ formatWeight(state?.totalProductQuantity?.value || 0) }}
               </p>
             </div>
             <div class="card-header-cntnt-holder col-6 text-end">
-              <p :class="`card-header-text-2 ${getGrowthColor(
-                state?.totalProductQuantity?.growth
-              )}`">
+              <p
+                :class="`card-header-text-2 ${getGrowthColor(
+                  state?.totalProductQuantity?.growth
+                )}`"
+              >
                 {{ state?.totalProductQuantity?.growth }}%
               </p>
             </div>
           </div>
           <div class="card-body-1 row">
             <div class="col-6">
-              <a href="javascript:" class="text-link-1 text-black opacity-75 border-0 ao-analytics-opener opacity-75"
+              <a
+                href="javascript:"
+                class="text-link-1 text-black border-0 ao-analytics-opener border-b text-decoration"
                 @click="
                   openTimeline(
                     'Product Quantity',
                     state?.totalProductQuantity?.value,
                     state?.totalProductQuantity?.timeline
                   )
-                  ">View</a>
+                "
+                >View</a
+              >
             </div>
             <div class="col-6 text-end">
-              <ReusableAnalytics title="Product Quantity" :data="analytics" calcKey="productSold" />
+              <ReusableAnalytics
+                title="Product Quantity"
+                :data="analytics"
+                calcKey="productSold"
+              />
             </div>
           </div>
         </div>
       </div>
       <div class="col-4 mb-3">
-        <Timeline title="Unpaid Collection" :items="state?.TotalUnpaidCollection?.timeline">
+        <Timeline
+          title="Unpaid Collection"
+          :items="state?.TotalUnpaidCollection?.timeline"
+        >
           <template #trigger="{ openDrawer }">
-            <div @click="openDrawer" class="card rounded-4 p-4 cursor-pointer ao-analytics-opener"
-              data-id="#oq-timeline">
+            <div
+              @click="openDrawer"
+              class="card rounded-4 p-4 cursor-pointer ao-analytics-opener"
+              data-id="#oq-timeline"
+            >
               <div class="card-body-1 row align-items-center">
                 <div class="col-7 pe-0">
-                  <p class="card-header-text-2 fw-semibold text-dark text-decoration-underline">
+                  <p
+                    class="card-header-text-2 fw-semibold text-dark text-decoration-underline"
+                  >
                     Unpaid Collection
                   </p>
                 </div>
@@ -167,13 +225,21 @@
         </Timeline>
       </div>
       <div class="col-4 mb-3">
-        <Timeline title="Received Collection" :items="state?.TotalReceivedCollection?.timeline">
+        <Timeline
+          title="Received Collection"
+          :items="state?.TotalReceivedCollection?.timeline"
+        >
           <template #trigger="{ openDrawer }">
-            <div @click="openDrawer" class="card rounded-4 p-4 cursor-pointer ao-analytics-opener"
-              data-id="#oq-timeline">
+            <div
+              @click="openDrawer"
+              class="card rounded-4 p-4 cursor-pointer ao-analytics-opener"
+              data-id="#oq-timeline"
+            >
               <div class="card-body-1 row align-items-center">
                 <div class="col-7 pe-0">
-                  <p class="card-header-text-2 fw-semibold text-dark text-decoration-underline">
+                  <p
+                    class="card-header-text-2 fw-semibold text-dark text-decoration-underline"
+                  >
                     Received Collection
                   </p>
                 </div>
@@ -190,11 +256,16 @@
       <div class="col-4 mb-3">
         <Timeline title="Roll-Over" :items="state?.TotalRollOver?.timeline">
           <template #trigger="{ openDrawer }">
-            <div @click="openDrawer" class="card rounded-4 p-4 cursor-pointer ao-analytics-opener"
-              data-id="#oq-timeline">
+            <div
+              @click="openDrawer"
+              class="card rounded-4 p-4 cursor-pointer ao-analytics-opener"
+              data-id="#oq-timeline"
+            >
               <div class="card-body-1 row align-items-center">
                 <div class="col-7 pe-0">
-                  <p class="card-header-text-2 fw-semibold text-dark text-decoration-underline">
+                  <p
+                    class="card-header-text-2 fw-semibold text-dark text-decoration-underline"
+                  >
                     Rollover
                   </p>
                 </div>
@@ -214,24 +285,52 @@
         <div class="cc-header-1 row align-items-center">
           <div class="cc-header-1-col col-6">
             <div class="form-group position-relative search-input-group h-100">
-              <input type="text" class="form-control shadow-none search-input h-100" placeholder="Search..."
-                id="to-search" v-model="search" />
-              <img src="/images/Icon-search.svg" width="15" height="16" alt="🔍" class="search-input-icon" />
+              <input
+                type="text"
+                class="form-control shadow-none search-input h-100"
+                placeholder="Search..."
+                id="to-search"
+                v-model="search"
+              />
+              <img
+                src="/images/Icon-search.svg"
+                width="15"
+                height="16"
+                alt="🔍"
+                class="search-input-icon"
+              />
             </div>
           </div>
           <div class="cc-header-1-col col-6">
             <v-card outlined rounded="lg" class="pa-1">
-              <v-tabs v-model="querySwitch" hide-slider fixed-tabs :show-arrows="false" height="38"
-                active-class="black white--text rounded-lg" class="primary--text">
+              <v-tabs
+                v-model="querySwitch"
+                hide-slider
+                fixed-tabs
+                :show-arrows="false"
+                height="38"
+                active-class="black white--text rounded-lg"
+                class="primary--text"
+              >
                 <v-tab v-for="item in tabs" :key="item">{{ item }}</v-tab>
               </v-tabs>
             </v-card>
           </div>
         </div>
         <div class="table-responsive">
-          <v-data-table :headers="headers" hide-default-footer :items="customerList" :items-per-page="20"
-            :mobile-breakpoint="0" class="elevation-0" :search="search" :page.sync="page" :loading="loading"
-            item-key="_id" @page-count="pageCount = $event">
+          <v-data-table
+            :headers="headers"
+            hide-default-footer
+            :items="customerList"
+            :items-per-page="20"
+            :mobile-breakpoint="0"
+            class="elevation-0"
+            :search="search"
+            :page.sync="page"
+            :loading="loading"
+            item-key="_id"
+            @page-count="pageCount = $event"
+          >
             <template #[`item.delivered`]="{ item }">
               {{ formatWeight(item.delivered) }}
             </template>
@@ -251,18 +350,25 @@
                     ? `${item.workingArea?.length}+`
                     : 0
                 }}</span>
-                <area-code-review :area="item.workingArea" :mapKey="`map${item._id}`" />
+                <area-code-review
+                  :area="item.workingArea"
+                  :mapKey="`map${item._id}`"
+                />
               </div>
             </template>
             <template #[`item.fullName`]="{ item }">
               <div>
-                <span class="font-weight-bold black--text">{{ item.fullName }} {{ item.lastName }}</span><br />
+                <span class="font-weight-bold black--text"
+                  >{{ item.fullName }} {{ item.lastName }}</span
+                ><br />
                 {{ item.phone }}
               </div>
             </template>
             <template #[`item.status`]="{ item }">
               <div>
-                <span v-if="item.isOnline" class="badge badge-green-1">Online</span>
+                <span v-if="item.isOnline" class="badge badge-green-1"
+                  >Online</span
+                >
                 <span v-else class="badge badge-red-1">Offline</span>
               </div>
             </template>
@@ -273,30 +379,64 @@
             </template>
             <template #[`item.actions`]="{ item }">
               <div class="list-actions">
-                <a href="/app-release-asdsdsdsd2133423434(16_04_04).apk" class="list-action-1" title="View Docs"><img
-                    src="/images/doc-view-icon-1.png" width="24" height="24" alt="View Docs"
-                    class="d-block mw-100 h-auto" /></a>
+                <a
+                  href="/app-release-asdsdsdsd2133423434(16_04_04).apk"
+                  class="list-action-1"
+                  title="View Docs"
+                  ><img
+                    src="/images/doc-view-icon-1.svg"
+                    width="24"
+                    height="24"
+                    alt="View Docs"
+                    class="d-block mw-100 h-auto"
+                /></a>
 
-                <nuxt-link :to="`/staffs/drivers/details/${item._id}`" class="text-blue-1 mx-1 mt-1" title="View"><i
-                    class="fas fa-eye"></i></nuxt-link>
-                <nuxt-link :to="`/staffs/drivers/edit/${item?._id}`" class="text-blue-1 mx-1 mt-1" title="Edit"><i
-                    class="fas fa-pencil"></i></nuxt-link>
+                <nuxt-link
+                  :to="`/staffs/drivers/details/${item._id}`"
+                  class="mx-1 mt-1"
+                  title="View"
+                  ><i class="fas fa-eye"></i
+                ></nuxt-link>
+                <nuxt-link
+                  :to="`/staffs/drivers/edit/${item?._id}`"
+                  class="mx-1 mt-1"
+                  title="Edit"
+                  ><i class="fas fa-pencil"></i
+                ></nuxt-link>
                 <delete-driver :id="item._id" @update="getData" />
               </div>
             </template>
           </v-data-table>
         </div>
         <div class="d-flex align-center justify-end">
-          <v-pagination v-model="page" class="elevation-0" color="primary" circle total-visible="5"
-            prev-icon="mdi-menu-left" next-icon="mdi-menu-right" :length="pageCount"></v-pagination>
+          <v-pagination
+            v-model="page"
+            class="elevation-0"
+            color="primary"
+            circle
+            total-visible="5"
+            prev-icon="mdi-menu-left"
+            next-icon="mdi-menu-right"
+            :length="pageCount"
+          ></v-pagination>
         </div>
       </v-card>
     </div>
 
-    <TabsTimeline ref="tabsTimelineRef" :title="timelineTitle" :items="timelineItems"
-      :tabs="['Paid Salary', 'Unpaid Salary']" :statusKeys="['Paid', 'Unpaid']" />
+    <TabsTimeline
+      ref="tabsTimelineRef"
+      :title="timelineTitle"
+      :items="timelineItems"
+      :tabs="['Paid Salary', 'Unpaid Salary']"
+      :statusKeys="['Paid', 'Unpaid']"
+    />
 
-    <Timeline2 ref="timelineRef" :title="timelineTitle" :state="timelineState" :items="timelineItems" />
+    <Timeline2
+      ref="timelineRef"
+      :title="timelineTitle"
+      :state="timelineState"
+      :items="timelineItems"
+    />
   </div>
 </template>
 
@@ -584,7 +724,7 @@ export default {
           const previousStart = new Date(originalStart);
           previousStart.setDate(
             originalStart.getDate() -
-            (originalEnd - originalStart) / (1000 * 60 * 60 * 24)
+              (originalEnd - originalStart) / (1000 * 60 * 60 * 24)
           );
 
           const previousEnd = new Date(originalStart);
@@ -712,8 +852,9 @@ export default {
 
                   if (amount > 0) {
                     paidDetails.push({
-                      first: `${customerName} - paid by ${order?.creator?.fullName || "N/A"
-                        } at ${moment(order.createdAt).format("hh:mma")}`,
+                      first: `${customerName} - paid by ${
+                        order?.creator?.fullName || "N/A"
+                      } at ${moment(order.createdAt).format("hh:mma")}`,
                       second: `$${amount}`,
                       status: "Paid",
                     });
@@ -795,8 +936,9 @@ export default {
                     return {
                       first: `#${order.orderId} - ${productName(
                         order.product
-                      )} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName
-                        } ${order.driver.lastName}`,
+                      )} - at ${moment(order.createdAt).format("hh:mma")} by ${
+                        order.driver.fullName
+                      } ${order.driver.lastName}`,
                       second: `${formatWeight(
                         order.product.reduce(
                           (total, prd) => total + prd.soldQuantity,
@@ -821,9 +963,11 @@ export default {
                     )}`,
                     details: dateWiseOrder.orders.map((order) => {
                       return {
-                        first: `#${order.orderId} - ${order.client.fullName
-                          } - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName
-                          } ${order.driver.lastName}`,
+                        first: `#${order.orderId} - ${
+                          order.client.fullName
+                        } - at ${moment(order.createdAt).format("hh:mma")} by ${
+                          order.driver.fullName
+                        } ${order.driver.lastName}`,
                         second: `$${order.receivedAmount}`,
                       };
                     }),
@@ -842,9 +986,11 @@ export default {
                   )}`,
                   details: dateWiseOrder.orders.map((order) => {
                     return {
-                      first: `#${order.orderId} - ${order.client.fullName
-                        } - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName
-                        } ${order.driver.lastName}`,
+                      first: `#${order.orderId} - ${
+                        order.client.fullName
+                      } - at ${moment(order.createdAt).format("hh:mma")} by ${
+                        order.driver.fullName
+                      } ${order.driver.lastName}`,
                       second: `$${order.unpaidCollection}`,
                     };
                   }),
@@ -865,11 +1011,14 @@ export default {
                   )}`,
                   details: dateWiseOrder.orders.map((order) => {
                     return {
-                      first: `#${order.orderId} - ${order.client.fullName
-                        } - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName
-                        } ${order.driver.lastName}`,
-                      second: `$${order.unpaidCollection + order.paidCollection
-                        }`,
+                      first: `#${order.orderId} - ${
+                        order.client.fullName
+                      } - at ${moment(order.createdAt).format("hh:mma")} by ${
+                        order.driver.fullName
+                      } ${order.driver.lastName}`,
+                      second: `$${
+                        order.unpaidCollection + order.paidCollection
+                      }`,
                     };
                   }),
                 };

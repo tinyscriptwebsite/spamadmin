@@ -2,16 +2,19 @@
   <div class="card rounded-4 p-3 h-100">
     <div class="d-inline-flex gap-2 align-items-center justify-content-between">
       <p class="co-title-1 mb-3">Driver Details</p>
+
       <div class="col-md-6 text-end">
-        <a class="btn-bordered-1 me-2 d-inline-block" @click="$router.go(-1)"
+        <a
+          class="btn-bordered-1 me-2 black--text d-inline-block"
+          @click="$router.go(-1)"
           ><i class="fas fa-times me-1"></i> Close</a
         >
         <v-btn
+          class="btn-blue-1 white--text d-inline-block"
+          @click="submit"
           :loading="loading"
           large
-          class="blue rounded-lg white--text"
           depressed
-          @click="submit"
           ><i class="fas fa-save me-1"></i> Save</v-btn
         >
       </div>
@@ -288,13 +291,12 @@
         <a class="btn-blue-1 white--text" @click="copyToClipboard"
           >Copy Details</a
         >
-        <v-btn
+        <a
           :loading="autoGenerateButtonLoading"
-          class="blue white--text rounded-lg"
-          outlined
-          large
+          class="btn-bordered-1 me-2 black--text d-inline-block"
           @click="autoGenerateButton"
-          >Auto Generate</v-btn
+        >
+          Auto Generate</a
         >
       </div>
     </div>
@@ -325,7 +327,7 @@
 
     <a
       @click="body.workingArea.push('')"
-      class="text-link-2 text-blue-1 border-0 my-3 d-table postal-area-adder-1"
+      class="text-link-2 text-black-1 border-0 my-3 d-table postal-area-adder-1"
       ><i class="fas fa-plus me-1"></i> Add more...</a
     >
 
@@ -1244,11 +1246,27 @@ export default {
       const workingDays = [
         { name: "Sunday", selected: this.sunday, payload: this.sundayPayload },
         { name: "Monday", selected: this.monday, payload: this.mondayPayload },
-        { name: "Tuesday", selected: this.tuesday, payload: this.tuesdayPayload },
-        { name: "Wednesday", selected: this.wednesday, payload: this.wednesdayPayload },
-        { name: "Thursday", selected: this.thursday, payload: this.thursdayPayload },
+        {
+          name: "Tuesday",
+          selected: this.tuesday,
+          payload: this.tuesdayPayload,
+        },
+        {
+          name: "Wednesday",
+          selected: this.wednesday,
+          payload: this.wednesdayPayload,
+        },
+        {
+          name: "Thursday",
+          selected: this.thursday,
+          payload: this.thursdayPayload,
+        },
         { name: "Friday", selected: this.friday, payload: this.fridayPayload },
-        { name: "Saturday", selected: this.saturday, payload: this.saturdayPayload },
+        {
+          name: "Saturday",
+          selected: this.saturday,
+          payload: this.saturdayPayload,
+        },
       ];
 
       workingDays.forEach((day) => {
@@ -1258,7 +1276,7 @@ export default {
             day.payload.start,
             day.payload.end
           );
-          
+
           if (errorMessage) {
             this.$set(
               this.validationErrors,
@@ -1267,7 +1285,10 @@ export default {
             );
           } else {
             // Clear any existing timing error for this day
-            this.$delete(this.validationErrors, `timing_${day.name.toLowerCase()}`);
+            this.$delete(
+              this.validationErrors,
+              `timing_${day.name.toLowerCase()}`
+            );
           }
         }
       });

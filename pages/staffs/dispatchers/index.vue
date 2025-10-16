@@ -142,7 +142,7 @@
             </template>
             <template #[`item.actions`]="{ item }">
               <div class="list-actions">
-                <nuxt-link :to="`/staffs/dispatchers/details/${item._id}`" class="list-action-1" title="View"><i
+                <nuxt-link :to="``" class="list-action-1" title="View"><i
                     class="fas fa-eye"></i></nuxt-link>
                 <delete-dispatcher :id="item._id" @update="getData" />
               </div>

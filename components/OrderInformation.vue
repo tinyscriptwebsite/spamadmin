@@ -3,7 +3,7 @@
     <a
       v-if="!useSingleDrawer"
       @click="drawer = true"
-      class="order-id-text-1 di-opener text-decoration-none"
+      class="order-id-text-1 di-opener text-decoration-underline"
       >#{{ text }}</a
     >
     <v-navigation-drawer
@@ -21,7 +21,7 @@
           <p
             v-if="data"
             title="View All Orders"
-            class="di-title-1 blue--text line-height-1"
+            class="di-title-1 line-height-1"
           >
             #{{ data?.orderId }}
           </p>
@@ -29,23 +29,18 @@
             v-if="data"
             :to="'/orders/details/' + data?._id"
             title="View Order Details"
-            class="map-pop-link-1 ms-2 line-height-1 blue--text"
+            class="map-pop-link-1 ms-2 line-height-1"
             ><i class="fa-solid fa-up-right-from-square"></i
           ></nuxt-link>
 
-          <a
-            v-if="data"
-            @click="refreshData"
-            title="Refresh Data"
-            class="blue--text ms-4"
-          >
+          <a v-if="data" @click="refreshData" title="Refresh Data" class="ms-4">
             <i class="fas fa-sync-alt" :class="{ 'fa-spin': loading }"></i>
           </a>
 
           <a
             @click="drawer = false"
             title="Close"
-            class="di-closer ms-auto me-0 blue--text"
+            class="di-closer ms-auto me-0"
             ><i class="fas fa-times"></i
           ></a>
         </div>
@@ -100,49 +95,18 @@
                   :orderId="data?._id"
                   :currentDriverId="data?.driver?._id || driverId"
                 />
-                <!-- Right side - Actions -->
-                <div
-                  v-if="data"
-                  class="d-flex align-items-center gap-2 ml-auto mb-2"
-                >
-                  <v-btn
-                    style="border: 1px solid black !important"
-                    color="transparent"
-                    class="rounded-lg font-weight-bold me-1 py-5"
-                    depressed
-                    @click="openChat(data)"
-                    title="Chat with Driver"
-                  >
-                    <img
-                      src="/images/chat-icon.svg"
-                      alt="complaint"
-                      width="20"
-                      height="19"
-                      class="mw-100 h-auto"
-                    />
-                    <!-- <span class="font-weight-medium"> Chat</span> -->
-                  </v-btn>
-                  <complaint
-                    v-if="data"
-                    @update="afterEditOrder"
-                    :data="data"
-                    :defaultQuery="`?order=${data?._id}`"
-                  />
-                  <div
-                    v-if="
-                      data?.status.includes('PENDING') ||
-                      data?.status.includes('PROGRESS') ||
-                      data?.status.includes('RESCHEDULE')
-                    "
-                  >
-                    <edit-order :orderData="data" @update="afterEditOrder" />
-                  </div>
-                </div>
               </div>
             </div>
           </div>
           <!-- Action buttons row -->
-          <div class="d-flex mb-3 flex-md-wrap gap-1 p-2">
+          <div class="d-flex mb-3 gap-2 flex-md-wrap p-2">
+            <div>
+              <suspension
+                @update="fetchDriver"
+                v-if="driver?.hasAccess"
+                :id="driver?._id"
+              />
+            </div>
             <reschedule-order
               v-if="
                 (data && data._id && !data?.status?.includes('DELIVERED')) ||
@@ -163,32 +127,55 @@
               :orderId="data?.orderId"
               :order="data"
             />
-            <div class="mr-1">
-              <reorder
-                v-if="
-                  data &&
-                  data?.status.includes('DELIVERED') &&
-                  data.status !== 'DELIVERED_COLLECTION' &&
-                  data?.client &&
-                  data?.product &&
-                  data?.package
-                "
-                :payload="data"
-                @update="afterReorder"
+            <reorder
+              v-if="
+                data &&
+                data?.status.includes('DELIVERED') &&
+                data.status !== 'DELIVERED_COLLECTION' &&
+                data?.client &&
+                data?.product &&
+                data?.package
+              "
+              :payload="data"
+              @update="afterReorder"
+            />
+            <v-btn
+              color="black"
+              class="rounded-lg font-weight-bold py-5"
+              depressed
+              @click="openChat(data)"
+              title="Chat with Driver"
+            >
+              <img
+                src="/images/chat-icon.svg"
+                alt="complaint"
+                width="20"
+                style="filter: invert(1)"
+                height="19"
+                class="mw-100 h-auto"
               />
+              <!-- <span class="font-weight-medium"> Chat</span> -->
+            </v-btn>
+            <complaint
+              v-if="data"
+              @update="afterEditOrder"
+              :data="data"
+              :defaultQuery="`?order=${data?._id}`"
+            />
+            <div
+              v-if="
+                data?.status.includes('PENDING') ||
+                data?.status.includes('PROGRESS') ||
+                data?.status.includes('RESCHEDULE')
+              "
+            >
+              <edit-order :orderData="data" @update="afterEditOrder" />
             </div>
             <UnSuspension
               @update="fetchDriver"
               v-if="!driver?.hasAccess"
               :id="driver?._id"
             />
-            <div>
-              <suspension
-                @update="fetchDriver"
-                v-if="driver?.hasAccess"
-                :id="driver?._id"
-              />
-            </div>
           </div>
           <!-- Suspension section -->
           <div class="oi-dr-sus-rsnsholder w-100 my-2 d-none">
@@ -235,7 +222,7 @@
             <nuxt-link
               v-if="driver"
               :to="`/staffs/drivers/details/${driver?._id}`"
-              class="text-primary text-decoration-none d-flex align-items-center"
+              class="text-black d-flex align-items-center text-decoration-underline"
             >
               <svg
                 width="14"
@@ -270,7 +257,7 @@
               <nuxt-link
                 v-if="data?.client"
                 :to="`/clients/details/${data?.client?._id}`"
-                class="di-text-1 blue--text text-decoration-none border-bottom border-black d-table"
+                class="di-text-1 border-bottom border-black d-table"
                 ><svg
                   width="14"
                   height="10"
@@ -298,11 +285,9 @@
               >
             </div>
             <div class="di-card-2-header-right text-end">
-              <a
-                href="javascript:"
-                class="di-text-2 text-decoration-none blue--text"
-                ><i class="fas fa-phone me-1"></i> {{ data?.client?.phone }}</a
-              >
+              <p class="di-text-2 text-decoration-none">
+                <i class="fas fa-phone me-1"></i> {{ data?.client?.phone }}
+              </p>
             </div>
           </div>
           <patch-order-destination

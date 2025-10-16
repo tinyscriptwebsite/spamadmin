@@ -1,25 +1,40 @@
 <template>
   <div>
     <div v-if="loading" class="loading-overlay">
-      <v-progress-circular indeterminate color="primary" size="64"></v-progress-circular>
+      <v-progress-circular
+        indeterminate
+        color="primary"
+        size="64"
+      ></v-progress-circular>
       <p class="mt-3">Loading product data...</p>
     </div>
     <div class="d-flex align-center justify-space-between">
-      <DatePickerMap :defaultItem="2" :default-item="3" @update="afterUpdateDate" />
+      <DatePickerMap
+        :defaultItem="2"
+        :default-item="3"
+        @update="afterUpdateDate"
+      />
       <add-inventory @update="getData" />
     </div>
     <div>
       <ProductSummery :date="date" />
       <div class="row">
-        <div class="col-4 mb-3">
-          <div class="card rounded-4 p-3">
+        <div class="col-3 mb-3">
+          <div class="card rounded-4 p-3" style="padding-top: 0 !important">
             <div class="card-header-1 row">
-              <div class="card-header-img-holder col-6 d-inline-flex align-items-center flex-wrap">
+              <div
+                class="card-header-img-holder col-6 d-inline-flex align-items-center flex-wrap"
+              >
                 <p class="card-header-text-1 text-green-1 mb-2 d-block w-100">
                   In Stock
                 </p>
-                <img src="/images/inventory-icon-1.webp" width="40" height="40" alt="In Stock"
-                  class="d-block mw-100 h-auto" />
+                <img
+                  src="/images/inventory-icon-1.webp"
+                  width="40"
+                  height="40"
+                  alt="In Stock"
+                  class="d-block mw-100 h-auto"
+                />
                 <p class="title-1 ms-3 text-green-1">
                   {{
                     productsCardList.filter(
@@ -28,32 +43,41 @@
                   }}
                 </p>
               </div>
-              <div class="card-header-cntnt-holder col-6 text-end">
-                <InventoryAnalytics title="In Stock" :data="productslistAll.filter((item) => item.status === 'IN_STOCK')
-                  " />
-                <!-- <router-link v-if="inStockProduct && inStockProduct._id"
-                  :to="`/inventories/view-inventory/${inStockProduct._id}`"
-                  class="d-table ms-auto me-0 text-link-1 opacity-75 border-0 mb-1">
-                  <i class="fas fa-triangle-exclamation me-1"></i>
-                  Low Stock Alert: {{ (inStockProduct?.lowStockAlert / 1000).toFixed(2) }}kg
-                </router-link> -->
-                <router-link to="/inventories/in-stock-products"
-                  class="d-table ms-auto me-0 text-link-1 black--text fw-bold opacity-75 border-0">
-                  <i class="fas fa-eye me-1"></i> View Products
+              <div
+                class="card-header-img-holder col-6 d-inline-flex justify-content-end align-items-center flex-wrap"
+              >
+                <InventoryAnalytics
+                  title="In Stock"
+                  :data="
+                    productslistAll.filter((item) => item.status === 'IN_STOCK')
+                  "
+                />
+                <router-link
+                  to="/inventories/in-stock-products"
+                  class="text-link-1 black--text text-decoration-none fw-semibold text-decoration text-black cursor-pointer"
+                >
+                  View Products
                 </router-link>
               </div>
             </div>
           </div>
         </div>
-        <div class="col-4 mb-3">
-          <div class="card rounded-4 p-3">
+        <div class="col-3 mb-3">
+          <div class="card rounded-4 p-3" style="padding-top: 0 !important">
             <div class="card-header-1 row">
-              <div class="card-header-img-holder col-6 d-inline-flex align-items-center flex-wrap">
+              <div
+                class="card-header-img-holder col-6 d-inline-flex align-items-center flex-wrap"
+              >
                 <p class="card-header-text-1 text-orange-1 mb-2 d-block w-100">
                   Low Stock
                 </p>
-                <img src="/images/inventory-icon-2.webp" width="40" height="40" alt="Low Stock"
-                  class="d-block mw-100 h-auto" />
+                <img
+                  src="/images/inventory-icon-2.webp"
+                  width="40"
+                  height="40"
+                  alt="Low Stock"
+                  class="d-block mw-100 h-auto"
+                />
                 <p class="title-1 ms-3 text-orange-1">
                   {{
                     productsCardList.filter(
@@ -62,34 +86,44 @@
                   }}
                 </p>
               </div>
-              <div class="card-header-cntnt-holder col-6 text-end">
-                <InventoryAnalytics title="Low Stock" :data="productslistAll.filter(
-                  (item) => item.status === 'LOW_STOCK'
-                )
-                  " />
-                <!-- <router-link v-if="lowStockProduct && lowStockProduct._id"
-                  :to="`/inventories/view-inventory/${lowStockProduct._id}`"
-                  class="d-table ms-auto me-0 text-link-1 opacity-75 border-0 mb-1">
-                  <i class="fas fa-triangle-exclamation me-1"></i>
-                  Low Stock Alert: {{ (lowStockProduct.lowStockAlert / 1000).toFixed(2) }}kg
-                </router-link> -->
-                <router-link to="/inventories/low-stock-products"
-                  class="d-table ms-auto me-0 text-link-1 black--text fw-bold opacity-75 border-0">
-                  <i class="fas fa-eye me-1"></i> View Products
+              <div
+                class="card-header-img-holder col-6 d-inline-flex justify-content-end align-items-center flex-wrap"
+              >
+                <InventoryAnalytics
+                  title="Low Stock"
+                  :data="
+                    productslistAll.filter(
+                      (item) => item.status === 'LOW_STOCK'
+                    )
+                  "
+                />
+                <router-link
+                  to="/inventories/low-stock-products"
+                  class="text-link-1 black--text text-decoration-none fw-semibold text-decoration text-black cursor-pointer"
+                >
+                  View Products
                 </router-link>
               </div>
             </div>
           </div>
         </div>
-        <div class="col-4 mb-3">
-          <div class="card rounded-4 p-3">
+        <div class="col-3 mb-3">
+          <div class="card rounded-4 p-3" style="padding-top: 0 !important">
             <div class="card-header-1 row">
-              <div class="card-header-img-holder col-6 d-inline-flex align-items-center flex-wrap">
+              <div
+                class="card-header-img-holder col-6 d-inline-flex align-items-center flex-wrap"
+              >
                 <p class="card-header-text-1 text-red-1 mb-2 d-block w-100">
                   Out of Stock
                 </p>
-                <img src="/images/inventory-icon-3.webp" width="40" heig ht="40" alt="Out of Stock"
-                  class="d-block mw-100 h-auto" />
+                <img
+                  src="/images/inventory-icon-3.webp"
+                  width="40"
+                  heig
+                  ht="40"
+                  alt="Out of Stock"
+                  class="d-block mw-100 h-auto"
+                />
                 <p class="title-1 ms-3 text-red-1">
                   {{
                     productsCardList.filter(
@@ -98,20 +132,22 @@
                   }}
                 </p>
               </div>
-              <div class="card-header-cntnt-holder col-6 text-end">
-                <InventoryAnalytics title="Out of Stock" :data="productslistAll.filter(
-                  (item) => item.status === 'OUT_OF_STOCK'
-                )
-                  " />
-                <!-- <router-link v-if="outLowStockProduct && outLowStockProduct._id"
-                  :to="`/inventories/view-inventory/${outLowStockProduct._id}`"
-                  class="d-table ms-auto me-0 text-link-1 opacity-75 border-0 mb-1">
-                  <i class="fas fa-triangle-exclamation me-1"></i>
-                  Low Stock Alert: {{ (outLowStockProduct.lowStockAlert / 1000).toFixed(2) }}kg
-                </router-link> -->
-                <router-link to="/inventories/out-stock-products"
-                  class="d-table ms-auto me-0 text-link-1 black--text fw-bold opacity-75 border-0">
-                  <i class="fas fa-eye me-1"></i> View Products
+              <div
+                class="card-header-img-holder col-6 d-inline-flex justify-content-end align-items-center flex-wrap"
+              >
+                <InventoryAnalytics
+                  title="Out of Stock"
+                  :data="
+                    productslistAll.filter(
+                      (item) => item.status === 'OUT_OF_STOCK'
+                    )
+                  "
+                />
+                <router-link
+                  to="/inventories/out-stock-products"
+                  class="text-link-1 black--text text-decoration-none fw-semibold text-decoration text-black cursor-pointer"
+                >
+                  View Products
                 </router-link>
               </div>
             </div>
@@ -125,24 +161,52 @@
         <div class="cc-header-1 row align-items-center">
           <div class="cc-header-1-col col-6">
             <div class="form-group position-relative search-input-group h-100">
-              <input type="text" class="form-control shadow-none search-input h-100" placeholder="Search..."
-                id="to-search" v-model="search" />
-              <img src="/images/Icon-search.svg" width="15" height="16" alt="🔍" class="search-input-icon" />
+              <input
+                type="text"
+                class="form-control shadow-none search-input h-100"
+                placeholder="Search..."
+                id="to-search"
+                v-model="search"
+              />
+              <img
+                src="/images/Icon-search.svg"
+                width="15"
+                height="16"
+                alt="🔍"
+                class="search-input-icon"
+              />
             </div>
           </div>
           <div class="cc-header-1-col col-6">
             <v-card outlined rounded="lg" class="pa-1">
-              <v-tabs v-model="querySwitch" hide-slider fixed-tabs :show-arrows="false" height="38"
-                active-class="black white--text rounded-lg" class="primary--text">
+              <v-tabs
+                v-model="querySwitch"
+                hide-slider
+                fixed-tabs
+                :show-arrows="false"
+                height="38"
+                active-class="black white--text rounded-lg"
+                class="primary--text"
+              >
                 <v-tab v-for="item in tabs" :key="item">{{ item }}</v-tab>
               </v-tabs>
             </v-card>
           </div>
         </div>
         <div class="table-responsive">
-          <v-data-table :headers="headers" hide-default-footer :items="list" :items-per-page="20" :mobile-breakpoint="0"
-            class="elevation-0" :search="search" :page.sync="page" :loading="loading" item-key="_id"
-            @page-count="pageCount = $event">
+          <v-data-table
+            :headers="headers"
+            hide-default-footer
+            :items="list"
+            :items-per-page="20"
+            :mobile-breakpoint="0"
+            class="elevation-0"
+            :search="search"
+            :page.sync="page"
+            :loading="loading"
+            item-key="_id"
+            @page-count="pageCount = $event"
+          >
             <template #[`item.soldAmount`]="{ item }">
               ${{ item?.soldAmount }}
             </template>
@@ -159,9 +223,21 @@
               {{ formatWeight(item.totalStock) }}
             </template>
             <template #[`item.status`]="{ item }">
-              <span v-if="item?.status === 'IN_STOCK'" class="badge badge-green-1">In Stock</span>
-              <span v-if="item?.status === 'LOW_STOCK'" class="badge badge-orange-1">Low Stock</span>
-              <span v-if="item?.status === 'OUT_OF_STOCK'" class="badge badge-red-1">Out of Stock</span>
+              <span
+                v-if="item?.status === 'IN_STOCK'"
+                class="badge badge-green-1"
+                >In Stock</span
+              >
+              <span
+                v-if="item?.status === 'LOW_STOCK'"
+                class="badge badge-orange-1"
+                >Low Stock</span
+              >
+              <span
+                v-if="item?.status === 'OUT_OF_STOCK'"
+                class="badge badge-red-1"
+                >Out of Stock</span
+              >
             </template>
             <template #[`item.createdAt`]="{ item }">
               <div>
@@ -170,16 +246,28 @@
             </template>
             <template #[`item.actions`]="{ item }">
               <div class="list-actions">
-                <nuxt-link :to="`/inventories/view-inventory/${item._id}`" class="list-action-1" title="View"><i
-                    class="fas fa-eye"></i></nuxt-link>
+                <nuxt-link
+                  :to="`/inventories/view-inventory/${item._id}`"
+                  class="list-action-1"
+                  title="View"
+                  ><i class="fas fa-eye"></i
+                ></nuxt-link>
                 <delete-inventory :id="item._id" @update="getData" />
               </div>
             </template>
           </v-data-table>
         </div>
         <div class="d-flex align-center justify-end">
-          <v-pagination v-model="page" class="elevation-0" color="primary" circle total-visible="5"
-            prev-icon="mdi-menu-left" next-icon="mdi-menu-right" :length="pageCount"></v-pagination>
+          <v-pagination
+            v-model="page"
+            class="elevation-0"
+            color="primary"
+            circle
+            total-visible="5"
+            prev-icon="mdi-menu-left"
+            next-icon="mdi-menu-right"
+            :length="pageCount"
+          ></v-pagination>
         </div>
       </v-card>
     </div>
@@ -499,7 +587,7 @@ export default {
         const previousStart = new Date(originalStart);
         previousStart.setDate(
           originalStart.getDate() -
-          (originalEnd - originalStart) / (1000 * 60 * 60 * 24)
+            (originalEnd - originalStart) / (1000 * 60 * 60 * 24)
         );
 
         const previousEnd = new Date(originalStart);

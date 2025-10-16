@@ -4,18 +4,18 @@
       <v-btn
         v-bind="attrs"
         v-on="on"
-        style="border: 1px solid black !important"
-        color="transparent"
-        class="border-black border black--text rounded-lg me-1 py-5"
+        color="black"
+        class="white--text rounded-lg py-5"
         depressed
         title="Suspend Driver"
       >
         <img
           src="/images/suspend.svg"
+          style="filter: invert(1);"
           alt="Suspend"
           width="18"
           height="16"
-          class="mw-100 h-auto me-2"
+          class="mw-100 h-auto"
         />
         <!-- <span class="font-weight-medium"> Suspend</span> -->
       </v-btn>

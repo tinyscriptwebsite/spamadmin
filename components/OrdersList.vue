@@ -54,7 +54,7 @@
               {{ item.address }}
             </p>
           </div>
-          <div class="col-md-7 text-end d-flex align-center justify-end">
+          <div class="col-md-7 text-end gap-1 d-flex align-center justify-end">
             <chat-with-person
               v-if="item.driver"
               :orderId="item._id"
@@ -76,17 +76,6 @@
               :orderData="item"
               @update="afterRescheduleOrder"
             />
-            <!-- <create-complaint
-              :driver="item.driver?._id"
-              :creator="item.creator?._id"
-              :client="item.client?._id"
-              :currentDriverName="
-                item.driver?.fullName + ' ' + item.driver?.lastName
-              "
-              :orderId="item.orderId"
-              :order="item._id"
-            /> -->
-
             <cancel-order
               v-if="
                 !item.status.includes('CANCELLED') &&
@@ -259,7 +248,7 @@
                     <nuxt-link
                       v-if="item.driver"
                       :to="'/staffs/drivers/details/' + item.driver?._id"
-                      class="text-decoration-none order-id-text-1 d-block"
+                      class="order-id-text-1 d-block text-decoration-underline"
                       >{{ item.driver?.fullName }}
                       {{ item.driver?.lastName }}</nuxt-link
                     >

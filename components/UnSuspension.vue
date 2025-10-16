@@ -2,15 +2,13 @@
   <v-btn
     v-bind="attrs"
     v-on="on"
-    style="border: 1px solid black !important"
-    color="transparent"
-    class="border-black border black--text rounded-lg me-1 py-5"
+    color="black"
+    class="white--text rounded-lg py-5"
     depressed
-    title="Suspend Driver"
+    title="UnSuspend Driver"
     @click="unsuspendDriver"
   >
-    <i class="fa-regular fa-user me-1"></i>
-    <!-- <span class="font-weight-medium"> UnSuspend</span> -->
+    <i class="fa-regular fa-user"></i>
   </v-btn>
 </template>
 
