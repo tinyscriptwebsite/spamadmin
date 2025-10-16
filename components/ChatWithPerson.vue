@@ -1,8 +1,20 @@
 <template>
   <div>
-    <v-btn
+    <img
+      v-if="showingStyle === 'icon'"
+      title="Chat with Driver"
+      @click="drawer = true"
       :loading="loading"
-      style="border: 1px solid black !important;"
+      src="/images/chat-icon.svg"
+      alt="complaint"
+      width="16"
+      height="16"
+      class="mw-100 h-auto"
+    />
+    <v-btn
+      v-else
+      :loading="loading"
+      style="border: 1px solid black !important"
       color="transparent"
       class="border-black border black--text rounded-lg me-1 py-5"
       depressed
@@ -16,7 +28,6 @@
         height="19"
         class="mw-100 h-auto"
       />
-      <!-- <span class="font-weight-medium"> Chat</span> -->
     </v-btn>
     <v-navigation-drawer
       :hide-overlay="false"
@@ -117,6 +128,10 @@ export default {
       type: Boolean,
       default: false,
     },
+    showingStyle: {
+      type: String,
+      default: "",
+    },
   },
   data() {
     return {
@@ -130,6 +145,7 @@ export default {
   },
   mounted() {
     if (this.useSingleDrawer) {
+      console.log(this.style);
       this.drawer = true;
     }
   },

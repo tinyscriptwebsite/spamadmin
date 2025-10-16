@@ -100,7 +100,7 @@ LazyHydrate
                   fixed-tabs
                   height="35"
                   :show-arrows="false"
-                  active-class="blue white--text rounded-lg"
+                  active-class="black white--text rounded-lg"
                   class="primary--text"
                 >
                   <v-tab v-for="item in tabs" :key="item">{{ item }}</v-tab>
@@ -208,7 +208,7 @@ LazyHydrate
                 <div class="list-actions">
                   <nuxt-link
                     :to="'/orders/details/' + item._id"
-                    class="di-opener list-action-1"
+                    class="di-opener list-action-1 black--text"
                     title="View"
                     ><i class="fas fa-eye"></i
                   ></nuxt-link>

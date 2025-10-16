@@ -27,8 +27,10 @@
     </template>
   </v-autocomplete>
 </template>
+
 <script>
 import { mapboxAccessToken } from "~/config";
+
 export default {
   data() {
     return {
@@ -55,6 +57,7 @@ export default {
           return;
         }
       }
+      
       if (newVal && newVal.length > 2) {
         clearTimeout(this.searchTimeout);
         this.searchTimeout = setTimeout(() => {
@@ -72,17 +75,19 @@ export default {
     await this.loadApiPostalCodes();
   },
   methods: {
-    // :small_blue_diamond: Detect if input looks like Canadian postal code
+    // 🔹 Detect if input looks like Canadian postal code
     isCanadianPostalCode(input) {
       const cleanInput = input.replace(/\s/g, '').toUpperCase();
       // Canadian postal code pattern: A1A1A1 (letter-number-letter-number-letter-number)
       const canadianPattern = /^[A-Z]\d[A-Z]\d[A-Z]\d$/;
       return canadianPattern.test(cleanInput) && cleanInput.length === 6;
     },
-    // :small_blue_diamond: Format postal code based on type
+
+    // 🔹 Format postal code based on type
     formatPostalCode(postalCode) {
       // Remove all existing spaces
       const cleanCode = postalCode.replace(/\s/g, '').toUpperCase();
+      
       if (this.isCanadianPostalCode(cleanCode)) {
         // Canadian format: A1A 1A1 (3 chars + space + 3 chars)
         if (cleanCode.length <= 3) {
@@ -96,12 +101,14 @@ export default {
         return formatted;
       }
     },
-    // :small_blue_diamond: Load initial postal codes from API
+
+    // 🔹 Load initial postal codes from API
     async loadApiPostalCodes() {
       try {
         this.loading = true;
         const response = await this.$axios.get(`/api/v1/order/postal-codes`);
         this.loading = false;
+
         if (response.data.status) {
           this.apiPostalCodes = response.data.data.map((p) => ({
             place_name: p, // normalize to mapbox format
@@ -114,19 +121,23 @@ export default {
         this.$root.Notification.error("Error fetching postal codes");
       }
     },
-    // :small_blue_diamond: Search API first, fallback to Mapbox if no matches
+
+    // 🔹 Search API first, fallback to Mapbox if no matches
     async searchPostalCodes(query) {
       // Remove spaces from query before filtering API postal codes
       const cleanQuery = query.replace(/\s/g, '');
+      
       // filter API postal codes (also compare without spaces)
       const filtered = this.apiPostalCodes.filter((p) => {
         const cleanPlaceName = p.place_name.replace(/\s/g, '');
         return cleanPlaceName.toLowerCase().includes(cleanQuery.toLowerCase());
       });
+
       if (filtered.length) {
         this.list = filtered;
         return;
       }
+
       // fallback to Mapbox
       try {
         this.loading = true;
@@ -144,6 +155,7 @@ export default {
           }
         );
         this.loading = false;
+
         if (response.data && response.data.features) {
           this.list = response.data.features.map((f) => ({
             ...f,
@@ -160,15 +172,3 @@ export default {
   },
 };
 </script>
-
-
-
-
-
-
-
-
-
-
-
-Jot something down
