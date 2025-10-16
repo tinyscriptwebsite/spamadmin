@@ -9,55 +9,25 @@
         <v-card flat rounded="xl" class="pa-4 my-10">
           <div class="cc-header-1 row align-items-center">
             <div class="cc-header-1-col col-6">
-              <div
-                class="form-group position-relative search-input-group h-100"
-              >
-                <input
-                  type="text"
-                  class="form-control shadow-none search-input h-100"
-                  placeholder="Search..."
-                  id="to-search"
-                  v-model="search"
-                />
-                <img
-                  src="/images/Icon-search.svg"
-                  width="15"
-                  height="16"
-                  alt="🔍"
-                  class="search-input-icon"
-                />
+              <div class="form-group position-relative search-input-group h-100">
+                <input type="text" class="form-control shadow-none search-input h-100" placeholder="Search..."
+                  id="to-search" v-model="search" />
+                <img src="/images/Icon-search.svg" width="15" height="16" alt="🔍" class="search-input-icon" />
               </div>
             </div>
             <div class="cc-header-1-col col-6">
               <v-card outlined rounded="lg" class="pa-1">
-                <v-tabs
-                  v-model="querySwitch"
-                  hide-slider
-                  fixed-tabs
-                  :show-arrows="false"
-                  height="38"
-                  active-class="blue white--text rounded-lg"
-                  class="primary--text"
-                >
+                <v-tabs v-model="querySwitch" hide-slider fixed-tabs :show-arrows="false" height="38"
+                  active-class="black white--text rounded-lg" class="primary--text">
                   <v-tab v-for="item in tabs" :key="item">{{ item }}</v-tab>
                 </v-tabs>
               </v-card>
             </div>
           </div>
           <div class="table-responsive">
-            <v-data-table
-              :headers="headers"
-              hide-default-footer
-              :items="list"
-              :items-per-page="20"
-              :mobile-breakpoint="0"
-              class="elevation-0"
-              :search="search"
-              :page.sync="page"
-              :loading="loading"
-              item-key="_id"
-              @page-count="pageCount = $event"
-            >
+            <v-data-table :headers="headers" hide-default-footer :items="list" :items-per-page="20"
+              :mobile-breakpoint="0" class="elevation-0" :search="search" :page.sync="page" :loading="loading"
+              item-key="_id" @page-count="pageCount = $event">
               <template #[`item.soldAmount`]="{ item }">
                 ${{ item?.product?.soldAmount }}
               </template>
@@ -74,21 +44,9 @@
                 {{ Number(item?.addStock).toFixed(4) / 1000 }} kg
               </template>
               <template #[`item.status`]="{ item }">
-                <span
-                  v-if="item?.product?.status === 'IN_STOCK'"
-                  class="badge badge-green-1"
-                  >In Stock</span
-                >
-                <span
-                  v-if="item?.product?.status === 'LOW_STOCK'"
-                  class="badge badge-orange-1"
-                  >Low Stock</span
-                >
-                <span
-                  v-if="item?.product?.status === 'OUT_OF_STOCK'"
-                  class="badge badge-red-1"
-                  >Out of Stock</span
-                >
+                <span v-if="item?.product?.status === 'IN_STOCK'" class="badge badge-green-1">In Stock</span>
+                <span v-if="item?.product?.status === 'LOW_STOCK'" class="badge badge-orange-1">Low Stock</span>
+                <span v-if="item?.product?.status === 'OUT_OF_STOCK'" class="badge badge-red-1">Out of Stock</span>
               </template>
               <template #[`item.createdAt`]="{ item }">
                 <div>
@@ -98,16 +56,8 @@
             </v-data-table>
           </div>
           <div class="d-flex align-center justify-end">
-            <v-pagination
-              v-model="page"
-              class="elevation-0"
-              color="primary"
-              circle
-              total-visible="5"
-              prev-icon="mdi-menu-left"
-              next-icon="mdi-menu-right"
-              :length="pageCount"
-            ></v-pagination>
+            <v-pagination v-model="page" class="elevation-0" color="primary" circle total-visible="5"
+              prev-icon="mdi-menu-left" next-icon="mdi-menu-right" :length="pageCount"></v-pagination>
           </div>
         </v-card>
       </div>

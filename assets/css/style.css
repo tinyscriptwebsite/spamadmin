@@ -348,6 +348,28 @@ body {
 .text-orange-1 {
   color: #ff9800 !important;
 }
+
+/* Generic link style used across cards (View, Analytics, etc.) */
+.text-link-1 {
+  color: #1e1e1e;
+  text-decoration: none;
+  font-weight: 600;
+}
+.text-link-1:hover {
+  text-decoration: underline;
+}
+
+/* Override Bootstrap pill active color globally to black */
+.nav-pills {
+  --bs-nav-pills-link-active-bg: #000000;
+  --bs-nav-pills-link-active-color: #ffffff;
+}
+
+/* Vuetify v-tabs active background if used */
+.v-tab--active {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+}
 .border-green-1 {
   border-color: #00b159 !important;
 }

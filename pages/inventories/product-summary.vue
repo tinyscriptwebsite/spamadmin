@@ -133,7 +133,7 @@
           <div class="cc-header-1-col col-6">
             <v-card outlined rounded="lg" class="pa-1">
               <v-tabs v-model="querySwitch" hide-slider fixed-tabs :show-arrows="false" height="38"
-                active-class="blue white--text rounded-lg" class="primary--text">
+                active-class="black white--text rounded-lg" class="primary--text">
                 <v-tab v-for="item in tabs" :key="item">{{ item }}</v-tab>
               </v-tabs>
             </v-card>
