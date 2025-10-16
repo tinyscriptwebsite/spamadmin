@@ -1,65 +1,44 @@
 <template>
   <div>
-    <a
-      @click="drawer = true"
-      class="d-table ms-auto me-0 text-link-1 opacity-75 ao-analytics-opener border-0 mb-1"
-    >
+    <a @click="drawer = true" class="d-table ms-auto me-0 text-link-1 opacity-75 ao-analytics-opener border-0 mb-1">
       <i class="fas fa-chart-simple me-1"></i> <span>Analytics</span>
     </a>
 
     <v-navigation-drawer v-model="drawer" fixed right width="550" app>
       <div class="charts-slider-1 active" id="nc-timeline">
-        <div
-          class="charts-header mb-3 d-flex justify-content-between align-items-center"
-        >
+        <div class="charts-header mb-3 d-flex justify-content-between align-items-center">
           <p class="charts-title-1 mb-0">
             {{ tabMap[activeTab] + " " + title }}
           </p>
-          <a @click="drawer = false" class="charts-closer" title="Close"
-            ><i class="fas fa-times"></i
-          ></a>
+          <a @click="drawer = false" class="charts-closer" title="Close"><i class="fas fa-times"></i></a>
         </div>
 
         <div class="first-card p-3 shadow-sm rounded">
           <div class="d-flex justify-content-between align-items-center mb-3">
             <h5 class="mb-0 fw-semibold">Statistics</h5>
             <div class="d-flex gap-3">
-              <span
-                @click="changeTab('today')"
-                :class="[
-                  'text-xs cursor-pointer',
-                  activeTab === 'today' ? 'fw-bold text-primary' : '',
-                ]"
-              >
+              <span @click="changeTab('today')" :class="[
+                'text-xs cursor-pointer',
+                activeTab === 'today' ? 'fw-bold text-primary' : '',
+              ]">
                 Today
               </span>
-              <span
-                @click="changeTab('thisMonth')"
-                :class="[
-                  'text-xs cursor-pointer',
-                  activeTab === 'thisMonth' ? 'fw-bold text-primary' : '',
-                ]"
-              >
+              <span @click="changeTab('thisMonth')" :class="[
+                'text-xs cursor-pointer',
+                activeTab === 'thisMonth' ? 'fw-bold text-primary' : '',
+              ]">
                 This Month
               </span>
-              <span
-                @click="changeTab('lastMonth')"
-                :class="[
-                  'text-xs cursor-pointer',
-                  activeTab === 'lastMonth' ? 'fw-bold text-primary' : '',
-                ]"
-              >
+              <span @click="changeTab('lastMonth')" :class="[
+                'text-xs cursor-pointer',
+                activeTab === 'lastMonth' ? 'fw-bold text-primary' : '',
+              ]">
                 Last Month
               </span>
             </div>
           </div>
 
-          <apexchart
-            type="bar"
-            height="300"
-            :options="barChartOptions"
-            :series="barSeries"
-          />
+          <apexchart type="bar" height="300" :options="barChartOptions" :series="barSeries" />
 
           <div class="mt-2 mr-auto">
             <span class="text-muted">
@@ -74,12 +53,7 @@
           </h5>
 
           <!-- Donut Chart -->
-          <apexchart
-            type="donut"
-            height="300"
-            :options="donutChartOptions"
-            :series="donutSeries"
-          />
+          <apexchart type="donut" height="300" :options="donutChartOptions" :series="donutSeries" />
 
           <!-- Table -->
           <div class="mt-4">
@@ -390,7 +364,7 @@ td {
 }
 
 .text-link-1 {
-  color: #0033cc;
+  color: #1e1e1e;
   text-decoration: none;
 }
 

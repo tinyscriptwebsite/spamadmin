@@ -7,103 +7,54 @@
         </div>
       </div>
       <div class="col-9 mb-3 text-end">
-        <nuxt-link
-          to="add-client"
-          class="btn-blue-1 text-decoration-none d-table ms-auto white--text"
-          ><i class="fas fa-plus me-1"></i> Add Client</nuxt-link
-        >
+        <nuxt-link to="add-client" class="btn-blue-1 text-decoration-none d-table ms-auto white--text"><i
+            class="fas fa-plus me-1"></i> Add Client</nuxt-link>
       </div>
     </div>
     <div class="row gx-3">
       <div class="col-4 mb-3">
-        <client-report
-          title="New Clients"
-          v-if="start && end"
-          :originalStart="originalStart"
-          :originalEnd="originalEnd"
-          :defaultQuery="`?createdAt[gte]=${start}&createdAt[lte]=${end}&role=CLIENT&deleted=false&status=NEW`"
-        />
+        <client-report title="New Clients" v-if="start && end" :originalStart="originalStart" :originalEnd="originalEnd"
+          :defaultQuery="`?createdAt[gte]=${start}&createdAt[lte]=${end}&role=CLIENT&deleted=false&status=NEW`" />
       </div>
       <div class="col-4 mb-3">
-        <client-report
-          title="Active Clients"
-          v-if="start && end"
-          :originalStart="originalStart"
+        <client-report title="Active Clients" v-if="start && end" :originalStart="originalStart"
           :originalEnd="originalEnd"
-          :defaultQuery="`?createdAt[gte]=${start}&createdAt[lte]=${end}&role=CLIENT&deleted=false&status=ACTIVE`"
-        />
+          :defaultQuery="`?createdAt[gte]=${start}&createdAt[lte]=${end}&role=CLIENT&deleted=false&status=ACTIVE`" />
       </div>
       <div class="col-4 mb-3">
-        <client-report
-          title="Inactive Clients"
-          v-if="start && end"
-          :originalStart="originalStart"
+        <client-report title="Inactive Clients" v-if="start && end" :originalStart="originalStart"
           :originalEnd="originalEnd"
-          :defaultQuery="`?createdAt[gte]=${start}&createdAt[lte]=${end}&role=CLIENT&deleted=false&status=INACTIVE`"
-        />
+          :defaultQuery="`?createdAt[gte]=${start}&createdAt[lte]=${end}&role=CLIENT&deleted=false&status=INACTIVE`" />
       </div>
       <div class="col-12">
         <div class="card rounded-4 p-3 h-100">
           <div class="cc-header-1 row align-items-center">
             <div class="cc-header-1-col col-6">
-              <div
-                class="form-group position-relative search-input-group h-100"
-              >
-                <input
-                  type="text"
-                  class="form-control shadow-none search-input h-100"
-                  placeholder="Search..."
-                  id="to-search"
-                  v-model="search"
-                />
-                <img
-                  src="/images/Icon-search.svg"
-                  width="15"
-                  height="16"
-                  alt="🔍"
-                  class="search-input-icon"
-                />
+              <div class="form-group position-relative search-input-group h-100">
+                <input type="text" class="form-control shadow-none search-input h-100" placeholder="Search..."
+                  id="to-search" v-model="search" />
+                <img src="/images/Icon-search.svg" width="15" height="16" alt="🔍" class="search-input-icon" />
               </div>
             </div>
             <div class="cc-header-1-col col-6">
               <v-card outlined rounded="lg" class="pa-1">
-                <v-tabs
-                  v-model="querySwitch"
-                  hide-slider
-                  fixed-tabs
-                  :show-arrows="false"
-                  height="38"
-                  active-class="blue white--text rounded-lg"
-                  class="primary--text"
-                >
+                <v-tabs v-model="querySwitch" hide-slider fixed-tabs :show-arrows="false" height="38"
+                  active-class="black white--text rounded-lg" class="primary--text">
                   <v-tab v-for="item in tabs" :key="item">{{ item }}</v-tab>
                 </v-tabs>
               </v-card>
             </div>
           </div>
           <div class="table-responsive">
-            <v-data-table
-              :headers="headers"
-              multi-sort
-              :page.sync="page"
-              hide-default-footer
-              :items="list"
-              :items-per-page="10"
-              :mobile-breakpoint="0"
-              class="elevation-0"
-              :search="search"
-              :loading="loading"
-              item-key="_id"
-              @page-count="pageCount = $event"
-            >
+            <v-data-table :headers="headers" multi-sort :page.sync="page" hide-default-footer :items="list"
+              :items-per-page="10" :mobile-breakpoint="0" class="elevation-0" :search="search" :loading="loading"
+              item-key="_id" @page-count="pageCount = $event">
               <template #[`item.status`]="{ item }">
-                <span
-                  :class="{
-                    'badge badge-blue-1': item.status === 'NEW',
-                    'badge badge-yellow-1': item.status === 'INACTIVE',
-                    'badge badge-green-1': item.status === 'ACTIVE',
-                  }"
-                >
+                <span :class="{
+                  'badge badge-blue-1': item.status === 'NEW',
+                  'badge badge-yellow-1': item.status === 'INACTIVE',
+                  'badge badge-green-1': item.status === 'ACTIVE',
+                }">
                   {{ item.status.replaceAll("_", " ") }}
                 </span>
               </template>
@@ -123,36 +74,21 @@
               </template>
 
               <template #[`item.fullName`]="{ item }">
-                <nuxt-link
-                  :to="'/clients/details/' + item._id"
-                  class="blue--text font-weight-bold"
-                  >{{ item.fullName }}</nuxt-link
-                >
+                <nuxt-link :to="'/clients/details/' + item._id" class="blue--text font-weight-bold">{{ item.fullName
+                  }}</nuxt-link>
               </template>
               <template #[`item.actions`]="{ item }">
                 <div class="list-actions">
-                  <nuxt-link
-                    :to="'/clients/details/' + item._id"
-                    class="list-action-1"
-                    title="View"
-                    ><i class="fas fa-eye"></i
-                  ></nuxt-link>
+                  <nuxt-link :to="'/clients/details/' + item._id" class="list-action-1" title="View"><i
+                      class="fas fa-eye"></i></nuxt-link>
                   <delete-client :id="item._id" @update="afterDeleteItem" />
                 </div>
               </template>
             </v-data-table>
           </div>
           <div class="d-flex align-center justify-end">
-            <v-pagination
-              v-model="page"
-              class="elevation-0"
-              color="primary"
-              circle
-              total-visible="5"
-              prev-icon="mdi-menu-left"
-              next-icon="mdi-menu-right"
-              :length="pageCount"
-            ></v-pagination>
+            <v-pagination v-model="page" class="elevation-0" color="primary" circle total-visible="5"
+              prev-icon="mdi-menu-left" next-icon="mdi-menu-right" :length="pageCount"></v-pagination>
           </div>
         </div>
       </div>

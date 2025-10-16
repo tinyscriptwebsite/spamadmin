@@ -1,7 +1,7 @@
 <template>
     <div>
         <slot name="trigger" :openDrawer="openDrawer">
-            <a @click="drawer = true" class="text-link-1 opacity-75">View</a>
+            <a @click="drawer = true" class="text-link-1 text-black opacity-75 fw-bold">View</a>
         </slot>
         <v-navigation-drawer :hide-overlay="true" v-model="drawer" fixed right width="450" app>
             <div class="slider-1 active">

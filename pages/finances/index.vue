@@ -17,7 +17,7 @@
               </p>
             </div>
             <div class="col-3 text-end">
-              <a href="javascript:" class="text-link-1 ao-analytics-opener opacity-75"
+              <a href="javascript:" class="text-link-1 text-black border-0 ao-analytics-opener opacity-75"
                 @click="openTimeline('Received Amount', state.totalReceivable?.value, state.totalReceivable?.timeline)">View</a>
             </div>
           </div>
@@ -39,7 +39,7 @@
               <p class="card-header-text-1 text-dark mb-2">Total Expenses</p>
             </div>
             <div class="col-3 text-end">
-              <a href="javascript:" class="text-link-1 ao-analytics-opener opacity-75"
+              <a href="javascript:" class="text-link-1 text-black border-0 ao-analytics-opener opacity-75"
                 @click="openTimeline('Total Expenses', state.totalExpenses.value, state.totalExpenses.timeline)">View</a>
             </div>
           </div>
@@ -61,7 +61,7 @@
               <p class="card-header-text-1 text-dark mb-2">Gross Profit</p>
             </div>
             <div class="col-3 text-end">
-              <a href="javascript:" class="text-link-1 ao-analytics-opener opacity-75"
+              <a href="javascript:" class="text-link-1 text-black border-0 ao-analytics-opener opacity-75"
                 @click="openTimeline('Gross Profit', state.totalGrossProfit.value, state.totalGrossProfit.timeline)">View</a>
             </div>
           </div>
@@ -83,7 +83,7 @@
               <p class="card-header-text-1 text-dark mb-2">Net Profit</p>
             </div>
             <div class="col-3 text-end">
-              <a href="javascript:" class="text-link-1 ao-analytics-opener opacity-75"
+              <a href="javascript:" class="text-link-1 text-black border-0 ao-analytics-opener opacity-75"
                 @click="openTimeline('Net Profit', state.totalNetProfit.value, state.totalNetProfit.timeline)">View</a>
             </div>
           </div>
@@ -107,7 +107,7 @@
               </p>
             </div>
             <div class="col-3 text-end">
-              <a href="javascript:" class="text-link-1 ao-analytics-opener opacity-75"
+              <a href="javascript:" class="text-link-1 text-black border-0 ao-analytics-opener opacity-75"
                 @click="openTimeline('Added Product (Purchased Inventory Cost)', state.totalPICost.value, state.totalPICost.timeline)">View</a>
             </div>
           </div>
@@ -131,7 +131,7 @@
               </p>
             </div>
             <div class="col-3 text-end">
-              <a href="javascript:" class="text-link-1 ao-analytics-opener opacity-75"
+              <a href="javascript:" class="text-link-1 text-black border-0 ao-analytics-opener opacity-75"
                 @click="openTimeline('Added Product (Purchased Inventory Quantity)', state.totalPIQuantity.value, state.totalPIQuantity.timeline)">View</a>
             </div>
           </div>
@@ -155,7 +155,7 @@
               </p>
             </div>
             <div class="col-3 text-end">
-              <a href="javascript:" class="text-link-1 ao-analytics-opener opacity-75"
+              <a href="javascript:" class="text-link-1 text-black border-0 ao-analytics-opener opacity-75"
                 @click="openTimeline('Sold Amount', state.totalInvSoldAmount.value, state.totalInvSoldAmount.timeline)">View</a>
             </div>
           </div>
@@ -179,7 +179,7 @@
               </p>
             </div>
             <div class="col-3 text-end">
-              <a href="javascript:" class="text-link-1 ao-analytics-opener opacity-75"
+              <a href="javascript:" class="text-link-1 text-black border-0 ao-analytics-opener opacity-75"
                 @click="openTimeline('Sold Quantity', state.totalInvSoldQuantity.value, state.totalInvSoldQuantity.timeline)">View</a>
             </div>
           </div>
@@ -201,7 +201,7 @@
               <p class="card-header-text-1 text-dark mb-2">Total Unpaid Collection</p>
             </div>
             <div class="col-3 text-end">
-              <a href="javascript:" class="text-link-1 ao-analytics-opener opacity-75"
+              <a href="javascript:" class="text-link-1 text-black border-0 ao-analytics-opener opacity-75"
                 @click="openTimeline('Total Collection', state.totalCollection.value, state.totalCollection.timeline)">View</a>
             </div>
           </div>
@@ -223,7 +223,8 @@
               <p class="card-header-text-1 text-dark mb-2">Driver Cost</p>
             </div>
             <div class="col-3 text-end">
-              <a href="javascript:" class="text-link-1 ao-analytics-opener opacity-75"
+              <a href="javascript:"
+                class="text-link-1 text-black border-0 ao-analytics-opener ao-analytics-opener opacity-75"
                 @click="openTimeline('Driver Cost', state.totalDriverCost.value, state.totalDriverCost.timeline)">View</a>
             </div>
           </div>
@@ -247,7 +248,9 @@
               <p class="card-header-text-1 text-dark mb-2">Dispatcher Cost</p>
             </div>
             <div class="col-3 text-end">
-              <a href="javascript:" class="text-link-1 ao-analytics-opener opacity-75" data-id="#dc2-timeline">View</a>
+              <a href="javascript:"
+                class="text-link-1 text-black opacity-75 border-0 ao-analytics-opener opacity-75 ao-analytics-opener opacity-75 fw-bold"
+                data-id="#dc2-timeline">View</a>
             </div>
           </div>
           <div class="card-body-1 row align-items-center">
@@ -267,7 +270,7 @@
               <p class="card-header-text-1 text-dark mb-2">Subscription Cost</p>
             </div>
             <div class="col-3 text-end">
-              <a href="javascript:" class="text-link-1 ao-analytics-opener opacity-75"
+              <a href="javascript:" class="text-link-1 text-black opacity-75 border-0 ao-analytics-opener opacity-75"
                 @click="openTimeline('Subscription Cost', state.totalSubscriptionCost.value, state.totalSubscriptionCost.timeline)">View</a>
             </div>
           </div>
@@ -718,29 +721,31 @@ export default {
                   let extraOrPendingAmount1 = 0;
                   let message2 = "";
                   let extraOrPendingAmount2 = 0;
-                    if (order.receivedAmount > order.orderAmount) {
-                      const extraAmount = order.receivedAmount - (order.orderAmount+order.paidCollection);
-                      if(order.paidCollection){ 
-                        message1 = "Extra Collection";
-                        extraOrPendingAmount1 = order.paidCollection; // leftover extra for this order
-                      }
-                      if(extraAmount > 0){
-                        message2 = "Pending Collection Received";
-                        extraOrPendingAmount2 = extraAmount
-                      }
+                  if (order.receivedAmount > order.orderAmount) {
+                    const extraAmount = order.receivedAmount - (order.orderAmount + order.paidCollection);
+                    if (order.paidCollection) {
+                      message1 = "Extra Collection";
+                      extraOrPendingAmount1 = order.paidCollection; // leftover extra for this order
                     }
+                    if (extraAmount > 0) {
+                      message2 = "Pending Collection Received";
+                      extraOrPendingAmount2 = extraAmount
+                    }
+                  }
                   return {
                     first: `#${order.orderId} - ${order.client.fullName} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName} ${order.driver.lastName}`,
                     second: `$${order.receivedAmount > order.orderAmount ? order.orderAmount : order.receivedAmount || 0}`,
                     ...((message1 && extraOrPendingAmount1) &&
                     {
                       third: `${message1} on ${moment(order.updatedAt).format("hh:mma")}`,
-                      fourth: `$${extraOrPendingAmount1}`}
+                      fourth: `$${extraOrPendingAmount1}`
+                    }
                     ),
                     ...((message2 && extraOrPendingAmount2) &&
                     {
                       fifth: `${message2} on ${moment(order.updatedAt).format("hh:mma")}`,
-                      sixth: `$${extraOrPendingAmount2}`}
+                      sixth: `$${extraOrPendingAmount2}`
+                    }
                     )
                   };
                 })

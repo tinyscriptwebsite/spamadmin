@@ -154,9 +154,10 @@
         <div class="row align-items-center mt-4 mb-3">
           <div class="col-md-6"></div>
           <div class="col-md-6 text-end">
-            <a class="btn-bordered-1 me-2 d-inline-block" @click="dialog = false"><i class="fas fa-times me-1"></i>
+            <a class="btn-bordered-1 text-black me-2 d-inline-block" @click="dialog = false"><i
+                class="fas fa-times me-1"></i>
               Close</a>
-            <v-btn :loading="loading" large class="inv-add-closer btn-blue-1 d-inline-block blue white--text" depressed
+            <v-btn :loading="loading" large class="inv-add-closer btn-blue-1 d-inline-block  white--text" depressed
               @click="submit"><i class="fas fa-save me-1"></i> Save</v-btn>
           </div>
         </div>
