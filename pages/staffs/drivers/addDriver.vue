@@ -153,7 +153,7 @@
       </div>
       <div class="d-flex flex-wrap justify-content-between">
         <a class="btn-blue-1 white--text" @click="copyToClipboard">Copy Details</a>
-        <v-btn :loading="autoGenerateButtonLoading" class="blue white--text rounded-lg" outlined large
+        <v-btn :loading="autoGenerateButtonLoading" class="btn-blue-1 white--text rounded-lg" outlined large
           @click="autoGenerateButton">Auto Generate</v-btn>
       </div>
     </div>
@@ -173,7 +173,7 @@
         " />
     </div>
 
-    <a @click="body.workingArea.push('')" class="text-link-2 text-blue-1 border-0 my-3 d-table postal-area-adder-1"><i
+    <a @click="body.workingArea.push('')" class="text-link-2 text-black  border-0 my-3 d-table postal-area-adder-1"><i
         class="fas fa-plus me-1"></i> Add more...</a>
 
     <div v-if="validationErrors.workingArea" class="invalid-feedback d-block">

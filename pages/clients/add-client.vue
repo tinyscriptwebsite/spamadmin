@@ -23,16 +23,9 @@
               <div class="form-group">
                 <label class="fw-medium opacity-50 mb-1" for="">Phone Number</label>
                 <div class="input-group ao-input-group">
-                  <input 
-                    v-model="body.phone" 
-                    type="tel" 
-                    class="form-control shadow-none"
-                    :class="{ 'field-error': validationErrors.phone }"
-                    placeholder="(555) 123-4567" 
-                    @input="formatPhoneNumber"
-                    @blur="validatePhoneNumber"
-                    maxlength="14"
-                  />
+                  <input v-model="body.phone" type="tel" class="form-control shadow-none"
+                    :class="{ 'field-error': validationErrors.phone }" placeholder="(555) 123-4567"
+                    @input="formatPhoneNumber" @blur="validatePhoneNumber" maxlength="14" />
                   <div v-if="validationErrors.phone" class="invalid-feedback d-block">
                     Please enter a valid Canadian phone number
                   </div>
@@ -301,9 +294,10 @@
             </div>
           </div>
           <div class="col-md-12 text-end">
-            <a @click="$router.go(-1)" class="btn-bordered-1 me-2 d-inline-block"><i class="fas fa-times me-1"></i>
+            <a @click="$router.go(-1)" class="btn-bordered-1 text-black me-2 d-inline-block"><i
+                class="fas fa-times me-1"></i>
               Cancel</a>
-            <v-btn class="btn-blue-1 blue d-inline-block rounded-lg white--text" depressed large :loading="loading"
+            <v-btn class="btn-blue-1  d-inline-block rounded-lg white--text" depressed large :loading="loading"
               @click="submit"><i class="fas fa-save me-1"></i> Save</v-btn>
           </div>
         </div>
@@ -372,25 +366,25 @@ export default {
           output = '(' + input.substring(0, 3) + ') ' + input.substring(3, 6) + '-' + input.substring(6);
         }
       }
-      
+
       this.body.phone = output;
     },
     validatePhoneNumber() {
       const phone = this.body.phone.replace(/\D/g, ''); // Remove all non-digits
-      
+
       // Canadian phone number validation: exactly 10 digits
       if (phone.length !== 10) {
         this.validationErrors.phone = true;
         return;
       }
-      
+
       // Check if it's a valid Canadian area code (starts with 2-9, not 0 or 1)
       const areaCode = phone.substring(0, 3);
       if (areaCode.startsWith('0') || areaCode.startsWith('1')) {
         this.validationErrors.phone = true;
         return;
       }
-      
+
       this.validationErrors.phone = false;
     },
     submit() {

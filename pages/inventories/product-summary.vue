@@ -171,14 +171,14 @@
             <template #[`item.actions`]="{ item }">
               <div class="list-actions">
                 <nuxt-link :to="`/inventories/view-inventory/${item._id}`" class="list-action-1" title="View"><i
-                    class="fas fa-eye"></i></nuxt-link>
+                    class="fas fa-eye black--text"></i></nuxt-link>
                 <delete-inventory :id="item._id" @update="getData" />
               </div>
             </template>
           </v-data-table>
         </div>
         <div class="d-flex align-center justify-end">
-          <v-pagination v-model="page" class="elevation-0" color="primary" circle total-visible="5"
+          <v-pagination v-model="page" class="elevation-0" color="black" circle total-visible="5"
             prev-icon="mdi-menu-left" next-icon="mdi-menu-right" :length="pageCount"></v-pagination>
         </div>
       </v-card>

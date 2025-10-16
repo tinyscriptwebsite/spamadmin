@@ -13,7 +13,7 @@
           v-model="body.name"></v-text-field>
         <v-textarea v-model="body.description" class="rounded-lg" placeholder="description" rows="5" :rules="required"
           outlined></v-textarea>
-        <v-btn depressed x-large rounded class="rounded-lg" block color="primary" :loading="loading"
+        <v-btn depressed x-large rounded class="rounded-lg text-white" block color="black" :loading="loading"
           type="'submit">submit</v-btn>
       </v-form>
     </v-card>
