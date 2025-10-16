@@ -433,7 +433,7 @@ export default {
   min-height: 40px;
   max-height: 120px;
   padding: 12px 16px;
-  border: 1px solid #e9ecef;
+  border: 1px solid #3a3a3a;
   border-radius: 20px;
   resize: none;
   outline: none;
