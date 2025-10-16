@@ -3,80 +3,39 @@
     <div class="d-inline-flex gap-2 align-items-center justify-content-between">
       <p class="co-title-1 mb-3">Driver Details</p>
       <div class="col-md-6 text-end">
-        <a class="btn-bordered-1 me-2 d-inline-block" @click="$router.go(-1)"
-          ><i class="fas fa-times me-1"></i> Close</a
-        >
-        <v-btn
-          :loading="loading"
-          large
-          class="blue rounded-lg white--text"
-          depressed
-          @click="submit"
-          ><i class="fas fa-save me-1"></i> Save</v-btn
-        >
+        <a class="btn-bordered-1 text-black me-2 d-inline-block" @click="$router.go(-1)"><i
+            class="fas fa-times me-1"></i> Close</a>
+        <v-btn :loading="loading" large class="btn-blue-1 rounded-lg white--text" depressed @click="submit"><i
+            class="fas fa-save me-1"></i> Save</v-btn>
       </div>
     </div>
 
     <div class="row">
       <div class="col-md-6">
         <div class="form-group mb-3">
-          <label class="fw-medium opacity-50 mb-1" for="fullName"
-            >First Name</label
-          >
-          <input
-            v-model="body.fullName"
-            type="text"
-            id="fullName"
-            name="fullName"
-            class="form-control shadow-none"
-            :class="{ 'is-invalid': validationErrors.fullName }"
-            placeholder="Enter first name"
-          />
-          <div
-            v-if="validationErrors.fullName"
-            class="invalid-feedback d-block"
-          >
+          <label class="fw-medium opacity-50 mb-1" for="fullName">First Name</label>
+          <input v-model="body.fullName" type="text" id="fullName" name="fullName" class="form-control shadow-none"
+            :class="{ 'is-invalid': validationErrors.fullName }" placeholder="Enter first name" />
+          <div v-if="validationErrors.fullName" class="invalid-feedback d-block">
             {{ validationErrors.fullName }}
           </div>
         </div>
       </div>
       <div class="col-md-6">
         <div class="form-group mb-3">
-          <label class="fw-medium opacity-50 mb-1" for="lastName"
-            >Last Name</label
-          >
-          <input
-            v-model="body.lastName"
-            type="text"
-            id="lastName"
-            name="lastName"
-            class="form-control shadow-none"
-            :class="{ 'is-invalid': validationErrors.lastName }"
-            placeholder="Enter last name"
-          />
-          <div
-            v-if="validationErrors.lastName"
-            class="invalid-feedback d-block"
-          >
+          <label class="fw-medium opacity-50 mb-1" for="lastName">Last Name</label>
+          <input v-model="body.lastName" type="text" id="lastName" name="lastName" class="form-control shadow-none"
+            :class="{ 'is-invalid': validationErrors.lastName }" placeholder="Enter last name" />
+          <div v-if="validationErrors.lastName" class="invalid-feedback d-block">
             {{ validationErrors.lastName }}
           </div>
         </div>
       </div>
       <div class="col-md-6">
         <div class="form-group mb-3">
-          <label class="fw-medium opacity-50 mb-1" for="phone"
-            >Phone Number</label
-          >
-          <input
-            v-model="body.phone"
-            type="text"
-            id="phone"
-            name="phone"
-            class="form-control shadow-none"
-            :class="{ 'is-invalid': validationErrors.phone }"
-            placeholder="Enter your number"
-            inputmode="numeric"
-          />
+          <label class="fw-medium opacity-50 mb-1" for="phone">Phone Number</label>
+          <input v-model="body.phone" type="text" id="phone" name="phone" class="form-control shadow-none"
+            :class="{ 'is-invalid': validationErrors.phone }" placeholder="Enter your number" inputmode="numeric" />
           <div v-if="validationErrors.phone" class="invalid-feedback d-block">
             {{ validationErrors.phone }}
           </div>
@@ -84,19 +43,10 @@
       </div>
       <div class="col-md-6">
         <div class="form-group mb-3">
-          <label class="fw-medium opacity-50 mb-1" for="email"
-            >Email Address</label
-          >
-          <input
-            type="email"
-            v-model="body.email"
-            id="email"
-            name="email"
-            class="form-control shadow-none"
-            :class="{ 'is-invalid': validationErrors.email }"
-            placeholder="Enter your email address"
-            inputmode="email"
-          />
+          <label class="fw-medium opacity-50 mb-1" for="email">Email Address</label>
+          <input type="email" v-model="body.email" id="email" name="email" class="form-control shadow-none"
+            :class="{ 'is-invalid': validationErrors.email }" placeholder="Enter your email address"
+            inputmode="email" />
           <div v-if="validationErrors.email" class="invalid-feedback d-block">
             {{ validationErrors.email }}
           </div>
@@ -105,16 +55,8 @@
       <div class="col-md-6">
         <div class="form-group mb-3">
           <label class="fw-medium opacity-50 mb-1" for="salary">Salary</label>
-          <input
-            type="number"
-            v-model="body.salary"
-            id="salary"
-            name="salary"
-            class="form-control shadow-none"
-            :class="{ 'is-invalid': validationErrors.salary }"
-            placeholder="Enter Salary"
-            inputmode="numeric"
-          />
+          <input type="number" v-model="body.salary" id="salary" name="salary" class="form-control shadow-none"
+            :class="{ 'is-invalid': validationErrors.salary }" placeholder="Enter Salary" inputmode="numeric" />
           <div v-if="validationErrors.salary" class="invalid-feedback d-block">
             {{ validationErrors.salary }}
           </div>
@@ -122,21 +64,13 @@
       </div>
       <div class="col-md-6">
         <div class="form-group mb-3">
-          <label class="fw-medium opacity-50 mb-1" for="address"
-            >Home Address</label
-          >
-          <auto-complete-google
-            id="address"
-            placeholder="Enter your address"
-            :class="{ 'is-invalid': validationErrors.address }"
-            :validationErrors="validationErrors"
-            @update="
+          <label class="fw-medium opacity-50 mb-1" for="address">Home Address</label>
+          <auto-complete-google id="address" placeholder="Enter your address"
+            :class="{ 'is-invalid': validationErrors.address }" :validationErrors="validationErrors" @update="
               (e) => {
                 body.address = e;
               }
-            "
-            @updateT="afterUpdateT"
-          />
+            " @updateT="afterUpdateT" />
           <div v-if="validationErrors.address" class="invalid-feedback d-block">
             {{ validationErrors.address }}
           </div>
@@ -145,15 +79,8 @@
       <div class="col-md-6">
         <div class="form-group mb-3">
           <label class="fw-medium opacity-50 mb-1" for="city">City</label>
-          <input
-            v-model="body.city"
-            type="text"
-            id="city"
-            name="city"
-            class="form-control shadow-none"
-            :class="{ 'is-invalid': validationErrors.city }"
-            placeholder="Enter your city name"
-          />
+          <input v-model="body.city" type="text" id="city" name="city" class="form-control shadow-none"
+            :class="{ 'is-invalid': validationErrors.city }" placeholder="Enter your city name" />
           <div v-if="validationErrors.city" class="invalid-feedback d-block">
             {{ validationErrors.city }}
           </div>
@@ -161,44 +88,22 @@
       </div>
       <div class="col-md-6">
         <div class="form-group mb-3">
-          <label class="fw-medium opacity-50 mb-1" for="postalCode"
-            >Postal Code</label
-          >
-          <input
-            type="text"
-            v-model="body.postalCode"
-            id="postalCode"
-            name="postalCode"
-            class="form-control shadow-none"
-            :class="{ 'is-invalid': validationErrors.postalCode }"
-            placeholder="Enter Postal Code"
-          />
-          <div
-            v-if="validationErrors.postalCode"
-            class="invalid-feedback d-block"
-          >
+          <label class="fw-medium opacity-50 mb-1" for="postalCode">Postal Code</label>
+          <input type="text" v-model="body.postalCode" id="postalCode" name="postalCode"
+            class="form-control shadow-none" :class="{ 'is-invalid': validationErrors.postalCode }"
+            placeholder="Enter Postal Code" />
+          <div v-if="validationErrors.postalCode" class="invalid-feedback d-block">
             {{ validationErrors.postalCode }}
           </div>
         </div>
       </div>
       <div class="col-md-6">
         <div class="form-group mb-3">
-          <label class="fw-medium opacity-50 mb-1" for="countries"
-            >Country</label
-          >
-          <select
-            v-model="body.country"
-            class="form-control select-control-1 shadow-none"
-            :class="{ 'is-invalid': validationErrors.country }"
-            name="country"
-            id="countries"
-          >
+          <label class="fw-medium opacity-50 mb-1" for="countries">Country</label>
+          <select v-model="body.country" class="form-control select-control-1 shadow-none"
+            :class="{ 'is-invalid': validationErrors.country }" name="country" id="countries">
             <option value="">Select Country</option>
-            <option
-              v-for="country in countries"
-              :key="country.code"
-              :value="country.code"
-            >
+            <option v-for="country in countries" :key="country.code" :value="country.code">
               {{ country.name }}
             </option>
           </select>
@@ -209,28 +114,14 @@
       </div>
       <div class="col-md-6">
         <div class="form-group mb-3">
-          <label class="fw-medium opacity-50 mb-1" for="province1"
-            >Province</label
-          >
-          <select
-            v-model="body.province"
-            class="form-control select-control-1 shadow-none"
-            :class="{ 'is-invalid': validationErrors.province }"
-            name="province"
-            id="province1"
-          >
-            <option
-              v-for="province in proviances"
-              :key="province.state_code"
-              :value="province.state_code"
-            >
+          <label class="fw-medium opacity-50 mb-1" for="province1">Province</label>
+          <select v-model="body.province" class="form-control select-control-1 shadow-none"
+            :class="{ 'is-invalid': validationErrors.province }" name="province" id="province1">
+            <option v-for="province in proviances" :key="province.state_code" :value="province.state_code">
               {{ province.name }}
             </option>
           </select>
-          <div
-            v-if="validationErrors.province"
-            class="invalid-feedback d-block"
-          >
+          <div v-if="validationErrors.province" class="invalid-feedback d-block">
             {{ validationErrors.province }}
           </div>
         </div>
@@ -242,92 +133,48 @@
     <div class="row">
       <div class="col-md-6">
         <div class="form-group mb-3">
-          <label class="fw-medium opacity-50 mb-1" for="userName"
-            >Username</label
-          >
-          <input
-            v-model="body.userName"
-            type="text"
-            id="userName"
-            name="userName"
-            class="form-control shadow-none"
-            :class="{ 'is-invalid': validationErrors.userName }"
-            placeholder="Enter Username"
-          />
-          <div
-            v-if="validationErrors.userName"
-            class="invalid-feedback d-block"
-          >
+          <label class="fw-medium opacity-50 mb-1" for="userName">Username</label>
+          <input v-model="body.userName" type="text" id="userName" name="userName" class="form-control shadow-none"
+            :class="{ 'is-invalid': validationErrors.userName }" placeholder="Enter Username" />
+          <div v-if="validationErrors.userName" class="invalid-feedback d-block">
             {{ validationErrors.userName }}
           </div>
         </div>
       </div>
       <div class="col-md-6">
         <div class="form-group mb-3">
-          <label class="fw-medium opacity-50 mb-1" for="password"
-            >Password</label
-          >
-          <input
-            v-model="body.password"
-            type="text"
-            id="password"
-            name="password"
-            class="form-control shadow-none"
-            :class="{ 'is-invalid': validationErrors.password }"
-            placeholder="Enter Password"
-          />
-          <div
-            v-if="validationErrors.password"
-            class="invalid-feedback d-block"
-          >
+          <label class="fw-medium opacity-50 mb-1" for="password">Password</label>
+          <input v-model="body.password" type="text" id="password" name="password" class="form-control shadow-none"
+            :class="{ 'is-invalid': validationErrors.password }" placeholder="Enter Password" />
+          <div v-if="validationErrors.password" class="invalid-feedback d-block">
             {{ validationErrors.password }}
           </div>
         </div>
       </div>
       <div class="d-flex flex-wrap justify-content-between">
-        <a class="btn-blue-1 white--text" @click="copyToClipboard"
-          >Copy Details</a
-        >
-        <v-btn
-          :loading="autoGenerateButtonLoading"
-          class="blue white--text rounded-lg"
-          outlined
-          large
-          @click="autoGenerateButton"
-          >Auto Generate</v-btn
-        >
+        <a class="btn-blue-1 white--text" @click="copyToClipboard">Copy Details</a>
+        <v-btn :loading="autoGenerateButtonLoading" class="blue white--text rounded-lg" outlined large
+          @click="autoGenerateButton">Auto Generate</v-btn>
       </div>
     </div>
     <v-divider />
 
     <p class="co-title-1 mb-3">Working Area</p>
-    <div
-      v-for="(item, index) in body.workingArea"
-      :key="`working_area_${index}`"
-    >
-      <working-area
-        :mapKey="`map_working_area_${index}`"
-        :showRemove="
-          body.workingArea.length > 1 && body.workingArea.length == index + 1
-        "
-        @remove="
+    <div v-for="(item, index) in body.workingArea" :key="`working_area_${index}`">
+      <working-area :mapKey="`map_working_area_${index}`" :showRemove="body.workingArea.length > 1 && body.workingArea.length == index + 1
+        " @remove="
           (e) => {
             body.workingArea.pop();
           }
-        "
-        @update="
+        " @update="
           (event) => {
             if (event) body.workingArea[index] = event;
           }
-        "
-      />
+        " />
     </div>
 
-    <a
-      @click="body.workingArea.push('')"
-      class="text-link-2 text-blue-1 border-0 my-3 d-table postal-area-adder-1"
-      ><i class="fas fa-plus me-1"></i> Add more...</a
-    >
+    <a @click="body.workingArea.push('')" class="text-link-2 text-blue-1 border-0 my-3 d-table postal-area-adder-1"><i
+        class="fas fa-plus me-1"></i> Add more...</a>
 
     <div v-if="validationErrors.workingArea" class="invalid-feedback d-block">
       {{ validationErrors.workingArea }}
@@ -338,19 +185,11 @@
     <div class="row">
       <div class="col-md-12">
         <div class="form-group mb-3">
-          <label class="fw-medium opacity-50 mb-1" for="working-days"
-            >Select Working Days</label
-          >
+          <label class="fw-medium opacity-50 mb-1" for="working-days">Select Working Days</label>
           <div class="row g-3">
             <div class="col-md-4 flex-grow-1">
               <label class="swd-item" for="swdSunday">
-                <input
-                  v-model="sunday"
-                  type="checkbox"
-                  name=""
-                  id="swdSunday"
-                  class="swd-check"
-                />
+                <input v-model="sunday" type="checkbox" name="" id="swdSunday" class="swd-check" />
                 <div class="swd-item-left"></div>
                 <div class="swd-item-right">
                   <p class="swd-item-text">Sunday</p>
@@ -359,13 +198,7 @@
             </div>
             <div class="col-md-4 flex-grow-1">
               <label class="swd-item" for="swdMonday">
-                <input
-                  v-model="monday"
-                  type="checkbox"
-                  name=""
-                  id="swdMonday"
-                  class="swd-check"
-                />
+                <input v-model="monday" type="checkbox" name="" id="swdMonday" class="swd-check" />
                 <div class="swd-item-left"></div>
                 <div class="swd-item-right">
                   <p class="swd-item-text">Monday</p>
@@ -374,13 +207,7 @@
             </div>
             <div class="col-md-4 flex-grow-1">
               <label class="swd-item" for="swdTuesday">
-                <input
-                  v-model="tuesday"
-                  type="checkbox"
-                  name=""
-                  id="swdTuesday"
-                  class="swd-check"
-                />
+                <input v-model="tuesday" type="checkbox" name="" id="swdTuesday" class="swd-check" />
                 <div class="swd-item-left"></div>
                 <div class="swd-item-right">
                   <p class="swd-item-text">Tuesday</p>
@@ -389,13 +216,7 @@
             </div>
             <div class="col-md-4 flex-grow-1">
               <label class="swd-item" for="swdWednesday">
-                <input
-                  v-model="wednesday"
-                  type="checkbox"
-                  name=""
-                  id="swdWednesday"
-                  class="swd-check"
-                />
+                <input v-model="wednesday" type="checkbox" name="" id="swdWednesday" class="swd-check" />
                 <div class="swd-item-left"></div>
                 <div class="swd-item-right">
                   <p class="swd-item-text">Wednesday</p>
@@ -404,13 +225,7 @@
             </div>
             <div class="col-md-4 flex-grow-1">
               <label class="swd-item" for="swdThursday">
-                <input
-                  type="checkbox"
-                  v-model="thursday"
-                  name=""
-                  id="swdThursday"
-                  class="swd-check"
-                />
+                <input type="checkbox" v-model="thursday" name="" id="swdThursday" class="swd-check" />
                 <div class="swd-item-left"></div>
                 <div class="swd-item-right">
                   <p class="swd-item-text">Thursday</p>
@@ -419,13 +234,7 @@
             </div>
             <div class="col-md-4 flex-grow-1">
               <label class="swd-item" for="swdFriday">
-                <input
-                  v-model="friday"
-                  type="checkbox"
-                  name=""
-                  id="swdFriday"
-                  class="swd-check"
-                />
+                <input v-model="friday" type="checkbox" name="" id="swdFriday" class="swd-check" />
                 <div class="swd-item-left"></div>
                 <div class="swd-item-right">
                   <p class="swd-item-text">Friday</p>
@@ -434,13 +243,7 @@
             </div>
             <div class="col-md-6 flex-grow-1">
               <label class="swd-item" for="swdSaturday">
-                <input
-                  v-model="saturday"
-                  type="checkbox"
-                  name=""
-                  id="swdSaturday"
-                  class="swd-check"
-                />
+                <input v-model="saturday" type="checkbox" name="" id="swdSaturday" class="swd-check" />
                 <div class="swd-item-left"></div>
                 <div class="swd-item-right">
                   <p class="swd-item-text">Saturday</p>
@@ -449,274 +252,139 @@
             </div>
           </div>
         </div>
-        <div
-          v-if="validationErrors.workingSchedule"
-          class="invalid-feedback d-block"
-        >
+        <div v-if="validationErrors.workingSchedule" class="invalid-feedback d-block">
           {{ validationErrors.workingSchedule }}
         </div>
       </div>
       <div v-if="sunday" class="col-md-6">
         <div class="form-group mb-3">
-          <label class="fw-medium opacity-50 mb-1" for="sunday-start"
-            >Working Hours (Sunday) Start ({{ timezoneAbbr }})</label
-          >
-          <a-time-picker
-            v-model="sundayPayload.start"
-            format="HH:mm"
-            placeholder="Select start time"
-            class="custom-time-picker"
-            :show-second="false"
-            :minute-step="1"
-            @change="validateWorkingDayTiming"
-          />
+          <label class="fw-medium opacity-50 mb-1" for="sunday-start">Working Hours (Sunday) Start ({{ timezoneAbbr
+          }})</label>
+          <a-time-picker v-model="sundayPayload.start" format="HH:mm" placeholder="Select start time"
+            class="custom-time-picker" :show-second="false" :minute-step="1" @change="validateWorkingDayTiming" />
         </div>
       </div>
       <div v-if="sunday" class="col-md-6">
         <div class="form-group mb-3">
           <label class="fw-medium opacity-50 mb-1" for="sunday-end">End</label>
-          <a-time-picker
-            v-model="sundayPayload.end"
-            format="HH:mm"
-            placeholder="Select end time"
-            class="custom-time-picker"
-            :class="{ 'is-invalid': validationErrors.timing_sunday }"
-            :show-second="false"
-            :minute-step="1"
-            @change="validateWorkingDayTiming"
-          />
-          <div
-            v-if="validationErrors.timing_sunday"
-            class="invalid-feedback d-block"
-          >
+          <a-time-picker v-model="sundayPayload.end" format="HH:mm" placeholder="Select end time"
+            class="custom-time-picker" :class="{ 'is-invalid': validationErrors.timing_sunday }" :show-second="false"
+            :minute-step="1" @change="validateWorkingDayTiming" />
+          <div v-if="validationErrors.timing_sunday" class="invalid-feedback d-block">
             {{ validationErrors.timing_sunday }}
           </div>
         </div>
       </div>
       <div v-if="thursday" class="col-md-6">
         <div class="form-group mb-3">
-          <label class="fw-medium opacity-50 mb-1" for="thursday-start"
-            >Working Hours (Thursday) Start ({{ timezoneAbbr }})</label
-          >
-          <a-time-picker
-            v-model="thursdayPayload.start"
-            format="HH:mm"
-            placeholder="Select start time"
-            class="custom-time-picker"
-            :show-second="false"
-            :minute-step="1"
-            @change="validateWorkingDayTiming"
-          />
+          <label class="fw-medium opacity-50 mb-1" for="thursday-start">Working Hours (Thursday) Start ({{ timezoneAbbr
+          }})</label>
+          <a-time-picker v-model="thursdayPayload.start" format="HH:mm" placeholder="Select start time"
+            class="custom-time-picker" :show-second="false" :minute-step="1" @change="validateWorkingDayTiming" />
         </div>
       </div>
       <div v-if="thursday" class="col-md-6">
         <div class="form-group mb-3">
-          <label class="fw-medium opacity-50 mb-1" for="thursday-end"
-            >End</label
-          >
-          <a-time-picker
-            v-model="thursdayPayload.end"
-            format="HH:mm"
-            placeholder="Select end time"
-            class="custom-time-picker"
-            :class="{ 'is-invalid': validationErrors.timing_thursday }"
-            :show-second="false"
-            :minute-step="1"
-            @change="validateWorkingDayTiming"
-          />
-          <div
-            v-if="validationErrors.timing_thursday"
-            class="invalid-feedback d-block"
-          >
+          <label class="fw-medium opacity-50 mb-1" for="thursday-end">End</label>
+          <a-time-picker v-model="thursdayPayload.end" format="HH:mm" placeholder="Select end time"
+            class="custom-time-picker" :class="{ 'is-invalid': validationErrors.timing_thursday }" :show-second="false"
+            :minute-step="1" @change="validateWorkingDayTiming" />
+          <div v-if="validationErrors.timing_thursday" class="invalid-feedback d-block">
             {{ validationErrors.timing_thursday }}
           </div>
         </div>
       </div>
       <div v-if="friday" class="col-md-6">
         <div class="form-group mb-3">
-          <label class="fw-medium opacity-50 mb-1" for="friday-start"
-            >Working Hours (Friday) Start ({{ timezoneAbbr }})</label
-          >
-          <a-time-picker
-            v-model="fridayPayload.start"
-            format="HH:mm"
-            placeholder="Select start time"
-            class="custom-time-picker"
-            :show-second="false"
-            :minute-step="1"
-            @change="validateWorkingDayTiming"
-          />
+          <label class="fw-medium opacity-50 mb-1" for="friday-start">Working Hours (Friday) Start ({{ timezoneAbbr
+          }})</label>
+          <a-time-picker v-model="fridayPayload.start" format="HH:mm" placeholder="Select start time"
+            class="custom-time-picker" :show-second="false" :minute-step="1" @change="validateWorkingDayTiming" />
         </div>
       </div>
       <div v-if="friday" class="col-md-6">
         <div class="form-group mb-3">
           <label class="fw-medium opacity-50 mb-1" for="friday-end">End</label>
-          <a-time-picker
-            v-model="fridayPayload.end"
-            format="HH:mm"
-            placeholder="Select end time"
-            class="custom-time-picker"
-            :class="{ 'is-invalid': validationErrors.timing_friday }"
-            :show-second="false"
-            :minute-step="1"
-            @change="validateWorkingDayTiming"
-          />
-          <div
-            v-if="validationErrors.timing_friday"
-            class="invalid-feedback d-block"
-          >
+          <a-time-picker v-model="fridayPayload.end" format="HH:mm" placeholder="Select end time"
+            class="custom-time-picker" :class="{ 'is-invalid': validationErrors.timing_friday }" :show-second="false"
+            :minute-step="1" @change="validateWorkingDayTiming" />
+          <div v-if="validationErrors.timing_friday" class="invalid-feedback d-block">
             {{ validationErrors.timing_friday }}
           </div>
         </div>
       </div>
       <div v-if="monday" class="col-md-6">
         <div class="form-group mb-3">
-          <label class="fw-medium opacity-50 mb-1" for="monday-start"
-            >Working Hours (Monday) Start ({{ timezoneAbbr }})</label
-          >
-          <a-time-picker
-            v-model="mondayPayload.start"
-            format="HH:mm"
-            placeholder="Select start time"
-            class="custom-time-picker"
-            :show-second="false"
-            :minute-step="1"
-            @change="validateWorkingDayTiming"
-          />
+          <label class="fw-medium opacity-50 mb-1" for="monday-start">Working Hours (Monday) Start ({{ timezoneAbbr
+          }})</label>
+          <a-time-picker v-model="mondayPayload.start" format="HH:mm" placeholder="Select start time"
+            class="custom-time-picker" :show-second="false" :minute-step="1" @change="validateWorkingDayTiming" />
         </div>
       </div>
       <div v-if="monday" class="col-md-6">
         <div class="form-group mb-3">
           <label class="fw-medium opacity-50 mb-1" for="monday-end">End</label>
-          <a-time-picker
-            v-model="mondayPayload.end"
-            format="HH:mm"
-            placeholder="Select end time"
-            class="custom-time-picker"
-            :class="{ 'is-invalid': validationErrors.timing_monday }"
-            :show-second="false"
-            :minute-step="1"
-            @change="validateWorkingDayTiming"
-          />
-          <div
-            v-if="validationErrors.timing_monday"
-            class="invalid-feedback d-block"
-          >
+          <a-time-picker v-model="mondayPayload.end" format="HH:mm" placeholder="Select end time"
+            class="custom-time-picker" :class="{ 'is-invalid': validationErrors.timing_monday }" :show-second="false"
+            :minute-step="1" @change="validateWorkingDayTiming" />
+          <div v-if="validationErrors.timing_monday" class="invalid-feedback d-block">
             {{ validationErrors.timing_monday }}
           </div>
         </div>
       </div>
       <div v-if="tuesday" class="col-md-6">
         <div class="form-group mb-3">
-          <label class="fw-medium opacity-50 mb-1" for="tuesday-start"
-            >Working Hours (Tuesday) Start ({{ timezoneAbbr }})</label
-          >
-          <a-time-picker
-            v-model="tuesdayPayload.start"
-            format="HH:mm"
-            placeholder="Select start time"
-            class="custom-time-picker"
-            :show-second="false"
-            :minute-step="1"
-            @change="validateWorkingDayTiming"
-          />
+          <label class="fw-medium opacity-50 mb-1" for="tuesday-start">Working Hours (Tuesday) Start ({{ timezoneAbbr
+          }})</label>
+          <a-time-picker v-model="tuesdayPayload.start" format="HH:mm" placeholder="Select start time"
+            class="custom-time-picker" :show-second="false" :minute-step="1" @change="validateWorkingDayTiming" />
         </div>
       </div>
       <div v-if="tuesday" class="col-md-6">
         <div class="form-group mb-3">
           <label class="fw-medium opacity-50 mb-1" for="tuesday-end">End</label>
-          <a-time-picker
-            v-model="tuesdayPayload.end"
-            format="HH:mm"
-            placeholder="Select end time"
-            class="custom-time-picker"
-            :class="{ 'is-invalid': validationErrors.timing_tuesday }"
-            :show-second="false"
-            :minute-step="1"
-            @change="validateWorkingDayTiming"
-          />
-          <div
-            v-if="validationErrors.timing_tuesday"
-            class="invalid-feedback d-block"
-          >
+          <a-time-picker v-model="tuesdayPayload.end" format="HH:mm" placeholder="Select end time"
+            class="custom-time-picker" :class="{ 'is-invalid': validationErrors.timing_tuesday }" :show-second="false"
+            :minute-step="1" @change="validateWorkingDayTiming" />
+          <div v-if="validationErrors.timing_tuesday" class="invalid-feedback d-block">
             {{ validationErrors.timing_tuesday }}
           </div>
         </div>
       </div>
       <div v-if="wednesday" class="col-md-6">
         <div class="form-group mb-3">
-          <label class="fw-medium opacity-50 mb-1" for="wednesday-start"
-            >Working Hours (Wednesday) Start ({{ timezoneAbbr }})</label
-          >
-          <a-time-picker
-            v-model="wednesdayPayload.start"
-            format="HH:mm"
-            placeholder="Select start time"
-            class="custom-time-picker"
-            :show-second="false"
-            :minute-step="1"
-            @change="validateWorkingDayTiming"
-          />
+          <label class="fw-medium opacity-50 mb-1" for="wednesday-start">Working Hours (Wednesday) Start ({{
+            timezoneAbbr }})</label>
+          <a-time-picker v-model="wednesdayPayload.start" format="HH:mm" placeholder="Select start time"
+            class="custom-time-picker" :show-second="false" :minute-step="1" @change="validateWorkingDayTiming" />
         </div>
       </div>
       <div v-if="wednesday" class="col-md-6">
         <div class="form-group mb-3">
-          <label class="fw-medium opacity-50 mb-1" for="wednesday-end"
-            >End</label
-          >
-          <a-time-picker
-            v-model="wednesdayPayload.end"
-            format="HH:mm"
-            placeholder="Select end time"
-            class="custom-time-picker"
-            :class="{ 'is-invalid': validationErrors.timing_wednesday }"
-            :show-second="false"
-            :minute-step="1"
-            @change="validateWorkingDayTiming"
-          />
-          <div
-            v-if="validationErrors.timing_wednesday"
-            class="invalid-feedback d-block"
-          >
+          <label class="fw-medium opacity-50 mb-1" for="wednesday-end">End</label>
+          <a-time-picker v-model="wednesdayPayload.end" format="HH:mm" placeholder="Select end time"
+            class="custom-time-picker" :class="{ 'is-invalid': validationErrors.timing_wednesday }" :show-second="false"
+            :minute-step="1" @change="validateWorkingDayTiming" />
+          <div v-if="validationErrors.timing_wednesday" class="invalid-feedback d-block">
             {{ validationErrors.timing_wednesday }}
           </div>
         </div>
       </div>
       <div v-if="saturday" class="col-md-6">
         <div class="form-group mb-3">
-          <label class="fw-medium opacity-50 mb-1" for="saturday-start"
-            >Working Hours (Saturday) Start ({{ timezoneAbbr }})</label
-          >
-          <a-time-picker
-            v-model="saturdayPayload.start"
-            format="HH:mm"
-            placeholder="Select start time"
-            class="custom-time-picker"
-            :show-second="false"
-            :minute-step="1"
-            @change="validateWorkingDayTiming"
-          />
+          <label class="fw-medium opacity-50 mb-1" for="saturday-start">Working Hours (Saturday) Start ({{ timezoneAbbr
+          }})</label>
+          <a-time-picker v-model="saturdayPayload.start" format="HH:mm" placeholder="Select start time"
+            class="custom-time-picker" :show-second="false" :minute-step="1" @change="validateWorkingDayTiming" />
         </div>
       </div>
       <div v-if="saturday" class="col-md-6">
         <div class="form-group mb-3">
-          <label class="fw-medium opacity-50 mb-1" for="saturday-end"
-            >End</label
-          >
-          <a-time-picker
-            v-model="saturdayPayload.end"
-            format="HH:mm"
-            placeholder="Select end time"
-            class="custom-time-picker"
-            :class="{ 'is-invalid': validationErrors.timing_saturday }"
-            :show-second="false"
-            :minute-step="1"
-            @change="validateWorkingDayTiming"
-          />
-          <div
-            v-if="validationErrors.timing_saturday"
-            class="invalid-feedback d-block"
-          >
+          <label class="fw-medium opacity-50 mb-1" for="saturday-end">End</label>
+          <a-time-picker v-model="saturdayPayload.end" format="HH:mm" placeholder="Select end time"
+            class="custom-time-picker" :class="{ 'is-invalid': validationErrors.timing_saturday }" :show-second="false"
+            :minute-step="1" @change="validateWorkingDayTiming" />
+          <div v-if="validationErrors.timing_saturday" class="invalid-feedback d-block">
             {{ validationErrors.timing_saturday }}
           </div>
         </div>
@@ -1258,7 +926,7 @@ export default {
             day.payload.start,
             day.payload.end
           );
-          
+
           if (errorMessage) {
             this.$set(
               this.validationErrors,
