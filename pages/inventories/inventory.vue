@@ -32,16 +32,16 @@
                 ${{ item?.product?.soldAmount }}
               </template>
               <template #[`item.soldQuantity`]="{ item }">
-                {{ Number(item?.product?.soldQuantity).toFixed(3) / 1000 }} kg
+                {{ formatWeight(item?.product?.soldQuantity) }}
               </template>
               <template #[`item.addedBy`]="{ item }">
                 {{ item?.creator?.fullName }}
               </template>
               <template #[`item.newStockAlert`]="{ item }">
-                {{ Number(item?.lowStockAlert).toFixed(3) / 1000 }} kg
+                {{ formatWeight(item?.lowStockAlert) }}
               </template>
               <template #[`item.added`]="{ item }">
-                {{ Number(item?.addStock).toFixed(4) / 1000 }} kg
+                {{ formatWeight(item?.addStock) }}
               </template>
               <template #[`item.status`]="{ item }">
                 <span v-if="item?.product?.status === 'IN_STOCK'" class="badge badge-green-1">In Stock</span>
