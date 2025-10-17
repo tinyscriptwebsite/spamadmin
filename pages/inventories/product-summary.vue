@@ -54,7 +54,7 @@
                 />
                 <router-link
                   to="/inventories/in-stock-products"
-                  class="text-link-1 black--text text-decoration-none fw-semibold text-decoration text-black cursor-pointer"
+                  class="text-link-1 black--text text-decoration-underline fw-semibold text-decoration text-black cursor-pointer"
                 >
                   View Products
                 </router-link>
@@ -99,7 +99,7 @@
                 />
                 <router-link
                   to="/inventories/low-stock-products"
-                  class="text-link-1 black--text text-decoration-none fw-semibold text-decoration text-black cursor-pointer"
+                  class="text-link-1 black--text text-decoration-underline fw-semibold text-decoration text-black cursor-pointer"
                 >
                   View Products
                 </router-link>
@@ -145,7 +145,7 @@
                 />
                 <router-link
                   to="/inventories/out-stock-products"
-                  class="text-link-1 black--text text-decoration-none fw-semibold text-decoration text-black cursor-pointer"
+                  class="text-link-1 black--text text-decoration-underline fw-semibold text-decoration text-black cursor-pointer"
                 >
                   View Products
                 </router-link>

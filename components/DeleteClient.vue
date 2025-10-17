@@ -10,21 +10,17 @@
         depressed
         title="Delete Client"
       >
-        <i class="fa-solid fa-trash-can fa-xl me-1"></i>
+        <i class="fa-solid fa-trash-can fa-lg me-1"></i>
         <span class="font-weight-medium">Delete</span>
       </v-btn>
-
-      <v-btn
-        v-else
+      <a
         v-bind="attrs"
         v-on="on"
-        icon
-        color="black"
-        class="list-action-1 py-5"
+        class="list-action-1 text-black-1"
+        v-else
         title="Delete"
-      >
-        <v-icon>mdi-trash-can-outline</v-icon>
-      </v-btn>
+        ><i class="fas fa-trash-alt"></i
+      ></a>
     </template>
     <v-card class="pa-4" rounded="xl">
       <div role="document">
