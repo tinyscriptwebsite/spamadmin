@@ -44,7 +44,7 @@
               <div class="d-flex flex-wrap">
                 <contact-info v-if="driver" :driver="driver" />
                 <a
-                  href="/app-release-asdsdsdsd2133423434(16_04_04).apk"
+                  href="/app-release.apk"
                   class="text-link-2 me-4 d-table"
                 >
                   <i class="fas fa-download me-1"></i> Download APK

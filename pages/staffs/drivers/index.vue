@@ -380,7 +380,7 @@
             <template #[`item.actions`]="{ item }">
               <div class="list-actions">
                 <a
-                  href="/app-release-asdsdsdsd2133423434(16_04_04).apk"
+                  href="/app-release.apk"
                   class="list-action-1"
                   title="View Docs"
                   ><img
