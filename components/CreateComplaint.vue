@@ -44,13 +44,13 @@
             rows="4"></textarea>
           <div class="row mt-3 gx-2">
             <div class="col-6">
-              <v-btn :loading="loading" large depressed class="green white--text rounded-lg m-0 w-100 text-center"
+              <v-btn :loading="loading" large depressed class="black white--text rounded-lg m-0 w-100 text-center"
                 @click="submit">
                 <i class="fas fa-check me-1"></i> Submit
               </v-btn>
             </div>
             <div class="col-6">
-              <v-btn large depressed class="w-100 text-center red white--text rounded-lg" @click="dialog = false">
+              <v-btn large depressed class="w-100 text-center border border-black black--text rounded-lg" @click="dialog = false">
                 <i class="fas fa-times me-1"></i> Cancel
               </v-btn>
             </div>

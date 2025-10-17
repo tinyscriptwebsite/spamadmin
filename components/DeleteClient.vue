@@ -44,23 +44,23 @@
             </p>
             <div class="row mt-3 gx-2">
               <div class="col-6">
-                <button
+                <v-btn
+                  @click="submit"
                   type="button"
-                  class="btn btn-secondary m-0 w-100 text-center"
-                  @click="dialog = false"
+                  class="btn-black-1 black white--text m-0 w-100 text-center"
+                  data-bs-dismiss="modal"
                 >
-                  No
-                </button>
+                  <i class="fas fa-check me-1"></i> Yes
+                </v-btn>
               </div>
               <div class="col-6">
                 <v-btn
+                  @click="dialog = false"
                   type="button"
-                  class="red white--text m-0 w-100 text-center"
-                  depressed
-                  @click="submit"
-                  :loading="loading"
+                  class="border border-black m-0 w-100 text-center"
+                  data-bs-dismiss="modal"
                 >
-                  Yes
+                  <i class="fas fa-times me-1"></i> Cancel
                 </v-btn>
               </div>
             </div>

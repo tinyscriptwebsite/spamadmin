@@ -73,24 +73,24 @@
           </div>
           <div class="row mt-3 gx-2">
             <div class="col-6">
-              <button
+              <v-btn
                 @click="submit"
                 type="button"
-                class="btn-green-1 m-0 w-100 text-center"
+                class="btn-black-1 black white--text m-0 w-100 text-center"
                 data-bs-dismiss="modal"
               >
                 <i class="fas fa-check me-1"></i> Yes, Assign
-              </button>
+              </v-btn>
             </div>
             <div class="col-6">
-              <button
+              <v-btn
                 @click="dialog = false"
                 type="button"
-                class="btn-red-1 m-0 w-100 text-center"
+                class="border border-black m-0 w-100 text-center"
                 data-bs-dismiss="modal"
               >
                 <i class="fas fa-times me-1"></i> Cancel
-              </button>
+              </v-btn>
             </div>
           </div>
         </div>

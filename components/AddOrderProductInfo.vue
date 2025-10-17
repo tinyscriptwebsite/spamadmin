@@ -50,15 +50,14 @@
         ></v-select>
       </v-col>
     </v-row>
-    <v-btn
+    <a
+      class="btn-bordered-1 me-2 black--text d-inline-block"
+      small
       v-if="showRemove"
       @click="$emit('remove')"
-      color="error"
-      small
-      class="mt-2"
     >
-      <i class="fas fa-trash me-1"></i> Remove
-    </v-btn>
+      <i class="fas fa-trash me-1"></i> Remove</a
+    >
   </div>
 </template>
 

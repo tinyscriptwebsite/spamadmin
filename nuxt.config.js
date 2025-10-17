@@ -246,7 +246,7 @@ export default {
       themes: {
         light: {
           primary: "#000000",
-          black: "#021e14",
+          black: "#000000",
           yellow: "#ffe600",
           success: "#0c8c61",
           accent: "#4f4f4f",

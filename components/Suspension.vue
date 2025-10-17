@@ -11,7 +11,7 @@
       >
         <img
           src="/images/suspend.svg"
-          style="filter: invert(1);"
+          style="filter: invert(1)"
           alt="Suspend"
           width="18"
           height="16"
@@ -43,21 +43,20 @@
             <div class="row mt-3 gx-2">
               <div class="col-6">
                 <v-btn
-                  :loading="loading"
-                  class="btn-green-1 m-0 w-100 text-center green white--text"
-                  depressed
-                  large
-                  @click="doJob"
+                  @click="submit"
+                  type="button"
+                  class="btn-black-1 black white--text m-0 w-100 text-center"
+                  data-bs-dismiss="modal"
                 >
-                  <i class="fas fa-check me-1"></i> Yes Suspend
+                  <i class="fas fa-check me-1"></i> Yes, Suspend
                 </v-btn>
               </div>
               <div class="col-6">
                 <v-btn
-                  depressed
-                  large
-                  class="red white--text w-100 text-center rounded-lg"
-                  @click="dialog = !dialog"
+                  @click="dialog = false"
+                  type="button"
+                  class="border border-black m-0 w-100 text-center"
+                  data-bs-dismiss="modal"
                 >
                   <i class="fas fa-times me-1"></i> Cancel
                 </v-btn>

@@ -10,7 +10,7 @@
         class="rounded-lg white--text py-5"
         depressed
       >
-      <i class="fa-solid fa-xmark fa-xl"></i>
+        <i class="fa-solid fa-xmark fa-xl"></i>
         <!-- <span class="font-weight-medium"> Cancle</span> -->
       </v-btn>
     </template>
@@ -47,7 +47,7 @@
                 large
                 type="button"
                 depressed
-                class="green white--text rounded-lg m-0 w-100 text-center"
+                class="black white--text rounded-lg m-0 w-100 text-center"
                 @click="submit"
               >
                 <i class="fas fa-check me-1"></i> Yes
@@ -56,7 +56,7 @@
             <div class="col-6">
               <v-btn
                 depressed
-                class="red white--text w-100 text-center rounded-lg"
+                class="black--text border border-black w-100 text-center rounded-lg"
                 large
                 @click="dialog = false"
               >

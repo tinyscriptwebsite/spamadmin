@@ -9,32 +9,37 @@
       <div role="document">
         <div class="modal-content">
           <div class="modal-header">
-            <h5 class="modal-title fw-semibold d-table mx-auto" id="modalTitleId">
+            <h5
+              class="modal-title fw-semibold d-table mx-auto"
+              id="modalTitleId"
+            >
               Delete Driver
             </h5>
           </div>
           <div class="modal-body text-center">
             <i class="fas fa-exclamation-triangle fa-2x mb-2 text-danger"></i>
-            <p class="fw-medium">Are you sure,<br />you want to delete this driver?</p>
+            <p class="fw-medium">
+              Are you sure,<br />you want to delete this driver?
+            </p>
             <div class="row mt-3 gx-2">
               <div class="col-6">
-                <button
+                <v-btn
+                  @click="submit"
                   type="button"
-                  class="btn btn-secondary m-0 w-100 text-center"
-                  @click="dialog = false"
+                  class="btn-black-1 black white--text m-0 w-100 text-center"
+                  data-bs-dismiss="modal"
                 >
-                  No
-                </button>
+                  <i class="fas fa-check me-1"></i> Yes
+                </v-btn>
               </div>
               <div class="col-6">
                 <v-btn
+                  @click="dialog = false"
                   type="button"
-                  class="red white--text m-0 w-100 text-center"
-                  depressed
-                  @click="submit"
-                  :loading="loading"
+                  class="border border-black m-0 w-100 text-center"
+                  data-bs-dismiss="modal"
                 >
-                  Yes
+                  <i class="fas fa-times me-1"></i> Cancel
                 </v-btn>
               </div>
             </div>

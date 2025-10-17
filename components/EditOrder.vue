@@ -27,8 +27,9 @@
                 ><i class="fas fa-times me-1"></i> Close</a
               >
               <v-btn
-                class="btn-blue-1 blue white--text d-inline-block"
+                class="d-inline-block rounded-lg white--text"
                 @click="submit"
+                color="black"
                 :loading="loading"
                 large
                 depressed
@@ -333,7 +334,7 @@
               />
             </div>
             <v-btn
-              class="btn-blue-1 blue white--text"
+              class="btn-black-1 black white--text"
               @click="addProductEntry"
               :loading="loading"
               large

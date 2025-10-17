@@ -1824,7 +1824,9 @@ export default {
       }
       if (this.isInitialLoad) {
         this.isInitialLoad = false;
-        this.toggleOnlineMarkers(this.showOnlineMarkers);
+        setTimeout(() => {
+          this.toggleOnlineMarkers(this.showOnlineMarkers);
+        }, 1000);
       }
     },
     removeSpecificRoute(routeKey) {

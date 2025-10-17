@@ -188,7 +188,7 @@
                 :showRemove="productEntries.length > 1" :hasError="validationErrors.products || validationErrors.packages
                   " />
             </div>
-            <v-btn class="btn-blue-1  white--text" @click="addProductEntry" :loading="loading" large depressed><i
+            <v-btn class="btn-black-1 black  white--text" @click="addProductEntry" :loading="loading" large depressed><i
                 class="fas fa-save me-1"></i>Add Product</v-btn>
           </v-col>
           <v-col cols="12" sm="6">
