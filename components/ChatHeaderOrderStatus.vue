@@ -44,6 +44,7 @@ export default {
   data() {
     return {
       formatTime,
+      isDelayed,
       loading: false,
       data: undefined,
       EOrderStatus,

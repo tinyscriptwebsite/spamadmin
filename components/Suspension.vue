@@ -85,7 +85,7 @@ export default {
     };
   },
   methods: {
-    doJob() {
+    submit() {
       this.loading = true;
       this.$axios({
         url: `/api/v1/customer/${this.id}/suspend`,
