@@ -92,13 +92,6 @@
                       v-if="item.driver && item.driver?.blocked"
                       :items="item.driver.blockHistory"
                     />
-
-                    <complaint
-                      v-if="item.hasComplaint"
-                      showingStyle="icon"
-                      :data="item"
-                      :defaultQuery="`?order=${item._id}`"
-                    />
                   </div>
                 </div>
               </template>
