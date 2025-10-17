@@ -7,12 +7,9 @@
         v-on="on"
         class="order-id-text-1 text-decoration-none"
       >
-        {{
-          `${items[0]?.fullName + " " + items[0]?.lastName}"} +${
-            items.length - 1
-          }`
-        }}
+        {{ `${items[0]?.fullName} ${items[0]?.lastName} +${items.length - 1}` }}
       </a>
+
       <a
         v-else-if="items.length === 1"
         v-bind="attrs"

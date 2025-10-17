@@ -1205,7 +1205,7 @@ div.dt-container .dt-paging .dt-paging-button.disabled {
   display: flex;
   justify-content: space-between;
   padding: 10px 16px;
-  background: #0066ff;
+  background: #000000;
   align-items: center;
   flex-basis: 60px;
   max-height: 60px;

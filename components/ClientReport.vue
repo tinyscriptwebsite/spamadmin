@@ -6,7 +6,7 @@
         class="card-header-img-holder col-6 d-inline-flex align-items-center"
       >
         <img
-          src="/images/client-icon-1.png"
+          src="/images/client-icon.svg"
           width="40"
           height="40"
           :alt="title"
