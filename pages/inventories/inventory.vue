@@ -66,6 +66,8 @@
 </template>
 
 <script>
+import { formatWeight } from '~/utils/utils';
+
 export default {
   components: {
     AddInventory: () => import("~/components/AddInventory.vue"),
@@ -83,6 +85,7 @@ export default {
     return {
       tabs: ["All", "Newest", "Oldest"],
       querySwitch: 0,
+      formatWeight,
       query: "",
       loading: false,
       search: "",

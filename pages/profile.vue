@@ -31,56 +31,63 @@
                   type="text"
                   :value="$auth.user.data.fullName"
                   class="form-control shadow-none"
-                  placeholder="Enter full name"
+                  placeholder="Enter First name"
                 />
               </div>
             </div>
-            <!-- <div class="col-md-6">
+            <div class="col-md-6">
               <div class="form-group mb-3">
-                <label class="fw-medium opacity-50 mb-1" for="">Date of Birth</label>
+                <label class="fw-medium opacity-50 mb-1" for="">Name</label>
                 <input
                   disabled
-                  :value="$auth.user.data.dob"
                   type="text"
+                  :value="$auth.user.data.lastName"
                   class="form-control shadow-none"
-                  placeholder="DD/MM/YYYY"
-                  id="dob1"
+                  placeholder="Enter Last name"
                 />
               </div>
-            </div> -->
-            <!-- <div class="col-md-6">
+            </div>
+            <div class="col-md-6">
               <div class="form-group mb-3">
-                <label class="fw-medium opacity-50 mb-1" for="">Phone Number</label>
+                <label class="fw-medium opacity-50 mb-1" for=""
+                  >Phone Number</label
+                >
                 <input
                   type="text"
+                  disabled
                   class="form-control shadow-none"
                   placeholder="Enter your number"
                   inputmode="numeric"
                 />
               </div>
-            </div> -->
-            <!-- <div class="col-md-6">
+            </div>
+            <div class="col-md-6">
               <div class="form-group mb-3">
-                <label class="fw-medium opacity-50 mb-1" for="">Email Address</label>
+                <label class="fw-medium opacity-50 mb-1" for=""
+                  >Email Address</label
+                >
                 <input
                   type="email"
+                  disabled
                   class="form-control shadow-none"
                   placeholder="Enter your email address"
                   inputmode="email"
                 />
               </div>
-            </div> -->
+            </div>
             <!-- <div class="col-md-12">
               <div class="form-group mb-3">
-                <label class="fw-medium opacity-50 mb-1" for="">Home Address</label>
+                <label class="fw-medium opacity-50 mb-1" for=""
+                  >Home Address</label
+                >
                 <textarea
                   rows="4"
                   class="form-control shadow-none"
                   placeholder="Enter your Home address"
                 ></textarea>
               </div>
-            </div> -->
-            <!-- <div class="col-md-6">
+            </div>
+            <div class="col-md-6">
               <div class="form-group mb-3">
                 <label class="fw-medium opacity-50 mb-1" for="">City</label>
                 <input
@@ -89,10 +96,12 @@
                   placeholder="Enter your city name"
                 />
               </div>
-            </div> -->
-            <!-- <div class="col-md-6">
+            </div>
+            <div class="col-md-6">
               <div class="form-group mb-3">
-                <label class="fw-medium opacity-50 mb-1" for="">Postal Code</label>
+                <label class="fw-medium opacity-50 mb-1" for=""
+                  >Postal Code</label
+                >
                 <input
                   type="text"
                   class="form-control shadow-none"

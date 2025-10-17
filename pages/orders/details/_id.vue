@@ -89,7 +89,8 @@
               />
               <assign-for-collection
                 v-if="
-                  data?.status?.includes('DELIVERED') && data.unpaidCollection > 0
+                  data?.status?.includes('DELIVERED') &&
+                  data.unpaidCollection > 0
                 "
                 @update="afterEditOrder"
                 :orderId="data?.orderId"

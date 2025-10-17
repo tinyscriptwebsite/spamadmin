@@ -47,6 +47,7 @@
         <div class="col-7 mb-2 text-end d-inline-flex justify-content-end">
           <complaint
             v-if="data"
+            :data="item"
             :defaultQuery="`?people=${data?._id}`"
             showingStyle="showWithText"
           />

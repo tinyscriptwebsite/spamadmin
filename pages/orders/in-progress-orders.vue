@@ -430,6 +430,7 @@
                     />
                     <complaint
                       v-if="item.hasComplaint"
+                      :data="item"
                       showingStyle="icon"
                       :defaultQuery="`?order=${item._id}`"
                     />
