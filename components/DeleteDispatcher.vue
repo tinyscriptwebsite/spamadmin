@@ -5,10 +5,10 @@
         v-bind="attrs"
         v-on="on"
         v-if="showAsBtn"
-        class="btn-red-1 d-inline-block me-1 white--text"
+        class="btn-black-1 d-inline-block me-1 white--text"
         ><i class="fas fa-trash-alt me-1"></i> Delete Dispatcher</a
       >
-      <a v-else v-bind="attrs" v-on="on" class="list-action-1 text-red-1" title="Delete"
+      <a v-else v-bind="attrs" v-on="on" class="list-action-1 text-black-1" title="Delete"
         ><i class="fas fa-trash-alt"></i
       ></a>
     </template>

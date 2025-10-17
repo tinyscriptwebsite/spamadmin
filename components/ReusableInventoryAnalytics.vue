@@ -2,11 +2,10 @@
   <div>
     <a
       @click="drawer = true"
-      class="d-table ms-auto me-0 text-link-1 opacity-75 border-0 mb-1"
+      class="d-table ms-auto me-0 text-link-1 black--text text-decoration text-decoration cursor-pointer ao-analytics-opener border-0 mb-1"
     >
-      <div class="d-flex">
-        <i class="fas fa-chart-simple me-1"></i> Analytics
-      </div>
+      <i class="fas fa-chart-simple me-1"></i>
+      <span class="fw-medium">Analytics</span>
     </a>
 
     <v-navigation-drawer v-model="drawer" fixed right width="550" app>

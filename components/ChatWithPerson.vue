@@ -14,15 +14,15 @@
     <v-btn
       v-else
       :loading="loading"
-      style="border: 1px solid black !important"
-      color="transparent"
-      class="border-black border black--text rounded-lg me-1 py-5"
+      color="black"
+      class="white--text rounded-lg py-5"
       depressed
       @click="drawer = true"
       title="Chat with Driver"
     >
       <img
         src="/images/chat-icon.svg"
+        style="filter: invert(1);"
         alt="complaint"
         width="20"
         height="19"

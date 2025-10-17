@@ -896,8 +896,8 @@ export default {
 }
 
 .chat-item-active {
-  background-color: #e3f2fd;
-  border-left: 4px solid #2196f3;
+  background-color: #f1f1f1;
+  border-left: 4px solid #000000;
 }
 
 .chat-item-unread {

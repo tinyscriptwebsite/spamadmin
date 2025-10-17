@@ -31,8 +31,8 @@
           color="primary"
           grow
         >
-          <v-tab>General</v-tab>
-          <v-tab>Messages</v-tab>
+          <v-tab class="rounded-lg">General</v-tab>
+          <v-tab class="rounded-lg">Messages</v-tab>
         </v-tabs>
 
         <loading-card v-if="loading" />

@@ -9,10 +9,10 @@
     </div>
     <div class="row gx-3">
       <div class="col-3 mb-3">
-        <div class="card rounded-4 p-3 badge-blue-1 border-light-2">
+        <div class="card rounded-4 p-3 border-light-2">
           <div class="card-header-1 row align-items-center">
             <div class="col-9">
-              <p class="card-header-text-1 text-blue-1 mb-2">
+              <p class="card-header-text-1 text-black mb-2">
                 Total Receivable
               </p>
             </div>
@@ -127,7 +127,7 @@
           <div class="card-header-1 row align-items-center">
             <div class="col-9">
               <p class="card-header-text-1 text-dark mb-2">
-                Purchased Inventory Quantity
+                Purchased Inventory Qty
               </p>
             </div>
             <div class="col-3 text-end">

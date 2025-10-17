@@ -6,11 +6,10 @@
         v-bind="attrs"
         v-on="on"
         title="Edit Order"
-        style="border: 1px solid black !important"
-        color="transparent"
-        class="border-black transparent border black--text rounded-lg ml-1 py-5"
+        color="black"
+        class="white--text rounded-lg py-5"
       >
-        <i class="fa-solid fa-pen fa-xl"></i>
+        <v-icon size="18">mdi-pencil</v-icon>
         <!-- <span class="font-weight-medium"> Edit</span> -->
       </v-btn>
     </template>

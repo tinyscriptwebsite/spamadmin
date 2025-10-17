@@ -40,7 +40,7 @@
         <div class="card-header-1 row align-items-center">
           <div class="col-8">
             <p class="card-header-text-1 text-dark mb-0">
-              Purchased Inventory Quantity
+              Purchased Inventory Qty
             </p>
           </div>
           <div class="col-4 p-0">
@@ -151,8 +151,6 @@
 <script>
 import {
   calculateGrowth,
-  fixed4Quantity,
-  fixedQuantity,
   formatWeight,
   groupArrayByDate,
   growthColor,

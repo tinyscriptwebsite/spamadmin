@@ -4,8 +4,8 @@
       <v-btn
         :loading="loading"
         style="border: 1px solid black !important"
-        color="transparent"
-        class="rounded-lg font-weight-bold py-5"
+        color="black"
+        class="rounded-lg white--text font-weight-bold py-5"
         depressed
         v-bind="attrs"
         v-on="on"

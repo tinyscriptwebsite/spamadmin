@@ -5,12 +5,12 @@
         depressed
         v-bind="attrs"
         v-on="on"
-        style="border: 1px solid black !important"
-        color="transparent"
-        class="border-black transparent border black--text rounded-lg ml-1 py-5"
+        color="black"
+        class="white--text rounded-lg mr-1 py-5"
+        title="Assign Collection"
       >
-        <v-icon size="18" class="mx-1">mdi-pencil</v-icon>
-        <span class="font-weight-medium"> Assign Collection</span>
+        <i class="fa-solid fa-coins fa-xl"></i>
+        <!-- <span class="font-weight-medium"> Assign Collection</span> -->
       </v-btn>
     </template>
     <v-card class="pa-4">

@@ -3,10 +3,11 @@
     <template v-slot:activator="{ on, attrs }">
       <v-btn
         v-bind="attrs"
+        title="Cancel Order"
         v-on="on"
         style="border: 1px solid black !important"
-        color="transparent"
-        class="border-black transparent border rounded-lg black--text py-5"
+        color="black"
+        class="rounded-lg white--text py-5"
         depressed
       >
       <i class="fa-solid fa-xmark fa-xl"></i>

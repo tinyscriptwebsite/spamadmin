@@ -4,7 +4,7 @@
       <a
         v-bind="attrs"
         v-on="on"
-        class="list-action-1 blue--text"
+        class="list-action-1"
         title="View Area Codes"
         ><i class="fas fa-eye"></i
       ></a>

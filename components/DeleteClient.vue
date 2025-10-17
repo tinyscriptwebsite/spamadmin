@@ -5,9 +5,8 @@
         v-if="showAsBtn"
         v-bind="attrs"
         v-on="on"
-        color="transparent"
-        style="border: 1px solid black !important"
-        class="rounded-lg font-weight-bold me-1 opacity-1 py-5"
+        color="black"
+        class="rounded-lg font-weight-bold me-1 text-white py-5"
         depressed
         title="Delete Client"
       >
@@ -20,7 +19,7 @@
         v-bind="attrs"
         v-on="on"
         icon
-        color="red"
+        color="black"
         class="list-action-1 py-5"
         title="Delete"
       >

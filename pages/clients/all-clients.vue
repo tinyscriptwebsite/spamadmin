@@ -74,7 +74,7 @@
               </template>
 
               <template #[`item.fullName`]="{ item }">
-                <nuxt-link :to="'/clients/details/' + item._id" class="blue--text font-weight-bold">{{ item.fullName
+                <nuxt-link :to="'/clients/details/' + item._id" class="font-weight-bold text-decoration-underline">{{ item.fullName
                   }}</nuxt-link>
               </template>
               <template #[`item.actions`]="{ item }">

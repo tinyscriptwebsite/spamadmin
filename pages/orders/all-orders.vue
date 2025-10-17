@@ -625,15 +625,12 @@
               <template #[`item.orderQuantity`]="{ item }">
                 {{ formatWeight(item.orderQuantity) }}
               </template>
-              <template #[`item.creator`]="{ item }">
-                <p class="ml-2">jkfn</p>
-              </template>
               <template #[`item.orderId`]="{ item }">
                 <div class="d-flex align-center justify-center pa-1">
                   <nuxt-link
                     :to="`/orders/details/${item._id}`"
-                    class="order-id-text-1 text-decoration-none d-block"
-                    >{{ item.orderId }}</nuxt-link
+                    class="order-id-text-1 text-decoration-underline d-block"
+                    >#{{ item.orderId }}</nuxt-link
                   >
                   <blocked-history
                     v-if="item.driver && item.driver?.blocked"

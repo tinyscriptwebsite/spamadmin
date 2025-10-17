@@ -4,7 +4,7 @@
       <a
         v-bind="attrs"
         v-on="on"
-        class="text-link-2 text-blue-1 border-blue-1 map-toggler-1 mt-2 d-table"
+        class="text-link-2 map-toggler-1 mt-2 d-table"
         >Show Map</a
       >
     </template>

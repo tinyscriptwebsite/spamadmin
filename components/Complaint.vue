@@ -2,15 +2,14 @@
   <div>
     <v-btn
       v-if="showingStyle === 'showWithText'"
-      class="black--text border-black border me-1 rounded-lg d-inline-flex align-items-center font-weight-bold py-5"
-      style="border: 1px solid black !important"
-      color="transparent"
+      class="white--text btn-black-1 me-1 rounded-lg d-inline-flex align-items-center font-weight-bold py-5"
+      color="black"
       depressed
       @click="drawer = true"
       title="All Notes"
     >
       <img
-        src="/images/note-icon.svg"
+        src="/images/complaint-icon-3.svg"
         alt="complaint"
         width="24"
         height="24"
@@ -21,14 +20,18 @@
 
     <v-btn
       v-if="showingStyle === 'normal'"
-      class="black--text me-1 d-inline-flex rounded-lg py-5 align-items-center justify-content-center position-relative font-weight-bold"
+      class="white--text d-inline-flex rounded-lg py-5 align-items-center justify-content-center position-relative font-weight-bold"
       depressed
-      color="transparent"
-      style="border: 1px solid black !important"
+      color="black"
       @click="drawer = true"
       title="Notes"
     >
-      <img src="/images/note-icon.svg" alt="complaint" width="24" height="24" />
+      <img
+        src="/images/complaint-icon-3.svg"
+        alt="complaint"
+        width="24"
+        height="24"
+      />
       <!-- <span class="font-weight-medium"> Notes</span> -->
       <div
         v-if="items.length"
@@ -49,7 +52,7 @@
       v-if="showingStyle === 'icon'"
       icon
       color="transparent"
-      class="me-1 rounded-lg py-5"
+      class="rounded-lg py-5"
       @click="drawer = true"
       title="View Notes"
     >
@@ -109,10 +112,11 @@
           v-model="activeTab"
           background-color="transparent"
           color="primary"
+          class="rounded-lg"
           grow
         >
-          <v-tab>Dispatcher</v-tab>
-          <v-tab>Driver</v-tab>
+          <v-tab class="rounded-lg">Dispatcher</v-tab>
+          <v-tab class="rounded-lg">Driver</v-tab>
         </v-tabs>
         <loading-card v-if="loading" />
         <!-- General Notifications Tab -->
