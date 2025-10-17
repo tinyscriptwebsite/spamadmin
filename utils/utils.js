@@ -19,7 +19,11 @@ export const calculateLateTime = (minute) => {
 };
 
 export const isDelayed = (order) => {
-  if (order.status.includes("DELIVERED") || order.status.includes("PROGRESS")) {
+  if (
+    order.status.includes("DELIVERED") ||
+    order.status === "IN_PROGRESS_DELAY"
+  ) {
+    if (order.status === "DELIVERED_ON_TIME") return false;
     if (order?.startingDelay > 0 || order?.ETADelay > 0) return true;
   } else if (
     order?.status?.includes("PENDING") ||
@@ -46,10 +50,15 @@ export const isDelayed = (order) => {
 export const formatDelay = (item) => {
   if (!item) return "";
   if (item.status.includes("DELIVERED") || item.status.includes("PROGRESS")) {
-    if (item.startingDelay > 0 || item.ETADelay > 0) {
+    if (
+      (item.startingDelay > 0 || item.ETADelay > 0) &&
+      item.status.includes("PROGRESS")
+    ) {
       return calculateLateTime(
         item.ETADelay === 0 ? item.startingDelay : item.ETADelay
       );
+    } else {
+      return calculateLateTime(item.ETADelay);
     }
   } else if (item.status.includes("PENDING") || item.status === "RESCHEDULED") {
     const diffMs =
