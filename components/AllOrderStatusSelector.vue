@@ -1,11 +1,22 @@
 <template>
-  <v-autocomplete v-model="selectedOrderStatus" class="w-100 rounded-lg pa-0 ma-0" outlined hide-details dense
-    background-color="white" item-value="value" item-text="name" :items="orderStatusList" :menu-props="{
+  <v-select
+    label="Order Status"
+    v-model="selectedOrderStatus"
+    class="w-100 rounded-lg pa-0 ma-0"
+    outlined
+    hide-details
+    dense
+    background-color="white"
+    item-value="value"
+    item-text="name"
+    :items="orderStatusList"
+    :menu-props="{
       nudgeBottom: 10 + 'px',
       zIndex: 999,
       rounded: 'lg',
-    }">
-  </v-autocomplete>
+    }"
+  >
+  </v-select>
 </template>
 <script>
 export default {
