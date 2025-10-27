@@ -1119,7 +1119,7 @@ export default {
         }
 
         // Add origin marker if delivered
-        if (item.status && item.status.includes("DELIVERED")) {
+        if (item.status) {
           const originMarker = this.createMarker({
             element: this.createOriginMarkerElement(),
             anchor: "bottom",
