@@ -144,7 +144,7 @@
                 src="/images/drivers-icon-1.webp"
                 width="40"
                 height="40"
-                alt="Pending Roll-over"
+                alt="Pending Rescheduled"
                 class="d-block mw-100 h-auto"
               />
               <p class="title-1 ms-3">{{ state.dispatcher.value }}</p>
@@ -204,7 +204,7 @@
                 src="/images/drivers-icon-1.webp"
                 width="40"
                 height="40"
-                alt="Pending Roll-over"
+                alt="Pending Rescheduled"
                 class="d-block mw-100 h-auto"
               />
               <p class="title-1 ms-3">{{ state.system.value }}</p>

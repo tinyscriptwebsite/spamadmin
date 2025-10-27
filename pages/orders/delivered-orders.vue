@@ -136,7 +136,7 @@
       <div class="col-4 mb-3">
         <div class="card rounded-4 p-3">
           <div class="card-header-1 row align-items-center">
-            <p class="card-header-text-1 text-dark mb-2">Delivered Roll-over</p>
+            <p class="card-header-text-1 text-dark mb-2">Delivered Rescheduled</p>
             <div
               class="card-header-img-holder col-6 d-inline-flex align-items-center"
             >
@@ -144,7 +144,7 @@
                 src="/images/drivers-icon-1.webp"
                 width="40"
                 height="40"
-                alt="Pending Roll-over"
+                alt="Pending Rescheduled"
                 class="d-block mw-100 h-auto"
               />
               <p class="title-1 ms-3">{{ state.rollOver.value }}</p>

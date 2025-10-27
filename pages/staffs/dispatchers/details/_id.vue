@@ -279,7 +279,7 @@
                   <option value="">Order In-progress</option>
                   <option value="">In-progress Collection</option>
                   <option value="">In-progress Delay</option>
-                  <option value="">In-progress Roll-over</option>
+                  <option value="">In-progress Rescheduled</option>
                   <option value="">Pending Order</option>
                   <option value="">Pending Collection</option>
                   <option value="">Pending Delay</option>
@@ -287,7 +287,7 @@
                   <option value="">Reschedule Request</option>
                   <option value="">Delivered On-time</option>
                   <option value="">Delivered Delayed</option>
-                  <option value="">Delivered Roll-over</option>
+                  <option value="">Delivered Rescheduled</option>
                   <option value="">Cancelled by Driver</option>
                   <option value="">Cancelled by Dispatcher</option>
                   <option value="">Cancelled by Client</option>
@@ -842,7 +842,7 @@
                       <td>15 Jan 2025<br />10:30 pm</td>
                       <td>Approximate Arrival<br />11:30 pm, Today</td>
                       <td>
-                        <span class="text-orange-1 fw-semibold">In-progress Roll-over</span>
+                        <span class="text-orange-1 fw-semibold">In-progress Rescheduled</span>
                       </td>
                     </tr>
                   </tbody>
@@ -1342,7 +1342,7 @@
                       <td>15 Jan 2025<br />10:30 pm</td>
                       <td>Approximate Arrival<br />11:30 pm, Today</td>
                       <td>
-                        <span class="text-blue-1 fw-semibold">Pending Roll-over</span>
+                        <span class="text-blue-1 fw-semibold">Pending Rescheduled</span>
                       </td>
                     </tr>
                   </tbody>
@@ -1580,7 +1580,7 @@
                       <td>15 Jan 2025<br />10:30 pm</td>
                       <td>Approximate Arrival<br />11:30 pm, Today</td>
                       <td>
-                        <span class="text-green-1 fw-semibold">Delivered Roll-over</span>
+                        <span class="text-green-1 fw-semibold">Delivered Rescheduled</span>
                       </td>
                     </tr>
                   </tbody>
