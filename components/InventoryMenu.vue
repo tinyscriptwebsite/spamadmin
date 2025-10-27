@@ -29,7 +29,7 @@
     <div
       :class="{
         'sidebar-link-item-submenu-holder': true,
-        'd-block': paths.includes($route.path) || active,
+        'd-block': active,
       }"
     >
       <nuxt-link
@@ -92,7 +92,7 @@ export default {
   },
   methods: {
     toggleMenu() {
-      if (!this.paths.includes(this.$route.path)) this.active = !this.active;
+      this.active = !this.active;
     },
   },
 };

@@ -1,10 +1,5 @@
 import { readFileSync } from "fs";
-import _API_ADDRESS, {
-  _APP_NAME,
-  _WEBSITE_ADDRESS,
-  googleAPIKey,
-  server,
-} from "./config";
+import _API_ADDRESS, { _APP_NAME, _WEBSITE_ADDRESS, server } from "./config";
 
 const packageJson = JSON.parse(readFileSync("./package.json", "utf-8"));
 
@@ -98,7 +93,6 @@ export default {
   plugins: [
     "~/plugins/time-ago",
     "~/plugins/main",
-    "~/plugins/google-maps.js",
     "~/plugins/mapbox.js",
     "~/plugins/lodash.js",
     "~/plugins/ant-design-vue.js",

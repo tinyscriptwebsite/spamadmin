@@ -1031,3 +1031,32 @@ export const updateDriverMarkerElement = (element, status, bearing) => {
     .querySelectorAll(".car-accent")
     .forEach((p) => p.setAttribute("fill", accent));
 };
+
+export const getOriginIcon = (status) => {
+  let fillColor;
+  if (status.includes("PROGRESS")) {
+    fillColor = yellowColor;
+  } else if (status.includes("DELIVERED")) {
+    fillColor = greenColor;
+  } else if (status.includes("CANCELLED")) {
+    fillColor = redColor;
+  } else if (status.includes("QUEUE") || status.includes("PENDING")) {
+    fillColor = blueColor;
+  } else if (status.includes("RESCHEDULE_REQUEST")) {
+    fillColor = purpleColor;
+  } else if (status === "RESCHEDULED") {
+    fillColor = cyanColor;
+  }
+  return `
+  <svg
+    width="30"
+    height="30"
+    viewBox="0 0 30 30"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <circle cx="15" cy="15" r="15" fill="#b0b6bf" fill-opacity="0.85" />
+    <circle cx="15" cy="15" r="6.18182" fill="${fillColor}" />
+  </svg>
+  `;
+};

@@ -321,6 +321,7 @@ import {
   formatTime,
   formatWeight,
   getMarkerIconByStatus,
+  getOriginIcon,
   getPriority,
   getStatusColor,
   isDelayed,
@@ -391,6 +392,7 @@ export default {
       formatDelay,
       formatAddress,
       EOrderStatus,
+      getOriginIcon,
       formatWeight,
       isDelayed,
       intialLoad: true,
@@ -907,13 +909,11 @@ export default {
     },
 
     // Helper method to create origin marker element
-    createOriginMarkerElement(progress) {
+    createOriginMarkerElement(status) {
       const element = document.createElement("div");
       element.style.width = "30px";
       element.style.height = "30px";
-      element.style.backgroundImage = progress
-        ? "url(/images/driver-progress.svg)"
-        : "url(/images/driver-online.png)";
+      element.innerHTML = getOriginIcon(status);
       element.style.backgroundSize = "contain";
       element.style.backgroundRepeat = "no-repeat";
       element.style.cursor = "pointer";
@@ -1121,7 +1121,7 @@ export default {
         // Add origin marker if delivered
         if (item.status) {
           const originMarker = this.createMarker({
-            element: this.createOriginMarkerElement(),
+            element: this.createOriginMarkerElement(item.status),
             anchor: "bottom",
           }).setLngLat([origin.lng, origin.lat]);
 
@@ -3096,7 +3096,7 @@ export default {
         let originMarkerData = this.markers.get(routeKey + "-origin");
         if (!originMarkerData) {
           const originMarker = this.createMarker({
-            element: this.createOriginMarkerElement(true),
+            element: this.createOriginMarkerElement("PROGRESS"),
             anchor: "bottom",
           }).setLngLat([orderStartingPoint?.lng, orderStartingPoint?.lat]);
           originMarker.addTo(this.map);
