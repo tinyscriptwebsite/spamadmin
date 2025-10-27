@@ -68,6 +68,12 @@
         class="sidebar-sublink"
         >Reschedule</nuxt-link
       >
+      <nuxt-link
+        to="/orders/collection"
+        :class="{ active: $route.path === '/orders/collection' }"
+        class="sidebar-sublink"
+        >Collection</nuxt-link
+      >
     </div>
   </div>
 </template>
@@ -83,6 +89,8 @@ export default {
         "/orders/all-orders",
         "/orders/pending-orders",
         "/orders/in-progress-orders",
+        "/orders/rescheduling-requests",
+        "/orders/collection",
       ],
     };
   },

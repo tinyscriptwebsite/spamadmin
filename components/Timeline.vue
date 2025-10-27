@@ -66,7 +66,7 @@
                       align-items: start;
                     "
                   >
-                    <div class="pq-title-2 pe-2">
+                    <div class="pq-title-2 pe-2 text-start">
                       {{ detail.first }}
                     </div>
                     <div

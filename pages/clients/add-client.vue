@@ -1049,7 +1049,6 @@ export default {
           }
         })
         .catch((e) => {
-          console.log(e);
           this.loading = false;
           if (e?.response?.data?.message) {
             this.$root.Notification?.error(e.response.data.message);

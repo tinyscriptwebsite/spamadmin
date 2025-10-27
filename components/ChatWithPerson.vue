@@ -145,7 +145,6 @@ export default {
   },
   mounted() {
     if (this.useSingleDrawer) {
-      console.log(this.style);
       this.drawer = true;
     }
   },

@@ -337,7 +337,7 @@
                 <div>
                   <nuxt-link
                     :to="`/clients/details/${item?.client?._id}`"
-                    class="text-black fw-medium text-decoration-underline mb-1 d-table opacity-75"
+                    class="text-black fw-medium mx-auto text-decoration-underline mb-1 d-table opacity-75"
                     >{{ item?.client?.fullName }}</nuxt-link
                   >
                   <v-tooltip top>
@@ -360,7 +360,7 @@
                 <div>
                   <a
                     href="javascript:"
-                    class="text-black fw-medium mb-1 d-table opacity-75"
+                    class="text-black fw-medium mb-1 mx-auto d-table opacity-75"
                     >{{ item?.creator?.role }}</a
                   >
                   {{ item?.creator?.fullName }}

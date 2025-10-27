@@ -43,10 +43,7 @@
               </p>
               <div class="d-flex flex-wrap">
                 <contact-info v-if="driver" :driver="driver" />
-                <a
-                  href="/app-release.apk"
-                  class="text-link-2 me-4 d-table"
-                >
+                <a href="/app-release.apk" class="text-link-2 me-4 d-table">
                   <i class="fas fa-download me-1"></i> Download APK
                 </a>
                 <generate-password v-if="driver" :id="driver._id" />
@@ -1268,13 +1265,12 @@ export default {
       );
       const dateWiseDeliverd = groupArrayByDate(this.deliveredOrderList);
       const dateWiseRecievbleAmount = groupArrayByDate(this.deliveredOrderList);
-      console.log(updatedOrders);
       const dateWiseUnpaidCollection = groupArrayByDate(
         updatedOrders.filter((item) => item.unpaidCollection > 0)
       );
       const dateWiseProductSold = groupArrayByDate(this.orderDeliverdList);
       const dateWisePaidCollection = groupArrayByDate(
-        updatedOrders.filter((item) => console.log(item.paidCollection))
+        updatedOrders.filter((item) => item.paidCollection > 0)
       );
       const dateWisePending = filterByStatuse(pendingStatuses, currentOrders);
       const dateWisePendingOrders = groupArrayByDate(dateWisePending);
