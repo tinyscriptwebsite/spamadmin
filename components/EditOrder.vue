@@ -54,13 +54,35 @@
                 id="firstName"
                 class="form-control shadow-none"
                 :class="{ 'field-error': validationErrors.fullName }"
-                placeholder="Enter Fisrt Name"
+                placeholder="Enter Full Name"
+                @focus="showClientSuggestions = clientSuggestions.length > 0"
+                @blur="hideSuggestionsWithDelay()"
               />
+
               <div
-                v-if="validationErrors.fullName"
-                class="invalid-feedback d-block"
+                v-if="showClientSuggestions"
+                class="client-suggestions-dropdown"
               >
-                First name is required
+                <div v-if="isFetchingClients" class="suggestion-item">
+                  Loading...
+                </div>
+                <div v-else>
+                  <div
+                    v-for="client in clientSuggestions"
+                    :key="client._id"
+                    class="suggestion-item"
+                    @mousedown.prevent="selectClient(client)"
+                  >
+                    {{ client.fullName }} {{ client.lastName }} -
+                    {{ client.phone }}
+                  </div>
+                  <div
+                    v-if="clientSuggestions.length === 0"
+                    class="suggestion-item"
+                  >
+                    No clients found
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -530,6 +552,16 @@ export default {
     this.debouncedFetchPostalData = _.debounce(this.fetchPostalCodeData, 500);
   },
   watch: {
+    "client.fullName"(newVal) {
+      if (newVal && newVal.length > 2) {
+        // Only search when at least 3 characters are entered
+        this.debouncedSearchClients(newVal);
+      } else {
+        this.clientSuggestions = [];
+        this.showClientSuggestions = false;
+      }
+    },
+
     "client.country"(newVal) {
       this.proviances = orderProvinces.filter(
         (province) => province.country_code === newVal
@@ -626,6 +658,33 @@ export default {
         driver: false,
       };
     },
+    debouncedSearchClients: _.debounce(function (searchTerm) {
+      this.searchClients(searchTerm);
+    }, 300),
+    async searchClients(searchTerm) {
+      if (!searchTerm) return;
+
+      this.isFetchingClients = true;
+      try {
+        const response = await this.$axios({
+          url: `/api/v1/order/client-search`,
+          method: "post",
+          data: {
+            fullName: searchTerm,
+          },
+        });
+
+        if (response.data.status) {
+          this.clientSuggestions = response.data.data || [];
+          this.showClientSuggestions = this.clientSuggestions.length > 0;
+        }
+      } catch (e) {
+        console.error("Error fetching client suggestions:", e);
+        this.clientSuggestions = [];
+      } finally {
+        this.isFetchingClients = false;
+      }
+    },
     findBestDriver() {
       // Use this.client.postalCode instead of this.postalCode
       if (!this.client.postalCode || this.client.postalCode.length < 3) {
@@ -682,7 +741,6 @@ export default {
           package: matchingPackages, // always an array
         };
       });
-      this.findUnpaidCollection();
       // If we have a driver but no list yet, find the driver
       if (
         this.driver?._id &&
@@ -715,6 +773,35 @@ export default {
           product: entry.product,
           package: entry.package,
         }));
+    },
+    selectClient(client) {
+      // Prevent blur from hiding dropdown before click is processed
+      this.showClientSuggestions = true;
+      // Update all client fields
+      this.unpaidCollection = client.totalUnpaidCollection || 0;
+      this.client = {
+        ...this.client,
+        fullName: client.fullName || this.client.fullName,
+        lastName: client.lastName || this.client.lastName,
+        phone: client.phone || this.client.phone,
+        address: client.address || this.client.address,
+        location: client.location || this.client.location,
+        city: client.city || this.client.city,
+        province: client.province || this.client.province,
+        country: client.country || this.client.country,
+        postalCode: client.postalCode || this.client.postalCode,
+      };
+      this.clientId = client._id;
+      // Hide dropdown after small delay
+      setTimeout(() => {
+        this.clientSuggestions = [];
+        this.showClientSuggestions = false;
+      }, 200);
+    },
+    hideSuggestionsWithDelay() {
+      setTimeout(() => {
+        this.showClientSuggestions = false;
+      }, 200);
     },
     // Determine if we should fetch based on postal code length rules
     shouldFetchPostalCode(postalCode) {
@@ -1083,31 +1170,29 @@ export default {
         this.validationErrors.phone = false;
       }
     },
-    findUnpaidCollection() {
-      this.loading = true;
-      this.$axios({
-        url: `/api/v1/order/client-search`,
-        method: "post",
-        data: {
-          fullName: this.client.fullName,
-          lastName: this.client.lastName,
-          phone: this.client.phone,
-        },
-      })
-        .then((response) => {
-          this.loading = false;
-          if (response.data.status) {
-            this.unpaidCollection = response.data.data.totalUnpaidCollection;
-          } else if (response.data.message) {
-            this.$root.Notification.error(response.data.message);
-          }
-        })
-        .catch((e) => {
-          this.loading = false;
-          if (e?.response?.data?.message)
-            this.$root.Notification.error(e.response.data.message);
-        });
-    },
+    // findUnpaidCollection() {
+    //   this.loading = true;
+    //   this.$axios({
+    //     url: `/api/v1/order/client-search`,
+    //     method: "post",
+    //     data: {
+    //       fullName: this.client.fullName,
+    //     },
+    //   })
+    //     .then((response) => {
+    //       this.loading = false;
+    //       if (response.data.status) {
+    //         this.unpaidCollection = response.data.data.totalUnpaidCollection;
+    //       } else if (response.data.message) {
+    //         this.$root.Notification.error(response.data.message);
+    //       }
+    //     })
+    //     .catch((e) => {
+    //       this.loading = false;
+    //       if (e?.response?.data?.message)
+    //         this.$root.Notification.error(e.response.data.message);
+    //     });
+    // },
   },
   beforeDestroy() {
     // Only try to cancel if functions exist
