@@ -48,7 +48,7 @@
                     'DOMAIN',
                     'DEVELOPERS',
                     'FIREBASE',
-                    'GOOGLE_MAP',
+                    'MAPBOX',
                     'CLOUD_FLARE',
                   ]"
                   v-model="tag"
