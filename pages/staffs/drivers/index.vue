@@ -254,7 +254,7 @@
         </Timeline>
       </div>
       <div class="col-4 mb-3">
-        <Timeline title="Roll-Over" :items="state?.TotalRollOver?.timeline">
+        <Timeline title="Rescheduled" :items="state?.TotalRollOver?.timeline">
           <template #trigger="{ openDrawer }">
             <div
               @click="openDrawer"
@@ -266,7 +266,7 @@
                   <p
                     class="card-header-text-2 fw-semibold text-dark text-decoration-underline"
                   >
-                    Rollover
+                    Rescheduled
                   </p>
                 </div>
                 <div class="col-5 ps-2 text-end">
