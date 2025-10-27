@@ -116,6 +116,7 @@
               </div>
               <reorder
                 v-if="
+                  data?.driver.isOnline &&
                   data?.status.includes('DELIVERED') &&
                   data.status !== 'DELIVERED_COLLECTION' &&
                   data?.client &&

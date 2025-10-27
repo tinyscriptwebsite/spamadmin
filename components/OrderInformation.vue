@@ -126,10 +126,12 @@
               @update="afterEditOrder"
               :orderId="data?.orderId"
               :order="data"
+              `
             />
             <reorder
               v-if="
                 data &&
+                data?.driver?.isOnline &&
                 data?.status.includes('DELIVERED') &&
                 data.status !== 'DELIVERED_COLLECTION' &&
                 data?.client &&

@@ -96,6 +96,7 @@
 
             <reorder
               v-if="
+                item.driver.isOnline &&
                 item.status.includes('DELIVERED') &&
                 item.client &&
                 item.product &&
