@@ -132,7 +132,7 @@
                 </div>
               </template>
               <template #[`item.confirm`]="{ item }">
-                <div>
+                <div v-if="item?.status?.includes('RESCHEDULE_REQUEST')">
                   <reschedule-order
                     @update="getData"
                     :id="item?._id"
@@ -140,21 +140,43 @@
                     @rescheduleDate="onRescheduleDate"
                     :showDefaultButton="false"
                   >
-                    <template #trigger="{ open, orderData }">
-                      <v-btn
-                        @click="open"
-                        color="primary"
-                        small
-                        v-if="
-                          !orderData?.isScheduled ||
-                          orderData?.status?.includes('RESCHEDULE_REQUEST')
-                        "
-                      >
+                    <template #trigger="{ open, item }">
+                      <v-btn @click="open" color="primary" small>
                         <i class="fas fa-clock me-1"></i>
                         Confirm
                       </v-btn>
                     </template>
                   </reschedule-order>
+                </div>
+                <div v-else class="mb-2">
+                  <div class="d-flex justify-center align-center ga-8">
+                    <nuxt-link
+                      :to="'/orders/details/' + item._id"
+                      class="list-action-1 mx-1 black--text"
+                      title="View"
+                    >
+                      <i class="fas fa-eye"></i>
+                    </nuxt-link>
+                    <delete-order
+                      :id="item._id"
+                      :reloadRequired="false"
+                      @update="getData"
+                      class="ml-2"
+                    />
+                    <chat-with-person
+                      v-if="item.driver"
+                      :orderId="item._id"
+                      showingStyle="icon"
+                      :name="item.driver.fullName"
+                      class="ml-2"
+                    />
+                    <complaint
+                      v-if="item.hasComplaint"
+                      showingStyle="icon"
+                      :data="item"
+                      :defaultQuery="`?order=${item._id}`"
+                    />
+                  </div>
                 </div>
               </template>
             </v-data-table>
