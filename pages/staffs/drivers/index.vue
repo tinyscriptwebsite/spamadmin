@@ -226,7 +226,7 @@
       </div>
       <div class="col-4 mb-3">
         <Timeline
-          title="Received Collection"
+          title="Paid Collection"
           :items="state?.TotalReceivedCollection?.timeline"
         >
           <template #trigger="{ openDrawer }">
@@ -240,7 +240,7 @@
                   <p
                     class="card-header-text-2 fw-semibold text-dark text-decoration-underline"
                   >
-                    Received Collection
+                    Paid Collection
                   </p>
                 </div>
                 <div class="col-5 ps-2 text-end">
@@ -768,8 +768,10 @@ export default {
             return total + orderTotal;
           }, 0);
           const unpaidCollection = sumByKey("unpaidCollection", orders);
-          const reciveCollection = sumByKey("paidCollection", orders);
-          const totalRecivecollection = unpaidCollection + reciveCollection;
+          const totalRecivecollection = sumByKey(
+            "paidCollection",
+            orders.filter((order) => order.paidCollection > 0)
+          );
 
           const rollOverOrders = this.orderlist.filter(
             (order) =>
@@ -826,9 +828,15 @@ export default {
           const dateWiseOrdersProductQuantity = groupArrayByDate(
             this.analytics
           );
-          const dateWiseUnpaidCollection = groupArrayByDate(this.orderlist);
-          const dateWiseRecieveCollection = groupArrayByDate(this.orderlist);
-          const dateWiseRollOver = groupArrayByDate(this.orderlist);
+          const dateWiseUnpaidCollection = groupArrayByDate(
+            this.orderlist.filter((order) => order.unpaidCollection > 0)
+          );
+          const dateWiseRecieveCollection = groupArrayByDate(
+            this.orderlist.filter((order) => order.paidCollection > 0)
+          );
+          const dateWiseRollOver = groupArrayByDate(
+            this.orderlist.filter((order) => order.isScheduled)
+          );
           const dateWiseTotalSalary = groupArrayByDate(this.paymentList);
           this.state = {
             totalSalary: {
