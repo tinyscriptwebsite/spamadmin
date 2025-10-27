@@ -309,7 +309,7 @@ export default {
               this.items.map(async (item) => {
                 if (!item.hasRead) {
                   this.counter += 1;
-                  this.makeAsRead(item._id);
+                  // this.makeAsRead(item._id);
                 }
               })
             );
