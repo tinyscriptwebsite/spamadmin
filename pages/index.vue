@@ -1,19 +1,55 @@
 <template>
-  <v-card style="padding-block: 2rem; border-radius: 1rem;" max-height="450" outlined flat rounded="xl" class="d-flex align-center justify-center flex-column pa-4 py-10">
-    <img src="/images/logo.webp" width="161" height="26" alt="SpamFolder" class="d-block mw-100 h-auto mx-auto" />
+  <v-card
+    style="padding-block: 2rem; border-radius: 1rem"
+    max-height="450"
+    outlined
+    flat
+    rounded="xl"
+    class="d-flex align-center justify-center flex-column pa-4 py-10"
+  >
+    <img
+      src="/images/logo.webp"
+      width="161"
+      height="26"
+      alt="SpamFolder"
+      class="d-block mw-100 h-auto mx-auto"
+    />
     <h1 class="login-title-1 text-center">Login</h1>
     <form ref="form" class="px-4" @submit.prevent="login()">
       <div class="form-group d-flex login-group-1 mb-3">
-        <input v-model="userName" required type="text" placeholder="Please enter your userName" class="login-input-1" />
+        <input
+          v-model="userName"
+          required
+          type="text"
+          placeholder="Please enter your userName"
+          class="login-input-1"
+        />
       </div>
       <div class="form-group mb-3">
-        <input v-model="password" required type="password" placeholder="please enter your password"
-          class="form-control shadow-none" />
+        <input
+          v-model="password"
+          required
+          type="password"
+          placeholder="please enter your password"
+          class="form-control shadow-none"
+        />
       </div>
-      <v-btn block :loading="loading" class="my-4" large depressed dark type="submit">
+      <v-btn
+        block
+        :loading="loading"
+        class="my-4"
+        large
+        depressed
+        dark
+        type="submit"
+      >
         Login
       </v-btn>
-      <nuxt-link to="/forgot-password" class="blue--text font-weight-bold mx-auto d-table">Forget Password?</nuxt-link>
+      <nuxt-link
+        to="/forgot-password"
+        class="font-weight-bold text-link-1 mx-auto d-table"
+        >Forget Password?</nuxt-link
+      >
     </form>
   </v-card>
 </template>
@@ -69,3 +105,9 @@ export default {
   },
 };
 </script>
+
+<style scoped>
+.form-control {
+  width: 400px;
+}
+</style>
