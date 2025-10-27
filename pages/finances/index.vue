@@ -9,6 +9,28 @@
     </div>
     <div class="row gx-3">
       <div class="col-3 mb-3">
+        <div class="card rounded-4 p-3">
+          <div class="card-header-1 row align-items-center">
+            <div class="col-9">
+              <p class="card-header-text-1 text-dark mb-2">Gross Profit</p>
+            </div>
+            <div class="col-3 text-end">
+              <a href="javascript:" class="text-link-1 text-black border-0 ao-analytics-opener opacity-75"
+                @click="openTimeline('Gross Profit', state.totalGrossProfit.value, state.totalGrossProfit.timeline)">View</a>
+            </div>
+          </div>
+          <div class="card-body-1 row align-items-center">
+            <div class="col-6">
+              <p class="title-1">${{ state.totalGrossProfit?.value || 0 }}</p>
+            </div>
+            <div class="col-6 text-end">
+              <p :class="`card-header-text-2 ${getGrowthColor(state?.totalGrossProfit?.growth)}`">
+                {{ state?.totalGrossProfit.growth }}%</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-3 mb-3">
         <div class="card rounded-4 p-3 border-light-2">
           <div class="card-header-1 row align-items-center">
             <div class="col-9">
@@ -54,29 +76,7 @@
           </div>
         </div>
       </div>
-      <div class="col-3 mb-3">
-        <div class="card rounded-4 p-3">
-          <div class="card-header-1 row align-items-center">
-            <div class="col-9">
-              <p class="card-header-text-1 text-dark mb-2">Gross Profit</p>
-            </div>
-            <div class="col-3 text-end">
-              <a href="javascript:" class="text-link-1 text-black border-0 ao-analytics-opener opacity-75"
-                @click="openTimeline('Gross Profit', state.totalGrossProfit.value, state.totalGrossProfit.timeline)">View</a>
-            </div>
-          </div>
-          <div class="card-body-1 row align-items-center">
-            <div class="col-6">
-              <p class="title-1">${{ state.totalGrossProfit?.value || 0 }}</p>
-            </div>
-            <div class="col-6 text-end">
-              <p :class="`card-header-text-2 ${getGrowthColor(state?.totalGrossProfit?.growth)}`">
-                {{ state?.totalGrossProfit.growth }}%</p>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="col-3 mb-3">
+      <!-- <div class="col-3 mb-3">
         <div class="card rounded-4 p-3">
           <div class="card-header-1 row align-items-center">
             <div class="col-9">
@@ -97,7 +97,7 @@
             </div>
           </div>
         </div>
-      </div>
+      </div> -->
       <div class="col-3 mb-3">
         <div class="card rounded-4 p-3">
           <div class="card-header-1 row align-items-center">
@@ -122,7 +122,7 @@
           </div>
         </div>
       </div>
-      <div class="col-3 mb-3">
+      <!-- <div class="col-3 mb-3">
         <div class="card rounded-4 p-3">
           <div class="card-header-1 row align-items-center">
             <div class="col-9">
@@ -145,7 +145,7 @@
             </div>
           </div>
         </div>
-      </div>
+      </div> -->
       <div class="col-3 mb-3">
         <div class="card rounded-4 p-3">
           <div class="card-header-1 row align-items-center">
@@ -170,7 +170,7 @@
           </div>
         </div>
       </div>
-      <div class="col-3 mb-3">
+      <!-- <div class="col-3 mb-3">
         <div class="card rounded-4 p-3">
           <div class="card-header-1 row align-items-center">
             <div class="col-9">
@@ -190,6 +190,28 @@
             <div class="col-6 text-end">
               <p :class="`card-header-text-2 ${getGrowthColor(state?.totalInvSoldQuantity?.growth)}`">
                 {{ state?.totalInvSoldQuantity?.growth || 0 }}%</p>
+            </div>
+          </div>
+        </div>
+      </div> -->
+      <div class="col-3 mb-3">
+        <div class="card rounded-4 p-3">
+          <div class="card-header-1 row align-items-center">
+            <div class="col-9">
+              <p class="card-header-text-1 text-dark mb-2">Total Paid Collection</p>
+            </div>
+            <div class="col-3 text-end">
+              <a href="javascript:" class="text-link-1 text-black border-0 ao-analytics-opener opacity-75"
+                @click="openTimeline('Total Collection', state.totalPaidCollection.value, state.totalPaidCollection.timeline)">View</a>
+            </div>
+          </div>
+          <div class="card-body-1 row align-items-center">
+            <div class="col-6">
+              <p class="title-1">${{ state?.totalPaidCollection?.value || 0 }}</p>
+            </div>
+            <div class="col-6 text-end">
+              <p :class="`card-header-text-2 ${getGrowthColor(state?.totalPaidCollection?.growth)}`">
+                {{ state?.totalPaidCollection?.growth || 0 }}%</p>
             </div>
           </div>
         </div>
@@ -374,6 +396,11 @@ export default {
           timeline: []
         },
         totalCollection: {
+          value: 0,
+          growth: "",
+          timeline: []
+        },
+        totalPaidCollection: {
           value: 0,
           growth: "",
           timeline: []
@@ -642,6 +669,12 @@ export default {
             (order) => order.unpaidCollection > 0
           )
         );
+        const totalPaidCollection = sumByKey('paidCollection', deliveredOrderWithoutCollectionOrders);
+        const dateWisePaidCollectionOrders = groupArrayByDate(
+          deliveredOrderWithoutCollectionOrders.filter(
+            (order) => order.paidCollection > 0
+          )
+        );
 
         const DriverCost = this.paymentsList.filter(p => p.tag === 'DRIVER');
         const subscriptionCostList = this.paymentsList.filter(p => p.tag !== 'DRIVER');
@@ -661,6 +694,7 @@ export default {
         );
         const prevReceivedAmount = sumByKey('receivedAmount', prevDeliveredOrderWithoutCollectionOrders)
         const prevUnpaidCollection = sumByKey('unpaidCollection', prevDeliveredOrderWithoutCollectionOrders);
+        const prevPaidCollection = sumByKey('paidCollection', prevDeliveredOrderWithoutCollectionOrders);
         const prevInventoryCost = sumByKey('stockCost', previousPeriodInventories);
         const prevPaymentCost = sumByKey('amount', previousPeriodPayments);
         const prevDriverCost = sumByKey('amount', previousPeriodPayments.filter(p => p.tag === 'DRIVER'));
@@ -680,7 +714,7 @@ export default {
         const prevRevenue = prevReceivedAmount;
         const prevGrossProfit = prevRevenue;
         const prevTotalExpenses = prevInventoryCost + prevPaymentCost;
-        const prevNetProfit = prevGrossProfit - prevTotalExpenses;
+        // const prevNetProfit = prevGrossProfit - prevTotalExpenses;
 
         const dateWiseExpenses = groupArrayByDate([...Payments, ...Inventory]);
         const updatedPayments = Payments.map(item => ({
@@ -693,13 +727,14 @@ export default {
         const dateWiseSubscription = groupArrayByDate(subscriptionCostList);
         const dateWisePurchased = groupArrayByDate(Inventory);
         const dateWiseSold = groupArrayByDate(deliveredOrderWithoutCollectionOrders);
-        const dateWiseNetProfit = groupArrayByDate([...deliveredOrderWithoutCollectionOrders, ...Payments, ...Inventory]);
+        // const dateWiseNetProfit = groupArrayByDate([...deliveredOrderWithoutCollectionOrders, ...Payments, ...Inventory]);
 
         const receivableGrowth = calculateGrowth(totalReceivedAmount, prevReceivedAmount);
         const CollectionGrowth = calculateGrowth(totalUnpaidCollection, prevUnpaidCollection);
+        const paidCollectionGrowth = calculateGrowth(totalPaidCollection, prevPaidCollection);
         const expensesGrowth = calculateGrowth(totalExpenses, prevTotalExpenses);
         const grossProfitGrowth = calculateGrowth(grossProfit, prevGrossProfit);
-        const netProfitGrowth = calculateGrowth(netProfit, prevNetProfit);
+        // const netProfitGrowth = calculateGrowth(netProfit, prevNetProfit);
 
         const purchasedCostGrowth = calculateGrowth(totalInventoryCost, purchasedCostValuePre);
         const purchasedQuantityGrowth = calculateGrowth(purchasedQuantityValue, purchasedQuantityValuePre);
@@ -806,22 +841,22 @@ export default {
               }
             })
           },
-          totalNetProfit: {
-            value: netProfit,
-            growth: netProfitGrowth,
-            timeline: dateWiseNetProfit.map((dateWiseOrder) => {
-              const expenses = dateWiseOrder.orders.reduce((sum, order) => sum + (order.amount ?? order.stockCost ?? 0), 0);
-              return {
-                first: dateWiseOrder.date,
-                second: `$${dateWiseOrder.orders.reduce((sum, order) => sum + (order.receivedAmount || 0), 0) - expenses}`,
-                details: dateWiseOrder.orders.map((order) => {
-                  if (order.amount) return { first: "Salary Expense", second: "-" + order.amount || 0 }
-                  else if (order.stockCost) return { first: "Inventory Expense", second: "-" + order.stockCost || 0 }
-                  else return { first: "Gross Profit", second: `$${order.receivedAmount || 0}` }
-                })
-              }
-            })
-          },
+          // totalNetProfit: {
+          //   value: netProfit,
+          //   growth: netProfitGrowth,
+          //   timeline: dateWiseNetProfit.map((dateWiseOrder) => {
+          //     const expenses = dateWiseOrder.orders.reduce((sum, order) => sum + (order.amount ?? order.stockCost ?? 0), 0);
+          //     return {
+          //       first: dateWiseOrder.date,
+          //       second: `$${dateWiseOrder.orders.reduce((sum, order) => sum + (order.receivedAmount || 0), 0) - expenses}`,
+          //       details: dateWiseOrder.orders.map((order) => {
+          //         if (order.amount) return { first: "Salary Expense", second: "-" + order.amount || 0 }
+          //         else if (order.stockCost) return { first: "Inventory Expense", second: "-" + order.stockCost || 0 }
+          //         else return { first: "Gross Profit", second: `$${order.receivedAmount || 0}` }
+          //       })
+          //     }
+          //   })
+          // },
           totalPIQuantity: {
             value: formatWeight(purchasedQuantityValue),
             growth: purchasedQuantityGrowth,
@@ -881,6 +916,22 @@ export default {
                   return {
                     first: `#${order.orderId} - ${order.client.fullName} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName} ${order.driver.lastName}`,
                     second: `$${order.unpaidCollection || 0} `
+                  }
+                })
+              }
+            })
+          },
+          totalPaidCollection: {
+            value: totalPaidCollection,
+            growth: paidCollectionGrowth,
+            timeline: dateWisePaidCollectionOrders.map((dateWiseOrder) => {
+              return {
+                first: dateWiseOrder.date,
+                second: `$${dateWiseOrder.orders.reduce((total, order) => total + (order.paidCollection || 0), 0)} `,
+                details: dateWiseOrder.orders.map((order) => {
+                  return {
+                    first: `#${order.orderId} - ${order.client.fullName} - at ${moment(order.createdAt).format("hh:mma")} by ${order.driver.fullName} ${order.driver.lastName}`,
+                    second: `$${order.paidCollection || 0} `
                   }
                 })
               }
@@ -947,19 +998,24 @@ export default {
 
         const dateWiseReceivableChart = getChartSeriesData(categories, dateWiseReceivedAmountOrders, "receivedAmount")
         const dateWiseGrossProfitChart = getChartSeriesData(categories, dateWiseReceivedAmountOrders, "receivedAmount")
-        const dateWiseNetProfitChart = getChartSeriesData(categories, dateWiseNetProfit, "receivedAmount")
+        // const dateWiseNetProfitChart = getChartSeriesData(categories, dateWiseNetProfit, "receivedAmount")
         const dateWiseCollectionChart = getChartSeriesData(categories, dateWiseUnpaidCollectionOrders, "unpaidCollection")
+        const dateWisePaidCollectionChart = getChartSeriesData(categories, dateWisePaidCollectionOrders, "paidCollection")
         const dateWisedriverChart = getChartSeriesData(categories, dateWisedriver, "amount")
         const dateWiseSubscriptionChart = getChartSeriesData(categories, dateWiseSubscription, "amount")
         const dateWisepurchasedCostChart = getChartSeriesData(categories, dateWisePurchased, "stockCost")
-        const dateWisePurchasedQuantityChart = getChartSeriesData(categories, dateWisePurchased, "addStock")
+        // const dateWisePurchasedQuantityChart = getChartSeriesData(categories, dateWisePurchased, "addStock")
         const dateWiseSoldCostChart = getChartSeriesData(categories, dateWiseSold, "receivedAmount")
-        const dateWisesoldQuantityChart = getChartSeriesData(categories, dateWiseSold, "orderQuantity")
+        // const dateWisesoldQuantityChart = getChartSeriesData(categories, dateWiseSold, "orderQuantity")
 
         const dateWiseExpensesChart = getChartSeriesData(categories, dateWiseTotalExpenses, "stockCost")
 
         this.financechart1options.xaxis.categories = categories
         this.financechart1options.series = [
+          {
+            name: 'Gross Profit',
+            data: dateWiseGrossProfitChart,
+          },
           {
             name: 'Total Receivable',
             data: dateWiseReceivableChart,
@@ -968,42 +1024,46 @@ export default {
             name: 'Total Expenses',
             data: dateWiseExpensesChart
           },
-          {
-            name: 'Gross Profit',
-            data: dateWiseGrossProfitChart,
-          },
-          {
-            name: 'Net Profit',
-            data: dateWiseNetProfitChart,
-          },
+          // {
+          //   name: 'Net Profit',
+          //   data: dateWiseNetProfitChart,
+          // },
           {
             name: 'Purchased Inventory Cost',
             data: dateWisepurchasedCostChart,
+          },
+           {
+            name: 'Inventory Sold Amount',
+            data: dateWiseSoldCostChart,
+          },
+          {
+            name: 'Total Unpaid Collection',
+            data: dateWiseCollectionChart,
+          },
+          {
+            name: 'Total Paid Collection',
+            data: dateWisePaidCollectionChart,
           },
           {
             name: 'Driver Cost',
             data: dateWisedriverChart,
           },
           {
+            name: 'Dispatcher Cost',
+            data: dateWisedriverChart,
+          },
+          {
             name: 'Subscription Cost',
             data: dateWiseSubscriptionChart,
           },
-          {
-            name: 'Total Collection',
-            data: dateWiseCollectionChart,
-          },
-          {
-            name: 'Inventory Sold Amount',
-            data: dateWiseSoldCostChart,
-          },
-          {
-            name: 'Purchased Inventory Quantity',
-            data: dateWisePurchasedQuantityChart,
-          },
-          {
-            name: 'Inventory Sold Quantity',
-            data: dateWisesoldQuantityChart,
-          },
+          // {
+          //   name: 'Purchased Inventory Quantity',
+          //   data: dateWisePurchasedQuantityChart,
+          // },
+          // {
+          //   name: 'Inventory Sold Quantity',
+          //   data: dateWisesoldQuantityChart,
+          // },
         ]
 
         this.financechart1 = new ApexCharts(
