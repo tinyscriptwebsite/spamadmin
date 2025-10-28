@@ -441,13 +441,15 @@ export default {
       this.list = [];
       this.loading = true;
       this.$axios({
-        url: `/api/v1/order/collection?page=${this.page}&limit=${this.limit}&deleted=false${this.orderStatusQuery}&createdAt[gte]=${this.start}&createdAt[lte]=${this.end}`,
+        url: `/api/v1/order?page=${this.page}&limit=${this.limit}&deleted=false${this.orderStatusQuery}&createdAt[gte]=${this.start}&createdAt[lte]=${this.end}`,
         method: "get",
       })
         .then((response) => {
           this.loading = false;
           if (response.data.status) {
-            this.list = response.data.data;
+            this.list = response.data.data.filter(
+              (order) => order.unpaidCollection > 0 || order.paidCollection > 0
+            );
             const dateWiseUnpaidCollectionOrders = groupArrayByDate(
               this.list.filter((order) => order.unpaidCollection > 0)
             );
