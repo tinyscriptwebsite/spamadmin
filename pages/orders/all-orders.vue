@@ -61,7 +61,7 @@
           </p>
           <p class="mt-0 d-flex justify-content-between my-1">
             <span class="card-header-text-1 text-black">
-              Reschedule Requests
+              Requests
             </span>
             <router-link
               :to="`/orders/rescheduling-requests`"
@@ -70,7 +70,7 @@
               {{ state.pending.rescheduleRequests || 0 }}
             </router-link>
           </p>
-          <div class="card-body-1 row">
+          <!-- <div class="card-body-1 row">
             <div class="col-6">
               <router-link
                 to="/orders/pending-orders"
@@ -93,7 +93,7 @@
                 }"
               />
             </div>
-          </div>
+          </div> -->
         </div>
       </div>
       <div class="col-3 mb-3">
@@ -153,7 +153,7 @@
           </div>
 
           <div class="card-body-1 row" style="margin-top: 1.8rem !important">
-            <div class="col-6">
+            <!-- <div class="col-6">
               <router-link
                 to="/orders/in-progress-orders"
                 class="text-link-1 black--text text-decoration-none fw-semibold text-decoration text-black cursor-pointer"
@@ -174,7 +174,7 @@
                   thirdKey: 'orderAmount',
                 }"
               />
-            </div>
+            </div> -->
           </div>
         </div>
       </div>
@@ -226,7 +226,7 @@
               {{ state.delivered.reschedule || 0 }}
             </router-link>
           </p>
-          <div class="card-body-1 row" style="margin-top: 1.8rem !important">
+          <!-- <div class="card-body-1 row" style="margin-top: 1.8rem !important">
             <div class="col-6">
               <router-link
                 to="/orders/delivered-orders"
@@ -249,7 +249,7 @@
                 }"
               />
             </div>
-          </div>
+          </div> -->
         </div>
       </div>
       <div class="col-3 mb-3">
@@ -300,7 +300,7 @@
               {{ state.cancle.system || 0 }}
             </router-link>
           </p>
-          <div class="card-body-1 row" style="margin-top: 1.8rem !important">
+          <!-- <div class="card-body-1 row" style="margin-top: 1.8rem !important">
             <div class="col-6">
               <router-link
                 to="/orders/cancelled-orders"
@@ -323,7 +323,7 @@
                 }"
               />
             </div>
-          </div>
+          </div> -->
         </div>
       </div>
       <div class="col-2 mb-3">

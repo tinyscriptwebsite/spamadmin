@@ -1,10 +1,7 @@
 <template>
   <v-dialog v-model="dialog" max-width="450">
     <template v-slot:activator="{ on, attrs }">
-      <a
-        v-bind="attrs"
-        v-on="on"
-        class="text-link-2 map-toggler-1 mt-2 d-table"
+      <a v-bind="attrs" v-on="on" class="text-link-2 map-toggler-1 mt-2 d-table"
         >Show Map</a
       >
     </template>
@@ -29,7 +26,7 @@
 </template>
 
 <script>
-import { getStatusColor } from "~/utils/utils.js";
+import { getOriginIcon, getStatusColor } from "~/utils/utils.js";
 
 export default {
   props: {
@@ -146,8 +143,7 @@ export default {
           // Add only the origin marker (first point)
           const driverMarkerEl = document.createElement("div");
           driverMarkerEl.className = "custom-marker";
-          driverMarkerEl.style.backgroundImage =
-            "url(/images/driver-online.png)";
+          driverMarkerEl.innerHTML = getOriginIcon(this.orderStatus);
           driverMarkerEl.style.width = "32px";
           driverMarkerEl.style.height = "32px";
           driverMarkerEl.style.backgroundSize = "contain";
@@ -172,8 +168,7 @@ export default {
           // Show single driver location with route to destination
           const driverMarkerEl = document.createElement("div");
           driverMarkerEl.className = "custom-marker";
-          driverMarkerEl.style.backgroundImage =
-            "url(/images/driver-online.png)";
+          driverMarkerEl.innerHTML = getOriginIcon(this.orderStatus);
           driverMarkerEl.style.width = "32px";
           driverMarkerEl.style.height = "32px";
           driverMarkerEl.style.backgroundSize = "contain";
