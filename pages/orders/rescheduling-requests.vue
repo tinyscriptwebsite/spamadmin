@@ -163,13 +163,19 @@
                       @update="getData"
                       class="ml-2"
                     />
-                    <chat-with-person
-                      v-if="item.driver"
-                      :orderId="item._id"
-                      showingStyle="icon"
-                      :name="item.driver.fullName"
-                      class="ml-2"
-                    />
+                    <nuxt-link
+                      :to="'/messages'"
+                      class="list-action-1 mx-1 black--text"
+                      title="View"
+                    >
+                      <img
+                        src="/images/chat-icon.svg"
+                        alt="complaint"
+                        width="20"
+                        height="19"
+                        class="mw-100 h-auto"
+                      />
+                    </nuxt-link>
                     <complaint
                       v-if="item.hasComplaint"
                       showingStyle="icon"

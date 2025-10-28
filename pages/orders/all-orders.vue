@@ -51,15 +51,15 @@
             </router-link>
           </p>
           <p class="mt-0 d-flex justify-content-between my-1">
-            <span class="card-header-text-1 text-black"> Rescheduled </span>
+            <span class="card-header-text-1 text-black"> Reschedule </span>
             <router-link
-              :to="`/orders/pending-orders`"
+              :to="`/orders/rescheduling-requests`"
               class="text-decoration-none text-black fw-bold text-decoration cursor-pointer"
             >
               {{ state.pending.reschedule || 0 }}
             </router-link>
           </p>
-          <p class="mt-0 d-flex justify-content-between my-1">
+          <!-- <p class="mt-0 d-flex justify-content-between my-1">
             <span class="card-header-text-1 text-black">
               Requests
             </span>
@@ -69,7 +69,7 @@
             >
               {{ state.pending.rescheduleRequests || 0 }}
             </router-link>
-          </p>
+          </p> -->
           <!-- <div class="card-body-1 row">
             <div class="col-6">
               <router-link
@@ -340,6 +340,7 @@
                   <p
                     class="card-header-text-1 fw-medium text-dark text-decoration-underline"
                   >
+                    Sold <br />
                     Quantity
                   </p>
                 </div>
@@ -353,7 +354,7 @@
           </template>
         </Timeline>
       </div>
-      <div class="col-2 mb-3">
+      <!-- <div class="col-2 mb-3">
         <Timeline title="Amount" :items="state.orderAmount?.timeline || []">
           <template #trigger="{ openDrawer }">
             <div
@@ -379,10 +380,10 @@
             </div>
           </template>
         </Timeline>
-      </div>
+      </div> -->
       <div class="col-2 mb-3">
         <Timeline
-          title="Received"
+          title="Received Amount"
           :items="state.receivedAmount?.timeline || []"
         >
           <template #trigger="{ openDrawer }">
@@ -397,7 +398,8 @@
                   <p
                     class="card-header-text-1 fw-medium text-dark text-decoration-underline"
                   >
-                    Received
+                    Received <br />
+                    Amount
                   </p>
                 </div>
                 <div class="col-5 ps-2 text-end">
@@ -471,6 +473,28 @@
         </Timeline>
       </div>
       <div class="col-2 mb-3">
+        <div
+          style="height: 6.1rem"
+          class="card rounded-4 p-3 cursor-pointer ao-analytics-opener"
+          data-id="#oq-timeline"
+        >
+          <div class="card-body-1 row align-items-center">
+            <div class="col-7 pe-0">
+              <p
+                class="card-header-text-1 fw-medium text-dark text-decoration-underline"
+              >
+                Cancelled
+              </p>
+            </div>
+            <div class="col-5 ps-2 text-end">
+              <p class="card-header-text-2 fw-bold">
+                {{ state.cancle?.total }}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-2 mb-3">
         <Timeline
           title="Rescheduled"
           :items="state.rollOverAmount?.timeline || []"
@@ -487,12 +511,12 @@
                   <p
                     class="card-header-text-1 fw-medium text-dark text-decoration-underline"
                   >
-                    Rescheduled Amount
+                    Rescheduled
                   </p>
                 </div>
                 <div class="col-5 ps-2 text-end">
                   <p class="card-header-text-2 fw-bold">
-                    ${{ state.rollOverAmount?.value }}
+                    {{ state.rollOverAmount?.value }}
                   </p>
                 </div>
               </div>
@@ -763,14 +787,14 @@ export default {
           value: 0,
           delay: 0,
           collection: 0,
-          rollOver: 0,
+          reschedule: 0,
           growth: "",
         },
         pending: {
           value: 0,
           delay: 0,
           collection: 0,
-          rescheduleRequests: 0,
+          // rescheduleRequests: 0,
           reschedule: 0,
           growth: "",
         },
@@ -778,7 +802,7 @@ export default {
           value: 0,
           delay: 0,
           collection: 0,
-          rollOver: 0,
+          reschedule: 0,
           growth: "",
         },
         cancle: {
@@ -787,6 +811,7 @@ export default {
           dispatcher: 0,
           system: 0,
           growth: "",
+          total: 0,
         },
         orderAmount: {
           value: 0,
@@ -1223,10 +1248,8 @@ export default {
               (order) => order.isScheduled
             );
 
-            const rollOverAmount = rollOverOrders.reduce(
-              (total, order) => total + order.orderAmount,
-              0
-            );
+            const rollOverAmount = rollOverOrders.length;
+
             this.state = {
               delivered: {
                 onTime: filterByStatuse(
@@ -1241,8 +1264,8 @@ export default {
                   [EOrderStatus.DELIVERED_COLLECTION],
                   deliveredList
                 ).length,
-                rollOver: filterByStatuse(
-                  [EOrderStatus.DELIVERED_ROLL_OVER],
+                reschedule: filterByStatuse(
+                  [EOrderStatus.DELIVERED_RESCHEDULED],
                   deliveredList
                 ).length,
                 growth: deliveredGrowth,
@@ -1256,22 +1279,18 @@ export default {
                   [EOrderStatus.PENDING_DELAY],
                   pendingList
                 ).length,
-                rollOver: filterByStatuse(
-                  [EOrderStatus.PENDING_ROLL_OVER],
-                  pendingList
-                ).length,
                 collection: filterByStatuse(
                   [EOrderStatus.PENDING_COLLECTION],
                   pendingList
                 ).length,
                 reschedule: filterByStatuse(
-                  [EOrderStatus.RESCHEDULED],
+                  [EOrderStatus.RESCHEDULED, EOrderStatus.RESCHEDULE_REQUEST],
                   pendingList
                 ).length,
-                rescheduleRequests: filterByStatuse(
-                  [EOrderStatus.RESCHEDULE_REQUEST],
-                  this.list
-                ).length,
+                // rescheduleRequests: filterByStatuse(
+                //   [EOrderStatus.RESCHEDULE_REQUEST],
+                //   this.list
+                // ).length,
                 growth: pendingGrowth,
               },
               inProgress: {
@@ -1310,6 +1329,7 @@ export default {
                   [EOrderStatus.CANCELLED_BY_SYSTEM],
                   cancleList
                 ).length,
+                total: cancleList.length,
                 growth: cancelledGrowth,
               },
 

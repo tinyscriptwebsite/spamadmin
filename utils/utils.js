@@ -181,15 +181,15 @@ export const filterByStatuse = (statuses, list) => {
 export const deliveredStatuses = [
   EOrderStatus.DELIVERED_DELAYED,
   EOrderStatus.DELIVERED_ON_TIME,
-  EOrderStatus.DELIVERED_ROLL_OVER,
+  EOrderStatus.DELIVERED_RESCHEDULED,
   EOrderStatus.DELIVERED_COLLECTION,
 ];
 export const pendingStatuses = [
   EOrderStatus.PENDING_COLLECTION,
   EOrderStatus.PENDING_DELAY,
   EOrderStatus.PENDING_ORDER,
-  EOrderStatus.PENDING_ROLL_OVER,
   EOrderStatus.RESCHEDULED,
+  EOrderStatus.RESCHEDULE_REQUEST,
 ];
 
 export const requestsStatuses = [EOrderStatus.RESCHEDULE_REQUEST];
@@ -198,7 +198,7 @@ export const inProgressStatuses = [
   EOrderStatus.IN_PROGRESS_COLLECTION,
   EOrderStatus.IN_PROGRESS_DELAY,
   EOrderStatus.ORDER_IN_PROGRESS,
-  EOrderStatus.IN_PROGRESS_ROLL_OVER,
+  EOrderStatus.IN_PROGRESS_RESCHEDULED,
 ];
 export const cancelledStatuses = [
   EOrderStatus.CANCELLED_BY_CLIENT,
