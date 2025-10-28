@@ -136,7 +136,9 @@
       <div class="col-4 mb-3">
         <div class="card rounded-4 p-3">
           <div class="card-header-1 row align-items-center">
-            <p class="card-header-text-1 text-dark mb-2">Delivered Rescheduled</p>
+            <p class="card-header-text-1 text-dark mb-2">
+              Delivered Rescheduled
+            </p>
             <div
               class="card-header-img-holder col-6 d-inline-flex align-items-center"
             >
@@ -231,15 +233,16 @@
               item-key="_id"
               @page-count="pageCount = $event"
             >
-              <template #[`item.status`]="{ item }">
+              <template #[`item.status`]="{ item }" class="">
                 <span
                   :class="{
                     'badge badge-red-1': item.status.includes('CANCELLED'),
                     'badge badge-yellow-1': item.status.includes('PROGRESS'),
                     'badge badge-green-1': item.status.includes('DELIVERED'),
-                    'badge badge-blue-1':
-                      item.status.includes('PENDING') ||
-                      item.status.includes('RESCHEDULE'),
+                    'badge badge-purple-1':
+                      item.status.includes('RESCHEDULE_REQUEST'),
+                    'badge badge-blue-1': item.status.includes('PENDING'),
+                    'badge badge-cyan-1': item.status.includes('RESCHEDULED'),
                   }"
                 >
                   {{ item.status.replaceAll("_", " ") }}

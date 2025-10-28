@@ -285,15 +285,16 @@
               item-key="_id"
               @page-count="pageCount = $event"
             >
-              <template #[`item.status`]="{ item }">
+              <template #[`item.status`]="{ item }" class="">
                 <span
                   :class="{
                     'badge badge-red-1': item.status.includes('CANCELLED'),
                     'badge badge-yellow-1': item.status.includes('PROGRESS'),
                     'badge badge-green-1': item.status.includes('DELIVERED'),
-                    'badge badge-blue-1':
-                      item.status.includes('PENDING') ||
-                      item.status.includes('RESCHEDULE'),
+                    'badge badge-purple-1':
+                      item.status.includes('RESCHEDULE_REQUEST'),
+                    'badge badge-blue-1': item.status.includes('PENDING'),
+                    'badge badge-cyan-1': item.status.includes('RESCHEDULED'),
                   }"
                 >
                   {{ item.status.replaceAll("_", " ") }}
