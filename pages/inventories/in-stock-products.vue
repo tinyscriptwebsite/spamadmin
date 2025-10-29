@@ -188,7 +188,7 @@
 </template>
 
 <script>
-import { formatWeight } from "~/utils/utils";
+import { filterByRange, formatWeight } from "~/utils/utils";
 
 export default {
   layout: "dashboard",
@@ -386,28 +386,10 @@ export default {
         const originalEnd = new Date(this.originalEnd);
         originalStart.setHours(0, 0, 0, 0);
         originalEnd.setHours(23, 59, 59, 999);
-        this.productsList = this.productslistAll.filter((product) => {
-          const createdAt = new Date(product.createdAt);
-          return createdAt >= originalStart && createdAt <= originalEnd;
-        });
-        // Filter data for the previous same-sized range
-        const previousStart = new Date(originalStart);
-        previousStart.setDate(
-          originalStart.getDate() -
-            (originalEnd - originalStart) / (1000 * 60 * 60 * 24)
-        );
-
-        const previousEnd = new Date(originalStart);
-        previousEnd.setDate(originalStart.getDate() - 1);
-
-        previousStart.setHours(0, 0, 0, 0);
-        previousEnd.setHours(23, 59, 59, 999);
-
-        const previousPeriodProducts = this.productsAllList.filter(
-          (product) => {
-            const createdAt = new Date(product.createdAt);
-            return createdAt >= previousStart && createdAt <= previousEnd;
-          }
+        this.productsList = filterByRange(
+          this.productslistAll,
+          originalStart,
+          originalEnd
         );
       } catch (e) {
         this.loading = false;

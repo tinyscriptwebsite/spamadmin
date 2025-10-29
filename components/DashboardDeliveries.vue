@@ -5,12 +5,20 @@
         <p class="title-2">Deliveries</p>
       </div>
       <div class="col-4">
-        <nuxt-link to="/deliveries/all-deliveries"
-          class="btn-blue-bordered-1 border-0 rounded-pill py-2 px-3 d-table ms-auto me-0">View All</nuxt-link>
+        <nuxt-link
+          to="/deliveries/all-deliveries"
+          class="btn-blue-bordered-1 border-0 rounded-pill py-2 px-3 d-table ms-auto me-0"
+          >View All</nuxt-link
+        >
       </div>
     </div>
     <div class="cc-body-1 mt-4">
-      <apexchart v-if="!loading" :key="render" :options="options" :series="series"></apexchart>
+      <apexchart
+        v-if="!loading"
+        :key="render"
+        :options="options"
+        :series="series"
+      ></apexchart>
     </div>
   </v-card>
 </template>
@@ -49,7 +57,10 @@ export default {
           formatter: function (val, opts) {
             const label = opts.w.globals.labels[opts.seriesIndex] || "";
             const value = opts.w.globals.series[opts.seriesIndex];
-            const total = opts.w.globals.series.reduce((acc, cur) => acc + cur, 0);
+            const total = opts.w.globals.series.reduce(
+              (acc, cur) => acc + cur,
+              0
+            );
 
             // Avoid divide-by-zero
             if (total === 0) return `0%\n${label}`;
@@ -113,13 +124,27 @@ export default {
             sumByKey("pending", filteredData),
             sumByKey("inProgress", filteredData),
             sumByKey("delivered", filteredData),
+            sumByKey("rescheduled", filteredData),
             sumByKey("cancelled", filteredData),
           ];
-          this.options.labels = ["Pending", "In Progress", "Delivered", "Cancelled"];
-          this.options.colors = ["#0000ff", "#FFA500", "#008000", "#FF0000"];
+          this.options.labels = [
+            "Pending",
+            "In Progress",
+            "Delivered",
+            "Rescheduled",
+            "Cancelled",
+          ];
+          this.options.colors = [
+            "#0000ff",
+            "#FFA500",
+            "#008000",
+            "#800080",
+            "#FF0000",
+          ];
           this.render += 1;
           this.loading = false;
-        } else if (data.message) this.$root.Notification.error(response.data.message);
+        } else if (data.message)
+          this.$root.Notification.error(response.data.message);
       } catch (e) {
         this.loading = false;
         if (e?.response?.data?.message)

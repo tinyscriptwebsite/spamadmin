@@ -252,8 +252,8 @@
                   @click="
                     openTimeline(
                       'Total Paid Collection',
-                      state.totalReceivable?.value,
-                      state.totalReceivable?.timeline
+                      state.paidCollection?.value,
+                      state.paidCollection?.timeline
                     )
                   "
                 >
@@ -529,6 +529,7 @@
                     data-bs-toggle="pill"
                     data-bs-target="#disd-tab-item-2"
                     type="button"
+                    @click="liveKey++"
                     role="tab"
                     aria-controls="disd-tab-item-2"
                     aria-selected="true"
@@ -556,6 +557,7 @@
                     data-bs-toggle="pill"
                     data-bs-target="#disd-tab-item-3"
                     type="button"
+                    @click="historyKey++"
                     role="tab"
                     aria-controls="disd-tab-item-3"
                     aria-selected="false"
@@ -699,10 +701,32 @@
                 @order-lists="getOrdersList"
                 :showFilter="false"
                 v-if="driver && start && end"
+                :isLive="true"
                 :defaultQuery="`&driver=${$route.params.id}&createdAt[gte]=${start}&createdAt[lte]=${end}`"
                 :start="start"
                 :end="end"
                 :originalStart="originalStart"
+                :originalEnd="originalEnd"
+                :driverId="$route.params.id"
+                :key="liveKey"
+              />
+            </div>
+            <div
+              class="tab-pane fade show py-3"
+              id="disd-tab-item-3"
+              role="tabpanel"
+              aria-labelledby="disd-tab-3"
+              tabindex="0"
+            >
+              <!-- driver live status -->
+              <orders-list
+                :showFilter="false"
+                v-if="driver && start && end"
+                :defaultQuery="`&driver=${$route.params.id}&createdAt[gte]=${start}&createdAt[lte]=${end}`"
+                :start="start"
+                :end="end"
+                :originalStart="originalStart"
+                :key="historyKey"
                 :originalEnd="originalEnd"
                 :driverId="$route.params.id"
               />
@@ -768,40 +792,25 @@
                       class="accordion-collapse collapse"
                       :class="{ show: index === 0 }"
                     >
-                      <div
-                        v-for="(session, sIndex) in item.periods || []"
-                        :key="sIndex"
-                        class="border-bottom pb-2 mb-2"
-                      >
-                        <div class="accordion-body">
-                          <div class="row mb-1">
-                            <div class="col-9">
-                              <p class="pq-title-2">
-                                Online
-                                {{ moment(session.start).format("hh:mm A") }}
-                              </p>
-                            </div>
-                            <div class="col-3 text-end">
-                              <p class="pq-text-2 pe-3">
-                                {{ session.duration || 0 }}
-                              </p>
-                            </div>
+                      <div class="accordion-body ml-3">
+                        <div class="row mb-1">
+                          <div class="col-9">
+                            <p class="pq-title-2">Online</p>
                           </div>
-                          <div class="row mb-1">
-                            <div class="col-9">
-                              <p class="pq-title-2">
-                                Offline
-                                {{
-                                  session.end &&
-                                  moment(session.end).format("hh:mm A")
-                                }}
-                              </p>
-                            </div>
-                            <div class="col-3 text-end">
-                              <p class="pq-text-2 pe-3">
-                                {{ session.offlineTime || 0 }}
-                              </p>
-                            </div>
+                          <div class="col-3 text-end">
+                            <p class="pq-text-2 pe-3 mr-2">
+                              {{ item.online || 0 }}
+                            </p>
+                          </div>
+                        </div>
+                        <div class="row mb-1">
+                          <div class="col-9">
+                            <p class="pq-title-2">Offline</p>
+                          </div>
+                          <div class="col-3 text-end">
+                            <p class="pq-text-2 pe-3 mr-2">
+                              {{ item.offline || 0 }}
+                            </p>
                           </div>
                         </div>
                       </div>
@@ -945,6 +954,8 @@ export default {
       orderAllList: [],
       ddperformance1: null,
       customValue0: " (-) ",
+      liveKey: 0,
+      historyKey: 0,
       customValue1: " ($-) ",
       customValue2: " ($-) ",
       customValue3: " ($-) ",
@@ -1313,13 +1324,7 @@ export default {
           timeline: dateWisePaidCollection.map((day) => ({
             first: day.date,
             second: `$${day.orders.reduce((sum, order) => {
-              if (
-                order.status?.toLowerCase().includes("collection") &&
-                (order.orderQuantity || 0) > 0
-              ) {
-                return sum + (order.unpaidCollection || 0);
-              }
-              return sum + (order.orderAmount || 0);
+              return sum + (order.paidCollection || 0);
             }, 0)}`,
             details: day.orders.map((order) => ({
               first: `#${order.orderId} - ${
@@ -1327,19 +1332,14 @@ export default {
               } - at ${moment(order.createdAt).format("hh:mma")} by ${
                 order.driver?.fullName || "Unknown"
               } ${order.driver?.lastName || ""}`,
-              second: `$${
-                order.status?.toLowerCase().includes("collection") &&
-                (order.orderQuantity || 0) > 0
-                  ? order.unpaidCollection || 0
-                  : order.orderAmount || 0
-              }`,
+              second: `$${order.paidCollection || 0}`,
             })),
           })),
         },
         unpaidCollection: {
           value: unpaidCollection,
           growth: unpaidCollectionGrowth,
-          timeline: dateWiseToalOrdersDeliverd.map((day) => ({
+          timeline: dateWiseUnpaidCollection.map((day) => ({
             first: day.date,
             second: `$${day.orders.reduce(
               (sum, order) => sum + (order.unpaidCollection || 0),

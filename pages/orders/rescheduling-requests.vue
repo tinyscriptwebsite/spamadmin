@@ -171,8 +171,8 @@
                       <img
                         src="/images/chat-icon.svg"
                         alt="complaint"
-                        width="20"
-                        height="19"
+                        width="18"
+                        height="17"
                         class="mw-100 h-auto"
                       />
                     </nuxt-link>

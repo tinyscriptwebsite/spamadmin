@@ -56,7 +56,7 @@
       @click="drawer = true"
       title="View Notes"
     >
-      <img src="/images/note-icon.svg" width="20" height="20" alt="complaint" />
+      <img src="/images/note-icon.svg" width="16" height="16" alt="complaint" />
     </v-btn>
     <v-navigation-drawer
       :hide-overlay="false"

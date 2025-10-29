@@ -3986,7 +3986,7 @@
             </div>
             <div class="row mt-3 gx-2">
               <div class="col-6">
-                <button type="button" class="btn-green-1 m-0 w-100 text-center" data-bs-dismiss="modal">
+                <button type="button" class="btn-blue-1 m-0 w-100 text-center" data-bs-dismiss="modal">
                   <i class="fas fa-check me-1"></i> Yes, Pay
                 </button>
               </div>

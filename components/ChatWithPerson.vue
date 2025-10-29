@@ -7,8 +7,8 @@
       :loading="loading"
       src="/images/chat-icon.svg"
       alt="complaint"
-      width="16"
-      height="16"
+      width="15"
+      height="15"
       class="mw-100 h-auto"
     />
     <v-btn
@@ -25,7 +25,7 @@
         style="filter: invert(1);"
         alt="complaint"
         width="20"
-        height="19"
+        height="20"
         class="mw-100 h-auto"
       />
     </v-btn>

@@ -348,6 +348,8 @@
                       ? '#4CAF50'
                       : item?.status.includes('PROGRESS')
                       ? '#FF9800'
+                      : item?.status.includes('CANCELLED')
+                      ? '#F44336'
                       : '#9E9E9E',
                   }"
                 ></div>
@@ -546,9 +548,11 @@ import {
   formatWeight,
   productName,
   calculateLateTime,
+  getCurrentDayUtcRange,
   getDeliveryBadgeIcon,
   getParcleIcon,
   isDelayed,
+  filterByRange,
 } from "~/utils/utils";
 import RescheduleOrder from "./RescheduleOrder.vue";
 import { EOrderStatus } from "~/utils/tyeps";
@@ -558,6 +562,10 @@ export default {
     showFilter: {
       type: Boolean,
       default: true,
+    },
+    isLive: {
+      type: Boolean,
+      default: false,
     },
     defaultQuery: {
       type: String,
@@ -590,8 +598,10 @@ export default {
       formatWeight,
       calculateLateTime,
       getDeliveryBadgeIcon,
+      getCurrentDayUtcRange,
       EOrderStatus,
       isDelayed,
+      liveList: [],
       loading: false,
       lastTotalMinutesMap: {},
       lastRemainingMinutesMap: {},
@@ -610,7 +620,8 @@ export default {
   },
   computed: {
     filteredList() {
-      return this.list.filter(
+      const orderList = this.isLive ? this.liveList : this.list;
+      return orderList?.filter(
         (item) =>
           item.address.toLowerCase().includes(this.search.toLowerCase()) ||
           item?.driver?.fullName
@@ -785,17 +796,8 @@ export default {
           ? historyRes.data.data?.history || []
           : [];
 
-        const filterByRange = (list, start, end) => {
-          return list.filter((item) => {
-            const createdAt = new Date(item.createdAt);
-            return createdAt >= start && createdAt <= end;
-          });
-        };
-
-        const originalStart = new Date(this.originalStart);
-        const originalEnd = new Date(this.originalEnd);
-        originalStart.setHours(0, 0, 0, 0);
-        originalEnd.setHours(23, 59, 59, 999);
+        const originalStart = this.originalStart;
+        const originalEnd = this.originalEnd;
 
         const daysDiff = (originalEnd - originalStart) / (1000 * 60 * 60 * 24);
         const prevStart = new Date(originalStart);
@@ -806,7 +808,17 @@ export default {
         prevEnd.setHours(23, 59, 59, 999);
 
         // Filter lists
-        this.list = filterByRange(this.allList, originalStart, originalEnd);
+        this.liveList = filterByRange(
+          this.allList,
+          this.getCurrentDayUtcRange().start,
+          this.getCurrentDayUtcRange().end
+        );
+
+        this.list = filterByRange(
+          this.allList,
+          this.originalStart,
+          this.originalEnd
+        );
         const previousOrders = filterByRange(this.allList, prevStart, prevEnd);
 
         this.$emit("order-lists", {

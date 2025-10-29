@@ -447,6 +447,7 @@ import { EOrderStatus } from "~/utils/tyeps";
 import {
   calculateGrowth,
   deliveredStatuses,
+  filterByRange,
   filterByStatuse,
   formatWeight,
   groupArrayByDate,
@@ -708,18 +709,22 @@ export default {
           originalStart.setHours(0, 0, 0, 0);
           originalEnd.setHours(23, 59, 59, 999);
 
-          this.orderlist = this.orderAllList.filter((order) => {
-            const createdAt = new Date(order.createdAt);
-            return createdAt >= originalStart && createdAt <= originalEnd;
-          });
-          this.customerList = this.customerAllList.filter((order) => {
-            const createdAt = new Date(order.createdAt);
-            return createdAt >= originalStart && createdAt <= originalEnd;
-          });
-          this.paymentList = this.paymentAllList.filter((payment) => {
-            const createdAt = new Date(payment.createdAt);
-            return createdAt >= originalStart && createdAt <= originalEnd;
-          });
+          this.orderlist = filterByRange(
+            this.orderAllList,
+            originalStart,
+            originalEnd,
+            true
+          );
+          this.customerList = filterByRange(
+            this.customerAllList,
+            originalStart,
+            originalEnd
+          );
+          this.paymentList = filterByRange(
+            this.paymentAllList,
+            originalStart,
+            originalEnd
+          );
           // Filter data for the previous same-sized range
           const previousStart = new Date(originalStart);
           previousStart.setDate(
@@ -731,16 +736,16 @@ export default {
           previousEnd.setDate(originalStart.getDate() - 1);
           previousStart.setHours(0, 0, 0, 0);
           previousEnd.setHours(23, 59, 59, 999);
-          const previousPeriodOrders = this.orderAllList.filter((order) => {
-            const createdAt = new Date(order.createdAt);
-
-            return createdAt >= previousStart && createdAt <= previousEnd;
-          });
-          const previousPeriodCustomers = this.customerAllList.filter(
-            (order) => {
-              const createdAt = new Date(order.createdAt);
-              return createdAt >= previousStart && createdAt <= previousEnd;
-            }
+          const previousPeriodOrders = filterByRange(
+            this.orderAllList,
+            previousStart,
+            previousEnd,
+            true
+          );
+          const previousPeriodCustomers = filterByRange(
+            this.customerAllList,
+            previousStart,
+            previousEnd
           );
           const sumByKey = (key, list) =>
             list.reduce((total, date) => total + (date[key] || 0), 0);
@@ -837,7 +842,9 @@ export default {
           const dateWiseRollOver = groupArrayByDate(
             this.orderlist.filter((order) => order.isScheduled)
           );
-          const dateWiseTotalSalary = groupArrayByDate(this.paymentList);
+          const dateWiseTotalSalary = groupArrayByDate(
+            this.paymentList.filter((payment) => payment.tag === "DRIVER")
+          );
           this.state = {
             totalSalary: {
               value: Salary,
@@ -855,12 +862,11 @@ export default {
                   const customerName = order.customer?.fullName || "N/A";
                   const salary = order.customer?.salary || 0;
                   const amount = order.amount || 0;
-
                   customerSalaries[customerName] = salary; // Store salary
 
                   if (amount > 0) {
                     paidDetails.push({
-                      first: `${customerName} - paid by ${
+                      first: `${customerName} - Paid by ${
                         order?.creator?.fullName || "N/A"
                       } at ${moment(order.createdAt).format("hh:mma")}`,
                       second: `$${amount}`,

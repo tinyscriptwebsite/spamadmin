@@ -11,7 +11,9 @@
         <div>
           <div class="charts-header mb-3">
             <p class="charts-title-1">Generate Password</p>
-            <a title="Close" @click="drawer = !drawer"><i class="fas fa-times"></i></a>
+            <a title="Close" @click="drawer = !drawer"
+              ><i class="fas fa-times"></i
+            ></a>
           </div>
           <div class="form-group mb-3">
             <label class="fw-medium opacity-75 mb-1" for="">User name</label>
@@ -32,10 +34,12 @@
             />
           </div>
           <div class="d-flex flex-wrap justify-content-between">
-            <a class="btn-blue-1 white--text" @click="copyToClipboard">Copy Details</a>
+            <a class="btn-blue-1 white--text" @click="copyToClipboard"
+              >Copy Details</a
+            >
             <v-btn
               :loading="autoGenerateButtonLoading"
-              class="blue white--text rounded-lg"
+              class="black white--text rounded-lg"
               outlined
               large
               @click="autoGenerateButton"
@@ -49,7 +53,7 @@
             <v-btn
               large
               depressed
-              class="blue rounded-lg white--text"
+              class="black rounded-lg white--text"
               :loading="saveBtnLoading"
               @click="submitForm"
               ><i class="fas fa-save me-1"></i> Save</v-btn
@@ -58,6 +62,7 @@
         </div>
       </v-card>
     </v-navigation-drawer>
+    <div v-if="drawer" @click="drawer = false" class="backdrop"></div>
   </div>
 </template>
 
@@ -79,7 +84,7 @@ export default {
         password: "",
       },
     };
-  }, 
+  },
   methods: {
     async copyToClipboard() {
       try {
@@ -89,7 +94,10 @@ export default {
         this.$root.Notification.info("Copied to clipboard");
         // this.drawer = false;
       } catch (err) {
-        this.$root.Notification.error("Failed to copy text to clipboard: ", err);
+        this.$root.Notification.error(
+          "Failed to copy text to clipboard: ",
+          err
+        );
       }
     },
     autoGenerateButton() {

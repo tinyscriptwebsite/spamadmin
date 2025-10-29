@@ -273,20 +273,24 @@ export default {
           if (Array.isArray(data.data.createdAt)) {
             data.data.createdAt.forEach((dateStr, index) => {
               const createdAt = new Date(dateStr);
-
               // Current period
-              if (createdAt >= originalStart && createdAt <= originalEnd) {
+              if (
+                createdAt.getTime() >= originalStart.getTime() &&
+                createdAt.getTime() <= originalEnd.getTime()
+              ) {
                 filteredSeries.push(data.data.series[index]);
                 filteredLabels.push(data.data.labels[index]);
               }
 
               // Previous period
-              if (createdAt >= previousStart && createdAt <= previousEnd) {
+              if (
+                createdAt.getTime() >= previousStart.getTime() &&
+                createdAt.getTime() <= previousEnd.getTime()
+              ) {
                 previousSeries.push(data.data.series[index]);
               }
             });
           }
-
           // Compute total for current and previous
           const currentTotal = filteredSeries.reduce(
             (sum, val) => sum + val,

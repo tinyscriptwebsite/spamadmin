@@ -464,6 +464,7 @@ import { EOrderStatus } from "~/utils/tyeps";
 import {
   calculateGrowth,
   calculateLateTime,
+  filterByRange,
   filterByStatuse,
   formatDelay,
   formatWeight,
@@ -736,10 +737,12 @@ export default {
             originalStart.setHours(0, 0, 0, 0);
             originalEnd.setHours(23, 59, 59, 999);
 
-            this.list = this.allList.filter((order) => {
-              const createdAt = new Date(order.createdAt);
-              return createdAt >= originalStart && createdAt <= originalEnd;
-            });
+            this.list = filterByRange(
+              this.allList,
+              originalStart,
+              originalEnd,
+              true
+            );
             // Filter data for the previous same-sized range
             const previousStart = new Date(originalStart);
             previousStart.setDate(
@@ -752,10 +755,12 @@ export default {
 
             previousStart.setHours(0, 0, 0, 0);
             previousEnd.setHours(23, 59, 59, 999);
-            const previousPeriodOrders = this.allList.filter((order) => {
-              const createdAt = new Date(order.createdAt);
-              return createdAt >= previousStart && createdAt <= previousEnd;
-            });
+            const previousPeriodOrders = filterByRange(
+              this.allList,
+              previousStart,
+              previousEnd,
+              true
+            );
 
             const inProgress = filterByStatuse(
               [EOrderStatus.ORDER_IN_PROGRESS],

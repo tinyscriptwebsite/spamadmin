@@ -104,6 +104,8 @@
         :defaultDatePickerItem="start.position"
         title="Total Clients"
         :defaultQuery="`/total-clients?createdAt[gte]=${start}&createdAt[lte]=${end}&deleted=false`"
+        :originalStart="originalStart"
+        :originalEnd="originalEnd"
       />
     </div>
     <div v-if="date" class="col-6 mb-4">
@@ -144,6 +146,8 @@
     <div v-if="date" class="col-6 mb-4">
       <geo-performance
         :defaultQuery="`?createdAt[gte]=${start}&createdAt[lte]=${end}&deleted=false`"
+        :originalStart="originalStart"
+        :originalEnd="originalEnd"
       />
     </div>
     <div v-if="date" class="col-6 mb-4">

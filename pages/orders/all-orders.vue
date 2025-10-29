@@ -472,7 +472,7 @@
           </template>
         </Timeline>
       </div>
-      <div class="col-2 mb-3">
+      <div class="col-2 mb-3" @click="$router.push('/orders/cancelled-orders')">
         <div
           style="height: 6.1rem"
           class="card rounded-4 p-3 cursor-pointer ao-analytics-opener"
@@ -753,6 +753,7 @@ import {
   getPriority,
   calculateLateTime,
   formatDelay,
+  filterByRange,
 } from "~/utils/utils";
 import { EOrderStatus } from "~/utils/tyeps";
 import moment from "moment";
@@ -1114,22 +1115,14 @@ export default {
             const originalEnd = new Date(this.originalEnd);
             originalStart.setHours(0, 0, 0, 0);
             originalEnd.setHours(23, 59, 59, 999);
-            this.list = this.allList
-              .filter((order) => {
-                const conditionDate =
-                  order.status === "RESCHEDULED" ||
-                  order.status === "RESCHEDULE_REQUEST"
-                    ? new Date(order.deliveryDate)
-                    : order.status.includes("DELIVERED")
-                    ? new Date(order.deliveredAt)
-                    : new Date(order.createdAt);
-                return (
-                  conditionDate >= originalStart && conditionDate <= originalEnd
-                );
-              })
-              .sort((a, b) => {
-                return getPriority(a.status) - getPriority(b.status);
-              });
+            this.list = filterByRange(
+              this.allList,
+              originalStart,
+              originalEnd,
+              true
+            ).sort((a, b) => {
+              return getPriority(a.status) - getPriority(b.status);
+            });
             // Filter data for the previous same-sized range
             const previousStart = new Date(originalStart);
             const daysDiff = Math.ceil(
@@ -1144,18 +1137,11 @@ export default {
             previousStart.setHours(0, 0, 0, 0);
             previousEnd.setHours(23, 59, 59, 999);
 
-            const previousPeriodOrders = this.allList.filter((order) => {
-              const conditionDate =
-                order.status === "RESCHEDULED" ||
-                order.status === "RESCHEDULE_REQUEST"
-                  ? new Date(order.deliveryDate)
-                  : order.status.includes("DELIVERED")
-                  ? new Date(order.deliveredAt)
-                  : new Date(order.createdAt);
-              return (
-                conditionDate >= previousStart && conditionDate <= previousEnd
-              );
-            });
+            const previousPeriodOrders = filterByRange(
+              this.allList,
+              previousStart,
+              previousEnd
+            );
 
             // for order quantity
             const orderQuanity = sumByKey("orderQuantity", this.list);

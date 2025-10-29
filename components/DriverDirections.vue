@@ -210,8 +210,6 @@ export default {
 
       // First, create/update all markers
       this.destinations.forEach((destination) => {
-        if (destination.status.includes("CANCELLED")) return;
-
         const pointKey = `p_${destination.lat}_${destination.lng}`;
         const pointOnMap = this.markers.get(pointKey);
         const latLng = { lat: destination.lat, lng: destination.lng };

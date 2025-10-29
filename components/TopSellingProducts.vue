@@ -5,8 +5,11 @@
         <p class="title-2">Top Selling Products</p>
       </div>
       <div class="col-4">
-        <nuxt-link to="/inventories/product-summary"
-          class="btn-blue-bordered-1 border-0 rounded-pill py-2 px-3 d-table ms-auto me-0">View All</nuxt-link>
+        <nuxt-link
+          to="/inventories/product-summary"
+          class="btn-blue-bordered-1 border-0 rounded-pill py-2 px-3 d-table ms-auto me-0"
+          >View All</nuxt-link
+        >
       </div>
     </div>
     <div v-if="loading" class="h-100 d-flex align-center justify-center">
@@ -14,9 +17,21 @@
     </div>
     <div v-else>
       <!-- href="view-inventory.php" -->
-      <v-card v-for="item in items" :key="item._id" class="tsp-item pa-1" flat rounded="xl">
+      <v-card
+        v-for="item in items"
+        :key="item._id"
+        class="tsp-item pa-1"
+        flat
+        rounded="xl"
+      >
         <div class="tsp-item-dp-holder rounded-xl">
-          <img src="/images/solar_box-linear.svg" class="mw-100 h-auto" width="20" height="20" alt="box" />
+          <img
+            src="/images/solar_box-linear.svg"
+            class="mw-100 h-auto"
+            width="20"
+            height="20"
+            alt="box"
+          />
         </div>
         <div class="tsp-item-cntnt-holder-1">
           <p class="text-3 tsp-item-title-1">{{ item?.productName }}</p>
@@ -31,7 +46,7 @@
 </template>
 
 <script>
-import { formatWeight } from '~/utils/utils';
+import { filterByRange, formatWeight } from "~/utils/utils";
 
 export default {
   props: {
@@ -92,8 +107,8 @@ export default {
               soldAmount: sumByKey("soldAmount", item),
             };
           });
-
-        } else if (data.message) this.$root.Notification.error(response.data.message);
+        } else if (data.message)
+          this.$root.Notification.error(response.data.message);
       } catch (e) {
         this.loading = false;
         if (e?.response?.data?.message)

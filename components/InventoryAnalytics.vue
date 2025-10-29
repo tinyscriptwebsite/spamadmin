@@ -113,7 +113,7 @@
 <script>
 import moment from "moment";
 import VueApexCharts from "vue-apexcharts";
-import { getDateRange } from "~/utils/utils";
+import { filterByRange, getDateRange } from "~/utils/utils";
 
 export default {
   components: {
@@ -282,12 +282,6 @@ export default {
     formatQuantity(quantity) {
       return quantity ? `${quantity}` : "0";
     },
-    filterDataByDateRange(data, startDate, endDate) {
-      return data.filter((item) => {
-        const createdAt = new Date(item.createdAt);
-        return createdAt >= startDate && createdAt <= endDate;
-      });
-    },
     calculateTotalQuantity(data) {
       return data.reduce((total, item) => 1 + total, 0);
     },
@@ -298,12 +292,8 @@ export default {
         getDateRange(this.activeTab);
 
       // Filter data for current period and comparison period
-      const currentData = this.filterDataByDateRange(
-        this.data,
-        startDate,
-        endDate
-      );
-      const compareData = this.filterDataByDateRange(
+      const currentData = filterByRange(this.data, startDate, endDate);
+      const compareData = filterByRange(
         this.data,
         compareStartDate,
         compareEndDate

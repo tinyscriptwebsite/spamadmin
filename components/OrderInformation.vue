@@ -73,8 +73,8 @@
                 </div>
                 <p
                   v-if="
-                    data?.status.includes('DELIVERED') &&
-                    !data?.status.includes('CANCELLED')
+                    data?.status.includes('DELIVERED') ||
+                    data?.status.includes('CANCELLED')
                   "
                   class="timeline-text-1 w-full"
                 >
@@ -611,10 +611,10 @@ import moment from "moment";
 import {
   formatTime,
   iconSelector,
-  localDateRangeToUtc,
   calculateLateTime,
   isDelayed,
   getDeliveryBadgeIcon,
+  getCurrentDayUtcRange,
 } from "~/utils/utils";
 import UnSuspension from "./UnSuspension.vue";
 import UserSelector from "./UserSelector.vue";
@@ -659,6 +659,7 @@ export default {
       calculateLateTime,
       mdiChatOutline,
       getDeliveryBadgeIcon,
+      getCurrentDayUtcRange,
       showExternalChat: false,
       renderMap: 1,
       progressKey: 0,
@@ -1078,14 +1079,7 @@ export default {
       }
       // Start new interval
       this.refreshInterval = setInterval(() => {
-        // if (
-        //   this.drawer &&
-        //   this.data &&
-        //   !this.loading &&
-        //   !this.isAnyModalOpen()
-        // ) {
         this.refreshTimelineData();
-        // }
       }, 2000);
     },
 
@@ -1095,48 +1089,6 @@ export default {
         this.refreshInterval = null;
       }
     },
-    getCurrentDayUtcRange() {
-      const now = new Date();
-      const start = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-      const end = new Date(
-        now.getFullYear(),
-        now.getMonth(),
-        now.getDate() + 1
-      );
-      return localDateRangeToUtc(start, end);
-    },
-    // isAnyModalOpen() {
-    //   // Check if any modal or dialog is open by looking for common modal classes
-    //   const modals = document.querySelectorAll(
-    //     ".v-dialog__content, .v-dialog__content--active"
-    //   );
-    //   return modals.length > 0;
-    // },
-    // restartAutoRefreshIfNeeded() {
-    //   const currentModalState = this.isAnyModalOpen();
-
-    //   // Detect if modal was just closed (was open, now closed)
-    //   if (this.lastModalState && !currentModalState) {
-    //     // Modal was just closed, restart auto-refresh immediately
-    //     if (this.drawer && this.data && !this.loading) {
-    //       this.startAutoRefresh();
-    //     }
-    //   }
-
-    //   // Update the last modal state
-    //   this.lastModalState = currentModalState;
-
-    //   // Also check if auto-refresh should be running but isn't
-    //   if (
-    //     !this.refreshInterval &&
-    //     this.drawer &&
-    //     this.data &&
-    //     !this.loading &&
-    //     !currentModalState
-    //   ) {
-    //     this.startAutoRefresh();
-    //   }
-    // },
   },
 };
 </script>

@@ -112,9 +112,7 @@
       <div class="card rounded-4 p-3">
         <div class="card-header-1 row align-items-center">
           <div class="col-8">
-            <p class="card-header-text-1 text-dark mb-0">
-              Inventory Sold Qty
-            </p>
+            <p class="card-header-text-1 text-dark mb-0">Inventory Sold Qty</p>
           </div>
           <div class="col-4 p-0">
             <v-fade-transition v-if="loading" hide-on-leave>
@@ -151,6 +149,7 @@
 <script>
 import {
   calculateGrowth,
+  filterByRange,
   formatWeight,
   groupArrayByDate,
   growthColor,
@@ -277,18 +276,22 @@ export default {
             originalStart.setHours(0, 0, 0, 0);
             originalEnd.setHours(23, 59, 59, 999);
 
-            this.inventoryList = this.inventoryAllList.filter((inventory) => {
-              const createdAt = new Date(inventory.createdAt);
-              return createdAt >= originalStart && createdAt <= originalEnd;
-            });
-            this.orderList = this.orderAllList.filter((order) => {
-              const createdAt = new Date(order.createdAt);
-              return createdAt >= originalStart && createdAt <= originalEnd;
-            });
-            this.productsList = this.productsAllList.filter((product) => {
-              const createdAt = new Date(product.createdAt);
-              return createdAt >= originalStart && createdAt <= originalEnd;
-            });
+            this.inventoryList = filterByRange(
+              this.inventoryAllList,
+              originalStart,
+              originalEnd
+            );
+            this.orderList = filterByRange(
+              this.orderAllList,
+              this.originalStart,
+              this.originalEnd,
+              true
+            );
+            this.productsList = filterByRange(
+              this.productsAllList,
+              originalStart,
+              originalEnd
+            );
 
             // Filter data for the previous same-sized range
             const previousStart = new Date(originalStart);
@@ -303,16 +306,17 @@ export default {
             previousStart.setHours(0, 0, 0, 0);
             previousEnd.setHours(23, 59, 59, 999);
 
-            const previousPeriodInventorys = this.inventoryAllList.filter(
-              (inventory) => {
-                const createdAt = new Date(inventory.createdAt);
-                return createdAt >= previousStart && createdAt <= previousEnd;
-              }
+            const previousPeriodInventorys = filterByRange(
+              this.inventoryAllList,
+              previousStart,
+              previousEnd
             );
-            const previousPeriodOrders = this.orderAllList.filter((order) => {
-              const createdAt = new Date(order.createdAt);
-              return createdAt >= previousStart && createdAt <= previousEnd;
-            });
+            const previousPeriodOrders = filterByRange(
+              this.orderAllList,
+              previousStart,
+              previousEnd,
+              true
+            );
 
             const sumbyKey = (key, list) =>
               list.reduce((total, date) => total + (date[key] || 0), 0);

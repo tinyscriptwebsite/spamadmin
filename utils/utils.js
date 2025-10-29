@@ -1060,3 +1060,32 @@ export const getOriginIcon = (status) => {
   </svg>
   `;
 };
+
+export const getCurrentDayUtcRange = () => {
+  const now = new Date();
+  const start = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const end = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+  return localDateRangeToUtc(start, end);
+};
+
+export const filterByRange = (list, start, end, isOrder = false) => {
+  return list.filter((item) => {
+    const createdAt = !isOrder
+      ? new Date(item.createdAt)
+      : new Date(
+          item.status.includes("DELIVERED")
+            ? item.deliveredAt
+            : item.status.includes("RESCHEDULED")
+            ? item.deliveryDate
+            : item.status.includes("PROGRESS")
+            ? item.deliveryStarted
+            : item.status.includes("COLLECTION")
+            ? item.assignForCollectionAt
+            : item.status.includes("PENDING")
+            ? item.createdAt
+            : item.updatedAt
+        );
+
+    return createdAt >= new Date(start) && createdAt <= new Date(end);
+  });
+};

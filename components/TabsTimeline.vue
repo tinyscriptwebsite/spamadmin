@@ -10,13 +10,9 @@
       </div>
 
       <!-- Tabs Header -->
-      <v-tabs
-        background-color="transparent"
-        color="primary"
-        grow
-      >
-        <v-tab @click="tab = 0" class="rounded-lg">General</v-tab>
-        <v-tab @click="tab = 1" class="rounded-lg">Messages</v-tab>
+      <v-tabs background-color="transparent" color="primary" grow>
+        <v-tab @click="tab = 0" class="rounded-lg">{{ statusKeys[0] }}</v-tab>
+        <v-tab @click="tab = 1" class="rounded-lg">{{ statusKeys[1] }}</v-tab>
       </v-tabs>
       <!-- Accordion Data based on Tab -->
       <div class="accordion cust-acc-1">
