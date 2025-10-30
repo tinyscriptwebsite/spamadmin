@@ -52,7 +52,6 @@ export default {
         {
           item: {
             title: "Yesterday",
-            showDriver: false,
             value: {
               start: moment().subtract(1, "day").startOf("day").toISOString(),
               end: moment().subtract(1, "day").endOf("day").toISOString(),

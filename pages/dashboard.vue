@@ -94,7 +94,7 @@
         :colors="['#841F65']"
         colorOffset0="#A04D87"
         colorOffset100="#BC8FAE"
-        :defaultQuery="`/total-inventories?createdAt[gte]=${start}&createdAt[lte]=${end}&deleted=false`"
+        :defaultQuery="`/total-inventories?updatedAt[gte]=${start}&updatedAt[lte]=${end}&deleted=false`"
         :originalStart="originalStart"
         :originalEnd="originalEnd"
       />

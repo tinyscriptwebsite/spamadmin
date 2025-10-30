@@ -46,7 +46,7 @@
 </template>
 
 <script>
-import { filterByRange, formatWeight } from "~/utils/utils";
+import { formatWeight } from "~/utils/utils";
 
 export default {
   props: {
@@ -95,11 +95,12 @@ export default {
           const originalEnd = new Date(this.originalEnd);
           originalStart.setHours(0, 0, 0, 0);
           originalEnd.setHours(23, 59, 59, 999);
-          this.items = this.allItems.filter(order => {
+          this.items = this.allItems.filter((order) => {
             const createdAt = new Date(order.createdAt);
             return createdAt >= originalStart && createdAt <= originalEnd;
           });
-          const sumByKey = (key, list) => list.reduce((total, date) => total + (date[key] || 0), 0);
+          const sumByKey = (key, list) =>
+            list.reduce((total, date) => total + (date[key] || 0), 0);
           this.items = this.items.map((item) => {
             return {
               ...item,

@@ -434,12 +434,12 @@
 </template>
 
 <script>
-import moment from "moment";
 import { EOrderStatus } from "~/utils/tyeps";
 import {
   calculateGrowth,
   filterByRange,
   filterByStatuse,
+  formatTime,
   formatWeight,
   groupArrayByDate,
   growthColor,
@@ -465,7 +465,7 @@ export default {
       page: 1,
       limit: 500,
       pageCount: 0,
-
+      formatTime,
       date: undefined,
       orderStatusQuery: "",
       search: "",
@@ -648,9 +648,6 @@ export default {
     },
   },
   methods: {
-    formatTime(time) {
-      return moment(time).format("hh:mm A");
-    },
     afterUpdateDate(selectedDate) {
       const end = new Date(selectedDate.end);
       const originalStart = new Date(selectedDate.start);
@@ -781,7 +778,7 @@ export default {
                       return {
                         first: `#${order?.orderId} - ${productName(
                           order?.product
-                        )} - at ${moment(order?.createdAt).format("hh:mma")}`,
+                        )} - at ${formatTime(order.createdAt, "hh:mma")}`,
                         second: `${formatWeight(order.orderQuantity)}`,
                       };
                     }),
@@ -804,7 +801,7 @@ export default {
                       return {
                         first: `#${order.orderId} - ${productName(
                           order.product
-                        )} - at ${moment(order.createdAt).format("hh:mma")}`,
+                        )} - at ${formatTime(order.createdAt, "hh:mma")}`,
                         second: `${formatWeight(order.orderQuantity)}`,
                       };
                     }),
@@ -827,7 +824,7 @@ export default {
                       return {
                         first: `#${order.orderId} - ${productName(
                           order.product
-                        )} - at ${moment(order.createdAt).format("hh:mma")}`,
+                        )} - at ${formatTime(order.createdAt, "hh:mma")}`,
                         second: `${formatWeight(order.orderQuantity)}`,
                       };
                     }),
@@ -850,7 +847,7 @@ export default {
                       return {
                         first: `#${order.orderId} - ${productName(
                           order.product
-                        )} - at ${moment(order.createdAt).format("hh:mma")}`,
+                        )} - at ${formatTime(order.createdAt, "hh:mma")}`,
                         second: `${formatWeight(order.orderQuantity)}`,
                       };
                     }),

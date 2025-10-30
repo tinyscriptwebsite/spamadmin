@@ -39,14 +39,14 @@
         </p>
         <p class="co-title-2 text-center">{{ formatWeight(lowStock || 0) }}</p>
       </div>
-      <div class="col flex-grow-1 text-center">
+      <!-- <div class="col flex-grow-1 text-center">
         <p
           class="card-header-text-1 fw-medium text-center text-dark opacity-75"
         >
           Out of Stock
         </p>
-        <p class="co-title-2 text-center">{{ outOfStockTimes || 0 }} Hrs</p>
-      </div>
+        <p class="co-title-2 text-center">{{ outOfStockTimes || 0 }}</p>
+      </div> -->
       <div class="col flex-grow-1 text-center">
         <p
           class="card-header-text-1 fw-medium text-center text-dark opacity-75"

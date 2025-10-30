@@ -1373,7 +1373,7 @@ div.dt-container .dt-paging .dt-paging-button.disabled {
   margin-top: 4px;
 }
 .chat-conv-item.chat-conv-item-sent {
-  background: #0066ff;
+  background: #000000;
   color: #fff;
   margin-left: auto;
 }

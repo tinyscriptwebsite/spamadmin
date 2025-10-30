@@ -56,7 +56,7 @@
                 id="ao-pending"
                 title="Pending Order"
                 :data="this.pending"
-                :headers="['Order Id', 'Pending At', '	Amount']"
+                :headers="['Order Id', 'Created At', '	Amount']"
                 :keys="{
                   idKey: '_id',
                   firstKey: 'orderId',
@@ -94,12 +94,12 @@
               </p>
             </div>
           </div>
-          <div class="card-body-1" v-if="averageDelayMinutes > 0">
+          <!-- <div class="card-body-1" v-if="averageDelayMinutes > 0">
             <p class="text-muted mb-1">
               <i class="fas fa-clock me-1"></i>
               Average Delay: {{ averageDelayMinutes }} minutes
             </p>
-          </div>
+          </div> -->
           <div class="card-body-1 row">
             <div class="col-6">
               <Timeline :items="state.delay.timeline" title="Pending Delay">
@@ -119,7 +119,7 @@
                 id="ao-pending"
                 title="Pending Delay"
                 :data="this.delay"
-                :headers="['Order Id', 'Pending At', '	Amount']"
+                :headers="['Order Id', 'Created At', '	Amount']"
                 :keys="{
                   idKey: '_id',
                   firstKey: 'orderId',
@@ -179,7 +179,7 @@
                 id="ao-pending"
                 title="Pending Collection"
                 :data="this.collection"
-                :headers="['Order Id', 'Pending At', '	Amount']"
+                :headers="['Order Id', 'Created At', '	Amount']"
                 :keys="{
                   idKey: '_id',
                   firstKey: 'orderId',
@@ -236,7 +236,7 @@
                 id="ao-pending"
                 title="Rescheduled"
                 :data="this.rollOver"
-                :headers="['Order Id', 'Pending At', '	Amount']"
+                :headers="['Order Id', 'Created At', '	Amount']"
                 :keys="{
                   idKey: '_id',
                   firstKey: 'orderId',
@@ -454,7 +454,6 @@
 </template>
 
 <script>
-import moment from "moment";
 import { EOrderStatus } from "~/utils/tyeps";
 import {
   calculateGrowth,
@@ -463,7 +462,6 @@ import {
   groupArrayByDate,
   growthColor,
   productName,
-  calculateDelayInMinutes,
   calculateLateTime,
   formatDelay,
   formatTime,
@@ -674,16 +672,16 @@ export default {
         (order) => EOrderStatus.PENDING_DELAY === order.status
       );
     },
-    averageDelayMinutes() {
-      const delayOrders = this.delay;
-      if (delayOrders.length === 0) return 0;
+    // averageDelayMinutes() {
+    //   const delayOrders = this.delay;
+    //   if (delayOrders.length === 0) return 0;
 
-      const totalDelayMinutes = delayOrders.reduce((total, order) => {
-        return total + calculateDelayInMinutes(order);
-      }, 0);
+    //   const totalDelayMinutes = delayOrders.reduce((total, order) => {
+    //     return total + calculateDelayInMinutes(order);
+    //   }, 0);
 
-      return Math.round(totalDelayMinutes / delayOrders.length);
-    },
+    //   return Math.round(totalDelayMinutes / delayOrders.length);
+    // },
     collection() {
       return this.allList.filter(
         (order) => EOrderStatus.PENDING_COLLECTION === order.status
@@ -839,7 +837,7 @@ export default {
                       return {
                         first: `#${order.orderId} - ${productName(
                           order.product
-                        )} - at ${moment(order.createdAt).format("hh:mma")}`,
+                        )} - at ${formatTime(order.createdAt, "hh:mma")}`,
                         second: `${formatWeight(order.orderQuantity)}`,
                       };
                     }),
@@ -862,7 +860,7 @@ export default {
                       return {
                         first: `#${order.orderId} - ${productName(
                           order.product
-                        )} - at ${moment(order.createdAt).format("hh:mma")}`,
+                        )} - at ${formatTime(order.createdAt, "hh:mma")}`,
                         second: `${formatWeight(order.orderQuantity)}`,
                       };
                     }),
@@ -885,7 +883,7 @@ export default {
                       return {
                         first: `#${order.orderId} - ${productName(
                           order.product
-                        )} - at ${moment(order.createdAt).format("hh:mma")}`,
+                        )} - at ${formatTime(order.createdAt, "hh:mma")}`,
                         second: `${formatWeight(order.orderQuantity)}`,
                       };
                     }),
@@ -908,7 +906,7 @@ export default {
                       return {
                         first: `#${order.orderId} - ${productName(
                           order.product
-                        )} - at ${moment(order.createdAt).format("hh:mma")}`,
+                        )} - at ${formatTime(order.createdAt, "hh:mma")}`,
                         second: `${formatWeight(order.orderQuantity)}`,
                       };
                     }),

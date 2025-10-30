@@ -135,7 +135,7 @@ export default {
             dailyAverages.forEach((entry) => {
               const createdAt = new Date(entry.createdDate);
               if (createdAt >= originalStart && createdAt <= originalEnd) {
-                seriesSpending.push(entry.paidCollection);
+                seriesSpending.push(entry.receivedAmount);
                 seriesQuantity.push(entry.avgQuantity);
                 seriesCollection.push(entry.unpaidCollection);
                 categories.push(entry.createdDate);
@@ -149,7 +149,7 @@ export default {
             this.options.xaxis.categories = categories;
 
             const sumByKey = (key, list) => list.reduce((total, date) => total + (date[key] || 0), 0);
-            let totalPaidCollection = sumByKey("paidCollection", dailyAverages);
+            let totalPaidCollection = sumByKey("receivedAmount", dailyAverages);
             let totalAvgQuantity = sumByKey("avgQuantity", dailyAverages);
             let totalUnpaidCollection = sumByKey("unpaidCollection", dailyAverages);
             // Set legend totals

@@ -206,8 +206,7 @@
 </template>
 
 <script>
-import moment from "moment";
-import { formatWeight } from "~/utils/utils";
+import { formatTime, formatWeight } from "~/utils/utils";
 
 export default {
   layout: "dashboard",
@@ -223,6 +222,7 @@ export default {
     return {
       formatWeight,
       loading: false,
+      formatTime,
       list: [],
       filteredList: [],
       tabs: ["All", "Requested", "Approved"],
@@ -354,9 +354,6 @@ export default {
     },
     onRescheduleDate() {
       this.getData();
-    },
-    formatTime(time) {
-      return moment(time).format("hh:mm A");
     },
     afterUpdateDate(selectedDate) {
       const end = new Date(selectedDate.end);

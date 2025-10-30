@@ -339,7 +339,7 @@ export default {
       }
 
       // Filter data for current period and comparison period
-      const currentProductData = this.filterDataByDateRange(
+      const currentProductData = filterByRange(
         this.data.products,
         startDate,
         endDate

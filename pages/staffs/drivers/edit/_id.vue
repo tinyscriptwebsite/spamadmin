@@ -70,7 +70,7 @@
                 <v-btn
                   :loading="loadingButton"
                   large
-                  class="blue rounded-lg white--text"
+                  class="black rounded-lg white--text"
                   depressed
                   @click="submit"
                   ><i class="fas fa-save me-1"></i> Save</v-btn
@@ -328,7 +328,7 @@
 
       <a
         @click="body.workingArea.push('')"
-        class="text-link-2 text-blue-1 border-0 my-3 d-table postal-area-adder-1"
+        class="text-link-2 text-black-1 border-0 my-3 d-table postal-area-adder-1"
         ><i class="fas fa-plus me-1"></i> Add more...</a
       >
 
@@ -746,7 +746,7 @@
                 <v-btn
                   :loading="loadingButton"
                   large
-                  class="blue rounded-lg white--text"
+                  class="black rounded-lg white--text"
                   depressed
                   @click="submit"
                   ><i class="fas fa-save me-1"></i> Save</v-btn

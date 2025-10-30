@@ -255,7 +255,6 @@
 </template>
 
 <script>
-import moment from "moment";
 import {
   formatWeight,
   groupArrayByDate,
@@ -470,7 +469,7 @@ export default {
                       return {
                         first: `#${order?.orderId} by ${
                           order?.client?.fullName
-                        } - at ${moment(order?.createdAt).format("hh:mma")}`,
+                        } - at ${formatTime(order.createdAt, "hh:mma")}`,
                         second: `$${order.unpaidCollection}`,
                       };
                     }),
@@ -488,7 +487,7 @@ export default {
                       return {
                         first: `#${order?.orderId} by ${
                           order?.client?.fullName
-                        } - at ${moment(order?.createdAt).format("hh:mma")}`,
+                        } - at ${formatTime(order.createdAt, "hh:mma")}`,
                         second: "$" + order.paidCollection,
                       };
                     }),

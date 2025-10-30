@@ -756,7 +756,6 @@ import {
   filterByRange,
 } from "~/utils/utils";
 import { EOrderStatus } from "~/utils/tyeps";
-import moment from "moment";
 export default {
   components: {
     AllComplaints: () => import("~/components/AllComplaints.vue"),
@@ -1334,7 +1333,7 @@ export default {
                       return {
                         first: `#${order.orderId} - ${productName(
                           order.product
-                        )} - at ${moment(order.createdAt).format("hh:mma")}`,
+                        )} - at ${formatTime(order.createdAt, "hh:mma")}`,
                         second: `${formatWeight(order.orderQuantity)}`,
                       };
                     }),
@@ -1354,7 +1353,7 @@ export default {
                       return {
                         first: `#${order.orderId} - ${
                           order.client.fullName
-                        } - at ${moment(order.createdAt).format("hh:mma")} by ${
+                        } - at ${formatTime(order.createdAt, "hh:mma")} by ${
                           order.driver.fullName
                         } ${order.driver.lastName}`,
                         second: `$${order.orderAmount}`,
@@ -1396,7 +1395,7 @@ export default {
                       return {
                         first: `#${order.orderId} - ${
                           order.client.fullName
-                        } - at ${moment(order.updatedAt).format("hh:mma")} by ${
+                        } - at ${formatTime(order.updatedAt, "hh:mma")} by ${
                           order.driver.fullName
                         } ${order.driver.lastName}`,
                         second: `$${
@@ -1406,16 +1405,18 @@ export default {
                         }`,
                         ...(message1 &&
                           extraOrPendingAmount1 && {
-                            third: `${message1} on ${moment(
-                              order.updatedAt
-                            ).format("hh:mma")}`,
+                            third: `${message1} on ${formatTime(
+                              order.updatedAt,
+                              "hh:mma"
+                            )}`,
                             fourth: `$${extraOrPendingAmount1}`,
                           }),
                         ...(message2 &&
                           extraOrPendingAmount2 && {
-                            fifth: `${message2} on ${moment(
-                              order.updatedAt
-                            ).format("hh:mma")}`,
+                            fifth: `${message2} on ${formatTime(
+                              order.updatedAt,
+                              "hh:mma"
+                            )}`,
                             sixth: `$${extraOrPendingAmount2}`,
                           }),
                       };
@@ -1440,9 +1441,9 @@ export default {
                         return {
                           first: `#${order.orderId} - ${
                             order.client.fullName
-                          } - at ${moment(order.createdAt).format(
-                            "hh:mma"
-                          )} by ${order.driver.fullName}`,
+                          } - at ${formatTime(order.createdAt, "hh:mma")} by ${
+                            order.driver.fullName
+                          }`,
                           second: `$${order.unpaidCollection}`,
                         };
                       }),
@@ -1466,7 +1467,7 @@ export default {
                       return {
                         first: `#${order.orderId} - ${
                           order.client.fullName
-                        } - at ${moment(order.createdAt).format("hh:mma")} by ${
+                        } - at ${formatTime(order.createdAt, "hh:mma")} by ${
                           order.driver.fullName
                         }`,
                         second: `$${order.paidCollection}`,
@@ -1493,7 +1494,7 @@ export default {
                       return {
                         first: `#${order.orderId} - ${productName(
                           order.product
-                        )} - at ${moment(order.createdAt).format("hh:mma")}`,
+                        )} - at ${formatTime(order.createdAt, "hh:mma")}`,
                         second: `${formatWeight(order.orderQuantity)}`,
                       };
                     }),

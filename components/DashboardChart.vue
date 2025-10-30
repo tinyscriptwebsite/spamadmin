@@ -22,6 +22,7 @@
                 <DatePickerMap
                   :defaultItem="defaultDatePickerItem"
                   @update="afterUpdateDate"
+                  @click.stop=""
                 />
               </div>
               <apexchart
@@ -69,7 +70,7 @@ export default {
   props: {
     defaultDatePickerItem: {
       type: Number,
-      default: 5,
+      default: 2,
     },
     title: {
       type: String,
@@ -223,17 +224,16 @@ export default {
     defaultQuery(newVal) {
       this.getData();
     },
-    dialog(newVal) {
-      if (newVal && this.date) this.updateLargeBar();
-    },
   },
   methods: {
     getGrowthColor(value) {
       return growthColor(value);
     },
     afterUpdateDate(e) {
-      this.date = e;
-      this.updateLargeBar();
+      if (this.date?.start !== e.start && this.date?.end !== e.end) {
+        this.date = e;
+        this.updateLargeBar();
+      }
     },
 
     async getData() {
@@ -310,7 +310,6 @@ export default {
             name: this.title,
             data: filteredSeries,
           });
-
           this.options.labels = filteredLabels;
           this.options.yaxis.max = Math.max(...filteredSeries, 0);
           this.options.yaxis.min = Math.min(...filteredSeries, 0);
