@@ -9,7 +9,7 @@
           <p class="charts-title-1">Contact Info</p>
           <nuxt-link
             :to="`/staffs/drivers/edit/${driver?._id}`"
-            class="text-blue-1 ms-auto me-3 dis-edit-opener"
+            class="text-black-1 ms-auto me-3 dis-edit-opener"
             title="Edit"
             ><i class="fas fa-pencil"></i
           ></nuxt-link>

@@ -29,7 +29,7 @@
     <div class="card rounded-4 px-3 pt-3 mb-3">
       <p class="cc-header-title-1">Information</p>
       <!-- dis-edit-opener -->
-      <a class="od-edit-btn-1 text-blue-1 "><i class="fas fa-pencil"></i></a>
+      <a class="od-edit-btn-1 text-black-1 "><i class="fas fa-pencil"></i></a>
       <div class="row mt-3">
         <div class="col-md-6 mb-3">
           <p class="fw-medium opacity-75 mb-1">Phone Number</p>
@@ -414,7 +414,7 @@
                       <p class="timeline-text-2">12/14/2024, 08:12 PM</p>
                     </div>
                   </div>
-                  <a href="javascript:" class="text-link-2 text-blue-1 border-blue-1 map-toggler-1 mt-2 d-table">Hide
+                  <a href="javascript:" class="text-link-2 text-black-1 border-black-1 map-toggler-1 mt-2 d-table">Hide
                     Map</a>
                 </div>
               </div>
@@ -527,7 +527,7 @@
                       <p class="timeline-text-2">12/14/2024, 08:12 PM</p>
                     </div>
                   </div>
-                  <a href="javascript:" class="text-link-2 text-blue-1 border-blue-1 map-toggler-1 mt-2 d-table">Show
+                  <a href="javascript:" class="text-link-2 text-black-1 border-black-1 map-toggler-1 mt-2 d-table">Show
                     Map</a>
                 </div>
               </div>
@@ -652,7 +652,7 @@
                       <p class="timeline-text-2">12/14/2024, 08:12 PM</p>
                     </div>
                   </div>
-                  <a href="javascript:" class="text-link-2 text-blue-1 border-blue-1 map-toggler-1 mt-2 d-table">Show
+                  <a href="javascript:" class="text-link-2 text-black-1 border-black-1 map-toggler-1 mt-2 d-table">Show
                     Map</a>
                 </div>
               </div>
@@ -777,7 +777,7 @@
                       <p class="timeline-text-2">12/14/2024, 08:12 PM</p>
                     </div>
                   </div>
-                  <a href="javascript:" class="text-link-2 text-blue-1 border-blue-1 map-toggler-1 mt-2 d-table">Show
+                  <a href="javascript:" class="text-link-2 text-black-1 border-black-1 map-toggler-1 mt-2 d-table">Show
                     Map</a>
                 </div>
               </div>
@@ -902,7 +902,7 @@
                       <p class="timeline-text-2">12/14/2024, 08:12 PM</p>
                     </div>
                   </div>
-                  <a href="javascript:" class="text-link-2 text-blue-1 border-blue-1 map-toggler-1 mt-2 d-table">Show
+                  <a href="javascript:" class="text-link-2 text-black-1 border-black-1 map-toggler-1 mt-2 d-table">Show
                     Map</a>
                 </div>
               </div>
@@ -1027,7 +1027,7 @@
                       <p class="timeline-text-2">12/14/2024, 08:12 PM</p>
                     </div>
                   </div>
-                  <a href="javascript:" class="text-link-2 text-blue-1 border-blue-1 map-toggler-1 mt-2 d-table">Show
+                  <a href="javascript:" class="text-link-2 text-black-1 border-black-1 map-toggler-1 mt-2 d-table">Show
                     Map</a>
                 </div>
               </div>
@@ -1152,7 +1152,7 @@
                       <p class="timeline-text-2">12/14/2024, 08:12 PM</p>
                     </div>
                   </div>
-                  <a href="javascript:" class="text-link-2 text-blue-1 border-blue-1 map-toggler-1 mt-2 d-table">Show
+                  <a href="javascript:" class="text-link-2 text-black-1 border-black-1 map-toggler-1 mt-2 d-table">Show
                     Map</a>
                 </div>
               </div>
@@ -1277,7 +1277,7 @@
                       <p class="timeline-text-2">12/14/2024, 08:12 PM</p>
                     </div>
                   </div>
-                  <a href="javascript:" class="text-link-2 text-blue-1 border-blue-1 map-toggler-1 mt-2 d-table">Show
+                  <a href="javascript:" class="text-link-2 text-black-1 border-black-1 map-toggler-1 mt-2 d-table">Show
                     Map</a>
                 </div>
               </div>
@@ -1402,7 +1402,7 @@
                       <p class="timeline-text-2">12/14/2024, 08:12 PM</p>
                     </div>
                   </div>
-                  <a href="javascript:" class="text-link-2 text-blue-1 border-blue-1 map-toggler-1 mt-2 d-table">Show
+                  <a href="javascript:" class="text-link-2 text-black-1 border-black-1 map-toggler-1 mt-2 d-table">Show
                     Map</a>
                 </div>
               </div>
@@ -1515,7 +1515,7 @@
                       <p class="timeline-text-2">12/14/2024, 08:12 PM</p>
                     </div>
                   </div>
-                  <a href="javascript:" class="text-link-2 text-blue-1 border-blue-1 map-toggler-1 mt-2 d-table">Show
+                  <a href="javascript:" class="text-link-2 text-black-1 border-black-1 map-toggler-1 mt-2 d-table">Show
                     Map</a>
                 </div>
               </div>
@@ -1628,7 +1628,7 @@
                       <p class="timeline-text-2">12/14/2024, 08:12 PM</p>
                     </div>
                   </div>
-                  <a href="javascript:" class="text-link-2 text-blue-1 border-blue-1 map-toggler-1 mt-2 d-table">Show
+                  <a href="javascript:" class="text-link-2 text-black-1 border-black-1 map-toggler-1 mt-2 d-table">Show
                     Map</a>
                 </div>
               </div>
@@ -1744,7 +1744,7 @@
                       <p class="timeline-text-2">12/14/2024, 08:12 PM</p>
                     </div>
                   </div>
-                  <a href="javascript:" class="text-link-2 text-blue-1 border-blue-1 map-toggler-1 mt-2 d-table">Show
+                  <a href="javascript:" class="text-link-2 text-black-1 border-black-1 map-toggler-1 mt-2 d-table">Show
                     Map</a>
                 </div>
               </div>
@@ -1860,7 +1860,7 @@
                       <p class="timeline-text-2">12/14/2024, 08:12 PM</p>
                     </div>
                   </div>
-                  <a href="javascript:" class="text-link-2 text-blue-1 border-blue-1 map-toggler-1 mt-2 d-table">Show
+                  <a href="javascript:" class="text-link-2 text-black-1 border-black-1 map-toggler-1 mt-2 d-table">Show
                     Map</a>
                 </div>
               </div>
@@ -1976,7 +1976,7 @@
                       <p class="timeline-text-2">12/14/2024, 08:12 PM</p>
                     </div>
                   </div>
-                  <a href="javascript:" class="text-link-2 text-blue-1 border-blue-1 map-toggler-1 mt-2 d-table">Show
+                  <a href="javascript:" class="text-link-2 text-black-1 border-black-1 map-toggler-1 mt-2 d-table">Show
                     Map</a>
                 </div>
               </div>

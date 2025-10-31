@@ -107,7 +107,7 @@ export function groupArrayByDate(array) {
   });
 
   return Object.entries(grouped)
-    .sort((a, b) => new Date(b[0]) - new Date(a[0])) // Optional: sort by date descending
+    .sort((a, b) => new Date(a[0]) - new Date(b[0])) // Optional: sort by date descending
     .map(([date, orders]) => ({ date, orders }));
 }
 
@@ -1089,3 +1089,73 @@ export const filterByRange = (list, start, end, isOrder = false) => {
     return createdAt >= new Date(start) && createdAt <= new Date(end);
   });
 };
+
+const date = new Date(); // any date
+const firstDateOfMonth = new Date(
+  date.getFullYear(),
+  date.getMonth(),
+  1
+).toISOString();
+
+export const subscriptionCostList = [
+  {
+    amount: 5000,
+    creator: {
+      fullName: "admin@gmail.com",
+      role: "ADMIN",
+    },
+    deleted: false,
+    description: "Payment",
+    updatedAt: firstDateOfMonth,
+    tag: "MAINTENANCE",
+    createdAt: firstDateOfMonth,
+  },
+  {
+    amount: 100,
+    creator: {
+      fullName: "admin@gmail.com",
+      role: "ADMIN",
+    },
+    deleted: false,
+    description: "Payment",
+    updatedAt: firstDateOfMonth,
+    tag: "FIREBASE",
+    createdAt: firstDateOfMonth,
+  },
+  {
+    amount: 100,
+    creator: {
+      fullName: "admin@gmail.com",
+      role: "ADMIN",
+    },
+    deleted: false,
+    description: "Payment",
+    updatedAt: firstDateOfMonth,
+    tag: "MAPBOX API",
+    createdAt: firstDateOfMonth,
+  },
+  {
+    amount: 100,
+    creator: {
+      fullName: "admin@gmail.com",
+      role: "ADMIN",
+    },
+    deleted: false,
+    description: "Payment",
+    updatedAt: firstDateOfMonth,
+    tag: "CLOUD FLARE",
+    createdAt: firstDateOfMonth,
+  },
+  {
+    amount: 100,
+    creator: {
+      fullName: "admin@gmail.com",
+      role: "ADMIN",
+    },
+    deleted: false,
+    description: "Payment",
+    updatedAt: firstDateOfMonth,
+    tag: "SERVER",
+    createdAt: firstDateOfMonth,
+  },
+];

@@ -31,7 +31,7 @@
             <div class="od-driver-card-cntnt-holder">
               <p class="od-driver-card-status-1 line-height-1">Customer</p>
               <p class="od-driver-card-name">
-                {{ data?.fullName }}
+                {{ data?.fullName }} {{ data?.lastName }}
               </p>
               <p class="od-driver-card-status-1 line-height-1">
                 Added by {{ data?.creator?.fullName || "-" }} on
@@ -47,7 +47,7 @@
         <div class="col-7 mb-2 text-end d-inline-flex justify-content-end">
           <complaint
             v-if="data"
-            :data="item"
+            :data="data"
             :defaultQuery="`?people=${data?._id}`"
             showingStyle="showWithText"
           />
@@ -266,20 +266,20 @@
             <nuxt-link
               v-if="data"
               :to="`/clients/edit/${data?._id}`"
-              class="text-blue-1"
+              class="text-black-1"
               title="Edit Client"
               ><i class="fas fa-pencil"></i
             ></nuxt-link>
             <div class="row">
               <div class="col-md-3">
                 <p class="text-1 opacity-50 mb-1">Full Name</p>
-                <p class="text-2">{{ data?.fullName || "-" }}</p>
+                <p class="text-2">{{ data?.fullName }} {{ data?.lastName }}</p>
               </div>
               <div class="col-md-3">
                 <p class="text-1 opacity-50 mb-1">Phone Number</p>
                 <p class="text-2">{{ data?.phone || "-" }}</p>
               </div>
-              <div class="col-md-6">
+              <div class="col-md-3">
                 <p class="text-1 opacity-50 mb-1">Address</p>
                 <p class="text-2">{{ data?.address || "-" }}</p>
               </div>
@@ -466,13 +466,9 @@
 import {
   calculateGrowth,
   deliveredStatuses,
-  filterByStatuse,
   formatWeight,
   growthColor,
   sumByKey,
-  pendingStatuses,
-  inProgressStatuses,
-  cancelledStatuses,
   groupArrayByDate,
   productName,
 } from "~/utils/utils";

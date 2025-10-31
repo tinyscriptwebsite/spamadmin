@@ -74,7 +74,7 @@
                       class="card-header-img-holder col-8 d-inline-flex align-items-center"
                     >
                       <p
-                        class="fw-semibold text-blue-1 d-flex align-items-center"
+                        class="fw-semibold text-black-1 d-flex align-items-center"
                       >
                         <img
                           alt="chart"
@@ -107,7 +107,7 @@
                       class="card-header-img-holder col-8 d-inline-flex align-items-center"
                     >
                       <p
-                        class="fw-semibold text-blue-1 d-flex align-items-center"
+                        class="fw-semibold text-black-1 d-flex align-items-center"
                       >
                         <img
                           alt="chart"
@@ -140,7 +140,7 @@
                       class="card-header-img-holder col-8 d-inline-flex align-items-center"
                     >
                       <p
-                        class="fw-semibold text-blue-1 d-flex align-items-center"
+                        class="fw-semibold text-black-1 d-flex align-items-center"
                       >
                         <img
                           alt="chart"

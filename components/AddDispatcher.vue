@@ -120,7 +120,7 @@
           " />
       </div>
 
-      <a @click="body.workingArea.push('')" class="text-link-2 text-blue-1 border-0 my-3 d-table postal-area-adder-1"><i
+      <a @click="body.workingArea.push('')" class="text-link-2 text-black-1 border-0 my-3 d-table postal-area-adder-1"><i
           class="fas fa-plus me-1"></i> Add more...</a>
 
       <v-divider />

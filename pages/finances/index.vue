@@ -475,6 +475,7 @@ import {
   groupArrayByDate,
   growthColor,
   productName,
+  subscriptionCostList,
   sumByKey,
 } from "~/utils/utils";
 export default {
@@ -842,9 +843,7 @@ export default {
         );
 
         const DriverCost = this.paymentsList.filter((p) => p.tag === "DRIVER");
-        const subscriptionCostList = this.paymentsList.filter(
-          (p) => p.tag !== "DRIVER"
-        );
+
         const totalInventoryCost = sumByKey("stockCost", Inventory);
         const totalPaymentCost = sumByKey("amount", Payments);
         const totalDriverCost = sumByKey("amount", DriverCost);
@@ -927,7 +926,9 @@ export default {
           ...Inventory,
         ]);
         const dateWisedriver = groupArrayByDate(DriverCost);
+        console.log(subscriptionCostList);
         const dateWiseSubscription = groupArrayByDate(subscriptionCostList);
+
         const dateWisePurchased = groupArrayByDate(Inventory);
         const dateWiseSold = groupArrayByDate(
           deliveredOrderWithoutCollectionOrders
@@ -974,7 +975,6 @@ export default {
           subscriptionCostValue,
           prevSubscriptionCost
         );
-
         this.state = {
           totalReceivable: {
             value: totalReceivedAmount,
