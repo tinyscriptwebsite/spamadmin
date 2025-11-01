@@ -600,6 +600,7 @@ import {
   calculateLateTime,
   getDeliveryBadgeIcon,
   getParcleIcon,
+  formatWeight,
 } from "~/utils/utils";
 
 export default {
@@ -612,6 +613,7 @@ export default {
       loading: false,
       data: null,
       list: [],
+      formatWeight,
       search: "",
       calculateLateTime,
       getParcleIcon,
@@ -776,13 +778,6 @@ export default {
         return `${hours}h ${mins}m`;
       }
       return `${mins}m`;
-    },
-    formatWeight(weight) {
-      if (weight < 1000) {
-        return weight.toFixed(2) + "g";
-      } else {
-        return (weight / 1000).toFixed(4) + "kg";
-      }
     },
     onRescheduleDate(newDate) {
       this.data.deliveryDate = newDate;

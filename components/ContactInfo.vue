@@ -32,9 +32,8 @@
             :key="schedule._id"
             class="fw-medium mb-2"
           >
-            {{ convertTime(schedule.start) }} to {{ convertTime(schedule.end) }} ({{
-              schedule.dayOfWeek
-            }})
+            {{ convertTime(schedule.start) }} to
+            {{ convertTime(schedule.end) }} ({{ schedule.dayOfWeek }})
           </p>
         </div>
         <p v-else class="fw-medium mb-2">-</p>
@@ -50,7 +49,11 @@
           Added by {{ driver?.creator?.fullName || "-" }}
         </p>
         <p class="fw-medium mb-2">
-          {{ driver?.createdAt ? new Date(driver?.createdAt).toDateString("ca") : "-" }}
+          {{
+            driver?.createdAt
+              ? new Date(driver?.createdAt).toDateString("ca")
+              : "-"
+          }}
         </p>
       </div>
     </v-navigation-drawer>
@@ -77,7 +80,15 @@ export default {
       let timeStr = time.toString().padStart(4, "0");
       let hours = timeStr.substring(0, 2);
       let minutes = timeStr.substring(2);
-      return `${hours}:${minutes}`;
+      // Create a Date object assuming UTC time
+      let utcDate = new Date();
+      utcDate.setUTCHours(hours, minutes, 0, 0);
+
+      // Convert to local time
+      let localHours = utcDate.getHours().toString().padStart(2, "0");
+      let localMinutes = utcDate.getMinutes().toString().padStart(2, "0");
+
+      return `${localHours}:${localMinutes}`;
     },
   },
 };

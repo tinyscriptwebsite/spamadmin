@@ -193,13 +193,13 @@
                 ${{ item?.soldAmount }}
               </template>
               <template #[`item.soldQuantity`]="{ item }">
-                {{ Number(item?.soldQuantity).toFixed(3) / 1000 }} kg
+                {{ formatWeight(item?.soldQuantity) }}
               </template>
               <template #[`item.newStockAlert`]="{ item }">
-                {{ Number(item.lowStockAlert).toFixed(3) / 1000 }} kg
+                {{ formatWeight(item.lowStockAlert) }}
               </template>
               <template #[`item.totalStock`]="{ item }">
-                {{ Number(item.totalStock).toFixed(4) / 1000 }} kg
+                {{ formatWeight(item.totalStock) }}
               </template>
               <!-- <template #[`item.name`]="{ item }">
               <v-btn
@@ -280,6 +280,7 @@ export default {
     return {
       loading: false,
       search: "",
+      formatWeight,
       productsList: [],
       productslistAll: [],
       productsCardList: [],
@@ -389,7 +390,6 @@ export default {
     };
   },
   methods: {
-    formatWeight,
     afterUpdateDate(selectedDate) {
       this.date = selectedDate;
       this.getData();

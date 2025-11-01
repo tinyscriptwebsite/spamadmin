@@ -160,7 +160,7 @@ export default {
           `/api/v1/product?page=1&limit=100&deleted=false`
         );
         if (res.data.status) {
-          this.products = res.data.products.filter((p) => p?.totalStock > 0.4);
+          this.products = res.data.products.filter((p) => p?.totalStock >= 0.4);
         } else {
           this.$root.Notification.error(res.data.message);
         }

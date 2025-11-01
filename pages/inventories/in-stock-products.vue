@@ -204,6 +204,7 @@ export default {
   data() {
     return {
       loading: false,
+      formatWeight, 
       search: "",
       inventory: {},
       inventoryAnalytics: [],
@@ -315,13 +316,6 @@ export default {
     };
   },
   methods: {
-    formatWeight(weight) {
-      if (weight < 1000) {
-        return weight.toFixed(2) + "g";
-      } else {
-        return (weight / 1000).toFixed(4) + "kg";
-      }
-    },
     afterUpdateDate(selectedDate) {
       this.date = selectedDate;
       const end = new Date(selectedDate.end);

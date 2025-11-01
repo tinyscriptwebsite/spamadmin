@@ -926,7 +926,6 @@ export default {
           ...Inventory,
         ]);
         const dateWisedriver = groupArrayByDate(DriverCost);
-        console.log(subscriptionCostList);
         const dateWiseSubscription = groupArrayByDate(subscriptionCostList);
 
         const dateWisePurchased = groupArrayByDate(Inventory);

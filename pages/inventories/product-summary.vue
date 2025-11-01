@@ -285,38 +285,6 @@ export default {
   beforeCreate() {
     this.$store.commit("page/updateTitle", "Inventory / Product Summary");
   },
-  mounted() {
-    // Initialize with default date range (Last 30 Days)
-    const defaultDate = {
-      start: new Date(Date.now() - 29 * 24 * 60 * 60 * 1000).toISOString(),
-      end: new Date().toISOString(),
-    };
-    this.date = defaultDate;
-
-    // Set the start and end dates for API calls
-    const end = new Date(defaultDate.end);
-    const originalStart = new Date(defaultDate.start);
-
-    // Save original range for later filtering
-    this.originalStart = new Date(originalStart);
-    this.originalEnd = new Date(end);
-
-    // Calculate duration (in days)
-    const durationInMs = end - originalStart;
-    const durationInDays = Math.ceil(durationInMs / (1000 * 60 * 60 * 24));
-
-    // Set 3x range
-    const newStart = new Date(end);
-    newStart.setDate(end.getDate() - durationInDays * 3);
-
-    newStart.setHours(0, 0, 0, 0);
-    end.setHours(23, 59, 59, 999);
-
-    this.start = newStart;
-    this.end = end;
-
-    this.getData();
-  },
   head() {
     return {
       title: "Drivers",
@@ -331,8 +299,8 @@ export default {
       query: "",
       page: 1,
       date: {
-        start: new Date(Date.now() - 29 * 24 * 60 * 60 * 1000).toISOString(),
-        end: new Date().toISOString(),
+        start: "",
+        end: "",
       },
       start: new Date(Date.now() - 29 * 24 * 60 * 60 * 1000),
       end: new Date(),
@@ -524,29 +492,33 @@ export default {
         console.warn("Invalid date range provided to product summary page");
         return;
       }
+      if (
+        this.date?.start !== selectedDate.start &&
+        this.date?.end !== selectedDate.end
+      ) {
+        this.date = selectedDate;
+        const end = new Date(selectedDate.end);
+        const originalStart = new Date(selectedDate.start);
 
-      this.date = selectedDate;
-      const end = new Date(selectedDate.end);
-      const originalStart = new Date(selectedDate.start);
+        // Save original range for later filtering
+        this.originalStart = new Date(originalStart);
+        this.originalEnd = new Date(end);
 
-      // Save original range for later filtering
-      this.originalStart = new Date(originalStart);
-      this.originalEnd = new Date(end);
+        // Calculate duration (in days)
+        const durationInMs = end - originalStart;
+        const durationInDays = Math.ceil(durationInMs / (1000 * 60 * 60 * 24));
 
-      // Calculate duration (in days)
-      const durationInMs = end - originalStart;
-      const durationInDays = Math.ceil(durationInMs / (1000 * 60 * 60 * 24));
+        // Set 3x range
+        const newStart = new Date(end);
+        newStart.setDate(end.getDate() - durationInDays * 3);
 
-      // Set 3x range
-      const newStart = new Date(end);
-      newStart.setDate(end.getDate() - durationInDays * 3);
+        newStart.setHours(0, 0, 0, 0);
+        end.setHours(23, 59, 59, 999);
 
-      newStart.setHours(0, 0, 0, 0);
-      end.setHours(23, 59, 59, 999);
-
-      this.start = newStart;
-      this.end = end;
-      this.getData();
+        this.start = newStart;
+        this.end = end;
+        this.getData();
+      }
     },
     updateList() {
       this.list = this.productsCardList.filter(
@@ -570,6 +542,7 @@ export default {
         this.loading = false;
         this.productslistAll = productRes.data.products || [];
         this.productsCardList = productAllRes.data.products || [];
+        this.updateList();
 
         // Filter to show only orders within original selected range
         const originalStart = new Date(this.originalStart);
@@ -581,8 +554,6 @@ export default {
           const createdAt = new Date(product.updatedAt);
           return createdAt >= originalStart && createdAt <= originalEnd;
         });
-
-        this.list = this.productslistAll;
         // Filter data for the previous same-sized range
         const previousStart = new Date(originalStart);
         previousStart.setDate(

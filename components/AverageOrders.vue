@@ -59,7 +59,6 @@ export default {
                   fontWeight: 700,
                   color: "#3F4753",
                   formatter: function (val, opts) {
-                    console.log(val, opts);
                     return val;
                   },
                 },
