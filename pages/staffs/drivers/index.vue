@@ -753,7 +753,7 @@ export default {
           const orders = this.orderlist;
 
           const Receivable = filterByStatuse(deliveredStatuses, orders);
-          const orderDeliverd = filterByStatuse(deliveredStatuses, orders);
+          const orderDeliverd = Receivable;
           this.analytics = orderDeliverd.map((item) => {
             return {
               ...item,
@@ -766,11 +766,7 @@ export default {
           const Salary = sumByKey("salary", customers);
           const ReceivableAmount = sumByKey("receivedAmount", Receivable);
           const ProductQuantity = orderDeliverd.reduce((total, order) => {
-            const orderTotal = order.product.reduce(
-              (ttl, prd) => ttl + (prd?.soldQuantity || 0),
-              0
-            );
-            return total + orderTotal;
+            return total + order.orderQuantity;
           }, 0);
           const unpaidCollection = sumByKey("unpaidCollection", orders);
           const totalRecivecollection = sumByKey(
@@ -800,11 +796,7 @@ export default {
           const prevReceivable = sumByKey("receivedAmount", prevReceivableList);
           const prevtotalProductQuantity = prevOrderDeliverdList.reduce(
             (total, order) => {
-              const orderTotal = order.product.reduce(
-                (ttl, prd) => ttl + (prd?.soldQuantity || 0),
-                0
-              );
-              return total + orderTotal;
+              return total + order.orderQuantity;
             },
             0
           );
