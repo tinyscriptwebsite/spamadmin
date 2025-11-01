@@ -1020,7 +1020,6 @@ export const updateDriverMarkerElement = (element, status, bearing) => {
 
   const g = element.querySelector(".car-rotation");
   if (g) g.setAttribute("transform", `rotate(${rotationAngle} 13 19)`);
-
   element
     .querySelectorAll(".car-primary")
     .forEach((p) => p.setAttribute("fill", primary));

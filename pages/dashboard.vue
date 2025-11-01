@@ -110,35 +110,35 @@
     </div>
     <div v-if="date" class="col-6 mb-4">
       <InventoryHealth
-        :defaultQuery="`?createdAt[gte]=${start}&createdAt[lte]=${end}&deleted=false`"
+        :defaultQuery="`?createdAt[gte]=${originalStart}&createdAt[lte]=${originalEnd}&deleted=false`"
         :originalStart="originalStart"
         :originalEnd="originalEnd"
       />
     </div>
     <div v-if="date" class="col-6 mb-4">
       <order-health
-        :defaultQuery="`?createdAt[gte]=${start}&createdAt[lte]=${end}&deleted=false`"
+        :defaultQuery="`?createdAt[gte]=${originalStart}&createdAt[lte]=${originalEnd}&deleted=false`"
         :originalStart="originalStart"
         :originalEnd="originalEnd"
       />
     </div>
     <div v-if="date" class="col-12 mb-4">
       <dashboard-average-orders
-        :defaultQuery="`?createdAt[gte]=${start}&createdAt[lte]=${end}&deleted=false`"
+        :defaultQuery="`?createdAt[gte]=${originalStart}&createdAt[lte]=${originalEnd}&deleted=false`"
         :originalStart="originalStart"
         :originalEnd="originalEnd"
       />
     </div>
     <div v-if="date" class="col-8 mb-4">
       <dashboard-driver-status
-        :defaultQuery="`?createdAt[gte]=${start}&createdAt[lte]=${end}&deleted=false`"
+        :defaultQuery="`?createdAt[gte]=${originalStart}&createdAt[lte]=${originalEnd}&deleted=false`"
         :originalStart="originalStart"
         :originalEnd="originalEnd"
       />
     </div>
     <div v-if="date" class="col-4 mb-4">
       <dashboard-deliveries
-        :defaultQuery="`?createdAt[gte]=${start}&createdAt[lte]=${end}&deleted=false`"
+        :defaultQuery="`?createdAt[gte]=${originalStart}&createdAt[lte]=${originalEnd}&deleted=false`"
         :originalStart="originalStart"
         :originalEnd="originalEnd"
       />
@@ -152,28 +152,28 @@
     </div>
     <div v-if="date" class="col-6 mb-4">
       <most-selling-area
-        :defaultQuery="`?createdAt[gte]=${start}&createdAt[lte]=${end}&deleted=false`"
+        :defaultQuery="`?createdAt[gte]=${originalStart}&createdAt[lte]=${originalEnd}&deleted=false`"
         :originalStart="originalStart"
         :originalEnd="originalEnd"
       />
     </div>
     <div v-if="date" class="col-4 mb-4">
       <top-selling-products
-        :defaultQuery="`&createdAt[gte]=${start}&createdAt[lte]=${end}&deleted=false`"
+        :defaultQuery="`&createdAt[gte]=${originalStart}&createdAt[lte]=${originalEnd}&deleted=false`"
         :originalStart="originalStart"
         :originalEnd="originalEnd"
       />
     </div>
     <div v-if="date" class="col-4 mb-4">
       <driver-performance
-        :defaultQuery="`?createdAt[gte]=${start}&createdAt[lte]=${end}&deleted=false`"
+        :defaultQuery="`?createdAt[gte]=${originalStart}&createdAt[lte]=${originalEnd}&deleted=false`"
         :originalStart="originalStart"
         :originalEnd="originalEnd"
       />
     </div>
     <div v-if="date" class="col-4 mb-4">
       <new-clients
-        :defaultQuery="`&createdAt[gte]=${start}&createdAt[lte]=${end}&deleted=false`"
+        :defaultQuery="`&createdAt[gte]=${originalStart}&createdAt[lte]=${originalEnd}&deleted=false`"
         :originalStart="originalStart"
         :originalEnd="originalEnd"
       />

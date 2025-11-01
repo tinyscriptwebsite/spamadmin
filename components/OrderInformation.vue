@@ -109,8 +109,12 @@
             </div>
             <reschedule-order
               v-if="
-                (data && data._id && !data?.status?.includes('DELIVERED')) ||
-                !data?.status?.includes('CANCELLED')
+                data &&
+                data._id &&
+                !(
+                  data?.status?.includes('DELIVERED') ||
+                  data?.status?.includes('CANCELLED')
+                )
               "
               @update="afterEditOrder"
               :id="data?._id"
