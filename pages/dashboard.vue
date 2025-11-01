@@ -145,7 +145,7 @@
     </div>
     <div v-if="date" class="col-6 mb-4">
       <geo-performance
-        :defaultQuery="`?createdAt[gte]=${start}&createdAt[lte]=${end}&deleted=false`"
+        :defaultQuery="`?createdAt[gte]=${originalStart}&createdAt[lte]=${originalEnd}&deleted=false`"
         :originalStart="originalStart"
         :originalEnd="originalEnd"
       />
