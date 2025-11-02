@@ -111,10 +111,8 @@
               v-if="
                 data &&
                 data._id &&
-                !(
-                  data?.status?.includes('DELIVERED') ||
-                  data?.status?.includes('CANCELLED')
-                )
+                !(data?.status?.includes('DELIVERED') ||
+                  data?.status?.includes('CANCELLED'))
               "
               @update="afterEditOrder"
               :id="data?._id"
@@ -130,12 +128,10 @@
               @update="afterEditOrder"
               :orderId="data?.orderId"
               :order="data"
-              `
             />
             <reorder
               v-if="
                 data &&
-                data?.driver?.isOnline &&
                 data?.status.includes('DELIVERED') &&
                 data.status !== 'DELIVERED_COLLECTION' &&
                 data?.client &&
@@ -1083,7 +1079,14 @@ export default {
       }
       // Start new interval
       this.refreshInterval = setInterval(() => {
+        // if (
+        //   this.drawer &&
+        //   this.data &&
+        //   !this.loading &&
+        //   !this.isAnyModalOpen()
+        // ) {
         this.refreshTimelineData();
+        // }
       }, 2000);
     },
 

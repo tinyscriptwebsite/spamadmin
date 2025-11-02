@@ -925,7 +925,7 @@ export default {
         },
         {
           text: "Received",
-          value: "paidCollection",
+          value: "receivedAmount",
           sortable: true,
           align: "center",
           class: "text-no-wrap subtitle-1 px-0",

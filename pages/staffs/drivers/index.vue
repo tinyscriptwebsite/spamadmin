@@ -337,9 +337,6 @@
             <template #[`item.revenue`]="{ item }">
               ${{ item.collected }}
             </template>
-            <template #[`item.paidCollection`]="{ item }">
-              ${{ item.paidCollection }}
-            </template>
             <template #[`item.unpaidCollection`]="{ item }">
               ${{ item.unpaidCollection }}
             </template>
@@ -449,6 +446,7 @@ import {
   deliveredStatuses,
   filterByRange,
   filterByStatuse,
+  formatTime,
   formatWeight,
   groupArrayByDate,
   growthColor,
@@ -605,16 +603,6 @@ export default {
           align: "center",
           text: "Unpaid Collection",
           value: "unpaidCollection",
-          sortable: true,
-          class: "text-no-wrap subtitle-1 ",
-          groupable: true,
-          filterable: true,
-          cellClass: ["text-no-wrap"],
-        },
-        {
-          text: "Paid Collection",
-          value: "paidCollection",
-          align: "center",
           sortable: true,
           class: "text-no-wrap subtitle-1 ",
           groupable: true,
@@ -967,14 +955,51 @@ export default {
                       (total, order) => total + order.receivedAmount,
                       0
                     )}`,
-                    details: dateWiseOrder.orders.map((order) => {
+                    details: orders.map((order) => {
+                      let message1 = "";
+                      let extraOrPendingAmount1 = 0;
+                      let message2 = "";
+                      let extraOrPendingAmount2 = 0;
+                      if (order.receivedAmount > order.orderAmount) {
+                        const extraAmount =
+                          order.receivedAmount -
+                          (order.orderAmount + order.paidCollection);
+                        if (order.paidCollection) {
+                          message1 = "Extra Collection";
+                          extraOrPendingAmount1 = order.paidCollection; // leftover extra for this order
+                        }
+                        if (extraAmount > 0) {
+                          message2 = "Pending Collection Received";
+                          extraOrPendingAmount2 = extraAmount;
+                        }
+                      }
                       return {
                         first: `#${order.orderId} - ${
                           order.client.fullName
-                        } - at ${moment(order.createdAt).format("hh:mma")} by ${
+                        } - at ${formatTime(order.createdAt, "hh:mma")} by ${
                           order.driver.fullName
                         } ${order.driver.lastName}`,
-                        second: `$${order.receivedAmount}`,
+                        second: `$${
+                          order.receivedAmount > order.orderAmount
+                            ? order.orderAmount
+                            : order.receivedAmount || 0
+                        }`,
+                        ...(message1 &&
+                          extraOrPendingAmount1 && {
+                            third: `${message1} on ${formatTime(
+                              order.updatedAt,
+                              "hh:mma"
+                            )}`,
+                            fourth: `$${extraOrPendingAmount1}`,
+                          }),
+                        ...(message2 &&
+                          extraOrPendingAmount2 && {
+                            fifth: `${message2} on ${formatTime(
+                              order.updatedAt,
+                              "hh:mma"
+                            )}`,
+                            sixth: `$${extraOrPendingAmount2}`,
+                          }),
                       };
                     }),
                   };

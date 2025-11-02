@@ -3,7 +3,7 @@
     <div class="row gx-3 align-items-center">
       <div class="col-3 mb-3">
         <div class="form-group h-100">
-          <DatePickerMap @update="afterUpdateDate" />
+          <DatePickerMap :defaultItem="2" @update="afterUpdateDate" />
         </div>
       </div>
     </div>
@@ -471,6 +471,7 @@ import { ref } from "vue";
 import {
   calculateGrowth,
   filterByRange,
+  formatTime,
   formatWeight,
   groupArrayByDate,
   growthColor,
@@ -1006,7 +1007,7 @@ export default {
                   return {
                     first: `#${order.orderId} - ${
                       order.client.fullName
-                    } - at ${moment(order.createdAt).format("hh:mma")} by ${
+                    } - at ${formatTime(order.createdAt, "hh:mma")} by ${
                       order.driver.fullName
                     } ${order.driver.lastName}`,
                     second: `$${
@@ -1016,14 +1017,16 @@ export default {
                     }`,
                     ...(message1 &&
                       extraOrPendingAmount1 && {
-                        third: `${message1} on ${moment(order.updatedAt).format(
+                        third: `${message1} on ${formatTime(
+                          order.updatedAt,
                           "hh:mma"
                         )}`,
                         fourth: `$${extraOrPendingAmount1}`,
                       }),
                     ...(message2 &&
                       extraOrPendingAmount2 && {
-                        fifth: `${message2} on ${moment(order.updatedAt).format(
+                        fifth: `${message2} on ${formatTime(
+                          order.updatedAt,
                           "hh:mma"
                         )}`,
                         sixth: `$${extraOrPendingAmount2}`,
@@ -1052,7 +1055,8 @@ export default {
                   const amount = order.amount ?? order.stockCost ?? 0;
 
                   return {
-                    first: `${name} - at ${moment(order.createdAt).format(
+                    first: `${name} - at ${formatTime(
+                      order.createdAt,
                       "hh:mma"
                     )} by ${order.creator?.fullName || "Unknown"}`,
                     second: `$${amount}`,
@@ -1078,9 +1082,10 @@ export default {
                 )})`,
                 details: dateWiseOrder.orders.map((order) => {
                   return {
-                    first: ` ${order.product.name} - at ${moment(
-                      order.createdAt
-                    ).format("hh:mma")} by ${order.creator.fullName} `,
+                    first: ` ${order.product.name} - at ${formatTime(
+                      order.createdAt,
+                      "hh:mma"
+                    )} by ${order.creator.fullName} `,
                     second: `$${order.stockCost || 0} (qty: ${formatWeight(
                       order.addStock || 0
                     )})`,
@@ -1101,9 +1106,10 @@ export default {
                 )}`,
                 details: dateWiseOrder.orders.map((order) => {
                   return {
-                    first: ` ${productName(order.product)} - at ${moment(
-                      order.createdAt
-                    ).format("hh:mma")} by ${order.creator.fullName} `,
+                    first: ` ${productName(order.product)} - at ${formatTime(
+                      order.createdAt,
+                      "hh:mma"
+                    )} by ${order.creator.fullName} `,
                     second: `$${order.receivedAmount || 0}`,
                   };
                 }),
@@ -1142,9 +1148,10 @@ export default {
                   .toLocaleString()})`,
                 details: dateWiseOrder.orders.map((order) => {
                   return {
-                    first: ` ${order.product.name} - at ${moment(
-                      order.createdAt
-                    ).format("hh:mma")} by ${order.creator.fullName} `,
+                    first: ` ${order.product.name} - at ${formatTime(
+                      order.createdAt,
+                      "hh:mma"
+                    )} by ${order.creator.fullName} `,
                     second: `${formatWeight(order.addStock || 0)} (cost: $${
                       order.stockCost || 0
                     })`,
@@ -1169,7 +1176,7 @@ export default {
                   return {
                     first: `#${order.orderId} - ${
                       order.client.fullName
-                    } - at ${moment(order.createdAt).format("hh:mma")} by ${
+                    } - at ${formatTime(order.createdAt, "hh:mma")} by ${
                       order.driver.fullName
                     } ${order.driver.lastName}`,
                     second: `$${order.orderAmount || 0} (qty: ${formatWeight(
@@ -1199,7 +1206,7 @@ export default {
                   return {
                     first: `#${order.orderId} - ${
                       order.client.fullName
-                    } - at ${moment(order.createdAt).format("hh:mma")} by ${
+                    } - at ${formatTime(order.createdAt, "hh:mma")} by ${
                       order.driver.fullName
                     } ${order.driver.lastName}`,
                     second: `${formatWeight(
@@ -1224,7 +1231,7 @@ export default {
                   return {
                     first: `#${order.orderId} - ${
                       order.client.fullName
-                    } - at ${moment(order.createdAt).format("hh:mma")} by ${
+                    } - at ${formatTime(order.createdAt, "hh:mma")} by ${
                       order.driver.fullName
                     } ${order.driver.lastName}`,
                     second: `$${order.unpaidCollection || 0} `,
@@ -1247,7 +1254,7 @@ export default {
                   return {
                     first: `#${order.orderId} - ${
                       order.client.fullName
-                    } - at ${moment(order.createdAt).format("hh:mma")} by ${
+                    } - at ${formatTime(order.createdAt, "hh:mma")} by ${
                       order.driver.fullName
                     } ${order.driver.lastName}`,
                     second: `$${order.paidCollection || 0} `,
@@ -1269,7 +1276,7 @@ export default {
                 details: dateWiseOrder.orders.map((order) => ({
                   first: `${order?.customer?.fullName} - Paid by ${
                     order.creator?.role || "N/A"
-                  } at ${moment(order.createdAt).format("hh:mma")} `,
+                  } at ${formatTime(order.createdAt, "hh:mma")} `,
                   second: `$${order.amount} `,
                 })),
               };
@@ -1288,7 +1295,7 @@ export default {
                 details: dateWiseOrder.orders.map((order) => ({
                   first: `${order.tag} paid by ${
                     order.creator?.role || "N/A"
-                  } at ${moment(order.createdAt).format("hh:mma")} `,
+                  } at ${formatTime(order.createdAt, "hh:mma")} `,
                   second: `$${order.amount} `,
                 })),
               };

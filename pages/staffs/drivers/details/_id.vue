@@ -882,6 +882,7 @@ import {
   groupArrayByDate,
   formatWeight,
   productName,
+  formatTime,
 } from "~/utils/utils";
 
 export default {
@@ -1313,7 +1314,7 @@ export default {
                 productName(order.product) || "NA"
               } delivered to ${
                 order.client?.fullName || "Unknown"
-              } - at ${moment(order.createdAt).format("hh:mma")}`,
+              } - at ${formatTime(order.createdAt, "hh:mma")}`,
               second: `$${order.receivedAmount || 0}`,
             })),
           })),
@@ -1329,7 +1330,7 @@ export default {
             details: day.orders.map((order) => ({
               first: `#${order.orderId} - ${
                 order.client?.fullName || "Unknown"
-              } - at ${moment(order.createdAt).format("hh:mma")} by ${
+              } - at ${formatTime(order.createdAt, "hh:mma")} by ${
                 order.driver?.fullName || "Unknown"
               } ${order.driver?.lastName || ""}`,
               second: `$${order.paidCollection || 0}`,
@@ -1348,7 +1349,7 @@ export default {
             details: day.orders.map((order) => ({
               first: `Payment pending for #${order.orderId} - ${
                 order.client?.fullName || "Unknown"
-              } - at ${moment(order.createdAt).format("hh:mma")} by ${
+              } - at ${formatTime(order.createdAt, "hh:mma")} by ${
                 order.driver?.fullName || "Unknown"
               } ${order.driver?.lastName || ""}`,
               second: `$${order.unpaidCollection || 0}`,
@@ -1366,13 +1367,50 @@ export default {
                 0
               )}`,
               details: dateWiseOrder.orders.map((order) => {
+                let message1 = "";
+                let extraOrPendingAmount1 = 0;
+                let message2 = "";
+                let extraOrPendingAmount2 = 0;
+                if (order.receivedAmount > order.orderAmount) {
+                  const extraAmount =
+                    order.receivedAmount -
+                    (order.orderAmount + order.paidCollection);
+                  if (order.paidCollection) {
+                    message1 = "Extra Collection";
+                    extraOrPendingAmount1 = order.paidCollection; // leftover extra for this order
+                  }
+                  if (extraAmount > 0) {
+                    message2 = "Pending Collection Received";
+                    extraOrPendingAmount2 = extraAmount;
+                  }
+                }
                 return {
-                  first: `Payment received for #${order.orderId} - ${
-                    order.client?.fullName || "Unknown"
-                  } - at ${moment(order.createdAt).format("hh:mma")} by ${
-                    order.driver?.fullName || "Unknown"
-                  } ${order.driver?.lastName || ""}`,
-                  second: `$${order.receivedAmount || 0}`,
+                  first: `#${order.orderId} - ${
+                    order.client.fullName
+                  } - at ${formatTime(order.createdAt, "hh:mma")} by ${
+                    order.driver.fullName
+                  } ${order.driver.lastName}`,
+                  second: `$${
+                    order.receivedAmount > order.orderAmount
+                      ? order.orderAmount
+                      : order.receivedAmount || 0
+                  }`,
+                  ...(message1 &&
+                    extraOrPendingAmount1 && {
+                      third: `${message1} on ${formatTime(
+                        order.updatedAt,
+                        "hh:mma"
+                      )}`,
+                      fourth: `$${extraOrPendingAmount1}`,
+                    }),
+                  ...(message2 &&
+                    extraOrPendingAmount2 && {
+                      fifth: `${message2} on ${formatTime(
+                        order.updatedAt,
+                        "hh:mma"
+                      )}`,
+                      sixth: `$${extraOrPendingAmount2}`,
+                    }),
                 };
               }),
             };
@@ -1392,9 +1430,10 @@ export default {
             details: day.orders.map((order) => ({
               first: `${order.orderId}. Delivered by ${
                 order.driver?.fullName || "Unknown"
-              } ${order.driver?.lastName || ""}, at ${moment(
-                order.createdAt
-              ).format("hh:mma")}`,
+              } ${order.driver?.lastName || ""}, at ${formatTime(
+                order.createdAt,
+                "hh:mma"
+              )}`,
               second: `${((order.totalDeliveries || 0) / dayDifference).toFixed(
                 2
               )}`,
@@ -1417,7 +1456,7 @@ export default {
                 return {
                   first: `#${order.orderId} - ${productName(
                     order.product
-                  )} - at ${moment(order.createdAt).format("hh:mma")} by ${
+                  )} - at ${formatTime(order.createdAt, "hh:mma")} by ${
                     order.driver?.fullName || "Unknown"
                   } ${order.driver?.lastName || ""}`,
                   second: `${formatWeight(order.orderQuantity || 0)}`,
@@ -1434,7 +1473,7 @@ export default {
             details: day.orders.map((order) => ({
               first: `#${order.orderId} - ${
                 order.client?.fullName || "Unknown"
-              } - at ${moment(order.createdAt).format("hh:mma")} by ${
+              } - at ${formatTime(order.createdAt, "hh:mma")} by ${
                 order.driver?.fullName || "Unknown"
               } ${order.driver?.lastName || ""}`,
               second: `$${order.receivedAmount || 0}`,
@@ -1450,7 +1489,7 @@ export default {
               details: day.orders.map((order) => ({
                 first: `#${order.orderId} - ${productName(
                   order.product
-                )} - at ${moment(order.createdAt).format("hh:mma")} by ${
+                )} - at ${formatTime(order.createdAt, "hh:mma")} by ${
                   order.driver?.fullName || "Unknown"
                 } ${order.driver?.lastName || ""}`,
                 second: `${formatWeight(order.orderQuantity || 0)}`,
@@ -1466,7 +1505,7 @@ export default {
             details: day.orders.map((order) => ({
               first: `#${order.orderId} - ${
                 order.client?.fullName || "Unknown"
-              } - at ${moment(order.createdAt).format("hh:mma")} by ${
+              } - at ${formatTime(order.createdAt, "hh:mma")} by ${
                 order.driver?.fullName || "Unknown"
               } ${order.driver?.lastName || ""}`,
               second: `$${order.receivedAmount || 0}`,
@@ -1481,7 +1520,7 @@ export default {
             details: day.orders.map((order) => ({
               first: `#${order.orderId} - ${
                 order.client?.fullName || "Unknown"
-              } - at ${moment(order.createdAt).format("hh:mma")} by ${
+              } - at ${formatTime(order.createdAt, "hh:mma")} by ${
                 order.driver?.fullName || "Unknown"
               } ${order.driver?.lastName || ""}`,
               second: `$${order.receivedAmount || 0}`,
@@ -1504,7 +1543,7 @@ export default {
                 return {
                   first: `#${order.orderId} - ${productName(
                     order.product
-                  )} - at ${moment(order.createdAt).format("hh:mma")}`,
+                  )} - at ${formatTime(order.createdAt, "hh:mma")}`,
                   second: `$${order.orderAmount || 0}`,
                 };
               }),
