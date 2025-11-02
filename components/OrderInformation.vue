@@ -111,8 +111,10 @@
               v-if="
                 data &&
                 data._id &&
-                !(data?.status?.includes('DELIVERED') ||
-                  data?.status?.includes('CANCELLED'))
+                !(
+                  data?.status?.includes('DELIVERED') ||
+                  data?.status?.includes('CANCELLED')
+                )
               "
               @update="afterEditOrder"
               :id="data?._id"
@@ -132,6 +134,7 @@
             <reorder
               v-if="
                 data &&
+                data?.driver?.isOnline &&
                 data?.status.includes('DELIVERED') &&
                 data.status !== 'DELIVERED_COLLECTION' &&
                 data?.client &&
