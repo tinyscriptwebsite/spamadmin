@@ -909,7 +909,7 @@ export default {
         const totalRevenue = totalReceivedAmount;
         const grossProfit = totalRevenue;
         const totalExpenses = totalInventoryCost + totalPaymentCost;
-        const netProfit = grossProfit - totalExpenses;
+        // const netProfit = grossProfit - totalExpenses;
 
         const prevRevenue = prevReceivedAmount;
         const prevGrossProfit = prevRevenue;
@@ -973,7 +973,7 @@ export default {
         );
         const subscriptionCostGrowth = calculateGrowth(
           subscriptionCostValue,
-          prevSubscriptionCost
+          4300
         );
         this.state = {
           totalReceivable: {

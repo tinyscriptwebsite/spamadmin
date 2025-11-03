@@ -1098,18 +1098,6 @@ const firstDateOfMonth = new Date(
 
 export const subscriptionCostList = [
   {
-    amount: 5000,
-    creator: {
-      fullName: "admin@gmail.com",
-      role: "ADMIN",
-    },
-    deleted: false,
-    description: "Payment",
-    updatedAt: firstDateOfMonth,
-    tag: "MAINTENANCE",
-    createdAt: firstDateOfMonth,
-  },
-  {
     amount: 100,
     creator: {
       fullName: "admin@gmail.com",
@@ -1182,7 +1170,7 @@ export const subscriptionCostList = [
     createdAt: firstDateOfMonth,
   },
   {
-    amount: 100,
+    amount: 800,
     creator: {
       fullName: "admin@gmail.com",
       role: "ADMIN",
@@ -1194,7 +1182,7 @@ export const subscriptionCostList = [
     createdAt: firstDateOfMonth,
   },
   {
-    amount: 800,
+    amount: 600,
     creator: {
       fullName: "admin@gmail.com",
       role: "ADMIN",

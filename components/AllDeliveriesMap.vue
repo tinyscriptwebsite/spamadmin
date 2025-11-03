@@ -2782,7 +2782,10 @@ export default {
 
         if (order?.status?.includes("DELIVERED")) {
           progressBarContent = `<div class="progress-bar rounded-4 bg-green-1" style="width: 100%"></div>`;
-          progressBarActivity = `<p class="order-status-text-2 text-green-1">${order?.status}</p>`;
+          progressBarActivity = `<p class="order-status-text-2 text-green-1">${order?.status.replaceAll(
+            "_",
+            " "
+          )}</p>`;
         } else if (
           order?.status?.includes("PENDING") ||
           order?.status === "RESCHEDULED"
@@ -2797,10 +2800,16 @@ export default {
           }</p>`;
         } else if (order?.status?.includes("IN_PROGRESS")) {
           progressBarContent = `<div class="progress-bar rounded-4 bg-orange-1" style="width: ${progressPercentage}%"></div>`;
-          progressBarActivity = `<p class="order-status-text-2 text-orange-1">${order?.status}</p>`;
+          progressBarActivity = `<p class="order-status-text-2 text-orange-1">${order?.status.replaceAll(
+            "_",
+            " "
+          )}</p>`;
         } else if (order?.status?.includes("CANCELLED")) {
           progressBarContent = `<div class="progress-bar rounded-4 bg-red-1" style="width: 100%"></div>`;
-          progressBarActivity = `<p class="order-status-text-2 text-red-1">${order?.status}</p>`;
+          progressBarActivity = `<p class="order-status-text-2 text-red-1">${order?.status.replaceAll(
+            "_",
+            " "
+          )}</p>`;
         } else if (order?.status === "RESCHEDULE_REQUEST") {
           progressBarContent = `<div class="progress-bar rounded-4 bg-purple-1" style="width: 0%"></div>`;
           progressBarActivity = `<p class="order-status-text-2 text-purple-1">${order?.status.replaceAll(

@@ -337,8 +337,8 @@
             <template #[`item.revenue`]="{ item }">
               ${{ item.collected }}
             </template>
-            <template #[`item.unpaidCollection`]="{ item }">
-              ${{ item.unpaidCollection }}
+            <template #[`item.lastOrderQuantity`]="{ item }">
+              {{ formatWeight(item.lastOrderQuantity) }}
             </template>
             <template #[`item.workingArea`]="{ item }">
               <div>
@@ -601,8 +601,8 @@ export default {
         },
         {
           align: "center",
-          text: "Unpaid Collection",
-          value: "unpaidCollection",
+          text: "Last Order Quantity",
+          value: "lastOrderQuantity",
           sortable: true,
           class: "text-no-wrap subtitle-1 ",
           groupable: true,
@@ -618,7 +618,12 @@ export default {
           filterable: true,
           class: "text-no-wrap subtitle-1 ",
         },
-        { text: "Action", value: "actions", class: "text-no-wrap subtitle-1 " },
+        {
+          text: "Action",
+          align: "center",
+          value: "actions",
+          class: "text-no-wrap subtitle-1 ",
+        },
       ],
     };
   },
