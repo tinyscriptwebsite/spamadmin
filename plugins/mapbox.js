@@ -111,7 +111,7 @@ export default ({ app }, inject) => {
         },
         
         // Get directions between two points
-        getDirections: async (origin, destination, profile = 'driving') => {
+        getDirections: async (origin, destination, profile = 'driving-traffic') => {
           try {
             const url = `https://api.mapbox.com/directions/v5/mapbox/${profile}/${origin[0]},${origin[1]};${destination[0]},${destination[1]}?geometries=geojson&overview=full&access_token=${mapboxAccessToken}`;
             

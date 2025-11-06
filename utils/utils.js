@@ -299,7 +299,7 @@ export const formatWeight = (weight) => {
   if (weight < 1000) {
     return Number(weight).toFixed(2) + "gm";
   } else {
-    return (Number(weight) / 1000).toFixed(4) + "kg";
+    return (Number(weight) / 1000).toFixed(3) + "kg";
   }
 };
 

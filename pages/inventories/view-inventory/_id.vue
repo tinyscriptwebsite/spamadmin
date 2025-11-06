@@ -297,7 +297,6 @@
                           aria-label="Quantity"
                           :value="`${ppackage.value} gm`"
                           :disabled="!isEditing"
-                          :style="{ width: inputWidth + 'px' }"
                           ref="input"
                         />
                       </div>
@@ -438,7 +437,6 @@ export default {
       if (this.lowStockAlertUnit === "kg") {
         this.inventory.lowStockAlert = this.inventory.lowStockAlert * 1000;
       }
-
       // Create payload with only allowed fields
       const payload = {
         name: this.inventory.name,

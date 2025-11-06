@@ -873,25 +873,25 @@ export default {
     },
     // Watch for day checkbox changes to reset time picker values
     sunday(newVal) {
-      if (!newVal) this.resetTimePickerValues('sunday');
+      if (!newVal) this.resetTimePickerValues("sunday");
     },
     monday(newVal) {
-      if (!newVal) this.resetTimePickerValues('monday');
+      if (!newVal) this.resetTimePickerValues("monday");
     },
     tuesday(newVal) {
-      if (!newVal) this.resetTimePickerValues('tuesday');
+      if (!newVal) this.resetTimePickerValues("tuesday");
     },
     wednesday(newVal) {
-      if (!newVal) this.resetTimePickerValues('wednesday');
+      if (!newVal) this.resetTimePickerValues("wednesday");
     },
     thursday(newVal) {
-      if (!newVal) this.resetTimePickerValues('thursday');
+      if (!newVal) this.resetTimePickerValues("thursday");
     },
     friday(newVal) {
-      if (!newVal) this.resetTimePickerValues('friday');
+      if (!newVal) this.resetTimePickerValues("friday");
     },
     saturday(newVal) {
-      if (!newVal) this.resetTimePickerValues('saturday');
+      if (!newVal) this.resetTimePickerValues("saturday");
     },
   },
   methods: {
@@ -1200,43 +1200,43 @@ export default {
       if (!timeString || timeString === null) {
         return null;
       }
-      
+
       // If it's already a moment object, return it
-      if (timeString && typeof timeString.format === 'function') {
+      if (timeString && typeof timeString.format === "function") {
         return timeString;
       }
-      
+
       // If it's a string, create a moment object
-      if (typeof timeString === 'string') {
-        const moment = require('moment');
-        return moment(timeString, 'HH:mm');
+      if (typeof timeString === "string") {
+        const moment = require("moment");
+        return moment(timeString, "HH:mm");
       }
-      
+
       return null;
     },
 
     // Reset time picker values when day is unchecked
     resetTimePickerValues(dayName) {
       switch (dayName) {
-        case 'sunday':
+        case "sunday":
           this.sundayPayload = { start: null, end: null };
           break;
-        case 'monday':
+        case "monday":
           this.mondayPayload = { start: null, end: null };
           break;
-        case 'tuesday':
+        case "tuesday":
           this.tuesdayPayload = { start: null, end: null };
           break;
-        case 'wednesday':
+        case "wednesday":
           this.wednesdayPayload = { start: null, end: null };
           break;
-        case 'thursday':
+        case "thursday":
           this.thursdayPayload = { start: null, end: null };
           break;
-        case 'friday':
+        case "friday":
           this.fridayPayload = { start: null, end: null };
           break;
-        case 'saturday':
+        case "saturday":
           this.saturdayPayload = { start: null, end: null };
           break;
       }
@@ -1293,13 +1293,30 @@ export default {
       const workingDays = [
         { name: "Sunday", selected: this.sunday, payload: this.sundayPayload },
         { name: "Monday", selected: this.monday, payload: this.mondayPayload },
-        { name: "Tuesday", selected: this.tuesday, payload: this.tuesdayPayload },
-        { name: "Wednesday", selected: this.wednesday, payload: this.wednesdayPayload },
-        { name: "Thursday", selected: this.thursday, payload: this.thursdayPayload },
+        {
+          name: "Tuesday",
+          selected: this.tuesday,
+          payload: this.tuesdayPayload,
+        },
+        {
+          name: "Wednesday",
+          selected: this.wednesday,
+          payload: this.wednesdayPayload,
+        },
+        {
+          name: "Thursday",
+          selected: this.thursday,
+          payload: this.thursdayPayload,
+        },
         { name: "Friday", selected: this.friday, payload: this.fridayPayload },
-        { name: "Saturday", selected: this.saturday, payload: this.saturdayPayload },
+        {
+          name: "Saturday",
+          selected: this.saturday,
+          payload: this.saturdayPayload,
+        },
       ];
 
+      let hasError = false;
       workingDays.forEach((day) => {
         if (day.selected && day.payload.start && day.payload.end) {
           const errorMessage = this.getTimingValidationError(
@@ -1307,19 +1324,23 @@ export default {
             day.payload.start,
             day.payload.end
           );
-          
           if (errorMessage) {
             this.$set(
               this.validationErrors,
               `timing_${day.name.toLowerCase()}`,
               errorMessage
             );
+            hasError = true;
           } else {
             // Clear any existing timing error for this day
-            this.$delete(this.validationErrors, `timing_${day.name.toLowerCase()}`);
+            this.$delete(
+              this.validationErrors,
+              `timing_${day.name.toLowerCase()}`
+            );
           }
         }
       });
+      return hasError;
     },
 
     // Validation methods
@@ -1439,10 +1460,11 @@ export default {
         );
         isValid = false;
       }
-
       // Validate timing for each selected working day
-      this.validateWorkingDayTiming();
-
+      const isValidTiming = this.validateWorkingDayTiming();
+      if (isValidTiming) {
+        isValid = false;
+      }
       return isValid;
     },
 
@@ -1490,13 +1512,21 @@ export default {
           start: this.convertTimeStringToNumber(this.tuesdayPayload.start),
           end: this.convertTimeStringToNumber(this.tuesdayPayload.end),
         });
-      if (this.wednesday && this.wednesdayPayload.start && this.wednesdayPayload.end)
+      if (
+        this.wednesday &&
+        this.wednesdayPayload.start &&
+        this.wednesdayPayload.end
+      )
         this.body.workingSchedule.push({
           dayOfWeek: 3,
           start: this.convertTimeStringToNumber(this.wednesdayPayload.start),
           end: this.convertTimeStringToNumber(this.wednesdayPayload.end),
         });
-      if (this.thursday && this.thursdayPayload.start && this.thursdayPayload.end)
+      if (
+        this.thursday &&
+        this.thursdayPayload.start &&
+        this.thursdayPayload.end
+      )
         this.body.workingSchedule.push({
           dayOfWeek: 4,
           start: this.convertTimeStringToNumber(this.thursdayPayload.start),
@@ -1508,7 +1538,11 @@ export default {
           start: this.convertTimeStringToNumber(this.fridayPayload.start),
           end: this.convertTimeStringToNumber(this.fridayPayload.end),
         });
-      if (this.saturday && this.saturdayPayload.start && this.saturdayPayload.end)
+      if (
+        this.saturday &&
+        this.saturdayPayload.start &&
+        this.saturdayPayload.end
+      )
         this.body.workingSchedule.push({
           dayOfWeek: 6,
           start: this.convertTimeStringToNumber(this.saturdayPayload.start),
@@ -1562,8 +1596,12 @@ export default {
             this.data.workingSchedule.map((ws) => {
               if (ws.dayOfWeek === 0) {
                 this.sunday = true;
-                const startTime = ws.start ? this.convertUTCToLocalTime(ws.start) : null;
-                const endTime = ws.end ? this.convertUTCToLocalTime(ws.end) : null;
+                const startTime = ws.start
+                  ? this.convertUTCToLocalTime(ws.start)
+                  : null;
+                const endTime = ws.end
+                  ? this.convertUTCToLocalTime(ws.end)
+                  : null;
                 this.sundayPayload = {
                   start: this.createMomentFromTime(startTime),
                   end: this.createMomentFromTime(endTime),
@@ -1571,8 +1609,12 @@ export default {
               }
               if (ws.dayOfWeek === 1) {
                 this.monday = true;
-                const startTime = ws.start ? this.convertUTCToLocalTime(ws.start) : null;
-                const endTime = ws.end ? this.convertUTCToLocalTime(ws.end) : null;
+                const startTime = ws.start
+                  ? this.convertUTCToLocalTime(ws.start)
+                  : null;
+                const endTime = ws.end
+                  ? this.convertUTCToLocalTime(ws.end)
+                  : null;
                 this.mondayPayload = {
                   start: this.createMomentFromTime(startTime),
                   end: this.createMomentFromTime(endTime),
@@ -1580,8 +1622,12 @@ export default {
               }
               if (ws.dayOfWeek === 2) {
                 this.tuesday = true;
-                const startTime = ws.start ? this.convertUTCToLocalTime(ws.start) : null;
-                const endTime = ws.end ? this.convertUTCToLocalTime(ws.end) : null;
+                const startTime = ws.start
+                  ? this.convertUTCToLocalTime(ws.start)
+                  : null;
+                const endTime = ws.end
+                  ? this.convertUTCToLocalTime(ws.end)
+                  : null;
                 this.tuesdayPayload = {
                   start: this.createMomentFromTime(startTime),
                   end: this.createMomentFromTime(endTime),
@@ -1589,8 +1635,12 @@ export default {
               }
               if (ws.dayOfWeek === 3) {
                 this.wednesday = true;
-                const startTime = ws.start ? this.convertUTCToLocalTime(ws.start) : null;
-                const endTime = ws.end ? this.convertUTCToLocalTime(ws.end) : null;
+                const startTime = ws.start
+                  ? this.convertUTCToLocalTime(ws.start)
+                  : null;
+                const endTime = ws.end
+                  ? this.convertUTCToLocalTime(ws.end)
+                  : null;
                 this.wednesdayPayload = {
                   start: this.createMomentFromTime(startTime),
                   end: this.createMomentFromTime(endTime),
@@ -1598,8 +1648,12 @@ export default {
               }
               if (ws.dayOfWeek === 4) {
                 this.thursday = true;
-                const startTime = ws.start ? this.convertUTCToLocalTime(ws.start) : null;
-                const endTime = ws.end ? this.convertUTCToLocalTime(ws.end) : null;
+                const startTime = ws.start
+                  ? this.convertUTCToLocalTime(ws.start)
+                  : null;
+                const endTime = ws.end
+                  ? this.convertUTCToLocalTime(ws.end)
+                  : null;
                 this.thursdayPayload = {
                   start: this.createMomentFromTime(startTime),
                   end: this.createMomentFromTime(endTime),
@@ -1607,8 +1661,12 @@ export default {
               }
               if (ws.dayOfWeek === 5) {
                 this.friday = true;
-                const startTime = ws.start ? this.convertUTCToLocalTime(ws.start) : null;
-                const endTime = ws.end ? this.convertUTCToLocalTime(ws.end) : null;
+                const startTime = ws.start
+                  ? this.convertUTCToLocalTime(ws.start)
+                  : null;
+                const endTime = ws.end
+                  ? this.convertUTCToLocalTime(ws.end)
+                  : null;
                 this.fridayPayload = {
                   start: this.createMomentFromTime(startTime),
                   end: this.createMomentFromTime(endTime),
@@ -1616,8 +1674,12 @@ export default {
               }
               if (ws.dayOfWeek === 6) {
                 this.saturday = true;
-                const startTime = ws.start ? this.convertUTCToLocalTime(ws.start) : null;
-                const endTime = ws.end ? this.convertUTCToLocalTime(ws.end) : null;
+                const startTime = ws.start
+                  ? this.convertUTCToLocalTime(ws.start)
+                  : null;
+                const endTime = ws.end
+                  ? this.convertUTCToLocalTime(ws.end)
+                  : null;
                 this.saturdayPayload = {
                   start: this.createMomentFromTime(startTime),
                   end: this.createMomentFromTime(endTime),
