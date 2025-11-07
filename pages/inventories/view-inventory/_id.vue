@@ -55,7 +55,12 @@
             <div class="card rounded-4 p-3">
               <p class="card-header-text-1 mb-1">Low Stock Alert</p>
               <p class="title-1">
-                {{ formatWeight(inventory?.lowStockAlert * 1000) }}
+                {{
+                  formatWeight(
+                    inventory?.lowStockAlert *
+                      (lowStockAlertUnit === "kg" ? 1000 : 1)
+                  )
+                }}
               </p>
             </div>
           </div>
@@ -445,11 +450,12 @@ export default {
         totalStock: this.inventory.totalStock,
         lowStockAlert: this.inventory.lowStockAlert,
         stockCost: +this.inventory.purchasedAmount || 0,
+        product: this.$route.params.id,
       };
 
       this.$axios({
-        url: `/api/v1/inventory/${this.$route.params.id}`,
-        method: "patch",
+        url: `/api/v1/inventory`,
+        method: "post",
         data: payload,
       })
         .then((response) => {

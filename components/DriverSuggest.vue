@@ -9,7 +9,16 @@
     </div>
     <div v-else>
       <div class="d-flex align-center justify-space-between">
-        <p class="co-title-2">Drivers</p>
+        <p class="co-title-2">
+          Drivers <span class="text-danger">*</span>
+          <span
+            v-if="showNearestTitle && list.length > 0"
+            class="co-title-2"
+            style="font-size: 14px"
+            >(No driver available for given postal code. Showing nearby
+            drivers)</span
+          >
+        </p>
         <p>{{ list.length }}</p>
       </div>
       <v-row>
@@ -18,13 +27,13 @@
             v-model="selected"
             :items="list"
             outlined
+            no-data-text="No driver available for given postal code."
             class="rounded-lg mt-3"
             color="blue-grey lighten-2"
             :class="{ 'field-error': hasError }"
             placeholder="Please select the driver"
             item-text="fullName"
             item-value="_id"
-            counter
             clearable
             :clear-icon="mdiClose"
             :menu-props="{
@@ -113,6 +122,7 @@ export default {
   data() {
     return {
       mdiClose,
+      showNearestTitle: false,
       loading: false,
       selected: undefined,
       list: [],
@@ -151,6 +161,11 @@ export default {
           this.loading = false;
           if (response.data.status) {
             this.list = response.data.data;
+            this.showNearestTitle = !this.list[0]?.area.includes(
+              this.postalCode
+            );
+            console.log(this.showNearestTitle, this.list);
+
             this.selected = this.list[0]?._id || undefined;
           } else if (response.data.message) {
             this.$root.Notification.error(response.data.message);

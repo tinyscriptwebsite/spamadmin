@@ -1,8 +1,14 @@
 <template>
   <v-dialog v-model="dialog" fullscreen>
     <template v-slot:activator="{ on, attrs }">
-      <v-btn large depressed v-bind="attrs" v-on="on" class="black d-table ms-auto white--text rounded-lg"><i
-          class="fas fa-plus me-1"></i> Create Order</v-btn>
+      <v-btn
+        large
+        depressed
+        v-bind="attrs"
+        v-on="on"
+        class="black d-table ms-auto white--text rounded-lg"
+        ><i class="fas fa-plus me-1"></i> Create Order</v-btn
+      >
     </template>
     <v-card class="pa-10" rounded="xl">
       <div class="pa-10">
@@ -12,11 +18,19 @@
               <p class="co-title-1">Add Order</p>
             </div>
             <div class="col-md-6 text-end">
-              <a class="btn-bordered-1 me-2 black--text d-inline-block" @click="dialog = false"><i
-                  class="fas fa-times me-1"></i>
-                Close</a>
-              <v-btn class="btn-blue-1  white--text d-inline-block" @click="submit" :loading="loading" large
-                depressed><i class="fas fa-save me-1"></i> Save</v-btn>
+              <a
+                class="btn-bordered-1 me-2 black--text d-inline-block"
+                @click="dialog = false"
+                ><i class="fas fa-times me-1"></i> Close</a
+              >
+              <v-btn
+                class="btn-blue-1 white--text d-inline-block"
+                @click="submit"
+                :loading="loading"
+                large
+                depressed
+                ><i class="fas fa-save me-1"></i> Save</v-btn
+              >
             </div>
           </div>
         </div>
@@ -27,22 +41,41 @@
         <form action="" class="row g-3">
           <div class="col-md-6">
             <div class="form-group" style="position: relative">
-              <label class="fw-semibold" for="firstName">First Name <span class="text-danger">*</span></label>
-              <input v-model="client.fullName" type="text" id="firstName" class="form-control shadow-none"
-                :class="{ 'field-error': validationErrors.fullName }" placeholder="Enter Full Name"
-                @focus="showClientSuggestions = clientSuggestions.length > 0" @blur="hideSuggestionsWithDelay()" />
+              <label class="fw-semibold" for="firstName"
+                >First Name <span class="text-danger">*</span></label
+              >
+              <input
+                v-model="client.fullName"
+                type="text"
+                id="firstName"
+                class="form-control shadow-none"
+                :class="{ 'field-error': validationErrors.fullName }"
+                placeholder="Enter Full Name"
+                @focus="showClientSuggestions = clientSuggestions.length > 0"
+                @blur="hideSuggestionsWithDelay()"
+              />
 
-              <div v-if="showClientSuggestions" class="client-suggestions-dropdown">
+              <div
+                v-if="showClientSuggestions"
+                class="client-suggestions-dropdown"
+              >
                 <div v-if="isFetchingClients" class="suggestion-item">
                   Loading...
                 </div>
                 <div v-else>
-                  <div v-for="client in clientSuggestions" :key="client._id" class="suggestion-item"
-                    @mousedown.prevent="selectClient(client)">
+                  <div
+                    v-for="client in clientSuggestions"
+                    :key="client._id"
+                    class="suggestion-item"
+                    @mousedown.prevent="selectClient(client)"
+                  >
                     {{ client.fullName }} {{ client.lastName }} -
                     {{ client.phone }}
                   </div>
-                  <div v-if="clientSuggestions.length === 0" class="suggestion-item">
+                  <div
+                    v-if="clientSuggestions.length === 0"
+                    class="suggestion-item"
+                  >
                     No clients found
                   </div>
                 </div>
@@ -51,19 +84,40 @@
           </div>
           <div class="col-md-6">
             <div class="form-group">
-              <label class="fw-semibold" for="lastName">Last Name <span class="text-danger">*</span></label>
-              <input v-model="client.lastName" type="text" id="lastName" class="form-control shadow-none"
-                :class="{ 'field-error': validationErrors.lastName }" placeholder="Enter Last Name" />
+              <label class="fw-semibold" for="lastName"
+                >Last Name <span class="text-danger">*</span></label
+              >
+              <input
+                v-model="client.lastName"
+                type="text"
+                id="lastName"
+                class="form-control shadow-none"
+                :class="{ 'field-error': validationErrors.lastName }"
+                placeholder="Enter Last Name"
+              />
             </div>
           </div>
           <div class="col-md-6">
             <div class="form-group">
-              <label class="fw-semibold" for="phone">Phone Number <span class="text-danger">*</span></label>
+              <label class="fw-semibold" for="phone"
+                >Phone Number <span class="text-danger">*</span></label
+              >
               <div class="input-group ao-input-group">
-                <input v-model="client.phone" type="tel" id="phone" class="form-control shadow-none"
-                  :class="{ 'field-error': validationErrors.phone }" placeholder="(555) 123-4567"
-                  @input="formatPhoneNumber" @blur="validatePhoneNumber" maxlength="14" />
-                <div v-if="validationErrors.phone" class="invalid-feedback d-block">
+                <input
+                  v-model="client.phone"
+                  type="tel"
+                  id="phone"
+                  class="form-control shadow-none"
+                  :class="{ 'field-error': validationErrors.phone }"
+                  placeholder="(555) 123-4567"
+                  @input="formatPhoneNumber"
+                  @blur="validatePhoneNumber"
+                  maxlength="14"
+                />
+                <div
+                  v-if="validationErrors.phone"
+                  class="invalid-feedback d-block"
+                >
                   Please enter a valid Canadian phone number
                 </div>
               </div>
@@ -71,18 +125,33 @@
           </div>
           <div class="col-md-6">
             <div class="form-group">
-              <label class="fw-semibold" for="address">Home Address <span class="text-danger">*</span></label>
-              <auto-complete-google :key="addressKey" id="address" :defaultValue="client.address" :class="{
-                'field-error':
-                  validationErrors.address ||
-                  validationErrors.addressLocation,
-              }" placeholder="Enter Home address" @update="
-                (e) => {
-                  client.address = e;
-                }
-              " @updateT="afterUpdateT" />
-              <div v-if="validationErrors.addressLocation" class="invalid-feedback d-block">
-                <span v-if="!selectedAddressFromMapbox && client.address">Please enter a valid address.</span>
+              <label class="fw-semibold" for="address"
+                >Home Address <span class="text-danger">*</span></label
+              >
+              <auto-complete-google
+                :key="addressKey"
+                id="address"
+                :defaultValue="client.address"
+                :class="{
+                  'field-error':
+                    validationErrors.address ||
+                    validationErrors.addressLocation,
+                }"
+                placeholder="Enter Home address"
+                @update="
+                  (e) => {
+                    client.address = e;
+                  }
+                "
+                @updateT="afterUpdateT"
+              />
+              <div
+                v-if="validationErrors.addressLocation"
+                class="invalid-feedback d-block"
+              >
+                <span v-if="!selectedAddressFromMapbox && client.address"
+                  >Please enter a valid address.</span
+                >
                 <span v-else>Please enter a valid address.</span>
               </div>
             </div>
@@ -90,25 +159,52 @@
 
           <div class="col-md-6">
             <div class="form-group">
-              <label class="fw-semibold" for="city">City <span class="text-danger">*</span></label>
-              <input type="text" v-model="client.city" id="city" class="form-control shadow-none"
-                :class="{ 'field-error': validationErrors.city }" placeholder="Enter City" />
+              <label class="fw-semibold" for="city"
+                >City <span class="text-danger">*</span></label
+              >
+              <input
+                type="text"
+                v-model="client.city"
+                id="city"
+                class="form-control shadow-none"
+                :class="{ 'field-error': validationErrors.city }"
+                placeholder="Enter City"
+              />
             </div>
           </div>
           <div class="col-md-6">
             <div class="form-group">
-              <label class="fw-semibold" for="postalCode">Postal Code <span class="text-danger">*</span></label>
-              <input type="text" v-model="client.postalCode" id="postalCode" class="form-control shadow-none"
-                :class="{ 'field-error': validationErrors.postalCode }" placeholder="Enter Postal Code" />
+              <label class="fw-semibold" for="postalCode"
+                >Postal Code <span class="text-danger">*</span></label
+              >
+              <input
+                type="text"
+                v-model="client.postalCode"
+                id="postalCode"
+                class="form-control shadow-none"
+                :class="{ 'field-error': validationErrors.postalCode }"
+                placeholder="Enter Postal Code"
+              />
             </div>
           </div>
           <div class="col-md-6">
             <div class="form-group">
-              <label class="fw-semibold" for="countries">Country <span class="text-danger">*</span></label>
-              <select v-model="client.country" class="form-control select-control-1 shadow-none"
-                :class="{ 'field-error': validationErrors.country }" name="country" id="countries">
+              <label class="fw-semibold" for="countries"
+                >Country <span class="text-danger">*</span></label
+              >
+              <select
+                v-model="client.country"
+                class="form-control select-control-1 shadow-none"
+                :class="{ 'field-error': validationErrors.country }"
+                name="country"
+                id="countries"
+              >
                 <option value="">Select Country</option>
-                <option v-for="country in countries" :key="country.code" :value="country.code">
+                <option
+                  v-for="country in countries"
+                  :key="country.code"
+                  :value="country.code"
+                >
                   {{ country.name }}
                 </option>
               </select>
@@ -117,11 +213,22 @@
 
           <div class="col-md-6">
             <div class="form-group">
-              <label class="fw-semibold" for="province1">Province <span class="text-danger">*</span></label>
-              <select v-model="client.province" class="form-control select-control-1 shadow-none"
-                :class="{ 'field-error': validationErrors.province }" name="province" id="province1">
+              <label class="fw-semibold" for="province1"
+                >Province <span class="text-danger">*</span></label
+              >
+              <select
+                v-model="client.province"
+                class="form-control select-control-1 shadow-none"
+                :class="{ 'field-error': validationErrors.province }"
+                name="province"
+                id="province1"
+              >
                 <option value="">Select Province</option>
-                <option v-for="province in proviances" :key="province.state_code" :value="province.state_code">
+                <option
+                  v-for="province in proviances"
+                  :key="province.state_code"
+                  :value="province.state_code"
+                >
                   {{ province.name }}
                 </option>
               </select>
@@ -147,28 +254,41 @@
                 </div>
                 <div class="col-6 text-end">
                   <div class="d-flex align-items-center">
-                    <a href="javascript:" @click="
-                      () => {
-                        if (payingCollection > 0) payingCollection -= 10;
-                      }
-                    " class="ado-package-btn-1 white--text  ado-package-btn-1-decrease me-2">
+                    <a
+                      href="javascript:"
+                      @click="
+                        () => {
+                          if (payingCollection > 0) payingCollection -= 10;
+                        }
+                      "
+                      class="ado-package-btn-1 white--text ado-package-btn-1-decrease me-2"
+                    >
                       <i class="fas fa-minus"></i>
                     </a>
 
                     <div class="input-group ado-package-item-input-group">
-                      <div class="input-group-text border-dark-subtle border-end-0">
+                      <div
+                        class="input-group-text border-dark-subtle border-end-0"
+                      >
                         <p class="fw-semibold">$</p>
                       </div>
-                      <input type="text" v-model="payingCollection"
+                      <input
+                        type="text"
+                        v-model="payingCollection"
                         class="form-control shadow-none px-3 ado-package-item-input border-dark-subtle"
-                        placeholder="Enter Amount" />
+                        placeholder="Enter Amount"
+                      />
                     </div>
 
-                    <a href="javascript:" @click="
-                      () => {
-                        payingCollection += 10;
-                      }
-                    " class="ado-package-btn-1 white--text ado-package-btn-1-increase ms-2">
+                    <a
+                      href="javascript:"
+                      @click="
+                        () => {
+                          payingCollection += 10;
+                        }
+                      "
+                      class="ado-package-btn-1 white--text ado-package-btn-1-increase ms-2"
+                    >
                       <i class="fas fa-plus"></i>
                     </a>
                   </div>
@@ -182,20 +302,45 @@
             <p class="co-title-2">
               Products <span class="text-danger">*</span>
             </p>
-            <div v-for="(entry, index) in productEntries" :key="index" class="mb-4">
-              <add-order-product-info :dialog="dialog" :ref="`productEntry_${index}`" ref="productRef"
-                @update="(data) => updateProductEntry(index, data)" @remove="() => removeProductEntry(index)"
-                :showRemove="productEntries.length > 1" :hasError="validationErrors.products || validationErrors.packages
-                  " />
+            <div
+              v-for="(entry, index) in productEntries"
+              :key="index"
+              class="mb-4"
+            >
+              <add-order-product-info
+                :dialog="dialog"
+                :ref="`productEntry_${index}`"
+                ref="productRef"
+                @update="(data) => updateProductEntry(index, data)"
+                @remove="() => removeProductEntry(index)"
+                :showRemove="productEntries.length > 1"
+                :hasError="
+                  validationErrors.products || validationErrors.packages
+                "
+              />
             </div>
-            <v-btn class="btn-black-1 black  white--text" @click="addProductEntry" :loading="loading" large depressed><i
-                class="fas fa-save me-1"></i>Add Product</v-btn>
+            <v-btn
+              class="btn-black-1 black white--text"
+              @click="addProductEntry"
+              :loading="loading"
+              large
+              depressed
+              ><i class="fas fa-save me-1"></i>Add Product</v-btn
+            >
           </v-col>
           <v-col cols="12" sm="6">
-            <div v-if="validationErrors.driver" class="invalid-feedback d-block mb-2">
+            <div
+              v-if="validationErrors.driver"
+              class="invalid-feedback d-block mb-2"
+            >
               Please select a driver
             </div>
-            <driver-suggest :key="driverSuggestKey" :postalCode="client.postalCode" @update="afterSelectDriver" />
+            <driver-suggest
+              :key="driverSuggestKey"
+              @drivers="afterFetchDrivers"
+              :postalCode="client.postalCode"
+              @update="afterSelectDriver"
+            />
           </v-col>
         </v-row>
         <v-divider />

@@ -383,7 +383,6 @@ export default {
       this.status = payload.status;
       this.body.addStock = payload.addStock;
       this.body.lowStockAlert = payload.lowStockAlert / 1000;
-      this.body.soldStock = payload.soldStock;
       this.body.totalStock = payload.totalStock / 1000;
       this.totalStockAfterChange = payload.totalStock / 1000;
     },
@@ -412,7 +411,7 @@ export default {
           if (response.data.status) {
             this.dialog = false;
             this.$emit("update");
-            // location.reload();
+            location.reload();
           } else if (response.data.message) {
             this.$root.Notification.error(response.data.message);
           }
