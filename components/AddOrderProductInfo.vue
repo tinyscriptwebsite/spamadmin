@@ -48,11 +48,7 @@
           }"
         ></v-select>
         <!-- Add Custom Package Button -->
-        <v-btn
-          small
-          color="primary"
-          @click="openCustomPackageDialog"
-        >
+        <v-btn small color="primary" @click="openCustomPackageDialog">
           <v-icon left>mdi-plus</v-icon>
           Add Custom Package
         </v-btn>
@@ -73,8 +69,9 @@
         <v-card-text>
           <v-text-field
             v-model="customPackageName"
-            label="Package Name (e.g. $200)"
+            label="Package Amount"
             outlined
+            type="number"
             dense
           ></v-text-field>
           <v-text-field
@@ -247,7 +244,9 @@ export default {
         return;
       }
 
-      const newPackage = `${this.customPackageName} (${this.customPackageWeight}gm)`;
+      const newPackage = `${"$" + this.customPackageName} (${
+        this.customPackageWeight
+      }gm)`;
 
       this.customPackages.push(newPackage);
       this.customPackageName = "";

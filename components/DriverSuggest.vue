@@ -164,7 +164,6 @@ export default {
             this.showNearestTitle = !this.list[0]?.area.includes(
               this.postalCode
             );
-            console.log(this.showNearestTitle, this.list);
 
             this.selected = this.list[0]?._id || undefined;
           } else if (response.data.message) {
