@@ -8,7 +8,7 @@
       </div>
     </div>
     <div class="row gx-3">
-      <div class="col-3 mb-3">
+      <div class="col-4 mb-3">
         <div class="card rounded-4 p-3">
           <div class="card-header-1 row align-items-center">
             <div class="col-9">
@@ -22,7 +22,8 @@
                   openTimeline(
                     'Gross Profit',
                     state.totalGrossProfit.value,
-                    state.totalGrossProfit.timeline
+                    state.totalGrossProfit.timeline,
+                    'Total Gross Profit = Total Receivable - Total Expenses'
                   )
                 "
                 >View</a
@@ -45,7 +46,7 @@
           </div>
         </div>
       </div>
-      <div class="col-3 mb-3">
+      <div class="col-4 mb-3">
         <div class="card rounded-4 p-3 border-light-2">
           <div class="card-header-1 row align-items-center">
             <div class="col-9">
@@ -82,7 +83,7 @@
           </div>
         </div>
       </div>
-      <div class="col-3 mb-3">
+      <div class="col-4 mb-3">
         <div class="card rounded-4 p-3">
           <div class="card-header-1 row align-items-center">
             <div class="col-9">
@@ -119,335 +120,288 @@
           </div>
         </div>
       </div>
-      <!-- <div class="col-3 mb-3">
-        <div class="card rounded-4 p-3">
-          <div class="card-header-1 row align-items-center">
-            <div class="col-9">
-              <p class="card-header-text-1 text-dark mb-2">Net Profit</p>
-            </div>
-            <div class="col-3 text-end">
-              <a href="javascript:" class="text-link-1 text-black border-0 ao-analytics-opener opacity-75"
-                @click="openTimeline('Net Profit', state.totalNetProfit.value, state.totalNetProfit.timeline)">View</a>
-            </div>
+      <div class="col-4 mb-3">
+        <div class="card rounded-4 p-3" style="height: 100%">
+          <div class="d-flex justify-content-between align-items-center">
+            <p
+              class="card-header-text-1 text-black text-decoration-underline mb-2"
+            >
+              Inventory Cost
+            </p>
           </div>
-          <div class="card-body-1 row align-items-center">
-            <div class="col-6">
-              <p class="title-1">${{ state.totalNetProfit?.value || 0 }}</p>
-            </div>
-            <div class="col-6 text-end">
-              <p :class="`card-header-text-2 ${getGrowthColor(state?.totalNetProfit?.growth)}`">
-                {{ state?.totalNetProfit.growth }}%</p>
-            </div>
-          </div>
-        </div>
-      </div> -->
-      <div class="col-3 mb-3">
-        <div class="card rounded-4 p-3">
-          <div class="card-header-1 row align-items-center">
-            <div class="col-9">
-              <p class="card-header-text-1 text-dark mb-2">
-                Purchased Inventory Cost
-              </p>
-            </div>
-            <div class="col-3 text-end">
-              <a
-                href="javascript:"
-                class="text-link-1 text-black border-0 ao-analytics-opener opacity-75"
-                @click="
-                  openTimeline(
-                    'Added Product (Purchased Inventory Cost)',
-                    state.totalPICost.value,
-                    state.totalPICost.timeline
-                  )
-                "
-                >View</a
-              >
-            </div>
-          </div>
-          <div class="card-body-1 row align-items-center">
-            <div class="col-6">
-              <p class="title-1">${{ state?.totalPICost.value || 0 }}</p>
-            </div>
-            <div class="col-6 text-end">
-              <p
-                :class="`card-header-text-2 ${getGrowthColor(
-                  state.totalPICost.growth
-                )}`"
-              >
-                {{ state?.totalPICost?.growth }}%
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-      <!-- <div class="col-3 mb-3">
-        <div class="card rounded-4 p-3">
-          <div class="card-header-1 row align-items-center">
-            <div class="col-9">
-              <p class="card-header-text-1 text-dark mb-2">
-                Purchased Inventory Qty
-              </p>
-            </div>
-            <div class="col-3 text-end">
-              <a href="javascript:" class="text-link-1 text-black border-0 ao-analytics-opener opacity-75"
-                @click="openTimeline('Added Product (Purchased Inventory Quantity)', state.totalPIQuantity.value, state.totalPIQuantity.timeline)">View</a>
-            </div>
-          </div>
-          <div class="card-body-1 row align-items-center">
-            <div class="col-6">
-              <p class="title-1">{{ state?.totalPIQuantity?.value || 0 }}</p>
-            </div>
-            <div class="col-6 text-end">
-              <p :class="`card-header-text-2 ${getGrowthColor(state?.totalPIQuantity?.growth)}`">
-                {{ state?.totalPIQuantity?.growth }}%</p>
-            </div>
-          </div>
-        </div>
-      </div> -->
-      <div class="col-3 mb-3">
-        <div class="card rounded-4 p-3">
-          <div class="card-header-1 row align-items-center">
-            <div class="col-9">
-              <p class="card-header-text-1 text-dark mb-2">
-                Inventory Sold Amount
-              </p>
-            </div>
-            <div class="col-3 text-end">
-              <a
-                href="javascript:"
-                class="text-link-1 text-black border-0 ao-analytics-opener opacity-75"
-                @click="
-                  openTimeline(
-                    'Sold Amount',
-                    state.totalInvSoldAmount.value,
-                    state.totalInvSoldAmount.timeline
-                  )
-                "
-                >View</a
-              >
-            </div>
-          </div>
-          <div class="card-body-1 row align-items-center">
-            <div class="col-6">
-              <p class="title-1">
-                ${{ state?.totalInvSoldAmount?.value || 0 }}
-              </p>
-            </div>
-            <div class="col-6 text-end">
-              <p
-                :class="`card-header-text-2 ${getGrowthColor(
-                  state?.totalInvSoldAmount?.growth
-                )}`"
-              >
-                {{ state?.totalInvSoldAmount?.growth || 0 }}%
-              </p>
-            </div>
-          </div>
+          <table
+            class="table table-borderless text-center mb-0"
+            style="table-layout: fixed; width: 100%; border-collapse: collapse"
+          >
+            <tbody>
+              <!-- Purchased Cost Row -->
+              <tr>
+                <td class="card-header-text-1 text-black text-start">
+                  Purchase
+                </td>
+                <td>
+                  <p class="text-decoration-none fw-bold text-black">
+                    ${{ state.totalPICost?.value || 0 }}
+                  </p>
+                </td>
+                <td>
+                  <a
+                    href="javascript:"
+                    class="text-link-1 text-black opacity-75"
+                    @click="
+                      openTimeline(
+                        'Total Purchased Inventory Cost',
+                        state.totalPICost.value,
+                        state.totalPICost.timeline
+                      )
+                    "
+                    >View</a
+                  >
+                </td>
+                <td>
+                  <span
+                    :class="`card-header-text-5 ${getGrowthColor(
+                      state.totalPICost?.growth
+                    )}`"
+                  >
+                    {{ state.totalPICost?.growth }}%
+                  </span>
+                </td>
+              </tr>
+              <tr>
+                <td class="card-header-text-1 text-black text-start">Sold</td>
+                <td>
+                  <p class="text-decoration-none fw-bold text-black">
+                    ${{ state.totalInvSoldAmount?.value || 0 }}
+                  </p>
+                </td>
+                <td>
+                  <a
+                    href="javascript:"
+                    class="text-link-1 text-black opacity-75"
+                    @click="
+                      openTimeline(
+                        'Total Sold Inventory Cost',
+                        state.totalInvSoldAmount.value,
+                        state.totalInvSoldAmount.timeline
+                      )
+                    "
+                    >View</a
+                  >
+                </td>
+                <td>
+                  <span
+                    :class="`card-header-text-5 ${getGrowthColor(
+                      state.totalInvSoldAmount?.growth
+                    )}`"
+                  >
+                    {{ state.totalInvSoldAmount?.growth }}%
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
-      <!-- <div class="col-3 mb-3">
-        <div class="card rounded-4 p-3">
-          <div class="card-header-1 row align-items-center">
-            <div class="col-9">
-              <p class="card-header-text-1 text-dark mb-2">
-                Inventory Sold Quantity
-              </p>
-            </div>
-            <div class="col-3 text-end">
-              <a href="javascript:" class="text-link-1 text-black border-0 ao-analytics-opener opacity-75"
-                @click="openTimeline('Sold Quantity', state.totalInvSoldQuantity.value, state.totalInvSoldQuantity.timeline)">View</a>
-            </div>
+      <div class="col-4 mb-3">
+        <div class="card rounded-4 p-3" style="height: 100%">
+          <div class="d-flex justify-content-between align-items-center">
+            <p
+              class="card-header-text-1 text-black text-decoration-underline mb-2"
+            >
+              Collection
+            </p>
           </div>
-          <div class="card-body-1 row align-items-center">
-            <div class="col-6">
-              <p class="title-1">{{ state?.totalInvSoldQuantity?.value || 0 }}</p>
-            </div>
-            <div class="col-6 text-end">
-              <p :class="`card-header-text-2 ${getGrowthColor(state?.totalInvSoldQuantity?.growth)}`">
-                {{ state?.totalInvSoldQuantity?.growth || 0 }}%</p>
-            </div>
-          </div>
-        </div>
-      </div> -->
-      <div class="col-3 mb-3">
-        <div class="card rounded-4 p-3">
-          <div class="card-header-1 row align-items-center">
-            <div class="col-9">
-              <p class="card-header-text-1 text-dark mb-2">
-                Total Paid Collection
-              </p>
-            </div>
-            <div class="col-3 text-end">
-              <a
-                href="javascript:"
-                class="text-link-1 text-black border-0 ao-analytics-opener opacity-75"
-                @click="
-                  openTimeline(
-                    'Total Collection',
-                    state.totalPaidCollection.value,
-                    state.totalPaidCollection.timeline
-                  )
-                "
-                >View</a
-              >
-            </div>
-          </div>
-          <div class="card-body-1 row align-items-center">
-            <div class="col-6">
-              <p class="title-1">
-                ${{ state?.totalPaidCollection?.value || 0 }}
-              </p>
-            </div>
-            <div class="col-6 text-end">
-              <p
-                :class="`card-header-text-2 ${getGrowthColor(
-                  state?.totalPaidCollection?.growth
-                )}`"
-              >
-                {{ state?.totalPaidCollection?.growth || 0 }}%
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="col-3 mb-3">
-        <div class="card rounded-4 p-3">
-          <div class="card-header-1 row align-items-center">
-            <div class="col-9">
-              <p class="card-header-text-1 text-dark mb-2">
-                Total Unpaid Collection
-              </p>
-            </div>
-            <div class="col-3 text-end">
-              <a
-                href="javascript:"
-                class="text-link-1 text-black border-0 ao-analytics-opener opacity-75"
-                @click="
-                  openTimeline(
-                    'Total Collection',
-                    state.totalCollection.value,
-                    state.totalCollection.timeline
-                  )
-                "
-                >View</a
-              >
-            </div>
-          </div>
-          <div class="card-body-1 row align-items-center">
-            <div class="col-6">
-              <p class="title-1">${{ state?.totalCollection?.value || 0 }}</p>
-            </div>
-            <div class="col-6 text-end">
-              <p
-                :class="`card-header-text-2 ${getGrowthColor(
-                  state?.totalCollection?.growth
-                )}`"
-              >
-                {{ state?.totalCollection?.growth || 0 }}%
-              </p>
-            </div>
-          </div>
+          <table
+            class="table table-borderless text-center mb-0"
+            style="table-layout: fixed; width: 100%; border-collapse: collapse"
+          >
+            <tbody>
+              <!-- Purchased Cost Row -->
+              <tr>
+                <td class="card-header-text-1 text-black text-start">Paid</td>
+                <td>
+                  <p class="text-decoration-none fw-bold text-black">
+                    ${{ state.totalPaidCollection?.value || 0 }}
+                  </p>
+                </td>
+                <td>
+                  <a
+                    href="javascript:"
+                    class="text-link-1 text-black opacity-75"
+                    @click="
+                      openTimeline(
+                        'Total Paid Collection',
+                        state.totalPaidCollection.value,
+                        state.totalPaidCollection.timeline
+                      )
+                    "
+                    >View</a
+                  >
+                </td>
+                <td>
+                  <span
+                    :class="`card-header-text-5 ${getGrowthColor(
+                      state.totalPaidCollection?.growth
+                    )}`"
+                  >
+                    {{ state.totalPaidCollection?.growth }}%
+                  </span>
+                </td>
+              </tr>
+              <tr>
+                <td class="card-header-text-1 text-black text-start">Unpaid</td>
+                <td>
+                  <p class="text-decoration-none fw-bold text-black">
+                    ${{ state.totalCollection?.value || 0 }}
+                  </p>
+                </td>
+
+                <td>
+                  <a
+                    href="javascript:"
+                    class="text-link-1 text-black opacity-75"
+                    @click="
+                      openTimeline(
+                        'Total Unpaid Collection',
+                        state.totalCollection.value,
+                        state.totalCollection.timeline
+                      )
+                    "
+                    >View</a
+                  >
+                </td>
+                <td>
+                  <span
+                    :class="`card-header-text-5 ${getGrowthColor(
+                      state.totalCollection?.growth
+                    )}`"
+                  >
+                    {{ state.totalCollection?.growth }}%
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
-      <div class="col-3 mb-3">
-        <div class="card rounded-4 p-3">
-          <div class="card-header-1 row align-items-center">
-            <div class="col-9">
-              <p class="card-header-text-1 text-dark mb-2">Driver Cost</p>
-            </div>
-            <div class="col-3 text-end">
-              <a
-                href="javascript:"
-                class="text-link-1 text-black border-0 ao-analytics-opener ao-analytics-opener opacity-75"
-                @click="
-                  openTimeline(
-                    'Driver Cost',
-                    state.totalDriverCost.value,
-                    state.totalDriverCost.timeline
-                  )
-                "
-                >View</a
-              >
-            </div>
+      <div class="col-4 mb-3">
+        <div class="card rounded-4 p-3" style="height: 100%">
+          <div class="d-flex justify-content-between align-items-center">
+            <p
+              class="card-header-text-1 text-black text-decoration-underline mb-2"
+            >
+              Other Cost
+            </p>
           </div>
-          <div class="card-body-1 row align-items-center">
-            <div class="col-6">
-              <p class="title-1">${{ state?.totalDriverCost?.value || 0 }}</p>
-            </div>
-            <div class="col-6 text-end">
-              <p
-                :class="`card-header-text-2 ${getGrowthColor(
-                  state?.totalDriverCost?.growth
-                )}`"
-              >
-                {{ state?.totalDriverCost?.growth || 0 }}%
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="col-3 mb-3">
-        <div class="card rounded-4 p-3">
-          <div class="card-header-1 row align-items-center">
-            <div class="col-9">
-              <p class="card-header-text-1 text-dark mb-2">Dispatcher Cost</p>
-            </div>
-            <div class="col-3 text-end">
-              <a
-                href="javascript:"
-                class="text-link-1 text-black opacity-75 border-0 ao-analytics-opener opacity-75 ao-analytics-opener opacity-75 fw-bold"
-                data-id="#dc2-timeline"
-                >View</a
-              >
-            </div>
-          </div>
-          <div class="card-body-1 row align-items-center">
-            <div class="col-6">
-              <p class="title-1">$50.2K</p>
-            </div>
-            <div class="col-6 text-end">
-              <p :class="`card-header-text-2`">+22%</p>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="col-3 mb-3">
-        <div class="card rounded-4 p-3">
-          <div class="card-header-1 row align-items-center">
-            <div class="col-9">
-              <p class="card-header-text-1 text-dark mb-2">Subscription Cost</p>
-            </div>
-            <div class="col-3 text-end">
-              <a
-                href="javascript:"
-                class="text-link-1 text-black opacity-75 border-0 ao-analytics-opener opacity-75"
-                @click="
-                  openTimeline(
-                    'Subscription Cost',
-                    state.totalSubscriptionCost.value,
-                    state.totalSubscriptionCost.timeline
-                  )
-                "
-                >View</a
-              >
-            </div>
-          </div>
-          <div class="card-body-1 row align-items-center">
-            <div class="col-6">
-              <p class="title-1">
-                ${{ state?.totalSubscriptionCost?.value || 0 }}
-              </p>
-            </div>
-            <div class="col-6 text-end">
-              <p
-                :class="`card-header-text-2 ${getGrowthColor(
-                  state.totalSubscriptionCost.growth
-                )}`"
-              >
-                {{ state?.totalSubscriptionCost?.growth || 0 }}%
-              </p>
-            </div>
-          </div>
+          <table
+            class="table table-borderless text-center mb-0"
+            style="table-layout: fixed; width: 100%; border-collapse: collapse"
+          >
+            <tbody>
+              <!-- Purchased Cost Row -->
+              <tr>
+                <td class="card-header-text-1 text-black text-start">Driver</td>
+                <td>
+                  <p class="text-decoration-none fw-bold text-black">
+                    ${{ state.totalDriverCost?.value || 0 }}
+                  </p>
+                </td>
+
+                <td>
+                  <a
+                    href="javascript:"
+                    class="text-link-1 text-black opacity-75"
+                    @click="
+                      openTimeline(
+                        'Total Driver Cost',
+                        state.totalDriverCost.value,
+                        state.totalDriverCost.timeline
+                      )
+                    "
+                    >View</a
+                  >
+                </td>
+                <td>
+                  <span
+                    :class="`card-header-text-5 ${getGrowthColor(
+                      state.totalDriverCost?.growth
+                    )}`"
+                  >
+                    {{ state.totalDriverCost?.growth }}%
+                  </span>
+                </td>
+              </tr>
+              <tr>
+                <td class="card-header-text-1 text-black text-start">
+                  Dispatcher
+                </td>
+                <td>
+                  <p class="text-decoration-none fw-bold text-black">
+                    ${{ state.totalDispatcher?.value || 0 }}
+                  </p>
+                </td>
+                <td>
+                  <a
+                    href="javascript:"
+                    class="text-link-1 text-black opacity-75"
+                    @click="
+                      openTimeline(
+                        'Total Dispatcher Cost',
+                        state.totalDispatcher.value,
+                        state.totalDispatcher.timeline
+                      )
+                    "
+                    >View</a
+                  >
+                </td>
+                <td>
+                  <span
+                    :class="`card-header-text-5 ${getGrowthColor(
+                      state.totalDispatcher?.growth || 0
+                    )}`"
+                  >
+                    {{ state.totalDispatcher?.growth || 0 }}%
+                  </span>
+                </td>
+              </tr>
+              <tr>
+                <td class="card-header-text-1 text-black text-start">
+                  Subscription
+                </td>
+
+                <td>
+                  <p class="text-decoration-none fw-bold text-black">
+                    ${{ state.totalSubscriptionCost?.value || 0 }}
+                  </p>
+                </td>
+                <td>
+                  <a
+                    href="javascript:"
+                    class="text-link-1 text-black opacity-75"
+                    @click="
+                      openTimeline(
+                        'Total Subscription',
+                        state.totalSubscriptionCost.value,
+                        state.totalSubscriptionCost.timeline
+                      )
+                    "
+                    >View</a
+                  >
+                </td>
+
+                <td>
+                  <span
+                    :class="`card-header-text-5 ${getGrowthColor(
+                      state.totalSubscriptionCost?.growth
+                    )}`"
+                  >
+                    {{ state.totalSubscriptionCost?.growth }}%
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
       <div class="col-12">
@@ -461,6 +415,7 @@
       :title="timelineTitle"
       :state="timelineState"
       :items="timelineItems"
+      :extra="timelineExtra"
     />
   </div>
 </template>
@@ -475,7 +430,6 @@ import {
   formatWeight,
   groupArrayByDate,
   growthColor,
-  productName,
   subscriptionCostList,
   sumByKey,
 } from "~/utils/utils";
@@ -488,11 +442,13 @@ export default {
     const timelineTitle = ref("");
     const timelineState = ref("");
     const timelineItems = ref([]);
+    const timelineExtra = ref("");
 
-    function openTimeline(title, stateValue, items) {
+    function openTimeline(title, stateValue, items, extra = "") {
       timelineTitle.value = title;
       timelineState.value = `$${stateValue}`;
       timelineItems.value = items;
+      timelineExtra.value = extra;
 
       if (timelineRef.value?.openDrawer) {
         timelineRef.value.openDrawer();
@@ -505,6 +461,7 @@ export default {
       timelineTitle,
       timelineState,
       timelineItems,
+      timelineExtra,
       openTimeline,
     };
   },
@@ -823,6 +780,11 @@ export default {
             (order) => order.receivedAmount > 0
           )
         );
+        const dateWiseGrossProfit = groupArrayByDate([
+          ...deliveredOrderWithoutCollectionOrders,
+          ...Payments,
+          ...Inventory,
+        ]);
 
         const totalUnpaidCollection = sumByKey(
           "unpaidCollection",
@@ -907,8 +869,8 @@ export default {
 
         // Revenue / Profit
         const totalRevenue = totalReceivedAmount;
-        const grossProfit = totalRevenue;
         const totalExpenses = totalInventoryCost + totalPaymentCost;
+        const grossProfit = totalRevenue - totalExpenses;
         // const netProfit = grossProfit - totalExpenses;
 
         const prevRevenue = prevReceivedAmount;
@@ -1097,24 +1059,7 @@ export default {
           totalGrossProfit: {
             value: grossProfit,
             growth: grossProfitGrowth,
-            timeline: dateWiseReceivedAmountOrders.map((dateWiseOrder) => {
-              return {
-                first: dateWiseOrder.date,
-                second: `$${dateWiseOrder.orders.reduce(
-                  (sum, order) => sum + (order.receivedAmount || 0),
-                  0
-                )}`,
-                details: dateWiseOrder.orders.map((order) => {
-                  return {
-                    first: ` ${productName(order.product)} - at ${formatTime(
-                      order.createdAt,
-                      "hh:mma"
-                    )} by ${order.creator.fullName} `,
-                    second: `$${order.receivedAmount || 0}`,
-                  };
-                }),
-              };
-            }),
+            timeline: [],
           },
           // totalNetProfit: {
           //   value: netProfit,

@@ -325,6 +325,11 @@ body {
   line-height: 22px;
   color: #969696;
 }
+.card-header-text-5 {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 22px;
+}
 .card-header-text-2 {
   font-size: 14px;
   font-weight: 700;

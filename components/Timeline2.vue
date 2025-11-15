@@ -8,6 +8,11 @@
             ><i class="fas fa-times"></i
           ></a>
         </div>
+
+        <p v-if="extra" class="text-center mt-8 fw-semibold mb-2">
+          {{ extra }}
+        </p>
+
         <div class="accordion cust-acc-1">
           <div
             v-for="(item, index) in items"
@@ -85,6 +90,7 @@ import { ref } from "vue";
 const props = defineProps({
   title: String,
   items: Array,
+  extra: String,
 });
 
 const drawer = ref(false);
