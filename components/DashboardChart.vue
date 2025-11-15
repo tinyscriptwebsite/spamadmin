@@ -26,7 +26,7 @@
                 />
               </div>
               <apexchart
-                id="lo"
+                id="large-chart"
                 v-if="!loadingLargeOptions"
                 :options="largeOptions"
                 :series="largeSeries"
@@ -55,7 +55,12 @@
         </div>
         <div class="col-12">
           <div class="custom-chart-holder1">
-            <apexchart id="lo" :options="options" :series="series"></apexchart>
+            <apexchart 
+              :key="`small-chart-${total || 0}`"
+              id="small-chart" 
+              :options="options" 
+              :series="series"
+            ></apexchart>
           </div>
         </div>
       </div>
@@ -149,6 +154,9 @@ export default {
               color: "#000000",
             },
           },
+          tooltip: {
+            enabled: false,
+          },
         },
         yaxis: {
           title: {
@@ -203,6 +211,9 @@ export default {
           labels: { show: false },
           axisBorder: { show: false },
           axisTicks: { show: false },
+          tooltip: {
+            enabled: false,
+          },
         },
         yaxis: {
           min: 0,
