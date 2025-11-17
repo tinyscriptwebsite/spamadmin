@@ -848,10 +848,6 @@ export default {
           "amount",
           previousPeriodPayments.filter((p) => p.tag === "DRIVER")
         );
-        const prevSubscriptionCost = sumByKey(
-          "amount",
-          previousPeriodPayments.filter((p) => p.tag !== "DRIVER")
-        );
 
         const purchasedCostValuePre = sumByKey(
           "stockCost",
@@ -869,7 +865,8 @@ export default {
 
         // Revenue / Profit
         const totalRevenue = totalReceivedAmount;
-        const totalExpenses = totalInventoryCost + totalPaymentCost;
+        const totalExpenses =
+          totalInventoryCost + totalPaymentCost + subscriptionCostValue;
         const grossProfit = totalRevenue - totalExpenses;
         // const netProfit = grossProfit - totalExpenses;
 
@@ -878,7 +875,12 @@ export default {
         const prevTotalExpenses = prevInventoryCost + prevPaymentCost;
         // const prevNetProfit = prevGrossProfit - prevTotalExpenses;
 
-        const dateWiseExpenses = groupArrayByDate([...Payments, ...Inventory]);
+        const dateWiseExpenses = groupArrayByDate([
+          ...Payments,
+          ...Inventory,
+          ...subscriptionCostList,
+        ]);
+
         const updatedPayments = Payments.map((item) => ({
           ...item,
           stockCost: item.amount, // Rename 'amount' to 'addStock'
