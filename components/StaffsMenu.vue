@@ -36,7 +36,10 @@
         class="sidebar-sublink"
         >Drivers</nuxt-link
       >
-      <nuxt-link to="/staffs/dispatchers" class="sidebar-sublink"
+      <nuxt-link
+        v-if="$auth.user.data.role === 'ADMIN'"
+        to="/staffs/dispatchers"
+        class="sidebar-sublink"
         >Dispatchers</nuxt-link
       >
     </div>
