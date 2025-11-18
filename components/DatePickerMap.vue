@@ -1,7 +1,8 @@
 <template>
   <v-select
-    v-model="date"
+    v-model.lazy="date"
     background-color="white"
+    @change="onDateChange"
     dense
     :items="items"
     hide-details
@@ -117,34 +118,28 @@ export default {
     };
   },
   created() {
-    // safely set default item
+    // Set default item
     const defaultItem =
       this.items[this.defaultItem]?.item || this.items[0].item;
-    this.date = defaultItem;
-    this.active = defaultItem.title;
-
-    // emit default selection
-    this.$emit("update", {
-      start: defaultItem.value.start,
-      end: defaultItem.value.end,
-      showDriver: defaultItem.showDriver,
-    });
-  },
-  watch: {
-    date(newVal) {
-      let ind;
-      this.items.map((p, index) => {
-        if (p.item.title === newVal.title) ind = index;
-      });
-      this.active = newVal.title;
-      this.$emit("update", {
-        start: newVal.value.start,
-        end: newVal.value.end,
-        showDriver: newVal.showDriver,
-      });
-    },
+    this.setDateSelection(defaultItem);
   },
   methods: {
+    onDateChange(newVal) {
+      if (newVal) {
+        this.setDateSelection(newVal);
+      }
+    },
+
+    setDateSelection(selectedItem) {
+      this.date = selectedItem;
+      this.active = selectedItem.title;
+
+      this.$emit("update", {
+        start: selectedItem.value.start,
+        end: selectedItem.value.end,
+        showDriver: selectedItem.showDriver,
+      });
+    },
     saveAndSubmit() {
       this.$refs.dialog.save(this.customRange);
       let start = moment(this.customRange[0]).startOf("day").toISOString();

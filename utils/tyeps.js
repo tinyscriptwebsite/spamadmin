@@ -24,6 +24,12 @@ export const EOrderStatus = {
   CANCELLED_BY_SYSTEM: "CANCELLED_BY_SYSTEM",
 };
 
+export const ERole = {
+  ADMIN: "ADMIN",
+  DRIVER: "DRIVER",
+  DISPATCHER: "DISPATCHER",
+};
+
 export const countriesList = [
   { code: "AF", name: "Afghanistan" },
   { code: "AL", name: "Albania" },

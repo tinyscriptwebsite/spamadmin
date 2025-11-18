@@ -393,10 +393,16 @@
                 <td>
                   <span
                     :class="`card-header-text-5 ${getGrowthColor(
-                      state.totalSubscriptionCost?.growth
+                      $auth?.user?.data?.role === ERole.DISPATCHER
+                        ? 0
+                        : state.totalSubscriptionCost?.growth
                     )}`"
                   >
-                    {{ state.totalSubscriptionCost?.growth }}%
+                    {{
+                      $auth?.user?.data?.role === ERole.DISPATCHER
+                        ? 0
+                        : state.totalSubscriptionCost?.growth
+                    }}%
                   </span>
                 </td>
               </tr>
@@ -423,6 +429,7 @@
 <script>
 import moment from "moment";
 import { ref } from "vue";
+import { ERole } from "~/utils/tyeps";
 import {
   calculateGrowth,
   filterByRange,
@@ -468,6 +475,7 @@ export default {
   layout: "dashboard",
   data() {
     return {
+      ERole,
       state: {
         totalReceivable: {
           value: 0,
@@ -820,8 +828,12 @@ export default {
           "orderQuantity",
           deliveredOrderWithoutCollectionOrders
         );
-        const subscriptionCostValue = sumByKey("amount", subscriptionCostList);
-
+        const subscriptionList =
+          this.$auth.user.data.role === ERole.DISPATCHER
+            ? []
+            : subscriptionCostList;
+        const subscriptionCostValue = sumByKey("amount", subscriptionList);
+        console.log(subscriptionCostValue);
         // PREVIOUS PERIOD
         const prevDeliveredOrderWithoutCollectionOrders =
           previousPeriodOrders.filter((order) =>
@@ -878,7 +890,7 @@ export default {
         const dateWiseExpenses = groupArrayByDate([
           ...Payments,
           ...Inventory,
-          ...subscriptionCostList,
+          ...subscriptionList,
         ]);
 
         const updatedPayments = Payments.map((item) => ({
@@ -891,7 +903,7 @@ export default {
           ...Inventory,
         ]);
         const dateWisedriver = groupArrayByDate(DriverCost);
-        const dateWiseSubscription = groupArrayByDate(subscriptionCostList);
+        const dateWiseSubscription = groupArrayByDate(subscriptionList);
 
         const dateWisePurchased = groupArrayByDate(Inventory);
         const dateWiseSold = groupArrayByDate(

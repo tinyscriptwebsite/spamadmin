@@ -123,7 +123,7 @@ export const calculateGrowth = (current, previous) => {
   if (!previous) return "0";
 
   const change = ((current - previous) / Math.abs(previous)) * 100;
-  const sign = change >= 0 ? "+" : ""; // Add "+" for positive growth
+  const sign = change > 0 ? "+" : ""; // Add "+" for positive growth
   return `${sign}${change.toFixed(0)}`;
 };
 
