@@ -116,7 +116,7 @@
             </div>
           </div>
         </div>
-        <!-- <div class="col-md-6">
+        <div class="col-md-6">
           <div class="form-group mb-3">
             <label class="fw-medium opacity-50 mb-1" for="salary">Salary</label>
             <input
@@ -136,7 +136,7 @@
               {{ validationErrors.salary }}
             </div>
           </div>
-        </div> -->
+        </div>
         <div class="col-md-6">
           <div class="form-group mb-3">
             <label class="fw-medium opacity-50 mb-1" for="address"
@@ -763,7 +763,7 @@ import _ from "lodash";
 export default {
   layout: "dashboard",
   beforeCreate() {
-    this.$store.commit("page/updateTitle", "Drivers / Add Driver");
+    this.$store.commit("page/updateTitle", "Staff / Dispatcher");
   },
   data() {
     return {
@@ -829,6 +829,7 @@ export default {
         province: "",
         country: "",
         postalCode: "",
+        salary: 0,
         phone: "",
         email: "",
         workingArea: [""],
@@ -1180,6 +1181,7 @@ export default {
         "postalCode",
         "country",
         "province",
+        "salary",
         "userName",
         "password",
       ];
@@ -1217,17 +1219,17 @@ export default {
       }
 
       // Validate salary
-      // if (
-      //   this.body.salary &&
-      //   (isNaN(this.body.salary) || this.body.salary < 0)
-      // ) {
-      //   this.$set(
-      //     this.validationErrors,
-      //     "salary",
-      //     "Salary must be a positive number"
-      //   );
-      //   isValid = false;
-      // }
+      if (
+        this.body.salary &&
+        (isNaN(this.body.salary) || this.body.salary < 0)
+      ) {
+        this.$set(
+          this.validationErrors,
+          "salary",
+          "Salary must be a positive number"
+        );
+        isValid = false;
+      }
 
       // Validate working area - at least one working area must be defined
       const hasValidWorkingArea = this.body.workingArea.some(
@@ -1333,6 +1335,7 @@ export default {
         postalCode: "Postal Code",
         country: "Country",
         province: "Province",
+        salary: "Salary",
         userName: "Username",
         password: "Password",
         workingArea: "Working Area",

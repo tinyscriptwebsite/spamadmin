@@ -1098,7 +1098,7 @@ const firstDateOfMonth = new Date(
 
 export const subscriptionCostList = [
   {
-    amount: 100,
+    amount: 300,
     creator: {
       fullName: "admin@gmail.com",
       role: "ADMIN",
@@ -1106,7 +1106,19 @@ export const subscriptionCostList = [
     deleted: false,
     description: "Payment",
     updatedAt: firstDateOfMonth,
-    tag: "FIREBASE",
+    tag: "Firebase Database and Authentication Usage",
+    createdAt: firstDateOfMonth,
+  },
+  {
+    amount: 576,
+    creator: {
+      fullName: "admin@gmail.com",
+      role: "ADMIN",
+    },
+    deleted: false,
+    description: "Payment",
+    updatedAt: firstDateOfMonth,
+    tag: "Mapbox Routing, Navigation, and Geolocation Usage",
     createdAt: firstDateOfMonth,
   },
   {
@@ -1118,79 +1130,7 @@ export const subscriptionCostList = [
     deleted: false,
     description: "Payment",
     updatedAt: firstDateOfMonth,
-    tag: "MAPBOX API",
-    createdAt: firstDateOfMonth,
-  },
-  {
-    amount: 100,
-    creator: {
-      fullName: "admin@gmail.com",
-      role: "ADMIN",
-    },
-    deleted: false,
-    description: "Payment",
-    updatedAt: firstDateOfMonth,
-    tag: "CLOUD FLARE",
-    createdAt: firstDateOfMonth,
-  },
-  {
-    amount: 100,
-    creator: {
-      fullName: "admin@gmail.com",
-      role: "ADMIN",
-    },
-    deleted: false,
-    description: "Payment",
-    updatedAt: firstDateOfMonth,
-    tag: "SERVER",
-    createdAt: firstDateOfMonth,
-  },
-  {
-    amount: 1200,
-    creator: {
-      fullName: "admin@gmail.com",
-      role: "ADMIN",
-    },
-    deleted: false,
-    description: "Payment",
-    updatedAt: firstDateOfMonth,
-    tag: "Platform Maintenance & Monitoring",
-    createdAt: firstDateOfMonth,
-  },
-  {
-    amount: 600,
-    creator: {
-      fullName: "admin@gmail.com",
-      role: "ADMIN",
-    },
-    deleted: false,
-    description: "Payment",
-    updatedAt: firstDateOfMonth,
-    tag: "Mobile App Monitoring & Optimization",
-    createdAt: firstDateOfMonth,
-  },
-  {
-    amount: 800,
-    creator: {
-      fullName: "admin@gmail.com",
-      role: "ADMIN",
-    },
-    deleted: false,
-    description: "Payment",
-    updatedAt: firstDateOfMonth,
-    tag: "Operational Supervison & Admin Management",
-    createdAt: firstDateOfMonth,
-  },
-  {
-    amount: 600,
-    creator: {
-      fullName: "admin@gmail.com",
-      role: "ADMIN",
-    },
-    deleted: false,
-    description: "Payment",
-    updatedAt: firstDateOfMonth,
-    tag: "Version Upgrades & UI Enhancements",
+    tag: "Cloudflare CDN, Firewall, and Edge Security",
     createdAt: firstDateOfMonth,
   },
   {
@@ -1202,7 +1142,67 @@ export const subscriptionCostList = [
     deleted: false,
     description: "Payment",
     updatedAt: firstDateOfMonth,
-    tag: "Security & Backup Management",
+    tag: "Dedicated Production Server and Infrastructure Management",
+    createdAt: firstDateOfMonth,
+  },
+  {
+    amount: 1200,
+    creator: {
+      fullName: "admin@gmail.com",
+      role: "ADMIN",
+    },
+    deleted: false,
+    description: "Payment",
+    updatedAt: firstDateOfMonth,
+    tag: "Platform Maintenance, Monitoring, and System Health Ops",
+    createdAt: firstDateOfMonth,
+  },
+  {
+    amount: 600,
+    creator: {
+      fullName: "admin@gmail.com",
+      role: "ADMIN",
+    },
+    deleted: false,
+    description: "Payment",
+    updatedAt: firstDateOfMonth,
+    tag: "Mobile App Performance Monitoring and Optimization",
+    createdAt: firstDateOfMonth,
+  },
+  {
+    amount: 800,
+    creator: {
+      fullName: "admin@gmail.com",
+      role: "ADMIN",
+    },
+    deleted: false,
+    description: "Payment",
+    updatedAt: firstDateOfMonth,
+    tag: "Operations Oversight and Administrative Management",
+    createdAt: firstDateOfMonth,
+  },
+  {
+    amount: 600,
+    creator: {
+      fullName: "admin@gmail.com",
+      role: "ADMIN",
+    },
+    deleted: false,
+    description: "Payment",
+    updatedAt: firstDateOfMonth,
+    tag: "Version Control, Feature Updates, and UI Enhancements",
+    createdAt: firstDateOfMonth,
+  },
+  {
+    amount: 400,
+    creator: {
+      fullName: "admin@gmail.com",
+      role: "ADMIN",
+    },
+    deleted: false,
+    description: "Payment",
+    updatedAt: firstDateOfMonth,
+    tag: "Security Hardening, Data Protection, and Backup Management",
     createdAt: firstDateOfMonth,
   },
   {
@@ -1214,7 +1214,7 @@ export const subscriptionCostList = [
     deleted: false,
     description: "Payment",
     updatedAt: firstDateOfMonth,
-    tag: "Priority Support (Business Hours)",
+    tag: "Priority Technical Support and Incident Response",
     createdAt: firstDateOfMonth,
   },
 ];

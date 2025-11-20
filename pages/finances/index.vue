@@ -833,7 +833,6 @@ export default {
             ? []
             : subscriptionCostList;
         const subscriptionCostValue = sumByKey("amount", subscriptionList);
-        console.log(subscriptionCostValue);
         // PREVIOUS PERIOD
         const prevDeliveredOrderWithoutCollectionOrders =
           previousPeriodOrders.filter((order) =>
