@@ -728,7 +728,7 @@ export default {
         }
       }
     },
-
+    afterFetchDrivers() {},
     afterUpdateT(e) {
       this.client.city = e.city;
       this.client.postalCode = e.postalCode;

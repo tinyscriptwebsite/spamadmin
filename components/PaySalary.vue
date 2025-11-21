@@ -87,6 +87,10 @@ export default {
       type: String,
       default: "",
     },
+    tag: {
+      type: String,
+      default: "DRIVER",
+    },
   },
   data() {
     return {

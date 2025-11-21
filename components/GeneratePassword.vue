@@ -1,6 +1,6 @@
 <template>
   <div>
-    <a class="text-link-2 text-black me-4 d-table" @click="drawer = true"
+    <a class="text-link-2 text-black me-4" @click="drawer = true"
       ><i class="fas fa-key me-1"></i> Generate Password</a
     >
     <v-navigation-drawer v-model="drawer" fixed right width="400" app>

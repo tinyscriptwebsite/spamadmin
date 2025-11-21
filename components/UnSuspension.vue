@@ -1,7 +1,5 @@
 <template>
   <v-btn
-    v-bind="attrs"
-    v-on="on"
     color="black"
     class="white--text rounded-lg py-5"
     depressed

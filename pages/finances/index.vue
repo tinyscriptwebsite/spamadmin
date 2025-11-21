@@ -531,6 +531,11 @@ export default {
           growth: "",
           timeline: [],
         },
+        totalDispatcher: {
+          value: 0,
+          growth: "",
+          timeline: [],
+        },
         totalSubscriptionCost: {
           value: 0,
           growth: "",
@@ -814,10 +819,14 @@ export default {
         );
 
         const DriverCost = this.paymentsList.filter((p) => p.tag === "DRIVER");
+        const dispatcherCost = this.paymentsList.filter(
+          (p) => p.tag === "DISPATCHER"
+        );
 
         const totalInventoryCost = sumByKey("stockCost", Inventory);
         const totalPaymentCost = sumByKey("amount", Payments);
         const totalDriverCost = sumByKey("amount", DriverCost);
+        const totalDispatcherCost = sumByKey("amount", dispatcherCost);
         const purchasedCostValue = sumByKey("stockCost", Inventory);
         const purchasedQuantityValue = sumByKey("addStock", Inventory);
         const soldCostValue = sumByKey(
@@ -858,6 +867,10 @@ export default {
         const prevDriverCost = sumByKey(
           "amount",
           previousPeriodPayments.filter((p) => p.tag === "DRIVER")
+        );
+        const prevDispatcherCost = sumByKey(
+          "amount",
+          previousPeriodPayments.filter((p) => p.tag === "DISPATCHER")
         );
 
         const purchasedCostValuePre = sumByKey(
@@ -902,6 +915,7 @@ export default {
           ...Inventory,
         ]);
         const dateWisedriver = groupArrayByDate(DriverCost);
+        const dateWiseDispatcher = groupArrayByDate(dispatcherCost);
         const dateWiseSubscription = groupArrayByDate(subscriptionList);
 
         const dateWisePurchased = groupArrayByDate(Inventory);
@@ -946,6 +960,11 @@ export default {
           totalDriverCost,
           prevDriverCost
         );
+        const dispatcherCostGrowth = calculateGrowth(
+          totalDispatcherCost,
+          prevDispatcherCost
+        );
+        console.log(dispatcherCostGrowth);
         const subscriptionCostGrowth = calculateGrowth(
           subscriptionCostValue,
           4300
@@ -1225,6 +1244,25 @@ export default {
             value: totalDriverCost,
             growth: driverCostGrowth,
             timeline: dateWisedriver.map((dateWiseOrder) => {
+              return {
+                first: dateWiseOrder.date,
+                second: `$${dateWiseOrder.orders.reduce(
+                  (total, order) => total + (order?.amount || 0),
+                  0
+                )} `,
+                details: dateWiseOrder.orders.map((order) => ({
+                  first: `${order?.customer?.fullName} - Paid by ${
+                    order.creator?.role || "N/A"
+                  } at ${formatTime(order.createdAt, "hh:mma")} `,
+                  second: `$${order.amount} `,
+                })),
+              };
+            }),
+          },
+          totalDispatcher: {
+            value: totalDispatcherCost,
+            growth: dispatcherCostGrowth,
+            timeline: dateWiseDispatcher.map((dateWiseOrder) => {
               return {
                 first: dateWiseOrder.date,
                 second: `$${dateWiseOrder.orders.reduce(

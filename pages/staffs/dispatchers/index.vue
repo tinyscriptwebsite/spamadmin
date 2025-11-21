@@ -334,6 +334,12 @@
             <template #[`item.drivers`]="{ item }">
               <dispatcher-drivers :despatcherId="item._id" />
             </template>
+            <template #[`item.paidSalary`]="{ item }">
+              {{ getTotalPaidSalary(item) }}
+            </template>
+            <template #[`item.totalOrders`]="{ item }">
+              {{ getTotalOrders(item) }}
+            </template>
             <template #[`item.lastActivity`]="{ item }">
               <!-- <div>
               {{
@@ -550,16 +556,6 @@ export default {
           cellClass: ["text-no-wrap"],
         },
         {
-          text: "Total Hours",
-          value: "totalHours",
-          align: "center",
-          sortable: true,
-          class: "text-no-wrap subtitle-1 ",
-          groupable: true,
-          filterable: true,
-          cellClass: ["text-no-wrap"],
-        },
-        {
           text: "Salary",
           value: "salary",
           align: "center",
@@ -569,7 +565,6 @@ export default {
           filterable: true,
           cellClass: ["text-no-wrap"],
         },
-
         {
           text: "Paid Salary",
           value: "paidSalary",
@@ -580,7 +575,6 @@ export default {
           filterable: true,
           cellClass: ["text-no-wrap"],
         },
-
         {
           text: "Orders",
           value: "totalOrders",
@@ -627,6 +621,21 @@ export default {
     },
   },
   methods: {
+    getTotalPaidSalary(customer) {
+      console.log(customer, this.paymentList);
+      return (
+        this.paymentList
+          .filter((payment) => payment.customer._id === customer._id)
+          .reduce((total, data) => total + data.amount, 0) || 0
+      );
+    },
+    getTotalOrders(customer) {
+      return (
+        this.orderList
+          .filter((order) => order.creator._id === customer._id)
+          .reduce((total, data) => total + 1, 0) || 0
+      );
+    },
     openTabsTimeline(title, value, timelineItems) {
       this.timelineTitle = title;
       this.timelineItems = timelineItems;
@@ -705,7 +714,7 @@ export default {
               `/api/v1/customer/dispatcher?page=${this.page}&limit=${this.limit}&deleted=false${this.query}&createdAt[gte]=${this.start}&createdAt[lte]=${this.end}`
             ),
             this.$axios.get(
-              `/api/v1/order?page=${this.page}&limit=${this.limit}&deleted=false${this.query}&createdAt[gte]=${this.start}&createdAt[lte]=${this.end}`
+              `/api/v1/order/dispatcher-orders?page=${this.page}&limit=${this.limit}&deleted=false${this.query}&createdAt[gte]=${this.start}&createdAt[lte]=${this.end}`
             ),
             this.$axios.get(
               `/api/v1/inventory?page=${this.page}&limit=${this.limit}&deleted=false${this.query}&createdAt[gte]=${this.start}&createdAt[lte]=${this.end}`
@@ -765,8 +774,8 @@ export default {
           previousStart,
           previousEnd
         );
-        const previousPeriodPayment = filterByRange(
-          this.paymentAllList,
+        const previousPeriodList = filterByRange(
+          this.allList,
           previousStart,
           previousEnd
         );
@@ -778,13 +787,13 @@ export default {
         const addedInventory = sumByKey("addStock", this.inventoryList);
         const receivedAmount = sumByKey("receivedAmount", orderDeliverd);
         const orderQuantity = sumByKey("orderQuantity", orderDeliverd);
-        const salary = sumByKey("amount", this.paymentList);
+        const salary = sumByKey("salary", this.list);
 
         const prevOrderDeliverdList = filterByStatuse(
           deliveredStatuses,
           previousPeriodOrders
         );
-        const prevTotalSalary = sumByKey("amount", previousPeriodPayment);
+        const prevTotalSalary = sumByKey("salary", previousPeriodList);
         const preAddedInventory = sumByKey("addStock", previousPeriodInventory);
         const preReceivedAmount = sumByKey(
           "receivedAmount",

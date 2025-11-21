@@ -254,7 +254,7 @@
                       {{ item.driver?.lastName }}</nuxt-link
                     >
                     <a
-                      v-if="item.driver.blocked"
+                      v-if="!item.driver.hasAccess"
                       class="badge badge-red-2 text-decoration-none mt-1 red white--text"
                       data-id="#blocked-list"
                       ><i class="fas fa-ban me-1"></i> Blocked</a

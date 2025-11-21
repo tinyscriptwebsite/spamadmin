@@ -7,6 +7,7 @@
         <v-divider vertical class="px-1" />
         <!-- <add-driver @update="getData" /> -->
         <nuxt-link
+          v-if="this.$auth.user.data.role === 'ADMIN'"
           to="/staffs/drivers/adddriver"
           class="btn-blue-1 text-decoration-none d-table ms-auto white--text"
           >Add Driver</nuxt-link
@@ -50,7 +51,7 @@
             <div class="col-6 text-end">
               <ReusableAnalytics
                 title="Total Salary"
-                :data="customerList"
+                :data="customerAllList"
                 calcKey="salary"
               />
             </div>

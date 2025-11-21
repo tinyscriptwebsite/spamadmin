@@ -7,7 +7,7 @@
         color="black"
         class="white--text rounded-lg py-5"
         depressed
-        title="Suspend Driver"
+        :title="`Suspend ${title}`"
       >
         <img
           src="/images/suspend.svg"
@@ -17,7 +17,6 @@
           height="16"
           class="mw-100 h-auto"
         />
-        <!-- <span class="font-weight-medium"> Suspend</span> -->
       </v-btn>
     </template>
     <v-card class="pa-4" rounded="xl">
@@ -76,6 +75,10 @@ export default {
       type: String,
       default: "",
     },
+    title: {
+      type: String,
+      default: "Driver",
+    },
   },
   data() {
     return {
@@ -98,7 +101,7 @@ export default {
           this.loading = false;
           if (response.data.status) {
             this.dialog = false;
-            this.$root.Notification.error("Driver Suspended Successfully");
+            this.$root.Notification.error(`${title} Suspended Successfully`);
             this.$emit("update", true);
           } else if (response.data.message) {
             this.$root.Notification.error(response.data.message);

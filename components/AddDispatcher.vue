@@ -5,7 +5,10 @@
         v-bind="attrs"
         v-on="on"
         class="btn-blue-1 text-decoration-none d-table ms-auto text-center white--text"
-        ><i class="fas fa-plus me-1"></i> Add Dispatcher</a
+      >
+        <i v-if="!isEdit" class="fas fa-plus me-1"></i>
+        <i v-if="isEdit" class="fas fa-pen me-1"></i>
+        {{ isEdit ? "Edit" : "Add" }} Dispatcher</a
       >
     </template>
     <div class="card rounded-4 p-3 h-100">
@@ -24,6 +27,7 @@
             class="btn-blue-1 white--text d-inline-block"
             @click="submit"
             :loading="loading"
+            :disabled="prefillLoading"
             large
             depressed
             ><i class="fas fa-save me-1"></i> Save</v-btn
@@ -146,6 +150,7 @@
               id="address"
               placeholder="Enter your address"
               :class="{ 'is-invalid': validationErrors.address }"
+              :defaultValue="body.address"
               :validationErrors="validationErrors"
               @update="
                 (e) => {
@@ -261,8 +266,8 @@
       </div>
       <!-- Username and password -->
       <v-divider />
-      <p class="co-title-1 mb-3">Credentials</p>
-      <div class="row">
+      <p class="co-title-1 mb-3" v-if="!isEdit">Credentials</p>
+      <div class="row" v-if="!isEdit">
         <div class="col-md-6">
           <div class="form-group mb-3">
             <label class="fw-medium opacity-50 mb-1" for="userName"
@@ -325,10 +330,11 @@
       <p class="co-title-1 mb-3">Working Area</p>
       <div
         v-for="(item, index) in body.workingArea"
-        :key="`working_area_${index}`"
+        :key="`working_area_${index}_${item}`"
       >
         <working-area
           :mapKey="`map_working_area_${index}`"
+          :initValue="item"
           :showRemove="
             body.workingArea.length > 1 && body.workingArea.length == index + 1
           "
@@ -756,14 +762,48 @@
   </v-dialog>
 </template>
 <script>
+import moment from "moment";
 import { orderProvinces, countriesList } from "~/utils/tyeps";
 import { mapboxAccessToken } from "~/config";
 import _ from "lodash";
+
+const createDefaultWorkingPayload = () => ({
+  dayOfWeek: 1,
+  start: null,
+  end: null,
+});
+
+const createDefaultBody = () => ({
+  fullName: "",
+  lastName: "",
+  userName: "",
+  password: "",
+  address: "",
+  city: "",
+  province: "",
+  country: "",
+  postalCode: "",
+  salary: 0,
+  phone: "",
+  email: "",
+  workingArea: [""],
+  workingSchedule: [],
+});
 
 export default {
   layout: "dashboard",
   beforeCreate() {
     this.$store.commit("page/updateTitle", "Staff / Dispatcher");
+  },
+  props: {
+    isEdit: {
+      type: Boolean,
+      default: false,
+    },
+    id: {
+      type: String,
+      default: null,
+    },
   },
   data() {
     return {
@@ -771,70 +811,28 @@ export default {
       loading: false,
       activeTimePicker: null,
       thursday: false,
-      thursdayPayload: {
-        dayOfWeek: 1,
-        start: null,
-        end: null,
-      },
+      thursdayPayload: createDefaultWorkingPayload(),
       friday: false,
-      fridayPayload: {
-        dayOfWeek: 1,
-        start: null,
-        end: null,
-      },
+      fridayPayload: createDefaultWorkingPayload(),
       sunday: false,
-      sundayPayload: {
-        dayOfWeek: 1,
-        start: null,
-        end: null,
-      },
+      sundayPayload: createDefaultWorkingPayload(),
       monday: false,
-      mondayPayload: {
-        dayOfWeek: 1,
-        start: null,
-        end: null,
-      },
+      mondayPayload: createDefaultWorkingPayload(),
       tuesday: false,
-      tuesdayPayload: {
-        dayOfWeek: 1,
-        start: null,
-        end: null,
-      },
+      tuesdayPayload: createDefaultWorkingPayload(),
       wednesday: false,
-      wednesdayPayload: {
-        dayOfWeek: 1,
-        start: null,
-        end: null,
-      },
+      wednesdayPayload: createDefaultWorkingPayload(),
       saturday: false,
-      saturdayPayload: {
-        dayOfWeek: 1,
-        start: null,
-        end: null,
-      },
+      saturdayPayload: createDefaultWorkingPayload(),
       proviances: [],
       countries: [],
       isFetchingPostalData: false,
       postalCodeDebounce: null, // Add this line
       timezoneAbbr: "",
       autoGenerateButtonLoading: false,
+      prefillLoading: false,
       validationErrors: {},
-      body: {
-        fullName: "",
-        lastName: "",
-        userName: "",
-        password: "",
-        address: "",
-        city: "",
-        province: "",
-        country: "",
-        postalCode: "",
-        salary: 0,
-        phone: "",
-        email: "",
-        workingArea: [""],
-        workingSchedule: [],
-      },
+      body: createDefaultBody(),
     };
   },
   created() {
@@ -873,6 +871,13 @@ export default {
     }
   },
   watch: {
+    dialog(val) {
+      if (val) {
+        this.handleDialogOpen();
+      } else if (!this.isEdit) {
+        this.resetFormState();
+      }
+    },
     "body.country"(newVal) {
       this.proviances = orderProvinces.filter(
         (province) => province.country_code === newVal
@@ -881,10 +886,6 @@ export default {
     "body.postalCode": {
       handler(newVal, oldVal) {
         if (newVal === oldVal) return;
-        // Only trigger if:
-        // 1. Not a collection order
-        // 2. Postal code has changed
-        // 3. Postal code meets minimum length for the country
         if (newVal && this.shouldFetchPostalCode(newVal)) {
           this.debouncedFetchPostalData(newVal);
         }
@@ -893,6 +894,165 @@ export default {
     },
   },
   methods: {
+    handleDialogOpen() {
+      if (this.isEdit) {
+        this.fetchDispatcherDetails();
+      } else {
+        this.resetFormState();
+      }
+    },
+    resetFormState() {
+      Object.assign(this.body, createDefaultBody());
+      this.resetWorkingDayState();
+      this.validationErrors = {};
+      this.proviances = [];
+      this.autoGenerateButtonLoading = false;
+    },
+    resetWorkingDayState() {
+      this.sunday = false;
+      this.monday = false;
+      this.tuesday = false;
+      this.wednesday = false;
+      this.thursday = false;
+      this.friday = false;
+      this.saturday = false;
+
+      this.sundayPayload = createDefaultWorkingPayload();
+      this.mondayPayload = createDefaultWorkingPayload();
+      this.tuesdayPayload = createDefaultWorkingPayload();
+      this.wednesdayPayload = createDefaultWorkingPayload();
+      this.thursdayPayload = createDefaultWorkingPayload();
+      this.fridayPayload = createDefaultWorkingPayload();
+      this.saturdayPayload = createDefaultWorkingPayload();
+    },
+    async fetchDispatcherDetails() {
+      if (!this.id) return;
+      this.prefillLoading = true;
+      try {
+        const response = await this.$axios({
+          url: `/api/v1/customer/${this.id}`,
+          method: "get",
+        });
+        if (response?.data?.status) {
+          this.populateForm(response.data.data);
+        } else if (response?.data?.message) {
+          this.$root.Notification.error(response.data.message);
+        }
+      } catch (error) {
+        const message =
+          error?.response?.data?.message || "Failed to load dispatcher details";
+        this.$root.Notification.error(message);
+      } finally {
+        this.prefillLoading = false;
+      }
+    },
+    populateForm(data) {
+      if (!data) return;
+      const workingArea =
+        Array.isArray(data.workingArea) && data.workingArea.length
+          ? [...data.workingArea]
+          : [""];
+      const workingSchedule = Array.isArray(data.workingSchedule)
+        ? data.workingSchedule
+        : [];
+
+      Object.assign(this.body, {
+        fullName: data.fullName || "",
+        lastName: data.lastName || "",
+        address: data.address || "",
+        city: data.city || "",
+        province: data.province || "",
+        country: data.country || "",
+        postalCode: data.postalCode || "",
+        salary: data.salary ?? 0,
+        phone: data.phone || "",
+        email: data.email || "",
+        workingArea,
+        workingSchedule,
+      });
+
+      if (this.body.country) {
+        this.proviances = orderProvinces.filter(
+          (province) => province.country_code === this.body.country
+        );
+      } else {
+        this.proviances = [];
+      }
+
+      this.populateWorkingSchedule(workingSchedule);
+      this.validationErrors = {};
+      this.autoGenerateButtonLoading = false;
+    },
+    populateWorkingSchedule(schedule = []) {
+      this.resetWorkingDayState();
+      if (!Array.isArray(schedule)) return;
+
+      schedule.forEach((entry) => {
+        const dayName = this.getDayNameFromIndex(entry.dayOfWeek);
+        if (!dayName) return;
+
+        const startTime =
+          typeof entry.start === "number"
+            ? this.convertUTCToLocalTime(entry.start)
+            : entry.start;
+        const endTime =
+          typeof entry.end === "number"
+            ? this.convertUTCToLocalTime(entry.end)
+            : entry.end;
+
+        this[dayName] = true;
+        this[`${dayName}Payload`] = {
+          dayOfWeek: entry.dayOfWeek,
+          start: this.createMomentFromTime(startTime),
+          end: this.createMomentFromTime(endTime),
+        };
+      });
+    },
+    getDayNameFromIndex(index) {
+      const days = [
+        "sunday",
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday",
+      ];
+      return days[index] || null;
+    },
+    convertUTCToLocalTime(numericTime) {
+      if (
+        typeof numericTime !== "number" ||
+        numericTime < 0 ||
+        numericTime > 2359
+      ) {
+        return null;
+      }
+      const timeString = numericTime.toString().padStart(4, "0");
+      const utcHours = parseInt(timeString.slice(0, 2), 10);
+      const utcMinutes = parseInt(timeString.slice(2), 10);
+
+      const utcDate = new Date();
+      utcDate.setUTCHours(utcHours, utcMinutes, 0, 0);
+
+      const localDate = new Date(utcDate);
+      const localHours = localDate.getHours();
+      const localMinutes = localDate.getMinutes();
+
+      return `${localHours.toString().padStart(2, "0")}:${localMinutes
+        .toString()
+        .padStart(2, "0")}`;
+    },
+    createMomentFromTime(timeString) {
+      if (!timeString) return null;
+      if (typeof timeString.format === "function") {
+        return timeString;
+      }
+      if (typeof timeString === "string") {
+        return moment(timeString, "HH:mm");
+      }
+      return null;
+    },
     autoGenerateButton() {
       this.autoGenerateButtonLoading = true;
       this.$axios({
@@ -1182,9 +1342,10 @@ export default {
         "country",
         "province",
         "salary",
-        "userName",
-        "password",
       ];
+      if (!this.isEdit) {
+        requiredFields.push("userName", "password");
+      }
 
       requiredFields.forEach((field) => {
         const value = this.body[field];
@@ -1345,6 +1506,9 @@ export default {
     },
 
     submit() {
+      if (this.prefillLoading) {
+        return;
+      }
       // Use custom validation to validate the entire form
       if (!this.validateForm()) {
         this.$root.Notification.error(
@@ -1409,9 +1573,17 @@ export default {
           start: this.convertTimeStringToNumber(this.saturdayPayload.start),
           end: this.convertTimeStringToNumber(this.saturdayPayload.end),
         });
+      const url = this.isEdit
+        ? `/api/v1/customer/${this.id}`
+        : `/api/v1/customer/dispatcher`;
+
+      if (this.isEdit) {
+        delete this.body.userName;
+        delete this.body.password;
+      }
       this.$axios({
-        url: `/api/v1/customer/dispatcher`,
-        method: "post",
+        url: url,
+        method: this.isEdit ? "PATCH" : "post",
         data: this.body,
       })
         .then((response) => {
