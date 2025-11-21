@@ -9,7 +9,11 @@
           ></a>
         </div>
 
-        <p v-if="extra" class="text-center mt-8 fw-semibold mb-2">
+        <p
+          v-if="extra"
+          style="width: 78%; margin-inline: auto;"
+          class="text-center mt-8 whitespace-pre-line fw-semibold mb-2"
+        >
           {{ extra }}
         </p>
 

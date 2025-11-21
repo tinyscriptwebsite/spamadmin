@@ -23,7 +23,8 @@
                     'Gross Profit',
                     state.totalGrossProfit.value,
                     state.totalGrossProfit.timeline,
-                    'Total Gross Profit = Total Receivable - Total Expenses'
+                    `Total Gross Profit = Total Receivable - Total Expenses
+                    ${state.totalGrossProfit.value} = (${state.totalReceivable.value} - ${state.totalExpenses.value})`
                   )
                 "
                 >View</a
