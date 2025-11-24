@@ -9,42 +9,29 @@
         <div class="card rounded-4 p-3">
           <div class="card-header-1 row align-items-center">
             <p class="card-header-text-1 text-dark mb-2">Total Salary</p>
-            <div
-              class="card-header-img-holder col-6 d-inline-flex align-items-center"
-            >
+            <div class="card-header-img-holder col-6 d-inline-flex align-items-center">
               <p class="title-1">${{ state?.totalSalary?.value || 0 }}</p>
             </div>
             <div class="card-header-cntnt-holder col-6 text-end">
-              <p
-                :class="`card-header-text-2 ${getGrowthColor(
-                  state?.totalSalary?.growth
-                )}`"
-              >
+              <p :class="`card-header-text-2 ${getGrowthColor(
+                state?.totalSalary?.growth
+              )}`">
                 {{ state?.totalSalary?.growth }}%
               </p>
             </div>
           </div>
           <div class="card-body-1 row">
             <div class="col-5">
-              <a
-                href="javascript:"
-                class="text-link-1 text-black opacity-75 border-0 ao-analytics-opener"
-                @click="
-                  openTabsTimeline(
-                    'Total Salary',
-                    state.totalSalary?.value,
-                    state.totalSalary?.timeline
-                  )
-                "
-                >View</a
-              >
+              <a href="javascript:" class="text-link-1 text-black opacity-75 border-0 ao-analytics-opener" @click="
+                openTabsTimeline(
+                  'Total Salary',
+                  state.totalSalary?.value,
+                  state.totalSalary?.timeline
+                )
+                ">View</a>
             </div>
             <div class="col-7 text-end">
-              <ReusableAnalytics
-                title="Total Salary"
-                :data="paymentAllList"
-                calcKey="salary"
-              />
+              <ReusableAnalytics title="Total Salary" :data="paymentAllList" calcKey="salary" />
             </div>
           </div>
         </div>
@@ -54,47 +41,33 @@
         <div class="card rounded-4 p-3">
           <div class="card-header-1 row align-items-center">
             <p class="card-header-text-1 text-dark mb-2">Total Orders</p>
-            <div
-              class="card-header-img-holder col-6 d-inline-flex align-items-center"
-            >
+            <div class="card-header-img-holder col-6 d-inline-flex align-items-center">
               <p class="title-1">{{ state?.totalOrders?.value || 0 }}</p>
             </div>
             <div class="card-header-cntnt-holder col-6 text-end">
-              <p
-                :class="`card-header-text-2 ${getGrowthColor(
-                  state?.totalOrders?.growth
-                )}`"
-              >
+              <p :class="`card-header-text-2 ${getGrowthColor(
+                state?.totalOrders?.growth
+              )}`">
                 {{ state?.totalOrders?.growth }}%
               </p>
             </div>
           </div>
           <div class="card-body-1 row">
             <div class="col-5">
-              <a
-                href="javascript:"
-                class="text-link-1 text-black opacity-75 border-0 ao-analytics-opener"
-                @click="
-                  openTimeline(
-                    'Total Orders',
-                    state?.totalOrders?.value,
-                    state?.totalOrders?.timeline
-                  )
-                "
-                >View</a
-              >
+              <a href="javascript:" class="text-link-1 text-black opacity-75 border-0 ao-analytics-opener" @click="
+                openTimeline(
+                  'Total Orders',
+                  state?.totalOrders?.value,
+                  state?.totalOrders?.timeline
+                )
+                ">View</a>
             </div>
             <div class="col-7 text-end">
-              <ReusableAnalytics
-                title="Total Orders"
-                :data="
-                  orderAllList.map((item) => ({
-                    ...item,
-                    order: (item.order = 1),
-                  }))
-                "
-                calcKey="order"
-              />
+              <ReusableAnalytics title="Total Orders" :data="orderAllList.map((item) => ({
+                ...item,
+                order: (item.order = 1),
+              }))
+                " calcKey="order" />
             </div>
           </div>
         </div>
@@ -103,41 +76,30 @@
         <div class="card rounded-4 p-3">
           <div class="card-header-1 row align-items-center">
             <p class="card-header-text-1 text-dark mb-2">Total Sold Amount</p>
-            <div
-              class="card-header-img-holder col-6 d-inline-flex align-items-center"
-            >
+            <div class="card-header-img-holder col-6 d-inline-flex align-items-center">
               <p class="title-1">${{ state?.totalSoldAmount?.value || 0 }}</p>
             </div>
             <div class="card-header-cntnt-holder col-6 text-end">
-              <p
-                :class="`card-header-text-2 ${getGrowthColor(
-                  state?.totalSoldAmount?.growth
-                )}`"
-              >
+              <p :class="`card-header-text-2 ${getGrowthColor(
+                state?.totalSoldAmount?.growth
+              )}`">
                 {{ state?.totalSoldAmount?.growth }}%
               </p>
             </div>
           </div>
           <div class="card-body-1 row">
             <div class="col-5">
-              <a
-                class="text-link-1 text-gray border-0 opacity-75 ao-analytics-opener border-b text-decoration"
-                @click="
-                  openTimeline(
-                    'Total Sold Amount',
-                    state.totalSoldAmount?.value,
-                    state.totalSoldAmount?.timeline
-                  )
-                "
-                >View</a
-              >
+              <a class="text-link-1 text-gray border-0 opacity-75 ao-analytics-opener border-b text-decoration" @click="
+                openTimeline(
+                  'Total Sold Amount',
+                  state.totalSoldAmount?.value,
+                  state.totalSoldAmount?.timeline
+                )
+                ">View</a>
             </div>
             <div class="col-7 text-end">
-              <ReusableAnalytics
-                title="Total Sold Amount"
-                :data="filterByStatuse(deliveredStatuses, orderAllList)"
-                calcKey="receivedAmount"
-              />
+              <ReusableAnalytics title="Total Sold Amount" :data="filterByStatuse(deliveredStatuses, orderAllList)"
+                calcKey="receivedAmount" />
             </div>
           </div>
         </div>
@@ -147,42 +109,31 @@
         <div class="card rounded-4 p-3">
           <div class="card-header-1 row align-items-center">
             <p class="card-header-text-1 text-dark mb-2">Product Sold Qty</p>
-            <div
-              class="card-header-img-holder col-6 d-inline-flex align-items-center"
-            >
+            <div class="card-header-img-holder col-6 d-inline-flex align-items-center">
               <p class="title-1">${{ state?.productSoldQty?.value || 0 }}</p>
             </div>
             <div class="card-header-cntnt-holder col-6 text-end">
-              <p
-                :class="`card-header-text-2 ${getGrowthColor(
-                  state?.productSoldQty?.growth
-                )}`"
-              >
+              <p :class="`card-header-text-2 ${getGrowthColor(
+                state?.productSoldQty?.growth
+              )}`">
                 {{ state?.productSoldQty?.growth }}%
               </p>
             </div>
           </div>
           <div class="card-body-1 row">
             <div class="col-6">
-              <a
-                href="javascript:"
-                class="text-link-1 text-black opacity-75 border-0 ao-analytics-opener opacity-75"
+              <a href="javascript:" class="text-link-1 text-black opacity-75 border-0 ao-analytics-opener opacity-75"
                 @click="
                   openTimeline(
                     'Product Sold Qty',
                     state?.productSoldQty?.value,
                     state?.productSoldQty?.timeline
                   )
-                "
-                >View</a
-              >
+                  ">View</a>
             </div>
             <div class="col-6 text-end">
-              <ReusableAnalytics
-                title="Product Sold Qty"
-                :data="filterByStatuse(deliveredStatuses, orderAllList)"
-                calcKey="orderQuantity"
-              />
+              <ReusableAnalytics title="Product Sold Qty" :data="filterByStatuse(deliveredStatuses, orderAllList)"
+                calcKey="orderQuantity" />
             </div>
           </div>
         </div>
@@ -191,42 +142,30 @@
         <div class="card rounded-4 p-3">
           <div class="card-header-1 row align-items-center">
             <p class="card-header-text-1 text-dark mb-2">Added Product</p>
-            <div
-              class="card-header-img-holder col-6 d-inline-flex align-items-center"
-            >
+            <div class="card-header-img-holder col-6 d-inline-flex align-items-center">
               <p class="title-1">${{ state?.addedProduct?.value || 0 }}</p>
             </div>
             <div class="card-header-cntnt-holder col-6 text-end">
-              <p
-                :class="`card-header-text-2 ${getGrowthColor(
-                  state?.addedProduct?.growth
-                )}`"
-              >
+              <p :class="`card-header-text-2 ${getGrowthColor(
+                state?.addedProduct?.growth
+              )}`">
                 {{ state?.addedProduct?.growth }}%
               </p>
             </div>
           </div>
           <div class="card-body-1 row">
             <div class="col-6">
-              <a
-                href="javascript:"
-                class="text-link-1 text-black opacity-75 border-0 ao-analytics-opener opacity-75"
+              <a href="javascript:" class="text-link-1 text-black opacity-75 border-0 ao-analytics-opener opacity-75"
                 @click="
                   openTimeline(
                     'Added Product',
                     state?.addedProduct?.value,
                     state?.addedProduct?.timeline
                   )
-                "
-                >View</a
-              >
+                  ">View</a>
             </div>
             <div class="col-6 text-end">
-              <ReusableAnalytics
-                title="Product Added Stock"
-                :data="inventoryAllList"
-                calcKey="addStock"
-              />
+              <ReusableAnalytics title="Product Added Stock" :data="inventoryAllList" calcKey="addStock" />
             </div>
           </div>
         </div>
@@ -237,52 +176,24 @@
         <div class="cc-header-1 row align-items-center">
           <div class="cc-header-1-col col-6">
             <div class="form-group position-relative search-input-group h-100">
-              <input
-                type="text"
-                class="form-control shadow-none search-input h-100"
-                placeholder="Search..."
-                id="to-search"
-                v-model="search"
-              />
-              <img
-                src="/images/Icon-search.svg"
-                width="15"
-                height="16"
-                alt="🔍"
-                class="search-input-icon"
-              />
+              <input type="text" class="form-control shadow-none search-input h-100" placeholder="Search..."
+                id="to-search" v-model="search" />
+              <img src="/images/Icon-search.svg" width="15" height="16" alt="🔍" class="search-input-icon" />
             </div>
           </div>
           <div class="cc-header-1-col col-6">
             <v-card outlined rounded="lg" class="pa-1">
-              <v-tabs
-                v-model="querySwitch"
-                hide-slider
-                fixed-tabs
-                :show-arrows="false"
-                height="38"
-                active-class="black white--text rounded-lg"
-                class="primary--text"
-              >
+              <v-tabs v-model="querySwitch" hide-slider fixed-tabs :show-arrows="false" height="38"
+                active-class="black white--text rounded-lg" class="primary--text">
                 <v-tab v-for="item in tabs" :key="item">{{ item }}</v-tab>
               </v-tabs>
             </v-card>
           </div>
         </div>
         <div class="table-responsive">
-          <v-data-table
-            :headers="headers"
-            hide-default-footer
-            :items="list"
-            :items-per-page="20"
-            :mobile-breakpoint="0"
-            class="elevation-0"
-            :search="search"
-            :page.sync="page"
-            :loading="loading"
-            item-key="_id"
-            @page-count="pageCount = $event"
-          >
+          <v-data-table :headers="headers" hide-default-footer :items="list" :items-per-page="20" :mobile-breakpoint="0"
+            class="elevation-0" :search="search" :page.sync="page" :loading="loading" item-key="_id"
+            @page-count="pageCount = $event">
             <template #[`item.workingArea`]="{ item }">
               <div>
                 <span class="font-weight-bold grey--text">{{
@@ -290,40 +201,28 @@
                     ? `${item.workingArea?.length}+`
                     : 0
                 }}</span>
-                <area-code-review
-                  :area="item.workingArea"
-                  :mapKey="`map${item._id}`"
-                />
+                <area-code-review :area="item.workingArea" :mapKey="`map${item._id}`" />
               </div>
             </template>
             <template #[`item.fullName`]="{ item }">
               <div>
                 <span class="font-weight-bold black--text">{{
                   item.fullName
-                }}</span
-                ><br />
+                }}</span><br />
                 {{ item.phone }}
               </div>
             </template>
             <template #[`item.status`]="{ item }">
               <div>
-                <span
-                  v-if="!item.hasAccess"
-                  :class="{
-                    badge: true,
-                    'badge-red-1': !item.hasAccess,
-                  }"
-                  >Suspended</span
-                >
-                <span
-                  v-else
-                  :class="{
-                    badge: true,
-                    'badge-green-1': item.isLive,
-                    'badge-red-1': !item.isLive,
-                  }"
-                  >{{ item.isLive ? "Available" : "Unavailable" }}</span
-                >
+                <span v-if="!item.hasAccess" :class="{
+                  badge: true,
+                  'badge-red-1': !item.hasAccess,
+                }">Suspended</span>
+                <span v-else :class="{
+                  badge: true,
+                  'badge-green-1': item.isLive,
+                  'badge-red-1': !item.isLive,
+                }">{{ item.isLive ? "Available" : "Unavailable" }}</span>
               </div>
             </template>
             <template #[`item.createdAt`]="{ item }">
@@ -350,45 +249,22 @@
             </template>
             <template #[`item.actions`]="{ item }">
               <div class="list-actions">
-                <nuxt-link
-                  :to="`/staffs/dispatchers/details/${item._id}`"
-                  class="list-action-1"
-                  title="View"
-                  ><i class="fas fa-eye"></i
-                ></nuxt-link>
+                <nuxt-link :to="`/staffs/dispatchers/details/${item._id}`" class="list-action-1" title="View"><i
+                    class="fas fa-eye"></i></nuxt-link>
                 <delete-dispatcher :id="item._id" @update="getData" />
               </div>
             </template>
           </v-data-table>
         </div>
         <div class="d-flex align-center justify-end">
-          <v-pagination
-            v-model="page"
-            class="elevation-0"
-            color="primary"
-            circle
-            total-visible="5"
-            prev-icon="mdi-menu-left"
-            next-icon="mdi-menu-right"
-            :length="pageCount"
-          ></v-pagination>
+          <v-pagination v-model="page" class="elevation-0" color="primary" circle total-visible="5"
+            prev-icon="mdi-menu-left" next-icon="mdi-menu-right" :length="pageCount"></v-pagination>
         </div>
       </v-card>
     </div>
-    <TabsTimeline
-      ref="tabsTimelineRef"
-      :title="timelineTitle"
-      :items="timelineItems"
-      :tabs="['Paid Salary', 'Unpaid Salary']"
-      :statusKeys="['Paid', 'Unpaid']"
-    />
-    x``
-    <Timeline2
-      ref="timelineRef"
-      :title="timelineTitle"
-      :state="timelineState"
-      :items="timelineItems"
-    />
+    <TabsTimeline ref="tabsTimelineRef" :title="timelineTitle" :items="timelineItems"
+      :tabs="['Paid Salary', 'Unpaid Salary']" :statusKeys="['Paid', 'Unpaid']" />
+    <Timeline2 ref="timelineRef" :title="timelineTitle" :state="timelineState" :items="timelineItems" />
   </div>
 </template>
 
@@ -755,7 +631,7 @@ export default {
 
         previousStart.setDate(
           originalStart.getDate() -
-            (originalEnd - originalStart) / (1000 * 60 * 60 * 24)
+          (originalEnd - originalStart) / (1000 * 60 * 60 * 24)
         );
 
         const previousEnd = new Date(originalStart);
@@ -854,9 +730,8 @@ export default {
 
                 if (amount > 0) {
                   paidDetails.push({
-                    first: `${customerName} - Paid by ${
-                      order?.creator?.fullName || "N/A"
-                    } at ${moment(order.createdAt).format("hh:mma")}`,
+                    first: `${customerName} - Paid by ${order?.creator?.fullName || "N/A"
+                      } at ${moment(order.createdAt).format("hh:mma")}`,
                     second: `$${amount}`,
                     status: "Paid",
                   });
