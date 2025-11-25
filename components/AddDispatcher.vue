@@ -497,262 +497,139 @@
               :show-second="false"
               :minute-step="1"
               @change="validateWorkingDayTiming"
-            />
+            /> -->
+            <a-time-picker v-model="sundayPayload.start" format="HH:mm" placeholder="Select start time"
+              class="custom-time-picker" :show-second="false" :minute-step="1"
+              :getPopupContainer="getPopupContainer" @change="validateWorkingDayTiming" />
           </div>
         </div>
         <div v-if="sunday" class="col-md-6">
           <div class="form-group mb-3">
-            <label class="fw-medium opacity-50 mb-1" for="sunday-end"
-              >End</label
-            >
-            <a-time-picker
-              v-model="sundayPayload.end"
-              format="HH:mm"
-              placeholder="Select end time"
-              class="custom-time-picker"
-              :class="{ 'is-invalid': validationErrors.timing_sunday }"
-              :show-second="false"
-              :minute-step="1"
-              @change="validateWorkingDayTiming"
-            />
-            <div
-              v-if="validationErrors.timing_sunday"
-              class="invalid-feedback d-block"
-            >
+            <label class="fw-medium opacity-50 mb-1" for="sunday-end">End</label>
+            <a-time-picker v-model="sundayPayload.end" format="HH:mm" placeholder="Select end time"
+              class="custom-time-picker" :class="{ 'is-invalid': validationErrors.timing_sunday }" :show-second="false"
+              :minute-step="1" :getPopupContainer="getPopupContainer" @change="validateWorkingDayTiming" />
+            <div v-if="validationErrors.timing_sunday" class="invalid-feedback d-block">
               {{ validationErrors.timing_sunday }}
             </div>
           </div>
         </div>
         <div v-if="thursday" class="col-md-6">
           <div class="form-group mb-3">
-            <label class="fw-medium opacity-50 mb-1" for="thursday-start"
-              >Working Hours (Thursday) Start ({{ timezoneAbbr }})</label
-            >
-            <a-time-picker
-              v-model="thursdayPayload.start"
-              format="HH:mm"
-              placeholder="Select start time"
-              class="custom-time-picker"
-              :show-second="false"
-              :minute-step="1"
-              @change="validateWorkingDayTiming"
-            />
+            <label class="fw-medium opacity-50 mb-1" for="thursday-start">Working Hours (Thursday) Start ({{
+              timezoneAbbr }})</label>
+            <a-time-picker v-model="thursdayPayload.start" format="HH:mm" placeholder="Select start time"
+              class="custom-time-picker" :show-second="false" :minute-step="1" :getPopupContainer="getPopupContainer"
+              @change="validateWorkingDayTiming" />
           </div>
         </div>
         <div v-if="thursday" class="col-md-6">
           <div class="form-group mb-3">
-            <label class="fw-medium opacity-50 mb-1" for="thursday-end"
-              >End</label
-            >
-            <a-time-picker
-              v-model="thursdayPayload.end"
-              format="HH:mm"
-              placeholder="Select end time"
-              class="custom-time-picker"
-              :class="{ 'is-invalid': validationErrors.timing_thursday }"
-              :show-second="false"
-              :minute-step="1"
-              @change="validateWorkingDayTiming"
-            />
-            <div
-              v-if="validationErrors.timing_thursday"
-              class="invalid-feedback d-block"
-            >
+            <label class="fw-medium opacity-50 mb-1" for="thursday-end">End</label>
+            <a-time-picker v-model="thursdayPayload.end" format="HH:mm" placeholder="Select end time"
+              class="custom-time-picker" :class="{ 'is-invalid': validationErrors.timing_thursday }"
+              :show-second="false" :minute-step="1" :getPopupContainer="getPopupContainer" @change="validateWorkingDayTiming" />
+            <div v-if="validationErrors.timing_thursday" class="invalid-feedback d-block">
               {{ validationErrors.timing_thursday }}
             </div>
           </div>
         </div>
         <div v-if="friday" class="col-md-6">
           <div class="form-group mb-3">
-            <label class="fw-medium opacity-50 mb-1" for="friday-start"
-              >Working Hours (Friday) Start ({{ timezoneAbbr }})</label
-            >
-            <a-time-picker
-              v-model="fridayPayload.start"
-              format="HH:mm"
-              placeholder="Select start time"
-              class="custom-time-picker"
-              :show-second="false"
-              :minute-step="1"
-              @change="validateWorkingDayTiming"
-            />
+            <label class="fw-medium opacity-50 mb-1" for="friday-start">Working Hours (Friday) Start ({{ timezoneAbbr
+            }})</label>
+            <a-time-picker v-model="fridayPayload.start" format="HH:mm" placeholder="Select start time"
+              class="custom-time-picker" :show-second="false" :minute-step="1" :getPopupContainer="getPopupContainer"
+              @change="validateWorkingDayTiming" />
           </div>
         </div>
         <div v-if="friday" class="col-md-6">
           <div class="form-group mb-3">
-            <label class="fw-medium opacity-50 mb-1" for="friday-end"
-              >End</label
-            >
-            <a-time-picker
-              v-model="fridayPayload.end"
-              format="HH:mm"
-              placeholder="Select end time"
-              class="custom-time-picker"
-              :class="{ 'is-invalid': validationErrors.timing_friday }"
-              :show-second="false"
-              :minute-step="1"
-              @change="validateWorkingDayTiming"
-            />
-            <div
-              v-if="validationErrors.timing_friday"
-              class="invalid-feedback d-block"
-            >
+            <label class="fw-medium opacity-50 mb-1" for="friday-end">End</label>
+            <a-time-picker v-model="fridayPayload.end" format="HH:mm" placeholder="Select end time"
+              class="custom-time-picker" :class="{ 'is-invalid': validationErrors.timing_friday }" :show-second="false"
+              :minute-step="1" :getPopupContainer="getPopupContainer" @change="validateWorkingDayTiming" />
+            <div v-if="validationErrors.timing_friday" class="invalid-feedback d-block">
               {{ validationErrors.timing_friday }}
             </div>
           </div>
         </div>
         <div v-if="monday" class="col-md-6">
           <div class="form-group mb-3">
-            <label class="fw-medium opacity-50 mb-1" for="monday-start"
-              >Working Hours (Monday) Start ({{ timezoneAbbr }})</label
-            >
-            <a-time-picker
-              v-model="mondayPayload.start"
-              format="HH:mm"
-              placeholder="Select start time"
-              class="custom-time-picker"
-              :show-second="false"
-              :minute-step="1"
-              @change="validateWorkingDayTiming"
-            />
+            <label class="fw-medium opacity-50 mb-1" for="monday-start">Working Hours (Monday) Start ({{ timezoneAbbr
+            }})</label>
+            <a-time-picker v-model="mondayPayload.start" format="HH:mm" placeholder="Select start time"
+              class="custom-time-picker" :show-second="false" :minute-step="1" :getPopupContainer="getPopupContainer"
+              @change="validateWorkingDayTiming" />
           </div>
         </div>
         <div v-if="monday" class="col-md-6">
           <div class="form-group mb-3">
-            <label class="fw-medium opacity-50 mb-1" for="monday-end"
-              >End</label
-            >
-            <a-time-picker
-              v-model="mondayPayload.end"
-              format="HH:mm"
-              placeholder="Select end time"
-              class="custom-time-picker"
-              :class="{ 'is-invalid': validationErrors.timing_monday }"
-              :show-second="false"
-              :minute-step="1"
-              @change="validateWorkingDayTiming"
-            />
-            <div
-              v-if="validationErrors.timing_monday"
-              class="invalid-feedback d-block"
-            >
+            <label class="fw-medium opacity-50 mb-1" for="monday-end">End</label>
+            <a-time-picker v-model="mondayPayload.end" format="HH:mm" placeholder="Select end time"
+              class="custom-time-picker" :class="{ 'is-invalid': validationErrors.timing_monday }" :show-second="false"
+              :minute-step="1" :getPopupContainer="getPopupContainer" @change="validateWorkingDayTiming" />
+            <div v-if="validationErrors.timing_monday" class="invalid-feedback d-block">
               {{ validationErrors.timing_monday }}
             </div>
           </div>
         </div>
         <div v-if="tuesday" class="col-md-6">
           <div class="form-group mb-3">
-            <label class="fw-medium opacity-50 mb-1" for="tuesday-start"
-              >Working Hours (Tuesday) Start ({{ timezoneAbbr }})</label
-            >
-            <a-time-picker
-              v-model="tuesdayPayload.start"
-              format="HH:mm"
-              placeholder="Select start time"
-              class="custom-time-picker"
-              :show-second="false"
-              :minute-step="1"
-              @change="validateWorkingDayTiming"
-            />
+            <label class="fw-medium opacity-50 mb-1" for="tuesday-start">Working Hours (Tuesday) Start ({{ timezoneAbbr
+            }})</label>
+            <a-time-picker v-model="tuesdayPayload.start" format="HH:mm" placeholder="Select start time"
+              class="custom-time-picker" :show-second="false" :minute-step="1" :getPopupContainer="getPopupContainer"
+              @change="validateWorkingDayTiming" />
           </div>
         </div>
         <div v-if="tuesday" class="col-md-6">
           <div class="form-group mb-3">
-            <label class="fw-medium opacity-50 mb-1" for="tuesday-end"
-              >End</label
-            >
-            <a-time-picker
-              v-model="tuesdayPayload.end"
-              format="HH:mm"
-              placeholder="Select end time"
-              class="custom-time-picker"
-              :class="{ 'is-invalid': validationErrors.timing_tuesday }"
-              :show-second="false"
-              :minute-step="1"
-              @change="validateWorkingDayTiming"
-            />
-            <div
-              v-if="validationErrors.timing_tuesday"
-              class="invalid-feedback d-block"
-            >
+            <label class="fw-medium opacity-50 mb-1" for="tuesday-end">End</label>
+            <a-time-picker v-model="tuesdayPayload.end" format="HH:mm" placeholder="Select end time"
+              class="custom-time-picker" :class="{ 'is-invalid': validationErrors.timing_tuesday }" :show-second="false"
+              :minute-step="1" :getPopupContainer="getPopupContainer" @change="validateWorkingDayTiming" />
+            <div v-if="validationErrors.timing_tuesday" class="invalid-feedback d-block">
               {{ validationErrors.timing_tuesday }}
             </div>
           </div>
         </div>
         <div v-if="wednesday" class="col-md-6">
           <div class="form-group mb-3">
-            <label class="fw-medium opacity-50 mb-1" for="wednesday-start"
-              >Working Hours (Wednesday) Start ({{ timezoneAbbr }})</label
-            >
-            <a-time-picker
-              v-model="wednesdayPayload.start"
-              format="HH:mm"
-              placeholder="Select start time"
-              class="custom-time-picker"
-              :show-second="false"
-              :minute-step="1"
-              @change="validateWorkingDayTiming"
-            />
+            <label class="fw-medium opacity-50 mb-1" for="wednesday-start">Working Hours (Wednesday) Start ({{
+              timezoneAbbr }})</label>
+            <a-time-picker v-model="wednesdayPayload.start" format="HH:mm" placeholder="Select start time"
+              class="custom-time-picker" :show-second="false" :minute-step="1" :getPopupContainer="getPopupContainer"
+              @change="validateWorkingDayTiming" />
           </div>
         </div>
         <div v-if="wednesday" class="col-md-6">
           <div class="form-group mb-3">
-            <label class="fw-medium opacity-50 mb-1" for="wednesday-end"
-              >End</label
-            >
-            <a-time-picker
-              v-model="wednesdayPayload.end"
-              format="HH:mm"
-              placeholder="Select end time"
-              class="custom-time-picker"
-              :class="{ 'is-invalid': validationErrors.timing_wednesday }"
-              :show-second="false"
-              :minute-step="1"
-              @change="validateWorkingDayTiming"
-            />
-            <div
-              v-if="validationErrors.timing_wednesday"
-              class="invalid-feedback d-block"
-            >
+            <label class="fw-medium opacity-50 mb-1" for="wednesday-end">End</label>
+            <a-time-picker v-model="wednesdayPayload.end" format="HH:mm" placeholder="Select end time"
+              class="custom-time-picker" :class="{ 'is-invalid': validationErrors.timing_wednesday }"
+              :show-second="false" :minute-step="1" :getPopupContainer="getPopupContainer" @change="validateWorkingDayTiming" />
+            <div v-if="validationErrors.timing_wednesday" class="invalid-feedback d-block">
               {{ validationErrors.timing_wednesday }}
             </div>
           </div>
         </div>
         <div v-if="saturday" class="col-md-6">
           <div class="form-group mb-3">
-            <label class="fw-medium opacity-50 mb-1" for="saturday-start"
-              >Working Hours (Saturday) Start ({{ timezoneAbbr }})</label
-            >
-            <a-time-picker
-              v-model="saturdayPayload.start"
-              format="HH:mm"
-              placeholder="Select start time"
-              class="custom-time-picker"
-              :show-second="false"
-              :minute-step="1"
-              @change="validateWorkingDayTiming"
-            />
+            <label class="fw-medium opacity-50 mb-1" for="saturday-start">Working Hours (Saturday) Start ({{
+              timezoneAbbr }})</label>
+            <a-time-picker v-model="saturdayPayload.start" format="HH:mm" placeholder="Select start time"
+              class="custom-time-picker" :show-second="false" :minute-step="1" :getPopupContainer="getPopupContainer"
+              @change="validateWorkingDayTiming" />
           </div>
         </div>
         <div v-if="saturday" class="col-md-6">
           <div class="form-group mb-3">
-            <label class="fw-medium opacity-50 mb-1" for="saturday-end"
-              >End</label
-            >
-            <a-time-picker
-              v-model="saturdayPayload.end"
-              format="HH:mm"
-              placeholder="Select end time"
-              class="custom-time-picker"
-              :class="{ 'is-invalid': validationErrors.timing_saturday }"
-              :show-second="false"
-              :minute-step="1"
-              @change="validateWorkingDayTiming"
-            />
-            <div
-              v-if="validationErrors.timing_saturday"
-              class="invalid-feedback d-block"
-            >
+            <label class="fw-medium opacity-50 mb-1" for="saturday-end">End</label>
+            <a-time-picker v-model="saturdayPayload.end" format="HH:mm" placeholder="Select end time"
+              class="custom-time-picker" :class="{ 'is-invalid': validationErrors.timing_saturday }"
+              :show-second="false" :minute-step="1" :getPopupContainer="getPopupContainer" @change="validateWorkingDayTiming" />
+            <div v-if="validationErrors.timing_saturday" class="invalid-feedback d-block">
               {{ validationErrors.timing_saturday }}
             </div>
           </div>
@@ -894,6 +771,21 @@ export default {
     },
   },
   methods: {
+    getPopupContainer(trigger) {
+      // Find the v-dialog container to render dropdown inside it
+      let container = trigger;
+      while (container && container !== document.body) {
+        if (container.classList && 
+            (container.classList.contains('v-dialog__content') || 
+             container.classList.contains('v-dialog') ||
+             container.classList.contains('card'))) {
+          return container;
+        }
+        container = container.parentElement;
+      }
+      // Fallback to document.body if dialog not found
+      return document.body;
+    },
     handleDialogOpen() {
       if (this.isEdit) {
         this.fetchDispatcherDetails();

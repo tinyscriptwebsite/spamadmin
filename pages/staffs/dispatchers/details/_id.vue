@@ -36,14 +36,16 @@
         </div>
       </div>
       <div class="card rounded-4 px-3 pt-3 mb-3">
-        <p class="cc-header-title-1">
-          Information
-          <a v-if="!dispatcher.hasAccess" class="badge badge-red-2 text-decoration-none mt-1 red white--text"
-            data-id="#blocked-list"><i class="fas fa-ban me-1"></i> Blocked</a>
-        </p>
-        <!-- dis-edit-opener -->
-        <add-dispatcher v-if="dispatcher" @update="getData()" :isEdit="true" :id="dispatcher._id" />
-        <div class="row mt-3">
+        <div class="d-flex align-items-center justify-content-between mb-3">
+          <p class="cc-header-title-1 mb-0">
+            Information
+            <a v-if="!dispatcher.hasAccess" class="badge badge-red-2 text-decoration-none mt-1 red white--text"
+              data-id="#blocked-list"><i class="fas fa-ban me-1"></i> Blocked</a>
+          </p>
+          <!-- dis-edit-opener -->
+          <add-dispatcher v-if="dispatcher" @update="getData()" :isEdit="true" :id="dispatcher._id" />
+        </div>
+        <div class="row">
           <div class="col-md-6 mb-3">
             <p class="fw-medium opacity-75 mb-1">Phone Number</p>
             <p class="text-2">{{ dispatcher.phone }}</p>
@@ -79,7 +81,7 @@
             <p class="text-2">
               <span v-for="schedule in dispatcher?.workingSchedule" :key="schedule._id" class="fw-medium mb-2">
                 {{ convertTime(schedule.start) }} to
-                {{ convertTime(schedule.end) }},
+                {{ convertTime(schedule.end) }}
               </span>
             </p>
           </div>
@@ -278,7 +280,7 @@
                 <div class="col-md-10">
                   <p class="text-1 fw-medium">
                     Payment - Paid by Master at -
-                    {{ formatTime(payment.createdAt, "DD//MM/YYYY hh:mm:a") }}
+                    {{ formatTime(payment.createdAt, "DD/MM/YYYY hh:mm:a") }}
                   </p>
                 </div>
                 <div class="col-md-2 text-end">

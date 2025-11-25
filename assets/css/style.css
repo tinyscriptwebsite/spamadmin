@@ -3775,6 +3775,28 @@ td {
   line-height: 1.5 !important;
 }
 
+/* Fix Ant Design TimePicker dropdown positioning in v-dialog */
+.ant-time-picker-panel,
+.ant-time-picker-panel-container {
+  z-index: 10000 !important;
+}
+
+.v-dialog__content .ant-time-picker-panel,
+.v-dialog__content .ant-time-picker-panel-container {
+  position: absolute !important;
+  z-index: 10000 !important;
+}
+
+/* Ensure dropdown appears relative to trigger in dialog */
+.v-dialog .ant-time-picker {
+  position: relative;
+}
+
+.v-dialog .ant-time-picker-panel {
+  position: absolute !important;
+  z-index: 10000 !important;
+}
+
 .client-suggestions-dropdown {
   position: absolute;
   width: 100%;

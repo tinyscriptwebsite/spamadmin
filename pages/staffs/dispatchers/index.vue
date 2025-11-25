@@ -484,7 +484,7 @@ export default {
           this.query = "&isOnline=true";
           break;
         case 2:
-          this.query = "&isOnline=false";
+          this.query = "&isOnline=false&&&hasAccess=true";
           break;
         case 3:
           this.query = "&hasAccess=false";
