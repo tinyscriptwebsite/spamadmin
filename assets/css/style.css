@@ -2157,14 +2157,8 @@ div.dt-container .dt-paging .dt-paging-button.disabled {
   display: inline-flex;
   justify-content: center;
   align-items: center;
-  color: #fff;
+  color: #fff !important;
   border: none;
-  transition: all 0.2s;
-}
-.ado-package-btn-1:hover,
-.ado-package-btn-1:active {
-  background: #000;
-  color: #fff;
   transition: all 0.2s;
 }
 .input-group.ado-package-item-input-group {
