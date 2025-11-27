@@ -2163,7 +2163,8 @@ div.dt-container .dt-paging .dt-paging-button.disabled {
 }
 .ado-package-btn-1:hover,
 .ado-package-btn-1:active {
-  background: #06f;
+  background: #000;
+  color: #fff;
   transition: all 0.2s;
 }
 .input-group.ado-package-item-input-group {
