@@ -324,18 +324,16 @@ export default {
       const payload = {
         addStock:
           this.addStockUnit === "kg"
-            ? this.inventory.addStock * 1000
-            : this.inventory.addStock,
+            ? Number(this.inventory.addStock || 0) * 1000
+            : Number(this.inventory.addStock || 0),
 
         lowStockAlert:
           this.lowStockAlertUnit === "kg"
-            ? this.inventory.lowStockAlert * 1000
-            : this.inventory.lowStockAlert,
+            ? Number(this.inventory.lowStockAlert || 0) * 1000
+            : Number(this.inventory.lowStockAlert || 0),
         name: this.inventory.name,
         description: this.inventory.description,
-        addStock: this.inventory.addStock,
-        totalStock: this.inventory.totalStock,
-        lowStockAlert: this.inventory.lowStockAlert,
+        totalStock: Number(this.inventory.totalStock || 0),
         stockCost: +this.inventory.purchasedAmount || 0,
         product: this.$route.params.id,
       };
