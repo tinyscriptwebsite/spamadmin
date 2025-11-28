@@ -248,7 +248,7 @@ export default {
 <style scoped>
 .sidebar-unread-badge {
   position: absolute;
-  top: 8px;
+  top: 14px;
   right: 8px;
 }
 
