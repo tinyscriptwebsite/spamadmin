@@ -254,7 +254,7 @@
                       {{ item.driver?.lastName }}</nuxt-link
                     >
                     <a
-                      v-if="!item.driver.hasAccess"
+                      v-if="!item.driver?.hasAccess"
                       class="badge badge-red-2 text-decoration-none mt-1 red white--text"
                       data-id="#blocked-list"
                       ><i class="fas fa-ban me-1"></i> Blocked</a
@@ -316,6 +316,7 @@
                   <p class="card-header-text-1 fw-medium">Sold Quantity</p>
                   <p class="card-header-text-2">
                     {{ formatWeight(item.orderQuantity) }}
+                    {{ item.driver.hasAccess }}
                   </p>
                 </div>
               </div>

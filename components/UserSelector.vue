@@ -24,9 +24,8 @@
         <template>
           <v-list-item-content>
             <v-list-item-title
-              >{{ data.item.fullName }}  {{ data.item.lastName }}
-             </v-list-item-title
-            >
+              >{{ data.item.fullName }} {{ data.item.lastName }}
+            </v-list-item-title>
             <v-list-item-subtitle>
               {{ data.item.isOnline ? "Online" : "Offline" }} -
               {{ data.item.isLive ? "Connected" : "Disconnected" }}
@@ -229,7 +228,7 @@ export default {
         // If order mode is enabled and postal code is provided, use the nearest driver API
         if (this.isOrderMode && this.postalCode) {
           const response = await this.$axios({
-            url: `/api/v1/customer?page=1&limit=500&deleted=false&fields=fullName,lastName,isOnline,isLive,activeOrder,workingArea,${this.defaultQuery}&postalCode=${this.postalCode}&currentDriverId=${this.currentDriverId}`,
+            url: `/api/v1/customer?page=1&limit=500&deleted=false&fields=fullName,lastName,isOnline,isLive,hasAccess,activeOrder,workingArea,${this.defaultQuery}&postalCode=${this.postalCode}&currentDriverId=${this.currentDriverId}`,
             method: "get",
           });
 
@@ -243,7 +242,7 @@ export default {
         } else {
           // Regular driver loading
           const response = await this.$axios({
-            url: `/api/v1/customer?page=1&limit=500&deleted=false&fields=fullName,lastName,isOnline,isLive,activeOrder,workingArea${this.defaultQuery}`,
+            url: `/api/v1/customer?page=1&limit=500&deleted=false&fields=fullName,lastName,isOnline,hasAccess,isLive,activeOrder,workingArea${this.defaultQuery}`,
             method: "get",
           });
 

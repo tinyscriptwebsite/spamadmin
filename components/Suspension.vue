@@ -100,10 +100,12 @@ export default {
         .then((response) => {
           this.loading = false;
           if (response.data.status) {
-            this.dialog = false;
-            this.$root.Notification.error(`${title} Suspended Successfully`);
+            this.$root.Notification.success(
+              `${this.title} Suspended Successfully`
+            );
             this.$emit("update", true);
-          } else if (response.data.message) {
+            this.dialog = false;
+          } else {
             this.$root.Notification.error(response.data.message);
           }
         })

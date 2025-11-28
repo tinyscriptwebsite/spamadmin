@@ -8,6 +8,9 @@
     top
     center
     class="pa-4"
+    @click.stop
+    @mousedown.stop
+    @mouseup.stop
   >
     <h3 class="font-weight-bold text-h5 text-white">{{ message }}</h3>
     <template #action="{ attrs }">
