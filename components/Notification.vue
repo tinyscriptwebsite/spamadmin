@@ -2,19 +2,22 @@
   <v-snackbar
     v-model="showSnackbar"
     rounded="2xl"
+    style="z-index: 9999"
     shaped
     :color="color"
     :timeout="timer"
     top
     center
     class="pa-4"
-    @click.stop
+    @click:outside.stop
+    @keydown.stop
     @mousedown.stop
     @mouseup.stop
+    @click.stop
   >
     <h3 class="font-weight-bold text-h5 text-white">{{ message }}</h3>
     <template #action="{ attrs }">
-      <v-btn icon v-bind="attrs" @click="showSnackbar = false">
+      <v-btn icon v-bind="attrs" @click.stop="showSnackbar = false">
         <v-icon>{{ mdiClose }}</v-icon>
       </v-btn>
     </template>
