@@ -429,68 +429,6 @@ export default {
         this.packageConfig.p50 = packageData.value;
       }
     },
-    // submit() {
-    //   if (!this.product) return;
-    //   this.loading = true;
-    //   this.update += 1;
-    //   // this.body.product = this.product;
-
-    //   // if (this.addStockUnit === "kg") {
-    //   //   this.body.addStock = this.body.addStock * 1000;
-    //   // }
-
-    //   // if (this.lowStockAlertUnit === "kg") {
-    //   //   this.body.lowStockAlert = this.body.lowStockAlert * 1000;
-    //   // }
-
-    //   // this.body.totalStock = this.body.totalStock * 1000;
-    //   const payload = {
-    //     product: this.product,
-    //     name: this.name,
-    //     description: this.description,
-
-    //     addStock:
-    //       this.addStockUnit === "kg"
-    //         ? this.body.addStock * 1000
-    //         : this.body.addStock,
-
-    //     lowStockAlert:
-    //       this.lowStockAlertUnit === "kg"
-    //         ? this.body.lowStockAlert * 1000
-    //         : this.body.lowStockAlert,
-
-    //     totalStock: this.body.totalStock * 1000,
-
-    //     stockCost: Number(this.body.stockCost) || 0,
-    //     soldStock: this.body.soldStock,
-    //   };
-    //   this.$axios({
-    //     url: `/api/v1/inventory`,
-    //     method: "post",
-    //     data: payload,
-    //     // data: { ...this.body, name: this.name, description: this.description },
-    //   })
-    //     .then((response) => {
-    //       this.loading = false;
-    //       if (response.data.status) {
-    //         this.dialog = false;
-    //         this.$emit("update");
-    //         location.reload();
-    //       } else if (response.data.message) {
-    //         this.$root.Notification.error(response.data.message);
-    //       }
-    //     })
-    //     .catch((e) => {
-    //       this.loading = false;
-    //       if (e?.response?.data?.message)
-    //         this.$root.Notification.error(e.response.data.message);
-    //       else {
-    //         console.log(e);
-    //         this.dialog = false;
-    //       }
-    //     });
-    // },
-
     submit() {
       if (!this.product) return;
       this.loading = true;

@@ -717,7 +717,6 @@ export default {
         });
     },
     populateForm(order) {
-      console.log(order);
       this.client = {
         fullName: order?.client?.fullName || "",
         lastName: order?.client?.lastName || "",
@@ -733,10 +732,9 @@ export default {
       this.driver = order?.driver?._id || undefined;
       this.payingCollection = order.unpaidCollection;
       this.productEntries = (order.product || []).map((product) => {
+        console.log(product);
         const productId = product._id;
-        console.log(productId, order.package);
         const matchingPackages = (order.package || []).filter((pkg) => {
-          console.log(pkg);
           return pkg.product === productId;
         });
         return {

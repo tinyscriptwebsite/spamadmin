@@ -498,7 +498,6 @@ export default {
   },
   methods: {
     getTotalPaidSalary(customer) {
-      console.log(customer, this.paymentList);
       return (
         this.paymentList
           .filter((payment) => payment.customer._id === customer._id)

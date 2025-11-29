@@ -480,7 +480,6 @@ export default {
       }
     },
     fitMapToBounds(bounds) {
-      console.log(bounds);
       if (!bounds.isEmpty()) {
         // Fit bounds with padding
         this.map.fitBounds(bounds, { padding: 50 });

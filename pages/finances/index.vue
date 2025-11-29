@@ -965,7 +965,6 @@ export default {
           totalDispatcherCost,
           prevDispatcherCost
         );
-        console.log(dispatcherCostGrowth);
         const subscriptionCostGrowth = calculateGrowth(
           subscriptionCostValue,
           4300

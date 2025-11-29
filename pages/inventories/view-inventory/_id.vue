@@ -550,7 +550,6 @@ export default {
               null,
               this.inventory.packageConfig
             ).result;
-            console.log("lowstock", this.inventory.lowStockAlert);
             this.inventory.addStock = 0;
             this.inventory.lowStockAlert = this.inventory.lowStockAlert / 1000;
             this.inventory.inventTotalStock = this.inventory?.totalStock / 1000;

@@ -134,20 +134,47 @@ export default {
 
     // Set default product and package AFTER products are loaded
     if (this.productData?.product?._id) {
+      console.log(this.productData)
       this.selectedProducts = this.productData.product._id;
       await this.loadPackages();
       if (this.productData?.package?.length > 0) {
+        // Get the selected product to access packageConfig
+        const selectedProduct = this.products.find(
+          (p) => p._id === this.selectedProducts
+        );
+        
         this.selectedPackages = this.productData.package.map((pkg) => {
-          // Handle standard packages
+          // If package already has value, use it (from database)
+          if (pkg.value !== undefined && pkg.value !== null) {
+            // Format as "$amount (valuegm)" if not already formatted
+            if (!pkg.name.includes("(")) {
+              return `${pkg.name} (${pkg.value}gm)`;
+            }
+            return pkg.name;
+          }
+
+          // Fallback: Use packageConfig from product if available
+          if (selectedProduct?.packageConfig) {
+            const config = selectedProduct.packageConfig;
+            if (pkg.name === "$500") {
+              return `$500 (${config.p500 || 6.3}gm)`;
+            }
+            if (pkg.name === "$300") {
+              return `$300 (${config.p300 || 3.2}gm)`;
+            }
+            if (pkg.name === "$100") {
+              return `$100 (${config.p100 || 0.9}gm)`;
+            }
+            if (pkg.name === "$50") {
+              return `$50 (${config.p50 || 0.4}gm)`;
+            }
+          }
+
+          // Final fallback: Use static defaults
           if (pkg.name === "$500") return "$500 (6.3gm)";
           if (pkg.name === "$300") return "$300 (3.2gm)";
           if (pkg.name === "$100") return "$100 (0.9gm)";
           if (pkg.name === "$50") return "$50 (0.4gm)";
-
-          // Handle custom packages - format as "$amount (valuegm)" if not already formatted
-          if (pkg.name && pkg.value && !pkg.name.includes("(")) {
-            return `${pkg.name} (${pkg.value}gm)`;
-          }
 
           // If already formatted or no value, use name as is
           return pkg.name;
@@ -231,7 +258,6 @@ export default {
       const selectedProduct = this.products.find(
         (p) => p._id === this.selectedProducts
       );
-      console.log(selectedProduct);
       if (!selectedProduct || selectedProduct.totalStock == null) {
         this.packages = [];
         return;
