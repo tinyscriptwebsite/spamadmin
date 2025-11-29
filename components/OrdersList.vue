@@ -316,7 +316,6 @@
                   <p class="card-header-text-1 fw-medium">Sold Quantity</p>
                   <p class="card-header-text-2">
                     {{ formatWeight(item.orderQuantity) }}
-                    {{ item.driver.hasAccess }}
                   </p>
                 </div>
               </div>

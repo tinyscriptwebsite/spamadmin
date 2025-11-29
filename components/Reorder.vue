@@ -37,7 +37,7 @@ export default {
           product: p._id,
           package: this.payload.package.map((ppackage) => {
             const isPackage = p._id === ppackage.product;
-            if (isPackage) return ppackage.name;
+            if (isPackage) return `${ppackage.name} (${ppackage.value}gm)`;
           }),
         };
       });

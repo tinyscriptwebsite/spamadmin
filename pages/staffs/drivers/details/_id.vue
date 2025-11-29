@@ -499,7 +499,7 @@
                     <p
                       class="card-header-text-2 fw-semibold text-dark text-decoration-underline"
                     >
-                      Rescheduled
+                      Reschedule
                     </p>
                   </div>
                   <div class="col-5 ps-2 text-end">
@@ -1191,7 +1191,10 @@ export default {
 
       const Deliveries =
         this.deliveredOrderList.filter(isOrderDelivered).length;
-      const unpaidCollection = sumByKey("unpaidCollection", currentOrders);
+      const unpaidCollection = sumByKey(
+        "unpaidCollection",
+        this.deliveredOrderList
+      );
       const receivedAmount = sumByKey("receivedAmount", currentOrders);
       const paidCollection = sumByKey("paidCollection", currentOrders);
       const startDate = new Date(this.originalStart || new Date());
@@ -1228,11 +1231,10 @@ export default {
       const cancle = filterByStatuse(cancelledStatuses, currentOrders).length;
 
       const rollOverOrders = currentOrders.filter(
-        (order) => order.isSchedule || order.status?.includes("RESCHEDULED")
-      );
-      const rollOverAmount = rollOverOrders.reduce(
-        (total, order) => total + (order.orderAmount || 0),
-        0
+        (order) =>
+          order.isSchedule ||
+          order.status === "RESCHEDULED" ||
+          order.status === "RESCHEDULE_REQUEST"
       );
 
       const preOrderDeliverd = previousOrders.filter(isOrderDelivered);
@@ -1293,7 +1295,7 @@ export default {
       const dateWiseInProgressOrders = groupArrayByDate(dateWiseInProgress);
       const dateWiseCancle = filterByStatuse(cancelledStatuses, currentOrders);
       const dateWiseCancleOrders = groupArrayByDate(dateWiseCancle);
-      const datewiseRollOver = groupArrayByDate(currentOrders);
+      const datewiseRollOver = groupArrayByDate(rollOverOrders);
       this.logActivitylist = currentHistory;
 
       this.state = {
@@ -1528,18 +1530,15 @@ export default {
           })),
         },
         rollOver: {
-          value: rollOverAmount,
+          value: rollOverOrders.length,
           timeline: datewiseRollOver.map((dateWiseOrder) => {
-            const filteredOrders = dateWiseOrder.orders.filter(
-              (order) => order.rollOver || order.status?.includes("RESCHEDULED")
-            );
             return {
               first: dateWiseOrder.date,
-              second: `$${filteredOrders.reduce(
+              second: `$${dateWiseOrder.orders.reduce(
                 (total, order) => total + (order.orderAmount || 0),
                 0
               )}`,
-              details: filteredOrders.map((order) => {
+              details: dateWiseOrder.orders.map((order) => {
                 return {
                   first: `#${order.orderId} - ${productName(
                     order.product
