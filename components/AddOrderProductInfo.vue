@@ -137,17 +137,35 @@ export default {
       this.selectedProducts = this.productData.product._id;
       await this.loadPackages();
       if (this.productData?.package?.length > 0) {
-        this.selectedPackages = this.productData.package.map((pkg) =>
-          pkg.name === "$500"
-            ? "$500 (6.3gm)"
-            : pkg.name === "$300"
-            ? "$300 (3.2gm)"
-            : pkg.name === "$100"
-            ? "$100 (0.9gm)"
-            : pkg.name === "$50"
-            ? "$50 (0.4gm)"
-            : pkg.name
-        ); // or pkg._id
+        this.selectedPackages = this.productData.package.map((pkg) => {
+          // Handle standard packages
+          if (pkg.name === "$500") return "$500 (6.3gm)";
+          if (pkg.name === "$300") return "$300 (3.2gm)";
+          if (pkg.name === "$100") return "$100 (0.9gm)";
+          if (pkg.name === "$50") return "$50 (0.4gm)";
+
+          // Handle custom packages - format as "$amount (valuegm)" if not already formatted
+          if (pkg.name && pkg.value && !pkg.name.includes("(")) {
+            return `${pkg.name} (${pkg.value}gm)`;
+          }
+
+          // If already formatted or no value, use name as is
+          return pkg.name;
+        });
+
+        // Add custom packages to the packages list if they don't exist
+        this.selectedPackages.forEach((pkgName) => {
+          if (
+            !this.packages.find(
+              (p) => p === pkgName || (typeof p === "string" && p === pkgName)
+            )
+          ) {
+            // If it's a custom package (formatted string), add it to the list
+            if (typeof pkgName === "string" && pkgName.includes("(")) {
+              this.packages.push(pkgName);
+            }
+          }
+        });
       }
       this.emitUpdate();
     }

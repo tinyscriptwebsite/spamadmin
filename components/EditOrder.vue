@@ -717,6 +717,7 @@ export default {
         });
     },
     populateForm(order) {
+      console.log(order);
       this.client = {
         fullName: order?.client?.fullName || "",
         lastName: order?.client?.lastName || "",
@@ -733,9 +734,11 @@ export default {
       this.payingCollection = order.unpaidCollection;
       this.productEntries = (order.product || []).map((product) => {
         const productId = product._id;
-        const matchingPackages = (order.package || []).filter(
-          (pkg) => pkg.product === productId
-        );
+        console.log(productId, order.package);
+        const matchingPackages = (order.package || []).filter((pkg) => {
+          console.log(pkg);
+          return pkg.product === productId;
+        });
         return {
           product,
           package: matchingPackages, // always an array
@@ -1101,11 +1104,13 @@ export default {
         return;
       }
 
+      // Update selected products before submit
+      this.updateSelectedProducts();
+
       this.loading = true;
       const body = {
         _id: this.orderData._id,
         product: this.selectedProduct,
-        package: this.selectedPackage,
         clientDocument: this.client,
         unpaidCollection: this.payingCollection,
       };
