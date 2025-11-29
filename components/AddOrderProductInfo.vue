@@ -231,14 +231,17 @@ export default {
       const selectedProduct = this.products.find(
         (p) => p._id === this.selectedProducts
       );
+      console.log(selectedProduct);
       if (!selectedProduct || selectedProduct.totalStock == null) {
         this.packages = [];
         return;
       }
 
+      // Use dynamic package config if available, otherwise use static defaults
       const result = calculatePackageDistribution(
         selectedProduct.totalStock,
-        "create"
+        "create",
+        selectedProduct.packageConfig || null
       );
 
       this.packages = (result?.result || []).filter(
