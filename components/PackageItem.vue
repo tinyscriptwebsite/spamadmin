@@ -17,10 +17,21 @@
     <div class="d-flex" v-if="body.name !== 'Left Over'">
       <div class="ado-package-item-right">
         <div class="input-group ado-package-item-input-group">
-          <input type="number" class="form-control shadow-none px-3 ado-package-item-input" aria-label="Quantity"
-            v-model.number="body.value" disabled />
-          <select v-model="unit" class="form-select shadow-none py-1 pe-2 ado-package-item-dropdown"
-            aria-label="Measure">
+          <input 
+            type="number" 
+            step="0.1"
+            class="form-control shadow-none px-3 ado-package-item-input" 
+            aria-label="Quantity"
+            v-model.number="body.value" 
+            :disabled="!editable"
+            @input="onValueChange"
+          />
+          <select 
+            v-model="unit" 
+            class="form-select shadow-none py-1 pe-2 ado-package-item-dropdown"
+            aria-label="Measure"
+            :disabled="true"
+          >
             <option value="gm" selected="">gm</option>
             <option value="kg">kg</option>
           </select>
@@ -52,6 +63,10 @@ export default {
       type: Number,
       default: 1,
     },
+    editable: {
+      type: Boolean,
+      default: false,
+    },
   },
   data() {
     return {
@@ -64,15 +79,34 @@ export default {
       },
     };
   },
-  watch: {
-    unit(newVal) {
-      this.convertWeight(this.body.value, newVal);
-    },
-  },
   created() {
     this.body.enabled = this.packageData.enabled || false;
     this.body.value = this.packageData.value || 0;
-    this.body.name = this.packageData.name || 0;
+    this.body.name = this.packageData.name || '';
+  },
+  watch: {
+    packageData: {
+      handler(newVal) {
+        if (newVal && newVal.value !== undefined) {
+          this.body.value = newVal.value;
+        }
+      },
+      deep: true,
+      immediate: true,
+    },
+    unit(newVal) {
+      if (this.editable) {
+        this.convertWeight(this.body.value, newVal);
+        this.onValueChange();
+      } else {
+        this.convertWeight(this.body.value, newVal);
+      }
+    },
+    'body.value'() {
+      if (this.editable) {
+        this.onValueChange();
+      }
+    },
   },
   methods: {
     afterDeletePackage() {
@@ -124,6 +158,15 @@ export default {
           return Math.floor(this.totalWeight / wpp);
         case "kg":
           return Math.floor(this.totalWeight / wpp);
+      }
+    },
+    onValueChange() {
+      // Emit the change to parent component
+      if (this.editable) {
+        this.$emit('package-value-changed', {
+          name: this.body.name,
+          value: this.body.value,
+        });
       }
     },
   },

@@ -383,7 +383,9 @@ export default {
           if (response.data.status) {
             this.inventory = response.data.data;
             this.inventory.packages = calculatePackageDistribution(
-              this.inventory.totalStock
+              this.inventory.totalStock,
+              null,
+              this.inventory.packageConfig
             ).result;
             console.log("lowstock", this.inventory.lowStockAlert);
             this.inventory.addStock = 0;

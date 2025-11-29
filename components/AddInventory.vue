@@ -227,6 +227,9 @@
               :id="product"
               :save="update"
               :totalWeight="totalStockAfterChange * 1000"
+              :packageConfig="packageConfig"
+              :editable="true"
+              @package-value-changed="onPackageValueChanged"
               :key="'package_' + renderPackageList"
             />
           </div>
@@ -296,6 +299,12 @@ export default {
       },
       totalStockAfterChange: 0,
       totalStockForWeightPackage: undefined,
+      packageConfig: {
+        p500: null,
+        p300: null,
+        p100: null,
+        p50: null,
+      },
     };
   },
   watch: {
@@ -385,6 +394,38 @@ export default {
       this.body.lowStockAlert = payload.lowStockAlert / 1000;
       this.body.totalStock = payload.totalStock / 1000;
       this.totalStockAfterChange = payload.totalStock / 1000;
+      
+      // Load package config if exists, otherwise use null (will use static defaults)
+      if (payload.packageConfig) {
+        this.packageConfig = {
+          p500: payload.packageConfig.p500 || null,
+          p300: payload.packageConfig.p300 || null,
+          p100: payload.packageConfig.p100 || null,
+          p50: payload.packageConfig.p50 || null,
+        };
+      } else {
+        this.packageConfig = {
+          p500: null,
+          p300: null,
+          p100: null,
+          p50: null,
+        };
+      }
+      // Trigger package list refresh
+      this.renderPackageList += 1;
+    },
+    onPackageValueChanged(packageData) {
+      // Update package config based on package name
+      const packageName = packageData.name;
+      if (packageName.includes('$500')) {
+        this.packageConfig.p500 = packageData.value;
+      } else if (packageName.includes('$300')) {
+        this.packageConfig.p300 = packageData.value;
+      } else if (packageName.includes('$100')) {
+        this.packageConfig.p100 = packageData.value;
+      } else if (packageName.includes('$50')) {
+        this.packageConfig.p50 = packageData.value;
+      }
     },
     // submit() {
     //   if (!this.product) return;
@@ -453,6 +494,23 @@ export default {
       this.loading = true;
       this.update += 1;
 
+      // Build package config only if at least one value is changed
+      let packageConfigToSave = null;
+      const hasCustomValues = 
+        (this.packageConfig.p500 !== null && this.packageConfig.p500 !== undefined) ||
+        (this.packageConfig.p300 !== null && this.packageConfig.p300 !== undefined) ||
+        (this.packageConfig.p100 !== null && this.packageConfig.p100 !== undefined) ||
+        (this.packageConfig.p50 !== null && this.packageConfig.p50 !== undefined);
+
+      if (hasCustomValues) {
+        packageConfigToSave = {
+          p500: this.packageConfig.p500 !== null && this.packageConfig.p500 !== undefined ? this.packageConfig.p500 : 6.3,
+          p300: this.packageConfig.p300 !== null && this.packageConfig.p300 !== undefined ? this.packageConfig.p300 : 3.2,
+          p100: this.packageConfig.p100 !== null && this.packageConfig.p100 !== undefined ? this.packageConfig.p100 : 0.9,
+          p50: this.packageConfig.p50 !== null && this.packageConfig.p50 !== undefined ? this.packageConfig.p50 : 0.4,
+        };
+      }
+
       const payload = {
         product: this.product,
         name: this.name,
@@ -469,6 +527,11 @@ export default {
         stockCost: Number(this.body.stockCost) || 0,
         soldStock: this.body.soldStock,
       };
+
+      // Only send packageConfig when it is a real object
+      if (packageConfigToSave) {
+        payload.packageConfig = packageConfigToSave;
+      }
 
       this.$axios({
         url: `/api/v1/inventory`,
