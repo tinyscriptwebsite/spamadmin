@@ -6,11 +6,11 @@
     <div class="d-flex align-center">
       <!-- <v-checkbox v-model="body.enabled" /> -->
       <p class="ado-package-price" v-if="body.name.startsWith('$')">
-        {{ packageData?.name }}
+        {{ displayName }}
         <span class="ado-package-price">( {{ calculatePacks(body.value) }} packages)</span>
       </p>
       <p class="ado-package-price" v-else-if="body.name === 'Left Over'">
-        {{ packageData?.name }}
+        {{ body.name }}
         <span class="ado-package-price">{{ body.value }}gm</span>
       </p>
     </div>
@@ -66,6 +66,16 @@ export default {
     editable: {
       type: Boolean,
       default: false,
+    },
+  },
+  computed: {
+    displayName() {
+      // For names like "$500 (6.3gm)" always show current value
+      if (this.body.name && this.body.name.startsWith("$")) {
+        const base = this.body.name.split(" ")[0]; // "$500"
+        return `${base} (${this.body.value}gm)`;
+      }
+      return this.body.name || "";
     },
   },
   data() {

@@ -177,12 +177,13 @@
                     <input type="checkbox" name="" id="checkmark1" class="ado-package-check" :disabled="!isEditing" />
                     <div class="ado-package-item-center pl-2">
                       <p class="ado-package-price" v-if="ppackage.name !== 'Left Over'">
-                        {{ ppackage.name }} ({{
+                        {{ packageLabel(ppackage) }}
+                        {{
                           Math.floor(
                             (totalStockAfterChange * 1000) / ppackage.value
                           )
                         }}
-                        packages)
+                        packages
                       </p>
                       <p class="ado-package-price" v-else-if="ppackage.name === 'Left Over'">
                         {{ ppackage.name }} {{ ppackage.value }}gm
@@ -190,8 +191,14 @@
                     </div>
                     <div class="ado-package-item-right" v-if="ppackage.name !== 'Left Over'">
                       <div class="input-group ado-package-item-input-group">
-                        <input type="text" class="form-control shadow-none w-full" aria-label="Quantity"
-                          :value="`${ppackage.value} gm`" :disabled="!isEditing" ref="input" />
+                        <input
+                          type="number"
+                          step="0.1"
+                          class="form-control shadow-none w-full"
+                          aria-label="Quantity"
+                          v-model.number="ppackage.value"
+                          :disabled="!isEditing"
+                        />
                       </div>
                     </div>
                   </label>
@@ -297,6 +304,13 @@ export default {
     },
   },
   methods: {
+    packageLabel(ppackage) {
+      if (ppackage && ppackage.name && ppackage.name.startsWith("$")) {
+        const base = ppackage.name.split(" ")[0];
+        return `${base} (${ppackage.value}gm)`;
+      }
+      return ppackage?.name || "";
+    },
     toggleEdit() {
       this.originalInventory = { ...this.inventory };
       this.isEditing = true;
@@ -320,6 +334,28 @@ export default {
       // if (this.lowStockAlertUnit === "kg") {
       //   this.inventory.lowStockAlert = this.inventory.lowStockAlert * 1000;
       // }
+      // Build package config from current packages (if any)
+      let packageConfigToSave = null;
+      if (Array.isArray(this.inventory.packages) && this.inventory.packages.length) {
+        const pkgConfig = {};
+        this.inventory.packages.forEach((pkg) => {
+          if (!pkg || !pkg.name) return;
+          const name = pkg.name;
+          if (name.includes("$500")) {
+            pkgConfig.p500 = pkg.value;
+          } else if (name.includes("$300")) {
+            pkgConfig.p300 = pkg.value;
+          } else if (name.includes("$100")) {
+            pkgConfig.p100 = pkg.value;
+          } else if (name.includes("$50")) {
+            pkgConfig.p50 = pkg.value;
+          }
+        });
+        if (Object.keys(pkgConfig).length) {
+          packageConfigToSave = pkgConfig;
+        }
+      }
+
       // Create payload with only allowed fields
       const payload = {
         addStock:
@@ -337,6 +373,11 @@ export default {
         stockCost: +this.inventory.purchasedAmount || 0,
         product: this.$route.params.id,
       };
+
+      // Only send packageConfig when it is a real object
+      if (packageConfigToSave) {
+        payload.packageConfig = packageConfigToSave;
+      }
 
       this.$axios({
         url: `/api/v1/inventory`,
