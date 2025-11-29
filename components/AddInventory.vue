@@ -128,6 +128,7 @@
                   <div class="d-flex align-items-center">
                     <a
                       @click="decreaseStock"
+                      :disabled="this.body.addStock === 0"
                       class="ado-package-btn-1 ado-package-btn-1-decrease me-2"
                       ><i class="fas fa-minus"></i
                     ></a>
@@ -189,6 +190,7 @@
                   <div class="d-flex align-items-center">
                     <a
                       @click="decreaseLowStockAlert"
+                      :disabled="this.body.lowStockAlert === 0"
                       class="ado-package-btn-1 ado-package-btn-1-decrease me-2"
                       ><i class="fas fa-minus"></i
                     ></a>
@@ -394,7 +396,7 @@ export default {
       this.body.lowStockAlert = payload.lowStockAlert / 1000;
       this.body.totalStock = payload.totalStock / 1000;
       this.totalStockAfterChange = payload.totalStock / 1000;
-      
+
       // Load package config if exists, otherwise use null (will use static defaults)
       if (payload.packageConfig) {
         this.packageConfig = {
@@ -417,13 +419,13 @@ export default {
     onPackageValueChanged(packageData) {
       // Update package config based on package name
       const packageName = packageData.name;
-      if (packageName.includes('$500')) {
+      if (packageName.includes("$500")) {
         this.packageConfig.p500 = packageData.value;
-      } else if (packageName.includes('$300')) {
+      } else if (packageName.includes("$300")) {
         this.packageConfig.p300 = packageData.value;
-      } else if (packageName.includes('$100')) {
+      } else if (packageName.includes("$100")) {
         this.packageConfig.p100 = packageData.value;
-      } else if (packageName.includes('$50')) {
+      } else if (packageName.includes("$50")) {
         this.packageConfig.p50 = packageData.value;
       }
     },
@@ -496,18 +498,38 @@ export default {
 
       // Build package config only if at least one value is changed
       let packageConfigToSave = null;
-      const hasCustomValues = 
-        (this.packageConfig.p500 !== null && this.packageConfig.p500 !== undefined) ||
-        (this.packageConfig.p300 !== null && this.packageConfig.p300 !== undefined) ||
-        (this.packageConfig.p100 !== null && this.packageConfig.p100 !== undefined) ||
-        (this.packageConfig.p50 !== null && this.packageConfig.p50 !== undefined);
+      const hasCustomValues =
+        (this.packageConfig.p500 !== null &&
+          this.packageConfig.p500 !== undefined) ||
+        (this.packageConfig.p300 !== null &&
+          this.packageConfig.p300 !== undefined) ||
+        (this.packageConfig.p100 !== null &&
+          this.packageConfig.p100 !== undefined) ||
+        (this.packageConfig.p50 !== null &&
+          this.packageConfig.p50 !== undefined);
 
       if (hasCustomValues) {
         packageConfigToSave = {
-          p500: this.packageConfig.p500 !== null && this.packageConfig.p500 !== undefined ? this.packageConfig.p500 : 6.3,
-          p300: this.packageConfig.p300 !== null && this.packageConfig.p300 !== undefined ? this.packageConfig.p300 : 3.2,
-          p100: this.packageConfig.p100 !== null && this.packageConfig.p100 !== undefined ? this.packageConfig.p100 : 0.9,
-          p50: this.packageConfig.p50 !== null && this.packageConfig.p50 !== undefined ? this.packageConfig.p50 : 0.4,
+          p500:
+            this.packageConfig.p500 !== null &&
+            this.packageConfig.p500 !== undefined
+              ? this.packageConfig.p500
+              : 6.3,
+          p300:
+            this.packageConfig.p300 !== null &&
+            this.packageConfig.p300 !== undefined
+              ? this.packageConfig.p300
+              : 3.2,
+          p100:
+            this.packageConfig.p100 !== null &&
+            this.packageConfig.p100 !== undefined
+              ? this.packageConfig.p100
+              : 0.9,
+          p50:
+            this.packageConfig.p50 !== null &&
+            this.packageConfig.p50 !== undefined
+              ? this.packageConfig.p50
+              : 0.4,
         };
       }
 

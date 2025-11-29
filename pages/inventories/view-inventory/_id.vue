@@ -3,7 +3,11 @@
     <v-progress-circular v-if="loading" indeterminate />
     <div class="row gx-3">
       <div class="col-7 mb-3 d-inline-flex align-items-center">
-        <a href="#" class="text-decoration-none me-3 text-dark opacity-75 title-1" @click.prevent="$router.go(-1)">
+        <a
+          href="#"
+          class="text-decoration-none me-3 text-dark opacity-75 title-1"
+          @click.prevent="$router.go(-1)"
+        >
           <i class="fas fa-long-arrow-left"></i>
         </a>
 
@@ -11,20 +15,29 @@
       </div>
       <div class="col-3 mb-3"></div>
       <div v-if="!isEditing" class="col-2 mb-3 text-end edit-inv-btn-holder">
-        <a href="javascript:" @click="toggleEdit"
-          class="btn-blue-1 white--text text-decoration-none d-table ms-auto w-100 text-center edit-inv-btn"><i
-            class="fas fa-pencil me-1"></i> Edit Inventory</a>
+        <a
+          href="javascript:"
+          @click="toggleEdit"
+          class="btn-blue-1 white--text text-decoration-none d-table ms-auto w-100 text-center edit-inv-btn"
+          ><i class="fas fa-pencil me-1"></i> Edit Inventory</a
+        >
       </div>
       <div v-else class="col-2 mb-3 text-end edit-inv-actions-btn-holder">
         <div class="row g-2">
           <div class="col-6">
-            <a href="javascript:" @click="saveInventory"
-              class="btn-blue-1 white--text text-decoration-none d-table ms-auto w-100 text-center edit-inv-btn"><i
-                class="fas fa-save me-1"></i> Save</a>
+            <a
+              href="javascript:"
+              @click="saveInventory"
+              class="btn-blue-1 white--text text-decoration-none d-table ms-auto w-100 text-center edit-inv-btn"
+              ><i class="fas fa-save me-1"></i> Save</a
+            >
           </div>
           <div class="col-6">
-            <a class="btn-bordered-1 text-decoration-none d-table ms-auto w-100 text-center edit-inv-btn"
-              @click="cancelEdit"><i class="fas fa-times me-1"></i> Close</a>
+            <a
+              class="btn-bordered-1 text-decoration-none d-table ms-auto w-100 text-center edit-inv-btn"
+              @click="cancelEdit"
+              ><i class="fas fa-times me-1"></i> Close</a
+            >
           </div>
         </div>
       </div>
@@ -45,7 +58,7 @@
                 {{
                   formatWeight(
                     inventory?.lowStockAlert *
-                    (lowStockAlertUnit === "kg" ? 1000 : 1)
+                      (lowStockAlertUnit === "kg" ? 1000 : 1)
                   )
                 }}
               </p>
@@ -69,14 +82,28 @@
             <div class="card rounded-4 p-3">
               <p class="co-title-1 mb-3">General Information</p>
               <div class="form-group mb-3">
-                <label class="fw-medium opacity-50 mb-1" for="">Product Name</label>
-                <input type="text" class="form-control shadow-none" placeholder="Product Name" v-model="inventory.name"
-                  :disabled="!isEditing" />
+                <label class="fw-medium opacity-50 mb-1" for=""
+                  >Product Name</label
+                >
+                <input
+                  type="text"
+                  class="form-control shadow-none"
+                  placeholder="Product Name"
+                  v-model="inventory.name"
+                  :disabled="!isEditing"
+                />
               </div>
               <div class="form-group mb-3">
-                <label class="fw-medium opacity-50 mb-1" for="">Description</label>
-                <textarea class="form-control shadow-none" placeholder="Description" v-model="inventory.description"
-                  rows="7" :disabled="!isEditing"></textarea>
+                <label class="fw-medium opacity-50 mb-1" for=""
+                  >Description</label
+                >
+                <textarea
+                  class="form-control shadow-none"
+                  placeholder="Description"
+                  v-model="inventory.description"
+                  rows="7"
+                  :disabled="!isEditing"
+                ></textarea>
               </div>
             </div>
           </div>
@@ -86,57 +113,101 @@
               <div class="row">
                 <div class="col-md-6">
                   <div class="form-group mb-3">
-                    <label class="fw-medium opacity-50 mb-1" for="">Stock Cost</label>
+                    <label class="fw-medium opacity-50 mb-1" for=""
+                      >Stock Cost</label
+                    >
                     <div class="input-group">
                       <div class="input-group-text">
                         <p class="fw-semibold">$</p>
                       </div>
-                      <input type="text" class="form-control shadow-none" placeholder="Enter Price"
-                        v-model="inventory.purchasedAmount" :disabled="!isEditing" />
+                      <input
+                        type="text"
+                        class="form-control shadow-none"
+                        placeholder="Enter Price"
+                        v-model="inventory.purchasedAmount"
+                        :disabled="!isEditing"
+                      />
                     </div>
                   </div>
                 </div>
                 <div class="col-md-6">
                   <div class="form-group mb-3">
-                    <label class="fw-medium opacity-50 mb-1" for="">Add Stock</label>
+                    <label class="fw-medium opacity-50 mb-1" for=""
+                      >Add Stock</label
+                    >
                     <div class="d-flex align-items-center">
-                      <a @click="decreaseQuantity" class="ado-package-btn-1 ado-package-btn-1-decrease me-2"><i
-                          class="fas fa-minus"></i></a>
+                      <a
+                        @click="decreaseQuantity"
+                        :disabled="this.inventory.addStock === 0"
+                        class="ado-package-btn-1 ado-package-btn-1-decrease me-2"
+                        ><i class="fas fa-minus"></i
+                      ></a>
                       <div class="input-group ado-package-item-input-group">
-                        <input type="text" class="form-control shadow-none px-3 ado-package-item-input"
-                          aria-label="Quantity" v-model="inventory.addStock" :disabled="!isEditing" />
-                        <select class="form-select shadow-none py-1 pe-2 ado-package-item-dropdown" aria-label="Measure"
-                          :disabled="!isEditing" v-model="addStockUnit">
+                        <input
+                          type="text"
+                          class="form-control shadow-none px-3 ado-package-item-input"
+                          aria-label="Quantity"
+                          v-model="inventory.addStock"
+                          :disabled="!isEditing"
+                        />
+                        <select
+                          class="form-select shadow-none py-1 pe-2 ado-package-item-dropdown"
+                          aria-label="Measure"
+                          :disabled="!isEditing"
+                          v-model="addStockUnit"
+                        >
                           <option value="kg" selected="kg">kg</option>
                           <option value="gm">gm</option>
                         </select>
                       </div>
-                      <a @click="increaseQuantity" class="ado-package-btn-1 ado-package-btn-1-increase ms-2"><i
-                          class="fas fa-plus"></i></a>
+                      <a
+                        @click="increaseQuantity"
+                        class="ado-package-btn-1 ado-package-btn-1-increase ms-2"
+                        ><i class="fas fa-plus"></i
+                      ></a>
                     </div>
                   </div>
                 </div>
                 <div class="col-md-4">
                   <div class="form-group mb-3">
-                    <label class="fw-medium opacity-50 mb-1" for="">Sold Stock</label>
+                    <label class="fw-medium opacity-50 mb-1" for=""
+                      >Sold Stock</label
+                    >
                     <div class="input-group">
                       <div class="input-group-text">
                         <p class="fw-semibold">$</p>
                       </div>
-                      <input type="text" class="form-control shadow-none" placeholder="Enter Price"
-                        v-model="inventory.sellingPrice" disabled />
+                      <input
+                        type="text"
+                        class="form-control shadow-none"
+                        placeholder="Enter Price"
+                        v-model="inventory.sellingPrice"
+                        disabled
+                      />
                     </div>
                   </div>
                 </div>
 
                 <div class="col-md-6">
                   <div class="form-group mb-3">
-                    <label class="fw-medium opacity-50 mb-1" for="">Total Stock</label>
-                    <div class="input-group ado-package-item-input-group mw-100">
-                      <input type="text" class="form-control shadow-none px-3 ado-package-item-input"
-                        aria-label="Quantity" v-model="inventory.inventTotalStock" disabled />
-                      <select class="form-select shadow-none py-1 pe-2 ado-package-item-dropdown" aria-label="Measure"
-                        disabled>
+                    <label class="fw-medium opacity-50 mb-1" for=""
+                      >Total Stock</label
+                    >
+                    <div
+                      class="input-group ado-package-item-input-group mw-100"
+                    >
+                      <input
+                        type="text"
+                        class="form-control shadow-none px-3 ado-package-item-input"
+                        aria-label="Quantity"
+                        v-model="inventory.inventTotalStock"
+                        disabled
+                      />
+                      <select
+                        class="form-select shadow-none py-1 pe-2 ado-package-item-dropdown"
+                        aria-label="Measure"
+                        disabled
+                      >
                         <option value="gm">gm</option>
                         <option value="kg" selected="">kg</option>
                       </select>
@@ -145,23 +216,39 @@
                 </div>
                 <div class="col-md-6">
                   <div class="form-group mb-3">
-                    <label class="fw-medium opacity-50 mb-1" for="">Low Stock Alert</label>
+                    <label class="fw-medium opacity-50 mb-1" for=""
+                      >Low Stock Alert</label
+                    >
                     <div class="d-flex align-items-center">
-                      <a @click="decreaseLowStockAlert" class="ado-package-btn-1 ado-package-btn-1-decrease me-2"><i
-                          class="fas fa-minus"></i></a>
+                      <a
+                        @click="decreaseLowStockAlert"
+                        :disabled="this.inventory.lowStockAlert === 0"
+                        class="ado-package-btn-1 ado-package-btn-1-decrease me-2"
+                        ><i class="fas fa-minus"></i
+                      ></a>
                       <div class="input-group ado-package-item-input-group">
-                        <input type="text" class="form-control shadow-none px-3 ado-package-item-input"
-                          placeholder="Enter low stock value" v-model="inventory.lowStockAlert"
-                          :disabled="!isEditing" />
-                        <select v-model="lowStockAlertUnit"
-                          class="form-select shadow-none py-1 pe-2 ado-package-item-dropdown" aria-label="Measure"
-                          :disabled="!isEditing">
+                        <input
+                          type="text"
+                          class="form-control shadow-none px-3 ado-package-item-input"
+                          placeholder="Enter low stock value"
+                          v-model="inventory.lowStockAlert"
+                          :disabled="!isEditing"
+                        />
+                        <select
+                          v-model="lowStockAlertUnit"
+                          class="form-select shadow-none py-1 pe-2 ado-package-item-dropdown"
+                          aria-label="Measure"
+                          :disabled="!isEditing"
+                        >
                           <option value="gm">gm</option>
                           <option value="kg" selected="">kg</option>
                         </select>
                       </div>
-                      <a @click="increaseLowStockAlert" class="ado-package-btn-1 ado-package-btn-1-increase ms-2"><i
-                          class="fas fa-plus"></i></a>
+                      <a
+                        @click="increaseLowStockAlert"
+                        class="ado-package-btn-1 ado-package-btn-1-increase ms-2"
+                        ><i class="fas fa-plus"></i
+                      ></a>
                     </div>
                   </div>
                 </div>
@@ -172,11 +259,26 @@
             <div class="card rounded-4 p-3">
               <p class="co-title-2 mt-4 mb-2">Packages</p>
               <div class="row g-3">
-                <div class="col-md-12 my-0" v-for="ppackage in inventory.packages">
-                  <label class="ado-package-item justify-content-between" for="checkmark1">
-                    <input type="checkbox" name="" id="checkmark1" class="ado-package-check" :disabled="!isEditing" />
+                <div
+                  class="col-md-12 my-0"
+                  v-for="ppackage in inventory.packages"
+                >
+                  <label
+                    class="ado-package-item justify-content-between"
+                    for="checkmark1"
+                  >
+                    <input
+                      type="checkbox"
+                      name=""
+                      id="checkmark1"
+                      class="ado-package-check"
+                      :disabled="!isEditing"
+                    />
                     <div class="ado-package-item-center pl-2">
-                      <p class="ado-package-price" v-if="ppackage.name !== 'Left Over'">
+                      <p
+                        class="ado-package-price"
+                        v-if="ppackage.name !== 'Left Over'"
+                      >
                         {{ packageLabel(ppackage) }}
                         {{
                           Math.floor(
@@ -185,11 +287,17 @@
                         }}
                         packages
                       </p>
-                      <p class="ado-package-price" v-else-if="ppackage.name === 'Left Over'">
+                      <p
+                        class="ado-package-price"
+                        v-else-if="ppackage.name === 'Left Over'"
+                      >
                         {{ ppackage.name }} {{ ppackage.value }}gm
                       </p>
                     </div>
-                    <div class="ado-package-item-right" v-if="ppackage.name !== 'Left Over'">
+                    <div
+                      class="ado-package-item-right"
+                      v-if="ppackage.name !== 'Left Over'"
+                    >
                       <div class="input-group ado-package-item-input-group">
                         <input
                           type="number"
@@ -214,12 +322,23 @@
           <p class="co-title-1 mb-3">Category</p>
           <div class="form-group mb-3">
             <label class="fw-semibold opacity-50" for="">Stock name</label>
-            <input type="text" class="form-control shadow-none px-3 ado-package-item-input" aria-label="Quantity"
-              :value="inventory.name" :disabled="!isEditing" />
+            <input
+              type="text"
+              class="form-control shadow-none px-3 ado-package-item-input"
+              aria-label="Quantity"
+              :value="inventory.name"
+              :disabled="!isEditing"
+            />
           </div>
           <div class="form-group">
             <label class="fw-semibold opacity-50" for="">Product Status</label>
-            <select name="" class="form-select shadow-none" :value="inventory?.status" id="" :disabled="!isEditing">
+            <select
+              name=""
+              class="form-select shadow-none"
+              :value="inventory?.status"
+              id=""
+              :disabled="!isEditing"
+            >
               <option value="IN_STOCK" selected>In Stock</option>
               <option value="LOW_STOCK">Low Stock</option>
               <option value="OUT_OF_STOCK">Out of Stock</option>
@@ -336,7 +455,10 @@ export default {
       // }
       // Build package config from current packages (if any)
       let packageConfigToSave = null;
-      if (Array.isArray(this.inventory.packages) && this.inventory.packages.length) {
+      if (
+        Array.isArray(this.inventory.packages) &&
+        this.inventory.packages.length
+      ) {
         const pkgConfig = {};
         this.inventory.packages.forEach((pkg) => {
           if (!pkg || !pkg.name) return;
