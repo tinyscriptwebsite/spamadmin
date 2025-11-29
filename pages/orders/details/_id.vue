@@ -297,12 +297,21 @@
                     </td>
                     <td>
                       <nuxt-link
-                        v-if="data?.driver"
+                        v-if="
+                          data?.driver && $auth.user.data.role === ERole.ADMIN
+                        "
                         :to="'/staffs/drivers/details/' + data?.driver?._id"
                         class="order-id-text-1 d-block text-decoration-underline"
                         >{{ data?.driver?.fullName }}
                         {{ data?.driver?.lastName }}</nuxt-link
                       >
+                      <p
+                        v-else
+                        class="order-id-text-1 d-block text-black"
+                      >
+                        {{ data?.driver?.fullName }}
+                        {{ data?.driver?.lastName }}
+                      </p>
                     </td>
                     <td>
                       {{ data?.product?.map((item) => item.name).join(", ") }}
@@ -593,6 +602,7 @@
 
 <script>
 import moment from "moment";
+import { ERole } from "~/utils/tyeps";
 import {
   calculateGrowth,
   growthColor,
@@ -617,6 +627,7 @@ export default {
       search: "",
       calculateLateTime,
       getParcleIcon,
+      ERole,
       getDeliveryBadgeIcon,
       start: null,
       end: null,
