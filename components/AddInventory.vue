@@ -1,5 +1,11 @@
 <template>
-  <v-dialog v-model="dialog" fullscreen persistent no-click-animation>
+  <v-dialog
+    v-model="dialog"
+    fullscreen
+    persistent
+    no-click-animation
+    :retain-focus="false"
+  >
     <template v-slot:activator="{ on, attrs }">
       <a
         v-bind="attrs"
