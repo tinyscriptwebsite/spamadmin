@@ -802,6 +802,7 @@ import {
   getParcleIcon,
   formatWeight,
   getExtraAmount,
+  productName,
 } from "~/utils/utils";
 
 export default {
@@ -818,6 +819,7 @@ export default {
       search: "",
       getExtraAmount,
       calculateLateTime,
+      productName,
       getParcleIcon,
       ERole,
       getDeliveryBadgeIcon,

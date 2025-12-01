@@ -378,13 +378,9 @@
 import {
   calculateGrowth,
   deliveredStatuses,
-  filterByStatuse,
   formatWeight,
   growthColor,
   sumByKey,
-  pendingStatuses,
-  inProgressStatuses,
-  cancelledStatuses,
   groupArrayByDate,
   productName,
 } from "~/utils/utils";
