@@ -130,10 +130,10 @@
               style="width: 100%"
             >
               <colgroup>
-                <col data-dt-column="0" style="width: 149.461px" />
-                <col data-dt-column="1" style="width: 285px" />
-                <col data-dt-column="2" style="width: 144.07px" />
-                <col data-dt-column="3" style="width: 212.953px" />
+                <col data-dt-column="0" style="width: 130.461px" />
+                <col data-dt-column="1" style="width: 200px" />
+                <col data-dt-column="2" style="width: 100.07px" />
+                <col data-dt-column="3" style="width: 250.953px" />
                 <col data-dt-column="4" style="width: 217.617px" />
                 <col data-dt-column="5" style="width: 208.781px" />
                 <col data-dt-column="6" style="width: 239.297px" />
@@ -261,7 +261,10 @@
                     >
                   </td>
                   <td>{{ productName(item.product) }}</td>
-                  <td class="dt-type-numeric">${{ item.orderAmount }}</td>
+                  <td class="dt-type-numeric">
+                    ${{ item.orderAmount }} <br />
+                    {{ getExtraAmount(item) }}
+                  </td>
                   <td>{{ formatWeight(item.orderQuantity) }}</td>
                   <td>
                     {{ new Date(item.createdAt).toDateString() }} <br />
@@ -322,9 +325,7 @@
               <div class="col-3">
                 <div class="card shadow-none border-light-2 py-2 px-3">
                   <p class="card-header-text-1 fw-medium">Received Amount</p>
-                  <p class="card-header-text-2">
-                    ${{ item.receivedAmount }} {{ getExtraAmount(item) }}
-                  </p>
+                  <p class="card-header-text-2">${{ item.receivedAmount }}</p>
                 </div>
               </div>
               <div class="col-3">

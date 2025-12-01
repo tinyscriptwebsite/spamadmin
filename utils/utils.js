@@ -1038,7 +1038,7 @@ export const getExtraAmount = (data) => {
     )
       extraAmount = data.receivedAmount - data.orderAmount;
 
-    return extraAmount > 0 ? "(Extra: " + extraAmount + ")" : "";
+    return extraAmount > 0 ? "(Extra Collection: $" + extraAmount + ")" : "";
   }
 
   // CASE 2: Is a collection
@@ -1048,7 +1048,7 @@ export const getExtraAmount = (data) => {
       data.paidCollection +
       data.receivedAmount -
       data.orderAmount;
-    return extraAmount > 0 ? "(Extra: " + extraAmount + ")" : "";
+    return extraAmount > 0 ? "(Extra Collection: $" + extraAmount + ")" : "";
   }
 
   // CASE 3: Not delivered or a simple collection status
@@ -1057,7 +1057,7 @@ export const getExtraAmount = (data) => {
     !data.status.includes("DELIVERED")
   ) {
     extraAmount = data.unpaidCollection;
-    return extraAmount > 0 ? "(Extra: " + extraAmount + ")" : "";
+    return extraAmount > 0 ? "(Extra Collection: $" + extraAmount + ")" : "";
   }
   return "";
 };

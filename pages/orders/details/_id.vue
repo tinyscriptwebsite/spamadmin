@@ -158,7 +158,7 @@
             class="badge badge-red-1 w-100 py-2 my-2 rounded-2 text-start fw-medium"
             >This order has been cancelled, {{ data?.cancelReason }}
           </span>
-          <div class="dt-layout-row dt-layout-table my-5">
+          <!-- <div class="dt-layout-row dt-layout-table my-5">
             <div class="dt-layout-cell dt-layout-full">
               <table
                 class="display nowrap orders-table cuotable dataTable dtr-inline"
@@ -166,11 +166,11 @@
                 style="width: 100%"
               >
                 <colgroup>
-                  <col data-dt-column="0" style="width: 149.461px" />
-                  <col data-dt-column="1" style="width: 285px" />
-                  <col data-dt-column="2" style="width: 144.07px" />
-                  <col data-dt-column="3" style="width: 212.953px" />
-                  <col data-dt-column="4" style="width: 217.617px" />
+                  <col data-dt-column="0" style="width: 95.461px" />
+                  <col data-dt-column="1" style="width: 200px" />
+                  <col data-dt-column="2" style="width: 90.07px" />
+                  <col data-dt-column="3" style="width: 250.953px" />
+                  <col data-dt-column="4" style="width: 150.617px" />
                   <col data-dt-column="5" style="width: 208.781px" />
                   <col data-dt-column="6" style="width: 239.297px" />
                   <col data-dt-column="7" style="width: 219.352px" />
@@ -311,9 +311,12 @@
                       </p>
                     </td>
                     <td>
-                      {{ data?.product?.map((item) => item.name).join(", ") }}
+                      {{ data?.product?.map((item) => data.name).join(", ") }}
                     </td>
-                    <td class="dt-type-numeric">${{ data?.orderAmount }}</td>
+                    <td class="dt-type-numeric">
+                      ${{ data?.orderAmount }} <br />
+                      {{ getExtraAmount(data) }}
+                    </td>
                     <td>{{ formatWeight(data?.orderQuantity) }}</td>
                     <td>
                       {{ new Date(data?.createdAt).toDateString("ca") }} <br />
@@ -358,6 +361,196 @@
                 <tfoot></tfoot>
               </table>
             </div>
+          </div> -->
+
+          <div class="dt-layout-row dt-layout-table my-5">
+            <div class="dt-layout-cell dt-layout-full">
+              <table
+                class="display nowrap orders-table cuotable dataTable dtr-inline"
+                id="DataTables_Table_0"
+                style="width: 100%"
+              >
+                <colgroup>
+                  <col data-dt-column="0" style="width: 130.461px" />
+                  <col data-dt-column="1" style="width: 200px" />
+                  <col data-dt-column="2" style="width: 100.07px" />
+                  <col data-dt-column="3" style="width: 250.953px" />
+                  <col data-dt-column="4" style="width: 217.617px" />
+                  <col data-dt-column="5" style="width: 180.781px" />
+                  <col data-dt-column="6" style="width: 239.297px" />
+                  <col data-dt-column="7" style="width: 219.352px" />
+                </colgroup>
+                <thead>
+                  <tr role="row">
+                    <th
+                      data-dt-column="0"
+                      rowspan="1"
+                      colspan="1"
+                      class="dt-type-numeric dt-orderable-asc dt-orderable-desc"
+                      aria-label="Order ID: Activate to sort"
+                      tabindex="0"
+                    >
+                      <span class="dt-column-title" role="button">Order ID</span
+                      ><span class="dt-column-order"></span>
+                    </th>
+                    <th
+                      data-dt-column="1"
+                      rowspan="1"
+                      colspan="1"
+                      class="dt-orderable-asc dt-orderable-desc"
+                      aria-label="Driver: Activate to sort"
+                      tabindex="0"
+                    >
+                      <span class="dt-column-title" role="button">Driver</span
+                      ><span class="dt-column-order"></span>
+                    </th>
+                    <th
+                      data-dt-column="2"
+                      rowspan="1"
+                      colspan="1"
+                      class="dt-orderable-asc dt-orderable-desc"
+                      aria-label="Product: Activate to sort"
+                      tabindex="0"
+                    >
+                      <span class="dt-column-title" role="button">Product</span
+                      ><span class="dt-column-order"></span>
+                    </th>
+                    <th
+                      data-dt-column="3"
+                      rowspan="1"
+                      colspan="1"
+                      class="dt-type-numeric dt-orderable-asc dt-orderable-desc"
+                      aria-label="Order Amount: Activate to sort"
+                      tabindex="0"
+                    >
+                      <span class="dt-column-title" role="button"
+                        >Order Amount</span
+                      ><span class="dt-column-order"></span>
+                    </th>
+                    <th
+                      data-dt-column="4"
+                      rowspan="1"
+                      colspan="1"
+                      class="dt-orderable-asc dt-orderable-desc"
+                      aria-label="Order Quantity: Activate to sort"
+                      tabindex="0"
+                    >
+                      <span class="dt-column-title" role="button"
+                        >Order Quantity</span
+                      ><span class="dt-column-order"></span>
+                    </th>
+                    <th
+                      data-dt-column="5"
+                      rowspan="1"
+                      colspan="1"
+                      class="dt-orderable-asc dt-orderable-desc"
+                      aria-label="Order Created: Activate to sort"
+                      tabindex="0"
+                    >
+                      <span class="dt-column-title" role="button"
+                        >Order Created</span
+                      ><span class="dt-column-order"></span>
+                    </th>
+                    <th
+                      data-dt-column="6"
+                      rowspan="1"
+                      colspan="1"
+                      class="dt-orderable-asc dt-orderable-desc"
+                      aria-label="ETA: Activate to sort"
+                      tabindex="0"
+                    >
+                      <span class="dt-column-title" role="button">ETA</span
+                      ><span class="dt-column-order"></span>
+                    </th>
+                    <th
+                      data-dt-column="7"
+                      rowspan="1"
+                      colspan="1"
+                      class="dt-orderable-none"
+                      aria-label="Order Status"
+                    >
+                      <span class="dt-column-title">Order Status</span
+                      ><span class="dt-column-order"></span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="dt-type-numeric dtr-control">
+                      <order-information
+                        :driverId="data.driver._id"
+                        :value="data.driver._id"
+                        :driversList="[data.driver]"
+                        :id="data._id"
+                        :text="data.orderId"
+                        @update="updateListIsRequired"
+                      />
+                    </td>
+                    <td>
+                      <nuxt-link
+                        v-if="data.driver"
+                        :to="'/staffs/drivers/details/' + data.driver?._id"
+                        class="order-id-text-1 d-block text-decoration-underline"
+                        >{{ data.driver?.fullName }}
+                        {{ data.driver?.lastName }}</nuxt-link
+                      >
+                      <a
+                        v-if="!data.driver?.hasAccess"
+                        class="badge badge-red-2 text-decoration-none mt-1 red white--text"
+                        data-id="#blocked-list"
+                        ><i class="fas fa-ban me-1"></i> Blocked</a
+                      >
+                    </td>
+                    <td>{{ productName(data.product) }}</td>
+                    <td class="dt-type-numeric">
+                      ${{ data.orderAmount }} <br />
+                      {{ getExtraAmount(item) }}
+                    </td>
+                    <td>{{ formatWeight(data.orderQuantity) }}</td>
+                    <td>
+                      {{ new Date(data.createdAt).toDateString() }} <br />
+                      {{ $timeAgo.format(new Date(data.createdAt)) }}
+                    </td>
+                    <td>
+                      Approximate Arrival<br />{{
+                        data.expectedDeliveryTime
+                          ? formatTime(
+                              data.status.includes("RESCHEDULED")
+                                ? data.deliveryDate
+                                : data.expectedDeliveryTime
+                            )
+                          : "To be calculate"
+                      }}
+                    </td>
+                    <td class="">
+                      <span
+                        :class="{
+                          'badge badge-red-1 fw-semibold':
+                            data.status?.includes('CANCELLED'),
+                          'badge badge-purple-1 fw-semibold':
+                            data.status?.includes('RESCHEDULE_REQUEST'),
+                          'badge badge-yellow-1 fw-semibold':
+                            data.status?.includes('PROGRESS'),
+                          'badge badge-green-1 fw-semibold':
+                            data.status?.includes('DELIVERED'),
+                          'badge badge-blue-1 fw-semibold':
+                            data.status?.includes('PENDING'),
+                          'badge badge-cyan-1 fw-semibold':
+                            data.status?.includes('RESCHEDULED'),
+                        }"
+                        >{{
+                          isDelayed(data) &&
+                          data.status === EOrderStatus?.PENDING_ORDER
+                            ? "PENDING DELAY"
+                            : data.status?.replaceAll("_", " ")
+                        }}</span
+                      >
+                    </td>
+                  </tr>
+                </tbody>
+                <tfoot></tfoot>
+              </table>
+            </div>
           </div>
           <div class="od-del-details">
             <div class="od-del-details-right flex-grow-1 p-0 mw-100">
@@ -373,10 +566,7 @@
                 <div class="col-3">
                   <div class="card shadow-none border-light-2 py-2 px-3">
                     <p class="card-header-text-1 fw-medium">Received Amount</p>
-                    <p class="card-header-text-2">
-                      ${{ data.receivedAmount }}
-                      {{ getExtraAmount(data) }}
-                    </p>
+                    <p class="card-header-text-2">${{ data.receivedAmount }}</p>
                   </div>
                 </div>
                 <div class="col-3">
