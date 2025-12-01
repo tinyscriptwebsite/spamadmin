@@ -1026,37 +1026,37 @@ export const iconSelector = (status) => {
 export const getExtraAmount = (data) => {
   // CASE 1: Delivered & NOT a collection
   let extraAmount = 0;
-  if (data.status.includes("DELIVERED") && !data.isCollection) {
+  if (data?.status.includes("DELIVERED") && !data?.isCollection) {
     extraAmount =
-      data.unpaidCollection +
-      data.paidCollection +
-      data.receivedAmount -
-      data.orderAmount;
+      data?.unpaidCollection +
+      data?.paidCollection +
+      data?.receivedAmount -
+      data?.orderAmount;
     if (
-      data.orderAmount + data.paidCollection === data.receivedAmount &&
-      data.unpaidCollection === 0
+      data?.orderAmount + data?.paidCollection === data?.receivedAmount &&
+      data?.unpaidCollection === 0
     )
-      extraAmount = data.receivedAmount - data.orderAmount;
+      extraAmount = data?.receivedAmount - data?.orderAmount;
 
     return extraAmount > 0 ? "(Extra Collection: $" + extraAmount + ")" : "";
   }
 
   // CASE 2: Is a collection
-  if (data.isCollection) {
+  if (data?.isCollection) {
     extraAmount =
-      data.unpaidCollection +
-      data.paidCollection +
-      data.receivedAmount -
-      data.orderAmount;
+      data?.unpaidCollection +
+      data?.paidCollection +
+      data?.receivedAmount -
+      data?.orderAmount;
     return extraAmount > 0 ? "(Extra Collection: $" + extraAmount + ")" : "";
   }
 
   // CASE 3: Not delivered or a simple collection status
   if (
-    !data.status.includes("COLLECTION") &&
-    !data.status.includes("DELIVERED")
+    !data?.status.includes("COLLECTION") &&
+    !data?.status.includes("DELIVERED")
   ) {
-    extraAmount = data.unpaidCollection;
+    extraAmount = data?.unpaidCollection;
     return extraAmount > 0 ? "(Extra Collection: $" + extraAmount + ")" : "";
   }
   return "";

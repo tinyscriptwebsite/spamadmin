@@ -540,7 +540,7 @@
                         }"
                         >{{
                           isDelayed(data) &&
-                          data.status === EOrderStatus?.PENDING_ORDER
+                          data?.status === EOrderStatus?.PENDING_ORDER
                             ? "PENDING DELAY"
                             : data.status?.replaceAll("_", " ")
                         }}</span
@@ -803,6 +803,8 @@ import {
   formatWeight,
   getExtraAmount,
   productName,
+  isDelayed,
+  formatTime,
 } from "~/utils/utils";
 
 export default {
@@ -820,6 +822,8 @@ export default {
       getExtraAmount,
       calculateLateTime,
       productName,
+      isDelayed,
+      formatTime,
       getParcleIcon,
       ERole,
       getDeliveryBadgeIcon,
