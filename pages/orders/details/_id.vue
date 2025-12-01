@@ -305,10 +305,7 @@
                         >{{ data?.driver?.fullName }}
                         {{ data?.driver?.lastName }}</nuxt-link
                       >
-                      <p
-                        v-else
-                        class="order-id-text-1 d-block text-black"
-                      >
+                      <p v-else class="order-id-text-1 d-block text-black">
                         {{ data?.driver?.fullName }}
                         {{ data?.driver?.lastName }}
                       </p>
@@ -376,7 +373,14 @@
                 <div class="col-3">
                   <div class="card shadow-none border-light-2 py-2 px-3">
                     <p class="card-header-text-1 fw-medium">Received Amount</p>
-                    <p class="card-header-text-2">${{ data.receivedAmount }}</p>
+                    <p class="card-header-text-2">
+                      ${{ data.receivedAmount }}
+                      {{
+                        data.status.includes("DELIVERED") && !data.isCollection
+                          ? "(Extra:" + data.unpaidCollection + ")"
+                          : "(Extra:" + data.unpaidCollection + ")"
+                      }}
+                    </p>
                   </div>
                 </div>
                 <div class="col-3">

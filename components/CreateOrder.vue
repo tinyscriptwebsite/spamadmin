@@ -894,13 +894,13 @@ export default {
             this.dialog = false;
             this.$emit("update");
           } else if (response.data.message) {
-            console.error(response.data.message);
+            this.$root?.Notification?.error(response.data.message);
           }
         })
         .catch((e) => {
           this.loading = false;
           if (e?.response?.data?.message)
-            console.error(e.response.data.message);
+            this.$root.Notification.error(e.response.data.message);
           else {
             this.dialog = false;
           }
@@ -926,6 +926,10 @@ export default {
         if (response.data.status) {
           this.clientSuggestions = response.data.data || [];
           this.showClientSuggestions = this.clientSuggestions.length > 0;
+          this.unpaidCollection = 0;
+          this.clientId = undefined;
+          this.client.address = "";
+          if (this.clientSuggestions.length === 0) this.addressKey++;
         }
       } catch (e) {
         console.error("Error fetching client suggestions:", e);
