@@ -24,7 +24,7 @@
       <v-divider class="mt-2"></v-divider>
     </template>
     <template v-slot:selection="{ item }">
-      <span class="text-grey text-caption align-self-center">
+      <span class="text-grey font-bold align-self-center">
         {{ item.name }}
       </span>
     </template>
