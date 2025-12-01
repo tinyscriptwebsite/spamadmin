@@ -322,7 +322,9 @@
               <div class="col-3">
                 <div class="card shadow-none border-light-2 py-2 px-3">
                   <p class="card-header-text-1 fw-medium">Received Amount</p>
-                  <p class="card-header-text-2">${{ item.receivedAmount }}</p>
+                  <p class="card-header-text-2">
+                    ${{ item.receivedAmount }} {{ getExtraAmount(item) }}
+                  </p>
                 </div>
               </div>
               <div class="col-3">
@@ -553,6 +555,7 @@ import {
   getParcleIcon,
   isDelayed,
   filterByRange,
+  getExtraAmount,
 } from "~/utils/utils";
 import RescheduleOrder from "./RescheduleOrder.vue";
 import { EOrderStatus } from "~/utils/tyeps";
@@ -595,6 +598,7 @@ export default {
       formatTime,
       productName,
       getParcleIcon,
+      getExtraAmount,
       formatWeight,
       calculateLateTime,
       getDeliveryBadgeIcon,

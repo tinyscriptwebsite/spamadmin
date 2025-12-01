@@ -375,11 +375,7 @@
                     <p class="card-header-text-1 fw-medium">Received Amount</p>
                     <p class="card-header-text-2">
                       ${{ data.receivedAmount }}
-                      {{
-                        data.status.includes("DELIVERED") && !data.isCollection
-                          ? "(Extra:" + data.unpaidCollection + ")"
-                          : "(Extra:" + data.unpaidCollection + ")"
-                      }}
+                      {{ getExtraAmount(data) }}
                     </p>
                   </div>
                 </div>
@@ -615,6 +611,7 @@ import {
   getDeliveryBadgeIcon,
   getParcleIcon,
   formatWeight,
+  getExtraAmount,
 } from "~/utils/utils";
 
 export default {
@@ -629,6 +626,7 @@ export default {
       list: [],
       formatWeight,
       search: "",
+      getExtraAmount,
       calculateLateTime,
       getParcleIcon,
       ERole,

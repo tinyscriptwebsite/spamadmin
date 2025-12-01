@@ -218,7 +218,11 @@ export const growthColor = (growth) => {
     : "text-green-1";
 };
 
-export const calculatePackageDistribution = (totalWeightInGrams = 0, from, customPackageConfig = null) => {
+export const calculatePackageDistribution = (
+  totalWeightInGrams = 0,
+  from,
+  customPackageConfig = null
+) => {
   // Use custom package config if provided, otherwise use static defaults
   const defaultPackages = [
     { name: "$500 (6.3gm)", cost: 500, weight: 6.3 },
@@ -228,12 +232,34 @@ export const calculatePackageDistribution = (totalWeightInGrams = 0, from, custo
   ];
 
   let packages;
-  if (customPackageConfig && (customPackageConfig.p500 || customPackageConfig.p300 || customPackageConfig.p100 || customPackageConfig.p50)) {
+  if (
+    customPackageConfig &&
+    (customPackageConfig.p500 ||
+      customPackageConfig.p300 ||
+      customPackageConfig.p100 ||
+      customPackageConfig.p50)
+  ) {
     packages = [
-      { name: `$500 (${customPackageConfig.p500 || 6.3}gm)`, cost: 500, weight: customPackageConfig.p500 || 6.3 },
-      { name: `$300 (${customPackageConfig.p300 || 3.2}gm)`, cost: 300, weight: customPackageConfig.p300 || 3.2 },
-      { name: `$100 (${customPackageConfig.p100 || 0.9}gm)`, cost: 100, weight: customPackageConfig.p100 || 0.9 },
-      { name: `$50 (${customPackageConfig.p50 || 0.4}gm)`, cost: 50, weight: customPackageConfig.p50 || 0.4 },
+      {
+        name: `$500 (${customPackageConfig.p500 || 6.3}gm)`,
+        cost: 500,
+        weight: customPackageConfig.p500 || 6.3,
+      },
+      {
+        name: `$300 (${customPackageConfig.p300 || 3.2}gm)`,
+        cost: 300,
+        weight: customPackageConfig.p300 || 3.2,
+      },
+      {
+        name: `$100 (${customPackageConfig.p100 || 0.9}gm)`,
+        cost: 100,
+        weight: customPackageConfig.p100 || 0.9,
+      },
+      {
+        name: `$50 (${customPackageConfig.p50 || 0.4}gm)`,
+        cost: 50,
+        weight: customPackageConfig.p50 || 0.4,
+      },
     ];
   } else {
     packages = defaultPackages;
@@ -995,6 +1021,45 @@ export const iconSelector = (status) => {
     return { primary: "#0952E3", secondary: "#0066FF", accent: "#45474A" };
   }
   return { primary: "#333232", secondary: "#413838", accent: "#45474A" };
+};
+
+export const getExtraAmount = (data) => {
+  // CASE 1: Delivered & NOT a collection
+  let extraAmount = 0;
+  if (data.status.includes("DELIVERED") && !data.isCollection) {
+    extraAmount =
+      data.unpaidCollection +
+      data.paidCollection +
+      data.receivedAmount -
+      data.orderAmount;
+    if (
+      data.orderAmount + data.paidCollection === data.receivedAmount &&
+      data.unpaidCollection === 0
+    )
+      extraAmount = data.receivedAmount - data.orderAmount;
+
+    return extraAmount > 0 ? "(Extra: " + extraAmount + ")" : "";
+  }
+
+  // CASE 2: Is a collection
+  if (data.isCollection) {
+    extraAmount =
+      data.unpaidCollection +
+      data.paidCollection +
+      data.receivedAmount -
+      data.orderAmount;
+    return extraAmount > 0 ? "(Extra: " + extraAmount + ")" : "";
+  }
+
+  // CASE 3: Not delivered or a simple collection status
+  if (
+    !data.status.includes("COLLECTION") &&
+    !data.status.includes("DELIVERED")
+  ) {
+    extraAmount = data.unpaidCollection;
+    return extraAmount > 0 ? "(Extra: " + extraAmount + ")" : "";
+  }
+  return "";
 };
 
 // 🏎️ Create driver marker (static SVG, will update dynamically)
