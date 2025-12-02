@@ -69,8 +69,8 @@
                   <div
                     :class="{
                       'status-indicator': true,
-                      'status-online': item.participants?.isOnline,
-                      'status-offline': !item.participants?.isOnline,
+                      'status-online': item.participants?.isLive,
+                      'status-offline': !item.participants?.isLive,
                     }"
                   ></div>
                 </div>
@@ -168,8 +168,8 @@
                     <div
                       :class="{
                         'status-indicator': true,
-                        'status-online': activeChat?.participants?.isOnline,
-                        'status-offline': !activeChat?.participants?.isOnline,
+                        'status-online': activeChat?.participants?.isLive,
+                        'status-offline': !activeChat?.participants?.isLive,
                       }"
                     ></div>
                   </div>
@@ -177,6 +177,7 @@
                   <div class="chat-header-info">
                     <h4 class="chat-header-name mb-1">
                       {{ activeChat?.participants?.fullName }}
+                      {{ activeChat?.participants?.lastName }}
                     </h4>
                     <p class="chat-header-status">
                       <span v-if="activeChat.isTyping" class="typing-indicator">
@@ -187,7 +188,7 @@
                       </span>
                       <span v-else>
                         {{
-                          activeChat?.participants?.isOnline
+                          activeChat?.participants?.isLive
                             ? "Online"
                             : "Offline"
                         }}
@@ -676,13 +677,13 @@ export default {
           case "online":
             this.myChats.forEach((chat) => {
               if (chat?.participants?._id === event.data._id)
-                chat.participants.isOnline = true;
+                chat.participants.isLive = true;
             });
             break;
           case "offline":
             this.myChats.forEach((chat) => {
               if (chat?.participants?._id === event.data._id)
-                chat.participants.isOnline = false;
+                chat.participants.isLive = false;
             });
             break;
           case "typing":
