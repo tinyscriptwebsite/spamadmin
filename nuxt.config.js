@@ -1,291 +1,170 @@
 import { readFileSync } from "fs";
-import _API_ADDRESS, { _APP_NAME, _WEBSITE_ADDRESS, server } from "./config";
+import { fileURLToPath } from "url";
+import { dirname, join } from "path";
 
-const packageJson = JSON.parse(readFileSync("./package.json", "utf-8"));
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
 
-export default {
+import _API_ADDRESS, { _APP_NAME, _WEBSITE_ADDRESS, server } from "./config.js";
+
+const packageJson = JSON.parse(
+  readFileSync(join(__dirname, "./package.json"), "utf-8")
+);
+
+// https://nuxt.com/docs/api/configuration/nuxt-config
+export default defineNuxtConfig({
   ssr: false,
-  target: "static",
-  server,
-  publicRuntimeConfig: {
-    version: packageJson.version,
-  },
-  loadingIndicator: {
-    name: "~/loading.html",
-    color: "blue",
-    background: "#101010",
-  },
-  loading: {
-    color: "#3B8070",
-    height: "2px",
-    continuous: true,
-    duration: 2000,
-    throttle: 200,
-  },
-  // Global page headers: https://go.nuxtjs.dev/config-head
-  head: {
-    titleTemplate: `${_APP_NAME} - %s`,
-    title: "Dashboard",
-    htmlAttrs: {
-      lang: "en",
-    },
-    meta: [
-      { name: "apple-mobile-web-app-capable", content: "yes" },
-      { name: "apple-mobile-web-app-status-bar-style", content: "black" },
-      { name: "apple-mobile-web-app-title", content: _APP_NAME },
-      { charset: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { hid: "description", name: "description", content: "" },
-      { name: "format-detection", content: "telephone=no" },
-      { name: "msapplication-TileColor", content: "#9f00a7" },
-      { name: "theme-color", content: "#9fd3a7" },
-    ],
-    link: [
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap",
-      },
-      { rel: "shortcut icon", href: "/images/favicon.png" },
-      { rel: "preconnect", href: _WEBSITE_ADDRESS },
-      { rel: "dns-prefetch", href: _WEBSITE_ADDRESS },
-      // Mapbox CSS
-      {
-        rel: "stylesheet",
-        href: "https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.css",
-      },
-      // Mapbox Geocoder CSS
-      {
-        rel: "stylesheet",
-        href: "https://api.mapbox.com/mapbox-gl-js/plugins/mapbox-gl-geocoder/v5.0.0/mapbox-gl-geocoder.css",
-      },
-    ],
-    script: [
-      {
-        src: `${_WEBSITE_ADDRESS}/js/jquery-3.7.0.min.js`,
-        type: "text/javascript",
-        defer: true,
-      },
-      {
-        src: `${_WEBSITE_ADDRESS}/js/bootstrap.bundle.min.js`,
-        type: "text/javascript",
-        defer: true,
-      },
-      // Mapbox GL JS from CDN
-      {
-        src: "https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.js",
-        type: "text/javascript",
-        defer: true,
-      },
-      // Mapbox Geocoder from CDN
-      {
-        src: "https://api.mapbox.com/mapbox-gl-js/plugins/mapbox-gl-geocoder/v5.0.0/mapbox-gl-geocoder.min.js",
-        type: "text/javascript",
-        defer: true,
-      },
-    ],
-  },
-  // Global CSS: https://go.nuxtjs.dev/config-css
-  layoutTransition: "my-layouts",
+  compatibilityDate: "2024-01-01",
 
-  // Plugins to run before rendering page: https://go.nuxtjs.dev/config-plugins
-  plugins: [
-    "~/plugins/time-ago",
-    "~/plugins/main",
-    "~/plugins/mapbox.js",
-    "~/plugins/lodash.js",
-    "~/plugins/ant-design-vue.js",
-  ],
+  app: {
+    head: {
+      titleTemplate: `${_APP_NAME} - %s`,
+      title: "Dashboard",
+      htmlAttrs: {
+        lang: "en",
+      },
+      meta: [
+        { name: "apple-mobile-web-app-capable", content: "yes" },
+        { name: "apple-mobile-web-app-status-bar-style", content: "black" },
+        { name: "apple-mobile-web-app-title", content: _APP_NAME },
+        { charset: "utf-8" },
+        { name: "viewport", content: "width=device-width, initial-scale=1" },
+        { hid: "description", name: "description", content: "" },
+        { name: "format-detection", content: "telephone=no" },
+        { name: "msapplication-TileColor", content: "#9f00a7" },
+        { name: "theme-color", content: "#9fd3a7" },
+      ],
+      link: [
+        { rel: "preconnect", href: "https://fonts.googleapis.com" },
+        { rel: "preconnect", href: "https://fonts.gstatic.com" },
+        {
+          rel: "stylesheet",
+          href: "https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap",
+        },
+        { rel: "shortcut icon", href: "/images/favicon.png" },
+        { rel: "preconnect", href: _WEBSITE_ADDRESS },
+        { rel: "dns-prefetch", href: _WEBSITE_ADDRESS },
+        // Mapbox CSS
+        {
+          rel: "stylesheet",
+          href: "https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.css",
+        },
+        // Mapbox Geocoder CSS
+        {
+          rel: "stylesheet",
+          href: "https://api.mapbox.com/mapbox-gl-js/plugins/mapbox-gl-geocoder/v5.0.0/mapbox-gl-geocoder.css",
+        },
+      ],
+      script: [
+        {
+          src: `${_WEBSITE_ADDRESS}/js/jquery-3.7.0.min.js`,
+          type: "text/javascript",
+          defer: true,
+        },
+        {
+          src: `${_WEBSITE_ADDRESS}/js/bootstrap.bundle.min.js`,
+          type: "text/javascript",
+          defer: true,
+        },
+        // Mapbox GL JS from CDN
+        {
+          src: "https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.js",
+          type: "text/javascript",
+          defer: true,
+        },
+        // Mapbox Geocoder from CDN
+        {
+          src: "https://api.mapbox.com/mapbox-gl-js/plugins/mapbox-gl-geocoder/v5.0.0/mapbox-gl-geocoder.min.js",
+          type: "text/javascript",
+          defer: true,
+        },
+      ],
+    },
+  },
+
+  devServer: server,
+
+  runtimeConfig: {
+    public: {
+      version: packageJson.version,
+      apiAddress: _API_ADDRESS,
+      websiteAddress: _WEBSITE_ADDRESS,
+      appName: _APP_NAME,
+    },
+  },
+
   css: [
     "~/assets/css/font-awesome.min.css",
     "~/assets/css/page.css",
     "~/assets/css/bootstrap.min.css",
     "~/assets/css/style.css",
     "~/assets/css/mapbox.css",
-  ],
-  // Auto import components: https://go.nuxtjs.dev/config-components
-  components: {
-    dirs: [
-      "~/components",
-      {
-        path: "~/components",
-        pattern: "**/*.vue",
-        ignore: ["**/index.vue"],
-      },
-    ],
-  },
-
-  // Modules for dev and build (recommended): https://go.nuxtjs.dev/config-modules
-  buildModules: [
-    // https://go.nuxtjs.dev/vuetify
-    "@nuxtjs/vuetify",
+    "~/assets/css/login-pages-css.css",
+    "vuetify/styles",
   ],
 
-  router: {
-    middleware: ["auth"],
-  },
+  plugins: [
+    "~/plugins/image-helper.client.js",
+    "~/plugins/axios.client.js",
+    "~/plugins/time-ago.client.js",
+    "~/plugins/main.client.js",
+    "~/plugins/mapbox.client.js",
+    "~/plugins/lodash.client.js",
+    "~/plugins/ant-design-vue.client.js",
+  ],
 
-  // Modules: https://go.nuxtjs.dev/config-modules
+  components: [
+    {
+      path: "~/components",
+      pathPrefix: false,
+    },
+  ],
+
   modules: [
-    "@nuxtjs/axios",
-    "@nuxtjs/auth-next",
-    "@nuxtjs/firebase",
-    "nuxt-socket-io",
+    "@pinia/nuxt",
+    "vuetify/nuxt",
   ],
 
-  firebase: {
-    config: {
-      apiKey: "AIzaSyBiz6hUASEyTwLfZeC6SFDg7tCurhWbbxw",
-      authDomain: "metaverse-db66a.firebaseapp.com",
-      projectId: "metaverse-db66a",
-      storageBucket: "metaverse-db66a.firebasestorage.app",
-      messagingSenderId: "784329852177",
-      appId: "1:784329852177:web:a976ba21e67970cec338b0",
-      measurementId: "G-KXZ1GBPM77",
-    },
-    services: {
-      messaging: {
-        createServiceWorker: true,
-      },
-    },
-  },
-
-  auth: {
-    cookie: {
-      prefix: "spam.",
-      options: {
-        path: "/",
-      },
-    },
-    strategies: {
-      local: {
-        scheme: "refresh",
-        user: {
-          property: "",
-        },
-        refreshToken: {
-          property: "refresh_token",
-          data: "refresh_token",
-          maxAge: 60 * 60 * 24 * 10,
-          url: `${_API_ADDRESS}/api/v1/authentication/refresh`,
-          method: "post",
-        },
-        endpoints: {
-          login: {
-            url: `${_API_ADDRESS}/api/v1/authentication/administrator/login`,
-            method: "post",
-            propertyName: "token",
-          },
-          logout: {
-            url: `${_API_ADDRESS}/api/v1/authentication/logout`,
-            method: "get",
-          },
-          user: {
-            url: `${_API_ADDRESS}/api/v1/authentication/administrator/me`,
-            method: "get",
-            propertyName: "data",
-          },
-          refresh: {
-            url: `${_API_ADDRESS}/api/v1/authentication/refresh`,
-            method: "post",
-          },
-        },
-      },
-    },
-    redirect: {
-      login: "/",
-      logout: "/",
-      callback: "/",
-      home: "/dashboard",
-    },
-  },
-
-  // Axios module configuration: https://go.nuxtjs.dev/config-axios
-  axios: {
-    // Workaround to avoid enforcing hard-coded localhost:3000: https://github.com/nuxt-community/axios-module/issues/308
-    baseURL: _API_ADDRESS,
-  },
-  // Socket:
-  io: {
-    server: {
-      cors: {
-        credentials: true,
-        origin: [_API_ADDRESS],
-      },
-    },
-    warnings: false,
-    sockets: [
-      {
-        name: "/",
-        url: _API_ADDRESS,
-        default: true,
-      },
-    ],
-  },
-
-  // Vuetify module configuration: https://go.nuxtjs.dev/config-vuetify
   vuetify: {
-    customVariables: ["@/assets/css/variables.scss"],
-    treeShake: true,
-    rtl: false,
-    options: {
-      themeCache: {
-        get: (key) => localStorage.getItem(key),
-        set: (key, value) => localStorage.setItem(key, value),
-      },
-    },
     theme: {
-      dark: false,
+      defaultTheme: "light",
       themes: {
         light: {
-          primary: "#000000",
-          black: "#000000",
-          yellow: "#ffe600",
-          success: "#0c8c61",
-          accent: "#4f4f4f",
-          gray: "#8d8d8d",
-          background: "#787878",
-          blue: "#0066FF",
+          colors: {
+            primary: "#000000",
+            black: "#000000",
+            yellow: "#ffe600",
+            success: "#0c8c61",
+            accent: "#4f4f4f",
+            gray: "#8d8d8d",
+            background: "#787878",
+            blue: "#0066FF",
+          },
         },
         dark: {
-          primary: "#3FC1C9",
+          colors: {
+            primary: "#3FC1C9",
+          },
         },
       },
     },
   },
 
-  build: {
-    // Vite ≥4 (Rollup ≥3) uses ES2020 as compiler target by default
-    // Therefore Vite-≥4-built outputs should be transpiled in webpack 4
-    transpile: [],
-    extend(config) {
-      // Getting webpack to recognize the `.mjs` file
-      config.module.rules.push({
-        test: /\.mjs$/,
-        include: /node_modules/,
-        type: "javascript/auto",
-      });
+  vite: {
+    define: {
+      "process.env.DEBUG": false,
     },
-    // Lazy loading optimization
-    optimization: {
-      splitChunks: {
-        chunks: "all",
-        cacheGroups: {
-          vendor: {
-            test: /[\\/]node_modules[\\/]/,
-            name: "vendors",
-            chunks: "all",
-            priority: 10,
-          },
-          common: {
-            name: "common",
-            minChunks: 2,
-            chunks: "all",
-            priority: 5,
-          },
+    css: {
+      preprocessorOptions: {
+        scss: {
+          additionalData: '@import "@/assets/css/variables.scss";',
         },
       },
     },
+    server: {
+      fs: {
+        strict: false,
+      },
+    },
   },
-};
+});

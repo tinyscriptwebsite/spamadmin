@@ -3,7 +3,7 @@
     <div class="sidebar-logo-holder">
       <nuxt-link to="/dashboard" class="sidebar-logo d-block">
         <img
-          src="/images/logo.webp"
+          :src="$imagePath('/images/logo.webp')"
           width="161"
           height="26"
           alt="SpamFolder"
@@ -135,7 +135,7 @@
               width="24"
               height="25"
               contain
-              src="/images/expenses.png"
+              :src="$imagePath('/images/expenses.png')"
             />
           </div>
           <div class="sidebar-link-text-holder">
